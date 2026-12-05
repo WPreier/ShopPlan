@@ -1,0 +1,81 @@
+digraph G {
+  graph [rankdir=TB, fontname="Fira Sans", fontsize=22, labelloc=t, label="PPCShop v0.4 Eigenbau: Systemarchitektur\n ", nodesep=0.3, ranksep=0.55, pad=0.3, newrank=true, splines=true];
+  node  [fontname="Fira Sans", fontsize=11, shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#A1A1AA", penwidth=1.2, margin="0.14,0.07"];
+  edge  [fontname="Fira Sans", fontsize=9.5, color="#52525B", arrowsize=0.7];
+
+  browser [label="Browser der Kunden", shape=ellipse];
+  mollie  [label="Stripe · Mollie\n(Webhooks)", shape=ellipse];
+  agent   [label="KI-Assistenten\nder Kunden (MCP)", shape=ellipse];
+
+  subgraph cluster_edge { label="Edge-VM (DMZ) · Linux · einzig öffentlich erreichbar"; style="rounded,filled"; fillcolor="#FEF2F2"; color="#DC2626"; fontsize=13;
+    sedat [label="sedat\nTLS 1.3 · X25519MLKEM768 · h2/h3 · Limits · Routing", color="#DC2626", penwidth=2];
+    seda  [label="seda 0.3\nstatische Seiten · Lazy-Load · TTL", color="#DC2626"];
+    br    [label="Bridges (Rust)\nppc-account · ppc-shop · ppc-payhook · ppc-support\nppc-contact (Go, bestehend)", color="#DC2626"];
+    mcp   [label="ppc-mcp\nSuche · Bestellstatus", color="#DC2626"];
+    pubd  [label="ppc-pubd\nsignierte Seiten-Generationen", color="#DC2626"];
+  }
+  subgraph cluster_app { label="App-VM · Linux · nur internes Netz"; style="rounded,filled"; fillcolor="#ECFDF5"; color="#0F766E"; fontsize=13;
+    gen   [label="ppc-sitegen\nKatalogseiten + Manifest", color="#0F766E"];
+    core  [label="ppc-core (Rust)\nKatalog · Preis · Kunde · Auftrag · Beleg · Zahlung\nLieferung · Rückgabe · Support · Zustell-API · Admin-API", color="#0F766E", penwidth=2];
+    imp   [label="ppc-feed-*\nImportmodule (systemd-Timer)", color="#0F766E"];
+    ledg  [label="ppc-ledger\neinziger Journal-Schreiber\nSiegel Ed25519 + ML-DSA-65", color="#0F766E", penwidth=2];
+    ver   [label="ppc-verify\nunabhängige Prüfung", color="#0F766E"];
+    mcon  [label="M-Con (Go, bestehend)\nMail-Queue · .eml-Archiv", color="#0F766E"];
+    exp   [label="ppc-buerf\nExport an KMB", color="#0F766E"];
+  }
+  subgraph cluster_data { label="Daten-VM · Linux"; style="rounded,filled"; fillcolor="#EEF2FF"; color="#4F46E5"; fontsize=13;
+    kv  [label="Redis (KV-Cache)\nSitzungen · Warenkorb · Limits", shape=cylinder, color="#4F46E5"];
+    sql [label="PostgreSQL\nSystem of Record · Journal nur INSERT", shape=cylinder, color="#4F46E5", penwidth=2];
+  }
+  worm [label="WORM-Objektspeicher\nBelege · Siegel · Manifeste · 7+ Jahre", fillcolor="#EFF6FF", color="#2563EB"];
+  subgraph cluster_office { label="Büro · WireGuard + Rosenpass"; style="rounded,filled"; fillcolor="#FFFBEB"; color="#D97706"; fontsize=13;
+    adm [label="PPC Admin\nWindows-App (WPF, .NET 10)", color="#D97706", penwidth=2];
+    zap [label="Zustell-PWA\n(Smartphone/Tablet)", color="#D97706"];
+    cms [label="CurdCMS\nTemplates · Inhaltsseiten", color="#D97706"];
+  }
+  subgraph cluster_ext { label="Externe Partner"; style="rounded,dashed"; color="#A1A1AA"; fontsize=13;
+    dist [label="Distributoren\nFeeds · Bestellungen", shape=ellipse];
+    fon  [label="FinanzOnline · VIES\nBank · Paketdienst", shape=ellipse];
+    psp  [label="Stripe · Mollie\nAPI", shape=ellipse];
+    kmb  [label="KMB Steuerberatung\nBMD (über BuErf-Brücke)", shape=ellipse];
+    mail [label="Mailserver\n(SMTP)", shape=ellipse];
+  }
+
+  {rank=same; browser; mollie; agent;}
+  {rank=same; sedat;}
+  {rank=same; seda; br; pubd; mcp;}
+  {rank=same; gen; core; imp; adm;}
+  {rank=same; ledg; ver; mcon; exp; zap; cms;}
+  {rank=same; kv; sql; worm;}
+  {rank=same; dist; fon; psp; kmb; mail;}
+
+  browser -> sedat [label=" HTTPS 443"];
+  mollie -> sedat;
+  agent -> sedat;
+  sedat -> mcp [label=" /mcp"];
+  mcp -> core [label=" mTLS"];
+  sedat -> seda [label=" /*"];
+  sedat -> br [label=" /api/*"];
+  gen -> pubd [label=" mTLS"];
+  pubd -> seda [label=" reload", style=dashed];
+  br -> core [label=" mTLS"];
+  adm -> core [label=" Admin-API", color="#D97706"];
+  zap -> sedat [label=" Zustell-API", color="#D97706", constraint=false];
+  cms -> gen [label=" Templates", style=dashed, color="#D97706"];
+  core -> gen [style=dashed];
+  imp -> core;
+  core -> ledg [label=" Ereignisse"];
+  core -> mcon [label=" HMAC"];
+  core -> exp;
+  core -> kv; br -> kv [style=dashed];
+  core -> sql;
+  ledg -> sql [label=" nur INSERT"];
+  ver -> sql [label=" nur lesen", style=dashed];
+  ledg -> worm [color="#2563EB"];
+  core -> worm [label=" PDF/A", color="#2563EB"];
+  imp -> dist [dir=both];
+  core -> fon [dir=both];
+  core -> psp [dir=both];
+  exp -> kmb [label=" BuErf + PDFs"];
+  mcon -> mail;
+}

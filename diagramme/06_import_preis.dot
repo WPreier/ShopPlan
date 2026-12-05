@@ -1,0 +1,18 @@
+digraph G {
+  graph [rankdir=TB, fontname="Fira Sans", fontsize=22, labelloc=t, label="Import, Preisfindung und Veröffentlichung\n ", nodesep=0.3, ranksep=0.45, pad=0.3];
+  node  [fontname="Fira Sans", fontsize=11, shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#A1A1AA", penwidth=1.2, margin="0.14,0.07"];
+  edge  [fontname="Fira Sans", fontsize=9.5, color="#52525B", arrowsize=0.7];
+  t  [label="systemd-Timer\nstündlich · täglich · wöchentlich", style="rounded,dashed"];
+  f  [label="ppc-feed-<händler>\nHTTPS · SFTP · REST · EDI\n(Rust-Binary)", color="#0F766E"];
+  s  [label="Staging\nPlausibilität · Zuordnung\n(KI schlägt nur vor)", color="#0F766E"];
+  q  [label="Quellenauswahl\n→ Gestehungspreis", color="#0F766E"];
+  k  [label="Kalkulation\nAufschlag · Mindestmarge · Rundung", color="#0F766E"];
+  r  [label="Schutzregel\n±5 %, Marge, Anomalie?", shape=diamond, style="filled", fillcolor="#FFFBEB", color="#D97706"];
+  v  [label="Vorschlag\nFreigabe in Admin-App", color="#D97706"];
+  p  [label="PREIS_VEROEFFENTLICHT\nins Journal", color="#0F766E", penwidth=2];
+  c  [label="Redis-Preiscache\ninvalidieren", color="#4F46E5"];
+  g  [label="ppc-sitegen\nbetroffene Seiten neu\n→ signierte Generation → seda", color="#DC2626"];
+  {rank=same; t; f; s;} {rank=same; q; k; r;} {rank=same; v; p;} {rank=same; c; g;}
+  t -> f -> s; s -> q; q -> k -> r; r -> p [label=" ok"]; r -> v [label=" auffällig"]; v -> p [label=" freigegeben"];
+  p -> c; p -> g;
+}

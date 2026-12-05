@@ -1,0 +1,132 @@
+# Rechtsgrundlagen für PPCShop
+
+Stand: 5. Dezember 2026. Diese Sammlung ordnet jede Rechtsquelle den Funktionen des Shops zu. Sie ersetzt keine Rechtsberatung. Vor dem Start werden AGB, Rücktrittsbelehrung, Datenschutzerklärung und die Pflichtangaben einmal von einer Fachperson (WKO-Rechtsservice oder Anwalt) geprüft.
+
+## Inhalt dieses Ordners
+
+| Datei | Inhalt |
+|---|---|
+| `README.md` | diese Übersicht mit allen Pflichten und ihrer Umsetzung |
+| `quellen.tsv` | maschinenlesbare Liste aller Quellen (CELEX bzw. RIS-Gesetzesnummer) |
+| `herunterladen.sh` / `herunterladen.ps1` | lädt alle Texte auf Deutsch von EUR-Lex und RIS, schreibt `texte/MANIFEST.tsv` mit SHA-256 |
+| `texte/` | die heruntergeladenen Originaltexte (nach dem ersten Lauf) |
+
+**Warum ein Skript statt fertiger Dateien:** Die Arbeitsumgebung, in der dieser Plan entstand, erreicht EUR-Lex und RIS nicht direkt. Das Skript läuft auf jedem Rechner mit Internetzugang. Es lädt die Texte in deutscher Sprache und hält mit Hash und Abrufdatum fest, welche Fassung der Planung zugrunde liegt. Bei Quellen mit Status „prüfen“ in `quellen.tsv` ist die RIS-Gesetzesnummer vor dem ersten Lauf zu kontrollieren.
+
+**Weiterverwendung:** EU-Rechtsakte von EUR-Lex dürfen weiterverwendet werden. Österreichische Gesetze und Verordnungen sind als amtliche Werke urheberrechtlich frei (§ 7 UrhG). Die Texte dürfen daher im öffentlichen Repository liegen.
+
+## Zeitleiste der Neuerungen, die den Shop betreffen
+
+| Datum | Neuerung | Wirkung auf PPCShop |
+|---|---|---|
+| 13.12.2024 | Produktsicherheitsverordnung (GPSR) anwendbar | Herstellerangaben, Produktkennung, Warnhinweise auf jeder Produktseite |
+| 28.12.2024 | Einheitliches Ladegerät für Kleingeräte (Smartphones, Tablets, Tastaturen, Mäuse, Headsets u. a.) | Piktogramm „mit/ohne Ladegerät“ und Ladeetikett |
+| 28.06.2025 | Barrierefreiheitsgesetz anwendbar | Ausnahme für Kleinstunternehmen bei Dienstleistungen; trotzdem barrierearm bauen |
+| 20.07.2025 | OS-Plattform abgeschaltet, Link-Pflicht entfallen | **kein** Link auf die OS-Plattform; AStG-Hinweise bleiben |
+| 28.04.2026 | Einheitliches Ladegerät auch für Laptops | Piktogramm, Etikett, Kaufoption ohne Netzteil |
+| 02.08.2026 | KI-Verordnung Art. 50 (Transparenz) anwendbar | Kunden müssen wissen, wenn sie mit einer KI sprechen |
+| 12.08.2026 | EU-Verpackungsverordnung (PPWR) anwendbar | Konformität der Versandverpackungen, kein Paketversand ins EU-Ausland |
+| 11.09.2026 | Meldepflichten des Cyber Resilience Act | eigene Software: aktiv ausgenutzte Schwachstellen binnen 24 Stunden melden |
+| 27.09.2026 | Neue Informationspflichten (EmpCo): Gewährleistungs-Hinweis, Haltbarkeitsgarantie-Label, Umweltaussagen | Pflichtblöcke auf Produktseite und in der Kasse |
+| 01.10.2026 | Widerrufsbutton (§ 13a FAGG) in Österreich verpflichtend; VGG-Änderungen in Kraft | Rücktrittsfunktion im Kundenkonto; Gewährleistung +1 Jahr nach Verbesserung |
+| 01.10.2026 | Paketsteuer 2 € je Paket | **nicht betroffen**, gilt erst ab 100 Mio. € Versandhandelsumsatz |
+| 09.12.2026 | Neues Produkthaftungsrecht (Software ist Produkt) | eigene Software-Abos; Händlerhaftung, wenn der Hersteller nicht genannt werden kann |
+| 11.12.2027 | Cyber Resilience Act voll anwendbar | eigene Software: Sicherheitsanforderungen, SBOM, Konformität; Händlerpflichten bei Hardware |
+| 2027 | Let's Encrypt: Merkle Tree Certificates produktiv | Umstieg auf post-quanten-sichere Zertifikate (sedat) |
+| 01.07.2030 | Strukturierte E-Rechnung für innergemeinschaftliche B2B-Umsätze (ViDA) | Rechnungen an EU-Firmen als EN 16931 (UBL), Meldung statt Zusammenfassender Meldung |
+
+## Pflichten und Umsetzung
+
+Die Spalte „Umsetzung“ verweist auf Kapitel in [`docs/`](../docs/).
+
+### Vertragsabschluss im Webshop
+
+| Pflicht | Grundlage | Umsetzung |
+|---|---|---|
+| Vorvertragliche Informationen (wesentliche Eigenschaften, Gesamtpreis brutto, Lieferkosten, Lieferzeit, Zahlungsarten, Rücktrittsrecht, Gewährleistung, Kontakt) | § 4 FAGG, Art 6 VRRL | Kasse zeigt alle Punkte vor dem Bestellbutton ([04](../docs/04-formulare-bridges.md)) |
+| Neue Informationen ab 27.9.2026: harmonisierter Hinweis zur gesetzlichen Gewährleistung, Label für gewerbliche Haltbarkeitsgarantie des Herstellers, Software-Aktualisierungen, Reparierbarkeit, soweit vom Hersteller verfügbar | RL (EU) 2024/825, DVO (EU) 2025/1960, FAGG/KSchG idF VerbRÄG 2026 | Pflichtblöcke im Produkt-Template; Felder im Katalog ([03](../docs/03-webseiten-seda.md), [07](../docs/07-import-preis.md)) |
+| Bestellbutton eindeutig beschriftet | § 8 Abs 2 FAGG | „Zahlungspflichtig bestellen“ |
+| Eingabefehler vor Absenden korrigierbar, Zugang bestätigen | §§ 9–11 ECG | Zusammenfassung mit „Ändern“, sofortige Eingangsbestätigung |
+| Bestätigung auf dauerhaftem Datenträger | § 7 Abs 3 FAGG | PDF/A mit AGB, Belehrung, Formular über M-Con; .eml-Hash im Journal ([11](../docs/11-support-nachverfolgung.md)) |
+| Rücktritt 14 Tage, Muster-Belehrung und Muster-Formular | §§ 11–13 FAGG, Anhang I | Rechtstexte, Konto, Rückgabeprozess ([10](../docs/10-rueckgaben-guthaben.md)) |
+| Widerrufsbutton (Online-Rücktrittsfunktion) ab 1.10.2026 | § 13a FAGG idF VerbRÄG 2026, RL (EU) 2023/2673 | `POST /api/konto/widerruf`, sofortige Eingangsbestätigung mit Zeitpunkt |
+| Rückzahlung binnen 14 Tagen, gleiches Zahlungsmittel | § 14 FAGG | Erstattung über Stripe/Mollie bzw. Überweisung; Guthaben nur auf ausdrückliche Wahl |
+| Ausnahmen vom Rücktritt, z. B. nach Kundenspezifikation angefertigte Waren | § 18 Abs 1 Z 3 FAGG | **prüfen:** individuell konfigurierte Server; nur mit Hinweis vor Bestellung |
+| Impressum, Offenlegung, Geschäftsangaben | § 5 ECG, § 25 MedienG, § 14 UGB, § 63 GewO | statische Seite aus CurdCMS |
+| Hinweis auf Schlichtungsstelle (Internet Ombudsstelle) und Teilnahmebereitschaft | AStG | Impressum/AGB; **kein** Link auf die OS-Plattform |
+
+### Preise, Werbung, Zahlung
+
+| Pflicht | Grundlage | Umsetzung |
+|---|---|---|
+| Bruttopreise in Österreich | PrAG, Preisangaben-RL | Seitengenerator zeigt brutto; netto nur für EU-Firmen mit UID Stufe 2 in der Kasse |
+| Preisermäßigung nur mit niedrigstem Preis der letzten 30 Tage | § 9a PrAG | aus Journal (PREIS_VEROEFFENTLICHT) berechnet |
+| Keine Aufschläge für Zahlungsarten | § 56 Abs 3 ZaDiG 2018 | nur Rabatte je Zahlart ([08](../docs/08-zahlung.md)) |
+| Keine allgemeinen Umweltaussagen ohne Nachweis ab 27.9.2026 | UWG idF EmpCo-Umsetzung | Textvorgaben, KI-Texte werden darauf geprüft |
+| Geoblocking-Verbot | VO (EU) 2018/302 | keine Länderblockade, gleiche Bedingungen, Lieferung nur im Liefergebiet bzw. Abholung |
+| Echtzeitüberweisung, Empfängerüberprüfung | VO (EU) 2024/886 | EPC-QR-Code auf Rechnungen und in der Kasse ([08](../docs/08-zahlung.md)) |
+
+### Produktangaben je Artikel
+
+| Pflicht | Grundlage | Umsetzung |
+|---|---|---|
+| Hersteller (Name, Marke, Post- und E-Mail-Adresse), ggf. verantwortliche Person in der EU, Produktkennung (Typ, Charge oder Seriennummer), Abbildung, Warnhinweise in Deutsch | Art 19 GPSR | Pflichtfelder im Katalog, Seite wird ohne diese Felder nicht veröffentlicht |
+| Energieetikett und Produktdatenblatt bei Monitoren, Effizienzklasse in jeder Werbung | VO (EU) 2017/1369, Del. VO (EU) 2019/2013 | Etikett-Grafik und Datenblatt aus EPREL bzw. vom Lieferanten |
+| Ladegerät-Piktogramm, Ladeetikett (Leistungsbereich, USB PD), Kaufoption ohne Netzteil | RL (EU) 2022/2380 (Funkanlagen-RL Art 3a, 10, 12) | Varianten „mit/ohne Netzteil“, Grafiken im Template |
+| Batterie-Hinweise, Rücknahme | VO (EU) 2023/1542, Batterienverordnung | Textbaustein und Rücknahme in der Zustell-App |
+| Aktualisierungspflicht bei Waren mit digitalen Elementen und digitalen Leistungen (auch B2B) | § 7 VGG | Update-Zeitraum je Produkt erfassen; bei eigener Software Update-Politik veröffentlichen |
+
+### Gewährleistung, Haftung, Rücknahme
+
+| Pflicht | Grundlage | Umsetzung |
+|---|---|---|
+| Gewährleistung 2 Jahre, Beweislastumkehr, ab 1.10.2026 +1 Jahr nach Verbesserung | VGG §§ 10–13 | Fristen je Einheit aus dem Journal; Hinweise in AGB und Rechnung |
+| Produkthaftung; Händler haftet, wenn er Hersteller oder Lieferanten nicht nennt | PHG, ab 9.12.2026 PHG 2026 (RL 2024/2853) | Journal speichert Lieferant und Charge je Einheit, Auskunft jederzeit möglich |
+| Rücknahme von Elektroaltgeräten und Altbatterien im Fernabsatz, Information im Shop | EAG-VO § 5, Batterienverordnung | Hinweis im Warenkorb, Rücknahme bei Zustellung; Teilnahme an der ARGE Versandhandel prüfen |
+| Verpackungen lizenzieren, PPWR-Konformität | Verpackungsverordnung 2014, VO (EU) 2025/40 | Lizenzierung der Versandverpackungen, Packstück-Erfassung, keine Pakete ins EU-Ausland |
+
+### Steuer, Belege, Aufbewahrung
+
+| Pflicht | Grundlage | Umsetzung |
+|---|---|---|
+| Rechnungsmerkmale, fortlaufende Nummer | § 11 UStG | ppc-core, Nummer in derselben Transaktion wie das Journal-Ereignis |
+| Unveränderbare, zeitfolgerichtige Aufzeichnungen | § 131 BAO, § 190 UGB | Journal ([06](../docs/06-journal.md)) |
+| Aufbewahrung 7 Jahre, Scans zulässig | § 132 BAO, § 212 UGB | WORM-Archiv |
+| Innergemeinschaftliche Lieferung | Art 6, 7 Binnenmarktregelung UStG, Art 28 UStG (UID) | UID Stufe 2, Zustellnachweis, Rechnungsvermerk, ZM |
+| Strukturierte E-Rechnung für ig B2B ab 1.7.2030 | RL (EU) 2025/516 | Rechnungsmodell schon jetzt EN-16931-fähig ([12](../docs/12-buchfuehrung-bmd.md)) |
+| Paketsteuer | Paketsteuergesetz | nicht anwendbar (Schwelle 100 Mio. €) |
+
+### Daten, Sicherheit, KI
+
+| Pflicht | Grundlage | Umsetzung |
+|---|---|---|
+| Datenschutz, Auskunft, Löschung, AV-Verträge | DSGVO, DSG | Pseudonym im Journal, Lösch-Workflow, Verträge mit Hosting, Stripe, Mollie, Archiv |
+| Cookies nur mit Einwilligung, außer technisch notwendig | § 165 Abs 3 TKG 2021 | nur Sitzungscookie, kein Banner nötig |
+| Meldung aktiv ausgenutzter Schwachstellen in eigener Software (24 h / 72 h / Abschluss) seit 11.9.2026; volle Pflichten ab 11.12.2027 | VO (EU) 2024/2847 (CRA) | Prozess in [14](../docs/14-sicherheit-pqc.md); SBOM, signierte Releases |
+| Hinweis bei Interaktion mit KI | Art 50 KI-VO | Support-Assistent kennzeichnet sich ([11](../docs/11-support-nachverfolgung.md)) |
+| Barrierefreiheit | BaFG | Kleinstunternehmen-Ausnahme bei Dienstleistungen; WCAG-orientierte Templates |
+| Optional: qualifizierter Zeitstempel für Tagessiegel | eIDAS | Zusatzschutz für das Journal ([06](../docs/06-journal.md)) |
+
+### Lieferung
+
+| Pflicht | Grundlage | Umsetzung |
+|---|---|---|
+| Eigene Zustellung als Werkverkehr | GütbefG | Bestätigung durch WKO (offener Punkt) |
+| Keine Belieferung von EU-Firmen per Abholung, Pakete nur in AT | Unternehmensentscheidung, PPWR, UStG | Regeln in der Kasse ([09](../docs/09-lieferung.md)) |
+
+## Wie diese Fassung entstanden ist
+
+Ausgewertet wurden Einzelbestimmungen aus RIS (VGG § 7 und § 10, ZaDiG 2018, EAG-VO, Verpackungsverordnung, BaFG, PrAG, AStG) und die Erläuterungen von BMF, USP, Parlament, WKO und Fachkanzleien. Behandelt sind:
+- VerbRÄG 2026 mit Widerrufsbutton und EmpCo-Informationspflichten
+- GPSR Art 19
+- einheitliches Ladegerät
+- Aufhebung der ODR-Verordnung
+- PPWR
+- CRA-Meldepflichten
+- KI-VO Art 50 mit KI-Omnibus
+- PHG 2026
+- Paketsteuer
+- ViDA
+- Energieetikett für Displays
+
+Die vollständigen Originaltexte waren aus der Arbeitsumgebung nicht abrufbar. **Der Abgleich jeder Zeile oben mit den heruntergeladenen Originaltexten ist Aufgabe in Phase P0** (siehe [Umsetzungsplan](../docs/17-umsetzungsplan.md)). Bei jeder Planänderung wird diese Tabelle mitgeführt.

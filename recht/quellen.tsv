@@ -1,0 +1,59 @@
+# Rechtsquellen für PPCShop. Spalten: Kürzel<TAB>Typ<TAB>Kennung<TAB>Titel<TAB>Status
+# Typ: EU = EUR-Lex (Kennung = CELEX), AT = RIS Bundesrecht konsolidiert (Kennung = Gesetzesnummer)
+# Status: geprüft = Kennung gegen die Quelle geprüft, prüfen = Kennung vor Verwendung kontrollieren
+EU-VRRL	EU	32011L0083	Verbraucherrechte-Richtlinie 2011/83/EU	geprüft
+EU-WIDERRUFSBUTTON	EU	32023L2673	Richtlinie (EU) 2023/2673 (Widerrufsfunktion, Art 11a VRRL)	geprüft
+EU-EMPCO	EU	32024L0825	Richtlinie (EU) 2024/825 Stärkung der Verbraucher für den ökologischen Wandel	geprüft
+EU-EMPCO-LABEL	EU	32025R1960	Durchführungsverordnung (EU) 2025/1960 harmonisierte Mitteilung und Kennzeichnung	geprüft
+EU-WARENKAUF	EU	32019L0771	Warenkauf-Richtlinie (EU) 2019/771	geprüft
+EU-DIGITAL	EU	32019L0770	Richtlinie (EU) 2019/770 digitale Inhalte und Dienstleistungen	geprüft
+EU-ECRL	EU	32000L0031	E-Commerce-Richtlinie 2000/31/EG	geprüft
+EU-UGP	EU	32005L0029	Richtlinie über unlautere Geschäftspraktiken 2005/29/EG	geprüft
+EU-PREISANGABE	EU	31998L0006	Preisangaben-Richtlinie 98/6/EG	geprüft
+EU-OMNIBUS	EU	32019L2161	Modernisierungs-Richtlinie (EU) 2019/2161	geprüft
+EU-GEOBLOCKING	EU	32018R0302	Geoblocking-Verordnung (EU) 2018/302	geprüft
+EU-ODR-AUFHEBUNG	EU	32024R3228	Verordnung (EU) 2024/3228 Aufhebung der ODR-Verordnung	geprüft
+EU-ADR	EU	32013L0011	Richtlinie 2013/11/EU alternative Streitbeilegung	geprüft
+EU-DSGVO	EU	32016R0679	Datenschutz-Grundverordnung (EU) 2016/679	geprüft
+EU-EPRIVACY	EU	32002L0058	Datenschutzrichtlinie für elektronische Kommunikation 2002/58/EG	geprüft
+EU-PSD2	EU	32015L2366	Zahlungsdienste-Richtlinie (EU) 2015/2366	geprüft
+EU-INSTANT	EU	32024R0886	Verordnung (EU) 2024/886 Echtzeitüberweisungen	geprüft
+EU-MWST	EU	32006L0112	Mehrwertsteuer-Systemrichtlinie 2006/112/EG	geprüft
+EU-VIDA	EU	32025L0516	Richtlinie (EU) 2025/516 Mehrwertsteuer im digitalen Zeitalter	geprüft
+EU-GPSR	EU	32023R0988	Produktsicherheitsverordnung (EU) 2023/988	geprüft
+EU-PPWR	EU	32025R0040	Verpackungsverordnung (EU) 2025/40	geprüft
+EU-BATTERIEN	EU	32023R1542	Batterieverordnung (EU) 2023/1542	geprüft
+EU-WEEE	EU	32012L0019	Elektroaltgeräte-Richtlinie 2012/19/EU	geprüft
+EU-ENERGIELABEL	EU	32017R1369	Rahmenverordnung Energieverbrauchskennzeichnung (EU) 2017/1369	geprüft
+EU-LABEL-DISPLAYS	EU	32019R2013	Delegierte Verordnung (EU) 2019/2013 elektronische Displays	geprüft
+EU-FUNKANLAGEN	EU	32014L0053	Funkanlagen-Richtlinie 2014/53/EU	geprüft
+EU-LADEGERAET	EU	32022L2380	Richtlinie (EU) 2022/2380 einheitliches Ladegerät	geprüft
+EU-REPARATUR	EU	32024L1799	Richtlinie (EU) 2024/1799 Recht auf Reparatur	geprüft
+EU-PRODUKTHAFTUNG	EU	32024L2853	Produkthaftungs-Richtlinie (EU) 2024/2853	geprüft
+EU-CRA	EU	32024R2847	Cyberresilienz-Verordnung (EU) 2024/2847	geprüft
+EU-KI	EU	32024R1689	KI-Verordnung (EU) 2024/1689	geprüft
+EU-KI-OMNIBUS	EU	32026R1744	Verordnung (EU) 2026/1744 KI-Omnibus	prüfen
+EU-BARRIEREFREIHEIT	EU	32019L0882	Barrierefreiheits-Richtlinie (EU) 2019/882	geprüft
+EU-EIDAS	EU	32014R0910	eIDAS-Verordnung (EU) Nr. 910/2014	geprüft
+AT-FAGG	AT	20008847	Fern- und Auswärtsgeschäfte-Gesetz	geprüft
+AT-KSCHG	AT	10002462	Konsumentenschutzgesetz	prüfen
+AT-VGG	AT	20011654	Verbrauchergewährleistungsgesetz	geprüft
+AT-ABGB	AT	10001622	Allgemeines bürgerliches Gesetzbuch	prüfen
+AT-ECG	AT	20001703	E-Commerce-Gesetz	prüfen
+AT-PRAG	AT	10007216	Preisauszeichnungsgesetz	geprüft
+AT-UWG	AT	10002665	Bundesgesetz gegen den unlauteren Wettbewerb	prüfen
+AT-ASTG	AT	20009242	Alternative-Streitbeilegung-Gesetz	geprüft
+AT-ZADIG	AT	20010182	Zahlungsdienstegesetz 2018	geprüft
+AT-USTG	AT	10004873	Umsatzsteuergesetz 1994	prüfen
+AT-BAO	AT	10003940	Bundesabgabenordnung	prüfen
+AT-UGB	AT	10001702	Unternehmensgesetzbuch	prüfen
+AT-DSG	AT	10001597	Datenschutzgesetz	prüfen
+AT-TKG	AT	20011678	Telekommunikationsgesetz 2021	prüfen
+AT-MEDIENG	AT	10000719	Mediengesetz	prüfen
+AT-GEWO	AT	10007517	Gewerbeordnung 1994	prüfen
+AT-PHG	AT	10002864	Produkthaftungsgesetz	prüfen
+AT-BAFG	AT	20012316	Barrierefreiheitsgesetz	geprüft
+AT-EAGVO	AT	20004052	Elektroaltgeräteverordnung	geprüft
+AT-VERPACKVO	AT	20008902	Verpackungsverordnung 2014	geprüft
+AT-AWG	AT	20002086	Abfallwirtschaftsgesetz 2002	prüfen
+AT-BATTVO	AT	20005149	Batterienverordnung	prüfen

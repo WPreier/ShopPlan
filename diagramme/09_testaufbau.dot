@@ -1,0 +1,32 @@
+digraph G {
+  graph [rankdir=TB, fontname="Fira Sans", fontsize=22, labelloc=t, label="Testaufbau: jede Funktion, API und jedes MCP-Werkzeug\n ", nodesep=0.3, ranksep=0.5, pad=0.3, newrank=true];
+  node  [fontname="Fira Sans", fontsize=11, shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#A1A1AA", penwidth=1.2, margin="0.14,0.07"];
+  edge  [fontname="Fira Sans", fontsize=9.5, color="#52525B", arrowsize=0.7];
+  subgraph cluster_ci { label="CI je Commit"; style="rounded,filled"; fillcolor="#F4F4F5"; color="#71717A"; fontsize=13;
+    u [label="Einheit + Eigenschaften\ncargo test · proptest · xUnit"];
+    f [label="Fuzzing (nächtlich)\ncargo-fuzz: HTTP, BuErf, camt,\nEDIFACT, Feeds, Manifest"];
+    m [label="Modul\ntestcontainers: PostgreSQL,\nRedis, Mailpit"];
+    v [label="Vertrag\nOpenAPI + MCP: gültig/ungültig"];
+  }
+  subgraph cluster_stg { label="Staging (nach jeder Auslieferung)"; style="rounded,filled"; fillcolor="#ECFDF5"; color="#0F766E"; fontsize=13;
+    tc [label="ppc-testclient\nSzenarienkatalog (TOML)", color="#0F766E", penwidth=2];
+    pw [label="Playwright · FlaUI · axe-core\nShop, Zustell-PWA, Admin-App", color="#0F766E"];
+    ld [label="Last: goose\nseda-Budget, Kasse", color="#0F766E"];
+    shop [label="PPCShop Staging\nTestuhr aktiv", color="#0F766E"];
+    dbl [label="Testdoppel\nStripe/Mollie Testmodus · Mailpit · camt-Generator\nFeed-Simulator · UID-Stub · Paket-Stub · Brücke Prüfmodus", color="#4F46E5"];
+    ver [label="ppc-verify\nnach jedem Lauf", color="#0F766E"];
+  }
+  subgraph cluster_ki { label="KI-Prüfung (wöchentlich, vor Starts)"; style="rounded,filled"; fillcolor="#FFFBEB"; color="#D97706"; fontsize=13;
+    ag [label="KI-Agent\nki-pruefprompt.md", color="#D97706", penwidth=2];
+    mcp [label="ppc-test-mcp\nKunde · Zahlung · Postfach · Uhr\nZustellung · Admin · Journal · BuErf", color="#D97706"];
+    br [label="Browser über MCP", color="#D97706"];
+    ber [label="Bericht\nSzenarien · Befunde · Lücken", color="#D97706"];
+  }
+  sp [label="Eigene Sicherheitsprüfung durch PPC", fillcolor="#FEF2F2", color="#DC2626"];
+  {rank=same; u; f; m; v;}
+  {rank=same; tc; pw; ld;}
+  u -> tc [style=invis]; v -> tc [label=" grün → Auslieferung"];
+  tc -> shop; pw -> shop; ld -> shop; shop -> dbl [dir=both]; shop -> ver;
+  ag -> mcp -> shop; ag -> br -> shop; ag -> ber;
+  ber -> sp [style=dashed]; f -> sp [style=dashed];
+}

@@ -1,0 +1,24 @@
+digraph G {
+  graph [rankdir=LR, fontname="Fira Sans", fontsize=22, labelloc=t, label="PostgreSQL: Schemas und Rollen\n ", nodesep=0.25, ranksep=0.9, pad=0.3];
+  node  [fontname="Fira Sans", fontsize=10.5, shape=record, style="rounded,filled", fillcolor="#FFFFFF", color="#4F46E5", penwidth=1.2];
+  edge  [fontname="Fira Sans", fontsize=9.5, color="#52525B", arrowsize=0.7];
+  katalog [label="{katalog|produkt · merkmal · kategorie · pflichtangaben\l medium · produkt_quelle\l}"];
+  einkauf [label="{einkauf|lieferant · feed · feed_lauf\l angebot_staging · angebot\l lieferantenbestellung\l}"];
+  preis   [label="{preis|regel · kundenkondition\l zahlart_rabatt · vorschlag\l preis_aktuell (abgeleitet)\l}"];
+  kunde   [label="{kunde|kunde (Personendaten) · konto\l mfa_totp · passkey · adresse\l uid_pruefung · einwilligung\l}"];
+  auftrag [label="{auftrag|auftrag · position · angebot · zahlung\l rueckgabe · tour · packstueck · sendung\l}"];
+  support [label="{support|ticket · nachricht\l zuordnung (Kunde, Vorgang, Einheit)\l}"];
+  beleg   [label="{beleg|dokument (Hash, Archivschlüssel)\l nummernkreis\l}"];
+  journal [label="{journal  (nur INSERT, Trigger, Hash-Kette)|ereignis · siegel · export\l admin_aktion\l}", color="#0F766E", penwidth=2.2, fillcolor="#ECFDF5"];
+  sicht   [label="{sicht|bestand · offene_posten\l guthaben · ertrag_je_einheit\l (jederzeit neu aufbaubar)\l}", style="rounded,dashed"];
+  node [shape=box, style="rounded,filled", fillcolor="#FFFBEB", color="#D97706"];
+  l_core [label="Rolle ppc_core\nlesen/schreiben Stammdaten\nnur LESEN auf journal"];
+  l_led  [label="Rolle ppc_ledger\nnur INSERT + SELECT\nauf journal"];
+  l_ver  [label="Rolle ppc_verify\nnur SELECT überall"];
+  l_mig  [label="Rolle ppc_migrate (Eigentümer)\nNOLOGIN im Alltag\nDDL nur in Migration"];
+  l_core -> katalog; l_core -> einkauf; l_core -> preis; l_core -> kunde; l_core -> auftrag; l_core -> support; l_core -> beleg; l_core -> sicht;
+  l_led -> journal [color="#0F766E", penwidth=2];
+  l_ver -> journal [style=dashed]; l_ver -> beleg [style=dashed];
+  l_mig -> katalog [style=dotted];
+  journal -> sicht [label=" abgeleitet", style=dashed];
+}
