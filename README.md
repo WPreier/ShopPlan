@@ -38,11 +38,11 @@ Planung, Spezifikation und Dokumentation von **PPCShop**, dem selbst gebauten We
 ## Rechtstexte herunterladen
 
 ```bash
-./recht/herunterladen.sh                 # Linux
-pwsh -File .\recht\herunterladen.ps1     # Windows
+./recht/herunterladen.sh                                          # Linux
+powershell -ExecutionPolicy Bypass -File .\recht\herunterladen.ps1   # Windows (5.1 oder pwsh 7)
 ```
 
-Die Texte landen in `recht/texte/`. Hash und Abrufdatum stehen in `MANIFEST.tsv`.
+Die Texte landen in `recht/texte/`. Hash und Abrufdatum stehen in `MANIFEST.tsv`. Ein zweiter Lauf überspringt vorhandene Dateien; `--erneut` bzw. `-Erneut` lädt alles neu.
 
 ## Verwandte Projekte
 
