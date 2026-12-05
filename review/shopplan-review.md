@@ -3,11 +3,11 @@
 | | |
 |---|---|
 | **Dokument** | Review des Shopplans (Repository `ShopPlan`) |
-| **Version** | **0.0.1** |
+| **Version** | **0.0.2** |
 | **Stand** | 5. Dezember 2026 |
 | **Geprüfte Plan-Fassung** | 0.4.1 vom 5.12.2026 (Commit `5d70054`) |
 | **Erstellt von** | Claude (Opus 5.5) im Auftrag von Wolfgang Preier |
-| **Status** | Entwurf zur Besprechung |
+| **Status** | Entscheidungen eingetragen; Plan 0.5.0 als Entwurf zur gemeinsamen Durchsicht |
 
 ## Änderungsprotokoll
 
@@ -16,6 +16,7 @@ Versionsschema: `Major.Minor.Patch`. Jede Änderung erhöht die Patchnummer um e
 | Version | Datum | Wer | Was |
 |---|---|---|---|
 | 0.0.1 | 05.12.2026 | Claude (Opus 5.5), beauftragt von Wolfgang Preier | Erstfassung: Prüfung der Vollständigkeit, offene Architekturentscheidungen, technische Risiken, Einbindung von sedat, seda, M-Con, CurdCMS und tannbru, weitere Ideen, Vorschlag für nächste Schritte |
+| 0.0.2 | 05.12.2026 | Claude (Opus 5.5), beauftragt von Wolfgang Preier (Freigabe im Projekt-Thread, Auswahl „Plan 0.5.0 + Review 0.0.2“) | Neuer Abschnitt 10: Entscheidungen von Wolfgang Preier zu E-01 bis E-14 und weiteren Vorgaben (Stand 18:23 und 22:11 Uhr), Antworten zu den Informationslücken, Verweis auf die Umsetzung in Plan 0.5.0. Inhalt der Abschnitte 1 bis 9 unverändert (Stand 0.0.1). |
 
 ---
 
@@ -486,6 +487,48 @@ Für die Modulwochen schlage ich drei Änderungen vor:
 | 5. Vorlaufpunkte V-01 bis V-12 starten | Wolfgang Preier | Termine mit KMB, WKO, Bank, Anbietern |
 
 ---
+
+## 10. Entscheidungen und Umsetzung in Plan 0.5.0 (ab Version 0.0.2)
+
+Die Abschnitte 1 bis 9 zeigen den Stand der Prüfung vom 5.12.2026 und bleiben unverändert. Hier steht, was Wolfgang Preier am 5.12.2026 entschieden hat und wo es in Plan 0.5.0 umgesetzt ist.
+
+### 10.1 Architekturentscheidungen
+
+| Nr. | Entscheidung | Umsetzung in 0.5.0 |
+|---|---|---|
+| E-01 | A: Journal über Postausgang; ppc-core schreibt den Antrag, ppc-ledger übernimmt und quittiert synchron | [06](../docs/06-journal.md), [04](../docs/04-dienste-api-mcp.md) |
+| E-02 | B: ein Programm `ppc-edge` mit Modulen; `ppc-payhook` und `ppc-mcp` getrennt | [02](../docs/02-architektur.md), [04](../docs/04-dienste-api-mcp.md) |
+| E-03 | A: Layout-Vertrag, askama im Shop; spätere gemeinsame Template-Sprache muss in Rust und .NET laufen (Liquid) | [03](../docs/03-webseiten-seda.md) |
+| E-04 | Admin vorerst WPF, strikt über Admin-API und Admin-MCP; spätere Zusammenführung mit CurdCMS möglich | [13](../docs/13-administration.md) |
+| VPN | WireGuard abgelehnt (nur elliptische Kurven). Kein VPN nötig; wenn doch, OpenVPN mit OpenSSL 3.5 und X25519MLKEM768 | [14](../docs/14-sicherheit-pqc.md), O-42 |
+| E-05 | B: eigener Signierdienst auf getrennter VM; Zweck erklärt (Schlüssel getrennt vom Shop, damit ein Einbruch in den Shop keine gültigen Siegel erzeugen kann) | [06](../docs/06-journal.md) |
+| E-06 | B: Passkey im Endgerät (iPhone, Android) statt Client-Zertifikat; Zustell-PWA mitgeplant | [09](../docs/09-lieferung.md) |
+| E-07 | MCP zum Start nur anonym | [04](../docs/04-dienste-api-mcp.md) |
+| E-08 | PDF/A; E-Rechnung ab Start nach österreichischen Formaten (ebInterface, Peppol), Vorlagen-Engine für ansprechende Rechnungen (Typst) | [12](../docs/12-buchfuehrung-bmd.md) |
+| E-09 | A: Suche und Filter serverseitig; wird später erweitert | [04](../docs/04-dienste-api-mcp.md) |
+| E-10 | Abos selbst abrechnen | [19](../docs/19-abos-hosting.md) |
+| E-11 | Tickets in KMBHelp; im Shop und im MCP nur Stub-Schnittstelle | [11](../docs/11-support-nachverfolgung.md) |
+| E-12 | Rechenzentrum ist Sache von PPC (Proxmox-Cluster mit Ceph, Starlink-Backup, dreifache Sicherung); im Plan als funktionierend angenommen | [16](../docs/16-betrieb.md) |
+| E-13 | seda 0.3 vorerst ohne Laden bei Bedarf | [03](../docs/03-webseiten-seda.md) |
+| E-14 | Monorepo-Workspace | [17](../docs/17-umsetzungsplan.md) |
+
+### 10.2 Weitere Vorgaben
+
+- Keine eigene PKI: nur Passkeys bei Personen, Let's-Encrypt-Zertifikate, private Geheimnisse.
+- MCP und APIs laufen nicht über sedat, sondern als eigene Dienste; der Unterbau ist ein lokaler Klon von sedat-Teilen (`sedat-kern`).
+- Zustell-PWA nur online, keine lokalen Daten; Übergabe per QR-Code mit Unterschrift des Empfängers oder Abstellen mit Foto.
+- CurdCMS und andere Projekte werden nicht eingebunden (Ausnahme KMBHelp für Tickets).
+- Kundenkonto mit allen Aktivitäten, Käufen, Belegen, Tickets und Geräten mit Seriennummern, mindestens 7 Jahre ([20](../docs/20-kundenkonto.md)).
+- Preisvergleich-Feeds und Crawler für Marktpreise ([21](../docs/21-marketing.md), [07](../docs/07-import-preis.md)); Pakete aus Produkten mit automatischer Auspreisung; Kompatibilitätsprüfung.
+- Öffentliche Siegel; der ganze Shop samt Doku wird Open Source.
+- Newsletter und Alarme mit Double-Opt-in, jederzeit ohne Rückfrage abbestellbar; Statistik aus Logs, keine Cookies außer unbedingt nötig ([22](../docs/22-datenschutz.md)).
+- Rabatte je Zahlart, Artikel, Gruppe und Kunde überall sichtbar; Lieferprognose bei Produkt und Warenkorb.
+- Datenlöschung und Entsorgung: Geräte kostenlos, PCs nach Aufwand.
+- Bestellschnittstelle für Firmen später über einen signierten MCP (O-31).
+
+### 10.3 Antworten zu den Informationslücken
+
+Mengengerüst, Unternehmensdaten, Kundenmix (90 % Firmen), Banken (EBICS, Start mit der Sparkasse), Abos und Hosting, Zahlarten mit Sperre bei Nichtzahlung und EU-OSS sind in [01](../docs/01-anforderungen.md), [08](../docs/08-zahlung.md) und [19](../docs/19-abos-hosting.md) eingearbeitet. Die Lücken L-01 bis L-18 sind in den Kapiteln 07 bis 24 geplant. Offen ist noch, ob „bis 100.000 Umsatz“ je Tag oder je Jahr gilt (O-27).
 
 ## Anhang A: Zuordnung der Befunde zu den Plan-Kapiteln
 

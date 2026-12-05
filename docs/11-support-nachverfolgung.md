@@ -1,74 +1,69 @@
 # 11 Support, Mails und Nachverfolgung
 
-## Tickets
+## Tickets über KMBHelp
 
-Jede Kundenanfrage wird ein Ticket, egal über welchen Weg sie kommt:
+Tickets werden in **KMBHelp** bearbeitet. Der Shop führt keine eigene Ticketverwaltung. Er kennt nur die Verknüpfung zwischen Ticket und Kunde, Bestellung, Vertrag oder Gerät (Schema `ticket`).
 
-| Eingang | Umsetzung |
+| Eingang | Weg |
 |---|---|
-| Kontaktformular | ppc-contact (bestehend) übergibt an M-Con; M-Con meldet über seine signierte Webhook-Outbox an ppc-support |
-| Konto | „Frage zu dieser Bestellung“, Rückgabe, Reklamation; das Ticket ist automatisch mit dem Vorgang verknüpft |
-| Mail | eigenes Support-Postfach; ein kleines Rust-Modul holt Mails über IMAP und ordnet Antworten über die Ticket-ID im Betreff und im Header zu |
-| MCP | `ticket_anlegen` für angemeldete Kunden |
-| Telefon | PPC legt das Ticket in der Admin-App an |
+| Kontaktformular | tannbru → M-Con → Postfach, das KMBHelp verarbeitet |
+| Kundenkonto | „Frage zu dieser Bestellung / diesem Gerät“: ppc-core übergibt an KMBHelp mit Kundennummer, Bestellung, Seriennummer |
+| Mail, Telefon | direkt in KMBHelp |
+| MCP | Werkzeug `ticket_uebergeben` (Stub, siehe unten) |
 
-| Eigenschaft | Umsetzung |
-|---|---|
-| Status | neu, in Arbeit, wartet auf Kunde, wartet auf Lieferant, gelöst, geschlossen |
-| Zuordnung | Kunde, Bestellung, Einheit (Seriennummer), Rückgabe |
-| Fristen | Reaktionsziel je Kategorie; Erinnerung in der Admin-App |
-| Benachrichtigung | Mail bei jeder Statusänderung und Antwort, Verlauf im Konto |
-| Anhänge | Fotos und PDFs, Virenprüfung, nur in der App-Zone gespeichert |
-| Rechtliches | Rücktrittserklärungen und Gewährleistungsfälle in Tickets werden erkannt und zusätzlich als Journal-Ereignis erfasst (Fristen) |
+### Schnittstelle zu KMBHelp (Stub, offen)
 
-**Eigenes IT-Helpdesk-Produkt:** PPC verkauft selbst eine IT-Helpdesk-Software. Hat sie eine API, kann ppc-support Tickets dorthin spiegeln, statt eine zweite Ticketverwaltung zu führen (O-24). Der Shop braucht nur die Verknüpfung zu Bestellung und Kunde.
+Die Schnittstelle ist bewusst offen gelassen (O-24). Der Shop bringt einen Adapter mit festem Vertrag mit, der vorerst nur protokolliert und eine Mail an das Support-Postfach schickt:
 
-## KI-Assistent im Support (optional)
+| Funktion | Eingabe | Ausgabe |
+|---|---|---|
+| `ticket_anlegen` | Kundennummer, Betreff, Text, Bezug (Bestellung, Vertrag, Seriennummer), Anhänge | Ticket-ID oder „angenommen per Mail“ |
+| `ticket_status` | Ticket-ID | Status, letzte Änderung |
+| `tickets_des_kunden` | Kundennummer | Liste mit ID, Betreff, Status, Link |
 
-Ein lokaler Assistent darf Antworten auf häufige Fragen vorschlagen:
-- Lieferzeit
-- Rückgabe
-- Kompatibilität
-- Status einer Bestellung
+Im öffentlichen MCP gibt es `ticket_uebergeben` als Stub: ohne Anmeldung keine Personendaten; das Werkzeug antwortet mit dem Kontaktweg und einem Link zum Kontaktformular. Sobald KMBHelp eine API hat, wird nur der Adapter getauscht.
 
-Dafür gilt:
-1. Er kennzeichnet sich deutlich als KI, bevor der Kunde mit ihm schreibt (Art 50 KI-Verordnung, seit 2.8.2026).
-2. Auf Wunsch und bei Rechtsfragen übergibt er an einen Menschen.
-3. Er sagt nichts zu Preisen, Rabatten, Rechtsauskünften oder Kulanz, was nicht aus den Daten stammt.
-4. Gespräche werden als Ticket gespeichert.
+**Rechtliches:** Rücktrittserklärungen und Gewährleistungsfälle, die über KMBHelp eingehen, müssen im Shop erfasst werden (Fristen, Journal). Das geschieht zum Start manuell in der Admin-App, später über die Schnittstelle.
+
+## KI-Assistent im Support (optional, später)
+
+Ein lokaler Assistent darf Antworten vorschlagen (Lieferzeit, Rückgabe, Kompatibilität). Er kennzeichnet sich als KI (Art 50 KI-VO), übergibt auf Wunsch an einen Menschen und sagt nichts zu Preisen, Rabatten, Recht oder Kulanz, was nicht aus den Daten stammt.
 
 ## Mails
 
-Alle Mails gehen über M-Con. M-Con bestätigt erst, wenn Nachricht und .eml im Archiv sind. Für den Shop bekommt M-Con zwei Erweiterungen:
-- Vorlagen für Transaktionsmails
-- PDF-Anhänge über die HMAC-API
+Alle Mails gehen über M-Con. **Texte und Anhänge erzeugt ppc-core** (askama für den Text, ppc-docgen für PDFs) und übergibt sie fertig über die HMAC-API. M-Con bleibt unverändert; Anhänge kann es bereits.
 
 | Mail | Auslöser | Anhang |
 |---|---|---|
 | Konto bestätigen | Registrierung | – |
+| Opt-in bestätigen | Newsletter, Alarm | – |
 | Bestellbestätigung | Bestellung | Bestellung (PDF/A), AGB, Rücktrittsbelehrung, Muster-Formular |
+| Vertragsbestätigung | Abo, Hosting | Vertrag, Leistungsbeschreibung, AGB, ggf. AV-Vertrag |
 | Zahlung eingegangen | ZAHLUNG_EINGEGANGEN | – |
-| Rechnung | RECHNUNG_ERSTELLT | Rechnung (PDF/A, mit EPC-QR bei Überweisung) |
+| Rechnung | RECHNUNG_ERSTELLT | Rechnung (PDF/A), E-Rechnung (ebInterface) nach Wahl des Kunden |
+| Vorabinformation Lastschrift | Lastschrift geplant | – |
+| Zahlungserinnerung, Mahnung | Mahnwesen | Mahnung (PDF/A) |
+| Sperrankündigung, Sperre | Mahnwesen | – |
 | Zustellung heute, Zeitfenster | Tourenfreigabe | – |
-| Übergabe bestätigt | UEBERGABE | Lieferschein (PDF/A) |
-| Paket versandt | PAKET_VERSANDT | – (Link zur Sendungsverfolgung) |
-| Eingang Ihres Rücktritts | RUECKTRITT_ERKLAERT | Bestätigung (PDF/A) |
+| Übergabe bestätigt, abgestellt | UEBERGABE, ABGESTELLT | Lieferschein (PDF/A), Foto bei Abstellung |
+| Paket versandt | PAKET_VERSANDT | Link zur Sendungsverfolgung |
+| Lieferverzug | neue Prognose | – |
+| Eingang Ihres Widerrufs | RUECKTRITT_ERKLAERT | Bestätigung (PDF/A) |
 | Gutschrift, Erstattung | GUTSCHRIFT_ERSTELLT | Gutschrift (PDF/A) |
-| Ticket angelegt, Antwort, Status | Support | – |
-| Zahlungserinnerung | offene Rechnung | Rechnung |
+| Löschprotokoll | DATENLOESCHUNG | Protokoll (PDF/A) |
+| Preis- oder Verfügbarkeitsalarm | Alarm ausgelöst | – |
+| Newsletter | Versand | – (Abmeldelink) |
+| Verlängerung, Preisanpassung, Kündigungsbestätigung | Vertrag | Bestätigung (PDF/A) |
 
-Der Hash jeder rechtlich relevanten Mail (Bestätigung, Rücktritt, Rechnung) kommt als MAIL_ZUGESTELLT ins Journal. Damit ist die Bestätigung auf einem dauerhaften Datenträger nachweisbar.
-
-SPF, DKIM und DMARC sind am Mailserver bzw. im DNS gesetzt.
+Der Hash jeder rechtlich relevanten Mail kommt als MAIL_ZUGESTELLT ins Journal (aus `content_sha256` der M-Con-Antwort und dem Webhook `sent`). SPF, DKIM und DMARC sind gesetzt.
 
 ## Auftrags- und Sendungsverfolgung
 
-Das Konto zeigt je Bestellung eine Zeitleiste aus den Journal-Ereignissen: bestellt, bezahlt, beim Lieferanten bestellt, eingetroffen, Tour geplant (mit Zeitfenster), zugestellt oder versandt (mit Sendungsstatus), Rechnung, Rückgabe, Gutschrift.
+Das Konto zeigt je Bestellung und je Vertrag eine Zeitleiste aus den Journal-Ereignissen: bestellt, bezahlt, beim Lieferanten bestellt, eingetroffen, Tour geplant, zugestellt oder versandt, Rechnung, Rückgabe, Gutschrift, Tickets.
 
 | Quelle | Aktualisierung |
 |---|---|
 | eigene Ereignisse | sofort |
-| Lieferant (Liefertermin, Lieferavis) | mit dem Feed bzw. DESADV |
-| Paketdienst | Abfrage alle 2 Stunden bzw. Webhook, falls angeboten |
-
-Dieselbe Zeitleiste liefern `GET /api/sendung/{id}` und das MCP-Werkzeug `bestellstatus`.
+| Lieferant | mit Feed bzw. DESADV |
+| Paketdienst | alle 2 Stunden bzw. Webhook |
+| KMBHelp | über die Schnittstelle, sobald vorhanden |

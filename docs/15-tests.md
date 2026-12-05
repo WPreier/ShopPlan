@@ -5,7 +5,7 @@ Das vollständige Testkonzept liegt im Ordner [`tests/`](../tests/):
 | Datei | Inhalt |
 |---|---|
 | [tests/README.md](../tests/README.md) | Testebenen, Umgebungen, Testdoppel, Testuhr, Abnahmeregeln |
-| [tests/szenarien.md](../tests/szenarien.md) | Katalog aller Ende-zu-Ende-Szenarien (Suche, Konto, Kasse, Zahlung, Belege, Lieferung, Rückgabe, Support, Import, Journal, BuErf, Sicherheit, MCP, Recht, Barrierefreiheit) |
+| [tests/szenarien.md](../tests/szenarien.md) | Katalog aller Ende-zu-Ende-Szenarien |
 | [tests/testclient.md](../tests/testclient.md) | `ppc-testclient` (CLI für CI) und `ppc-test-mcp` (Werkzeuge für KI-Agenten) |
 | [tests/ki-pruefprompt.md](../tests/ki-pruefprompt.md) | Prompt für die KI-gestützte Gesamtprüfung |
 
@@ -13,11 +13,13 @@ Das vollständige Testkonzept liegt im Ordner [`tests/`](../tests/):
 
 ## Kurzfassung
 
-1. **Jede Funktion:** Einheitentests und Eigenschaftstests in jedem Crate. Fuzzing für jeden Parser von Fremddaten.
-2. **Jede API:** Vertragstests gegen die OpenAPI-Beschreibung, positiv und negativ, für alle Bridges, die Admin-API und die Zustell-API.
-3. **Jedes MCP-Werkzeug:** dieselben Vertragstests über das MCP-Protokoll, dazu die Szenarien MCP-01 und MCP-02.
-4. **Jeder Ablauf:** Ende-zu-Ende-Szenarien über `ppc-testclient` gegen Staging. Stripe und Mollie laufen im Testmodus, Mails landen in Mailpit, Bank, Feeds, Paketdienst und FinanzOnline sind als Stubs angebunden. Die Testuhr deckt alle Fristen ab.
-5. **Wie ein Mensch:** Playwright im Browser für Shop und Zustell-PWA, FlaUI für die Admin-App, axe-core für Barrierefreiheit.
-6. **Wie ein Prüfer:** Ein KI-Agent arbeitet mit `ppc-test-mcp` und einem Browser den Katalog ab, testet erkundend, prüft die Rechtsangaben und liefert einen Bericht mit Belegen.
-7. **Integrität:** Nach jedem Testlauf prüft `ppc-verify` das Journal.
-8. **Sicherheit:** Die eigene externe Prüfung von PPC baut auf den Ebenen 2, 4 und 5 auf.
+1. **Jede Funktion:** Einheiten- und Eigenschaftstests in jedem Crate, Fuzzing für jeden Parser von Fremddaten (HTTP in seda und sedat-kern, Feeds, Crawler-Seiten, EDIFACT, camt, BuErf, Manifeste, ebInterface).
+2. **Jede API:** Vertragstests gegen die OpenAPI-Beschreibung für ppc-edge, ppc-payhook, Admin-API und Zustell-API.
+3. **Jedes MCP-Werkzeug:** dieselben Vertragstests über das MCP-Protokoll, für ppc-mcp und Admin-MCP.
+4. **Jeder Ablauf:** Ende-zu-Ende-Szenarien über `ppc-testclient` gegen Staging. Stripe im Testmodus, Mails in Mailpit; Bank (EBICS), Feeds, Crawler-Quellen, Paketdienst, FinanzOnline und KMBHelp als Stubs. Die Testuhr deckt alle Fristen ab (Rücktritt, Mahnstufen, Vertragslaufzeiten, Opt-in-Ablauf, OSS-Quartale).
+5. **Wie ein Mensch:** Playwright im Browser für Shop, Konto, Signierseite und Zustell-PWA (mit virtuellem WebAuthn-Authenticator für Passkeys), FlaUI für die Admin-App, axe-core für Barrierefreiheit.
+6. **Wie ein Prüfer:** Ein KI-Agent arbeitet mit `ppc-test-mcp` und einem Browser den Katalog ab und prüft die Rechtsangaben.
+7. **Integrität:** Nach jedem Testlauf prüft `ppc-verify` Journal und Postausgang.
+8. **Belege:** Jede Belegvorlage wird mit Beispieldaten erzeugt, auf PDF/A geprüft (veraPDF) und gegen ein Referenzbild verglichen; jede E-Rechnung gegen das ebInterface- bzw. UBL-Schema und die EN-16931-Regeln.
+
+Neue Szenariogruppen in 0.5.0: Verträge (VER), Mahnwesen (MAH), SEPA (SEP), OSS (OSS), Pakete (PAK), Kompatibilität (KOM), Marktpreise (MKT), Alarme und Newsletter (ALA), Übergabe per QR-Code (LIE-08 bis LIE-10), öffentliche Siegel (JOU-05), E-Rechnung (BEL-06, BEL-07).

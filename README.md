@@ -2,17 +2,20 @@
 
 Planung, Spezifikation und Dokumentation von **PPCShop**, dem selbst gebauten Webshop von PPC (Pilgersdorf) für IT-Komplettsysteme, Peripherie, Hosting und eigene Software-Abos.
 
-**Aktuelle Fassung: 0.4 vom 5. Dezember 2026** (Entwurf zur Abstimmung)
+**Aktuelle Fassung: 0.5.0 vom 5. Dezember 2026** (Entwurf zur gemeinsamen Durchsicht)
 
 ## Kurz gesagt
 
-- **Eingang und Seiten:** statische Seiten über **seda 0.3** (Laden bei Bedarf, Speicherbudget, TTL) hinter **sedat** (TLS 1.3 mit X25519MLKEM768).
-- **Dynamik:** Formulare und alles Dynamische über **Bridges in Rust** nach dem Muster von ppc-contact; Mails über **M-Con**.
+- **Seiten:** statische Seiten aus Markdown und Katalogdaten über **seda 0.3** (zwei Prozesse: Seiten und Medien) hinter **sedat** (TLS 1.3 mit X25519MLKEM768).
+- **Dynamik:** eigene Dienste mit eigenem TLS-Eingang, gebaut auf einem aus sedat abgeleiteten Unterbau (`sedat-kern`): **ppc-edge** (Konto, Kasse, Formulare), **ppc-payhook**, **ppc-mcp**. MCP und APIs laufen **nicht** über sedat. Kontaktformular über **tannbru**, Mails über **M-Con**.
 - **Daten:** **PostgreSQL** als einzige Quelle der Wahrheit, **Redis** als Cache.
-- **Journal:** unveränderliches Journal mit Charge, Kosten, Erlös, Spesen und Rabatten je Einheit, hybrid signiert (Ed25519 + ML-DSA-65).
-- **Zahlung:** **Stripe + Mollie** über einen Adapter, **EPC-QR-Überweisung** als günstigste Zahlart; österreichische Anbieter geprüft.
-- **Buchhaltung:** monatliches **BuErf-Paket mit allen PDFs** an KMB (BMD NTCS), optional über eine eigene **BuErf-Brücke**.
-- **Werkzeuge:** **Admin-App** (WPF, .NET 10), **Zustell-PWA**, **MCP-Server**, **Testclient** und **KI-Prüfprompt**.
+- **Journal:** unveränderlich, über einen Postausgang mit synchroner Quittung durch ppc-ledger; Siegel vom getrennten **Signierdienst** (Ed25519 + ML-DSA-65), öffentlich prüfbar.
+- **Sicherheit:** **keine eigene PKI**: Let's-Encrypt-Zertifikate, Passkeys bei Personen, private Geheimnisse zwischen Diensten. Kein VPN nötig.
+- **Zahlung:** EPC-QR-Überweisung mit Rabatt, **SEPA-Lastschrift und Erstattungen über EBICS** (Sparkasse), **Stripe** für Karten, Wallets und eps; Rabatte je Zahlart, Mahnwesen und Kundensperre.
+- **Verträge:** Software-Abos, Hosting als Miete, Leasing, Colocation und Managed Service, selbst abgerechnet; EU-OSS.
+- **Belege:** PDF/A mit Typst-Vorlagen, **E-Rechnung** (ebInterface, Peppol) ab Start; monatliches **BuErf-Paket** an KMB (BMD NTCS).
+- **Werkzeuge:** **Admin-App** (WPF, .NET 10, nur über Admin-API und Admin-MCP, jede Änderung per Passkey bestätigt), **Zustell-PWA** (nur online, Übergabe per QR-Code), **öffentlicher MCP** (anonym), **Testclient** und **KI-Prüfprompt**.
+- **Offen:** der ganze Shop samt Doku wird Open Source; verkauft wird die Dienstleistung.
 - **Sprachen:** Rust, Go (bestehend), C#, JavaScript im Browser, Shell/PowerShell für den Betrieb. Kein Python, kein PHP.
 
 ![Systemarchitektur](diagramme/01_systemarchitektur.png)
@@ -21,7 +24,7 @@ Planung, Spezifikation und Dokumentation von **PPCShop**, dem selbst gebauten We
 
 | Ordner | Inhalt |
 |---|---|
-| [`docs/`](docs/00-uebersicht.md) | Architektur und Umsetzungsplan in 19 Kapiteln, Einstieg: [00 Übersicht](docs/00-uebersicht.md) |
+| [`docs/`](docs/00-uebersicht.md) | Architektur und Umsetzungsplan in 25 Kapiteln, Einstieg: [00 Übersicht](docs/00-uebersicht.md) |
 | [`recht/`](recht/README.md) | Rechtsregister mit allen Pflichten, Quellenliste, Download-Skripte für die Originaltexte (EUR-Lex, RIS) |
 | [`bmd/`](bmd/buerf-spezifikation.md) | BuErf-Spezifikation für KMB und Entwurf der [BuErf-Brücke](bmd/bruecke/README.md) |
 | [`tests/`](tests/README.md) | Testkonzept, [Szenarienkatalog](tests/szenarien.md), [Testclient und Test-MCP](tests/testclient.md), [KI-Prüfprompt](tests/ki-pruefprompt.md) |
@@ -31,9 +34,10 @@ Planung, Spezifikation und Dokumentation von **PPCShop**, dem selbst gebauten We
 ## Lesereihenfolge
 
 1. [00 Übersicht](docs/00-uebersicht.md): was sich geändert hat, Kapitelverzeichnis
-2. [17 Umsetzungsplan](docs/17-umsetzungsplan.md): 12 Modulwochen und Vorlaufpunkte bei Partnern
+2. [17 Umsetzungsplan](docs/17-umsetzungsplan.md): Modulwochen, drei Startstufen und Vorlaufpunkte bei Partnern
 3. [18 Offene Punkte](docs/18-offene-punkte.md): was mit KMB, WKO, Bank und Anbietern zu klären ist
-4. [Rechtsregister](recht/README.md): Pflichten und Fristen 2024 bis 2030
+4. [24 Rechtstexte](docs/24-rechtstexte.md) und [Rechtsregister](recht/README.md): Pflichten, Fristen und die zu schreibenden Texte
+5. [Review](review/shopplan-review.md): Prüfung der Fassung 0.4.1 und die daraus getroffenen Entscheidungen
 
 ## Rechtstexte herunterladen
 
@@ -48,11 +52,11 @@ Die Texte landen in `recht/texte/`. Hash und Abrufdatum stehen in `MANIFEST.tsv`
 
 | Repository | Rolle im Shop |
 |---|---|
-| [sedat](https://github.com/WPreier/sedat) | Reverse-Proxy, öffentlicher Eingang |
-| [seda](https://github.com/WPreier/seda) | statisches Backend; Version 0.3 mit Lazy-Load nötig |
-| [M-Con](https://github.com/WPreier/M-Con) | Mail-Queue; Vorlagen und PDF-Anhänge ergänzen |
-| [PPCWeb](https://github.com/WPreier/PPCWeb) | Muster für ppc-contact, ALTCHA, Sicherheits-Header |
-| CurdCMS | Templates und Inhaltsseiten, gleicher Stack wie die Admin-App |
+| [sedat](https://github.com/WPreier/sedat) | Reverse-Proxy vor seda; Vorlage für `sedat-kern` der eigenen Dienste |
+| [seda](https://github.com/WPreier/seda) | statisches Backend; Version 0.3 nötig (Liste in [03](docs/03-webseiten-seda.md)) |
+| [M-Con](https://github.com/WPreier/M-Con) | Mail-Versand mit Anhängen, unverändert |
+| [tannbru](https://github.com/WPreier/tannbru) | Kontaktformular mit ALTCHA |
+| [KMBHelp](https://github.com/WPreier/KMBHelp) | Tickets; im Shop nur Verknüpfung und Stub-Schnittstelle |
 
 ## Hinweis
 

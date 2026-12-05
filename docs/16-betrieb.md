@@ -1,58 +1,83 @@
 # 16 Betrieb
 
-## Hosting
+## Rechenzentrum
 
-Drei VMs auf Proxmox VE in einem Rechenzentrum, zum Beispiel bei Malama GmbH (O-10):
-- Edge-VM
-- App-VM
-- Daten-VM
+Rechenzentrum, Netz und Sicherung sind Sache von PPC und gelten für den Plan als gegeben:
+- Proxmox-Cluster mit Ceph, mehrfach abgesichert
+- Starlink als Rückfallweg für das Management
+- dreifache Sicherung, lokal und entfernt
 
-Staging ist eine eigene Kopie mit anonymisierten Daten. KI-Laufzeit und zweite Sicherungskopie stehen im Büro. Der WORM-Speicher ist ein Objektspeicher mit Object Lock im Compliance-Modus, bevorzugt in der EU (O-09).
+Der Shop braucht darin:
+
+| VM | Dienste | Richtwert |
+|---|---|---|
+| Edge | sedat, seda-seiten, seda-medien, ppc-pubd, ppc-edge, ppc-payhook, ppc-mcp, tannbru | 4 vCPU, **32 GB RAM** (Medien im Speicher, [03](03-webseiten-seda.md)), 100 GB |
+| App | ppc-core, ppc-ledger, ppc-verify, Importe, Crawler, ppc-sitegen, ppc-docgen, ppc-bank, ppc-buerf, ppc-stats, M-Con | 4 vCPU, 16 GB RAM, 200 GB |
+| Signatur | ppc-signer | 1 vCPU, 2 GB RAM |
+| Daten | PostgreSQL, Redis | 4 vCPU, 16 GB RAM, 200 GB |
+| Staging | Kopie mit anonymisierten Daten | kleiner |
+| WORM | Objektspeicher mit Object Lock im Compliance-Modus (O-09) | wächst mit den Belegen |
 
 ## Auslieferung
 
-1. **Rust-Dienste** werden reproduzierbar gebaut, signiert (Ed25519 + ML-DSA-65) und als Binary mit systemd-Unit ausgeliefert, wie seda und M-Con.
-2. **Ein Shell-Skript je Dienst** übernimmt die Schritte:
-   - Signatur prüfen und kopieren
-   - `--validate`
-   - Neustart und Gesundheitsprüfung
-   - bei Fehler Rückschalten auf die vorige Version
-3. **Admin-App** als signiertes MSIX-Paket; Bau und Signatur per PowerShell.
-4. **Zustell-PWA und Shop-Seiten** über `ppc-sitegen` und `ppc-pubd` als signierte Generation.
+1. **Rust-Dienste** werden reproduzierbar gebaut, über ppc-signer signiert und als Binary mit systemd-Unit ausgeliefert.
+2. **Ein Shell-Skript je Dienst**: Signatur prüfen, kopieren, `--validate`, Neustart, Gesundheitsprüfung, bei Fehler Rückschalten.
+3. **Admin-App** als signiertes MSIX-Paket.
+4. **Shop-Seiten, Inhalte und Zustell-PWA** über ppc-sitegen und ppc-pubd als signierte Generation.
 5. **Datenbankänderungen** nur über versionierte Migrationen (`sqlx migrate`) mit `ppc_migrate`, protokolliert als ADMIN_AKTION.
-6. **Reihenfolge:** Auslieferung nach Produktion erst, wenn auf Staging die Testebenen 5 bis 7 grün sind ([tests/README.md](../tests/README.md)).
+6. **Reihenfolge:** Auslieferung nach Produktion erst, wenn auf Staging die Testebenen 5 bis 7 grün sind.
+7. **Open Source:** Code, Dokumentation und Releases öffentlich (Lizenz O-44); Geheimnisse und Konfiguration der Produktion nie.
 
-## Datensicherung
+## Datensicherung (Anteil des Shops)
 
 | System | Sicherung | Ziel |
 |---|---|---|
-| PostgreSQL | WAL-Archivierung laufend, Vollsicherung täglich, verschlüsselt, zwei Orte | Wiederherstellung auf jeden Zeitpunkt, Verlust höchstens Minuten |
+| PostgreSQL | WAL-Archivierung laufend, Vollsicherung täglich, verschlüsselt | Wiederherstellung auf jeden Zeitpunkt |
 | Redis | AOF für Warenkörbe | nur Sitzungen gehen verloren |
-| WORM-Archiv | Object Lock + Replikation an einen zweiten Ort | kein Verlust |
+| WORM-Archiv | Object Lock + Replikation | kein Verlust |
+| ppc-signer | Schlüssel verschlüsselt offline an zwei Orten | Neuaufbau der VM ohne Schlüsselverlust |
 | Seiten-Generationen | aus Git und PostgreSQL neu erzeugbar | – |
-| Code, Konfiguration | Git, signierte Releases | jederzeit neu aufsetzbar |
 
-Vierteljährlich wird die Wiederherstellung auf Staging getestet. Danach muss `ppc-verify` die Kette bis zum letzten Siegel bestätigen.
+Vierteljährlich wird die Wiederherstellung auf Staging getestet; danach muss `ppc-verify` die Kette bis zum letzten Siegel bestätigen.
 
 ## Überwachung
 
-Prometheus sammelt Messwerte von sedat, seda, Bridges, ppc-core, PostgreSQL und Redis. Alarme gehen über M-Con bei:
-- Fehler von ppc-verify, fehlendem Tagessiegel
-- fehlgeschlagenem Feed-Lauf, Preisvorschlägen älter als 24 Stunden
-- seda-Budget über 90 %, abgelehnter Datei wegen falschem Hash
-- Webhook ohne Zuordnung, offener Erstattung ab Tag 10 nach Rücktritt
-- offenen Papierbelegen, Tickets über der Reaktionsfrist
+Prometheus sammelt Messwerte von sedat, seda, ppc-edge, ppc-payhook, ppc-mcp, ppc-core, PostgreSQL und Redis. Alarme gehen über M-Con bei:
+- Fehler von ppc-verify, fehlendem Tagessiegel, nicht veröffentlichtem Siegel
+- Anträgen im Postausgang ohne Quittung nach 1 Minute
+- fehlgeschlagenem Feed- oder Crawler-Lauf, Preisvorschlägen älter als 24 Stunden
+- seda-Speicher über 90 %, abgelehnter Datei wegen falschem Hash
+- Webhook ohne Zuordnung, offener Erstattung ab Tag 10 nach Widerruf
+- fehlgeschlagenem EBICS-Abruf, Rücklastschrift, Karten-Rückbuchung
+- OSS-Schwelle bei 80 %
 - ablaufenden Zertifikaten, fehlgeschlagener Sicherung
 - CRA-Meldefall (manuell ausgelöst)
 
+## Logs und Statistik
+
+| Log | Inhalt | Aufbewahrung |
+|---|---|---|
+| Zugriffslog (sedat, ppc-edge, ppc-mcp) | Zeit, Pfad, Status, Größe, Referrer, User-Agent, **IP gekürzt** nach 24 Stunden | 7 Tage vollständig, danach nur Kennzahlen |
+| Audit-Log (sedat-kern) | Sperren, Ablehnungen | 30 Tage |
+| Anwendungslog | Fehler, Abläufe, keine Personendaten im Klartext | 30 Tage |
+
+`ppc-stats` wertet die Zugriffslogs täglich aus: Besuche (geschätzt aus IP-Hash mit täglichem Salz), Seitenaufrufe, Einstiegsseiten, Suchbegriffe, Produktaufrufe, Abbrüche im Warenkorb (aus Ereignissen), Herkunft (Referrer, Preisportale). Ergebnisse nur als Summen in der Admin-App. Keine Cookies, keine Dritten ([21](21-marketing.md)).
+
+## Kosten (laufend, ohne Rechenzentrum)
+
+| Posten | Grundlage | Höhe |
+|---|---|---|
+| Stripe | Prozent je Kartenzahlung | 1,5 % + 0,25 € (EWR-Standardkarte) |
+| SEPA-Lastschrift, EBICS | Bankkonditionen | laut Sparkasse (O-14) |
+| Let's Encrypt | – | 0 € |
+| Domain, DNS | – | gering |
+| WORM-Objektspeicher | je GB und Monat | O-09 |
+| Paketdienst | je Paket | O-15 |
+| Verpackungslizenz | je kg | O-04 |
+| Peppol-Zugangspunkt | je Rechnung oder pauschal | O-37 |
+| Code-Signing für die Admin-App | je Jahr | O-41 |
+| Rechtsprüfung der Texte | einmalig | V-09 |
+
 ## Betriebshandbuch (entsteht mit den Modulen)
 
-- Anlauf und Herunterfahren
-- Schlüsselwechsel
-- Wiederherstellung
-- Rückschalten einer Seiten-Generation
-- Vorgehen bei Journal-Alarm
-- CRA-Meldung
-- Datenschutzvorfall (72-Stunden-Meldung nach DSGVO)
-- Monatsabschluss
-- Übergabe an KMB
+Anlauf und Herunterfahren, Schlüsselwechsel (ppc-signer, EBICS, HMAC), Wiederherstellung, Rückschalten einer Seiten-Generation, Journal-Alarm, CRA-Meldung, Datenschutzvorfall (72 Stunden), Monatsabschluss, Übergabe an KMB, OSS-Quartal, Inventur, Leistungssperre und Entsperrung.

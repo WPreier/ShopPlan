@@ -28,11 +28,11 @@ Stand: 5. Dezember 2026. Diese Sammlung ordnet jede Rechtsquelle den Funktionen 
 | 12.08.2026 | EU-Verpackungsverordnung (PPWR) anwendbar | Konformität der Versandverpackungen, kein Paketversand ins EU-Ausland |
 | 11.09.2026 | Meldepflichten des Cyber Resilience Act | eigene Software: aktiv ausgenutzte Schwachstellen binnen 24 Stunden melden |
 | 27.09.2026 | Neue Informationspflichten (EmpCo): Gewährleistungs-Hinweis, Haltbarkeitsgarantie-Label, Umweltaussagen | Pflichtblöcke auf Produktseite und in der Kasse |
-| 01.10.2026 | Widerrufsbutton (§ 13a FAGG) in Österreich verpflichtend; VGG-Änderungen in Kraft | Rücktrittsfunktion im Kundenkonto; Gewährleistung +1 Jahr nach Verbesserung |
+| 01.10.2026 | Widerrufsbutton (§ 13a FAGG) in Österreich verpflichtend; VGG-Änderungen in Kraft | Rücktrittsfunktion „Vertrag widerrufen“ ohne Anmeldung und im Kundenkonto; Gewährleistung +1 Jahr nach Verbesserung |
 | 01.10.2026 | Paketsteuer 2 € je Paket | **nicht betroffen**, gilt erst ab 100 Mio. € Versandhandelsumsatz |
 | 09.12.2026 | Neues Produkthaftungsrecht (Software ist Produkt) | eigene Software-Abos; Händlerhaftung, wenn der Hersteller nicht genannt werden kann |
 | 11.12.2027 | Cyber Resilience Act voll anwendbar | eigene Software: Sicherheitsanforderungen, SBOM, Konformität; Händlerpflichten bei Hardware |
-| 2027 | Let's Encrypt: Merkle Tree Certificates produktiv | Umstieg auf post-quanten-sichere Zertifikate (sedat) |
+| 2027 | Let's Encrypt: Merkle Tree Certificates produktiv | Umstieg auf post-quanten-sichere Zertifikate (sedat und sedat-kern) |
 | 01.07.2030 | Strukturierte E-Rechnung für innergemeinschaftliche B2B-Umsätze (ViDA) | Rechnungen an EU-Firmen als EN 16931 (UBL), Meldung statt Zusammenfassender Meldung |
 
 ## Pflichten und Umsetzung
@@ -43,16 +43,16 @@ Die Spalte „Umsetzung“ verweist auf Kapitel in [`docs/`](../docs/).
 
 | Pflicht | Grundlage | Umsetzung |
 |---|---|---|
-| Vorvertragliche Informationen (wesentliche Eigenschaften, Gesamtpreis brutto, Lieferkosten, Lieferzeit, Zahlungsarten, Rücktrittsrecht, Gewährleistung, Kontakt) | § 4 FAGG, Art 6 VRRL | Kasse zeigt alle Punkte vor dem Bestellbutton ([04](../docs/04-formulare-bridges.md)) |
+| Vorvertragliche Informationen (wesentliche Eigenschaften, Gesamtpreis brutto, Lieferkosten, Lieferzeit, Zahlungsarten, Rücktrittsrecht, Gewährleistung, Kontakt) | § 4 FAGG, Art 6 VRRL | Kasse zeigt alle Punkte vor dem Bestellbutton ([04](../docs/04-dienste-api-mcp.md)) |
 | Neue Informationen ab 27.9.2026: harmonisierter Hinweis zur gesetzlichen Gewährleistung, Label für gewerbliche Haltbarkeitsgarantie des Herstellers, Software-Aktualisierungen, Reparierbarkeit, soweit vom Hersteller verfügbar | RL (EU) 2024/825, DVO (EU) 2025/1960, FAGG/KSchG idF VerbRÄG 2026 | Pflichtblöcke im Produkt-Template; Felder im Katalog ([03](../docs/03-webseiten-seda.md), [07](../docs/07-import-preis.md)) |
 | Bestellbutton eindeutig beschriftet | § 8 Abs 2 FAGG | „Zahlungspflichtig bestellen“ |
 | Eingabefehler vor Absenden korrigierbar, Zugang bestätigen | §§ 9–11 ECG | Zusammenfassung mit „Ändern“, sofortige Eingangsbestätigung |
 | Bestätigung auf dauerhaftem Datenträger | § 7 Abs 3 FAGG | PDF/A mit AGB, Belehrung, Formular über M-Con; .eml-Hash im Journal ([11](../docs/11-support-nachverfolgung.md)) |
 | Rücktritt 14 Tage, Muster-Belehrung und Muster-Formular | §§ 11–13 FAGG, Anhang I | Rechtstexte, Konto, Rückgabeprozess ([10](../docs/10-rueckgaben-guthaben.md)) |
-| Widerrufsbutton (Online-Rücktrittsfunktion) ab 1.10.2026 | § 13a FAGG idF VerbRÄG 2026, RL (EU) 2023/2673 | `POST /api/konto/widerruf`, sofortige Eingangsbestätigung mit Zeitpunkt |
-| Rückzahlung binnen 14 Tagen, gleiches Zahlungsmittel | § 14 FAGG | Erstattung über Stripe/Mollie bzw. Überweisung; Guthaben nur auf ausdrückliche Wahl |
+| Widerrufsbutton (Online-Rücktrittsfunktion) ab 1.10.2026 | § 13a FAGG idF VerbRÄG 2026, RL (EU) 2023/2673 | Seite „Vertrag widerrufen“ auf `konto.<shop>` ohne Anmeldung, Bestätigung „Widerruf bestätigen“, sofortige Eingangsbestätigung per Mail mit Zeitpunkt ([04](../docs/04-dienste-api-mcp.md), [10](../docs/10-rueckgaben-guthaben.md)) |
+| Rückzahlung binnen 14 Tagen, gleiches Zahlungsmittel | § 14 FAGG | Erstattung über Stripe bzw. Überweisung (pain.001 über EBICS); Guthaben nur auf ausdrückliche Wahl |
 | Ausnahmen vom Rücktritt, z. B. nach Kundenspezifikation angefertigte Waren | § 18 Abs 1 Z 3 FAGG | **prüfen:** individuell konfigurierte Server; nur mit Hinweis vor Bestellung |
-| Impressum, Offenlegung, Geschäftsangaben | § 5 ECG, § 25 MedienG, § 14 UGB, § 63 GewO | statische Seite aus CurdCMS |
+| Impressum, Offenlegung, Geschäftsangaben | § 5 ECG, § 25 MedienG, § 14 UGB, § 63 GewO | statische Seite aus Markdown im Repo `inhalte/` ([03](../docs/03-webseiten-seda.md), [24](../docs/24-rechtstexte.md)) |
 | Hinweis auf Schlichtungsstelle (Internet Ombudsstelle) und Teilnahmebereitschaft | AStG | Impressum/AGB; **kein** Link auf die OS-Plattform |
 
 ### Preise, Werbung, Zahlung
@@ -100,7 +100,7 @@ Die Spalte „Umsetzung“ verweist auf Kapitel in [`docs/`](../docs/).
 
 | Pflicht | Grundlage | Umsetzung |
 |---|---|---|
-| Datenschutz, Auskunft, Löschung, AV-Verträge | DSGVO, DSG | Pseudonym im Journal, Lösch-Workflow, Verträge mit Hosting, Stripe, Mollie, Archiv |
+| Datenschutz, Auskunft, Löschung, AV-Verträge | DSGVO, DSG | Pseudonym im Journal, Lösch-Workflow, Verträge mit Stripe, Zustelldiensten, Archiv ([22](../docs/22-datenschutz.md)) |
 | Cookies nur mit Einwilligung, außer technisch notwendig | § 165 Abs 3 TKG 2021 | nur Sitzungscookie, kein Banner nötig |
 | Meldung aktiv ausgenutzter Schwachstellen in eigener Software (24 h / 72 h / Abschluss) seit 11.9.2026; volle Pflichten ab 11.12.2027 | VO (EU) 2024/2847 (CRA) | Prozess in [14](../docs/14-sicherheit-pqc.md); SBOM, signierte Releases |
 | Hinweis bei Interaktion mit KI | Art 50 KI-VO | Support-Assistent kennzeichnet sich ([11](../docs/11-support-nachverfolgung.md)) |
@@ -129,4 +129,4 @@ Ausgewertet wurden Einzelbestimmungen aus RIS (VGG § 7 und § 10, ZaDiG 2018, E
 - ViDA
 - Energieetikett für Displays
 
-Die vollständigen Originaltexte waren aus der Arbeitsumgebung nicht abrufbar. **Der Abgleich jeder Zeile oben mit den heruntergeladenen Originaltexten ist Aufgabe in Phase P0** (siehe [Umsetzungsplan](../docs/17-umsetzungsplan.md)). Bei jeder Planänderung wird diese Tabelle mitgeführt.
+Die vollständigen Originaltexte waren aus der Arbeitsumgebung nicht abrufbar. **Der Abgleich jeder Zeile oben mit den heruntergeladenen Originaltexten ist Aufgabe im Vorlaufpunkt V-09** (siehe [Umsetzungsplan](../docs/17-umsetzungsplan.md)); die daraus zu schreibenden Texte stehen in [24 Rechtstexte](../docs/24-rechtstexte.md). Bei jeder Planänderung wird diese Tabelle mitgeführt.

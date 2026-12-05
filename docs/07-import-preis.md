@@ -1,8 +1,8 @@
-# 07 Import, Preis- und Produktfindung
+# 07 Katalog, Import, Preis, Pakete und Marktpreise
 
 ![Import und Preisfindung](../diagramme/06_import_preis.png)
 
-Die Distributoren und ihre Zugänge betreut PPC selbst. Der Plan beschreibt nur die technische Seite.
+Die Distributoren und ihre Zugänge betreut PPC selbst. Der Plan beschreibt die technische Seite.
 
 ## Importmodule
 
@@ -13,69 +13,108 @@ Jede Quelle bekommt ein eigenes Rust-Binary `ppc-feed-<name>` oder ein Format-Mo
 
 | Eigenschaft | Umsetzung |
 |---|---|
-| Zeitplan | systemd-Timer je Feed (stündlich, täglich, wöchentlich), `RandomizedDelaySec`, `Persistent=true` |
+| Zeitplan | systemd-Timer je Feed, bis stündlich; `RandomizedDelaySec`, `Persistent=true` |
 | Ablauf | Abruf → Rohdatei mit Hash archivieren → Staging → Plausibilität → Übernahme |
 | Plausibilität | Preissprung über Schwelle, fehlende Pflichtfelder, negativer Lagerstand, Datei deutlich kleiner als üblich: Lauf wird angehalten, Meldung in der Admin-App |
-| Zuordnung | EAN, Herstellernummer, Händlernummer; KI-Vorschläge nur als eigener Datensatz zur Bestätigung |
+| Zuordnung | EAN, Herstellernummer, Händlernummer; KI-Vorschläge nur zur Bestätigung |
 | Sicherheit | eigener Systembenutzer, Zugangsdaten als systemd-Credentials, Netzwerk nur zu den Händleradressen |
 | Fehler | Alarm über M-Con; der alte Stand gilt bis zum Doppelten des Intervalls, danach ist das Angebot veraltet |
 | Bestellung beim Händler | Lieferantenbestellungen aus ppc-core über dieselbe Anbindung (REST, EDIFACT ORDERS oder Mail-Vorlage) |
 
 ## Produktdaten für Pflichtangaben
 
-Für jedes Produkt werden neben Preis und Technik auch die Rechtsdaten gepflegt. Sie kommen aus Herstellerdaten, Händler-Feed oder EPREL bzw. werden in der Admin-App ergänzt:
-
 | Feld | Quelle | Pflicht für |
 |---|---|---|
 | Hersteller: Name, Marke, Post- und E-Mail-Adresse; verantwortliche Person in der EU | Hersteller, Händler | GPSR Art 19 |
-| Produktkennung (Typ, Modell), Abbildung, Warnhinweise Deutsch | Hersteller | GPSR Art 19 |
+| Produktkennung, Abbildung, Warnhinweise Deutsch | Hersteller | GPSR Art 19 |
 | Energieetikett, Produktdatenblatt (Monitore) | EPREL, Lieferant | VO 2019/2013 |
-| Netzteil im Lieferumfang ja/nein, Ladeleistung min./max., USB PD | Hersteller | RL 2022/2380 |
-| gewerbliche Haltbarkeitsgarantie (Dauer, ganze Ware) | Hersteller | RL 2024/825 |
-| Update-Zeitraum der Software | Hersteller | § 7 VGG, RL 2024/825 |
-| Batterie enthalten, Art | Hersteller | Batterieverordnung |
-| Gewicht inkl. Verpackung, Verpackungsmaterialien | Händler, Messung | Paketpreis, PPWR-Erfassung |
+| Netzteil ja/nein, Ladeleistung, USB PD | Hersteller | RL 2022/2380 |
+| gewerbliche Haltbarkeitsgarantie | Hersteller | RL 2024/825 |
+| Update-Zeitraum der Software | Hersteller | § 7 VGG |
+| Batterie enthalten, Art | Hersteller | Batterienverordnung |
+| Gewicht inkl. Verpackung, Verpackungsmaterialien | Händler, Messung | Paketpreis, PPWR |
+| Kompatibilitätsmerkmale (siehe unten) | Hersteller, Admin | Kompatibilitätsprüfung |
+| Bilder, 3D-Modell, Beschreibung | Hersteller, eigene Aufnahmen | Produktseite |
 
 ## Quellenauswahl und Kalkulation
 
-Nur bestätigt zugeordnete, aktuelle und lieferbare Angebote zählen. Es gewinnt der niedrigste effektive Einkaufspreis, bei Gleichstand die kürzere Lieferzeit. Ohne gültige Quelle ist das Produkt „derzeit nicht bestellbar“.
+Nur bestätigt zugeordnete, aktuelle und lieferbare Angebote zählen. Es gewinnt der niedrigste effektive Einkaufspreis, bei Gleichstand die kürzere Lieferprognose. Ohne gültige Quelle ist das Produkt „derzeit nicht bestellbar“.
 
 ```
 Effektiver EK   = EK netto + Zuschläge des Distributors
 Gestehungspreis = Effektiver EK + Frachtanteil + Handling + Einrichtung
                 + Effektiver EK × (Gewährleistungsrücklage % + Zahlungskostenpauschale %)
-Listenpreis netto (roh) = Gestehungspreis × (1 + Aufschlag %) ± Produktrabatt/-aufschlag
+Listenpreis netto (roh) = Gestehungspreis × (1 + Aufschlag %) ± Produkt-/Gruppenrabatt
 Mindestmarge:   Listenpreis netto ≥ Gestehungspreis × (1 + Mindestmarge %)
 Rundung:        Bruttopreis auf „…9,90“ aufrunden, Netto = Brutto ÷ 1,20
 ```
-
-Die Zahlungskostenpauschale richtet sich nach dem Zahlungsmix aus Kapitel [08](08-zahlung.md). Die echten Kosten einer verkauften Einheit stehen getrennt im Journal.
 
 ## Rabatte und Aufschläge
 
 | Ebene | Rabatt | Aufschlag | Umsetzung |
 |---|---|---|---|
 | Produkt | ja | ja | Kalkulationsregel |
-| Kunde | ja | ja | Kundenkondition, Kasse, `/api/preise` |
-| Zahlungsart | ja | **nein** (§ 56 Abs 3 ZaDiG 2018) | z. B. Rabatt für EPC-QR-Überweisung; Skonto auf Rechnung |
+| Artikelgruppe | ja | ja | Kalkulationsregel |
+| Kunde (auch je Artikel oder Gruppe) | ja | ja | Kundenkondition |
+| Zahlart, je Produkt, Artikelgruppe oder Kunde | ja | **nein** (§ 56 Abs 3 ZaDiG 2018) | [08](08-zahlung.md) |
 | Aktion | ja | – | Streichpreis nur mit 30-Tage-Tiefstpreis (§ 9a PrAG) |
+
+Reihenfolge bei mehreren Rabatten: Produkt → Gruppe → Kunde → Aktion → Zahlart. Der höchste Kundenrabatt gewinnt, Rabatte derselben Ebene addieren sich nicht. Die Mindestmarge gilt vor dem Zahlart-Rabatt.
 
 ## Schutzregeln
 
-Ein neuer Preis wird automatisch veröffentlicht, wenn drei Bedingungen erfüllt sind:
-- Die Änderung liegt innerhalb von ±5 %.
-- Die Mindestmarge ist erfüllt.
-- Es gibt keine Anomalie.
+Ein neuer Preis wird automatisch veröffentlicht, wenn er innerhalb von ±5 % liegt, die Mindestmarge erfüllt und keine Anomalie vorliegt. Sonst entsteht ein Vorschlag zur Freigabe in der Admin-App. Jede Veröffentlichung erzeugt PREIS_VEROEFFENTLICHT, leert den Preis-Cache und erzeugt die betroffenen Seiten neu. Bei bis zu 10 Änderungen je Tag und Artikel bündelt ppc-pubd die Veröffentlichung ([03](03-webseiten-seda.md)).
 
-Sonst entsteht ein Vorschlag zur Freigabe in der Admin-App. Jede Veröffentlichung erzeugt PREIS_VEROEFFENTLICHT. Danach wird der Preis-Cache in Redis geleert und die betroffenen Seiten werden neu erzeugt.
+## Pakete
+
+Ein Paket ist ein eigener Artikel aus einer **Stückliste** vorhandener Produkte und Dienstleistungen. Typen: **Laptop-Paket, Arbeitsplatz-Paket, NAS-Paket, Server-Paket**. Erstellt werden sie in der Admin-App.
+
+| Eigenschaft | Regel |
+|---|---|
+| Stückliste | Produkte, Mengen, Dienstleistungen (z. B. Einrichtung 2 h), Wahlpositionen (z. B. Monitor A oder B) |
+| Preis | automatisch: Summe der Verkaufspreise der Bestandteile ± Paketrabatt bzw. -aufschlag; Mindestmarge über das ganze Paket; Neuberechnung bei jeder Preisänderung eines Bestandteils |
+| Verfügbarkeit | das Paket ist bestellbar, wenn alle Pflichtbestandteile bestellbar sind |
+| Lieferprognose | spätester Bestandteil plus Einrichtungszeit |
+| Pflichtangaben | aus den Bestandteilen übernommen, auf der Paketseite je Bestandteil |
+| Journal | jede Einheit bleibt mit eigener Seriennummer, eigenen Kosten und eigenem Lieferanten erfasst; der Paketpreis wird nach Verkaufswert auf die Bestandteile aufgeteilt |
+| Rücktritt | ganzes Paket oder einzelne Bestandteile laut AGB; individuell konfigurierte Server ggf. ausgenommen (O-19) |
+
+## Kompatibilitätsprüfung
+
+| Stufe | Inhalt |
+|---|---|
+| Start | Regeln aus Merkmalen: Sockel, Speichertyp und -takt, Formfaktor, Anschlüsse (USB-C, Thunderbolt, DisplayPort), Netzteilleistung, Laufwerksschächte, Betriebssystem. Ergebnis „passt“, „passt nicht“ oder „unbekannt“ mit Begründung. |
+| Anzeige | Produktseite (passende Produkte), Warenkorb (Warnung bei Konflikt), Paket-Editor, MCP-Werkzeug `kompatibilitaet_pruefen` |
+| Später | KI-Abfrage in natürlicher Sprache. Die KI schlägt vor, die Regel-Engine entscheidet. Antworten werden als „KI-Vorschlag“ gekennzeichnet. |
+
+## Lieferprognose
+
+Aus Lagerstand und Lieferzeit je Quelle, der gemessenen Lieferzeit-Historie je Distributor (Bestellung bis Wareneingang), Feiertagen, Tourenplan bzw. Paketlaufzeit und Einrichtungszeit entsteht ein **voraussichtliches Lieferdatum** mit Spanne. Angezeigt wird es auf der Produktseite (bei Auswahl), im Warenkorb und in der Kasse, nicht in Übersichten und Suchlisten. Abweichungen zwischen Prognose und echter Lieferung fließen in die Historie zurück.
+
+## Marktpreise (Crawler)
+
+`ppc-crawl` sammelt Vergleichspreise und zeigt sie in der Admin-App, z. B. „Geizhals, 21.08.2027 16:00, mylemon, 28,90 €“.
+
+| Eigenschaft | Umsetzung |
+|---|---|
+| Quellen | Lieferanten, Preisvergleichsportale, ausgewählte Mitbewerber; je Quelle ein Konfigurationseintrag |
+| Zuordnung | über EAN und Herstellernummer, sonst manuell |
+| Gespeichert | Quelle, Anbieter, Preis brutto, Versandkosten, Lieferbarkeit, Zeitpunkt, URL |
+| Takt | einstellbar je Quelle, Standard täglich; zufällige Verzögerung |
+| Anzeige | Admin-App: Marktpreis-Spalte, Verlauf, Abstand zum eigenen Preis; Hinweis bei Unterbietung über Schwelle |
+| Wirkung auf Preise | keine automatische Preisänderung; nur Vorschläge (Schutzregeln gelten) |
+| Regeln | nur öffentlich zugängliche Seiten, keine Anmeldung; `robots.txt` und Nutzungsbedingungen je Quelle prüfen (O-33); offizielle Schnittstellen oder Feeds bevorzugen; niedrige Abfragerate, eindeutige Kennung im User-Agent; keine Personendaten |
+
+## Angebote
+
+| Schritt | Umsetzung |
+|---|---|
+| Anfrage | Formular im Shop, Mail, Telefon oder aus einem Paket heraus |
+| Erstellung | Admin-App: Positionen, Pakete, Dienstleistungen, Gültigkeit, Zahlungsbedingungen, Anzahlung; ANGEBOT_ERSTELLT |
+| Versand | PDF/A über M-Con mit Link zur Annahme |
+| Annahme | online im Kundenkonto (Bestellbutton mit allen Pflichtinformationen) oder schriftlich, dann erfasst PPC |
+| Umwandlung | Angebot → Auftrag; bei Serverprojekten Anzahlungsrechnung und Schlussrechnung ([12](12-buchfuehrung-bmd.md)) |
 
 ## KI-Hilfsfunktionen
 
-Die KI läuft lokal im Büro und übernimmt:
-- Zuordnung von Händlerartikeln
-- Erkennung von Anomalien
-- Kandidatenlisten für Komplettsysteme
-- Konfigurationsvorschläge für Server
-- Textentwürfe ohne Umweltaussagen ohne Nachweis
-
-Die KI entscheidet nie über Preise, Belege oder Rechtstexte. Sie bekommt keine Personendaten und hat keinen Schreibzugriff.
+Die KI läuft lokal im Büro und übernimmt Zuordnung von Händlerartikeln, Erkennung von Anomalien, Kandidatenlisten für Pakete, Konfigurationsvorschläge, Kompatibilitätsvorschläge und Textentwürfe ohne Umweltaussagen ohne Nachweis. Sie entscheidet nie über Preise, Belege oder Rechtstexte, bekommt keine Personendaten und hat keinen Schreibzugriff.

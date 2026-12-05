@@ -15,9 +15,9 @@ Beide laufen **nur gegen Staging oder lokal**. Die Ziel-URL wird beim Start gege
 |---|---|
 | Kunde | Registrierung, E-Mail-Bestätigung (über Mailpit), TOTP aus hinterlegtem Testgeheimnis, Passkey über virtuellen Authenticator, Sitzung mit Cookie und CSRF-Token |
 | Shop | Suche, Produktseite laden und Pflichtangaben prüfen, Warenkorb, Kasse, Bestellung, Konto, Widerrufsbutton, Rückgabe, Ticket |
-| Zahlung | Stripe- und Mollie-Testmodus: Zahlung abschließen, ablehnen, 3-D Secure, Webhook auslösen; EPC-QR-Zahlung als camt.054 erzeugen |
+| Zahlung | Stripe-Testmodus und EBICS-Simulator (Lastschrift, Rücklastschrift): Zahlung abschließen, ablehnen, 3-D Secure, Webhook auslösen; EPC-QR-Zahlung als camt.054 erzeugen |
 | Postfach | Mailpit-API: Mails eines Empfängers lesen, Anhänge prüfen (PDF/A, Inhalt), Links folgen |
-| Zustellung | Zustell-API mit Testgerätezertifikat: Tour abrufen, Scan, Unterschrift (Testbild), Offline-Paket nachreichen |
+| Zustellung | Zustell-API mit Test-Passkey (virtueller Authenticator): Tour abrufen, Scan, QR-Übergabe mit Empfängerunterschrift, Abstellen mit Foto |
 | Admin | Admin-API mit Testgerät und Testschlüsseln: Preisfreigabe, Kundenfreigabe, Storno, Monatsabschluss |
 | Uhr | Testuhr vorstellen (Tage, Stunden), nur in Builds mit Feature `testuhr` |
 | Feeds | Feed-Simulator mit Datei-Varianten (normal, Preissprung, leer, kaputt) befüllen und Lauf auslösen |
@@ -79,12 +79,17 @@ ereignisse = ["RUECKTRITT_ERKLAERT", "GUTSCHRIFT_ERSTELLT"]
 | `postfach_lesen`, `anhang_pruefen` | Mails und PDFs prüfen |
 | `zustellung_tour`, `zustellung_bestaetigen` | Zustell-App simulieren |
 | `rueckgabe_anmelden`, `widerruf_erklaeren` | Rückgaben |
-| `ticket_anlegen`, `ticket_antworten`, `ticket_status` | Support |
+| `ticket_anlegen`, `ticket_status` | Support über den KMBHelp-Stub (in Staging ein Simulator) |
+| `mandat_erteilen`, `lastschrift_lauf`, `ruecklastschrift` | SEPA über den EBICS-Simulator |
+| `vertrag_abschliessen`, `vertrag_kuendigen` | Abos, Hosting, Leasing, Colocation |
+| `qr_uebergabe`, `abstellen_mit_foto` | Übergabe-Varianten der Zustellung |
+| `alarm_anlegen`, `optin_bestaetigen`, `abmelden` | Newsletter und Alarme |
+| `crawler_lauf` | Marktpreis-Crawler gegen eine Test-Preisseite |
 | `uhr_vorstellen` | Fristen testen |
 | `admin_aktion` | freigegebene Admin-Aktionen mit Testschlüssel |
 | `journal_pruefen`, `journal_ereignisse` | ppc-verify und lesender Zugriff auf Ereignisse eines Vorgangs |
 | `buerf_exportieren`, `buerf_pruefen` | Monatsexport und Brücken-Prüfung |
-| `seda_status` | Cache-Werte (Treffer, Budget, entladene Einträge) |
+| `seda_status` | Speicher, Dateien, Manifest-Version beider seda-Prozesse |
 | `szenario_ausfuehren` | ein Szenario aus dem Katalog vollständig ausführen |
 | `bericht_eintragen` | Befund mit Szenario-ID, Schwere, Belegen (Request-IDs, Mail-IDs, Screenshots) speichern |
 
@@ -92,6 +97,6 @@ Für die Oberfläche nutzt der Agent zusätzlich einen Browser über MCP, zum Be
 
 ## Sicherheit der Testwerkzeuge
 
-1. Testschlüssel und Testgerätezertifikate gibt es nur in Staging. Die Produktion vertraut ihnen nicht (eigene Zwischen-CA „Test“).
+1. Test-Passkeys, Test-Geheimnisse und Test-Signierschlüssel gibt es nur in Staging. Die Produktion kennt sie nicht; ihre öffentlichen Schlüssel stehen in keiner Produktionsliste.
 2. `uhr_vorstellen` und `admin_aktion` existieren nur in Staging-Builds.
 3. Jede Aktion des Agenten wird mit Zeit und Werkzeug protokolliert. Der Bericht verweist darauf.

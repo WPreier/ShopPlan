@@ -1,21 +1,16 @@
 digraph G {
-  graph [rankdir=TB, fontname="Fira Sans", fontsize=22, labelloc=t, label="seda 0.3: Laden bei Bedarf mit Speicherbudget\n ", nodesep=0.4, ranksep=0.45, pad=0.3];
+  graph [rankdir=TB, fontname="Fira Sans", fontsize=22, labelloc=t, label="seda 0.3 im Shop: Veröffentlichen und Ausliefern (ohne Laden bei Bedarf)\n ", nodesep=0.4, ranksep=0.45, pad=0.3];
   node  [fontname="Fira Sans", fontsize=11, shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#A1A1AA", penwidth=1.2, margin="0.14,0.07"];
   edge  [fontname="Fira Sans", fontsize=9.5, color="#52525B", arrowsize=0.7];
-  req  [label="GET/HEAD /pfad", shape=ellipse];
-  man  [label="Pfad im signierten\nManifest der aktiven Generation?", shape=diamond, style="filled", fillcolor="#FFFBEB", color="#D97706"];
-  n404 [label="404 aus Speicher\n(ohne Dateizugriff)", color="#DC2626"];
-  hit  [label="Im Cache und\nHash = Manifest?", shape=diamond, style="filled", fillcolor="#FFFBEB", color="#D97706"];
-  srv  [label="ausliefern\nETag = SHA-256 · br/gzip-Variante\nZugriffszeit aktualisieren", color="#0F766E", penwidth=2];
-  sf   [label="Single-Flight\nnur ein Ladevorgang je Pfad", color="#4F46E5"];
-  load [label="Datei lesen\nopenat2 RESOLVE_BENEATH, keine Symlinks\n≤ max_file_bytes", color="#4F46E5"];
-  chk  [label="SHA-256 = Manifest?", shape=diamond, style="filled", fillcolor="#FFFBEB", color="#D97706"];
-  bad  [label="503 + Alarm\nDatei nicht in Cache", color="#DC2626"];
-  bud  [label="Budget überschritten?\nLRU-Einträge entladen\n(gepinnte nie)", color="#4F46E5"];
-  ins  [label="in Cache einfügen", color="#4F46E5"];
-  sweep[label="Hintergrund-Sweep\nentlädt Einträge nach idle_ttl\nund prüft nach max_ttl neu", style="rounded,dashed"];
-  req -> man; man -> n404 [label=" nein"]; man -> hit [label=" ja"];
-  hit -> srv [label=" ja"]; hit -> sf [label=" nein"];
-  sf -> load -> chk; chk -> bad [label=" nein"]; chk -> bud [label=" ja"]; bud -> ins -> srv;
-  sweep -> hit [style=dashed, arrowhead=none];
+  md   [label="Inhalte (Markdown im Repo inhalte/)\nKatalogdaten aus PostgreSQL", color="#0F766E"];
+  gen  [label="ppc-sitegen\nLayout-Vertrag · askama · Pflichtblöcke", color="#0F766E"];
+  pubd [label="ppc-pubd\nneue Generation · signiertes Manifest\nhöchstens alle 5 Minuten", color="#DC2626"];
+  s1   [label="seda Seiten (www.<shop>)\nalle Dateien im Speicher\nETag · br/gz · Header", color="#DC2626"];
+  s2   [label="seda Medien (medien.<shop>)\nBilder · 3D (.glb) · Datenblätter\nRange · Grenze je Datei", color="#DC2626"];
+  sedat[label="sedat\nTLS 1.3 X25519MLKEM768", color="#DC2626", penwidth=2];
+  cli  [label="Browser", shape=ellipse];
+  chk  [label="Manifest-Prüfung\nHash falsch → 503 + Alarm", color="#C2410C"];
+  md -> gen -> pubd; pubd -> s1 [label=" Reload\nunveränderte Dateien\nwiederverwendet"]; pubd -> s2 [label=" Reload"];
+  s1 -> chk [dir=both, style=dashed]; s2 -> chk [dir=both, style=dashed];
+  cli -> sedat -> s1; sedat -> s2;
 }

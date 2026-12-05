@@ -2,36 +2,50 @@
 
 ## Aufbau
 
-Die Admin-App verwendet denselben Stack wie CurdCMS: WPF, C#, .NET 10 LTS, MVVM. Modelle, Validierung und API-Client liegen in einer gemeinsamen Bibliothek. Die App spricht **nur** mit der Admin-API von ppc-core. Auf dem Arbeitsplatz liegen keine Datenbank-Zugangsdaten.
+Die Admin-App ist eine Windows-Anwendung in WPF, C#, .NET 10 LTS, MVVM. Sie ist **strikt vom Kern getrennt**: Sie spricht **nur** mit der Admin-API und dem Admin-MCP von ppc-core. Auf dem Arbeitsplatz liegen keine Datenbank-Zugangsdaten und keine Geschäftslogik, nur Darstellung und Eingabe.
+
+Diese Trennung hält zwei Wege offen:
+- KI-Werkzeuge im Büro können dieselben Funktionen über den Admin-MCP nutzen.
+- Admin-App und CurdCMS können später zu einem Produkt zusammenwachsen, ohne den Kern zu ändern. Die Template-Sprache wird dann Liquid ([03](03-webseiten-seda.md)).
 
 | Bereich | Funktionen |
 |---|---|
-| Katalog | Produkte, Merkmale, Kategorien, Bilder, Pflichtangaben (GPSR, Energie, Ladegerät, Garantie, Updates), Zuordnung zu Händlerartikeln, Seiten neu erzeugen, Prüfung „veröffentlichbar“ |
-| Beschaffung | Feeds, Laufprotokolle, Staging-Fehler, Lieferantenbestellungen, Wareneingang mit Seriennummern und Charge |
-| Preise | Regeln, Vorschläge freigeben oder ablehnen, Kundenkonditionen, Zahlart-Rabatte, Aktionen mit 30-Tage-Tiefstpreis |
-| Kunden | Konten, Freigabe für Rechnungskauf, UID-Prüfungen, Direktkunden anlegen und für sie bestellen, DSGVO-Anfragen |
-| Aufträge | Bestellungen, Angebote, Rechnungen, offene Posten, Skonto, Zahlungserinnerungen, Zahlungsabgleich (camt, Stripe, Mollie) |
-| Lieferung | Touren planen und freigeben, Zustellgeräte verwalten und sperren, Pakete in AT |
-| Rückgaben | Rücktritte, Abholungen, Entsorgung, Gutschriften, Guthaben, Auszahlungen |
-| Support | Tickets, Antworten, Vorlagen, Fristen |
-| Belege | Archiv durchsuchen, Papierausnahmen und offene Scans |
-| Journal | nur lesen: Ereignisse je Einheit, Charge, Vorgang; Ergebnis von ppc-verify; Storno als eigene Aktion |
-| Buchführung | Monatsabschluss, BuErf-Paket, Kontrollliste, Status der Brücke |
-| Betrieb | Dienststatus, Feed-Alarme, Siegel, Sicherungen, Zertifikatsabläufe, seda-Cache |
+| Katalog | Produkte, Merkmale, Kategorien, Artikelgruppen, Bilder, 3D-Modelle, Pflichtangaben, Kompatibilitätsmerkmale, Zuordnung zu Händlerartikeln, Seiten neu erzeugen, Prüfung „veröffentlichbar“ |
+| Pakete | Paket-Editor: Stückliste aus Produkten und Dienstleistungen, Wahlpositionen, automatischer Preis, Kompatibilitätsprüfung, Vorschau |
+| Beschaffung | Feeds, Laufprotokolle, Lieferantenbestellungen, Wareneingang mit Seriennummern und Etikettendruck, Reklamationen beim Lieferanten |
+| Preise | Regeln, Vorschläge freigeben, Kundenkonditionen, **Zahlart-Rabatte je Artikel, Gruppe, Kunde**, Aktionen, **Marktpreise mit Verlauf** |
+| Kunden | Konten, Firmen und Firmenbenutzer, Freigabe für Rechnungskauf, Kreditlimit, UID-Prüfungen, SEPA-Mandate, Sperren, Direktkunden, DSGVO-Anfragen |
+| Aufträge | Bestellungen, Angebote, Rechnungen, offene Posten, Skonto, **Mahnwesen**, Zahlungsabgleich (camt, Stripe), Rückbuchungen |
+| Verträge | Abos, Miete, Leasing, Colocation: anlegen, ändern, verlängern, kündigen, sperren; Abrechnungslauf; Mietgeräte |
+| Lieferung | Touren planen und freigeben, Zustell-Konten und Passkeys sperren, Pakete, Lieferstörungen |
+| Rückgaben | Widerrufe, Abholungen, Datenlöschung, Entsorgung, Gutschriften, Guthaben, Auszahlungen |
+| Support | Liste der verknüpften KMBHelp-Tickets, Erfassung von Widerrufen und Gewährleistungsfällen aus Tickets |
+| Marketing | Newsletter schreiben und versenden (nur an bestätigte Empfänger), Alarme, Feeds |
+| Belege | Archiv, Vorlagen mit Vorschau und Freigabe, Papierausnahmen |
+| Journal | nur lesen: Ereignisse je Einheit, Charge, Vorgang, Vertrag; Ergebnis von ppc-verify; Siegel; Storno als eigene Aktion |
+| Buchführung | Monatsabschluss, BuErf-Paket, OSS-Meldedaten, Inventur, Status der Brücke |
+| Statistik | Besuche, Suchbegriffe, Umsatz, Ertrag je Einheit ([21](21-marketing.md)) |
+| Betrieb | Dienststatus, Feed- und Crawler-Alarme, Siegel, Zertifikatsabläufe, seda-Speicher |
 
 ## Sicherheit
 
-1. Verbindung nur über WireGuard mit Rosenpass, darin mTLS mit Gerätezertifikat (Schlüssel im TPM).
-2. Anmeldung mit Windows Hello oder FIDO2-Schlüssel.
-3. **Jede ändernde Aktion wird signiert**, mit Ed25519 und ML-DSA-65. .NET 10 bringt ML-DSA mit (Windows 11 24H2/25H2, Windows Server 2025). ppc-core prüft beide Signaturen und schreibt ADMIN_AKTION ins Journal.
-4. Kritische Aktionen verlangen eine zweite Bestätigung mit Begründung:
+1. Verbindung zu `admin.<shop>` über TLS 1.3 mit X25519MLKEM768. Erreichbar nur aus freigegebenen Netzen (O-30). Kein VPN, keine eigenen Zertifikate.
+2. Anmeldung mit **Passkey** (Windows Hello oder FIDO2-Schlüssel) über die WebAuthn-Schnittstelle von Windows.
+3. **Jede ändernde Aktion wird mit dem Passkey bestätigt**: Die App bildet einen Hash über die Aktion, der Passkey signiert ihn als WebAuthn-Assertion. ppc-core prüft die Assertion und schreibt ADMIN_AKTION mit Assertion ins Journal. Für Massenaktionen gilt eine Bestätigung je Stapel.
+4. Kritische Aktionen verlangen eine Begründung und, sobald es mehrere Personen gibt, eine zweite Person:
    - Preisfreigabe außerhalb der Schutzregel
    - Storno
-   - Auszahlung von Guthaben
-   - Freigabe für Rechnungskauf
-   - Sperre eines Zustellgeräts
-5. Verteilung als signiertes MSIX-Paket. Bau und Signatur per PowerShell-Skript.
+   - Auszahlung von Guthaben, Erstattung per Überweisung
+   - Freigabe für Rechnungskauf, Kreditlimit
+   - Sperre und Entsperrung
+   - Freigabe einer Belegvorlage
+5. Rollen für spätere Mitarbeiter: Verwaltung, Zustellung, Buchhaltung (nur lesen), Technik.
+6. Verteilung als MSIX-Paket, signiert mit einem Code-Signing-Zertifikat einer öffentlichen Stelle oder über Microsoft Store/Trusted Signing (O-41). Bau per PowerShell.
+
+## Admin-MCP
+
+Der Admin-MCP bietet dieselben Funktionen wie die Admin-API als MCP-Werkzeuge, mit derselben Anmeldung und derselben Passkey-Bestätigung für Änderungen. Lesende Werkzeuge (Berichte, Suche, Status) dürfen KI-Assistenten im Büro ohne Bestätigung nutzen, ändernde nie ohne Passkey.
 
 ## Tests
 
-Die Admin-App wird über FlaUI (UI-Automatisierung, C#) getestet. Die gleichen Abläufe stehen in `ppc-test-mcp` als Werkzeug `admin_aktion` zur Verfügung, damit der KI-Agent sie prüfen kann.
+Die Admin-App wird über FlaUI getestet. Dieselben Abläufe stehen in `ppc-test-mcp` als Werkzeug `admin_aktion` zur Verfügung (mit Test-Passkey auf Staging).

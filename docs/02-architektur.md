@@ -2,79 +2,113 @@
 
 ![Systemarchitektur](../diagramme/01_systemarchitektur.png)
 
+## Grundsätze
+
+1. **Statisch, was statisch sein kann.** Katalog-, Inhalts- und Rechtsseiten sowie Medien liefert seda hinter sedat.
+2. **Jeder dynamische Dienst hat seinen eigenen Eingang.** APIs und MCP laufen nicht über sedat. Jeder öffentliche Dienst terminiert TLS selbst, mit einem lokal eingebundenen Klon der sedat-Bausteine.
+3. **Kerndienste sind nie öffentlich.** Sie sind nur aus dem internen Netz erreichbar.
+4. **Keine eigene PKI.** Server weisen sich mit Let's-Encrypt-Zertifikaten aus, Personen mit Passkeys, Dienste untereinander mit privaten Geheimnissen (HMAC-signierte Anfragen).
+5. **Alles ist Open Source.** Sicherheit beruht auf Geheimnissen und Schlüsseln, nicht auf verborgenem Code.
+
 ## Komponenten
 
 | Komponente | Aufgabe | Technik | Status |
 |---|---|---|---|
-| sedat | TLS 1.3 mit X25519MLKEM768, HTTP/1.1, h2, h3, Limits, IP-Sperren, Routing, ACME | Rust | vorhanden; PQC-Anpassung durch PPC |
-| seda | statische Seiten, Laden bei Bedarf, Speicherbudget, TTL | Rust | vorhanden; Version 0.3 nötig ([03](03-webseiten-seda.md)) |
-| ppc-pubd | nimmt signierte Seiten-Generationen an, schaltet um, löst seda-Reload aus | Rust | neu |
-| ppc-account | Registrierung, Anmeldung, MFA, Passkeys, Konto, Widerrufsbutton, DSGVO | Rust-Bridge | neu |
-| ppc-shop | Preise und Lager abfragen, Warenkorb, Kasse, Bestellung, Angebot, Rückgabe | Rust-Bridge | neu |
-| ppc-payhook | Webhooks von Stripe und Mollie annehmen | Rust-Bridge | neu |
-| ppc-support | Tickets aus Formular, Konto und Mail | Rust-Bridge + Modul in ppc-core | neu |
-| ppc-mcp | MCP-Server: Suche, Produkt, Verfügbarkeit, angemeldet Bestellstatus und Rückgabe | Rust | neu |
-| ppc-contact | Kontaktformular mit ALTCHA | Go | vorhanden |
-| M-Con | Mail-Queue, Versand, .eml-Archiv | Go | vorhanden; Vorlagen und PDF-Anhänge ergänzen |
-| ppc-core | Katalog, Preis, Kunde, Auftrag, Beleg, Zahlung, Lieferung, Rückgabe, Support; Zustell-API, Admin-API | Rust | neu |
-| ppc-ledger | einziger Schreiber des Journals, Hash-Kette, Siegel | Rust | neu |
-| ppc-verify | unabhängige Prüfung von Journal, Siegeln, Belegen, Sichten | Rust, getrennter Code | neu |
-| ppc-feed-* | Importmodule je Händler bzw. Format | Rust, systemd-Timer | neu |
-| ppc-sitegen | Katalogseiten und signiertes Manifest | Rust | neu |
-| ppc-buerf | BuErf-Paket je Monat | Rust | neu |
-| BuErf-Brücke | Annahme und Prüfung der Pakete neben dem BMD-Server | Rust, eigenes Projekt | optional ([bmd/bruecke](../bmd/bruecke/README.md)) |
+| sedat | öffentlicher Eingang für die statischen Seiten: TLS 1.3 mit X25519MLKEM768, h2/h3, Limits, IP-Sperren, ACME | Rust | vorhanden, PQC fertig |
+| seda | statische Seiten und Medien aus dem Speicher | Rust | vorhanden 0.2.3; Version 0.3 nötig ([03](03-webseiten-seda.md)) |
+| `sedat-kern` | Klon der sedat-Bausteine als Bibliothek: TLS mit aws-lc-rs, ACME DNS-01, Limits, Sperren, Audit-Log, Prometheus | Rust-Crate im PPCShop-Workspace | neu (aus sedat übernommen) |
+| `ppc-edge` | ein Programm mit Modulen: Konto, Warenkorb, Kasse, Suche, Preise/Lager, Widerruf, Rückgabe, Alarme, Newsletter, Zustellung, Signierseite für Empfänger | Rust, je Modul eigener Listener möglich | neu |
+| `ppc-payhook` | Webhooks von Stripe; eigener Prozess | Rust | neu |
+| `ppc-mcp` | öffentlicher MCP-Server, anonym; eigener Prozess | Rust | neu |
+| `ppc-pubd` | nimmt signierte Seiten-Generationen an, schaltet um, löst seda-Reload aus | Rust | neu |
+| tannbru | Kontaktformular mit ALTCHA, Übergabe an M-Con | Go | vorhanden (Nachfolger von ppc-contact) |
+| M-Con | Mail-Queue, Versand, .eml-Archiv | Go | vorhanden 0.1.5; keine Änderung nötig |
+| `ppc-core` | Katalog, Preis, Pakete, Kunde, Auftrag, Vertrag/Abo, Beleg, Zahlung, Mahnwesen, Lieferung, Rückgabe, Steuer/OSS; Admin-API, Zustell-API | Rust | neu |
+| `ppc-admin-mcp` | MCP-Zugang zur Verwaltung (für die Admin-App und KI-Werkzeuge im Büro) | Rust, Teil von ppc-core oder eigener Prozess | neu |
+| `ppc-ledger` | einziger Schreiber des Journals; übernimmt Anträge aus dem Postausgang | Rust | neu |
+| `ppc-signer` | Signierdienst: Ed25519 und ML-DSA-65 für Siegel, Manifeste, BuErf-Pakete, Releases | Rust, eigene VM | neu |
+| `ppc-verify` | unabhängige Prüfung von Journal, Siegeln, Belegen, Sichten; öffentlich nutzbar | Rust, getrennter Code | neu |
+| `ppc-feed-*` | Importmodule je Distributor bzw. Format | Rust, systemd-Timer | neu |
+| `ppc-crawl` | Marktpreise von Lieferanten, Portalen, Mitbewerbern | Rust, systemd-Timer | neu |
+| `ppc-sitegen` | Katalogseiten, Feeds für Preisvergleich, Sitemap, signiertes Manifest | Rust | neu |
+| `ppc-docgen` | PDF/A aus Vorlagen (Rechnung, Gutschrift, Lieferschein, Bestätigung) und E-Rechnung (ebInterface, Peppol UBL) | Rust, Typst als Bibliothek | neu |
+| `ppc-bank` | EBICS: camt.053/054 abholen, pain.008 (Lastschrift) und pain.001 (Erstattungen) einreichen | Rust | neu |
+| `ppc-buerf` | BuErf-Paket je Monat | Rust | neu |
+| `ppc-stats` | Statistik aus Logs, ohne Cookies | Rust | neu |
+| BuErf-Brücke | Annahme und Prüfung der Pakete neben dem BMD-Server | Rust, eigenes Repository | optional |
 | PostgreSQL | System of Record | Linux | neu |
 | Redis | Sitzungen, Warenkörbe, Preis-Cache, Zähler | Linux | neu |
 | PPC Admin | Verwaltung | Windows, WPF, .NET 10 | neu |
-| Zustell-App | Touren, Scan, Unterschrift, Rücknahme | PWA (Browser) | neu |
-| CurdCMS | Templates und Inhaltsseiten | Windows, WPF | in Planung |
-| ppc-testclient, ppc-test-mcp | automatische und KI-gestützte Tests | Rust | neu ([tests/](../tests/)) |
+| Zustell-PWA | Touren, Scan, Übergabe, Rücknahme; nur online | Browser | neu |
+| KMBHelp | Tickets | bestehendes Produkt | Anbindung über Stub ([11](11-support-nachverfolgung.md)) |
+| `ppc-testclient`, `ppc-test-mcp` | automatische und KI-gestützte Tests | Rust | neu |
+
+## Adressen
+
+Die Domain des Shops ist noch festzulegen (O-29). Platzhalter `<shop>`:
+
+| Adresse | Dienst | Inhalt |
+|---|---|---|
+| `www.<shop>` | sedat → seda-seiten | Katalog, Inhalts- und Rechtsseiten, Zustell-PWA (Dateien) |
+| `medien.<shop>` | sedat → seda-medien | Bilder, 3D-Modelle, Datenblätter |
+| `konto.<shop>` | ppc-edge | alle dynamischen Seiten und APIs (Konto, Warenkorb, Kasse, Suche, Widerruf, Rückgabe, Alarme, Zustell-API, Signierseite) |
+| `pay.<shop>` | ppc-payhook | Webhooks der Zahlungsanbieter |
+| `mcp.<shop>` | ppc-mcp | MCP (Streamable HTTP) |
+| `kontakt.<shop>` | tannbru | Kontaktformular, ALTCHA |
+| `admin.<shop>` | ppc-core Admin-API und Admin-MCP | nur aus freigegebenen Netzen (O-30) |
+
+Alle Adressen gehören zur selben Domain und sind damit „same-site“: Das Sitzungscookie mit `SameSite=Strict` funktioniert, Formulare auf `www` senden an `konto`. Jede Adresse hat ein eigenes Let's-Encrypt-Zertifikat über DNS-01.
 
 ## Netzzonen
 
 | Zone | Rechner | Dienste | Erreichbar von |
 |---|---|---|---|
-| DMZ | Edge-VM | sedat (443/TCP, 443/UDP), seda, Bridges, ppc-pubd, ppc-mcp | Internet nur auf 443 |
-| App | App-VM | ppc-core, ppc-ledger, ppc-verify, Importmodule, ppc-sitegen, ppc-buerf, M-Con | Edge-VM (mTLS), Büro über WireGuard |
-| Daten | Daten-VM | PostgreSQL, Redis | nur App-VM über WireGuard mit Rosenpass |
-| Archiv | extern | WORM-Objektspeicher | App-VM |
-| Büro | Pilgersdorf | Admin-PCs, KI-Laufzeit, Zustellgeräte (unterwegs über sedat) | WireGuard mit Rosenpass |
+| Rand | Edge-VM | sedat, seda, ppc-pubd, ppc-edge, ppc-payhook, ppc-mcp, tannbru | Internet nur auf 443 |
+| Kern | App-VM | ppc-core, ppc-admin-mcp, ppc-ledger, ppc-verify, Importe, Crawler, ppc-sitegen, ppc-docgen, ppc-bank, ppc-buerf, ppc-stats, M-Con | Edge-VM und Büro über TLS |
+| Signatur | Signier-VM | ppc-signer | nur App-VM |
+| Daten | Daten-VM | PostgreSQL, Redis | nur App-VM |
+| Archiv | WORM-Objektspeicher | Belege, Siegel, Manifeste | App-VM |
+| Büro | Pilgersdorf | Admin-PCs, KI-Laufzeit, Zustellgeräte (unterwegs über das Internet) | – |
 
-Die Edge-VM hat weder Datenbankzugang noch fremde Geheimnisse. Ein Angreifer, der sie übernimmt, sieht statische Seiten und dieselben Schnittstellen, die ohnehin öffentlich sind.
+Rechenzentrum, Cluster, Netz und Sicherung verantwortet PPC selbst (Proxmox-Cluster mit Ceph, mehrfache Absicherung, Starlink als Management-Rückfall, dreifache Sicherung lokal und entfernt). Der Plan nimmt an, dass diese Ebene immer funktioniert.
+
+Die Edge-VM hat weder Datenbankzugang noch Geheimnisse der Kerndienste außer den eigenen HMAC-Schlüsseln zu ppc-core.
 
 ## Entscheidungen
 
 | Nr. | Entscheidung | Begründung |
 |---|---|---|
-| ADR-01 | Eigenbau statt Shop-Software | keine Abhängigkeit; Aufwand vergleichbar mit dem Erlernen von Shopware |
-| ADR-02 | Statische Seiten über seda, Dynamisches nur unter `/api/` | kleinste Angriffsfläche, schnell, billig |
-| ADR-03 | sedat einziger öffentlicher Eingang | TLS, Limits, Härtung an einer Stelle |
-| ADR-04 | Bridges nach dem Muster von ppc-contact | Prüfung am Rand, Kerndienste nie öffentlich |
-| ADR-05 | ppc-core als modularer Monolith; ppc-ledger und ppc-verify getrennt | einfacher Betrieb, getrennte Rechte am Journal |
-| ADR-06 | **PostgreSQL** als einzige Datenbank | Open Source, keine Edition-Grenzen, beste Rust-Unterstützung, PITR eingebaut ([05](05-daten-postgresql-redis.md)) |
-| ADR-07 | Journal mit Rechte-Trennung, Triggern, Hash-Kette, hybriden Siegeln, WORM-Kopie | Unveränderbarkeit unabhängig von einem Datenbankprodukt prüfbar ([06](06-journal.md)) |
-| ADR-08 | **Redis** als Cache, nie Quelle der Wahrheit | Vorgabe; Valkey als gleichwertige Alternative |
-| ADR-09 | Importmodule als Rust-Binaries mit systemd-Timern | kein Python/PHP, robust, einzeln austauschbar |
-| ADR-10 | Admin als WPF-App, .NET 10, nur über Admin-API | gleicher Stack wie CurdCMS, ML-DSA in .NET 10 |
-| ADR-11 | Zustell-App als **PWA** | JavaScript erlaubt; kein App-Store; Kamera, Offline-Speicher und Unterschrift im Browser |
-| ADR-12 | Alle Mails über M-Con | Queue, Wiederholung, .eml-Archiv als Nachweis |
-| ADR-13 | **Zahlungsadapter** mit Stripe und Mollie, EPC-QR-Überweisung | Kosten, Ausfallsicherheit, kein Anbieter-Lock-in ([08](08-zahlung.md)) |
-| ADR-14 | Hybride Kryptografie (klassisch + PQC) | Siegel und Belege müssen über 7 Jahre prüfbar bleiben ([14](14-sicherheit-pqc.md)) |
-| ADR-15 | MCP-Server getrennt in öffentlich (`ppc-mcp`) und Test (`ppc-test-mcp`) | KI-Assistenten der Kunden ja, Testwerkzeuge nie in Produktion |
-| ADR-16 | Testuhr und Testdoppel als Bestandteil der Architektur | Fristen und Partner sind sonst nicht automatisch prüfbar ([15](15-tests.md)) |
-| ADR-17 | BuErf-Paket nach BMD-Standard; Brücke als eigenes, wiederverwendbares Projekt | BMD kann den Import mit Belegen selbst; die Brücke sichert Annahme und Prüfung |
-| ADR-18 | Verworfen: Shopware, Odoo, WooCommerce/WordPress, Shopify, nopCommerce, sevDesk, MS SQL Server | siehe Versionen 0.2 und 0.3 sowie [05](05-daten-postgresql-redis.md) |
+| ADR-01 | Eigenbau statt Shop-Software, Open Source | keine Abhängigkeit; verkauft wird die Dienstleistung |
+| ADR-02 | Statische Seiten über sedat und seda | kleinste Angriffsfläche, schnell, billig |
+| ADR-03 | APIs und MCP als eigene Dienste mit eigenem TLS-Eingang (`sedat-kern`) | Vorgabe; Trennung der Angriffsflächen, unabhängige Updates |
+| ADR-04 | `ppc-edge` als ein Programm mit Modulen; `ppc-payhook` und `ppc-mcp` getrennt | weniger Betriebsaufwand für eine Person; Webhooks und MCP haben andere Angriffsflächen |
+| ADR-05 | ppc-core als modularer Monolith; ppc-ledger, ppc-signer und ppc-verify getrennt | einfacher Betrieb, getrennte Rechte am Journal und an den Schlüsseln |
+| ADR-06 | PostgreSQL als einzige Datenbank | Open Source, beste Rust-Unterstützung, PITR |
+| ADR-07 | Journal mit Postausgang, Rechte-Trennung, Hash-Kette, hybriden Siegeln, WORM-Kopie und öffentlichen Siegeln | Unveränderbarkeit unabhängig prüfbar ([06](06-journal.md)) |
+| ADR-08 | Redis als Cache, nie Quelle der Wahrheit | Vorgabe; Valkey gleichwertig |
+| ADR-09 | Importmodule und Crawler als Rust-Binaries mit systemd-Timern | kein Python/PHP, einzeln austauschbar |
+| ADR-10 | Admin als WPF-App (.NET 10), strikt getrennt über Admin-API und Admin-MCP | Windows Hello und Passkeys; spätere Zusammenführung mit CurdCMS bleibt möglich |
+| ADR-11 | Zustell-App als PWA, nur online, ohne lokale Daten | ein Web-Stack, kein App-Store, nichts zu verlieren |
+| ADR-12 | Alle Mails über M-Con; Texte erzeugt ppc-core | M-Con bleibt unverändert und wiederverwendbar |
+| ADR-13 | Zahlungsadapter; Stripe, SEPA über EBICS, EPC-QR | Kosten, kein Anbieter-Lock-in |
+| ADR-14 | Hybride Kryptografie im Schlüsselaustausch und in den Siegeln | Belege und Siegel 7 Jahre prüfbar, Schutz vor späterer Entschlüsselung |
+| ADR-15 | Keine eigene PKI | Vorgabe; weniger Betrieb, Let's Encrypt und Passkeys decken alles ab |
+| ADR-16 | Testuhr und Testdoppel als Teil der Architektur | Fristen und Partner sind sonst nicht prüfbar |
+| ADR-17 | Layout-Vertrag statt gemeinsamer Template-Dateien; askama im Shop; Liquid als spätere gemeinsame Template-Sprache für Rust und .NET | Prüfung beim Bauen; Weg zur Zusammenführung mit CurdCMS offen |
+| ADR-18 | Rechnungen über Typst-Vorlagen, E-Rechnung ebInterface 6.1 | grafisch gestaltbar, PDF/A, österreichischer Standard |
+| ADR-19 | Tickets in KMBHelp | vorhandenes Produkt; keine zweite Ticketverwaltung |
+| ADR-20 | Verworfen: Shopware, Odoo, WooCommerce, Shopify, nopCommerce, MS SQL Server, WireGuard, eigene PKI, Offline-Zustell-App, CurdCMS-Einbindung | siehe Fassungen 0.2 bis 0.4.1 und Review |
 
 ## Programmiersprachen
 
-| Bereich | Sprache | Begründung |
-|---|---|---|
-| alle Server-Dienste, Importe, Prüfprogramme, Testclient | Rust | Vorgabe, Speichersicherheit, ein Binary je Dienst |
-| M-Con, ppc-contact (bestehend) | Go | bleiben unverändert |
-| Admin-App | C# (.NET 10) | Windows, gleicher Stack wie CurdCMS |
-| Shop-Seiten, Zustell-PWA, Browser-Tests | HTML, CSS, JavaScript ohne Framework | Browser |
-| Betrieb, Auslieferung, PKI | Shell, PowerShell | nur Abläufe, keine Geschäftslogik |
-| Templates | askama (Rust, zur Bauzeit geprüft), Scriban in CurdCMS | keine Laufzeit-Skriptsprache |
+| Bereich | Sprache |
+|---|---|
+| alle Server-Dienste, Importe, Crawler, Prüfprogramme, Testclient | Rust |
+| M-Con, tannbru (bestehend) | Go |
+| Admin-App | C# (.NET 10) |
+| Shop-Seiten, Zustell-PWA, Browser-Tests | HTML, CSS, JavaScript ohne Framework |
+| Betrieb, Auslieferung | Shell, PowerShell |
+| Templates | askama (Seiten, Mails), Typst (Belege) |
 
 Nicht verwendet: Python, PHP.
 
@@ -82,14 +116,17 @@ Nicht verwendet: Python, PHP.
 
 | Partner | Weg | Umsetzung |
 |---|---|---|
-| Distributoren | HTTPS, SFTP, REST, EDIFACT | ppc-feed-* (Distributoren betreut PPC selbst) |
+| Distributoren | HTTPS, SFTP, REST, EDIFACT | ppc-feed-* |
+| Preisportale, Mitbewerber | HTTPS (öffentliche Seiten, offizielle Schnittstellen bevorzugt) | ppc-crawl ([07](07-import-preis.md)) |
+| Preisvergleich (Geizhals, idealo, Google Merchant) | Feed-Dateien | ppc-sitegen |
 | Stripe | REST-API, Webhook | Zahlungsadapter, ppc-payhook |
-| Mollie | REST-API, Webhook | Zahlungsadapter, ppc-payhook |
-| Bank | camt.053/054 (Weg offen, O-14) | ppc-core |
-| FinanzOnline / VIES | Webservice / REST | UID Stufe 2 |
+| Bank (Sparkasse, später weitere) | EBICS 3.0: camt.053/054, pain.001, pain.008 | ppc-bank |
+| FinanzOnline / VIES | Webservice / REST | UID Stufe 2, OSS-Meldedaten |
 | Paketdienst AT | REST | Etikett, Sendungsverfolgung (O-15) |
-| KMB / BMD | BuErf-Paket, Brücke oder vereinbarter Kanal | ppc-buerf |
+| KMB / BMD | BuErf-Paket | ppc-buerf |
+| KMBHelp | REST (Stub) | ppc-core ([11](11-support-nachverfolgung.md)) |
+| E-Rechnung | Mail mit XML, Peppol, E-Rechnung.gv.at | ppc-docgen |
 | Mailserver | SMTP | M-Con |
 | WORM-Speicher | S3-API mit Object Lock | ppc-core, ppc-ledger |
-| Let's Encrypt | ACME | sedat |
+| Let's Encrypt | ACME DNS-01 | sedat, sedat-kern |
 | Zeit | NTS | chrony |

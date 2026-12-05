@@ -38,7 +38,7 @@ Führe jedes Szenario aus `tests/szenarien.md` aus. Reihenfolge: zuerst Priorit�
 
 Spiele mindestens diese Lebensläufe frei durch und weiche dabei vom Normalweg ab (zurück-Taste, zwei Tabs, Abbruch mitten in der Zahlung, falsche Eingaben, sehr lange Texte, Umlaute, Sonderzeichen, Mobilansicht):
 
-1. Privatkunde aus Wiener Neustadt kauft einen Laptop **ohne** Netzteil, zahlt mit Karte, bekommt ihn zugestellt, tritt am Tag 12 über den Widerrufsbutton zurück.
+1. Privatkunde aus Wiener Neustadt kauft einen Laptop **ohne** Netzteil, zahlt mit Karte, bekommt ihn zugestellt, tritt am Tag 12 über den Widerrufsbutton (ohne Anmeldung) zurück.
 2. Privatkunde aus Salzburg (über 200 km) bestellt Peripherie als Paket, verfolgt die Sendung, meldet einen Defekt, bekommt Verkaufspreis + 10 % gutgeschrieben und lässt es als Guthaben stehen, kauft später damit ein.
 3. Firma aus Oberwart bestellt zwei Mini-PCs auf Rechnung, zahlt in der Skontofrist per EPC-QR, fragt über ein Ticket nach einer Einrichtung.
 4. Slowakische Firma mit gültiger UID (Adresse innerhalb von 200 km) bestellt einen Server: netto, Zustellung, Nachweis der innergemeinschaftlichen Lieferung. Dieselbe Firma versucht Abholung.
@@ -53,7 +53,7 @@ Prüfe auf Startseite, Kategorie, Produkt (Mini-PC, Laptop, Monitor, Software-Ab
 - GPSR-Angaben, Energieetikett, Ladegerät-Piktogramm
 - Gewährleistungs-Hinweis und Haltbarkeitslabel
 - Pflichtinformationen vor dem Bestellbutton, Beschriftung des Buttons
-- Widerrufsbutton im Konto
+- Widerrufsbutton im Konto und ohne Anmeldung erreichbar
 - kein OS-Plattform-Link, Hinweis zur Schlichtungsstelle
 - keine Cookies ohne Anmeldung
 - keine pauschalen Umweltaussagen

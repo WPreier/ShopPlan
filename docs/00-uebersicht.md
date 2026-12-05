@@ -1,74 +1,85 @@
 # 00 Übersicht
 
-Version 0.4 · Stand 5. Dezember 2026 · ersetzt 0.3 (SQL Server) und 0.2 (Shopware)
+Fassung 0.5.0 · Stand 5. Dezember 2026 · Entwurf zur Abstimmung · ersetzt 0.4.1
 
 ## Worum es geht
 
-PPCShop ist der Webshop von PPC in Pilgersdorf. Kunden sind Privatpersonen und Firmen in Ostösterreich, der Shop läuft nur auf Deutsch und nur nach österreichischem Recht. Angeboten werden:
-- ausgewählte Komplettsysteme (Mini-PCs, Laptops, Convertibles, Macs, NAS, Server)
+PPCShop ist der Webshop von PPC (Einzelunternehmen Ing. Wolfgang Preier, Pilgersdorf). Kunden sind zu etwa 90 % Firmen und zu 10 % Privatpersonen, vor allem in Ostösterreich. Der Shop läuft auf Deutsch und nach österreichischem Recht. Angeboten werden:
+- ausgewählte Komplettsysteme und **Pakete** (Laptop-, Arbeitsplatz-, NAS- und Server-Pakete)
 - Peripherie und Drucker
-- Hosting bei Malama GmbH
-- eigene Software-Abos
+- **Hosting** als Miete, als Leasing und als Colocation (Kunde stellt die Hardware)
+- eigene **Software-Abos**
+- Dienstleistungen: Einrichtung, **Datenlöschung und Entsorgung**
 
-PPC baut den Shop **vollständig selbst**. Damit gibt es keine Abhängigkeit von fremder Shop-Software, von Plugins oder von Lizenzgrenzen.
+PPC baut den Shop **vollständig selbst** und veröffentlicht ihn **vollständig als Open Source**, mit Beschreibung und Dokumentation. Verkauft wird die Dienstleistung, nicht die Software.
 
 ## Der Aufbau in einem Absatz
 
-**sedat** ist der einzige öffentliche Eingang. Dahinter liefert **seda** die statischen Seiten aus: Dateien werden bei Bedarf geladen, unter einem festen Speicherbudget gehalten und nach einer einstellbaren Zeit wieder entladen.
-
-Alles Dynamische läuft über **Bridges** nach dem Muster von ppc-contact: Konto, Warenkorb, Kasse, Zahlungs-Webhooks, Rückgabe und Support. Die Bridges sprechen mit den **Kerndiensten in Rust** auf Linux. Diese nutzen **PostgreSQL** als einzige Quelle der Wahrheit und **Redis** als Schlüssel-Wert-Cache.
-
-Weitere Bestandteile:
-- **ppc-ledger** schreibt als einziger Dienst in das **unveränderliche Journal**: Charge, alle Kosten, Erlös, Spesen und Rabatte je Einheit.
-- **M-Con** verschickt alle Mails.
-- **Stripe** und **Mollie** wickeln die Online-Zahlung ab, Überweisung per **EPC-QR** ist die günstigste Zahlart.
-- Monatlich geht ein **BuErf-Paket** mit allen PDFs an **KMB (BMD)**, wahlweise über eine eigene **BuErf-Brücke**.
-- Die **Administration** ist eine Windows-App (WPF, .NET 10), die **Zustell-App** eine PWA.
-- Ein **MCP-Server** macht Suche und Bestellstatus für KI-Assistenten zugänglich.
-- Ein **Testclient** und ein **KI-Prüfprompt** prüfen jede Funktion automatisch.
+**sedat** liefert über **seda** die statischen Seiten aus. Alles Dynamische läuft über **eigene Dienste mit eigenem TLS-Eingang**: `ppc-edge` (Konto, Warenkorb, Kasse, Suche, Widerruf, Zustellung), `ppc-payhook` (Zahlungs-Webhooks) und `ppc-mcp` (MCP für KI-Assistenten). Jeder dieser Dienste nutzt einen lokal eingebundenen Klon der sedat-Bausteine (TLS mit X25519MLKEM768, Limits, Sperren). Dahinter arbeiten die **Kerndienste in Rust** mit **PostgreSQL** als einziger Quelle der Wahrheit und **Redis** als Cache. **ppc-ledger** schreibt als einziger Dienst ins **unveränderliche Journal**, ein getrennter **Signierdienst** siegelt es, die Siegel werden **öffentlich** gemacht. **M-Con** verschickt alle Mails. Bezahlt wird per **Überweisung mit EPC-QR**, **SEPA-Lastschrift über EBICS**, **Stripe** (Karte, Wallets, eps), Kundenguthaben oder auf Rechnung. Rechnungen entstehen als **PDF/A mit einer Vorlagen-Engine** und als **E-Rechnung (ebInterface)**. Monatlich geht ein **BuErf-Paket** an **KMB (BMD)**. Verwaltet wird über eine **Windows-App (WPF)**, die nur über API und MCP mit dem Kern spricht. Tickets laufen über **KMBHelp**.
 
 ![Systemarchitektur](../diagramme/01_systemarchitektur.png)
 
-## Was sich gegenüber Version 0.3 geändert hat
+## Was sich gegenüber 0.4.1 geändert hat
 
-| Thema | 0.3 | 0.4 | Grund |
+Grundlage sind das [Review 0.0.1](../review/shopplan-review.md) und die Entscheidungen von Wolfgang Preier vom 5.12.2026.
+
+| Thema | 0.4.1 | 0.5.0 | Grund |
 |---|---|---|---|
-| Datenbank | Microsoft SQL Server 2025 | **PostgreSQL** | Open Source ohne Größen- und Speichergrenzen, ausgereifte Rust-Treiber, eingebaute Point-in-Time-Recovery, Journal-Schutz bewährt (siehe [05](05-daten-postgresql-redis.md)) |
-| KV-Cache | Valkey | **Redis** (Valkey bleibt gleichwertige Alternative) | Vorgabe; unverändert intern genutzt |
-| Skriptsprachen | „keine“ | **kein Python und kein PHP**; JavaScript im Browser, Shell und PowerShell für Betrieb erlaubt | Klarstellung |
-| Zustell-App | .NET MAUI | **PWA** | JavaScript ist erlaubt; kein App-Store, ein Web-Stack |
-| Zahlung | Mollie | **Stripe + Mollie** über einen gemeinsamen Adapter, dazu **EPC-QR-Überweisung**; österreichische Anbieter geprüft | Vorgabe, Kosten (siehe [08](08-zahlung.md)) |
-| TLS | sedat wird auf PQC umgestellt | **sedat wird von PPC selbst angepasst**; Plan setzt darauf auf | Klarstellung |
-| Zertifikate | ECDSA, PQC offen | ECDSA bis zur Umstellung von Let's Encrypt auf **Merkle Tree Certificates (2027)** | Ankündigung Let's Encrypt |
-| BMD | BuErf-Export | **BuErf-Paket mit PDFs nach Spezifikation**, optionale **BuErf-Brücke** als eigenes Projekt | Vorgabe |
-| Support | nicht geplant | **Tickets, Nachverfolgung, KI-Assistent mit Kennzeichnung** | Vorgabe (Tests „Support, Ticket“) |
-| MCP | nicht geplant | **ppc-mcp** (öffentlich, lesend) und **ppc-test-mcp** (Staging) | Vorgabe |
-| Tests | Abnahmekriterien je Phase | **vollständiges Testkonzept**, Szenarienkatalog, Testclient, KI-Prüfprompt | Vorgabe |
-| Sicherheitsprüfung | extern beauftragt | **durch PPC selbst** | Vorgabe |
-| Zeitplan | 38 Wochen | **etwa eine Woche je Modul, 12 Modulwochen**; Vorlaufpunkte bei Partnern starten sofort | Arbeitsweise mit Cursor, Claude, ChatGPT |
-| Recht | Matrix | **Rechtsregister mit Download der Originaltexte**, neue Pflichten (GPSR, Ladegerät, EmpCo, Widerrufsbutton, CRA, PHG 2026) | Vorgabe |
+| Eingang für APIs und MCP | über sedat | **eigene Dienste mit eigenem TLS-Eingang** (Klon der sedat-Bausteine je Dienst) | Vorgabe |
+| Bridges | je Bridge ein Programm | **ein Programm `ppc-edge` mit Modulen**, `ppc-payhook` und `ppc-mcp` getrennt | Review E-02 |
+| Journal-Schreibweg | „eine Transaktion über ppc-ledger“ | **Postausgang (Outbox)** mit synchroner Quittung | Review E-01 |
+| Signaturschlüssel | Signierdienst oder Token | **eigener Signierdienst `ppc-signer`** auf eigener VM | Review E-05 |
+| Eigene PKI, mTLS | Root-CA, Zwischen-CA, Dienst- und Gerätezertifikate | **entfällt**: Let's-Encrypt-Zertifikate, Passkeys bei Personen, private Geheimnisse zwischen Diensten | Vorgabe |
+| VPN | WireGuard mit Rosenpass | **kein VPN nötig**; jede Verbindung TLS 1.3 mit X25519MLKEM768. Wo doch ein Tunnel gebraucht wird: OpenVPN mit OpenSSL 3.5 (PQC) | Vorgabe |
+| Templates | „dieselben Templates wie CurdCMS“ | **Layout-Vertrag**, askama im Shop, Liquid als spätere gemeinsame Sprache | Review E-03; CurdCMS wird nicht eingebunden |
+| Admin | WPF „wie CurdCMS“ | **WPF, strikt getrennt über Admin-API und Admin-MCP**; jede Änderung mit Passkey bestätigt | Vorgabe |
+| Zustell-App | PWA mit Offline-Betrieb und Gerätezertifikat | **PWA nur online, ohne lokale Daten**; Anmeldung per Passkey; Übergabe per **QR-Code** und Unterschrift des Empfängers oder **Abstellen mit Foto** | Vorgabe |
+| seda | 0.3 mit Laden bei Bedarf | **seda 0.3 ohne Laden bei Bedarf**; zwei seda-Prozesse (Seiten unter `www.<shop>`, Medien unter `medien.<shop>`), alles im Arbeitsspeicher, Edge-VM rund 32 GB (siehe [03](03-webseiten-seda.md)) | Review E-13, Mengengerüst |
+| Zahlung | Stripe + Mollie | **Stripe**, **SEPA-Lastschrift und Erstattungen direkt über EBICS**, EPC-QR mit Rabatt; Mollie nur als spätere Reserve | Vorgabe, EBICS vorhanden |
+| Zahlart-Rabatte | je Zahlart | **je Zahlart, Artikel, Artikelgruppe und Kunde**, überall angezeigt | Vorgabe |
+| Mahnwesen, Sperre | nicht geplant | **Mahnstufen, Verzugszinsen, Kundensperre, Leistungssperre** | Vorgabe |
+| Abos und Hosting | Stichwort | **eigenes Kapitel [19](19-abos-hosting.md)**: Miete, Leasing, Colocation, Abos | Vorgabe |
+| Umsatzsteuer | nur AT | **EU-OSS vorgesehen** | Vorgabe |
+| Support | eigenes ppc-support | **Tickets in KMBHelp**; im Shop nur Verknüpfung und Stub-Schnittstelle | Review E-11 |
+| Rechnung | PDF/A | **PDF/A aus einer grafischen Vorlagen-Engine** und **E-Rechnung ebInterface 6.1 ab Start**, Peppol für EU und Bund | Vorgabe |
+| Pakete | nicht geplant | **Pakete aus Produkten, automatisch ausgepreist** | Vorgabe |
+| Marktpreise | nicht geplant | **Preisvergleich-Feeds** und **Marktpreis-Crawler** | Vorgabe |
+| Kundenkonto | Bestellungen, Belege | **lebenslange Kundenakte**: Aktivitäten, Käufe, Belege, Tickets, Geräte mit Seriennummern | Vorgabe |
+| Marketing | nicht geplant | **Newsletter und Alarme mit Double-Opt-in** | Vorgabe |
+| Lieferzeit | Angabe aus Feed | **Prognose** bei Produktauswahl und im Warenkorb | Vorgabe |
+| Kompatibilität | nicht geplant | **Kompatibilitätsprüfung** online, später per KI | Vorgabe |
+| MCP | angemeldete Werkzeuge | **anonym**; Warenkorb vorbereiten; Ticket-Stub; Bestellschnittstelle später signiert | Review E-07, Vorgabe |
+| Siegel | WORM und KMB | zusätzlich **öffentlich** | Vorgabe |
+| Lizenz | offen | **Open Source** | Vorgabe |
+| Widerrufsbutton | im Kundenkonto | **ohne Anmeldung erreichbar** | § 13a FAGG (WKO-Hinweis) |
 
 ## Dokumente
 
 | Kapitel | Inhalt |
 |---|---|
-| [01 Anforderungen](01-anforderungen.md) | Geschäftsmodell, Kunden-, Steuer- und Lieferregeln, funktionale und nicht-funktionale Anforderungen |
-| [02 Architektur](02-architektur.md) | Komponenten, Netzzonen, Entscheidungen |
-| [03 Webseiten und seda](03-webseiten-seda.md) | Seitengenerator, Manifest, seda 0.3, Pflichtangaben auf Seiten |
-| [04 Formulare, Bridges, MCP](04-formulare-bridges.md) | Endpunkte, Sitzungen, Schutz, ppc-mcp |
-| [05 PostgreSQL und Redis](05-daten-postgresql-redis.md) | Datenbankwahl, Schemas, Rollen, Cache |
-| [06 Journal](06-journal.md) | unveränderliches Transaktionsjournal |
-| [07 Import und Preis](07-import-preis.md) | Importmodule, Kalkulation, Schutzregeln, Produktdaten |
-| [08 Zahlung](08-zahlung.md) | Stripe, Mollie, EPC-QR, österreichische Anbieter, Kosten |
-| [09 Lieferung](09-lieferung.md) | Zustellung, Zustell-PWA, Paket Österreich |
-| [10 Rückgaben und Guthaben](10-rueckgaben-guthaben.md) | Rücktritt, Gutschrift, Entsorgung, Guthaben |
-| [11 Support und Nachverfolgung](11-support-nachverfolgung.md) | Tickets, Mails, Sendungsstatus, KI-Assistent |
-| [12 Buchführung und BMD](12-buchfuehrung-bmd.md) | BuErf-Paket, BuErf-Brücke, Abstimmung mit KMB |
-| [13 Administration](13-administration.md) | Windows-App |
-| [14 Sicherheit und PQC](14-sicherheit-pqc.md) | Kryptografie, PKI, Härtung, CRA |
-| [15 Tests](15-tests.md) | Testkonzept (Details in [`tests/`](../tests/)) |
-| [16 Betrieb](16-betrieb.md) | Hosting, Auslieferung, Sicherung, Überwachung |
-| [17 Umsetzungsplan](17-umsetzungsplan.md) | Modulwochen, Vorlaufpunkte, Abnahme |
-| [18 Offene Punkte](18-offene-punkte.md) | Fragen an KMB, WKO, Partner |
-| [Recht](../recht/README.md) | Rechtsregister und Download der Texte |
+| [01 Anforderungen](01-anforderungen.md) | Eckdaten, Kundenarten, Regeln, funktionale und nicht-funktionale Anforderungen |
+| [02 Architektur](02-architektur.md) | Komponenten, Adressen, Zonen, Entscheidungen |
+| [03 Webseiten und seda](03-webseiten-seda.md) | Seitenerzeugung, Layout-Vertrag, Medien, seda 0.3 im Detail, Pflichtangaben |
+| [04 Dienste, APIs und MCP](04-dienste-api-mcp.md) | ppc-edge, ppc-payhook, ppc-mcp, Endpunkte, Sitzungen, Kasse |
+| [05 PostgreSQL und Redis](05-daten-postgresql-redis.md) | Schemas, Rollen, Cache |
+| [06 Journal](06-journal.md) | Postausgang, Hash-Kette, Signierdienst, öffentliche Siegel |
+| [07 Katalog, Preis, Pakete](07-import-preis.md) | Import, Kalkulation, Pakete, Kompatibilität, Marktpreise, Lieferprognose |
+| [08 Zahlung und Forderungen](08-zahlung.md) | Zahlarten, Rabatte, SEPA über EBICS, Mahnwesen, Sperre, Rückbuchungen |
+| [09 Lieferung](09-lieferung.md) | Zustellung, Zustell-PWA, QR-Unterschrift, Paket, Lieferstörungen, Etiketten |
+| [10 Rückgaben, Gutschriften, Entsorgung](10-rueckgaben-guthaben.md) | Rücktritt, Gutschrift, Guthaben, Reklamation beim Lieferanten, Datenlöschung |
+| [11 Support, Mails, Nachverfolgung](11-support-nachverfolgung.md) | KMBHelp, Mails, Zeitleiste |
+| [12 Buchführung, BMD, E-Rechnung, OSS](12-buchfuehrung-bmd.md) | BuErf, Rechnungsvorlagen, ebInterface, OSS, Inventur |
+| [13 Administration](13-administration.md) | Windows-App, Admin-API, Admin-MCP |
+| [14 Sicherheit und PQC](14-sicherheit-pqc.md) | Verschlüsselung, Authentisierung ohne PKI, Härtung, CRA |
+| [15 Tests](15-tests.md) | Testkonzept |
+| [16 Betrieb](16-betrieb.md) | Rechenzentrum, Auslieferung, Überwachung, Logs, Kosten |
+| [17 Umsetzungsplan](17-umsetzungsplan.md) | Modulwochen, Vorlaufpunkte |
+| [18 Offene Punkte](18-offene-punkte.md) | Fragen an KMB, WKO, Partner und intern |
+| [19 Abos und Hosting](19-abos-hosting.md) | Verträge, Miete, Leasing, Colocation, Abrechnung |
+| [20 Kundenkonto und Firmen](20-kundenkonto.md) | Privat und Firma, Firmenbenutzer, Kundenakte |
+| [21 Marketing und Auffindbarkeit](21-marketing.md) | Newsletter, Alarme, Preisvergleich, SEO, Statistik |
+| [22 Datenschutz](22-datenschutz.md) | Verarbeitungsverzeichnis, Löschfristen, Auftragsverarbeitung |
+| [23 Gestaltung und Bedienung](23-gestaltung.md) | Seitenaufbau, Produktseite, 3D, Barrierefreiheit |
+| [24 Rechtstexte](24-rechtstexte.md) | alle Texte, die der Shop braucht |
+| [Recht](../recht/README.md) | Rechtsregister |
 | [BMD](../bmd/buerf-spezifikation.md) | BuErf-Spezifikation und [Brücke](../bmd/bruecke/README.md) |

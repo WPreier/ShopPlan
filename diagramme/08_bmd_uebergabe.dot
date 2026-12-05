@@ -8,7 +8,7 @@ digraph G {
     jo  [label="Journal\nEXPORT_BUERF (Paket-Hash)\nBUERF_QUITTUNG", color="#0F766E"];
   }
   subgraph cluster_br { label="BuErf-Brücke (optional, eigenes Projekt)\nauf oder neben dem BMD-Server"; style="rounded,filled"; fillcolor="#EFF6FF"; color="#2563EB"; fontsize=13;
-    an  [label="Annahme\nmTLS · Hash · signierte Quittung", color="#2563EB"];
+    an  [label="Annahme\nTLS PQC · HMAC · Hash · signierte Quittung", color="#2563EB"];
     pr  [label="Prüfung\nSignatur · Profil · Konten · Summen\nPDFs · Duplikate", shape=diamond, style="filled", fillcolor="#FFFBEB", color="#D97706"];
     be  [label="Bereitstellung\n\\\\bmd\\import\\<Mandant>\\<Monat>\\", color="#2563EB"];
     ui  [label="Oberfläche für KMB\nPrüfbericht · „importiert“", color="#2563EB"];

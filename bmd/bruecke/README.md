@@ -20,7 +20,7 @@ Damit ist die Brücke auch für andere Mandanten von KMB nützlich. Darum der Vo
 
 ```
 Absender (PPCShop, andere Programme)
-   │  HTTPS, mTLS, X25519MLKEM768          oder SFTP / Netzwerkfreigabe
+   │  HTTPS, X25519MLKEM768, HMAC         oder SFTP / Netzwerkfreigabe
    ▼
 BuErf-Brücke (Dienst auf oder neben dem BMD-Server)
    ├─ Annahme: Paket speichern, Hash, Empfangsquittung signieren
@@ -36,7 +36,7 @@ BMD NTCS: FIBU → Buchen → Import Buchungen (Importmodell je Mandant)
 | Programm | Rust, ein Binary; läuft als Windows-Dienst (BMD-Server) oder unter Linux (systemd) |
 | Speicher | SQLite für Status und Belegnummern-Register; Pakete unverändert in einem Ablageordner, Dateien schreibgeschützt |
 | Protokoll | Hash-verkettetes Empfangsbuch, tägliche Signatur (gleiches Verfahren wie das PPCShop-Journal) |
-| Sicherheit | mTLS mit Gerätezertifikat je Absender, IP-Allowlist, kein Zugriff auf die BMD-Datenbank |
+| Sicherheit | TLS 1.3 mit X25519MLKEM768 und Let's-Encrypt-Zertifikat; jede Anfrage mit HMAC je Absender signiert (privates Geheimnis, keine eigene PKI), IP-Allowlist, kein Zugriff auf die BMD-Datenbank |
 | Konten-Abgleich | KMB exportiert regelmäßig Kontenplan und Personenkonten des Mandanten als CSV; die Brücke prüft Konten dagegen |
 | Oberfläche | serverseitig gerenderte Seiten (askama), Anmeldung mit Windows-Konto oder Passkey |
 

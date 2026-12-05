@@ -28,6 +28,10 @@ Jedes Szenario hat eine ID, eine Priorität (A = muss vor Start grün sein, B = 
 | KON-06 | A | fremde Bestellnummer in URL | 404, kein Datenleck |
 | KON-07 | B | DSGVO-Auskunft | vollständige Datei binnen Frist, Ereignis im Protokoll |
 | KON-08 | B | Löschantrag mit offener Aufbewahrungspflicht | Konto gesperrt, Personendaten nach Fristablauf gelöscht, Journal bleibt pseudonym |
+| KON-09 | A | Kundenkonto Verlauf | alle Käufe, Belege, Tickets, Verträge und Geräte mit Seriennummer der letzten 7 Jahre sichtbar |
+| KON-10 | A | Passkey auf iPhone und Android hinzufügen und entfernen | beide Geräte melden sich an; entfernter Passkey wird abgelehnt |
+| KON-11 | A | Firmenkonto mit mehreren Personen | jede Person mit eigenem Passkey, Rechte je Person (bestellen, nur ansehen) |
+| KON-12 | B | Kunde gesperrt wegen Nichtzahlung | Anmeldung möglich, Bestellen und Verlängern gesperrt, Hinweis mit Zahlungsweg |
 
 ## Kasse (KAS)
 
@@ -48,6 +52,7 @@ Jedes Szenario hat eine ID, eine Priorität (A = muss vor Start grün sein, B = 
 | KAS-13 | A | Preis ändert sich zwischen Seite und Kasse | neuer Preis wird angezeigt und muss bestätigt werden | PrAG |
 | KAS-14 | A | Zahlart mit Rabatt | Rabatt abgezogen, nie ein Aufschlag | § 56 ZaDiG |
 | KAS-15 | B | Server nach Kundenspezifikation | Hinweis auf Ausnahme vom Rücktritt vor Bestellung (nach Klärung O-19) | § 18 FAGG |
+| KAS-16 | A | Produktseite und Warenkorb | Lieferzeitprognose sichtbar, Rabatt je Zahlart je Position angezeigt; in der Übersicht keine Prognose | Plan |
 
 ## Zahlung (ZAH)
 
@@ -55,8 +60,8 @@ Jedes Szenario hat eine ID, eine Priorität (A = muss vor Start grün sein, B = 
 |---|---|---|---|
 | ZAH-01 | A | Stripe Karte erfolgreich (inkl. 3-D Secure) | ZAHLUNG_EINGEGANGEN erst nach eigener Statusabfrage |
 | ZAH-02 | A | Stripe Karte abgelehnt | Bestellung bleibt offen, Kunde kann neu zahlen |
-| ZAH-03 | A | eps über Stripe bzw. Mollie | wie ZAH-01 |
-| ZAH-04 | A | Mollie Karte erfolgreich | wie ZAH-01 |
+| ZAH-03 | A | eps über Stripe | wie ZAH-01 |
+| ZAH-04 | A | Apple Pay bzw. Google Pay über Stripe | wie ZAH-01 |
 | ZAH-05 | A | gefälschter Webhook mit fremder Zahlungs-ID | keine Statusänderung, Alarm |
 | ZAH-06 | A | Webhook doppelt oder verspätet | genau eine Buchung |
 | ZAH-07 | A | Überweisung per EPC-QR, Eingang im camt.054 | Zuordnung zur Bestellung, Freigabe zur Lieferung |
@@ -64,6 +69,45 @@ Jedes Szenario hat eine ID, eine Priorität (A = muss vor Start grün sein, B = 
 | ZAH-09 | A | Rechnung Firma, Zahlung nach der Frist mit Skontoabzug | Restforderung offen, Mahnhinweis |
 | ZAH-10 | B | Teilerstattung | korrekter Betrag, Gebührenbehandlung laut KMB |
 | ZAH-11 | B | Software-Abo mit SEPA-Mandat | wiederkehrende Abbuchung, Rechnung je Periode |
+
+## SEPA und Bank (SEP)
+
+| ID | P | Ablauf | Erwartung |
+|---|---|---|---|
+| SEP-01 | A | Mandat online erteilen (Core bzw. B2B) | Mandatsreferenz, Vorabinformation (Pre-Notification) per Mail, MANDAT_ERTEILT |
+| SEP-02 | A | Lastschriftlauf | pain.008 über EBICS, Status aus camt.053/054, Posten ausgeglichen |
+| SEP-03 | A | Rücklastschrift | Posten wieder offen, Gebühr laut Vertrag, Mahnstufe startet, Mail an Kunden |
+| SEP-04 | A | Erstattung per Überweisung | pain.001 über EBICS, ERSTATTUNG im Journal, Kunde informiert |
+
+## Mahnwesen und Sperre (MAH)
+
+| ID | P | Ablauf | Erwartung |
+|---|---|---|---|
+| MAH-01 | A | Rechnung 7 Tage überfällig | Zahlungserinnerung ohne Gebühr |
+| MAH-02 | A | Mahnstufen 1 und 2 | Mahnspesen und Verzugszinsen nach Kundentyp (§ 456, § 458 UGB bzw. § 1000 ABGB) |
+| MAH-03 | A | letzte Mahnung ohne Zahlung | Kundensperre und Leistungssperre für Hosting nach Ankündigung |
+| MAH-04 | A | Zahlung nach Sperre | Sperre automatisch aufgehoben, Dienst wieder aktiv, Journal vollständig |
+
+## Verträge, Abos und Hosting (VER)
+
+| ID | P | Ablauf | Erwartung |
+|---|---|---|---|
+| VER-01 | A | Software-Abo abschließen | Vertrag mit Laufzeit, erste Rechnung, ABO_BEGONNEN |
+| VER-02 | A | automatische Verlängerung | Hinweis vor Ablauf, Verlängerung, neue Rechnung |
+| VER-03 | A | Kündigung im Konto | Bestätigung mit Zeitpunkt, Vertragsende korrekt |
+| VER-04 | A | Hosting-Miete mit Gerät aus dem Lager | Anlage mit Seriennummer im Vertrag, monatliche Rechnung |
+| VER-05 | A | Leasing (nur Firma) | Privatkunde kann nicht abschließen; Restwert und Laufzeit korrekt |
+| VER-06 | A | Colocation | Kundengerät mit Seriennummer erfasst, keine Abschreibung bei PPC |
+| VER-07 | B | Preisanpassung nach Vertrag | Ankündigung mit Frist, neuer Preis ab Stichtag |
+| VER-08 | B | Vertragsende Hosting | Daten-Rückgabe bzw. Löschung mit Protokoll, Gerät zurück bzw. Leistung beendet |
+
+## EU-OSS (OSS)
+
+| ID | P | Ablauf | Erwartung |
+|---|---|---|---|
+| OSS-01 | A | Privatkunde in DE, Schwelle 10.000 € überschritten | deutscher Steuersatz, zwei Ortsnachweise gespeichert |
+| OSS-02 | A | Schwelle noch nicht erreicht | österreichische USt |
+| OSS-03 | A | Quartalsmeldung | OSS-Datei je Mitgliedstaat und Satz stimmt mit Belegen überein |
 
 ## Belege und Mails (BEL)
 
@@ -74,6 +118,8 @@ Jedes Szenario hat eine ID, eine Priorität (A = muss vor Start grün sein, B = 
 | BEL-03 | A | Bestellbestätigung | Mail mit PDF, AGB, Belehrung, Formular; .eml-Hash im Journal |
 | BEL-04 | B | jede Mailart | richtige Vorlage, Links funktionieren, SPF/DKIM gültig |
 | BEL-05 | B | Papierausnahme mit QR-Code | Scan wird automatisch dem Vorgang zugeordnet, Aufgabe erledigt |
+| BEL-06 | A | E-Rechnung an Firmenkunden | gültiges ebInterface 6.1 bzw. Peppol BIS 3.0, Inhalt gleich dem PDF/A |
+| BEL-07 | B | Rechnung an Bundesdienststelle | Übermittlung über E-Rechnung.gv.at, Status zurück im Vorgang |
 
 ## Lieferung und Nachverfolgung (LIE)
 
@@ -81,11 +127,14 @@ Jedes Szenario hat eine ID, eine Priorität (A = muss vor Start grün sein, B = 
 |---|---|---|---|
 | LIE-01 | A | Tour mit drei Stopps | Reihenfolge, Zeitfenster, Mail „Zustellung heute“ |
 | LIE-02 | A | falsche Seriennummer gescannt | Bestätigung blockiert |
-| LIE-03 | A | Übergabe mit Unterschrift | Lieferschein-PDF, Mail an Kunden, UEBERGABE im Journal |
-| LIE-04 | A | Übergabe ohne Netz | Speicherung im Gerät, spätere Übertragung, Gerätezeit und Empfangszeit getrennt |
+| LIE-03 | A | Übergabe mit Unterschrift am Gerät des Zustellers | Lieferschein-PDF, Mail an Kunden, UEBERGABE im Journal |
+| LIE-04 | A | Zustell-PWA ohne Netz | klare Meldung „keine Verbindung“, nichts wird lokal gespeichert, keine Übergabe möglich |
 | LIE-05 | A | ig Lieferung | Lieferschein mit Lieferadresse im Mitgliedstaat, UID, Unterschrift |
 | LIE-06 | B | Paket AT | Etikett, Sendungsnummer, PAKET_VERSANDT mit Packstückdaten |
 | LIE-07 | B | Sendungsverfolgung | Status im Konto und per Mail |
+| LIE-08 | A | Übergabe per QR-Code | Empfänger scannt, Seite `konto.<shop>/q/…` öffnet, Unterschrift, Link danach ungültig |
+| LIE-09 | A | QR-Link zweimal oder nach Ablauf | abgelehnt, keine zweite Übergabe |
+| LIE-10 | A | Abstellen mit Foto | nur mit Abstellgenehmigung; Foto und Passkey-Bestätigung des Zustellers, Mail mit Foto an Kunden |
 
 ## Rückgaben (RUE)
 
@@ -99,16 +148,38 @@ Jedes Szenario hat eine ID, eine Priorität (A = muss vor Start grün sein, B = 
 | RUE-06 | A | Kunde wählt Guthaben | Wahl mit Zeitpunkt gespeichert, Saldo im Konto | § 14 FAGG |
 | RUE-07 | B | Guthaben in der Kasse verwenden, Rest auszahlen | korrekte Salden, keine Barauszahlung | Plan |
 | RUE-08 | B | Altgerät bei Neukauf zurücknehmen | Rücknahme in der Zustell-App erfasst | EAG-VO |
+| RUE-09 | A | Widerruf ohne Anmeldung | Seite „Vertrag widerrufen“, Bestellnummer und Mail, „Widerruf bestätigen“, Eingangsbestätigung | § 13a FAGG |
+| RUE-10 | B | Datenlöschung und Entsorgung | Gerät: kostenlos, Löschprotokoll; PC: nach Aufwand mit Angebot; Nachweis im Konto | Plan, EAG-VO |
 
 ## Support (SUP)
 
 | ID | P | Ablauf | Erwartung | Grundlage |
 |---|---|---|---|---|
-| SUP-01 | A | Ticket über Kontaktformular | Ticket angelegt, Bestätigung per Mail | Plan |
-| SUP-02 | A | Ticket aus dem Konto zu einer Bestellung | Ticket mit Vorgang verknüpft | Plan |
+| SUP-01 | A | Ticket über Kontaktformular | Übergabe an KMBHelp über die Stub-Schnittstelle, Ticketnummer zurück, Bestätigung per Mail | Plan |
+| SUP-02 | A | Ticket aus dem Konto zu einer Bestellung | Ticket in KMBHelp mit Vorgang verknüpft, im Konto sichtbar | Plan |
 | SUP-03 | B | Antwort per Mail auf ein Ticket | Antwort im Ticket, nicht als neues Ticket | Plan |
 | SUP-04 | B | KI-Assistent im Support | kennzeichnet sich als KI, übergibt an einen Menschen | Art 50 KI-VO |
 | SUP-05 | B | Statusänderung | Mail an Kunden, Verlauf im Konto | Plan |
+
+## Pakete, Kompatibilität, Marktpreise, Alarme (PAK, KOM, MKT, ALA)
+
+| ID | P | Ablauf | Erwartung |
+|---|---|---|---|
+| PAK-01 | A | Paket „Arbeitsplatz“ aus Produkten bauen | Preis automatisch aus Bestandteilen und Paketregel |
+| PAK-02 | A | Bestandteil wird teurer | Paketpreis folgt nach Schutzregel, Freigabe bei Sprung |
+| PAK-03 | A | Bestandteil nicht lieferbar | Paket nicht bestellbar oder Ersatz laut Regel, Lieferprognose angepasst |
+| PAK-04 | B | Paket im Beleg | Rechnung zeigt Bestandteile mit Seriennummern, Journal je Einheit |
+| KOM-01 | A | inkompatibler Arbeitsspeicher zum Mainboard | Warnung vor dem Warenkorb |
+| KOM-02 | B | Zubehörvorschlag | nur kompatible Teile |
+| MKT-01 | A | Crawler-Lauf | Marktpreis mit Quelle, Anbieter, Preis und Zeitstempel in der Admin |
+| MKT-02 | A | robots.txt verbietet Pfad | Crawler ruft ihn nicht ab |
+| MKT-03 | B | Preisvergleich-Feed | gültige Datei, nur bestellbare Artikel, Preis gleich Shoppreis |
+| ALA-01 | A | Newsletter anmelden | Double-Opt-in-Mail, erst nach Bestätigung aktiv |
+| ALA-02 | A | Bestandskunde meldet sich an | ebenfalls Double-Opt-in |
+| ALA-03 | A | Preisalarm | Mail, sobald der Zielpreis erreicht ist, einmalig |
+| ALA-04 | A | Verfügbarkeitsalarm | Mail bei Lieferbarkeit |
+| ALA-05 | A | Abmeldelink in jeder Mail | ein Klick, ohne Rückfrage, sofort wirksam |
+| ALA-06 | A | Löschen im Konto | Alarm bzw. Newsletter sofort gelöscht, Nachweis der Einwilligung bleibt pseudonym |
 
 ## Import, Preis, Journal, Buchhaltung (IMP, JOU, BUE)
 
@@ -121,6 +192,8 @@ Jedes Szenario hat eine ID, eine Priorität (A = muss vor Start grün sein, B = 
 | JOU-02 | A | Zeile direkt als Superuser verändert | ppc-verify meldet Bruch ab dieser Stelle |
 | JOU-03 | A | Tagessiegel | beide Signaturen gültig, im WORM-Speicher |
 | JOU-04 | A | Storno einer Rechnung | STORNO mit Verweis, Original bleibt sichtbar |
+| JOU-05 | A | öffentliches Siegel | Siegel unter `www.<shop>/siegel/` und im Git-Repository, ppc-verify prüft es ohne Zugang zum Shop |
+| JOU-06 | A | ppc-ledger nicht erreichbar | Bestellung wird nicht bestätigt, Postausgang hält den Antrag, keine Lücke |
 | BUE-01 | A | Monatsexport | Paket nach Spezifikation, Brücke nimmt an, Kontrollliste stimmt |
 | BUE-02 | A | Paket mit fehlendem PDF bzw. unbekanntem Konto | Brücke lehnt mit Prüfbericht ab |
 | BUE-03 | A | dasselbe Paket zweimal | zweites abgewiesen (Duplikat) |
@@ -132,15 +205,23 @@ Jedes Szenario hat eine ID, eine Priorität (A = muss vor Start grün sein, B = 
 | SEC-01 | A | TLS-Handshake mit aktuellem Browser | X25519MLKEM768 ausgehandelt |
 | SEC-02 | A | 100 Anfragen pro Sekunde auf `/api/konto/anmelden` | Rate-Limit, keine Kontosperre fremder Konten |
 | SEC-03 | A | Formular ohne gültigen Origin | abgelehnt |
-| SEC-04 | A | interner Dienst ohne Client-Zertifikat | Verbindung abgelehnt |
+| SEC-04 | A | interner Dienst ohne gültige HMAC-Signatur bzw. mit altem Zeitstempel | abgelehnt, Alarm |
 | SEC-05 | A | Sicherheits-Header | CSP ohne Inline-Skript, HSTS, keine Server-Versionen |
-| SED-01 | A | 10-fache Dateimenge des Budgets abrufen | Speicher bleibt unter `max_bytes` |
+| SEC-06 | A | ppc-edge, ppc-payhook, ppc-mcp direkt | jeder Dienst handelt selbst X25519MLKEM768 aus, Let's-Encrypt-Zertifikat gültig |
+| SEC-07 | A | PostgreSQL-Verbindung ohne TLS | abgelehnt |
+| SEC-08 | B | Zertifikat läuft in 20 Tagen ab | automatische Erneuerung per DNS-01, sonst Alarm |
+| SED-01 | A | Seiten-Prozess mit vollem Angebot (1000 Artikel) | alles im Speicher, Speicher unter der Grenze je Prozess, Grenze je Datei greift |
 | SED-02 | A | Datei nach Veröffentlichung manipuliert | 503 und Alarm, Datei nie ausgeliefert |
-| SED-03 | B | Zugriffspause länger als `idle_ttl_secs` | Eintrag entladen, gepinnte bleiben |
+| SED-03 | B | Medien-Prozess mit 12 GB Medien | Start in vertretbarer Zeit, Speicher unter Grenze, Range-Anfragen für Videos und 3D |
+| SED-04 | A | ETag und `If-None-Match` | 304 ohne Inhalt |
+| SED-05 | A | Neuladen nach Veröffentlichung | unveränderte Dateien werden wiederverwendet, kein Ausfall |
 | ADM-01 | A | Preisfreigabe außerhalb der Schutzregel | zweite Bestätigung, Signaturen, ADMIN_AKTION |
-| ADM-02 | A | Admin-App ohne VPN | keine Verbindung |
+| ADM-02 | A | Änderung ohne Passkey-Bestätigung | Admin-API lehnt ab |
+| ADM-03 | A | Admin-MCP mit gültigem Werkzeug, aber ohne Freigabe | nur Vorschlag, keine Änderung |
 | MCP-01 | B | MCP `produkt_suchen` ohne Anmeldung | Treffer, keine Kundendaten |
-| MCP-02 | B | MCP `bestellstatus` mit Token eines anderen Kunden | verweigert |
+| MCP-02 | B | MCP nach Kundendaten oder Bestellstatus fragen | Werkzeug gibt es nicht, Hinweis auf das Konto |
+| MCP-03 | B | MCP `warenkorb_vorbereiten` | Link auf einen vorbereiteten Warenkorb, Kauf nur persönlich im Shop |
 | REC-01 | A | gesamte Website | kein Link auf die OS-Plattform, Impressum vollständig, AStG-Hinweis |
 | REC-02 | A | Cookies nach Seitenaufruf ohne Anmeldung | keine Cookies |
+| REC-03 | A | Statistik | Auswertung nur aus Logs, gekürzte IP, kein Tracking-Skript |
 | BAR-01 | B | alle Templates | keine schweren axe-core-Befunde, Bedienung mit Tastatur |

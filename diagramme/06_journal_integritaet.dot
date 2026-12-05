@@ -1,5 +1,5 @@
 digraph G {
-  graph [rankdir=LR, fontname="Fira Sans", fontsize=22, labelloc=t, label="PPCShop v0.4: Schutz des Journals gegen Veränderung\n ", nodesep=0.35, ranksep=0.55, pad=0.3, newrank=true];
+  graph [rankdir=LR, fontname="Fira Sans", fontsize=22, labelloc=t, label="PPCShop 0.5.0: Schutz des Journals gegen Veränderung\n ", nodesep=0.35, ranksep=0.55, pad=0.3, newrank=true];
   node  [fontname="Fira Sans", fontsize=11, shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#A1A1AA", penwidth=1.2, margin="0.15,0.08"];
   edge  [fontname="Fira Sans", fontsize=10, color="#52525B", arrowsize=0.7];
   subgraph cluster_chain { label="Ebene 2: Hash-Kette"; style="rounded,filled"; fillcolor="#ECFDF5"; color="#0F766E"; fontsize=13;
@@ -14,7 +14,7 @@ digraph G {
     r3 [label="Eigentümer ppc_migrate\nNOLOGIN · Event-Trigger gegen DDL"];
   }
   subgraph cluster_seal { label="Ebene 3: Siegel und externe Ablage"; style="rounded,filled"; fillcolor="#EFF6FF"; color="#2563EB"; fontsize=13;
-    s1 [label="Tagessiegel\nletzter Hash · Ed25519 + ML-DSA-65"];
+    s1 [label="Tagessiegel vom ppc-signer\nletzter Hash · Ed25519 + ML-DSA-65\nöffentlich unter /siegel und im Git"];
     s2 [label="WORM-Speicher\nObject Lock (Compliance-Modus)"];
     s3 [label="BuErf-Paket an KMB\nSiegelnummer + Hash + Quittung"];
     s1 -> s2; s1 -> s3;

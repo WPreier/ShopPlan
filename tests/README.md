@@ -33,7 +33,7 @@ Ziel: **Jede Funktion, jede API und jedes MCP-Werkzeug wird automatisch geprüft
 | Umgebung | Zweck | Besonderheiten |
 |---|---|---|
 | lokal | Entwicklung | Container für PostgreSQL, Redis, Mailpit; Zahlungsanbieter als Stub |
-| Staging | alle automatischen Tests, KI-Prüfung | eigene VMs, Daten anonymisiert; Stripe- und Mollie-**Testmodus**; Testuhr aktiv |
+| Staging | alle automatischen Tests, KI-Prüfung | eigene VMs, Daten anonymisiert; Stripe-**Testmodus**, EBICS-Testzugang bzw. EBICS-Simulator; Testuhr aktiv |
 | Produktion | Betrieb | nur lesende Prüfungen (Erreichbarkeit, Zertifikat, Siegel vorhanden); **keine** Testkäufe |
 
 ## Testdoppel für externe Partner
@@ -41,7 +41,7 @@ Ziel: **Jede Funktion, jede API und jedes MCP-Werkzeug wird automatisch geprüft
 | Partner | Ersatz in Tests |
 |---|---|
 | Stripe | Testmodus mit Testkarten und Test-Webhooks; offline `stripe-mock` |
-| Mollie | Testmodus (Zahlungsstatus über die Testseite bzw. API wählbar) |
+| EBICS | Simulator mit pain.001/pain.008-Annahme und camt.053/054-Ausgabe aus Testdaten; später Testzugang der Sparkasse |
 | Bank (camt.053/054) | `ppc-testclient camt` erzeugt Kontoauszüge zu offenen Rechnungen |
 | Distributoren | Feed-Simulator mit Preis- und Lagerdateien, auch fehlerhaften |
 | FinanzOnline / VIES | Stub mit gültigen, ungültigen und nicht erreichbaren UIDs |

@@ -4,54 +4,57 @@
 
 ## Arbeitsweise
 
-Der Code wird mit Cursor, Claude und ChatGPT geschrieben. Ein Modul durchläuft in **einer Woche**:
-1. Code schreiben
-2. Einheitentests, Modultests
-3. Praxistest auf Staging
-4. Prüfung von außen auf Sicherheitsfehler durch PPC
+Der Code wird mit KI-Werkzeugen (Cursor, Claude, ChatGPT) geschrieben. Ein Modul durchläuft in **einer Woche** Code, Einheiten- und Modultests, Praxistest auf Staging und Prüfung auf Sicherheitsfehler. Gegenüber 0.4.1 ist der Umfang deutlich größer (Verträge, SEPA, OSS, Pakete, Marktpreise, Marketing, Belegvorlagen, seda 0.3). Daraus werden **16 Modulwochen** plus eine Abstimmungswoche. Erfahrungswert aus dem Review: Mit Puffer ist eher mit dem Anderthalbfachen zu rechnen.
 
-Diese Annahme bestimmt den Plan: **12 Modulwochen**.
-
-Was keine KI verkürzt, sind Antworten und Freigaben von Partnern. Diese **Vorlaufpunkte starten sofort und parallel**, sonst warten fertige Module auf sie.
+Was keine KI verkürzt, sind Antworten und Freigaben von Partnern. Die Vorlaufpunkte starten deshalb sofort.
 
 ## Vorlaufpunkte (ab Woche 0, parallel)
 
 | Nr. | Partner | Was | benötigt für |
 |---|---|---|---|
-| V-01 | KMB | Importmodell, Kontenplan, Steuercodes, Übergabeweg, Testmandant (O-01, O-05, O-07) | Modul 9, Start 1 |
-| V-02 | Stripe, Mollie | Konten eröffnen, Identitätsprüfung, Testmodus, eps aktivieren | Modul 10, Start 2 |
-| V-03 | mPAY24, hobex | Angebote einholen (O-22) | Entscheidung Zahlungsmix |
-| V-04 | Bank | camt.053/054 für PPC (EBICS oder Download), EPC-QR (O-14) | Modul 6, Modul 9 |
-| V-05 | WKO | PPWR bei eigener Zustellung, Werkverkehr, ARGE Versandhandel, Verpackungslizenz, § 18 FAGG bei Konfigurationen (O-03, O-04, O-08, O-19, O-23) | Start 1 und 2 |
-| V-06 | Paketdienst | Vertrag und Schnittstelle (O-15) | Modul 12 |
-| V-07 | FinanzOnline | Webservice-Zugang für UID-Abfrage | Modul 6 |
-| V-08 | Malama / Rechenzentrum | VMs, Netz, Objektspeicher mit Object Lock (O-09, O-10) | Modul 1 |
-| V-09 | Rechtsprüfung | AGB, Rücktrittsbelehrung, Datenschutz, Impressum; Abgleich des Rechtsregisters mit den heruntergeladenen Texten | Start 1 |
-| V-10 | Distributoren | Zugänge und Formate (PPC selbst) | Modul 3 |
+| V-01 | KMB | Importmodell, Kontenplan, Steuercodes, Übergabeweg, Testmandant (O-01, O-05, O-07) | Woche 6, Start 0 |
+| V-02 | Stripe | Konto, Identitätsprüfung, Testmodus, eps | Woche 12 |
+| V-03 | mPAY24, hobex | Vergleichsangebote (O-22) | Entscheidung Zahlungsmix |
+| V-04 | Sparkasse | EBICS-Vertrag (camt.053/054, pain.001, pain.008), INI-Brief, Konditionen Lastschrift (O-14) | Woche 6, Woche 11 |
+| V-05 | WKO | PPWR, Werkverkehr, ARGE Versandhandel, Verpackungslizenz, § 18 FAGG (O-03, O-04, O-08, O-19, O-23) | Start 1 und 2 |
+| V-06 | Paketdienst | Vertrag und Schnittstelle (O-15) | Woche 16 |
+| V-07 | FinanzOnline | Webservice-Benutzer für UID-Abfrage; OSS-Registrierung vorbereiten | Woche 9 |
+| V-08 | Objektspeicher | WORM mit Object Lock (O-09) | Woche 2 |
+| V-09 | Rechtsprüfung | Entwürfe aus [24](24-rechtstexte.md) prüfen lassen; Abgleich des Rechtsregisters mit den Originaltexten | Start 1 |
+| V-10 | Distributoren | Zugänge und Formate (PPC selbst) | Woche 4 |
+| V-11 | KMB | OSS, Anlagen (Miete, Leasing), Inventurbewertung, Übernahme bestehender Kunden (O-38 bis O-40) | Woche 6, Woche 11 |
+| V-12 | Rechtstexte | Entwürfe erstellen (AGB Privat und Firma, Hosting-Bedingungen, AV-Vertrag u. a.) | V-09 |
+| V-13 | OeNB | Gläubiger-Identifikationsnummer für SEPA-Lastschrift | Woche 11 |
+| V-14 | E-Rechnung | Registrierung bei E-Rechnung.gv.at (USP), Peppol-Zugangspunkt wählen (O-37) | Woche 3 |
+| V-15 | Preisportale | Händlerkonten Geizhals, idealo, Google Merchant Center | Woche 14 |
+| V-16 | Code-Signing | Zertifikat oder Trusted Signing für die Admin-App (O-41) | Woche 5 |
 
 ## Modulwochen
 
 | Woche | Modul | Inhalt | Abnahme |
 |---|---|---|---|
-| 1 | Fundament | Repositories, CI (cargo-deny, SBOM, Signatur), PKI, WireGuard + Rosenpass, PostgreSQL mit Rollen, Redis, Staging; sedat mit PQC einbinden; `recht/herunterladen.sh` ausführen | Handshake X25519MLKEM768; JOU-01 grün; Rechtstexte im Repo |
-| 2 | Journal und Belege | ppc-ledger, ppc-verify, Siegel, WORM, Nummernkreise, PDF/A, M-Con mit Vorlagen und Anhängen | JOU-01 bis JOU-04, BEL-01, BEL-02 |
-| 3 | Katalog, Import, Preis | Schemas, Pflichtangaben-Felder, zwei Feeds, Zuordnung, Kalkulation, Schutzregeln | IMP-01 bis IMP-03; 20 Produkte kalkuliert |
-| 4 | Seiten und seda 0.3 | Lazy-Modus, Budget, TTL, Manifest; ppc-sitegen, ppc-pubd; Produkt-Template mit allen Pflichtblöcken | KAT-01 bis KAT-07, SED-01, SED-02 |
-| 5 | Konto und Sicherheit | ppc-account, Argon2id, TOTP, Passkeys, Sitzungen, DSGVO, ALTCHA | KON-01 bis KON-08, SEC-02, SEC-03 |
-| 6 | Kasse und Bestellung auf Rechnung | Warenkorb, Kasse, Pflichtinformationen, Bestellbutton, Bestätigung, Rechnung mit EPC-QR, UID Stufe 2, Widerrufsbutton | KAS-01 bis KAS-14, RUE-01 |
-| 7 | Admin-App | Katalog, Preise, Kunden, Aufträge, Lieferung, Journal lesen, signierte Aktionen | ADM-01, ADM-02 |
-| 8 | Lieferung | Zustell-PWA, Tourenplanung, Lieferschein, Offline, ig-Nachweis | LIE-01 bis LIE-05 |
-| 9 | Buchführung | ppc-buerf, Testimport bei KMB, camt-Abgleich, offene Posten, Skonto; optional BuErf-Brücke | BUE-01 bis BUE-03, ZAH-07 bis ZAH-09 → **Start 1: Firmen- und Direktkunden auf Rechnung** |
-| 10 | Online-Zahlung | Zahlungsadapter, Stripe, Mollie, eps, Webhooks, Erstattungen, Abos | ZAH-01 bis ZAH-06, ZAH-10, ZAH-11 |
-| 11 | Rückgaben, Support, Nachverfolgung | Rückgabe, Entsorgung, Gutschrift, Guthaben, Tickets, Mails, Zeitleiste | RUE-01 bis RUE-08, SUP-01 bis SUP-05, LIE-07 → **Start 2: Privatkunden online** |
-| 12 | Paket, MCP, Gesamtprüfung | Paketdienst, ppc-mcp, KI-Hilfen, Lasttest, KI-Gesamtprüfung, eigene Sicherheitsprüfung | LIE-06, MCP-01, MCP-02, alle A-Szenarien grün, KI-Bericht ohne kritische Befunde |
+| 0 | Abstimmung | Plan 0.5.0 gemeinsam prüfen, offene Punkte O-27 ff. klären, Freigabe | Plan freigegeben |
+| 1 | Fundament | Repositories (Workspace), Lizenz, CI (cargo-deny, SBOM, Geheimnissuche), `sedat-kern` aus sedat übernehmen, Let's Encrypt DNS-01 für alle Namen, PostgreSQL und Redis mit TLS (PQC), Rollen, Staging; Test OpenVPN-PQC (O-42) und Windows-TLS (O-13) | Handshake X25519MLKEM768 an allen Eingängen und zur Datenbank; JOU-01 |
+| 2 | Journal | Postausgang, ppc-ledger, ppc-signer, ppc-verify, Tagessiegel, WORM, öffentliche Siegel, Nummernkreise | JOU-01 bis JOU-05 |
+| 3 | Belege | ppc-docgen mit Typst-Vorlagen (Rechnung, Gutschrift, Lieferschein, Bestätigung, Mahnung, Angebot), PDF/A, ebInterface 6.1, UBL; Mails über M-Con | BEL-01 bis BEL-07 |
+| 4 | Katalog, Import, Preis | Schemas, Pflichtangaben, Artikelgruppen, zwei Feeds, Zuordnung, Kalkulation, Rabatte inkl. Zahlart, Schutzregeln, Kompatibilitätsmerkmale, Lieferzeit-Historie | IMP-01 bis IMP-03, KOM-01; 20 Produkte kalkuliert |
+| 5 | Admin-App Grundgerüst | Admin-API, Admin-MCP, Passkey-Anmeldung und -Bestätigung, Katalog, Preise, Kunden, Aufträge auf Rechnung, Journal lesen | ADM-01 bis ADM-03 |
+| 6 | Buchführung, Bank | ppc-buerf, Testimport bei KMB, ppc-bank (camt-Abgleich), offene Posten, Skonto, Steuer-Regeltabelle, OSS-Grundlage | BUE-01 bis BUE-03, ZAH-07 bis ZAH-09 → **Start 0: interne Auftragsabwicklung** (Direktkunden, Rechnung, E-Rechnung, Journal, BuErf) |
+| 7 | Seiten und seda 0.3 | seda S-01 bis S-13, ppc-sitegen, ppc-pubd, Layout-Vertrag, Produkt- und Paket-Template mit Pflichtblöcken, Medien (Bilder, 3D), Inhalte aus Markdown | KAT-01 bis KAT-09, SED-01 bis SED-05 |
+| 8 | Konto | ppc-edge mit sedat-kern, Passkeys, Firmen und Firmenbenutzer, Kundenakte, Widerruf ohne Anmeldung, DSGVO, ALTCHA | KON-01 bis KON-12, SEC-02, SEC-03 |
+| 9 | Kasse | Warenkorb, Kasse, Pflichtinformationen, Zahlart-Rabatte, Lieferprognose, Kompatibilitätswarnung, UID Stufe 2, Bestellbutton, Bestätigung | KAS-01 bis KAS-16, RUE-01 |
+| 10 | Lieferung | Zustell-PWA (online), Passkey, QR-Signierseite, Abstellen mit Foto, Touren, Etiketten, Lieferstörungen | LIE-01 bis LIE-05, LIE-08 bis LIE-10 → **Start 1: Firmen- und Direktkunden auf Rechnung** |
+| 11 | Verträge | Abos, Miete, Leasing, Colocation, Abrechnungslauf, SEPA-Mandate, pain.008, Rücklastschriften, Mahnwesen, Kunden- und Leistungssperre | VER-01 bis VER-08, SEP-01 bis SEP-04, MAH-01 bis MAH-04 |
+| 12 | Online-Zahlung | Zahlungsadapter, Stripe, ppc-payhook, Erstattungen (Stripe und pain.001), Rückbuchungen | ZAH-01 bis ZAH-06, ZAH-10, ZAH-11 |
+| 13 | Rückgaben, Support | Widerruf-Ablauf, Rückgabe, Entsorgung, Datenlöschung, Gutschrift, Guthaben, RMA, KMBHelp-Stub, Zeitleiste | RUE-01 bis RUE-10, SUP-01 bis SUP-03, LIE-07 → **Start 2: Privatkunden online** |
+| 14 | Marketing | Newsletter und Alarme mit Double-Opt-in, Preisvergleich-Feeds, Sitemap, strukturierte Daten, ppc-stats | ALA-01 bis ALA-06, MKT-01 |
+| 15 | Pakete, Marktpreise | Paket-Editor vollständig, automatische Auspreisung, ppc-crawl mit ersten Quellen, Marktpreise in der Admin-App, Kompatibilität in Shop und Paket-Editor | PAK-01 bis PAK-04, MKT-02, MKT-03, KOM-02 |
+| 16 | Paket, MCP, Gesamtprüfung | Paketdienst, ppc-mcp (anonym, Warenkorb vorbereiten, Ticket-Stub), OSS-Meldedaten, Inventur, Lasttest, KI-Gesamtprüfung, eigene Sicherheitsprüfung | LIE-06, MCP-01 bis MCP-03, OSS-01 bis OSS-03, alle A-Szenarien grün |
 
-**Start 1** (nach Woche 9) setzt voraus: KMB-Testimport fehlerfrei, Rechtstexte geprüft, Verpackungslizenz geklärt.
+**Start 0** (nach Woche 6): Direktkunden werden in der Admin-App erfasst, Rechnungen und E-Rechnungen kommen aus dem System, das Journal läuft mit Siegeln, der erste BuErf-Monat geht an KMB. Kein öffentlicher Shop.
 
-**Start 2** (nach Woche 11) setzt zusätzlich voraus: Stripe bzw. Mollie freigeschaltet, Widerrufsbutton und Erstattung getestet.
+**Start 1** (nach Woche 10) setzt voraus: KMB-Testimport fehlerfrei, Rechtstexte geprüft, Verpackungslizenz geklärt.
 
-Verzögern sich Vorlaufpunkte, verschieben sich nur die Starttermine, nicht die Entwicklung.
+**Start 2** (nach Woche 13) setzt zusätzlich voraus: Stripe freigeschaltet, Widerrufsbutton und Erstattung getestet.
 
-## Bis Start 2
-
-Privatkunden können nach persönlichem Kontakt mit Abholung und Überweisung per EPC-QR bedient werden. Bestellung und Rechnung kommen aus dem System.
+Verzögern sich Vorlaufpunkte, verschieben sich nur die Starttermine.

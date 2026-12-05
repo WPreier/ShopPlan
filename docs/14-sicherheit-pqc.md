@@ -1,64 +1,64 @@
-# 14 Sicherheit, Zertifikate und post-quanten-sichere Kryptografie
+# 14 Sicherheit und post-quanten-sichere Kryptografie
 
 ![Verbindungen und Kryptografie](../diagramme/04_netz_krypto.png)
 
+## Grundsatz: keine eigene PKI
+
+Es gibt keine eigene Zertifizierungsstelle. Identitäten entstehen auf drei Wegen:
+
+| Wer | Wie |
+|---|---|
+| Server und Dienste nach außen und innen | **Zertifikate von Let's Encrypt** über ACME DNS-01, auch für interne Namen unter der eigenen Domain |
+| Personen (Kunden, Zusteller, Admin) | **Passkeys** (WebAuthn) |
+| Dienst zu Dienst | **private Geheimnisse**: HMAC-signierte Anfragen mit Zeitstempel und Nonce (Muster M-Con), Passwörter für PostgreSQL (scram-sha-256) und Redis (ACL) |
+
+Siegel, Manifeste, Releases und BuErf-Pakete signiert `ppc-signer` mit eigenen Schlüsselpaaren (Ed25519 und ML-DSA-65). Das sind Signaturschlüssel, keine Zertifikate. Die öffentlichen Schlüssel sind veröffentlicht.
+
 ## Verfahren je Verbindung
 
-| Verbindung | Schlüsselaustausch | Authentisierung | Stand |
-|---|---|---|---|
-| Browser → sedat | TLS 1.3, X25519MLKEM768 bevorzugt, X25519 als Rückfall | ECDSA-Zertifikat von Let's Encrypt; ab Produktivbetrieb der Merkle Tree Certificates (Let's Encrypt plant 2027) post-quanten-sicher | sedat wird von PPC an PQC angepasst |
-| sedat → seda, Bridges | Loopback, PROXY-Protokoll | Peer-Allowlist | wie bisher |
-| Bridges → ppc-core | TLS 1.3, X25519MLKEM768 | mTLS, Zertifikate der eigenen PKI (ML-DSA-65, wo beide Seiten rustls nutzen) | rustls mit aws-lc-rs |
-| App-VM → PostgreSQL, Redis | WireGuard mit Rosenpass (post-quanten-sicherer Pre-Shared Key) | WireGuard-Schlüssel; darin TLS 1.3 und Client-Zertifikat | unabhängig vom TLS-Stack der Datenbank |
-| Admin-PC → App-VM | WireGuard mit Rosenpass, darin TLS | mTLS-Gerätezertifikat, Signatur je Aktion (Ed25519 + ML-DSA-65) | ob Windows-TLS hybride Gruppen aushandelt, wird geprüft (O-13); der Tunnel schützt in jedem Fall |
-| Zustell-PWA → sedat | TLS 1.3 wie Browser | Client-Zertifikat des Geräts | |
-| Siegel, Manifeste, Releases, BuErf-Pakete | – | Ed25519 **und** ML-DSA-65, beide Pflicht | |
-| Sicherungen | AES-256-GCM, Schlüssel gekapselt mit ML-KEM-768 + X25519 | – | eigenes Rust-Werkzeug |
+| Verbindung | Schlüsselaustausch | Authentisierung |
+|---|---|---|
+| Browser → sedat, ppc-edge, ppc-payhook, ppc-mcp, tannbru | TLS 1.3, **X25519MLKEM768** bevorzugt, X25519 als Rückfall | Let's-Encrypt-Zertifikat (ECDSA); Kunden mit Passkey bzw. Sitzung |
+| sedat → seda | Loopback, PROXY-Protokoll | Peer-Allowlist |
+| ppc-edge, ppc-payhook, ppc-mcp → ppc-core | TLS 1.3, X25519MLKEM768 | Let's-Encrypt-Zertifikat von ppc-core; HMAC-Signatur je Anfrage |
+| ppc-core → PostgreSQL, Redis | TLS 1.3, X25519MLKEM768 (OpenSSL 3.5) | Let's-Encrypt-Zertifikat; scram-sha-256 bzw. ACL-Passwort |
+| ppc-core, ppc-ledger → ppc-signer | TLS 1.3, X25519MLKEM768 | HMAC je Client und Zweck |
+| Admin-PC → admin.<shop> | TLS 1.3 über die Windows-TLS-Bibliothek (hybride Gruppe prüfen, O-13) | Passkey; jede Änderung mit Passkey bestätigt |
+| Zustell-PWA → konto.<shop> | TLS 1.3 wie Browser | Passkey des Zustellers |
+| ppc-bank → Bank | EBICS 3.0 über TLS | EBICS-Schlüssel der Bank |
+| Siegel, Manifeste, Releases, BuErf-Pakete | – | Ed25519 **und** ML-DSA-65, beide Pflicht |
+| Sicherungen | Sache des Rechenzentrums; Datenbanksicherungen zusätzlich mit AES-256-GCM, Schlüssel gekapselt mit ML-KEM-768 + X25519 | – |
 
-**Warum hybrid:** ML-KEM und ML-DSA sind seit 2024 standardisiert (FIPS 203, 204). Hybride Verfahren bleiben sicher, solange eines der beiden hält. Belege und Siegel müssen mindestens sieben Jahre prüfbar bleiben. Verschlüsselte Verbindungen mit Kundendaten sollen auch später nicht entschlüsselbar sein („jetzt speichern, später entschlüsseln“).
+**VPN:** Für den Shop ist kein VPN nötig, weil jede Verbindung selbst post-quanten-sicher verschlüsselt ist. WireGuard wird nicht verwendet (nur X25519). Braucht PPC für den eigenen Zugang doch einen Tunnel, dann **OpenVPN mit OpenSSL 3.5 und `tls-groups X25519MLKEM768`**. Laut OpenVPN funktioniert das mit der Windows-GUI, mit OpenVPN Connect ab iOS 3.7.4 und Android 3.7.2 und mit OpenVPN 2 unter Linux. Ob der Community-Server das gleich aushandelt, wird in Woche 1 mit einem echten Handshake geprüft (O-42).
 
-**Passkeys** nutzen heute klassische Signaturen. Sie sind trotzdem die sicherste Anmeldung, weil sie nicht abgefischt werden können.
+**Warum hybrid:** ML-KEM und ML-DSA sind standardisiert (FIPS 203, 204). Hybride Verfahren bleiben sicher, solange eines der beiden hält. Verbindungen mit Kundendaten sollen auch später nicht entschlüsselbar sein. Siegel müssen mindestens sieben Jahre prüfbar bleiben.
 
-## Eigene PKI
-
-| Stufe | Schlüssel | Aufbewahrung | Laufzeit |
-|---|---|---|---|
-| Root-CA | ML-DSA-87 und getrennt ECDSA P-384 | offline, verschlüsselt an zwei Orten | 10 Jahre |
-| Zwischen-CA Produktion | ML-DSA-65 und ECDSA P-256 | Signierrechner ohne Netz oder Hardware-Token | 3 Jahre |
-| Zwischen-CA Test | eigene Schlüssel | nur Staging; Produktion vertraut ihr nicht | 1 Jahr |
-| Dienstzertifikate | ML-DSA-65 zwischen Rust-Diensten, ECDSA wo ein Partner kein ML-DSA kann | systemd-Credentials | 90 Tage, automatisch erneuert |
-| Gerätezertifikate | ECDSA P-256 im TPM (Admin-PC) bzw. nicht exportierbarer WebCrypto-Schlüssel (Zustell-PWA) | Gerät | 1 Jahr |
-
-Die PKI wird mit OpenSSL 3.5 (ML-DSA, ML-KEM) und wenigen Shell-Skripten aufgebaut. Ein kleines Rust-Programm übernimmt die Erneuerung der Dienstzertifikate.
+**Passkeys und Zertifikate** nutzen heute klassische Signaturen. Für die Anmeldung ist das unkritisch, weil ein Angreifer die Signatur in Echtzeit fälschen müsste. Let's Encrypt plant post-quanten-sichere Zertifikate (Merkle Tree Certificates) für 2027; sedat und sedat-kern ziehen nach, sobald sie verfügbar sind.
 
 ## Härtung
 
-1. **Dienste:** eigener Systembenutzer je Dienst, systemd-Sandboxing (`ProtectSystem=strict`, `NoNewPrivileges`, `PrivateTmp`, `SystemCallFilter`), Landlock und seccomp wie in sedat.
-2. **Netz:** nftables; Edge-VM nur 443, sonst nur interne Zonen und WireGuard.
-3. **Daten und Geheimnisse:** Datenträger mit LUKS; Geheimnisse nur als systemd-Credentials.
-4. **Lieferkette:** `cargo-deny` und `cargo-audit` in jedem Build, gesperrte Abhängigkeiten, SBOM (CycloneDX) je Release, signierte Releases.
-5. **Header:** zentral in sedat: CSP ohne Inline-Skript, HSTS mit Preload, Permissions-Policy, Referrer-Policy.
+1. **Dienste:** eigener Systembenutzer je Dienst, systemd-Sandboxing (`ProtectSystem=strict`, `NoNewPrivileges`, `PrivateTmp`, `SystemCallFilter`), Landlock und seccomp aus sedat-kern.
+2. **Netz:** nftables; Edge-VM nur 443 von außen; App-VM, Signier-VM und Daten-VM nur aus den vorgesehenen Zonen.
+3. **Geheimnisse:** nur als systemd-Credentials, nie im Repository. Das Repository ist öffentlich; ein Prüfschritt in der CI sucht nach Geheimnissen (`gitleaks` o. Ä.).
+4. **Lieferkette:** `cargo-deny` und `cargo-audit` in jedem Build, gesperrte Abhängigkeiten, SBOM (CycloneDX) je Release, signierte Releases (ppc-signer), reproduzierbare Builds.
+5. **Header:** seda setzt CSP, HSTS, X-Content-Type-Options, Referrer-Policy und Permissions-Policy je Site; ppc-edge setzt dieselben für dynamische Seiten.
+6. **sedat-kern:** Sicherheitskorrekturen in sedat werden in jedem Release abgeglichen (SEC-06).
+
+## Open Source und Sicherheit
+
+Der gesamte Code ist öffentlich. Das ist gewollt: Die Sicherheit hängt an Schlüsseln, Passkeys und Geheimnissen, nicht am verborgenen Code. Dazu gehören:
+- eine `SECURITY.md` mit Meldeweg für Schwachstellen (Mail, Antwortzeit, Danksagung)
+- keine Testdaten mit echten Personen im Repository
+- Konfigurationsbeispiele nur mit Platzhaltern
 
 ## Cyber Resilience Act für die eigene Software
 
-PPC ist Hersteller der eigenen Software (IT-Helpdesk, Webserver, Windows-CMS, CMS-Templates, KI-Agent-Hosting).
+PPC ist Hersteller der eigenen Software. Dass der Shop Open Source ist, ändert daran nichts, solange PPC die Software im Rahmen einer Geschäftstätigkeit bereitstellt (O-43).
 
-1. **Seit 11.9.2026 Meldepflicht** für aktiv ausgenutzte Schwachstellen und schwere Sicherheitsvorfälle:
-   - Frühwarnung binnen 24 Stunden
-   - Meldung binnen 72 Stunden
-   - Abschlussbericht
-   - über die Meldeplattform der ENISA
-
-   Ablauf, Zuständigkeit und Vorlagen liegen im Betriebshandbuch.
-2. **Ab 11.12.2027 volle Pflichten:**
-   - Sicherheitsanforderungen
-   - Schwachstellenbehandlung
-   - SBOM, technische Dokumentation, Konformität
-   - Update-Zeitraum
-3. **Händlerpflichten:** Für verkaufte Hardware mit digitalen Elementen gelten ab 11.12.2027 Prüfpflichten (CE-Kennzeichnung, Unterlagen). Die Pflichtfelder im Katalog werden dann ergänzt.
-
-Der Shop selbst ist ein Online-Dienst und kein in Verkehr gebrachtes Produkt. Die gleichen Verfahren gelten trotzdem: SBOM, signierte Releases, Meldeweg.
+1. **Seit 11.9.2026 Meldepflicht** für aktiv ausgenutzte Schwachstellen und schwere Vorfälle: Frühwarnung binnen 24 Stunden, Meldung binnen 72 Stunden, Abschlussbericht, über die Meldeplattform der ENISA.
+2. **Ab 11.12.2027 volle Pflichten:** Sicherheitsanforderungen, Schwachstellenbehandlung, SBOM, technische Dokumentation, Konformität, Update-Zeitraum.
+3. **Händlerpflichten** für verkaufte Hardware ab 11.12.2027 (CE-Kennzeichnung, Unterlagen); die Katalogfelder werden dann ergänzt.
 
 ## Sicherheitsprüfung
 
-Die externe Sicherheitsprüfung führt PPC selbst durch, vor jedem Start und nach großen Änderungen. Grundlage sind die automatischen Tests ([15](15-tests.md)): Fuzzing, Vertragstests mit ungültigen Eingaben, Sicherheitsszenarien SEC-01 bis SEC-05. Befunde werden wie alle Fehler zuerst als Test erfasst.
+Die Sicherheitsprüfung führt PPC selbst durch, vor jedem Start und nach großen Änderungen. Grundlage sind die automatischen Tests ([15](15-tests.md)): Fuzzing, Vertragstests mit ungültigen Eingaben, Sicherheitsszenarien SEC-01 bis SEC-08. Weil der Code öffentlich ist, können auch Dritte prüfen.

@@ -1,4 +1,4 @@
-# 10 Rückgaben, Gutschriften und Kundenguthaben
+# 10 Rückgaben, Gutschriften, Guthaben und Entsorgung
 
 ## Regeln
 
@@ -8,40 +8,62 @@
 | Rückgabe wegen Defekt | kostenlose Abholung | Verkaufspreis + 10 % |
 | Abholkosten höher als Einkaufswert | keine Abholung, Entsorgung (siehe unten) | wie oben |
 | Rücktritt eines Privatkunden nach FAGG | wie oben, gesetzliche Fristen | Verkaufspreis inkl. ursprünglicher Lieferkosten |
+| Rücktritt bei Abo oder Hosting (Privat) | siehe [19](19-abos-hosting.md) | anteilig |
 
 ## Rechtliche Leitplanken
 
-1. **Widerrufsbutton:** Ab 1.10.2026 bietet das Kundenkonto eine Online-Rücktrittsfunktion (§ 13a FAGG). Sie bestätigt den Eingang sofort mit Datum und Uhrzeit auf einem dauerhaften Datenträger (Mail mit PDF) und erzeugt RUECKTRITT_ERKLAERT. Rücktritte per Mail, Telefon oder Formular werden genauso erfasst.
-2. **Erstattung:** Spätestens 14 Tage nach Eingang des Rücktritts, mit demselben Zahlungsmittel, einschließlich der ursprünglichen Lieferkosten (§ 14 FAGG). Ein Guthaben entsteht nur auf ausdrückliche Wahl des Kunden. Die Wahl wird mit Zeitpunkt gespeichert.
-3. **Gewährleistung:** Die Defekt-Gutschrift mit 10 % ist ein freiwilliges Angebot. Die gesetzlichen Rechte bleiben unberührt:
-   - Verbesserung, Austausch, Preisminderung, Auflösung
-   - ab 1.10.2026 verlängert eine Verbesserung die Gewährleistung einmal um ein Jahr (§ 10 Abs 2a VGG)
-4. **Ausnahmen vom Rücktritt:** Bei nach Kundenspezifikation angefertigter Ware (z. B. individuell konfigurierter Server) kann § 18 FAGG greifen. Der Shop weist darauf vor der Bestellung hin, wenn die Prüfung das bestätigt (O-19).
-5. **Guthaben:** verfällt nicht, ist jederzeit kostenlos auszahlbar, nie bar.
+1. **Widerrufsbutton:** Ab 1.10.2026 (Verträge ab diesem Tag) gibt es auf jeder Seite im Fuß die Schaltfläche **„Vertrag widerrufen“**. Sie ist **ohne Anmeldung** erreichbar. Das Formular fragt Name, Bestell- oder Vertragsnummer und E-Mail ab und wird mit **„Widerruf bestätigen“** abgeschickt. Die Eingangsbestätigung geht sofort per Mail mit PDF hinaus (§ 13a FAGG). RUECKTRITT_ERKLAERT. Rücktritte per Mail, Telefon oder Brief werden genauso erfasst.
+2. **Erstattung:** Spätestens 14 Tage nach Eingang, mit demselben Zahlungsmittel, einschließlich der ursprünglichen Lieferkosten (§ 14 FAGG). Guthaben nur auf ausdrückliche Wahl des Kunden.
+3. **Gewährleistung:** Die Defekt-Gutschrift mit 10 % ist freiwillig. Die gesetzlichen Rechte bleiben unberührt; ab 1.10.2026 verlängert eine Verbesserung die Gewährleistung einmal um ein Jahr (§ 10 Abs 2a VGG).
+4. **Ausnahmen vom Rücktritt:** individuell konfigurierte Server ggf. nach § 18 FAGG, nur mit Hinweis vor der Bestellung (O-19).
+5. **Guthaben:** verfällt nicht, jederzeit kostenlos auszahlbar, nie bar.
 
 ## Ablauf Rückgabe
 
-1. Kunde meldet im Konto, per MCP oder über den Support an. Erfasst werden Grund, Zustand und Fotos (optional).
-2. ppc-core berechnet die Abholkosten (Tour oder Paketdienst) und vergleicht sie mit dem Einkaufswert der Einheit aus dem Journal:
+1. Kunde meldet im Konto oder über den Support an. Erfasst werden Grund, Zustand und Fotos (optional).
+2. ppc-core berechnet die Abholkosten und vergleicht sie mit dem Einkaufswert der Einheit aus dem Journal:
    - **Abholung:** Termin in einer Tour oder Paketabholung; RUECKNAHME in der Zustell-App mit Zustandsfotos.
    - **Keine Abholung:** Entsorgungsablauf.
-3. Gutschrift über GUTSCHRIFT_ERSTELLT mit eigener Nummer. Die Anteile Verkaufspreis und Defekt-Zuschlag werden getrennt ausgewiesen.
-4. Auszahlung auf das ursprüngliche Zahlungsmittel oder Guthaben nach Wahl, bei Rücktritt nach den Regeln oben.
+3. Gutschrift über GUTSCHRIFT_ERSTELLT mit eigener Nummer; Verkaufspreis und Defekt-Zuschlag getrennt ausgewiesen.
+4. Auszahlung auf das ursprüngliche Zahlungsmittel oder Guthaben nach Wahl.
+5. Die zurückgenommene Einheit wird geprüft: wieder verkaufbar (als „geprüfte Rückläufer“ mit Hinweis), Reklamation beim Lieferanten oder Entsorgung.
+
+## Reklamation beim Lieferanten (RMA)
+
+| Schritt | Umsetzung |
+|---|---|
+| Anlass | Defekt beim Kunden, beim Wareneingang oder bei der Prüfung einer Rücknahme |
+| Anmeldung | RMA-Nummer beim Distributor (Portal, Mail oder Schnittstelle), in der Admin-App erfasst |
+| Versand | Packstück mit Seriennummer; RUECKSENDUNG_LIEFERANT |
+| Ergebnis | Gutschrift (LIEFERANTENGUTSCHRIFT), Tausch (neue Seriennummer, alte bleibt im Journal verknüpft) oder Ablehnung |
+| Fristen | Erinnerung in der Admin-App, wenn der Lieferant nicht reagiert |
+| Ertrag | Kosten und Gutschriften der Reklamation fließen in den Ertrag je Einheit |
+
+## Datenlöschung und Entsorgung als Leistung
+
+| Leistung | Preis | Nachweis |
+|---|---|---|
+| Rücknahme und Entsorgung von Elektroaltgeräten und Batterien | kostenlos | Rücknahmeschein; ENTSORGUNG |
+| Datenlöschung bei Geräten (Smartphones, Tablets, Datenträger, Peripherie mit Speicher) | kostenlos | Löschprotokoll je Seriennummer (Verfahren, Datum, Person) als PDF/A; DATENLOESCHUNG |
+| Datenlöschung bei PCs, Notebooks, Servern, NAS | nach Aufwand (Stundensatz, O-35) | wie oben |
+| Physische Vernichtung von Datenträgern auf Wunsch | nach Aufwand | Foto und Protokoll |
+
+Die Rücknahme erfolgt bei Zustellung, bei Abholung in Pilgersdorf oder in einer eigenen Tour. Verfahren der Löschung: Herstellerfunktionen (Secure Erase, Crypto Erase) bzw. Überschreiben nach anerkanntem Standard (O-35).
 
 ## Entsorgung ohne Abholung
 
-1. Privatkunden geben Elektrogeräte kostenlos bei einer öffentlichen Sammelstelle ab und bestätigen das im Konto. Alternativ nimmt PPC die Ware bei der nächsten Tour in der Nähe mit.
-2. Der Kunde wird aufgefordert, Daten vorher zu löschen. Bei Mitnahme durch PPC wird die Datenlöschung dokumentiert.
-3. ENTSORGUNG im Journal mit Weg und Nachweis. Der genaue Ablauf ist offen (O-06).
+1. Privatkunden geben Elektrogeräte kostenlos bei einer öffentlichen Sammelstelle ab und bestätigen das im Konto, oder PPC nimmt die Ware bei der nächsten Tour mit.
+2. Der Kunde wird aufgefordert, Daten vorher zu löschen; bei Mitnahme durch PPC gilt die Datenlöschung oben.
+3. ENTSORGUNG im Journal mit Weg und Nachweis (O-06).
 
 ## Rücknahme von Altgeräten und Batterien
 
-Als Versandhändler nimmt PPC Elektroaltgeräte und Altbatterien zurück und informiert darüber im Warenkorb (EAG-VO, Batterienverordnung). Die Rücknahme erfolgt bei der Zustellung über die Zustell-App. Ob PPC zusätzlich die ARGE Elektroaltgeräte Versandhandel nutzt, wird mit der WKO geklärt (O-23).
+Als Versandhändler nimmt PPC Elektroaltgeräte und Altbatterien zurück und informiert darüber im Warenkorb und auf jeder Produktseite (EAG-VO, Batterienverordnung). Ob PPC die ARGE Elektroaltgeräte Versandhandel nutzt, wird mit der WKO geklärt (O-23).
 
 ## Kundenguthaben
 
-Das Guthaben ist eine Verbindlichkeit gegenüber dem Kunden. Es ändert sich nur über die Ereignisse GUTHABEN_ZUGANG, GUTHABEN_VERWENDUNG und GUTHABEN_AUSZAHLUNG. Im Konto sieht der Kunde Saldo und Bewegungen. In der Kasse ist „Kundenguthaben“ eine eigene Zahlart, auch in Kombination mit einer zweiten Zahlart für den Rest.
+Das Guthaben ist eine Verbindlichkeit gegenüber dem Kunden. Es ändert sich nur über GUTHABEN_ZUGANG, GUTHABEN_VERWENDUNG und GUTHABEN_AUSZAHLUNG. Im Konto sieht der Kunde Saldo und Bewegungen. In der Kasse ist „Kundenguthaben“ eine eigene Zahlart, auch kombiniert mit einer zweiten.
 
 ## Buchung
 
-Gutschriften haben eigene, fortlaufende Nummern. Wie der 10-%-Zuschlag verbucht und steuerlich behandelt wird, legt KMB fest (O-07).
+Gutschriften haben eigene, fortlaufende Nummern. Wie der 10-%-Zuschlag verbucht wird, legt KMB fest (O-07).

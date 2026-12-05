@@ -81,7 +81,7 @@ Vorzeichen, Soll/Haben-Kennzeichen und die Aufteilung in mehrere Zeilen bei gemi
 | Gutschrift Rückgabe | GU | Kunde ← Erlöse (Storno), Anteil Defekt-Zuschlag laut O-07 |
 | Kundenguthaben Zugang, Verwendung, Auszahlung | ST | Kunde ↔ Verbindlichkeit Kundenguthaben |
 | Eingangsrechnung Distributor | ER | Wareneinsatz/Handelsware → Lieferant, Vorsteuer |
-| Zahlungsanbieter: Auszahlung, Gebühren | ST/ER | Verrechnungskonto Stripe bzw. Mollie, Gebührenaufwand |
+| Zahlungsanbieter: Auszahlung, Gebühren | ST/ER | Verrechnungskonto Stripe, Gebührenaufwand |
 | Entsorgung, Spesen | ER/ST | laut Kontenplan |
 
 Bankbewegungen bucht KMB aus dem camt.053 der Bank. Zahlungsanbieter werden wie ein eigenes Bankkonto geführt (Verrechnungskonto je Anbieter), damit Auszahlung und Bankeingang abgestimmt werden können.

@@ -1,0 +1,16 @@
+digraph G {
+  graph [rankdir=LR, fontname="Fira Sans", fontsize=22, labelloc=t, label="PPCShop 0.5.0: Umsetzungsplan (Woche 0 bis 16, drei Startstufen)\n ", nodesep=0.25, ranksep=0.3, pad=0.3, newrank=true];
+  node  [fontname="Fira Sans", fontsize=10.5, shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#A1A1AA", penwidth=1.2, margin="0.10,0.06", width=1.6];
+  edge  [color="#52525B", arrowsize=0.6];
+  w0 [label="W0\nAbstimmung", color="#71717A"];
+  w1 [label="W1\nFundament", color="#0F766E"]; w2 [label="W2\nJournal", color="#0F766E"]; w3 [label="W3\nBelege", color="#0F766E"];
+  w4 [label="W4\nKatalog, Preis", color="#0F766E"]; w5 [label="W5\nAdmin-App", color="#0F766E"]; w6 [label="W6\nBuchführung, Bank", color="#0F766E"];
+  s0 [label="Start 0\ninterne Abwicklung", shape=octagon, fillcolor="#ECFDF5", color="#0F766E", penwidth=2];
+  w7 [label="W7\nSeiten, seda 0.3", color="#DC2626"]; w8 [label="W8\nKonto", color="#DC2626"]; w9 [label="W9\nKasse", color="#DC2626"]; w10 [label="W10\nLieferung", color="#DC2626"];
+  s1 [label="Start 1\nFirmen auf Rechnung", shape=octagon, fillcolor="#FEF2F2", color="#DC2626", penwidth=2];
+  w11 [label="W11\nVerträge, SEPA", color="#4F46E5"]; w12 [label="W12\nOnline-Zahlung", color="#4F46E5"]; w13 [label="W13\nRückgaben, Support", color="#4F46E5"];
+  s2 [label="Start 2\nPrivatkunden online", shape=octagon, fillcolor="#EEF2FF", color="#4F46E5", penwidth=2];
+  w14 [label="W14\nMarketing", color="#D97706"]; w15 [label="W15\nPakete, Marktpreise", color="#D97706"]; w16 [label="W16\nPaket, MCP,\nGesamtprüfung", color="#D97706"];
+  w0 -> w1 -> w2 -> w3 -> w4 -> w5 -> w6 -> s0 -> w7 -> w8 -> w9 -> w10 -> s1 -> w11 -> w12 -> w13 -> s2 -> w14 -> w15 -> w16;
+  v [label="parallel: Vorlaufpunkte V-01 bis V-16\n(KMB, Sparkasse/EBICS, Stripe, WKO, OeNB, E-Rechnung, Rechtstexte …)", shape=note, fillcolor="#FFFBEB", color="#D97706"];
+}

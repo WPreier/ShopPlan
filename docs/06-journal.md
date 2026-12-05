@@ -16,7 +16,7 @@ Die Speicherung ist chronologisch und exakt. Die Anwendung hat keine Möglichkei
 | `event_id` | UUID |
 | `recorded_at` | Serverzeit UTC (NTS-synchronisiert) |
 | `business_date` | fachliches Datum |
-| `device_time` | Gerätezeit bei Offline-Erfassung |
+| `device_time` | Uhrzeit des erfassenden Geräts (z. B. Zustell-PWA), nur zur Plausibilität; maßgeblich ist die Serverzeit |
 | `event_type` | Art (siehe unten) |
 | `actor`, `device_id` | Person oder System, Gerät |
 | `vorgang_id` | Klammer über einen Geschäftsfall |
@@ -28,7 +28,15 @@ Die Speicherung ist chronologisch und exakt. Die Anwendung hat keine Möglichkei
 
 ## Ereignistypen
 
-WARENEINGANG, KOSTEN_ZUGEORDNET, PREIS_VEROEFFENTLICHT, ANGEBOT_ERSTELLT, VERKAUF, RECHNUNG_ERSTELLT, ZAHLUNG_EINGEGANGEN, ZAHLUNGSGEBUEHR, UEBERGABE, PAKET_VERSANDT, RUECKTRITT_ERKLAERT, RUECKNAHME, ENTSORGUNG, GUTSCHRIFT_ERSTELLT, GUTHABEN_ZUGANG, GUTHABEN_VERWENDUNG, GUTHABEN_AUSZAHLUNG, STORNO, KORREKTUR, BELEG_ERFASST, MAIL_ZUGESTELLT (Hash der .eml), ADMIN_AKTION, EXPORT_BUERF, BUERF_QUITTUNG, SIEGEL.
+| Bereich | Ereignisse |
+|---|---|
+| Ware | WARENEINGANG, KOSTEN_ZUGEORDNET, PREIS_VEROEFFENTLICHT, ANGEBOT_ERSTELLT, VERKAUF, UEBERGABE, ABGESTELLT, PAKET_VERSANDT |
+| Belege und Zahlung | RECHNUNG_ERSTELLT, ERECHNUNG_UEBERMITTELT, ZAHLUNG_EINGEGANGEN, ZAHLUNGSGEBUEHR, LASTSCHRIFT_EINGEREICHT, RUECKLASTSCHRIFT, RUECKBUCHUNG_KARTE, MAHNUNG_ERSTELLT, KUNDE_GESPERRT, KUNDE_ENTSPERRT |
+| Verträge | VERTRAG_BEGONNEN, VERTRAG_GEAENDERT, VERTRAG_VERLAENGERT, VERTRAG_GEKUENDIGT, VERTRAG_BEENDET, LEISTUNG_GESPERRT, LEISTUNG_ENTSPERRT, ANLAGE_ZUGANG, ANLAGE_ABGANG, MANDAT_ERTEILT, MANDAT_WIDERRUFEN |
+| Rückgabe | RUECKTRITT_ERKLAERT, RUECKNAHME, ENTSORGUNG, DATENLOESCHUNG, GUTSCHRIFT_ERSTELLT, GUTHABEN_ZUGANG, GUTHABEN_VERWENDUNG, GUTHABEN_AUSZAHLUNG, RUECKSENDUNG_LIEFERANT, LIEFERANTENGUTSCHRIFT |
+| Steuer | OSS_SCHWELLE_ERREICHT, OSS_MELDEDATEN_ERSTELLT |
+| Einwilligungen | EINWILLIGUNG_ERTEILT, EINWILLIGUNG_WIDERRUFEN (Newsletter, Alarme, Abstellgenehmigung) |
+| Allgemein | STORNO, KORREKTUR, BELEG_ERFASST, MAIL_ZUGESTELLT (Hash der .eml), ADMIN_AKTION (mit Passkey-Bestätigung), EXPORT_BUERF, BUERF_QUITTUNG, INVENTUR, SIEGEL, SIEGEL_VEROEFFENTLICHT |
 
 Jede Einheit mit Seriennummer hat ihre eigene `unit_id`. Kosten werden nicht gemittelt, sondern der konkreten Einheit zugeordnet. Damit ist für jede Einheit nachvollziehbar:
 - was sie gekostet hat und wofür sie verkauft wurde
@@ -37,6 +45,16 @@ Jede Einheit mit Seriennummer hat ihre eigene `unit_id`. Kosten werden nicht gem
 - von welchem Lieferanten sie stammt
 
 Das Letzte ist auch für die Produkthaftung wichtig: Der Händler haftet, wenn er den Lieferanten nicht nennen kann.
+
+## Schreibweg: Postausgang (Outbox)
+
+Nur ppc-ledger schreibt ins Journal. Damit Auftrag, Belegnummer und Journal-Ereignis trotzdem zusammenpassen, gilt:
+
+1. ppc-core schreibt in **seiner** Transaktion den Geschäftsvorgang und einen **Ereignisantrag** in `postausgang.antrag` (UUID, Typ, kanonischer Inhalt, Belegnummer, Zeitpunkt).
+2. ppc-ledger liest neue Anträge (`LISTEN/NOTIFY`, dazu Abfrage alle 2 Sekunden), vergibt `seq`, berechnet den Hash und schreibt das Ereignis. In derselben Transaktion setzt es die Quittung am Antrag (`event_id`, `seq`).
+3. ppc-core wartet bei Bestellungen synchron auf die Quittung (Ziel unter 1 Sekunde), bei Hintergrundvorgängen nicht.
+4. Ein Antrag wird genau einmal übernommen (Eindeutigkeit über die Antrags-UUID). Abgelehnte Anträge (Schemafehler) erzeugen Alarm, nie ein stilles Verwerfen.
+5. `ppc-verify` prüft, dass jeder Antrag genau ein Ereignis hat und kein Ereignis ohne Antrag existiert.
 
 ## Technische Absicherung
 
@@ -141,9 +159,10 @@ Nicht verhindern lässt sich, dass ein Superuser die Trigger abschaltet oder das
 - den Zeitpunkt
 - zwei Signaturen: Ed25519 und ML-DSA-65; beide müssen gültig sein
 
-Die Schlüssel liegen in einem Signierdienst oder auf einem Hardware-Token, nicht auf dem Datenbankserver. Das Siegel wird an zwei Orten abgelegt:
+Die Schlüssel liegen im **Signierdienst `ppc-signer`** auf einer eigenen VM, nie auf dem Datenbankserver (siehe unten). Das Siegel wird an drei Orten abgelegt:
 - im WORM-Speicher (Object Lock im Compliance-Modus bis Ende des siebenten Folgejahres)
 - im BuErf-Paket an KMB
+- **öffentlich** (siehe „Öffentliche Siegel“)
 
 Optional bekommt das Tagessiegel einen qualifizierten Zeitstempel nach eIDAS (O-21).
 
@@ -153,21 +172,43 @@ Optional bekommt das Tagessiegel einen qualifizierten Zeitstempel nach eIDAS (O-
 - Beleg-Hashes im Archiv vorhanden und gleich
 - Sichten stimmen mit einer Neuberechnung überein
 
-KMB oder eine Betriebsprüfung können es mit den öffentlichen Schlüsseln selbst ausführen.
+`ppc-verify` ist Open Source. KMB, eine Betriebsprüfung oder jeder andere kann es mit den öffentlichen Schlüsseln selbst ausführen.
 
 **Ebene 5: Korrekturen.** Es gibt keine Bearbeiten- oder Löschfunktion. Fehler werden durch STORNO mit Verweis und gegebenenfalls ein neues Ereignis behoben. Beide bleiben sichtbar.
+
+## Signierdienst `ppc-signer`
+
+**Wozu:** Wer das Journal und den Signaturschlüssel zugleich in der Hand hat, kann das Journal ändern und neu siegeln. Die Siegel würden dann nichts beweisen. Deshalb liegen die Schlüssel getrennt.
+
+| Eigenschaft | Umsetzung |
+|---|---|
+| Ort | eigene VM, nur aus der App-VM erreichbar |
+| Schlüssel | Ed25519 und ML-DSA-65 je Zweck: Journal-Siegel, Seiten-Manifeste, BuErf-Pakete, Releases |
+| Ablage | verschlüsselt auf der VM; Entschlüsselung beim Start mit einem Geheimnis, das nicht auf der VM liegt (Eingabe oder virtuelles TPM des Clusters, O-32); Sicherungskopie offline |
+| Zugriff | HMAC-signierte Anfrage je Client; jeder Client darf nur seine Zwecke |
+| Prüfung | signiert nur Inhalte in erwarteter Form (z. B. Siegel mit lückenlosem Bereich, der an das letzte Siegel anschließt) |
+| Protokoll | jede Signatur mit Zweck, Hash und Zeitpunkt; das Protokoll wird selbst gesiegelt |
+| Öffentliche Schlüssel | im Repository, auf der Siegel-Seite und in jedem BuErf-Paket |
+
+## Öffentliche Siegel
+
+Jedes Tagessiegel wird veröffentlicht:
+- auf der Seite `www.<shop>/siegel/` (Liste mit Datum, Ereignisbereich, letztem Hash und beiden Signaturen)
+- in einem öffentlichen Git-Repository `ppcshop-siegel` (ein Commit je Tag)
+
+Das Siegel enthält nur Hashes, keine Geschäftsdaten. Wer ein BuErf-Paket, eine Rechnung oder eine Journal-Kopie hat, kann damit jederzeit nachweisen, dass sie seit dem Siegel nicht verändert wurde. SIEGEL_VEROEFFENTLICHT hält den Commit fest.
 
 ## Grenzen
 
 Wer volle Rechte über Server und Datenbank hat, kann technisch Daten verändern, etwa durch eine Wiederherstellung aus einer alten Sicherung oder durch Bearbeiten der Dateien. Das System verhindert das nicht absolut, macht es aber sicher erkennbar: Jede Änderung widerspricht den Siegeln im WORM-Speicher und den an KMB übergebenen Prüfwerten. Das ist der Ansatz der Registrierkassensicherheitsverordnung. Damit der Nachweis trägt:
 
-1. Superuser-Zugang nur über VPN, im Alltag nicht verwendet, jede Nutzung protokolliert.
-2. Signaturschlüssel getrennt vom Datenbankserver.
-3. Siegel an mindestens zwei Orten außerhalb der Anwendung.
+1. Superuser-Zugang nur lokal auf der Daten-VM, im Alltag nicht verwendet, jede Nutzung protokolliert.
+2. Signaturschlüssel im Signierdienst, getrennt vom Datenbankserver.
+3. Siegel an drei Orten außerhalb der Anwendung, einer davon öffentlich.
 
 ## Datenschutz und Auswertungen
 
-Das Journal enthält nur ein Pseudonym (`customer_ref`). Personendaten liegen im Schema `kunde` und werden nach Ablauf aller Fristen gelöscht. Danach ist das Journal keiner Person mehr zuordenbar.
+Das Journal enthält nur ein Pseudonym (`customer_ref`). Personendaten liegen im Schema `kunde`. Solange ein Kundenkonto besteht, bleibt die Kundenakte vollständig sichtbar ([20](20-kundenkonto.md)). Nach Schließung des Kontos und Ablauf aller Fristen werden die Personendaten gelöscht. Danach ist das Journal keiner Person mehr zuordenbar ([22](22-datenschutz.md)).
 
 Folgende Werte sind Sichten, die jederzeit neu aufbaubar sind:
 - Bestände, offene Posten, Guthaben

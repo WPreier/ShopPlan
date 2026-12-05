@@ -1,5 +1,23 @@
 # Änderungen
 
+## 0.5.0 – 2026-12-05 (Entwurf zur gemeinsamen Durchsicht)
+
+Neufassung nach dem [Review 0.0.1](review/shopplan-review.md) und den Entscheidungen von Wolfgang Preier vom 5.12.2026. Versionierung ab jetzt Major.Minor.Patch.
+
+- **Eingang:** sedat nur noch vor seda. APIs und MCP laufen als eigene Dienste mit eigenem TLS-Eingang (`sedat-kern`, Klon der sedat-Bausteine): `ppc-edge` mit Modulen, `ppc-payhook` und `ppc-mcp` getrennt (E-02).
+- **Keine eigene PKI, kein VPN:** Let's Encrypt, Passkeys, private Geheimnisse; WireGuard entfällt, OpenVPN mit PQC nur bei Bedarf.
+- **Journal:** Postausgang mit synchroner Quittung (E-01), Signierdienst auf eigener VM (E-05), öffentliche Siegel, `ppc-verify` quelloffen.
+- **Seiten:** Layout-Vertrag mit askama (E-03), Liquid als spätere gemeinsame Sprache; seda 0.3 ohne Laden bei Bedarf, zwei Prozesse (E-13), Lückenliste S-01 bis S-13.
+- **Admin:** WPF strikt über Admin-API und Admin-MCP, jede Änderung per Passkey (E-04).
+- **Zustellung:** PWA nur online, Passkey, Übergabe per QR-Code oder Abstellen mit Foto (E-06).
+- **Zahlung:** SEPA-Lastschrift und Erstattungen über EBICS, Stripe, EPC-QR mit Rabatt; Rabatte je Zahlart, Artikel, Gruppe und Kunde; Mahnwesen und Sperren. Mollie nur Reserve.
+- **Neue Kapitel:** 19 Abos und Hosting, 20 Kundenkonto, 21 Marketing (Newsletter, Alarme, Feeds, Crawler), 22 Datenschutz und Statistik ohne Cookies, 23 Gestaltung, 24 Rechtstexte (R-01 bis R-39).
+- **Belege:** PDF/A mit Typst, E-Rechnung (ebInterface, Peppol) ab Start (E-08); EU-OSS.
+- **Support:** Tickets in KMBHelp, im Shop nur Stub-Schnittstelle (E-11).
+- **Weiteres:** Pakete aus Produkten, Kompatibilitätsprüfung, Lieferprognose, Preisvergleich-Feeds und Marktpreis-Crawler, Datenlöschung und Entsorgung, Mengengerüst, Open Source.
+- **Plan:** Woche 0 bis 16 mit drei Startstufen, Vorlaufpunkte V-01 bis V-16, offene Punkte O-01 bis O-46.
+- Kapitel 04 heißt jetzt `04-dienste-api-mcp.md` (vorher `04-formulare-bridges.md`).
+
 ## 0.4.1 – 2026-12-05
 
 - `recht/herunterladen.ps1`: Abbruch „Datei wird von einem anderen Prozess verwendet“ behoben (Sync-Client von Google Drive sperrt MANIFEST.tsv). Manifest wird jetzt einmal am Ende über eine Temp-Datei geschrieben, gesperrte Zugriffe werden wiederholt, ein Manifestfehler löscht keine Downloads mehr. Läuft mit Windows PowerShell 5.1, vorhandene Dateien werden übersprungen (`-Erneut` lädt neu).

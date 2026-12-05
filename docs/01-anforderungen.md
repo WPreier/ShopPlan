@@ -1,75 +1,140 @@
 # 01 Anforderungen
 
+## Eckdaten (Mengengerüst)
+
+Angaben von Wolfgang Preier vom 5.12.2026 als Obergrenzen für die Auslegung:
+
+| Größe | Wert |
+|---|---|
+| Artikel | bis 1.000 |
+| Medien je Artikel | bis 10 Bilder, 1 3D-Ansicht, ausführliche Beschreibung |
+| Preisänderungen | bei manchen Artikeln bis 10 je Tag durch die Distributoren |
+| Kunden und Bestellungen | bis 100 Kunden je Tag, je eine vollständige Bestellung mit einem Produkt |
+| Umsatz | bis 100.000 € (Bezugszeitraum Tag oder Jahr offen, O-27) |
+| Kundenmix | rund 90 % Firmen, 10 % Privatpersonen |
+| Personal | derzeit eine Person für Verwaltung, Versand und Zustellung; später mehr |
+
+Daraus abgeleitet:
+- bis 10.000 Seitenneuerzeugungen je Tag (Preisänderungen), jeweils nur die betroffene Seite
+- Medien grob 4 bis 12 GB (Bilder in zwei Größen als WebP/AVIF, 3D-Modelle als GLB)
+- Lasttest: 100 Bestellungen in einer Stunde, 50 gleichzeitige Besucher, Spitzen beim Newsletter-Versand
+
+## Unternehmen
+
+| Angabe | Wert |
+|---|---|
+| Inhaber | Ing. Wolfgang Preier, Einzelunternehmen „Penguin Power Communication“ (PPC) |
+| Sitz | Sportplatzgasse 3, 7441 Pilgersdorf |
+| UID | ATU44653709 |
+| Gewerbebehörde | Bezirkshauptmannschaft Oberpullendorf; Mitglied der WK Burgenland |
+| Gewerbe | laut Inhaber Handel mit Waren aller Art, auch online; GISA-Auszug als Beleg ablegen (O-28) |
+| Bank | Sparkasse (George), EBICS möglich; weitere EBICS-Banken: Raiffeisen Burgenland Mitte, Bank Austria |
+
 ## Geschäftsmodell
 
 | Bereich | Beispiele | Art |
 |---|---|---|
-| Komplettsysteme | je zwei Mini-PCs, Laptops, Convertibles, Macs | Ware, Beschaffung auf Bestellung |
-| Speicher und Server | NAS, Server für Proxmox, Hyper-V, SAN, Veeam- bzw. Proxmox-Backup | Ware, oft mit Einrichtung, meist per Angebot |
+| Komplettsysteme | Mini-PCs, Laptops, Convertibles, Macs | Ware, Beschaffung auf Bestellung |
+| Pakete | Laptop-Paket, Arbeitsplatz-Paket, NAS-Paket, Server-Paket | aus Produkten und Dienstleistungen zusammengesetzt, automatisch ausgepreist ([07](07-import-preis.md)) |
+| Speicher und Server | NAS, Server für Proxmox, Hyper-V, Backup | Ware, oft mit Einrichtung |
 | Peripherie | Monitore, Drucker, Tastaturen, Mäuse, Zubehör | Ware |
-| Hosting | Hosting bei Malama GmbH | Dienstleistung, wiederkehrend |
-| Eigene Software | IT-Helpdesk, Webserver, Windows-CMS, CMS-Templates, KI-Agent-Hosting | Abonnement |
+| Hosting | Miete, Leasing, Colocation | wiederkehrender Vertrag ([19](19-abos-hosting.md)) |
+| Eigene Software | IT-Helpdesk, Webserver, Windows-CMS, CMS-Templates, KI-Agent-Hosting | Abo ([19](19-abos-hosting.md)) |
+| Dienstleistungen | Einrichtung, Vor-Ort-Service, Datenlöschung, Entsorgung | Stunden- oder Pauschalpreis |
 
-Keine Einzelteile, keine Marktplätze, kein Bargeld, kein PayPal.
+Keine Einzelteile als Marktplatz, kein Bargeld, kein PayPal.
+
+## Privatkunde und Firmenkunde
+
+Im Shop sehen beide fast dasselbe. Rechtlich und steuerlich gibt es aber Unterschiede, die der Shop automatisch anwendet. Ein Konto wird zur Firma, wenn eine UID angegeben und geprüft ist oder PPC es als Firma freigibt ([20](20-kundenkonto.md)).
+
+| Thema | Privatperson (Verbraucher) | Firma (Unternehmer) |
+|---|---|---|
+| Rücktritt 14 Tage, Widerrufsbutton | ja (FAGG) | nein |
+| Gewährleistung | zwingend 2 Jahre, nicht einschränkbar | in AGB einschränkbar; Rügepflicht § 377 UGB |
+| Preisanzeige | brutto Pflicht | netto erlaubt; Shop zeigt beides |
+| Steuer im EU-Ausland | AT 20 % bei Ware (Abholung/Lieferung in AT); bei elektronischen Leistungen ggf. Steuer des Wohnsitzlandes (OSS) | mit UID: steuerfreie ig Lieferung bzw. Reverse Charge |
+| Verzugszinsen | 4 % (§ 1000 ABGB) | 9,2 %-Punkte über Basiszins, 40 € Pauschale (§§ 456, 458 UGB) |
+| Zahlung auf Rechnung | nein | nach Freigabe |
+| Leasing | nicht angeboten (Verbraucherkreditrecht) | ja |
+| AGB | strengere Kontrolle (§ 6 KSchG) | Unternehmer-AGB |
 
 ## Kunden-, Steuer- und Lieferregeln
 
 | Fall | Umsatzsteuer | Lieferung | Versandkosten | Zahlung |
 |---|---|---|---|---|
-| Privatkunde AT, Adresse ≤ 200 km | 20 %, brutto | Zustellung durch PPC oder Abholung | 0 € | online vor Lieferung |
-| Privatkunde AT, Adresse > 200 km | 20 %, brutto | Paket oder Abholung | 25 € + 10 €/kg je Paket | online vor Lieferung |
-| Firma AT | 20 %, brutto | wie Privatkunde AT | wie Privatkunde AT | auf Rechnung mit Skonto nach Freigabe, sonst online |
+| Privat AT, ≤ 200 km | 20 %, brutto | Zustellung durch PPC oder Abholung | 0 € | online oder Überweisung vor Lieferung |
+| Privat AT, > 200 km | 20 %, brutto | Paket oder Abholung | 25 € + 10 €/kg je Paket | online oder Überweisung vor Lieferung |
+| Firma AT | 20 %, netto ausgewiesen | wie Privat AT | wie Privat AT | auf Rechnung mit Skonto nach Freigabe, SEPA-Lastschrift, sonst online |
 | Direktkunde (bekannt, ohne Online-Konto) | wie Firma oder Privat | wie oben | wie oben | auf Rechnung, Bestellung legt PPC an |
-| Firma EU mit UID Stufe 2, Adresse im EU-Ausland ≤ 200 km | steuerfreie ig Lieferung, netto | nur Zustellung durch PPC, Einzelfreigabe | 0 € | Rechnung nach Freigabe oder Vorkasse |
-| Firma EU ohne gültige UID-Bestätigung | wie Privatkunde | wie Privatkunde | wie Privatkunde | online vor Lieferung |
+| Firma EU mit UID Stufe 2, ≤ 200 km | steuerfreie ig Lieferung | nur Zustellung durch PPC, Einzelfreigabe | 0 € | Rechnung nach Freigabe oder Vorkasse |
+| Firma EU, Dienstleistung, Abo, Hosting | Reverse Charge | – | – | Rechnung, SEPA-Lastschrift (B2B) |
+| Firma EU ohne gültige UID | wie Privatkunde | wie Privatkunde | wie Privatkunde | online vor Lieferung |
 | Firma EU, Abholung | keine Belieferung | nicht angeboten | – | – |
-| Privatkunde mit Wohnsitz im Ausland | 20 %, brutto | Abholung in Pilgersdorf oder Lieferadresse in AT | wie AT | online vor Lieferung |
+| Privat mit Wohnsitz im EU-Ausland, Ware | 20 %, brutto | Abholung oder Lieferadresse in AT | wie AT | online vor Lieferung |
+| Privat mit Wohnsitz im EU-Ausland, Abo oder Hosting | Steuer des Wohnsitzlandes über OSS, sobald die Schwelle überschritten ist ([12](12-buchfuehrung-bmd.md)) | – | – | online, SEPA-Lastschrift |
 
 Begründungen:
-1. **EU-Firmen holen nicht ab**, weil PPC sonst nicht nachweisen kann, dass die Ware Österreich verlassen hat.
-2. **Keine Pakete ins EU-Ausland** wegen der Pflichten der Verpackungsverordnung (PPWR) je Zielland.
-3. **Privatpersonen aus dem Ausland werden nicht ausgeschlossen** (Geoblocking-Verordnung), sie kaufen zu gleichen Bedingungen mit Abholung.
-4. **Zustellung an EU-Firmen** erfordert eine Einzelfreigabe (offener Punkt O-03).
-5. **„200 km“** bezeichnet den Umkreis um Pilgersdorf. Ob Luftlinie oder Straßenkilometer gilt, wird festgelegt (O-20). Technisch ist es eine PLZ-Liste, die aus der Festlegung erzeugt wird.
+1. **EU-Firmen holen nicht ab**, weil sonst der Nachweis fehlt, dass die Ware Österreich verlassen hat.
+2. **Keine Pakete ins EU-Ausland** wegen der Verpackungspflichten (PPWR) je Zielland.
+3. **Privatpersonen aus dem Ausland werden nicht ausgeschlossen** (Geoblocking-Verordnung).
+4. **„200 km“** ist der Umkreis um Pilgersdorf, technisch eine PLZ-Liste (O-20).
 
 ## Funktionale Anforderungen
 
 | ID | Anforderung |
 |---|---|
 | F-01 | Jedes Produkt hat mehrere Bezugsquellen mit Einkaufspreis, Lagerstand, Lieferzeit und Konditionen. |
-| F-02 | Preise und Lagerstände werden je Produkt stündlich, täglich oder wöchentlich automatisch aktualisiert. |
-| F-03 | Aus den Bezugsquellen entsteht ein Gestehungspreis, daraus mit produktabhängigem Aufschlag der Verkaufspreis. |
-| F-04 | Rabatte und Aufschläge je Produkt und je Kunde; je Zahlungsart nur Rabatte. |
+| F-02 | Preise und Lagerstände werden je Produkt bis zu stündlich automatisch aktualisiert. |
+| F-03 | Aus den Bezugsquellen entsteht ein Gestehungspreis, daraus mit Aufschlag der Verkaufspreis. |
+| F-04 | Rabatte und Aufschläge je Produkt, Artikelgruppe und Kunde; je Zahlart nur Rabatte, ebenfalls je Produkt, Artikelgruppe und Kunde. |
 | F-05 | Jede Transaktion eines Produkts wird mit Charge (oder Eingangsdatum + Lieferant), allen Kosten, Erlös, Spesen und Rabatten chronologisch und unveränderlich gespeichert. |
 | F-06 | Die Anwendung kann Journalwerte weder ändern noch löschen. |
-| F-07 | Jeder Papierbeleg hat ein PDF; Papier nur ausnahmsweise, sofort gescannt und dem Vorgang zugeordnet. |
-| F-08 | Jede Zustellung, Abholung und Rücknahme wird ausnahmslos elektronisch in der Zustell-App bestätigt. |
+| F-07 | Jeder Papierbeleg hat ein PDF; Papier nur ausnahmsweise, sofort gescannt und zugeordnet. |
+| F-08 | Jede Zustellung, Abholung und Rücknahme wird elektronisch bestätigt: Unterschrift des Empfängers über QR-Code oder am Gerät des Zustellers, oder Abstellen mit Foto und Bestätigung des Zustellers. |
 | F-09 | Rückgaben werden kostenlos abgeholt; übersteigen die Abholkosten den Einkaufswert, wird ohne Abholung gutgeschrieben und entsorgt. |
 | F-10 | Gutschrift ohne Angabe von Gründen zum Verkaufspreis, bei Defekt Verkaufspreis + 10 %. |
 | F-11 | Gutschriften werden ausgezahlt oder auf Wunsch als Kundenguthaben geführt. |
 | F-12 | Monatliche Übergabe aller Bewegungen mit allen PDFs an KMB als BuErf-Paket. |
-| F-13 | Alle Kundenkonten mit Zwei-Faktor-Anmeldung. |
+| F-13 | Alle Kundenkonten mit Zwei-Faktor-Anmeldung oder Passkey. |
 | F-14 | Paketversand nur innerhalb Österreichs; jedes Packstück mit Inhalt, Materialien und Gewicht im Journal. |
-| F-15 | Webseiten statisch; seda lädt bei Bedarf und entlädt nach einstellbarer Zeit. |
-| F-16 | Formulare über HTTP-Bridges; keine Geheimnisse und keine Geschäftslogik im Browser. |
-| F-17 | Administration als Windows-App ohne direkten Datenbankzugriff. |
-| F-18 | Importmodule als Linux-Binaries in Rust; kein Python, kein PHP. |
-| F-19 | Alle Verbindungen und Signaturen hybrid post-quanten-sicher, wo verfügbar. |
-| F-20 | Online-Zahlung über Stripe und Mollie, Überweisung per EPC-QR; österreichische Anbieter als Option. |
-| F-21 | Support mit Tickets, Verknüpfung zum Vorgang, Benachrichtigungen; Sendungs- und Auftragsverfolgung im Konto. |
-| F-22 | MCP-Schnittstelle für Suche, Produktinformation und (angemeldet) Bestellstatus. |
-| F-23 | Jede Funktion, jede API und jedes MCP-Werkzeug ist automatisch testbar; ein KI-Agent kann den gesamten Shop prüfen. |
-| F-24 | Alle Pflichtangaben je Produkt (GPSR, Energieetikett, Ladegerät, Gewährleistung, Haltbarkeitsgarantie) werden aus Produktdaten erzeugt; ohne Pflichtfelder keine Veröffentlichung. |
+| F-15 | Webseiten statisch über seda. |
+| F-16 | Dynamik nur über eigene Dienste mit eigenem TLS-Eingang; keine Geheimnisse und keine Geschäftslogik im Browser. |
+| F-17 | Administration als Windows-App, die nur über Admin-API und Admin-MCP arbeitet. |
+| F-18 | Importmodule und Crawler als Linux-Binaries in Rust; kein Python, kein PHP. |
+| F-19 | Alle Verbindungen mit hybridem, post-quanten-sicherem Schlüsselaustausch; Siegel hybrid signiert. |
+| F-20 | Zahlung per Überweisung (EPC-QR), SEPA-Lastschrift (EBICS), Stripe, Kundenguthaben, Rechnung. |
+| F-21 | Tickets in KMBHelp, verknüpft mit Kunde, Bestellung und Gerät; Sendungs- und Auftragsverfolgung im Konto. |
+| F-22 | MCP-Schnittstelle (anonym) für Suche, Produktinformation, Vergleich, Liefergebiet, Kompatibilität und Vorbereitung eines Warenkorbs. |
+| F-23 | Jede Funktion, jede API und jedes MCP-Werkzeug ist automatisch testbar. |
+| F-24 | Alle Pflichtangaben je Produkt werden aus Produktdaten erzeugt; ohne Pflichtfelder keine Veröffentlichung. |
+| F-25 | Abos und Hosting (Miete, Leasing, Colocation) mit Vertrag, wiederkehrender Rechnung, Verlängerung, Kündigung und Leistungssperre. |
+| F-26 | SEPA-Mandate (CORE und B2B), SEPA-Lastschrift, Erstattungen per SEPA-Überweisung. |
+| F-27 | Mahnwesen mit Stufen, Verzugszinsen und Kundensperre bei Nichtzahlung. |
+| F-28 | EU-OSS: Leistungsort, Steuersatz des Wohnsitzlandes, Schwellenwert, Meldedaten. |
+| F-29 | Rechnung, Gutschrift, Lieferschein und Bestätigung als PDF/A aus grafisch gestaltbaren Vorlagen; Rechnung zusätzlich als E-Rechnung (ebInterface 6.1, Peppol). |
+| F-30 | Pakete aus vorhandenen Produkten in der Admin-App erstellen, automatisch auspreisen. |
+| F-31 | Kompatibilitätsprüfung auf Produktseite und im Warenkorb. |
+| F-32 | Lieferzeitprognose bei Produktauswahl und im Warenkorb, nicht in Übersichten. |
+| F-33 | Preisvergleich-Feeds ausgeben; Marktpreise von Lieferanten, Portalen und Mitbewerbern erfassen und in der Admin-App zeigen. |
+| F-34 | Newsletter, Preis- und Verfügbarkeitsalarme mit Double-Opt-in, im Konto jederzeit ohne Rückfrage sperr- und löschbar. |
+| F-35 | Kundenakte: alle Aktivitäten, Käufe, Belege, Tickets, Verträge und Geräte mit Seriennummern lebenslang, mindestens 7 Jahre rückwirkend. |
+| F-36 | Öffentliche Siegel des Journals. |
+| F-37 | Statistik ausschließlich aus Server-Logs, keine Cookies außer technisch nötigen. |
+| F-38 | Datenlöschung und Entsorgung als Leistung: Geräte kostenlos, PCs nach Aufwand, mit Löschnachweis. |
+| F-39 | Gesamter Code und Dokumentation als Open Source veröffentlicht. |
 
 ## Nicht-funktionale Anforderungen
 
 | Bereich | Anforderung |
 |---|---|
 | Ordnungsmäßigkeit | §§ 131, 132 BAO: vollständig, richtig, zeitfolgerichtig, unveränderbar, 7 Jahre aufbewahrt |
-| Prüfbarkeit | unabhängiges Prüfprogramm, auch für KMB oder Betriebsprüfung ausführbar |
-| Datenschutz | Personendaten getrennt vom Journal, Löschkonzept, nur notwendige Cookies |
-| Speicher | seda überschreitet nie sein Budget |
-| Verfügbarkeit | Ausfall von Import, Preisdienst, KI oder Redis stoppt den Verkauf nicht bzw. kostet nur Sitzungen |
+| Prüfbarkeit | unabhängiges, öffentliches Prüfprogramm |
+| Datenschutz | Personendaten getrennt vom Journal, Löschkonzept ([22](22-datenschutz.md)), nur notwendige Cookies |
+| Speicher | seda überschreitet nie sein Budget; Validierung lehnt zu große Inhalte ab |
+| Verfügbarkeit | Ausfall von Import, Crawler, Preisdienst, KI oder Redis stoppt den Verkauf nicht |
 | Unabhängigkeit | jede Fremdkomponente austauschbar; Zahlungsanbieter über Adapter |
 | Testbarkeit | Testuhr, Testdoppel für alle Partner, keine Testfunktionen in Produktions-Builds |
 | Wartbarkeit | eine Person kann jede Komponente bauen, testen, ausliefern |
+| Offenheit | keine Geheimnisse, Kundendaten oder Zugangsdaten im Repository; alles andere öffentlich |
+| Barrierefreiheit | WCAG 2.2 AA als Ziel ([23](23-gestaltung.md)); Pflicht nach BaFG hängt an O-27 |
