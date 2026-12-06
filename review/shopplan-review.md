@@ -502,7 +502,7 @@ Die Abschnitte 1 bis 9 zeigen den Stand der Prüfung vom 5.12.2026 und bleiben u
 | E-02 | B: ein Programm `ppc-edge` mit Modulen; `ppc-payhook` und `ppc-mcp` getrennt | [02](../docs/02-architektur.md), [04](../docs/04-dienste-api-mcp.md) |
 | E-03 | A: Layout-Vertrag, askama im Shop; spätere gemeinsame Template-Sprache muss in Rust und .NET laufen (Liquid) | [03](../docs/03-webseiten-seda.md) |
 | E-04 | Admin vorerst WPF, strikt über Admin-API und Admin-MCP; spätere Zusammenführung mit CurdCMS möglich | [13](../docs/13-administration.md) |
-| VPN | WireGuard abgelehnt (nur elliptische Kurven). Kein VPN nötig; wenn doch, OpenVPN mit OpenSSL 3.5 und X25519MLKEM768 | [14](../docs/14-sicherheit-pqc.md), O-42 |
+| VPN | WireGuard abgelehnt (nur elliptische Kurven). Seit 6.12.2026: **kein VPN jeglicher Art**, auch kein OpenVPN | [14](../docs/14-sicherheit-pqc.md) |
 | E-05 | B: eigener Signierdienst auf getrennter VM; Zweck erklärt (Schlüssel getrennt vom Shop, damit ein Einbruch in den Shop keine gültigen Siegel erzeugen kann) | [06](../docs/06-journal.md) |
 | E-06 | B: Passkey im Endgerät (iPhone, Android) statt Client-Zertifikat; Zustell-PWA mitgeplant | [09](../docs/09-lieferung.md) |
 | E-07 | MCP zum Start nur anonym | [04](../docs/04-dienste-api-mcp.md) |
