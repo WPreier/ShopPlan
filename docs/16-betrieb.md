@@ -26,7 +26,7 @@ Der Shop braucht darin:
 4. **Shop-Seiten, Inhalte und Zustell-PWA** über ppc-sitegen und ppc-pubd als signierte Generation.
 5. **Datenbankänderungen** nur über versionierte Migrationen (`refinery`, passend zu `tokio-postgres`, O-12) mit `ppc_migrate`, protokolliert als ADMIN_AKTION.
 6. **Reihenfolge:** Auslieferung nach Produktion erst, wenn auf Staging die Testebenen 5 bis 7 grün sind.
-7. **Open Source:** Code, Dokumentation und Releases öffentlich (Lizenz O-44); Geheimnisse und Konfiguration der Produktion nie.
+7. **Open Source:** Code, Dokumentation und Releases öffentlich (Apache-2.0 und CC0, O-44); Geheimnisse und Konfiguration der Produktion nie.
 
 ## Datensicherung (Anteil des Shops)
 

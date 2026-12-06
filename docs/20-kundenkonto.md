@@ -10,6 +10,8 @@
 
 Der Shop zeigt beiden dieselbe Oberfläche. Unterschiede entstehen nur durch die Regeln im Hintergrund.
 
+**Bestellen nur mit bestätigtem Konto (SV-01, 6.12.2026):** Privat per Admin, WhatsApp oder KI-Anruf; Firma per Admin, WhatsApp oder UID. Die Wege werden genau so angezeigt ([35](35-verkauf-firmenfunktionen.md)).
+
 ## Firmenkonten mit mehreren Benutzern
 
 | Rolle | Darf |
@@ -25,6 +27,9 @@ Weitere Firmenfunktionen:
 - Bestellnummer des Kunden (PO) und Kostenstelle je Bestellung, auf der Rechnung gedruckt
 - Rahmenkonditionen und Zahlart-Rabatte je Firma
 - Wiederbestellung früherer Bestellungen und Pakete
+- **Merk- und Bestelllisten** mit eigener Nummer `<Kundennummer>-L-<n>` (SV-04)
+- **Budgets** (0, je Mitarbeiter und Monat, je Firma und Monat) mit Freigabe per Mail an den Freigeber (SV-05)
+- Packstationen als Lieferadresse für Paketversand (SV-23)
 - später: signierte MCP-Bestellschnittstelle (O-31)
 
 ## Anmeldung

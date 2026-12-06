@@ -27,6 +27,12 @@
 | Server-Logs | IP (nach 24 h gekürzt), Zeit, Pfad, User-Agent | Sicherheit, Statistik | lit f | – |
 | Kontaktformular | Name, Mail, Nachricht | Anfrage | lit b, lit f | – |
 | Datenlöschung, Entsorgung | Seriennummer, Löschprotokoll | Nachweis | lit b, lit c | Entsorger |
+| Kontobestätigung | Telefonnummer, WhatsApp-Nachricht mit Code, Weg und Zeitpunkt der Bestätigung | Schutz vor Bestellbetrug | lit b, lit f | WhatsApp (Meta) nur beim Weg WhatsApp (O-69) |
+| Angebotsanfrage ohne Konto | Name, Firma, Mail, Telefon, Warenkorb | Angebot | lit b | – |
+| Mail-Bestellung | Mailinhalt, Absender | Warenkorb-Entwurf | lit b | – (lokale KI) |
+| KI-Suche | Suchtext (ohne Bezug zur Person gespeichert) | Suche | lit f | – (lokale KI, keine Weitergabe) |
+| Bewertungen | Pinguine, Text, gewählter Anzeigename, Kaufbezug | Information anderer Kunden | lit a | öffentlich |
+| Zubehör-Auswertung | nur Artikel-Paare aus Bestellungen, ohne Personenbezug | Vorschläge | lit f | – |
 
 ## Löschfristen
 

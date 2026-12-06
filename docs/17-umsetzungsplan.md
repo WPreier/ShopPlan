@@ -29,24 +29,26 @@ Was keine KI verkürzt, sind Antworten und Freigaben von Partnern. Die Vorlaufpu
 | V-15 | Preisportale | Händlerkonten Geizhals, idealo, Google Merchant Center | Woche 14 |
 | V-16 | Code-Signing | OV-Zertifikat bei DigiCert oder GlobalSign bestellen (Validierung der Firma dauert Tage bis Wochen) (O-41) | Woche 5 |
 | V-17 | Apple, Google | D-U-N-S-Nummer, Apple Developer Program und Google-Play-Konsole als Organisation; Mac mini kaufen (O-57) | Woche 17 |
-| V-18 | sedat (PPC) | sedat 0.3: Limits je Route, lange Streams, Upstream-Pools, Gesundheitsprüfung, Netzfilter je Route, Cluster-Zustand ([28](28-eingang-sedat-cluster.md), O-60, O-61) | Woche 8 (Umschaltung der Dienste hinter sedat) |
+| V-18 | sedat (Wolfgang) | Ausbau von sedat zum sicheren n:m-IP-Frontend-Proxy: Limits je Route, lange Streams, Upstream-Pools, Gesundheitsprüfung, Netzfilter je Route, Cluster-Zustand ([28](28-eingang-sedat-cluster.md), O-60 entschieden, O-61) | Woche 8 (Umschaltung der Dienste hinter sedat) |
 | V-19 | Externer Anbieter | kleine VM in der EU für Statusseite und Proben (O-63) | Woche 7 |
 | V-20 | Wolfgang Preier | PC für die lokale Sicherung einrichten, `ppc-spiegel` täglich, zwei verschlüsselte externe Datenträger ([30](30-lokale-sicherung.md)) | Woche 1 |
+| V-21 | Meta | WhatsApp-Business-Konto und Nummer für die Kontobestätigung (O-69) | Woche 8 |
+| V-22 | Hardware | GPU für die KI-VM (O-65) | Woche 21 |
 
 ## Modulwochen
 
 | Woche | Modul | Inhalt | Abnahme |
 |---|---|---|---|
-| 0 | Abstimmung | Plan 0.5.4 gemeinsam prüfen, offene Punkte O-28 ff. klären, Freigabe | Plan freigegeben |
+| 0 | Abstimmung | Plan 0.5.5 gemeinsam prüfen, offene Punkte O-28 ff. klären, Freigabe | Plan freigegeben |
 | 1 | Fundament | Repositories (Workspace, `ShopTest`, `PPCBuErf`), Spiegel auf dem PC (`ppc-spiegel`), Rauchtest-Grundgerüst mit ersten Simulatoren, `ppc-probe` mit inneren Proben, CI-Schritte als Skripte unabhängig von GitHub, Transparenzseite `/offen/` (Grundgerüst, `security.txt`), Regeln für Skalierung (zustandslos, Idempotenz, Warteschlangen, Leiterwahl), Gesamttest-Grundgerüst, Lizenz, CI (cargo-deny, SBOM, Geheimnissuche), `sedat-kern` aus sedat übernehmen, Let's Encrypt DNS-01 für alle Namen, PostgreSQL und Redis mit TLS (PQC), Rollen, Staging; Test Windows-TLS (O-13) | Handshake X25519MLKEM768 an allen Eingängen und zur Datenbank; JOU-01 |
 | 2 | Journal | Postausgang, ppc-ledger, ppc-signer, ppc-verify, Tagessiegel, WORM, öffentliche Siegel, Nummernkreise | JOU-01 bis JOU-05 |
 | 3 | Belege | ppc-docgen mit Typst-Vorlagen (Rechnung, Gutschrift, Lieferschein, Bestätigung, Mahnung, Angebot), PDF/A, ebInterface 6.1, UBL; Mails über M-Con | BEL-01 bis BEL-07 |
-| 4 | Katalog, Import, Preis | Schemas, Pflichtangaben, Artikelgruppen, zwei Feeds, Zuordnung, Kalkulation, Rabatte inkl. Zahlart, Schutzregeln, Kompatibilitätsmerkmale, Lieferzeit-Historie | IMP-01 bis IMP-03, KOM-01; 20 Produkte kalkuliert |
-| 5 | Admin-App Grundgerüst | Admin-API, Admin-MCP, Passkey-Anmeldung und -Bestätigung, Katalog, Preise, Kunden, Aufträge auf Rechnung, Journal lesen | ADM-01 bis ADM-03 |
+| 4 | Katalog, Import, Preis | Schemas, Pflichtangaben, Artikelgruppen, zwei Feeds, Zuordnung, Kalkulation, Rabatte inkl. Zahlart, Schutzregeln, Kompatibilitätsmerkmale, Lieferzeit-Historie; **Läger, Lagerorte, Distributoren als externe Lagerorte** (SV-16), **Zusatzleistungen je Artikelgruppe** (SV-17), Staffelpreise ab 11 Stück (SV-09) | IMP-01 bis IMP-03, KOM-01; 20 Produkte kalkuliert |
+| 5 | Admin-App Grundgerüst | Admin-API, Admin-MCP, Passkey-Anmeldung und -Bestätigung, Katalog, Preise, Kunden, Aufträge auf Rechnung, Journal lesen; **Ablaufansicht** aus den Zustandsmodellen (SV-19) | ADM-01 bis ADM-03 |
 | 6 | Buchführung, Bank | ppc-buerf, Testimport bei der Steuerberatung, ppc-bank (camt-Abgleich), offene Posten, Skonto, Steuer-Regeltabelle, OSS-Grundlage | BUE-01 bis BUE-03, ZAH-07 bis ZAH-09 → **Start 0: interne Auftragsabwicklung** (Direktkunden, Rechnung, E-Rechnung, Journal, BuErf) |
 | 7 | Seiten | seda 0.2.4 einrichten (zwei Instanzen), externe Status-VM und `status.<shop>`, ppc-sitegen, ppc-pubd, Layout-Vertrag, Produkt- und Paket-Template mit Pflichtblöcken, Medien (Bilder, 3D), Inhalte aus Markdown | KAT-01 bis KAT-09, SED-01 bis SED-05 |
-| 8 | Konto | ppc-edge mit sedat-kern bzw. hinter sedat-dienste (O-60), Passkeys, Firmen und Firmenbenutzer, Kundenakte, Widerruf ohne Anmeldung, DSGVO, ALTCHA | KON-01 bis KON-12, SEC-02, SEC-03 |
-| 9 | Kasse | Warenkorb, Kasse, Pflichtinformationen, Zahlart-Rabatte, Lieferprognose, Kompatibilitätswarnung, UID Stufe 2, Bestellbutton, Bestätigung | KAS-01 bis KAS-16, RUE-01 |
+| 8 | Konto | ppc-edge mit sedat-kern bzw. hinter sedat-dienste (O-60), Passkeys, Firmen und Firmenbenutzer, Kundenakte, Widerruf ohne Anmeldung, DSGVO, ALTCHA; **Kontobestätigung** (Admin, WhatsApp, UID; KI-Anruf später), mehrere Lieferadressen und Packstationen (SV-01, SV-23) | KON-01 bis KON-12, SEC-02, SEC-03 |
+| 9 | Kasse | Warenkorb, Kasse, Pflichtinformationen, Zahlart-Rabatte, Lieferprognose, Kompatibilitätswarnung, UID Stufe 2, Bestellbutton, Bestätigung; Geräte nur komplett mit Einrichtung und Lieferung vor Ort (SV-17), Servicezeiten und Betriebsurlaub (SV-21) | KAS-01 bis KAS-16, RUE-01 |
 | 10 | Lieferung | Zustell-API, Paketseite und QR-Etikett mit Pinguin, Zustell-PWA als Notweg, Signierseite, Abstellen mit Foto, Touren, Lieferstörungen, Wareneingangskontrolle | LIE-01 bis LIE-05, LIE-08 bis LIE-10 → **Start 1: Firmen- und Direktkunden auf Rechnung** |
 | 11 | Verträge | Abos, Hosting, Colocation, Abrechnungslauf, SEPA-Mandate, pain.008, Rücklastschriften, Mahnwesen, Kunden- und Leistungssperre | VER-01 bis VER-08, SEP-01 bis SEP-04, MAH-01 bis MAH-04 |
 | 12 | Online-Zahlung | Zahlungsadapter, Stripe, mPAY24 (SOAP-Client), ppc-payhook, Erstattungen nur per pain.001 mit vereinbartem Erstattungsweg, Rückbuchungen | ZAH-01 bis ZAH-06, ZAH-10, ZAH-11 |
@@ -59,6 +61,9 @@ Was keine KI verkürzt, sind Antworten und Freigaben von Partnern. Die Vorlaufpu
 | 19 | Android-App | gleicher Umfang | APP-02 bis APP-05 |
 | 20 | App fertigstellen | Push, Scan, QR-Übergabe, Barrierefreiheit | APP-06 bis APP-09 |
 | 21 | Rolle Zusteller | Zusteller-ID und Geräteschlüssel, Hintergrund-Standort alle 5 Minuten, Live-Verfolgung mit Alarmen, Routendienst Valhalla mit OSM-Daten Mitteleuropa (Routing-VM), Passwortsafe, Zeiterfassung mit GPS und Übernahme in Rechnungen, Store-Einreichung | LIE-11 bis LIE-18 → **Start 3: PPC-App** |
+| 22 | Lokale KI | KI-VM mit GPU, ollama, Modellauswahl mit Prüfsatz, `ppc-ki`, pgvector, tägliche RAG, **KI-Suche** neben der klassischen Suche, Mailvorlagen per KI (SV-13, SV-20) | KI-01 bis KI-05 |
+| 23 | Firmen und Angebote | **Angebotsanfrage aus dem Warenkorb ohne Anmeldung** mit PDF und KI-Mail, **Merk- und Bestelllisten** mit Nummer, **Budgets und Freigaben** mit Mail an den Chef, **Mail-Bestellung** per KI als Warenkorb-Entwurf, Vergleichslisten nach Abstimmung O-66 (SV-02 bis SV-05, SV-11) | VK-01 bis VK-10, KI-06 bis KI-08 |
+| 24 | Verkaufshilfen | **Gutscheine und Aktionscodes**, **Bewertungen mit 1 bis 5 Pinguinen**, **Zubehör und „passt dazu“** (Admin und KI), Umlagerung zwischen Lägern (SV-08, SV-10, SV-12, SV-16) | VK-11 bis VK-20 → **Start 4: Verkaufs- und Firmenfunktionen** |
 
 **Start 0** (nach Woche 6): Direktkunden werden in der Admin-App erfasst, Rechnungen und E-Rechnungen kommen aus dem System, das Journal läuft mit Siegeln, der erste BuErf-Monat geht an die Steuerberatung. Kein öffentlicher Shop.
 
@@ -69,5 +74,9 @@ Was keine KI verkürzt, sind Antworten und Freigaben von Partnern. Die Vorlaufpu
 **Jeder Start und jeder spätere Rollout** setzt einen vollständig erfolgreichen Gesamttest voraus ([26](26-gesamttest.md)). **Jede Änderung** löst den Rauchtest aller Funktionen aus ([31](31-schnittstellentests-risiko.md)).
 
 **Start 3** (nach Woche 21) setzt voraus: Store-Konten als Organisation, Prüfung durch Apple und Google bestanden, Datenschutzangaben in beiden Stores.
+
+**Start 4** (nach Woche 24) setzt voraus: GPU in der KI-VM (O-65), Prüfsatz der KI bestanden, Regeln für Bewertungen und Gutscheine veröffentlicht (R-16, R-17), Buchung der Gutscheine mit der Steuerberatung geklärt (O-67).
+
+Die Wochen 22 bis 24 können auch vor die App-Wochen 17 bis 21 gezogen werden, wenn die Verkaufsfunktionen wichtiger sind als die App.
 
 Verzögern sich Vorlaufpunkte, verschieben sich nur die Starttermine.

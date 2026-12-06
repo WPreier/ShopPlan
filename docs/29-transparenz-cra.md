@@ -10,7 +10,7 @@
 | Anmeldung, Cookies | keine |
 | Quelle | Verzeichnis `oeffentlich/` im Repository PPCShop; ppc-sitegen erzeugt daraus die Seiten bei jedem Release |
 | GitHub | derselbe Inhalt liegt im Repository und ist dort ohne Anmeldung lesbar; zusätzlich in der lokalen Sicherung ([30](30-lokale-sicherung.md)) |
-| Lizenz der Inhalte | **CC0 1.0** bzw. Unlicense (gemeinfrei), auf jeder Seite angegeben |
+| Lizenz der Inhalte | **CC0 1.0** (gemeinfrei), auf jeder Seite angegeben (O-44) |
 | Maschinenlesbar | jede Liste zusätzlich als JSON; Update-Aufzeichnung zusätzlich als Atom-Feed |
 | Signatur | jede Fassung der Seite ist Teil der signierten Seiten-Generation; das Manifest mit Ed25519 und ML-DSA-65 ist abrufbar |
 
@@ -45,7 +45,7 @@
 
 ## Lizenz: AGPL-3.0 oder Apache-2.0 (O-44)
 
-Beide Repositories (ShopPlan, PPCShop) stehen heute unter der **Unlicense** (gemeinfrei). sedat und seda stehen unter „MIT oder Apache-2.0“.
+Beide Repositories (ShopPlan, PPCShop) standen bis 6.12.2026 unter der **Unlicense** (gemeinfrei). sedat und seda stehen unter „MIT oder Apache-2.0“.
 
 | Frage | **AGPL-3.0** | **Apache-2.0** |
 |---|---|---|
@@ -67,6 +67,8 @@ Beide Repositories (ShopPlan, PPCShop) stehen heute unter der **Unlicense** (gem
 3. Apache-2.0 schützt Name und Logo ausdrücklich nicht mit: Ein Nachbau darf nicht als „PPC“ auftreten.
 4. Sie passt zu sedat, seda und den Rust-Bibliotheken und ist der kleinste Schritt weg von der heutigen Unlicense, schließt aber Haftung und Patentstreit sauber aus.
 
-AGPL wäre die bessere Wahl nur dann, wenn Wolfgang verhindern will, dass ein Hoster den Shop verändert und geschlossen als eigenen Dienst anbietet. Entscheidung O-44.
+AGPL wäre die bessere Wahl nur dann, wenn Wolfgang verhindern will, dass ein Hoster den Shop verändert und geschlossen als eigenen Dienst anbietet.
+
+**Entschieden 6.12.2026 (O-44): Apache-2.0 für den Code, CC0 1.0 für Dokumentation, CRA-Seite und Rechtshinweise.** Umgesetzt: PPCShop hat `LICENSE` (Apache-2.0) und `LICENSES/CC0-1.0.txt` mit Zuordnung im README; ShopPlan (reine Dokumentation) steht unter CC0 1.0.
 
 Szenarien: OFF-01 bis OFF-05 in [tests/szenarien.md](../tests/szenarien.md).

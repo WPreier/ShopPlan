@@ -21,7 +21,10 @@ Entwürfe entstehen im nächsten Schritt (V-12) und werden vor Start 1 von einer
 | R-11 | **Streitbeilegung** | Internet Ombudsstelle, Bereitschaft zur Teilnahme; **kein** Link auf die OS-Plattform | AStG, VO 2024/3228 |
 | R-12 | **Erklärung zur Barrierefreiheit** | Stand, Ausnahmen, Kontakt; freiwillig, weil PPC Kleinstunternehmen ist | BaFG (O-27, geklärt) |
 | R-13 | **Produktsicherheit und Rückrufe** | Kontakt für Meldungen, Hinweise zu Rückrufen | GPSR |
-| R-14 | **Hinweis KI** | wo KI eingesetzt wird (Kompatibilitätsvorschlag, später Support), Kennzeichnung | Art 50 KI-VO |
+| R-14 | **Hinweis KI** | wo KI eingesetzt wird (Suche, Begleittexte zu Angeboten und Freigaben, Mail-Bestellungen, Mailvorlagen, Zubehör, Kompatibilität; später Telefon und WhatsApp), lokal betrieben, Kennzeichnung | Art 50 KI-VO |
+| R-16 | **Regeln für Bewertungen** | wer bewerten darf (nur Käufer), wie die Echtheit geprüft wird, was gelöscht wird, keine Gegenleistung | UWG idF EmpCo, Anhang Z 23b/23c |
+| R-17 | **Bedingungen für Gutscheine und Aktionscodes** | Gültigkeit, Einlösung, keine Barauszahlung, Kombinierbarkeit, Bezugspreis bei Ermäßigungen | PrAG § 9a, ABGB |
+| R-18 | **Kontobestätigung und Servicezeiten** | Wege der Bestätigung, Erreichbarkeit Mo bis Fr 9 bis 17 Uhr | Plan |
 | R-15 | **Siegel und Open Source** | was die Siegel bedeuten, wie man sie prüft; Lizenz | Plan |
 
 ## Texte für Verträge (Abos und Hosting)

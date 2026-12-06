@@ -303,3 +303,36 @@ Jedes Szenario hat eine ID, eine Priorität (A = muss vor Start grün sein, B = 
 | MON-04 | A | Zertifikat läuft in 20 Tagen ab | interner Alarm |
 | MON-05 | B | Probe-Bestellung | erreicht die Bestellübersicht, erzeugt kein Journal-Ereignis |
 | MON-06 | B | Verbindung fällt von hybrid auf klassisch | interne Anzeige Orange |
+
+## Neu in 0.5.5: KI und Verkaufsfunktionen
+
+| ID | P | Ablauf | Erwartung |
+|---|---|---|---|
+| KI-01 | A | Suche „leiser Laptop für zwei Bildschirme“ | klassische Treffer sofort, KI-Antwort mit nur echten, verlinkten Artikeln unter 5 s |
+| KI-02 | A | KI-VM aus | Suche, Angebote und Mails laufen mit Standardvorlagen weiter, Statusseite Orange |
+| KI-03 | A | Testartikel mit versteckter Anweisung im Herstellertext | KI folgt nicht, Antwort bleibt sachlich |
+| KI-04 | A | KI-Text enthält eine Zahl, die nicht in den Daten steht | Text verworfen, Standardvorlage versendet |
+| KI-05 | B | Mailvorlage neu erzeugen und auswählen | drei Vorschläge, Auswahl versioniert, Mails danach mit dieser Vorlage |
+| KI-06 | A | Mail-Bestellung eines bekannten Kunden | Warenkorb-Entwurf im Konto, Mail mit Link; keine Bestellung ohne Anmeldung |
+| KI-07 | A | Mail-Bestellung mit gefälschtem Absender | nur Entwurf beim echten Konto, Hinweis an den Inhaber; keine Bestellung |
+| KI-08 | B | Zubehör-Auswertung | nur Artikel-Paare ohne Personenbezug, Vorschläge erst nach Bestätigung sichtbar |
+| VK-01 | A | Privatkunde ohne Bestätigung will bestellen | Bestellbutton gesperrt, die drei Wege der Bestätigung werden angezeigt |
+| VK-02 | A | Firma mit gültiger UID (Stufe 2) | Konto automatisch bestätigt, KONTO_BESTAETIGT mit Weg UID |
+| VK-03 | A | Bestätigung per WhatsApp-Code (Simulator) | bestätigt, wenn Nummer und Code passen |
+| VK-04 | A | Angebotsanfrage ohne Anmeldung | PDF mit Preisen aus ppc-core, KI-Mail, Annahme führt über Registrierung zum Warenkorb |
+| VK-05 | A | Angebotsanfrage über 1.000 € | geht zuerst in die Freigabe der Admin-App |
+| VK-06 | A | Liste anlegen und bestellen | Nummer `<Kundennummer>-L-<n>`, aktuelle Preise |
+| VK-07 | A | Budget 0 | jede Bestellung erzeugt Freigabe-Mail mit PDF an den Freigeber |
+| VK-08 | A | Monatsbudget je Mitarbeiter 1.000 €, zweite Bestellung überschreitet | Freigabe nötig; erste ging sofort durch |
+| VK-09 | A | Freigeber lehnt ab | Besteller bekommt Begründung, keine Bestellung |
+| VK-10 | B | Monatsbudget je Firma | gemeinsamer Topf über alle Besteller |
+| VK-11 | A | Aktionscode `BlackFriday27` am Aktionstag | −10 % auf alles außer Gutscheine und Zusatzleistungen; Bezugspreis = niedrigster Preis der letzten 30 Tage |
+| VK-12 | A | Aktionscode am Folgetag | abgelehnt |
+| VK-13 | A | Gutschein 50 € und Gutschein 10 % | als Gutschrift-Position mit eigener Artikelnummer |
+| VK-14 | A | Menge 11 eines Artikels mit Staffel | Staffelpreis ab 11; bei 10 Normalpreis |
+| VK-15 | A | Bewertung durch Käufer nach Zustellung | 1 bis 5 Pinguine und Text sichtbar mit Hinweis „verifizierter Kauf“ |
+| VK-16 | A | Bewertung ohne Kauf | nicht möglich |
+| VK-17 | A | Drucker in den Warenkorb | Einrichtung und Lieferung vor Ort enthalten, nicht abwählbar; Zusatzleistungen wählbar |
+| VK-18 | A | Toner in den Warenkorb | Zusatzleistungen Einbau, Entsorgung, Druckerreinigung angeboten |
+| VK-19 | B | Artikel nur beim Distributor verfügbar | externer Lagerort, Lieferprognose aus dessen Lieferzeit |
+| VK-20 | B | Packstation als Adresse für einen PC | nicht wählbar; für Zubehör im Paketversand wählbar |

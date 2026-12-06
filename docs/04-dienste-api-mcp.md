@@ -40,7 +40,7 @@ Alle unter `konto.<shop>`.
 | | `POST /konto/auskunft`, `/konto/loeschen` | DSGVO |
 | widerruf | `GET /widerruf`, `POST /widerruf` | **„Vertrag widerrufen“ ohne Anmeldung**: Name, Bestell- oder Vertragsnummer, E-Mail für die Bestätigung; Absenden mit „Widerruf bestätigen“; sofortige Eingangsbestätigung per Mail (§ 13a FAGG). Angemeldete Kunden sehen das Formular vorausgefüllt. |
 | shop | `GET /api/preise`, `/api/lager`, `/api/prognose` | Kundenpreise, Lagerstand, Lieferprognose |
-| | `GET /suche` | Volltextsuche und Filter, serverseitig gerendert |
+| | `GET /suche` | Volltextsuche und Filter, serverseitig gerendert; dazu die KI-Antwort aus `ppc-ki`, sobald fertig ([34](34-ki-lokal.md)) |
 | | `POST /warenkorb` | hinzufügen, ändern, entfernen; Varianten; Pakete |
 | | `GET /warenkorb/{token}` | vom MCP vorbereiteten Warenkorb übernehmen |
 | | `GET /kasse`, `POST /kasse/bestellen` | Kasse und „Zahlungspflichtig bestellen“ |

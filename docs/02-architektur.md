@@ -5,7 +5,7 @@
 ## Grundsätze
 
 1. **Statisch, was statisch sein kann.** Katalog-, Inhalts- und Rechtsseiten sowie Medien liefert seda hinter sedat.
-2. **Jeder dynamische Dienst hat seinen eigenen Eingang.** APIs und MCP laufen nicht über sedat. Jeder öffentliche Dienst terminiert TLS selbst, mit einem lokal eingebundenen Klon der sedat-Bausteine. **Vorschlag 0.5.4 (O-60):** sedat wird zentraler Eingang für alle öffentlichen Namen, aufgeteilt in drei Instanzen (Web, Dienste, Verwaltung), nach dem Ausbau zu sedat 0.3 ([28](28-eingang-sedat-cluster.md)). Jeder Dienst kann beides, die Umschaltung ist Konfiguration.
+2. **Jeder dynamische Dienst hat seinen eigenen Eingang.** APIs und MCP laufen nicht über sedat. Jeder öffentliche Dienst terminiert TLS selbst, mit einem lokal eingebundenen Klon der sedat-Bausteine. **Entschieden 6.12.2026 (O-60):** sedat wird zentraler Eingang für alle öffentlichen Namen (empfohlen in drei Instanzen: Web, Dienste, Verwaltung); Wolfgang baut sedat dazu zum n:m-IP-Frontend-Proxy aus ([28](28-eingang-sedat-cluster.md)). Jeder Dienst kann beides, die Umschaltung ist Konfiguration.
 3. **Kerndienste sind nie öffentlich.** Sie sind nur aus dem internen Netz erreichbar.
 4. **Keine eigene PKI.** Server weisen sich mit Let's-Encrypt-Zertifikaten aus, Personen mit Passkeys, Dienste untereinander mit privaten Geheimnissen (HMAC-signierte Anfragen).
 5. **Alles ist Open Source.** Sicherheit beruht auf Geheimnissen und Schlüsseln, nicht auf verborgenem Code.
@@ -30,12 +30,13 @@
 | `ppc-verify` | unabhängige Prüfung von Journal, Siegeln, Belegen, Sichten; öffentlich nutzbar | Rust, getrennter Code | neu |
 | `ppc-feed-*` | Importmodule je Distributor bzw. Format | Rust, systemd-Timer | neu |
 | `ppc-crawl` | Marktpreise von Lieferanten, Portalen, Mitbewerbern | Rust, systemd-Timer | neu |
-| Kunden-App iOS / Android | native Oberflächen (SwiftUI, Jetpack Compose) über `ppc-app-kern` (Rust, UniFFI); nur über `konto.<shop>` ([25](25-kunden-app.md)) | Swift, Kotlin, Rust | neu, Entscheidung O-50 |
+| Kunden-App iOS / Android | native Oberflächen (SwiftUI, Jetpack Compose) über `ppc-app-kern` (Rust, UniFFI); nur über `konto.<shop>` (API bzw. MCP), dadurch austauschbar ([25](25-kunden-app.md)) | Swift, Kotlin, Rust | neu, entschieden 6.12.2026 (O-50) |
 | `ppc-sitegen` | Katalogseiten, Feeds für Preisvergleich, Sitemap, signiertes Manifest | Rust | neu |
 | `ppc-docgen` | PDF/A-3b aus Vorlagen (Rechnung, Gutschrift, Lieferschein, Bestätigung) mit **eingebetteter E-Rechnung** (Factur-X/CII und ebInterface 6.1), dazu Peppol UBL | Rust, Typst als Bibliothek | neu |
 | `ppc-peppol` | Adapter zu ecosio: E-Rechnungen senden, Status und Eingangsrechnungen abholen ([12](12-buchfuehrung-bmd.md)) | Rust, Teil von ppc-core | neu |
 | `ppc-route` | Routendienst mit Valhalla und OSM-Daten Mitteleuropa, nur intern, über die Schnittstelle `RoutePlanner` austauschbar ([28](28-eingang-sedat-cluster.md)) | Valhalla (C++), Adapter in Rust | neu |
 | `ppc-probe` | aktive Proben, öffentliche Statusseite `status.<shop>` mit Grün/Orange/Rot ([33](33-ueberwachung-statusseite.md)) | Rust | neu |
+| `ppc-ki` | einzige Stelle zur lokalen KI (ollama): Suche mit RAG, Begleittexte für Angebote und Freigaben, Mail-Bestellungen lesen, Mailvorlagen, Zubehör-Vorschläge ([34](34-ki-lokal.md)) | Rust; ollama auf eigener KI-VM mit GPU | neu |
 | `ppc-spiegel` | lokale Sicherung aller Bestände auf dem PC von Wolfgang, unabhängig von GitHub ([30](30-lokale-sicherung.md)) | PowerShell | neu |
 | `ppc-bank` | EBICS: camt.053/054 abholen, pain.008 (Lastschrift) und pain.001 (Erstattungen) einreichen | Rust | neu |
 | `ppc-buerf` | BuErf-Paket je Monat | Rust | neu |
@@ -74,6 +75,7 @@ Alle Adressen gehören zur selben Domain und sind damit „same-site“: Das Sit
 | Kern | App-VM | ppc-core, ppc-admin-mcp, ppc-ledger, ppc-verify, Importe, Crawler, ppc-sitegen, ppc-docgen, ppc-bank, ppc-buerf, ppc-stats, M-Con | Edge-VM und Büro über TLS |
 | Signatur | Signier-VM | ppc-signer | nur App-VM |
 | Routing | Routing-VM | Valhalla (`ppc-route`) | nur App-VM |
+| KI | KI-VM mit GPU | ollama, Modell, Einbettungen | nur `ppc-ki` auf der App-VM |
 | Extern | kleine VM bei einem anderen Anbieter in der EU | ppc-probe, Statusseite | Internet auf 443 |
 | Daten | Daten-VM | PostgreSQL, Redis | nur App-VM |
 | Archiv | WORM-Objektspeicher | Belege, Siegel, Manifeste | App-VM |
@@ -116,7 +118,9 @@ Die Edge-VM hat weder Datenbankzugang noch Geheimnisse der Kerndienste außer de
 | ADR-28 | Routendienst als eigener interner Dienst, nicht in sedat ([28](28-eingang-sedat-cluster.md)) | kleinste Angriffsfläche am Eingang, austauschbar |
 | ADR-29 | Öffentliche Statusseite außerhalb des eigenen Rechenzentrums ([33](33-ueberwachung-statusseite.md)) | muss gerade dann gehen, wenn der Shop ausfällt |
 | ADR-30 | Kryptografie: zuerst immer das Stärkste (hybrid PQC), klassischer Rückfall nur wo eine Gegenstelle es noch nicht kann, jeder Rückfall wird gezählt ([14](14-sicherheit-pqc.md)) | Vorgabe O-13 |
-| ADR-20 | Verworfen: Shopware, Odoo, WooCommerce, Shopify, nopCommerce, MS SQL Server, jede Art von VPN, eigene PKI, Offline-Zustell-App, CurdCMS-Einbindung | siehe Fassungen 0.2 bis 0.4.1 und Review |
+| ADR-31 | Lokale KI (ollama) ohne Kundendaten an Dritte; KI rechnet keine Preise und handelt nicht selbst ([34](34-ki-lokal.md)) | Vorgabe; Datenschutz, Nachvollziehbarkeit |
+| ADR-32 | Abläufe als Zustandsmodelle im Code, daraus Ablaufansicht, Dokumentation und Tests ([35](35-verkauf-firmenfunktionen.md)) | Vorgabe SV-19 |
+| ADR-20 | Verworfen: Shopware, Odoo, WooCommerce, Shopify, nopCommerce, MS SQL Server, jede Art von VPN, eigene PKI, Offline-Zustell-App, CurdCMS-Einbindung, Gastbestellung, CSV-Bestellung, Streckengeschäft, Marktplätze, Miete und Leasing | siehe Fassungen 0.2 bis 0.4.1 und Review |
 
 ## Programmiersprachen
 
@@ -148,6 +152,7 @@ Nicht verwendet: Python, PHP.
 | E-Rechnung | PDF/A-3 mit eingebetteter XML per Mail; Peppol über **ecosio** (API); E-Rechnung.gv.at über Peppol | ppc-docgen, ppc-peppol |
 | Routendienst | intern, Valhalla | ppc-route |
 | Push | APNs, FCM | ppc-edge |
+| WhatsApp | WhatsApp-Business-Plattform (Kontobestätigung, später KI-Agent) | ppc-core (O-69) |
 | Mailserver | SMTP | M-Con |
 | WORM-Speicher | S3-API mit Object Lock | ppc-core, ppc-ledger |
 | Let's Encrypt | ACME DNS-01 | sedat, sedat-kern |

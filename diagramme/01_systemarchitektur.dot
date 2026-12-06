@@ -1,5 +1,5 @@
 digraph G {
-  graph [rankdir=TB, fontname="Fira Sans", fontsize=22, labelloc=t, label="PPCShop 0.5.4: Systemarchitektur\n ", nodesep=0.3, ranksep=0.55, pad=0.3, newrank=true, splines=true];
+  graph [rankdir=TB, fontname="Fira Sans", fontsize=22, labelloc=t, label="PPCShop 0.5.5: Systemarchitektur\n ", nodesep=0.3, ranksep=0.55, pad=0.3, newrank=true, splines=true];
   node  [fontname="Fira Sans", fontsize=11, shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#A1A1AA", penwidth=1.2, margin="0.14,0.07"];
   edge  [fontname="Fira Sans", fontsize=9.5, color="#52525B", arrowsize=0.7];
   browser [label="Browser der Kunden\n(Passkey)", shape=ellipse];
@@ -9,7 +9,7 @@ digraph G {
   app     [label="Kunden-App\niPhone · Android (nativ)", shape=ellipse];
 
   subgraph cluster_edge { label="Edge-VM (DMZ) · Linux · rund 32 GB · jeder Dienst mit eigenem TLS-Eingang (X25519MLKEM768, Let's Encrypt)"; style="rounded,filled"; fillcolor="#FEF2F2"; color="#DC2626"; fontsize=13;
-    sedat [label="sedat\nwww.<shop> · medien.<shop>", color="#DC2626", penwidth=2];
+    sedat [label="sedat (n:m-Proxy)\nwww · medien · später alle Namen", color="#DC2626", penwidth=2];
     seda1 [label="seda 0.2.4 Seiten\nalles im Speicher", color="#DC2626"];
     seda2 [label="seda 0.2.4 Medien\nBilder · 3D", color="#DC2626"];
     edgep [label="ppc-edge (sedat-kern)\nkonto.<shop>: Konto · Warenkorb · Kasse · Suche\nWiderruf · Zustell-API · QR-Seiten", color="#DC2626", penwidth=2];
@@ -40,6 +40,9 @@ digraph G {
   subgraph cluster_route { label="Routing-VM"; style="rounded,filled"; fillcolor="#F0FDFA"; color="#0D9488"; fontsize=13;
     route [label="ppc-route\nValhalla · OSM Mitteleuropa", color="#0D9488"];
   }
+  subgraph cluster_ki { label="KI-VM (GPU)"; style="rounded,filled"; fillcolor="#FDF4FF"; color="#A21CAF"; fontsize=13;
+    ki [label="ollama · lokales Modell\nRAG (pgvector)", color="#A21CAF"];
+  }
   subgraph cluster_stat { label="Externe VM (anderer Anbieter, EU)"; style="rounded,filled"; fillcolor="#F5F3FF"; color="#7C3AED"; fontsize=13;
     stat [label="status.<shop>\nGrün · Orange · Rot · öffentlich", color="#7C3AED", penwidth=2];
   }
@@ -68,5 +71,5 @@ digraph G {
   core -> doc; doc -> worm; core -> mcon; mcon -> mail;
   imp -> core; dist -> imp [dir=back];
   bank -> spk; core -> bank; exp -> kmb; core -> fon; core -> kh [style=dashed];
-  core -> route [label=" RoutePlanner"]; doc -> eco; probe -> stat [label=" Ergebnisse"]; browser -> stat;
+  core -> route [label=" RoutePlanner"]; doc -> eco; probe -> stat [label=" Ergebnisse"]; core -> ki [label=" ppc-ki"]; browser -> stat;
 }

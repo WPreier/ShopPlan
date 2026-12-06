@@ -35,6 +35,8 @@
 
 **Bewertung:** Variante B spart am meisten, bündelt aber jedes Risiko in einem Prozess. Variante A trennt am stärksten, vervielfacht aber den sicherheitskritischen TLS-Code und die Zahl der Stellen, die bei einem Fehler in rustls, aws-lc-rs oder hyper zu korrigieren sind. **Variante C** verbindet beides: eine geprüfte Codebasis für alles, was im Internet hängt, und trotzdem getrennte Prozesse für Web, Dienste und Verwaltung. Die Dienste selbst verlieren ihren öffentlichen Listener und damit den größten Teil ihrer Angriffsfläche.
 
+**Entschieden 6.12.2026 (O-60):** sedat wird zentraler Eingang. Wolfgang baut sedat selbst zu einem **sicheren n:m-IP-Frontend-Proxy-Server** aus (O-61, V-18). Die Aufteilung in drei Instanzen bleibt die Empfehlung des Plans; sie ist reine Konfiguration.
+
 **Empfehlung: Variante C**, unter zwei Bedingungen:
 1. sedat bekommt die fehlenden Funktionen (sedat 0.3, siehe unten). Bis dahin laufen die Dienste wie in A mit `sedat-kern`.
 2. Jeder Dienst kann **beides**: hinter sedat (internes HTTP/TLS) oder mit eigenem Listener über `sedat-kern`. Die Umschaltung ist Konfiguration, kein Umbau. Damit bleibt die Entscheidung umkehrbar.

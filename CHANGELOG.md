@@ -1,5 +1,16 @@
 # Änderungen
 
+## 0.5.5 – 2026-12-06
+
+- Wer: Claude (Opus 5.5), beauftragt von Wolfgang Preier (Entscheidungen vom 6.12.2026, 23:33 Uhr).
+- **Sätze** (O-35): PC-Support 105 €/h, Datenlöschung 105 € je Datenträger, Entsorgung ab 10 kg 50 €, alles netto zzgl. USt.
+- **Lizenz** (O-44): Apache-2.0 für Code, CC0 1.0 für Dokumentation, CRA-Seite und Rechtshinweise; ShopPlan steht jetzt unter CC0, PPCShop unter Apache-2.0 mit CC0 für Dokumentation.
+- **sedat** (O-60): zentraler Eingang; Wolfgang baut sedat zum sicheren n:m-IP-Frontend-Proxy aus (O-61, V-18).
+- **Kunden-App** (O-50): SwiftUI und Jetpack Compose, über API bzw. MCP austauschbar.
+- **Neue Kapitel:** [34 KI im Shop](docs/34-ki-lokal.md) (lokales Modell mit ollama, RAG, KI-Suche, Agenten) und [35 Verkaufs- und Firmenfunktionen](docs/35-verkauf-firmenfunktionen.md) mit allen Entscheidungen zu SV-01 bis SV-24.
+- **Zeitplan:** Wochen 22 bis 24 und Start 4 (Verkaufs- und Firmenfunktionen); Grundlagen (Läger, Zusatzleistungen, Staffeln, Kontobestätigung, Ablaufansicht, Servicezeiten) in den Wochen 4, 5, 8 und 9; Vorlaufpunkte V-21, V-22.
+- **Neue offene Punkte:** O-65 bis O-69; neue Szenarien KI-01 bis KI-08 und VK-01 bis VK-20; Rechtstexte R-16 bis R-18; Datenschutz um Kontobestätigung, WhatsApp, Angebotsanfrage, KI-Suche und Bewertungen ergänzt.
+
 ## 0.5.4 – 2026-12-06
 
 - Wer: Claude (Opus 5.5), beauftragt von Wolfgang Preier (Vorgaben vom 6.12.2026, 20:15 Uhr, und „O-26 PPCBuErf ist angelegt“).

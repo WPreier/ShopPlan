@@ -1,5 +1,5 @@
 digraph G {
-  graph [rankdir=LR, fontname="Fira Sans", fontsize=22, labelloc=t, label="PPCShop 0.5.4: Eingang Variante C (Vorschlag, O-60)\n ", nodesep=0.35, ranksep=0.8, pad=0.3];
+  graph [rankdir=LR, fontname="Fira Sans", fontsize=22, labelloc=t, label="PPCShop 0.5.5: Eingang Variante C (Vorschlag, O-60)\n ", nodesep=0.35, ranksep=0.8, pad=0.3];
   node [fontname="Fira Sans", fontsize=12, shape=box, style="rounded,filled", fillcolor=white];
   edge [fontname="Fira Sans", fontsize=10, color="#52525B"];
   inet [label="Internet\nDNS mehrere Adressen · VRRP je Standort", shape=ellipse];

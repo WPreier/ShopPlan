@@ -32,7 +32,7 @@
 | O-32 | Entsperren des Signierdienstes beim Start: Eingabe oder virtuelles TPM des Clusters | intern | Woche 2 |
 | O-33 | Marktpreis-Quellen: Nutzungsbedingungen und `robots.txt` je Quelle, offizielle Schnittstellen | intern, ggf. Anwalt | Woche 15 |
 | O-34 | ~~Etikettendrucker~~ **entschieden 6.12.2026: DYMO LabelWriter 5XL** am LAN beim Lagereingang in Pilgersdorf, Original-DYMO-Etiketten (11354 ablösbar); Haftung der Muster in Woche 10 prüfen | intern | Woche 10 |
-| O-35 | Sätze: **PC-Support 105 € je Stunde** (6.12.2026; netto oder brutto bestätigen). **Offen: Betrag der Datenlöschungspauschale je Datenträger und der Entsorgungspauschale für tragbare Großgeräte ab 10 kg**; Verhältnis zu „Geräte kostenlos“ (5.12.2026) klären; Löschnorm | Wolfgang Preier | Woche 13 |
+| O-35 | ~~Sätze~~ **entschieden 6.12.2026:** PC-Support 105 €/h, Datenlöschung 105 € je Datenträger, Entsorgung ab 10 kg 50 €, alles netto zzgl. USt; offen nur die Löschnorm (Verfahren) | intern | Woche 13 |
 | O-36 | ~~PDF/A-Stufe, E-Rechnung eingebettet oder getrennt~~ **entschieden 6.12.2026:** PDF/A-3b mit eingebetteter Factur-X (CII) und ebInterface 6.1 | – | erledigt |
 | O-37 | ~~Peppol-Zugangspunkt~~ **entschieden 6.12.2026: ecosio** mit API-Anbindung; offen nur Angebot, API-Beschreibung, Testzugang | ecosio | V-14 |
 | O-38 | ~~Mietgeräte und Leasing~~ **entschieden 6.12.2026:** Miete und Leasing werden nicht angeboten | – | erledigt |
@@ -41,13 +41,13 @@
 | O-41 | ~~Code-Signing~~ **entschieden 6.12.2026: DigiCert oder GlobalSign** (OV-Zertifikat, Schlüssel auf Token bzw. Cloud-HSM); Anbieter nach Angebot | intern | V-16 |
 | O-42 | entfällt (kein VPN, Vorgabe 6.12.2026) | – | – |
 | O-43 | CRA: Hersteller trotz Open Source, Pflichten für die eigene Software | intern, WKO | – |
-| O-44 | Open-Source-Lizenz: Vergleich AGPL-3.0 und Apache-2.0 in [29](29-transparenz-cra.md); **Empfehlung Apache-2.0 für Code, CC0 für Dokumentation und öffentliche Daten** | Wolfgang Preier | Woche 1 |
+| O-44 | ~~Open-Source-Lizenz~~ **entschieden 6.12.2026: Apache-2.0 für Code, CC0 für Dokumentation, CRA-Seite und Rechtshinweise**; Lizenzdateien angelegt | – | erledigt |
 | O-45 | ~~Leasing an Firmen~~ entfällt (kein Leasing, O-38) | – | – |
 | O-46 | Impressum auf ppc.at: Link auf die abgeschaltete OS-Plattform entfernen, Angaben an den Shop anpassen | intern | sofort |
 | O-47 | ~~HSTS und Sicherheits-Header für `www` und `medien`~~ **erledigt 6.12.2026**: sedat 0.2.1 bis 0.2.4 | – | erledigt |
 | O-48 | ~~Aufteilung der Zahlarten~~ **erledigt 6.12.2026**: Karten und eps über mPAY24, Apple/Google Pay über Stripe | – | erledigt |
 | O-49 | Rücktritt nach Kartenzahlung ohne Zustimmung zur Überweisung: wie ohne Erstattung über den Anbieter lösen (§ 14 Abs 1 FAGG); Formulierung der Vereinbarung | Rechtsprüfung | V-09 |
-| O-50 | Technik der Kunden-App (Empfehlung: SwiftUI und Jetpack Compose mit Rust-Kern) | Wolfgang Preier | Woche 16 |
+| O-50 | ~~Technik der Kunden-App~~ **entschieden 6.12.2026: SwiftUI und Jetpack Compose**, angebunden über API bzw. MCP und damit austauschbar | – | erledigt |
 | O-51 | ~~Windows und Mac~~ **entschieden 6.12.2026: installierbare Web-App** | – | erledigt |
 | O-52 | ~~Apple-Regeln~~ **entschieden 6.12.2026:** App regulär in beiden Stores; ohne Konto keine Bestellung, sonst alles nutzbar; Abos und Hosting nur im Web abschließen | Apple (Prüfung mit V-17) | V-17 |
 | O-53 | ~~Zustellfunktionen nativ oder PWA~~ **entschieden 6.12.2026: native PPC-App mit Rolle Zusteller**, PWA nur als Notweg | – | erledigt |
@@ -57,10 +57,15 @@
 | O-57 | ~~Mac für den iOS-Simulator~~ **entschieden 6.12.2026: Mac mini** (Kauf durch PPC) | Wolfgang Preier | Woche 17 |
 | O-58 | ~~Umschaltung PostgreSQL~~ **entschieden 6.12.2026:** PostgreSQL fällt nicht aus; kein automatisches Umschalten, Schutz gegen Datenverlust über WAL-Archiv und Sicherung | – | erledigt |
 | O-59 | ~~Repository für den Gesamttest~~ **erledigt 6.12.2026:** Repository `ShopTest` angelegt | – | erledigt |
-| O-60 | Eingang: sedat zentral für alle öffentlichen Namen in drei Instanzen (Variante C) statt getrennter Eingänge; ändert E-02/ADR-03 ([28](28-eingang-sedat-cluster.md)) | Wolfgang Preier | Woche 1 |
-| O-61 | sedat 0.3 (Limits je Route, Upstream-Pools, Gesundheitsprüfung, Cluster-Zustand) im sedat-Repository umsetzen; Reihenfolge und Termin | Wolfgang Preier | V-18 |
+| O-60 | ~~Eingang~~ **entschieden 6.12.2026:** sedat wird zentraler Eingang; Wolfgang baut sedat zum sicheren n:m-IP-Frontend-Proxy aus ([28](28-eingang-sedat-cluster.md)) | – | erledigt |
+| O-61 | sedat-Ausbau zum n:m-Proxy (Wolfgang): Termin, damit die Dienste ab Woche 8 hinter sedat laufen; Funktionsliste S-01 bis S-09 als Vorschlag | Wolfgang Preier | V-18 |
 | O-62 | „Hosting als Dienstleistung“ (virtuelle Server als Leistung ohne Geräteüberlassung) bleibt im Angebot? Annahme: ja, nur Miete und Leasing von Geräten entfallen | Wolfgang Preier | Woche 11 |
 | O-63 | Externe VM für Statusseite und Proben: Anbieter in der EU | intern | Woche 7 |
 | O-64 | Neue Rechtsquellen (Data Act, Recht auf Reparatur, Ökodesign, NIS-2, DSA) mit dem Skript nachladen und Betroffenheit prüfen | intern, Rechtsprüfung | V-09 |
+| O-65 | GPU für die KI-VM (mindestens 24 GB, besser 32 GB Grafikspeicher) beschaffen und im Proxmox-Cluster durchreichen | Wolfgang Preier | Woche 21 |
+| O-66 | Vergleichslisten (PC, Laptop, Server, NAS, Drucker): Merkmale, Pflege, Anzeige gemeinsam festlegen ([35](35-verkauf-firmenfunktionen.md)) | Wolfgang Preier | Woche 23 |
+| O-67 | Gutscheine: Mehrzweck- oder Einzweckgutschein, Buchung und USt | Steuerberatung | V-01 |
+| O-68 | Drucker, PCs, Laptops, Server nur mit Lieferung vor Ort: nur im eigenen Zustellgebiet bestellbar, außerhalb nur per Angebot? (Annahme: ja) | Wolfgang Preier | Woche 9 |
+| O-69 | WhatsApp-Business-Plattform (Meta): Konto, Nummer, Vertrag, Datenschutz (Auftragsverarbeitung, Übermittlung in die USA) | intern, Rechtsprüfung | Woche 8 |
 
 Entfallen gegenüber 0.4.1: O-10 (Hosting bei Malama, das Rechenzentrum stellt PPC selbst), O-11, O-16, O-17 (Barcode-Erkennung, jetzt eingebundene Bibliothek).

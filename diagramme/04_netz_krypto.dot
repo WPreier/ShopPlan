@@ -1,5 +1,5 @@
 digraph G {
-  graph [rankdir=TB, fontname="Fira Sans", fontsize=22, labelloc=t, label="PPCShop 0.5.4: Verbindungen und Kryptografie (ohne eigene PKI, ohne VPN)\n ", nodesep=0.35, ranksep=0.7, pad=0.3];
+  graph [rankdir=TB, fontname="Fira Sans", fontsize=22, labelloc=t, label="PPCShop 0.5.5: Verbindungen und Kryptografie (ohne eigene PKI, ohne VPN)\n ", nodesep=0.35, ranksep=0.7, pad=0.3];
   node  [fontname="Fira Sans", fontsize=11, shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#A1A1AA", penwidth=1.2, margin="0.14,0.07"];
   edge  [fontname="Fira Sans", fontsize=9.5, color="#52525B", arrowsize=0.7];
   bro [label="Browser · Zustell-PWA\nPasskey", shape=ellipse];

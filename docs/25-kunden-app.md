@@ -36,7 +36,9 @@ Die Vorgabe lautet „nativ“. Es gibt vier sinnvolle Wege:
 | C: Kotlin Multiplatform mit Compose Multiplatform | gemeinsam, auf iOS nicht ganz nativ | Kotlin | neue Hauptsprache neben Rust und C# |
 | D: .NET MAUI | gemeinsam, native Steuerelemente | C# wie die Admin-App | eine Sprache weniger; Oberfläche auf iOS weniger „Apple-typisch“, Abhängigkeit von MAUI-Updates |
 
-**Empfehlung: A.** Die Geschäftslogik bleibt auf dem Server, der Rust-Kern hält die zwei Oberflächen dünn, und beide Apps fühlen sich auf ihrer Plattform richtig an. Entscheidung O-50.
+**Empfehlung: A.** Die Geschäftslogik bleibt auf dem Server, der Rust-Kern hält die zwei Oberflächen dünn, und beide Apps fühlen sich auf ihrer Plattform richtig an.
+
+**Entschieden 6.12.2026 (O-50): SwiftUI und Jetpack Compose wie vorgeschlagen.** Beide Oberflächen hängen nur über API bzw. MCP am Shop und sind damit jederzeit austauschbar.
 
 | Thema | Festlegung |
 |---|---|

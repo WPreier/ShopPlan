@@ -1,5 +1,5 @@
 digraph G {
-  graph [rankdir=LR, fontname="Fira Sans", fontsize=22, labelloc=t, label="PPCShop 0.5.4: Umsetzungsplan (Woche 0 bis 21, vier Startstufen)\n ", nodesep=0.25, ranksep=0.3, pad=0.3, newrank=true];
+  graph [rankdir=LR, fontname="Fira Sans", fontsize=22, labelloc=t, label="PPCShop 0.5.5: Umsetzungsplan (Woche 0 bis 24, fünf Startstufen)\n ", nodesep=0.25, ranksep=0.3, pad=0.3, newrank=true];
   node  [fontname="Fira Sans", fontsize=10.5, shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#A1A1AA", penwidth=1.2, margin="0.10,0.06", width=1.6];
   edge  [color="#52525B", arrowsize=0.6];
   w0 [label="W0\nAbstimmung", color="#71717A"];
@@ -13,6 +13,8 @@ digraph G {
   w14 [label="W14\nMarketing", color="#D97706"]; w15 [label="W15\nPakete, Marktpreise", color="#D97706"]; w16 [label="W16\nPaket, MCP,\nGesamtprüfung", color="#D97706"];
   w17 [label="W17\nApp-Grundlage", color="#0369A1"]; w18 [label="W18\niPhone-App", color="#0369A1"]; w19 [label="W19\nAndroid-App", color="#0369A1"]; w20 [label="W20\nApp fertig", color="#0369A1"]; w21 [label="W21\nRolle Zusteller", color="#0369A1"];
   s3 [label="Start 3\nPPC-App", shape=octagon, fillcolor="#F0F9FF", color="#0369A1", penwidth=2];
-  w0 -> w1 -> w2 -> w3 -> w4 -> w5 -> w6 -> s0 -> w7 -> w8 -> w9 -> w10 -> s1 -> w11 -> w12 -> w13 -> s2 -> w14 -> w15 -> w16 -> w17 -> w18 -> w19 -> w20 -> w21 -> s3;
-  v [label="parallel: Vorlaufpunkte V-01 bis V-17\n(Steuerberatung, Sparkasse/EBICS, Stripe, WKO, OeNB, E-Rechnung, Rechtstexte …)", shape=note, fillcolor="#FFFBEB", color="#D97706"];
+  w22 [label="W22\nLokale KI", color="#7C3AED"]; w23 [label="W23\nFirmen, Angebote", color="#7C3AED"]; w24 [label="W24\nVerkaufshilfen", color="#7C3AED"];
+  s4 [label="Start 4\nVerkauf und Firmen", shape=octagon, fillcolor="#F5F3FF", color="#7C3AED", penwidth=2];
+  w0 -> w1 -> w2 -> w3 -> w4 -> w5 -> w6 -> s0 -> w7 -> w8 -> w9 -> w10 -> s1 -> w11 -> w12 -> w13 -> s2 -> w14 -> w15 -> w16 -> w17 -> w18 -> w19 -> w20 -> w21 -> s3 -> w22 -> w23 -> w24 -> s4;
+  v [label="parallel: Vorlaufpunkte V-01 bis V-22\n(Steuerberatung, Sparkasse/EBICS, Stripe, WKO, OeNB, E-Rechnung, Rechtstexte …)", shape=note, fillcolor="#FFFBEB", color="#D97706"];
 }

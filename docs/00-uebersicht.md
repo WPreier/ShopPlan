@@ -1,6 +1,6 @@
 # 00 Übersicht
 
-Fassung 0.5.4 · Stand 6. Dezember 2026 · zur gemeinsamen Durchsicht · ersetzt 0.4.1
+Fassung 0.5.5 · Stand 6. Dezember 2026 · zur gemeinsamen Durchsicht · ersetzt 0.4.1
 
 ## Worum es geht
 
@@ -55,8 +55,10 @@ Grundlage sind das [Review 0.0.1](../review/shopplan-review.md) und die Entschei
 | Kompatibilität | nicht geplant | **Kompatibilitätsprüfung** online, später per KI | Vorgabe |
 | MCP | angemeldete Werkzeuge | **anonym**; Warenkorb vorbereiten; Ticket-Stub; Bestellschnittstelle später signiert | Review E-07, Vorgabe |
 | Siegel | WORM und Steuerberatung | zusätzlich **öffentlich** | Vorgabe |
-| Lizenz | offen | **Open Source**; Empfehlung Apache-2.0 für Code, CC0 für Dokumentation (O-44) | Vorgabe |
-| Eingang | sedat nur für Webseiten | **Vorschlag: sedat zentral in drei Instanzen, sedat 0.3 als n:m-Cluster** ([28](28-eingang-sedat-cluster.md), O-60) | Auftrag 6.12.2026 |
+| Lizenz | offen | **Apache-2.0 für Code, CC0 für Dokumentation, CRA-Seite und Rechtshinweise** (O-44) | Vorgabe 6.12.2026 |
+| Eingang | sedat nur für Webseiten | **sedat zentraler Eingang**, von Wolfgang zum n:m-IP-Frontend-Proxy ausgebaut ([28](28-eingang-sedat-cluster.md), O-60) | Vorgabe 6.12.2026 |
+| KI | – | **lokales Modell über ollama** für Suche, Angebote, Freigabe-Mails, Mail-Bestellungen, Mailvorlagen, Zubehör-Vorschläge ([34](34-ki-lokal.md)) | Vorgabe 6.12.2026 |
+| Verkauf und Firmen | – | Kontobestätigung, Angebotsanfrage ohne Anmeldung, Listen, Budgets, Gutscheine, Staffeln ab 11 Stück, Bewertungen mit Pinguinen, mehrere Läger, Zusatzleistungen ([35](35-verkauf-firmenfunktionen.md)) | Vorgabe 6.12.2026 |
 | Offenheit, CRA | Hinweis im Sicherheitskapitel | **öffentliche Transparenz- und CRA-Seite** ohne Anmeldung, Inhalte gemeinfrei ([29](29-transparenz-cra.md)) | Vorgabe 6.12.2026 |
 | Unabhängigkeit von GitHub | – | **vollständiger lokaler Spiegel** auf dem PC von Wolfgang ([30](30-lokale-sicherung.md)) | Vorgabe 6.12.2026 |
 | Schnittstellentests | Testdoppel | **Simulator je Schnittstelle**, Rauchtest aller Funktionen nach jeder Änderung, Risikobewertung ([31](31-schnittstellentests-risiko.md)) | Vorgabe 6.12.2026 |
@@ -105,5 +107,7 @@ Grundlage sind das [Review 0.0.1](../review/shopplan-review.md) und die Entschei
 | [31 Schnittstellentests und Risiko](31-schnittstellentests-risiko.md) | Simulator je Schnittstelle, Rauchtest, Risiko- und Sicherheitsbewertung |
 | [32 Selbstangriff und Sicherheit](32-selbstangriff-sicherheit.md) | Bewertung je Angreifer, Bollwerke, Notbetrieb, Wiederanlauf, Angriffsplan |
 | [33 Überwachung und Statusseite](33-ueberwachung-statusseite.md) | aktive Proben, öffentliche Statusseite Grün/Orange/Rot |
+| [34 KI im Shop](34-ki-lokal.md) | lokales Modell, RAG, KI-Suche, Agenten für Angebote, Freigaben, Mail-Bestellungen |
+| [35 Verkauf und Firmenfunktionen](35-verkauf-firmenfunktionen.md) | Entscheidungen SV-01 bis SV-24 und ihre Umsetzung |
 | [Recht](../recht/README.md) | Rechtsregister |
 | [BMD](../bmd/buerf-spezifikation.md) | BuErf-Spezifikation und [Brücke](../bmd/bruecke/README.md) |

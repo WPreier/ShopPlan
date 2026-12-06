@@ -45,10 +45,12 @@
 |---|---|---|
 | Rücknahme und Entsorgung von Elektroaltgeräten und Batterien | kostenlos | Rücknahmeschein; ENTSORGUNG |
 | Datenlöschung bei Geräten (Smartphones, Tablets, Datenträger, Peripherie mit Speicher) | kostenlos | Löschprotokoll je Seriennummer (Verfahren, Datum, Person) als PDF/A; DATENLOESCHUNG |
-| Datenlöschung bei PCs, Notebooks, Servern, NAS | **Datenlöschungspauschale je Datenträger** (Betrag O-35) | wie oben |
-| Physische Vernichtung von Datenträgern auf Wunsch | nach Aufwand (105 € je Stunde) | Foto und Protokoll |
-| Entsorgung tragbarer Großgeräte ab 10 kg | **Entsorgungspauschale** (Betrag O-35) | Rücknahmeschein |
-| PC-Support | **105 € je Stunde** (Annahme: netto zzgl. USt, Privatkunden sehen den Bruttopreis); weitere Leistungen nach Vereinbarung | Leistungsnachweis aus der Zeiterfassung |
+| Datenlöschung bei PCs, Notebooks, Servern, NAS und einzelnen Datenträgern | **105 € netto je Datenträger** (Datenlöschungspauschale) | wie oben |
+| Physische Vernichtung von Datenträgern auf Wunsch | nach Aufwand (105 € netto je Stunde) | Foto und Protokoll |
+| Entsorgung tragbarer Großgeräte ab 10 kg | **50 € netto** (Entsorgungspauschale); leichtere Geräte und Batterien kostenlos | Rücknahmeschein |
+| PC-Support | **105 € netto je Stunde**; weitere Leistungen nach Vereinbarung | Leistungsnachweis aus der Zeiterfassung |
+
+Alle Sätze sind **netto zuzüglich USt** (Vorgabe 6.12.2026). Privatkunden sehen im Shop den Bruttopreis (126 € bzw. 60 €).
 
 Die Rücknahme erfolgt bei Zustellung, bei Abholung in Pilgersdorf oder in einer eigenen Tour. Verfahren der Löschung: Herstellerfunktionen (Secure Erase, Crypto Erase) bzw. Überschreiben nach anerkanntem Standard (O-35).
 
