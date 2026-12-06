@@ -13,7 +13,8 @@
 |---|---|---|---|---|
 | Kundenkonto | Name, Firma, Adressen, Mail, Telefon, UID, Passkey-Schlüssel, Benutzer und Rollen | Vertrag, Kundenakte | Art 6 Abs 1 lit b | – |
 | Bestellung und Lieferung | Bestelldaten, Lieferadresse, Unterschrift, Foto bei Abstellung, Standort bei Übergabe | Vertrag, Nachweis | lit b, lit c (Aufbewahrung), lit f (Nachweis) | Paketdienst |
-| Zahlung | Zahlart, IBAN, Mandat, Zahlungsstatus | Vertrag | lit b | Stripe, Bank |
+| Zahlung | Zahlart, IBAN, Mandat, Zahlungsstatus, Zustimmung zum Erstattungsweg | Vertrag | lit b | Stripe, mPAY24, Bank |
+| Kunden-App | Geräte-Token für Push, App-Version, Betriebssystem | Benachrichtigungen | lit a (Push), lit b | Apple (APNs), Google (FCM) |
 | Buchhaltung | Belege, Buchungen | gesetzliche Pflicht | lit c | Steuerberatung |
 | Mahnwesen, Sperre | offene Posten, Mahnungen | Forderung | lit b, lit f | ggf. Inkasso |
 | UID- und OSS-Nachweise | UID-Abfrage, Wohnsitznachweise | gesetzliche Pflicht | lit c | FinanzOnline |
@@ -37,6 +38,7 @@
 | Newsletter- und Alarmanmeldungen | bis zum Widerruf; Einwilligungsnachweis 3 Jahre danach |
 | Nicht bestätigte Opt-ins | 48 Stunden |
 | Warenkörbe | 7 Tage |
+| Push-Token der App | bis zur Abmeldung oder 90 Tage ohne Nutzung |
 | Kontaktanfragen ohne Vertrag | 1 Jahr |
 
 Gelöscht wird automatisch durch einen täglichen Lauf; das Journal bleibt pseudonym erhalten.
@@ -46,7 +48,8 @@ Gelöscht wird automatisch durch einen täglichen Lauf; das Journal bleibt pseud
 | Rolle | Mit wem | Vertrag |
 |---|---|---|
 | PPC als Auftragsverarbeiter | Hosting-Kunden (Miete, Managed Service) | AV-Vertrag nach Art 28 als Teil des Vertrags ([24](24-rechtstexte.md)) |
-| PPC als Verantwortlicher | Stripe | Datenschutzvereinbarung von Stripe |
+| PPC als Verantwortlicher | Stripe, mPAY24 | Datenschutzvereinbarungen der Anbieter |
+| | Apple, Google (Push-Dienste, Stores) | Bedingungen der Plattformen; Push-Inhalte ohne Personendaten |
 | | Mailversand, falls ein externer Anbieter genutzt wird | AV-Vertrag |
 | | Paketdienst | eigener Verantwortlicher, keine AV |
 | | Steuerberatung | Steuerberater, eigene Verantwortung (Berufsrecht) |

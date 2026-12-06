@@ -15,7 +15,7 @@ Beide laufen **nur gegen Staging oder lokal**. Die Ziel-URL wird beim Start gege
 |---|---|
 | Kunde | Registrierung, E-Mail-Bestätigung (über Mailpit), TOTP aus hinterlegtem Testgeheimnis, Passkey über virtuellen Authenticator, Sitzung mit Cookie und CSRF-Token |
 | Shop | Suche, Produktseite laden und Pflichtangaben prüfen, Warenkorb, Kasse, Bestellung, Konto, Widerrufsbutton, Rückgabe, Ticket |
-| Zahlung | Stripe-Testmodus und EBICS-Simulator (Lastschrift, Rücklastschrift): Zahlung abschließen, ablehnen, 3-D Secure, Webhook auslösen; EPC-QR-Zahlung als camt.054 erzeugen |
+| Zahlung | Stripe-Testmodus, mPAY24-Testsystem und EBICS-Simulator (Lastschrift, Rücklastschrift): Zahlung abschließen, ablehnen, 3-D Secure, Webhook auslösen; EPC-QR-Zahlung als camt.054 erzeugen |
 | Postfach | Mailpit-API: Mails eines Empfängers lesen, Anhänge prüfen (PDF/A, Inhalt), Links folgen |
 | Zustellung | Zustell-API mit Test-Passkey (virtueller Authenticator): Tour abrufen, Scan, QR-Übergabe mit Empfängerunterschrift, Abstellen mit Foto |
 | Admin | Admin-API mit Testgerät und Testschlüsseln: Preisfreigabe, Kundenfreigabe, Storno, Monatsabschluss |
@@ -89,7 +89,7 @@ ereignisse = ["RUECKTRITT_ERKLAERT", "GUTSCHRIFT_ERSTELLT"]
 | `admin_aktion` | freigegebene Admin-Aktionen mit Testschlüssel |
 | `journal_pruefen`, `journal_ereignisse` | ppc-verify und lesender Zugriff auf Ereignisse eines Vorgangs |
 | `buerf_exportieren`, `buerf_pruefen` | Monatsexport und Brücken-Prüfung |
-| `seda_status` | Speicher, Dateien, Manifest-Version beider seda-Prozesse |
+| `seda_status` | Speicher, Dateien, Generation beider seda-Instanzen (Prometheus) |
 | `szenario_ausfuehren` | ein Szenario aus dem Katalog vollständig ausführen |
 | `bericht_eintragen` | Befund mit Szenario-ID, Schwere, Belegen (Request-IDs, Mail-IDs, Screenshots) speichern |
 

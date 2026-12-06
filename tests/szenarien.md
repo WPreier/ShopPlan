@@ -60,14 +60,16 @@ Jedes Szenario hat eine ID, eine Priorität (A = muss vor Start grün sein, B = 
 |---|---|---|---|
 | ZAH-01 | A | Stripe Karte erfolgreich (inkl. 3-D Secure) | ZAHLUNG_EINGEGANGEN erst nach eigener Statusabfrage |
 | ZAH-02 | A | Stripe Karte abgelehnt | Bestellung bleibt offen, Kunde kann neu zahlen |
-| ZAH-03 | A | eps über Stripe | wie ZAH-01 |
+| ZAH-03 | A | Echtzeitüberweisung per EPC-QR | Eingang über camt.054 binnen Minuten, Freigabe zur Lieferung |
 | ZAH-04 | A | Apple Pay bzw. Google Pay über Stripe | wie ZAH-01 |
+| ZAH-12 | A | eps über mPAY24 | Weiterleitung, Benachrichtigung, eigene Statusabfrage, genau eine Buchung |
+| ZAH-13 | B | Karte über mPAY24 (Ausweichweg) | wie ZAH-01 |
 | ZAH-05 | A | gefälschter Webhook mit fremder Zahlungs-ID | keine Statusänderung, Alarm |
 | ZAH-06 | A | Webhook doppelt oder verspätet | genau eine Buchung |
 | ZAH-07 | A | Überweisung per EPC-QR, Eingang im camt.054 | Zuordnung zur Bestellung, Freigabe zur Lieferung |
 | ZAH-08 | A | Rechnung Firma, Zahlung in der Skontofrist | Skonto akzeptiert, OP ausgeglichen |
 | ZAH-09 | A | Rechnung Firma, Zahlung nach der Frist mit Skontoabzug | Restforderung offen, Mahnhinweis |
-| ZAH-10 | B | Teilerstattung | korrekter Betrag, Gebührenbehandlung laut Steuerberatung |
+| ZAH-10 | B | Teilerstattung | korrekter Betrag per Überweisung, Gebührenbehandlung laut Steuerberatung |
 | ZAH-11 | B | Software-Abo mit SEPA-Mandat | wiederkehrende Abbuchung, Rechnung je Periode |
 
 ## SEPA und Bank (SEP)
@@ -142,11 +144,11 @@ Jedes Szenario hat eine ID, eine Priorität (A = muss vor Start grün sein, B = 
 |---|---|---|---|---|
 | RUE-01 | A | Widerrufsbutton am Tag 10 | sofortige Eingangsbestätigung mit Zeitpunkt, RUECKTRITT_ERKLAERT | § 13a FAGG |
 | RUE-02 | A | Widerrufsbutton am Tag 15 | Hinweis Frist abgelaufen, Weiterleitung an Support | § 11 FAGG |
-| RUE-03 | A | Erstattung nach Rücktritt | spätestens Tag 14 nach Eingang, gleiches Zahlungsmittel, inkl. Hinlieferkosten | § 14 FAGG |
+| RUE-03 | A | Erstattung nach Rücktritt | spätestens Tag 14 nach Eingang, per Überweisung aufs Konto, inkl. Hinlieferkosten; bei Kartenzahlung nur mit ausdrücklicher Zustimmung | § 14 FAGG |
 | RUE-04 | A | Rückgabe wegen Defekt | Gutschrift Verkaufspreis + 10 % | Plan |
 | RUE-05 | A | Abholkosten > Einkaufswert | keine Abholung, Entsorgungsablauf, Gutschrift | Plan |
-| RUE-06 | A | Kunde wählt Guthaben | Wahl mit Zeitpunkt gespeichert, Saldo im Konto | § 14 FAGG |
-| RUE-07 | B | Guthaben in der Kasse verwenden, Rest auszahlen | korrekte Salden, keine Barauszahlung | Plan |
+| RUE-06 | A | Privatkunde hat mit Karte gezahlt, lehnt Erstattung aufs Konto ab | Erstattung über den Zahlungsanbieter (Ausnahmeweg), Vorgang dokumentiert | § 14 FAGG |
+| RUE-07 | A | Gutschrift wegen Defekt | pain.001 mit Name und IBAN, Freigabe per Passkey, GUTSCHRIFT_AUSGEZAHLT | Plan |
 | RUE-08 | B | Altgerät bei Neukauf zurücknehmen | Rücknahme in der Zustell-App erfasst | EAG-VO |
 | RUE-09 | A | Widerruf ohne Anmeldung | Seite „Vertrag widerrufen“, Bestellnummer und Mail, „Widerruf bestätigen“, Eingangsbestätigung | § 13a FAGG |
 | RUE-10 | B | Datenlöschung und Entsorgung | Gerät: kostenlos, Löschprotokoll; PC: nach Aufwand mit Angebot; Nachweis im Konto | Plan, EAG-VO |
@@ -198,6 +200,20 @@ Jedes Szenario hat eine ID, eine Priorität (A = muss vor Start grün sein, B = 
 | BUE-02 | A | Paket mit fehlendem PDF bzw. unbekanntem Konto | Brücke lehnt mit Prüfbericht ab |
 | BUE-03 | A | dasselbe Paket zweimal | zweites abgewiesen (Duplikat) |
 
+## Kunden-App (APP)
+
+| ID | P | Ablauf | Erwartung |
+|---|---|---|---|
+| APP-01 | A | Domain-Verknüpfung | `apple-app-site-association` und `assetlinks.json` gültig; Links aus Mails öffnen die App |
+| APP-02 | A | Anmeldung mit Passkey auf iPhone und Android | gleicher Passkey wie im Web, keine Passwortpflicht |
+| APP-03 | A | Kauf in der App | Pflichtinformationen, „Zahlungspflichtig bestellen“, Zahlung über Stripe bzw. mPAY24 im Systembrowser, Kanal im Journal |
+| APP-04 | A | Widerruf in der App | wie RUE-01 und RUE-09 |
+| APP-05 | A | App ohne Netz | Hinweis, keine Geschäftsdaten auf dem Gerät gespeichert |
+| APP-06 | B | Push-Einwilligung und Abmeldung | ohne Einwilligung kein Push; jede Art einzeln abschaltbar; Inhalt ohne Personendaten |
+| APP-07 | B | Seriennummer scannen | Gerät gefunden, Zubehör und Ticket zum Gerät möglich |
+| APP-08 | B | QR-Übergabe in der App unterschreiben | wie LIE-08 |
+| APP-09 | B | VoiceOver und TalkBack | alle Abläufe bedienbar |
+
 ## Sicherheit und Betrieb (SEC, SED, ADM, MCP)
 
 | ID | P | Ablauf | Erwartung |
@@ -210,11 +226,11 @@ Jedes Szenario hat eine ID, eine Priorität (A = muss vor Start grün sein, B = 
 | SEC-06 | A | ppc-edge, ppc-payhook, ppc-mcp direkt | jeder Dienst handelt selbst X25519MLKEM768 aus, Let's-Encrypt-Zertifikat gültig |
 | SEC-07 | A | PostgreSQL-Verbindung ohne TLS | abgelehnt |
 | SEC-08 | B | Zertifikat läuft in 20 Tagen ab | automatische Erneuerung per DNS-01, sonst Alarm |
-| SED-01 | A | Seiten-Prozess mit vollem Angebot (1000 Artikel) | alles im Speicher, Speicher unter der Grenze je Prozess, Grenze je Datei greift |
-| SED-02 | A | Datei nach Veröffentlichung manipuliert | 503 und Alarm, Datei nie ausgeliefert |
-| SED-03 | B | Medien-Prozess mit 12 GB Medien | Start in vertretbarer Zeit, Speicher unter Grenze, Range-Anfragen für Videos und 3D |
-| SED-04 | A | ETag und `If-None-Match` | 304 ohne Inhalt |
-| SED-05 | A | Neuladen nach Veröffentlichung | unveränderte Dateien werden wiederverwendet, kein Ausfall |
+| SED-01 | A | Seiten-Instanz mit vollem Angebot (1000 Artikel) | alles im Speicher, unter `max_content_bytes`; zu großer Inhalt → Reload abgelehnt, alte Generation bleibt |
+| SED-02 | A | Generation mit falschem Hash bzw. ohne gültige Signatur | ppc-pubd schaltet nicht um, Alarm; seda liefert weiter die alte Generation |
+| SED-03 | B | Medien-Instanz mit 12 GB | Start und Reload in vertretbarer Zeit, Speicher unter der Grenze |
+| SED-04 | A | MIME-Typen | `.glb`, `.webp`, `.avif`, `.woff2`, `.webmanifest` mit richtigem `Content-Type` |
+| SED-05 | A | Seiten-Reload während laufender Anfragen | kein Ausfall, Medien-Instanz unberührt |
 | ADM-01 | A | Preisfreigabe außerhalb der Schutzregel | zweite Bestätigung, Signaturen, ADMIN_AKTION |
 | ADM-02 | A | Änderung ohne Passkey-Bestätigung | Admin-API lehnt ab |
 | ADM-03 | A | Admin-MCP mit gültigem Werkzeug, aber ohne Freigabe | nur Vorschlag, keine Änderung |

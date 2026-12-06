@@ -3,11 +3,11 @@
 | | |
 |---|---|
 | **Dokument** | Review des Shopplans (Repository `ShopPlan`) |
-| **Version** | **0.0.3** |
+| **Version** | **0.0.4** |
 | **Stand** | 5. Dezember 2026 |
 | **Geprüfte Plan-Fassung** | 0.4.1 vom 5.12.2026 (Commit `5d70054`) |
 | **Erstellt von** | Claude (Opus 5.5) im Auftrag von Wolfgang Preier |
-| **Status** | Entscheidungen eingetragen; Plan 0.5.0 in main |
+| **Status** | Entscheidungen eingetragen; Vergleich mit europäischen Shopsystemen ergänzt (zur Besprechung) |
 
 ## Änderungsprotokoll
 
@@ -18,6 +18,7 @@ Versionsschema: `Major.Minor.Patch`. Jede Änderung erhöht die Patchnummer um e
 | 0.0.1 | 05.12.2026 | Claude (Opus 5.5), beauftragt von Wolfgang Preier | Erstfassung: Prüfung der Vollständigkeit, offene Architekturentscheidungen, technische Risiken, Einbindung von sedat, seda, M-Con, CurdCMS und tannbru, weitere Ideen, Vorschlag für nächste Schritte |
 | 0.0.2 | 05.12.2026 | Claude (Opus 5.5), beauftragt von Wolfgang Preier (Freigabe im Projekt-Thread, Auswahl „Plan 0.5.0 + Review 0.0.2“) | Neuer Abschnitt 10: Entscheidungen von Wolfgang Preier zu E-01 bis E-14 und weiteren Vorgaben (Stand 18:23 und 22:11 Uhr), Antworten zu den Informationslücken, Verweis auf die Umsetzung in Plan 0.5.0. Inhalt der Abschnitte 1 bis 9 unverändert (Stand 0.0.1). |
 | 0.0.3 | 06.12.2026 | Claude (Opus 5.5), beauftragt von Wolfgang Preier (Auftrag im Projektchat, 6.12.2026, 01:22 Uhr) | Alle Nennungen der Steuerberatung mit Namen und des danach benannten Helpdesk-Projekts entfernt; ersetzt durch „Steuerberatung“ bzw. „externes Ticketsystem“. Abschnitt 10.3: O-27 geklärt (bis 100.000 € Umsatz pro Jahr, Antwort von Wolfgang Preier am 6.12.2026). Sonst inhaltlich unverändert. |
+| 0.0.4 | 06.12.2026 | Claude (Opus 5.5), beauftragt von Wolfgang Preier (Auftrag im Thread, 6.12.2026, 01:37 Uhr) | Neuer Abschnitt 11: Vergleich des Plans mit den in Europa gebräuchlichen Shopsystemen (Funktionen und Abläufe), Liste möglicher Lücken SV-01 bis SV-24 mit Empfehlung. Abschnitt 10.2 um die Vorgaben vom 6.12.2026 ergänzt (kein VPN, Kunden-App, seda unverändert, Zahlarten, Erstattung nur aufs Konto). |
 
 ---
 
@@ -47,7 +48,7 @@ Ampel je Bereich:
 | Geschäftsregeln Kunde, Steuer, Lieferung | 🟢 gut | klare Regeltabelle; OSS bei Abos fehlt |
 | Recht und Pflichtangaben | 🟢 gut | sehr vollständig; Originaltexte noch nicht abgeglichen |
 | Journal und Ordnungsmäßigkeit | 🟢 gut | stark; Schreibweg zwischen den Diensten offen (E-01) |
-| BMD-Übergabe | 🟢 gut | sauber; hängt an die Steuerberatung (V-01) |
+| BMD-Übergabe | 🟢 gut | sauber; hängt an der Steuerberatung (V-01) |
 | Architektur Rand (sedat, seda, Bridges) | 🟡 mittel | Lücken zwischen Plan und Ist-Stand von sedat und seda |
 | Sortiment Abos und Hosting | 🔴 fehlt | kein Konzept, kein Modul |
 | B2B-Funktionen (Firmenkonten, Angebote, Mahnwesen) | 🟡 mittel | nur angedeutet |
@@ -526,10 +527,69 @@ Die Abschnitte 1 bis 9 zeigen den Stand der Prüfung vom 5.12.2026 und bleiben u
 - Rabatte je Zahlart, Artikel, Gruppe und Kunde überall sichtbar; Lieferprognose bei Produkt und Warenkorb.
 - Datenlöschung und Entsorgung: Geräte kostenlos, PCs nach Aufwand.
 - Bestellschnittstelle für Firmen später über einen signierten MCP (O-31).
+- Vorgaben vom 6.12.2026: kein VPN jeglicher Art; native Kunden-App für iPhone und Android, Windows/Mac noch zu bewerten ([25](../docs/25-kunden-app.md)); seda bleibt im aktuellen Stand ohne Laden bei Bedarf ([03](../docs/03-webseiten-seda.md)); Zahlung über Stripe, mPAY24, SEPA-Lastschrift direkt und Direktüberweisung direkt; Gutschriften nur direkt aufs Bankkonto ([08](../docs/08-zahlung.md)).
 
 ### 10.3 Antworten zu den Informationslücken
 
 Mengengerüst, Unternehmensdaten, Kundenmix (90 % Firmen), Banken (EBICS, Start mit der Sparkasse), Abos und Hosting, Zahlarten mit Sperre bei Nichtzahlung und EU-OSS sind in [01](../docs/01-anforderungen.md), [08](../docs/08-zahlung.md) und [19](../docs/19-abos-hosting.md) eingearbeitet. Die Lücken L-01 bis L-18 sind in den Kapiteln 07 bis 24 geplant. O-27 ist geklärt: bis 100.000 € Umsatz pro Jahr (Wolfgang Preier, 6.12.2026).
+
+## 11. Vergleich mit den gebräuchlichen Shopsystemen in Europa (ab Version 0.0.4)
+
+### 11.1 Vorgehen
+
+Verglichen wurde der Plan 0.5.2 mit dem Funktionsumfang der in Europa und besonders im DACH-Raum verbreiteten Systeme: **Shopware 6** (Marktführer in Deutschland, mit B2B Components), **Shopify** (Plus, B2B), **WooCommerce**, **Adobe Commerce/Magento**, **PrestaShop**, **JTL-Shop mit JTL-Wawi**, **plentymarkets**, **OXID eSales**, **Gambio**, **Sylius** und **Spryker**. Grundlage sind die Herstellerdokumentationen (z. B. die Liste der Shopware B2B Components) und Marktübersichten; Details einzelner Systeme sind nicht im Betrieb getestet [Annahme, wo nicht anders vermerkt].
+
+Wichtig vorab: Diese Systeme sind auf Endkunden-Massenhandel oder große B2B-Händler ausgelegt. Vieles, was sie zusätzlich haben (Marktplätze, Affiliate, A/B-Tests, Mehrmandanten), passt nicht zu PPC. Umgekehrt hat der Plan Dinge, die keines dieser Systeme ab Werk kann: unveränderliches Journal mit öffentlichen Siegeln, Einheiten-Ertrag je Seriennummer, BuErf-Übergabe, Verträge für Hosting, Miete, Leasing und Colocation, post-quanten-sichere Verbindungen, Rabatt je Zahlart auf jeder Seite.
+
+### 11.2 Mögliche Lücken
+
+Spalte „Bei“ nennt Systeme, die die Funktion ab Werk oder als offizielles Modul haben. Empfehlung: **A** = vor Start aufnehmen, **B** = nach Start 2 aufnehmen, **C** = bewusst weglassen.
+
+| Nr. | Funktion | Bei | Im Plan | Empfehlung |
+|---|---|---|---|---|
+| SV-01 | **Gastbestellung** ohne Kundenkonto | alle | fehlt; Kauf setzt ein Konto voraus | **A** für Privatkunden: weniger Kaufabbrüche; in Deutschland verlangt die Datenschutzkonferenz eine Gastbestellung, in Österreich gibt es keine solche Vorgabe [zu prüfen] |
+| SV-02 | **Angebotsanfrage aus dem Warenkorb** durch den Kunden | Shopware B2B, Adobe Commerce B2B, Shopify B2B | Angebote nur von PPC aus der Admin-App | **A**: passt zu 90 % Firmenkunden und Serverprojekten |
+| SV-03 | **Schnellbestellung** über Artikelnummer oder CSV-Datei | Shopware B2B, Adobe Commerce, JTL | fehlt | **B** |
+| SV-04 | **Merklisten und Bestelllisten** (auch je Firma geteilt) | alle | „erneut bestellen“ vorhanden, Listen fehlen | **A**: geringer Aufwand, für Firmen wichtig |
+| SV-05 | **Freigaben und Budgets** im Firmenkonto (Mitarbeiter bestellt, Chef gibt frei) | Shopware B2B, Adobe Commerce B2B, Spryker | Rollen „bestellen“ und „ansehen“, keine Freigabe | **B** |
+| SV-06 | **Kundenartikelnummern** und kundenindividuelles Sortiment | Shopware B2B, Adobe Commerce, Sana | Kundenpreise ja, Sortiment und eigene Nummern nein | **B** |
+| SV-07 | **OCI-Punchout bzw. cXML** für Beschaffungssysteme großer Firmenkunden | Adobe Commerce, Spryker, Shopware (Erweiterung) | fehlt; signierter MCP ist geplant (O-31) | **B**, wenn ein Kunde es verlangt |
+| SV-08 | **Gutscheine und Aktionscodes** (Betrag, Prozent, Versand frei, Laufzeit, einmalig) | alle | fehlt | **A** einfache Form; Achtung: Kein Kundenguthaben, Gutscheine nur als Rabatt im Kauf |
+| SV-09 | **Staffelpreise** nach Menge | alle | Rabatt je Artikel, Gruppe, Kunde; keine Mengenstaffel | **A**: bei Zubehör und Verbrauchsmaterial üblich |
+| SV-10 | **Cross-Selling und Zubehör** („passt dazu“, „wird oft zusammen gekauft“) | alle | Kompatibilität vorhanden; Anzeige von Zubehör auf der Produktseite nicht beschrieben | **A** als Zubehör aus der Kompatibilität; „oft zusammen gekauft“ **C** (braucht Auswertung des Kaufverhaltens) |
+| SV-11 | **Produktvergleich** (2 bis 4 Produkte nebeneinander) | Shopware, JTL, PrestaShop, Gambio | fehlt | **B**: bei Laptops und Monitoren nützlich; rein statisch möglich |
+| SV-12 | **Kundenbewertungen** | alle | fehlt | **C** zum Start: Seit EmpCo muss angegeben werden, ob und wie die Echtheit geprüft wird; bei 100 Bestellungen pro Tag geringer Nutzen |
+| SV-13 | **Suche mit Tippfehler-Toleranz und Synonymen** („Notebook“ = „Laptop“) | Shopware, Shopify, Adobe Commerce (meist mit Zusatzdienst) | serverseitige Suche (E-09), Toleranz nicht beschrieben | **A**: PostgreSQL-Volltext mit `pg_trgm` und Synonymliste reicht |
+| SV-14 | **Englische Sprachversion** | alle | nur Deutsch | **B**: für EU-Firmenkunden und OSS-Kunden sinnvoll; Rechtstexte dann zweisprachig |
+| SV-15 | **Streckengeschäft** (Distributor liefert direkt an den Kunden) | JTL-Wawi, plentymarkets | fehlt; jede Ware geht über PPC | **B** als Option je Bestellung für Paketkunden über 200 km; Seriennummer kommt dann aus dem Lieferavis (DESADV) statt aus dem eigenen Scan |
+| SV-16 | **Lagerbestand, Mindestbestand, Nachbestellvorschlag** | JTL-Wawi, plentymarkets, Shopware | Lagerstand aus Feeds, Wareneingang, Inventur; kein Mindestbestand | **B** für Schnelldreher (Kabel, Toner) |
+| SV-17 | **Dienstleistung zum Artikel** beim Kauf (Einrichtung, Datenübernahme, Garantieverlängerung, Vor-Ort-Aufstellung) | Shopware, JTL (als Zusatzartikel) | Pakete mit Einrichtungszeit; frei wählbare Zusatzleistung fehlt | **A**: das ist das eigentliche Geschäft von PPC („verkauft wird die Dienstleistung“) |
+| SV-18 | **Ankauf und Inzahlungnahme** von Altgeräten | Spezialshops (z. B. Refurbished-Händler) | Rücknahme und Entsorgung ja, Ankauf nein | **C** zum Start |
+| SV-19 | **Regelwerk für Abläufe** (wenn Bestellung bezahlt, dann Mail und Lieferantenbestellung …) | Shopware Flow Builder, plentymarkets Ereignisaktionen | Abläufe fest im Code von ppc-core | **B**: zuerst fest programmiert; ein einfaches Regelwerk lohnt sich, sobald weitere Mitarbeiter dazukommen |
+| SV-20 | **Mailvorlagen in der Admin-App bearbeiten** | alle | Texte in ppc-core | **B** |
+| SV-21 | **Wartungsmodus und Betriebsurlaub** (Hinweis, Lieferprognose verschoben, Bestellungen trotzdem möglich) | alle | Feiertage in der Prognose; Betriebsurlaub fehlt | **A**: PPC ist eine Person; Urlaub muss Prognose und Hinweise steuern |
+| SV-22 | **Marktplätze** (Amazon, eBay, Geizhals-Kaufen-Button) | JTL, plentymarkets, Shopware | fehlt; nur Preisvergleich-Feeds | **C**: widerspricht „verkauft wird die Dienstleistung“ |
+| SV-23 | **Mehrere Lieferadressen und Packstationen** | alle | Lieferadresse ja; mehrere je Firma über Kundenakte; Packstation nicht beschrieben | **A** mehrere Adressen; Packstation **C** (Zustellung mit Übergabe und Seriennummer) |
+| SV-24 | **Grundpreis** (Preis je Meter, Liter, Stück bei Packungen) | alle in DACH | fehlt | **A**, wo Kabel und Verbrauchsmaterial nach Menge verkauft werden (PrAG) [zu prüfen] |
+
+### 11.3 Abläufe, die bei anderen Systemen anders gelöst sind
+
+| Ablauf | Üblich bei anderen | Im Plan | Bewertung |
+|---|---|---|---|
+| Shop und Warenwirtschaft | getrennt: Shop (Shopware, JTL-Shop) plus Warenwirtschaft (JTL-Wawi, plentymarkets) mit Abgleich | **ein** System (ppc-core) mit Journal | Plan ist besser für eine Person: kein Abgleich, keine doppelten Stammdaten |
+| Zahlung | Zahlungsanbieter erstattet automatisch | Erstattung nur per Überweisung aufs Konto | bewusst so (Vorgabe); braucht die ausdrückliche Zustimmung bei Kartenzahlung (O-49) |
+| Konto | Konto optional, Gast üblich | Konto Pflicht | siehe SV-01 |
+| Seiten | dynamisch aus Datenbank mit Cache | statisch über seda | Plan ist sicherer und schneller; Preisänderungen höchstens alle 5 Minuten sichtbar, dafür Kundenpreise dynamisch |
+| Buchhaltung | DATEV- bzw. BMD-Export als Zusatzmodul | BuErf-Paket mit Kontrollliste und Siegel | Plan ist gründlicher |
+| Abos | Zusatzmodul oder Fremddienst (Stripe Billing) | eigene Abrechnung mit SEPA direkt | Plan passt besser zu Hosting, Miete, Leasing |
+| Retouren | Retourenportal mit Etikett | Abholung durch PPC oder Entsorgung | passt zu Zustellung im Umkreis; für Paketkunden fehlt ein Rücksendeetikett zum Selbstdrucken (Ergänzung zu SV-23, **A**) |
+| App | meist Web-App oder Drittanbieter-App-Baukasten | native App mit Rust-Kern | aufwendiger, aber ohne Fremdabhängigkeit |
+
+### 11.4 Empfehlung
+
+Für den Start (Start 1 und 2) aufnehmen: **SV-01, SV-02, SV-04, SV-08, SV-09, SV-10 (Zubehör), SV-13, SV-17, SV-21, SV-23 (mehrere Adressen), SV-24** sowie das Rücksendeetikett. Das kostet nach Schätzung **etwa 2 Modulwochen** zusätzlich. Die B-Punkte gehören in einen Ausbauplan nach Start 2. Die C-Punkte bleiben draußen.
+
+Erst nach deiner Entscheidung werden die Punkte in den Plan übernommen (dann Fassung 0.5.3).
 
 ## Anhang A: Zuordnung der Befunde zu den Plan-Kapiteln
 

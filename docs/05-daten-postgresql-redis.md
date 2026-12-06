@@ -31,7 +31,7 @@ Begründung siehe Fassung 0.4 (Archiv). Kurz: Open Source ohne Grenzen, ausgerei
 | `beleg` | Dokumente mit Hash und Archivschlüssel, Nummernkreise, **Vorlagen-Versionen** | ppc_core |
 | `postausgang` | **Ereignisanträge an das Journal** (Outbox) | ppc_core (INSERT), ppc_ledger (Quittung) |
 | `journal` | Ereignisse, Siegel, Exporte, Admin-Aktionen | **nur ppc_ledger** (INSERT) |
-| `sicht` | Bestand, offene Posten, Guthaben, Ertrag je Einheit, Gewährleistungsfristen, **Geräteakte je Kunde**, **Umsatz je Land (OSS)** (materialisiert, neu aufbaubar) | ppc_core |
+| `sicht` | Bestand, offene Posten, Gutschriften in Auszahlung, Ertrag je Einheit, Gewährleistungsfristen, **Geräteakte je Kunde**, **Umsatz je Land (OSS)** (materialisiert, neu aufbaubar) | ppc_core |
 
 Rollen:
 - **`ppc_core`, `ppc_feed`, `ppc_crawl`, `ppc_ledger`:** je Dienst eine eigene Login-Rolle mit den nötigen Rechten.

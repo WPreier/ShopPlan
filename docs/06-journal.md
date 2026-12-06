@@ -33,7 +33,7 @@ Die Speicherung ist chronologisch und exakt. Die Anwendung hat keine Möglichkei
 | Ware | WARENEINGANG, KOSTEN_ZUGEORDNET, PREIS_VEROEFFENTLICHT, ANGEBOT_ERSTELLT, VERKAUF, UEBERGABE, ABGESTELLT, PAKET_VERSANDT |
 | Belege und Zahlung | RECHNUNG_ERSTELLT, ERECHNUNG_UEBERMITTELT, ZAHLUNG_EINGEGANGEN, ZAHLUNGSGEBUEHR, LASTSCHRIFT_EINGEREICHT, RUECKLASTSCHRIFT, RUECKBUCHUNG_KARTE, MAHNUNG_ERSTELLT, KUNDE_GESPERRT, KUNDE_ENTSPERRT |
 | Verträge | VERTRAG_BEGONNEN, VERTRAG_GEAENDERT, VERTRAG_VERLAENGERT, VERTRAG_GEKUENDIGT, VERTRAG_BEENDET, LEISTUNG_GESPERRT, LEISTUNG_ENTSPERRT, ANLAGE_ZUGANG, ANLAGE_ABGANG, MANDAT_ERTEILT, MANDAT_WIDERRUFEN |
-| Rückgabe | RUECKTRITT_ERKLAERT, RUECKNAHME, ENTSORGUNG, DATENLOESCHUNG, GUTSCHRIFT_ERSTELLT, GUTHABEN_ZUGANG, GUTHABEN_VERWENDUNG, GUTHABEN_AUSZAHLUNG, RUECKSENDUNG_LIEFERANT, LIEFERANTENGUTSCHRIFT |
+| Rückgabe | RUECKTRITT_ERKLAERT, RUECKNAHME, ENTSORGUNG, DATENLOESCHUNG, GUTSCHRIFT_ERSTELLT, ERSTATTUNGSWEG_VEREINBART, GUTSCHRIFT_AUSGEZAHLT, RUECKSENDUNG_LIEFERANT, LIEFERANTENGUTSCHRIFT |
 | Steuer | OSS_SCHWELLE_ERREICHT, OSS_MELDEDATEN_ERSTELLT |
 | Einwilligungen | EINWILLIGUNG_ERTEILT, EINWILLIGUNG_WIDERRUFEN (Newsletter, Alarme, Abstellgenehmigung) |
 | Allgemein | STORNO, KORREKTUR, BELEG_ERFASST, MAIL_ZUGESTELLT (Hash der .eml), ADMIN_AKTION (mit Passkey-Bestätigung), EXPORT_BUERF, BUERF_QUITTUNG, INVENTUR, SIEGEL, SIEGEL_VEROEFFENTLICHT |
@@ -211,6 +211,6 @@ Wer volle Rechte über Server und Datenbank hat, kann technisch Daten verändern
 Das Journal enthält nur ein Pseudonym (`customer_ref`). Personendaten liegen im Schema `kunde`. Solange ein Kundenkonto besteht, bleibt die Kundenakte vollständig sichtbar ([20](20-kundenkonto.md)). Nach Schließung des Kontos und Ablauf aller Fristen werden die Personendaten gelöscht. Danach ist das Journal keiner Person mehr zuordenbar ([22](22-datenschutz.md)).
 
 Folgende Werte sind Sichten, die jederzeit neu aufbaubar sind:
-- Bestände, offene Posten, Guthaben
+- Bestände, offene Posten, Gutschriften in Auszahlung
 - Ertrag je Einheit
 - Gewährleistungsfristen je Einheit

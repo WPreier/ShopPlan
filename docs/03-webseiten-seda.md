@@ -57,84 +57,68 @@ Umweltaussagen nur mit Nachweis (UWG idF EmpCo-Umsetzung).
 | 3D-Ansicht | GLB (glTF binär), komprimiert; Anzeige mit einem selbst gehosteten Viewer (`<model-viewer>`, Apache 2.0) | 2 bis 8 MB |
 | Datenblätter | PDF | 0,5 MB |
 
-Bei 1.000 Artikeln ergibt das **rund 5 bis 12 GB**. Medien ändern sich selten, Seiten oft. Deshalb laufen **zwei getrennte seda-Prozesse**:
+Bei 1.000 Artikeln ergibt das **rund 5 bis 12 GB**. Medien ändern sich selten, Seiten oft. Deshalb laufen **zwei getrennte seda-Instanzen** (gleiches Programm, zwei Konfigurationen):
 
 | Prozess | Inhalt | Speicher | Reload |
 |---|---|---|---|
 | `seda-seiten` | HTML, CSS, JS, Schriften, Feeds | unter 500 MB | bis alle 5 Minuten |
 | `seda-medien` | Bilder, 3D, PDFs | 5 bis 12 GB, beim Reload kurzzeitig doppelt | selten, gebündelt |
 
-Ohne Laden bei Bedarf braucht die Edge-VM damit **etwa 32 GB Arbeitsspeicher** (O-18). Werden es deutlich mehr Medien, kommt seda 0.4 mit Laden bei Bedarf (siehe unten).
+Ohne Laden bei Bedarf braucht die Edge-VM damit **etwa 32 GB Arbeitsspeicher** (O-18). Beim Reload der Medien wird der Inhalt kurzzeitig doppelt gehalten; Medien werden deshalb gebündelt und selten veröffentlicht.
 
-## seda: was für den Shop fehlt
+## seda: unverändert im aktuellen Stand
 
-Geprüft am Stand 0.2.3 (Konfigurationsschema 2). Heute lädt seda alle Dateien beim Start oder Reload in den Speicher und antwortet mit `200`, `404` oder `405`. Jede Antwort schließt die Verbindung.
+**Vorgabe (6.12.2026):** seda bleibt so, wie es auf GitHub steht, ohne Laden bei Bedarf und ohne Erweiterungen für den Shop. Geprüft am Stand **0.2.4** (Konfigurationsschema 2, Commit `0a866e1`). Die frühere Liste S-01 bis S-23 entfällt.
 
-### seda 0.3 (für den Start nötig)
+### Was seda 0.2.4 kann und wie der Shop es nutzt
 
-| Nr. | Änderung | Warum | Aufwand |
-|---|---|---|---|
-| S-01 | **Keep-Alive** (HTTP/1.1 persistente Verbindungen) mit Leerlauf-Zeitlimit und Höchstzahl je Verbindung | Eine Produktseite lädt über 15 Dateien. Heute öffnet sedat für jede eine neue Verbindung zu seda. | M |
-| S-02 | **ETag** (SHA-256 aus dem Manifest), `If-None-Match` → `304` | Browser und sedat laden unveränderte Dateien nicht neu | S |
-| S-03 | **Cache-Control** je Pfadmuster (z. B. `immutable` für Dateien mit Hash im Namen, kurz für HTML) | heute fehlt jeder Cache-Header | S |
-| S-04 | **Vorkomprimierte Varianten** (`.br`, `.gz`) nach `Accept-Encoding`, mit `Vary` | HTML, CSS, JS und Feeds werden 70 bis 85 % kleiner | S |
-| S-05 | **Teilanfragen** (`Range`, `206`, eine Spanne) | große 3D-Dateien und PDFs; Abbruch und Fortsetzen | S |
-| S-06 | **Signiertes Manifest**: nur Pfade aus dem Manifest, SHA-256-Prüfung beim Laden, Signaturen Ed25519 **und** ML-DSA-65 Pflicht | nur freigegebene Dateien werden ausgeliefert | M |
-| S-07 | **Antwort-Header je Site** aus der Konfiguration: Content-Security-Policy, Strict-Transport-Security, X-Content-Type-Options, Referrer-Policy, Permissions-Policy | sedat setzt keine Antwort-Header | S |
-| S-08 | **MIME-Typen** überschreibbar: mindestens `.glb` (`model/gltf-binary`), `.avif`, `.webp`, `.woff2`, `.webmanifest`, `.mjs`, `.xml` | 3D und moderne Formate korrekt ausliefern | S |
-| S-09 | **Größenlimit je Datei** zusätzlich zum Gesamtlimit | Schutz vor versehentlich großen Dateien | S |
-| S-10 | **Landlock** (nur Lesezugriff auf die Generationsverzeichnisse) und **seccomp** wie in sedat | Härtung | M |
-| S-11 | **Kennzahlen**: Anfragen, 304-Quote, Bytes, belegter Speicher, Reload-Dauer; als `status` am Admin-Socket und für Prometheus | Überwachung | S |
-| S-12 | **Reload mit Wiederverwendung**: Dateien mit gleichem Hash aus der alten Generation übernehmen statt neu zu lesen | halbiert Speicherspitze und Dauer beim Reload | M |
-| S-13 | **Pfade nur ASCII**: ppc-sitegen erzeugt nur Pfade aus `[a-z0-9/._-]`; seda dekodiert keine Prozent-Kodierung. Eine Regel im Manifest-Prüfer reicht. | Umlaute in Pfaden wären heute nicht erreichbar | S |
-
-S = bis 2 Tage, M = 3 bis 5 Tage. Zusammen etwa **3 bis 4 Wochen** für eine Person mit KI-Unterstützung, einschließlich Tests.
-
-### seda 0.4 (später, nur bei Bedarf)
-
-| Nr. | Änderung |
+| Eigenschaft von seda 0.2.4 | Nutzung im Shop |
 |---|---|
-| S-20 | Laden bei Bedarf je Root (`mode = "lazy"`) mit `openat2` und `RESOLVE_BENEATH` |
-| S-21 | Speicherbudget mit Verdrängung der am längsten unbenutzten Einträge, Pinning |
-| S-22 | Entladen nach Leerlaufzeit, Neuprüfung nach Höchstalter |
-| S-23 | Single-Flight je Pfad, begrenzte Zahl gleichzeitiger Ladevorgänge |
+| lädt alle Dateien beim Start oder Reload in den Speicher; Anfragen lesen nie vom Dateisystem | Seiten und Medien kommen vollständig aus dem RAM |
+| mehrere Sites mit eigenen Ports in einem Prozess, ein gemeinsamer Reload | **zwei getrennte seda-Instanzen** (zwei systemd-Units, zwei Konfigurationen), damit ein Seiten-Reload alle 5 Minuten nicht jedes Mal die Medien neu lädt |
+| Gesamtlimit `limits.max_content_bytes` (frei einstellbar) | Seiten: 512 MiB; Medien: 14 GiB |
+| Reload fail-closed über Admin-Socket oder `SIGHUP` | ppc-pubd löst den Reload aus, nachdem es die neue Generation geprüft hat |
+| nur Verbindungen von `trust.allowed_peers`, nur private Adressen | nur sedat darf zugreifen |
+| MIME-Typ aus der Dateiendung (`mime_guess`), Textformate mit `charset=utf-8` | `.glb`, `.webp`, `.avif`, `.woff2`, `.webmanifest` werden in Woche 7 geprüft; Formate ohne passenden Typ werden nicht verwendet |
+| Prometheus-Kennzahlen auf eigenem Loopback-Listener | Überwachung ([16](16-betrieb.md)) |
+| gehärtete systemd-Unit mit Watchdog | übernommen |
 
-### Konfiguration (Vorschlag seda 0.3)
+### Was fehlt und wie der Shop damit umgeht
+
+| Fehlt in seda 0.2.4 | Folge | Umgang ohne Änderung an seda |
+|---|---|---|
+| Keep-Alive zu sedat (jede Antwort schließt die Verbindung) | etwas mehr Last zwischen sedat und seda | bei bis zu 100 Bestellungen pro Tag unkritisch; Messung im Lasttest (Woche 16) |
+| `ETag`, `Last-Modified`, `Cache-Control` | Browser laden Dateien bei jedem Seitenaufruf neu | Bilder und CSS klein halten, wenige Dateien je Seite; seda liefert aus dem RAM, sedat über HTTP/2 |
+| Komprimierung (gzip, Brotli) | HTML, CSS und Feeds 3- bis 5-mal größer | HTML und CSS minimieren; Feeds für Preisportale bleiben unkomprimiert |
+| Teilanfragen (`Range`) | große Dateien nur als Ganzes | keine Videos; 3D-Modelle unter 8 MB halten |
+| Prüfung eines signierten Manifests | seda prüft keine Hashes | **ppc-pubd** prüft Signatur und Hashes, bevor es eine Generation freischaltet; seda sieht nur geprüfte Verzeichnisse (schreibgeschützt) |
+| eigene Antwort-Header (CSP, HSTS, X-Content-Type-Options, Referrer-Policy) | sedat setzt sie auch nicht (sedat 0.2.0) | CSP und Referrer-Policy als `<meta>` im HTML. **HSTS lässt sich so nicht setzen** (O-47). Die dynamischen Dienste (`konto`, `pay`, `mcp`, `kontakt`) setzen alle Header selbst. |
+| Prozent-Kodierung in Pfaden | Pfade mit Umlauten wären nicht erreichbar | ppc-sitegen erzeugt nur Pfade aus `[a-z0-9/._-]` |
+
+**Offener Punkt O-47:** Ohne `Strict-Transport-Security` auf `www.<shop>` und `medien.<shop>` kann der allererste Aufruf über `http://` umgeleitet werden. Formulare und Anmeldung liegen zwar auf `konto.<shop>`, das HSTS setzt, aber die Startseite selbst bleibt ungeschützt. Lösung entweder eine kleine Einstellung „feste Antwort-Header je Route“ in sedat oder bewusst hinnehmen. Empfehlung: in sedat ergänzen, weil es ohnehin der öffentliche Eingang ist.
+
+### Konfiguration (seda 0.2.4, Schema 2)
 
 ```toml
-schema_version = 3
+# /etc/seda/seiten.toml  (zweite Datei /etc/seda/medien.toml analog, Port 9082, 14 GiB)
+schema_version = 2
 
 [sites.seiten]
 listen = "127.0.0.1:9081"
 
 [[sites.seiten.roots]]
 path = "/"
-root = "/srv/ppcshop/seiten/current"
-manifest = "manifest.json"
-manifest_sig = "manifest.sig"
-require_signed_manifest = true
-
-[sites.seiten.headers]
-"Content-Security-Policy" = "default-src 'self'; img-src 'self' https://medien.<shop>; connect-src 'self' https://konto.<shop>; form-action https://konto.<shop> https://kontakt.<shop>; frame-ancestors 'none'"
-"Strict-Transport-Security" = "max-age=63072000; includeSubDomains; preload"
-"X-Content-Type-Options" = "nosniff"
-"Referrer-Policy" = "strict-origin-when-cross-origin"
-
-[[sites.seiten.cache]]
-pattern = "/assets/**"
-cache_control = "public, max-age=31536000, immutable"
-
-[[sites.seiten.cache]]
-pattern = "/**"
-cache_control = "public, max-age=60, must-revalidate"
+root = "/srv/ppcshop/seiten/current"   # von ppc-pubd geprüft und umgeschaltet
 
 [limits]
-max_content_bytes = 536870912   # 512 MiB
-max_file_bytes = 16777216       # 16 MiB
+max_content_bytes = 536870912          # 512 MiB
 
-[publisher]
-keys = ["/etc/seda/keys/sitegen.ed25519.pub", "/etc/seda/keys/sitegen.mldsa65.pub"]
+[metrics]
+enabled = true
+listen = "127.0.0.1:9181"
 ```
+
+Die genauen Schlüsselnamen werden in Woche 7 gegen `docs/CONFIG.md` von seda abgeglichen.
 
 ## JavaScript
 

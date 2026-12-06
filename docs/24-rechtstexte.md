@@ -51,6 +51,9 @@ Entwürfe entstehen im nächsten Schritt (V-12) und werden vor Start 1 von einer
 | R-37 | Vorabinformation zur Lastschrift | Abrechnung |
 | R-38 | Hinweis Rücktrittsausnahme bei individuell konfigurierten Servern | Produkt, Kasse (O-19) |
 | R-39 | Rechnungsvermerke (ig Lieferung, Reverse Charge, OSS) | Belegvorlagen |
+| R-40 | Store-Texte und Datenschutzangaben der App (App Privacy, Data safety) | App Store, Google Play |
+| R-41 | Vereinbarung „Erstattung auf mein Bankkonto“ (§ 14 Abs 1 FAGG) | Widerruf, Rückgabe (O-49) |
+| R-42 | Einwilligung zu Push-Benachrichtigungen | Kunden-App |
 
 ## Vorgehen
 

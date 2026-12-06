@@ -33,7 +33,7 @@ Ziel: **Jede Funktion, jede API und jedes MCP-Werkzeug wird automatisch geprüft
 | Umgebung | Zweck | Besonderheiten |
 |---|---|---|
 | lokal | Entwicklung | Container für PostgreSQL, Redis, Mailpit; Zahlungsanbieter als Stub |
-| Staging | alle automatischen Tests, KI-Prüfung | eigene VMs, Daten anonymisiert; Stripe-**Testmodus**, EBICS-Testzugang bzw. EBICS-Simulator; Testuhr aktiv |
+| Staging | alle automatischen Tests, KI-Prüfung | eigene VMs, Daten anonymisiert; Stripe-**Testmodus**, mPAY24-Testsystem, EBICS-Testzugang bzw. EBICS-Simulator; Testuhr aktiv |
 | Produktion | Betrieb | nur lesende Prüfungen (Erreichbarkeit, Zertifikat, Siegel vorhanden); **keine** Testkäufe |
 
 ## Testdoppel für externe Partner

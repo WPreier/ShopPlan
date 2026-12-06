@@ -29,7 +29,7 @@ Siegel, Manifeste, Releases und BuErf-Pakete signiert `ppc-signer` mit eigenen S
 | Siegel, Manifeste, Releases, BuErf-Pakete | – | Ed25519 **und** ML-DSA-65, beide Pflicht |
 | Sicherungen | Sache des Rechenzentrums; Datenbanksicherungen zusätzlich mit AES-256-GCM, Schlüssel gekapselt mit ML-KEM-768 + X25519 | – |
 
-**VPN:** Für den Shop ist kein VPN nötig, weil jede Verbindung selbst post-quanten-sicher verschlüsselt ist. WireGuard wird nicht verwendet (nur X25519). Braucht PPC für den eigenen Zugang doch einen Tunnel, dann **OpenVPN mit OpenSSL 3.5 und `tls-groups X25519MLKEM768`**. Laut OpenVPN funktioniert das mit der Windows-GUI, mit OpenVPN Connect ab iOS 3.7.4 und Android 3.7.2 und mit OpenVPN 2 unter Linux. Ob der Community-Server das gleich aushandelt, wird in Woche 1 mit einem echten Handshake geprüft (O-42).
+**Kein VPN:** Der Shop verwendet kein VPN. Jede Verbindung ist selbst mit TLS 1.3 und X25519MLKEM768 post-quanten-sicher verschlüsselt.
 
 **Warum hybrid:** ML-KEM und ML-DSA sind standardisiert (FIPS 203, 204). Hybride Verfahren bleiben sicher, solange eines der beiden hält. Verbindungen mit Kundendaten sollen auch später nicht entschlüsselbar sein. Siegel müssen mindestens sieben Jahre prüfbar bleiben.
 

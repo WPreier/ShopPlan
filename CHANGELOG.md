@@ -1,5 +1,14 @@
 # Änderungen
 
+## 0.5.2 – 2026-12-06
+
+- Wer: Claude (Opus 5.5), beauftragt von Wolfgang Preier (Vorgaben vom 6.12.2026, 01:37 Uhr).
+- **VPN:** jede Art von VPN aus dem Plan entfernt (auch OpenVPN, O-42 entfällt).
+- **Kunden-App:** neues Kapitel [25](docs/25-kunden-app.md), native App für iPhone und Android (Empfehlung SwiftUI und Jetpack Compose mit Rust-Kern, O-50), Bewertung Windows/Mac (Empfehlung installierbare Web-App, O-51), Wochen 17 bis 20, Start 3, Szenarien APP-01 bis APP-09, Vorlaufpunkt V-17.
+- **seda:** bleibt unverändert im Stand 0.2.4; Liste S-01 bis S-23 entfällt; Tabelle, was fehlt und wie der Shop damit umgeht; offener Punkt O-47 (HSTS).
+- **Zahlung:** Stripe, mPAY24, SEPA-Lastschrift direkt, Direktüberweisung direkt; Gutschriften und Erstattungen nur aufs Bankkonto, kein Kundenguthaben; Zustimmung nach § 14 Abs 1 FAGG bei Kartenzahlung (O-49); Szenarien ZAH-12, ZAH-13, RUE-03/06/07 angepasst.
+- Review 0.0.4 mit Vergleich der europäischen Shopsysteme (Abschnitt 11).
+
 ## 0.5.1 – 2026-12-06
 
 - Wer: Claude (Opus 5.5), beauftragt von Wolfgang Preier (6.12.2026).

@@ -15,11 +15,11 @@
 | O-13 | Handelt Windows-TLS (.NET 10) X25519MLKEM768 aus? | Test Woche 1 | – |
 | O-14 | EBICS bei der Sparkasse: Auftragsarten, Kosten je Lastschrift | Sparkasse | V-04 |
 | O-15 | Paketdienst und Schnittstelle | intern | V-06 |
-| O-18 | Arbeitsspeicher der Edge-VM nach Messung der echten Mediengröße; ab wann seda 0.4 nötig ist | Messung Woche 7 | – |
+| O-18 | Arbeitsspeicher der Edge-VM nach Messung der echten Mediengröße (seda bleibt ohne Laden bei Bedarf) | Messung Woche 7 | – |
 | O-19 | Ausnahme vom Rücktritt für individuell konfigurierte Server und Pakete? | WKO | V-05 |
 | O-20 | „200 km“: Luftlinie oder Straßenkilometer | intern | – |
 | O-21 | Qualifizierter Zeitstempel (eIDAS) für Tagessiegel zusätzlich zur Veröffentlichung? | intern | – |
-| O-22 | Angebote mPAY24 und hobex | Anbieter | V-03 |
+| O-22 | Angebot und Vertrag mPAY24 (eps, Karten, Wero, Gebühren, Testsystem) | mPAY24 | V-02 |
 | O-23 | ARGE Elektroaltgeräte Versandhandel | WKO | V-05 |
 | O-24 | Schnittstelle zum Ticketsystem (API, Anmeldung, Felder) | intern | – |
 | O-25 | BMD: Import auslösbar? Rückmeldung maschinell? Brücke auf dem BMD-Server? | BMD, Steuerberatung | V-01 |
@@ -39,10 +39,16 @@
 | O-39 | OSS: Registrierung, Meldeweg, Quelle der Steuersätze | Steuerberatung | V-11 |
 | O-40 | Übernahme bestehender Kunden, Nummernkreise, offene Posten, laufende Verträge | Steuerberatung, intern | V-11 |
 | O-41 | Code-Signing der Admin-App ohne eigene PKI (öffentliches Zertifikat, Trusted Signing) | intern | V-16 |
-| O-42 | OpenVPN Community mit OpenSSL 3.5: hybrider Schlüsselaustausch im echten Handshake? Nur falls ein Tunnel gebraucht wird | Test Woche 1 | – |
+| O-42 | entfällt (kein VPN, Vorgabe 6.12.2026) | – | – |
 | O-43 | CRA: Hersteller trotz Open Source, Pflichten für die eigene Software | intern, WKO | – |
 | O-44 | Open-Source-Lizenz (z. B. AGPL-3.0 oder Apache-2.0) | Wolfgang Preier | Woche 1 |
 | O-45 | Leasing an Firmen: Gewerberecht und Bankwesengesetz (Finanzierungsleasing) prüfen; Leasing an Privat ausgeschlossen | WKO | V-05 |
 | O-46 | Impressum auf ppc.at: Link auf die abgeschaltete OS-Plattform entfernen, Angaben an den Shop anpassen | intern | sofort |
+| O-47 | HSTS und Sicherheits-Header für `www` und `medien`: kleine Einstellung in sedat oder bewusst hinnehmen ([03](03-webseiten-seda.md)) | Wolfgang Preier | Woche 7 |
+| O-48 | Aufteilung der Zahlarten auf Stripe und mPAY24 (Vorschlag: Karten/Wallets Stripe, eps mPAY24) | Wolfgang Preier | Woche 12 |
+| O-49 | Erstattung nur aufs Bankkonto: Formulierung der ausdrücklichen Vereinbarung nach § 14 Abs 1 FAGG prüfen lassen | Rechtsprüfung | V-09 |
+| O-50 | Technik der Kunden-App (Empfehlung: SwiftUI und Jetpack Compose mit Rust-Kern) | Wolfgang Preier | Woche 16 |
+| O-51 | Windows und Mac: nur Webseite, installierbare Web-App oder eigene App (Empfehlung: installierbare Web-App) | Wolfgang Preier | Woche 14 |
+| O-52 | Apple-Regeln für Software-Abos und Hosting in der App (In-App-Kauf nötig oder nicht) | Apple, Rechtsprüfung | V-17 |
 
 Entfallen gegenüber 0.4.1: O-10 (Hosting bei Malama, das Rechenzentrum stellt PPC selbst), O-11, O-16, O-17 (Barcode-Erkennung, jetzt eingebundene Bibliothek).
