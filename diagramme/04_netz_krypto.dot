@@ -9,7 +9,7 @@ digraph G {
   sig [label="Signier-VM\nppc-signer", color="#C2410C"];
   db  [label="Daten-VM\nPostgreSQL · Redis", color="#4F46E5"];
   worm[label="WORM-Speicher · öffentliche Siegel", color="#2563EB"];
-  kmb [label="KMB · Prüfer · Öffentlichkeit", shape=ellipse];
+  kmb [label="Steuerberatung · Prüfer · Öffentlichkeit", shape=ellipse];
   bro -> edge_vm [label=" TLS 1.3 X25519MLKEM768\nLet's-Encrypt-Zertifikat\nWebAuthn (Passkey)", color="#DC2626"];
   edge_vm -> app [label=" TLS 1.3 X25519MLKEM768\n+ HMAC-signierte Anfragen\n(private Geheimnisse)", color="#0F766E"];
   app -> db [label=" TLS 1.3 X25519MLKEM768\nscram-sha-256", color="#4F46E5"];

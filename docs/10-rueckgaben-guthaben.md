@@ -66,4 +66,4 @@ Das Guthaben ist eine Verbindlichkeit gegenüber dem Kunden. Es ändert sich nur
 
 ## Buchung
 
-Gutschriften haben eigene, fortlaufende Nummern. Wie der 10-%-Zuschlag verbucht wird, legt KMB fest (O-07).
+Gutschriften haben eigene, fortlaufende Nummern. Wie der 10-%-Zuschlag verbucht wird, legt die Steuerberatung fest (O-07).

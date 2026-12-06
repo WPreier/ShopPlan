@@ -42,7 +42,7 @@ Jedes Konto kann **lebenslang, mindestens 7 Jahre rückwirkend**, alles nachvoll
 | Belege | Rechnungen, E-Rechnungen, Gutschriften, Lieferscheine, Übergabenachweise, Mahnungen, Löschprotokolle als Download |
 | Verträge | Abos, Miete, Leasing, Colocation mit Laufzeit, Kündigungsfrist, Rechnungen; Kündigen mit einem Klick |
 | Geräte | jedes gekaufte, gemietete oder geleaste Gerät mit **Seriennummer**, Kaufdatum, Lieferant (intern), **Gewährleistungsende**, Herstellergarantie, **Update-Zeitraum**, zugehörige Tickets und Reklamationen; Erinnerung vor Gewährleistungsende |
-| Tickets | Liste der Tickets aus KMBHelp mit Status und Link |
+| Tickets | Liste der Tickets aus dem Ticketsystem mit Status und Link |
 | Zahlungen | offene Posten, Guthaben mit Bewegungen, Mandate |
 | Alarme und Newsletter | aktive Alarme und Anmeldungen, jederzeit sperren oder löschen ohne Rückfrage ([21](21-marketing.md)) |
 | Datenschutz | Auskunft als Download, Löschantrag |

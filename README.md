@@ -2,7 +2,7 @@
 
 Planung, Spezifikation und Dokumentation von **PPCShop**, dem selbst gebauten Webshop von PPC (Pilgersdorf) für IT-Komplettsysteme, Peripherie, Hosting und eigene Software-Abos.
 
-**Aktuelle Fassung: 0.5.0 vom 5. Dezember 2026** (Entwurf zur gemeinsamen Durchsicht)
+**Aktuelle Fassung: 0.5.1 vom 6. Dezember 2026** (zur gemeinsamen Durchsicht)
 
 ## Kurz gesagt
 
@@ -13,7 +13,7 @@ Planung, Spezifikation und Dokumentation von **PPCShop**, dem selbst gebauten We
 - **Sicherheit:** **keine eigene PKI**: Let's-Encrypt-Zertifikate, Passkeys bei Personen, private Geheimnisse zwischen Diensten. Kein VPN nötig.
 - **Zahlung:** EPC-QR-Überweisung mit Rabatt, **SEPA-Lastschrift und Erstattungen über EBICS** (Sparkasse), **Stripe** für Karten, Wallets und eps; Rabatte je Zahlart, Mahnwesen und Kundensperre.
 - **Verträge:** Software-Abos, Hosting als Miete, Leasing, Colocation und Managed Service, selbst abgerechnet; EU-OSS.
-- **Belege:** PDF/A mit Typst-Vorlagen, **E-Rechnung** (ebInterface, Peppol) ab Start; monatliches **BuErf-Paket** an KMB (BMD NTCS).
+- **Belege:** PDF/A mit Typst-Vorlagen, **E-Rechnung** (ebInterface, Peppol) ab Start; monatliches **BuErf-Paket** an die Steuerberatung (BMD NTCS).
 - **Werkzeuge:** **Admin-App** (WPF, .NET 10, nur über Admin-API und Admin-MCP, jede Änderung per Passkey bestätigt), **Zustell-PWA** (nur online, Übergabe per QR-Code), **öffentlicher MCP** (anonym), **Testclient** und **KI-Prüfprompt**.
 - **Offen:** der ganze Shop samt Doku wird Open Source; verkauft wird die Dienstleistung.
 - **Sprachen:** Rust, Go (bestehend), C#, JavaScript im Browser, Shell/PowerShell für den Betrieb. Kein Python, kein PHP.
@@ -26,7 +26,7 @@ Planung, Spezifikation und Dokumentation von **PPCShop**, dem selbst gebauten We
 |---|---|
 | [`docs/`](docs/00-uebersicht.md) | Architektur und Umsetzungsplan in 25 Kapiteln, Einstieg: [00 Übersicht](docs/00-uebersicht.md) |
 | [`recht/`](recht/README.md) | Rechtsregister mit allen Pflichten, Quellenliste, Download-Skripte für die Originaltexte (EUR-Lex, RIS) |
-| [`bmd/`](bmd/buerf-spezifikation.md) | BuErf-Spezifikation für KMB und Entwurf der [BuErf-Brücke](bmd/bruecke/README.md) |
+| [`bmd/`](bmd/buerf-spezifikation.md) | BuErf-Spezifikation für die Steuerberatung und Entwurf der [BuErf-Brücke](bmd/bruecke/README.md) |
 | [`tests/`](tests/README.md) | Testkonzept, [Szenarienkatalog](tests/szenarien.md), [Testclient und Test-MCP](tests/testclient.md), [KI-Prüfprompt](tests/ki-pruefprompt.md) |
 | [`diagramme/`](diagramme/) | alle Diagramme als PNG mit Graphviz-Quellen (`.dot`) |
 | [`archiv/`](archiv/) | frühere Fassungen zur Nachvollziehbarkeit |
@@ -35,7 +35,7 @@ Planung, Spezifikation und Dokumentation von **PPCShop**, dem selbst gebauten We
 
 1. [00 Übersicht](docs/00-uebersicht.md): was sich geändert hat, Kapitelverzeichnis
 2. [17 Umsetzungsplan](docs/17-umsetzungsplan.md): Modulwochen, drei Startstufen und Vorlaufpunkte bei Partnern
-3. [18 Offene Punkte](docs/18-offene-punkte.md): was mit KMB, WKO, Bank und Anbietern zu klären ist
+3. [18 Offene Punkte](docs/18-offene-punkte.md): was mit der Steuerberatung, WKO, Bank und Anbietern zu klären ist
 4. [24 Rechtstexte](docs/24-rechtstexte.md) und [Rechtsregister](recht/README.md): Pflichten, Fristen und die zu schreibenden Texte
 5. [Review](review/shopplan-review.md): Prüfung der Fassung 0.4.1 und die daraus getroffenen Entscheidungen
 
@@ -56,7 +56,7 @@ Die Texte landen in `recht/texte/`. Hash und Abrufdatum stehen in `MANIFEST.tsv`
 | [seda](https://github.com/WPreier/seda) | statisches Backend; Version 0.3 nötig (Liste in [03](docs/03-webseiten-seda.md)) |
 | [M-Con](https://github.com/WPreier/M-Con) | Mail-Versand mit Anhängen, unverändert |
 | [tannbru](https://github.com/WPreier/tannbru) | Kontaktformular mit ALTCHA |
-| [KMBHelp](https://github.com/WPreier/KMBHelp) | Tickets; im Shop nur Verknüpfung und Stub-Schnittstelle |
+| Ticketsystem | Tickets; im Shop nur Verknüpfung und Stub-Schnittstelle |
 
 ## Hinweis
 

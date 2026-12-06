@@ -12,5 +12,5 @@ digraph G {
   s2 [label="Start 2\nPrivatkunden online", shape=octagon, fillcolor="#EEF2FF", color="#4F46E5", penwidth=2];
   w14 [label="W14\nMarketing", color="#D97706"]; w15 [label="W15\nPakete, Marktpreise", color="#D97706"]; w16 [label="W16\nPaket, MCP,\nGesamtprüfung", color="#D97706"];
   w0 -> w1 -> w2 -> w3 -> w4 -> w5 -> w6 -> s0 -> w7 -> w8 -> w9 -> w10 -> s1 -> w11 -> w12 -> w13 -> s2 -> w14 -> w15 -> w16;
-  v [label="parallel: Vorlaufpunkte V-01 bis V-16\n(KMB, Sparkasse/EBICS, Stripe, WKO, OeNB, E-Rechnung, Rechtstexte …)", shape=note, fillcolor="#FFFBEB", color="#D97706"];
+  v [label="parallel: Vorlaufpunkte V-01 bis V-16\n(Steuerberatung, Sparkasse/EBICS, Stripe, WKO, OeNB, E-Rechnung, Rechtstexte …)", shape=note, fillcolor="#FFFBEB", color="#D97706"];
 }

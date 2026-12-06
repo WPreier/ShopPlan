@@ -100,7 +100,7 @@ Eigener Prozess unter `mcp.<shop>`, Streamable HTTP, **ohne Anmeldung**. Jede An
 | `liefergebiet_pruefen` | PLZ: Zustellung, Paket oder nur Abholung |
 | `lieferprognose` | voraussichtlicher Liefertermin für Produkt und Menge |
 | `warenkorb_vorbereiten` | legt einen Warenkorb an und liefert einen Link `konto.<shop>/warenkorb/{token}` (gültig 7 Tage). **Gekauft wird nur im Shop** mit allen Pflichtinformationen und dem Bestellbutton. |
-| `ticket_uebergeben` | **Stub** für die Übergabe an KMBHelp; antwortet vorerst mit dem Kontaktweg ([11](11-support-nachverfolgung.md)) |
+| `ticket_uebergeben` | **Stub** für die Übergabe an das Ticketsystem; antwortet vorerst mit dem Kontaktweg ([11](11-support-nachverfolgung.md)) |
 
 Regeln:
 1. Keine Personendaten, keine Bestellungen, kein Bestellstatus über den öffentlichen MCP.

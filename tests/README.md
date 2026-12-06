@@ -47,7 +47,7 @@ Ziel: **Jede Funktion, jede API und jedes MCP-Werkzeug wird automatisch geprüft
 | FinanzOnline / VIES | Stub mit gültigen, ungültigen und nicht erreichbaren UIDs |
 | Paketdienst | Stub für Etikett und Sendungsverfolgung |
 | Mailserver | Mailpit: fängt alle Mails ab, API zum Auslesen |
-| KMB / BMD | BuErf-Brücke im Prüfmodus; zusätzlich ein echter Testimport bei KMB vor Start 1 |
+| Steuerberatung / BMD | BuErf-Brücke im Prüfmodus; zusätzlich ein echter Testimport bei der Steuerberatung vor Start 1 |
 
 ## Testuhr
 

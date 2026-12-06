@@ -27,7 +27,7 @@ Begründung siehe Fassung 0.4 (Archiv). Kurz: Open Source ohne Grenzen, ausgerei
 | `vertrag` | **Abo-, Miet-, Leasing- und Colocation-Verträge**, Positionen, Laufzeiten, Abrechnungsplan, Nutzungswerte, Leistungssperren ([19](19-abos-hosting.md)) | ppc_core |
 | `anlage` | **Mietgeräte und Leasinggeräte im Eigentum von PPC** (Seriennummer, Zugang, Standort, Vertrag) | ppc_core |
 | `steuer` | **Steuersätze je Land mit Gültigkeit**, Leistungsort-Regeln, OSS-Schwellenwert | ppc_core |
-| `ticket` | Verknüpfung Kunde, Bestellung, Gerät ↔ Ticket in KMBHelp | ppc_core |
+| `ticket` | Verknüpfung Kunde, Bestellung, Gerät ↔ Ticket im Ticketsystem | ppc_core |
 | `beleg` | Dokumente mit Hash und Archivschlüssel, Nummernkreise, **Vorlagen-Versionen** | ppc_core |
 | `postausgang` | **Ereignisanträge an das Journal** (Outbox) | ppc_core (INSERT), ppc_ledger (Quittung) |
 | `journal` | Ereignisse, Siegel, Exporte, Admin-Aktionen | **nur ppc_ledger** (INSERT) |

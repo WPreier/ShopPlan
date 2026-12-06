@@ -1,17 +1,17 @@
 # 11 Support, Mails und Nachverfolgung
 
-## Tickets über KMBHelp
+## Tickets über das Ticketsystem
 
-Tickets werden in **KMBHelp** bearbeitet. Der Shop führt keine eigene Ticketverwaltung. Er kennt nur die Verknüpfung zwischen Ticket und Kunde, Bestellung, Vertrag oder Gerät (Schema `ticket`).
+Tickets werden im **externen Ticketsystem** bearbeitet. Der Shop führt keine eigene Ticketverwaltung. Er kennt nur die Verknüpfung zwischen Ticket und Kunde, Bestellung, Vertrag oder Gerät (Schema `ticket`).
 
 | Eingang | Weg |
 |---|---|
-| Kontaktformular | tannbru → M-Con → Postfach, das KMBHelp verarbeitet |
-| Kundenkonto | „Frage zu dieser Bestellung / diesem Gerät“: ppc-core übergibt an KMBHelp mit Kundennummer, Bestellung, Seriennummer |
-| Mail, Telefon | direkt in KMBHelp |
+| Kontaktformular | tannbru → M-Con → Postfach, das Ticketsystem verarbeitet |
+| Kundenkonto | „Frage zu dieser Bestellung / diesem Gerät“: ppc-core übergibt an das Ticketsystem mit Kundennummer, Bestellung, Seriennummer |
+| Mail, Telefon | direkt im Ticketsystem |
 | MCP | Werkzeug `ticket_uebergeben` (Stub, siehe unten) |
 
-### Schnittstelle zu KMBHelp (Stub, offen)
+### Schnittstelle zum Ticketsystem (Stub, offen)
 
 Die Schnittstelle ist bewusst offen gelassen (O-24). Der Shop bringt einen Adapter mit festem Vertrag mit, der vorerst nur protokolliert und eine Mail an das Support-Postfach schickt:
 
@@ -21,9 +21,9 @@ Die Schnittstelle ist bewusst offen gelassen (O-24). Der Shop bringt einen Adapt
 | `ticket_status` | Ticket-ID | Status, letzte Änderung |
 | `tickets_des_kunden` | Kundennummer | Liste mit ID, Betreff, Status, Link |
 
-Im öffentlichen MCP gibt es `ticket_uebergeben` als Stub: ohne Anmeldung keine Personendaten; das Werkzeug antwortet mit dem Kontaktweg und einem Link zum Kontaktformular. Sobald KMBHelp eine API hat, wird nur der Adapter getauscht.
+Im öffentlichen MCP gibt es `ticket_uebergeben` als Stub: ohne Anmeldung keine Personendaten; das Werkzeug antwortet mit dem Kontaktweg und einem Link zum Kontaktformular. Sobald Ticketsystem eine API hat, wird nur der Adapter getauscht.
 
-**Rechtliches:** Rücktrittserklärungen und Gewährleistungsfälle, die über KMBHelp eingehen, müssen im Shop erfasst werden (Fristen, Journal). Das geschieht zum Start manuell in der Admin-App, später über die Schnittstelle.
+**Rechtliches:** Rücktrittserklärungen und Gewährleistungsfälle, die über das Ticketsystem eingehen, müssen im Shop erfasst werden (Fristen, Journal). Das geschieht zum Start manuell in der Admin-App, später über die Schnittstelle.
 
 ## KI-Assistent im Support (optional, später)
 
@@ -66,4 +66,4 @@ Das Konto zeigt je Bestellung und je Vertrag eine Zeitleiste aus den Journal-Ere
 | eigene Ereignisse | sofort |
 | Lieferant | mit Feed bzw. DESADV |
 | Paketdienst | alle 2 Stunden bzw. Webhook |
-| KMBHelp | über die Schnittstelle, sobald vorhanden |
+| Ticketsystem | über die Schnittstelle, sobald vorhanden |

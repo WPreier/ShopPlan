@@ -16,7 +16,7 @@ Das vollständige Testkonzept liegt im Ordner [`tests/`](../tests/):
 1. **Jede Funktion:** Einheiten- und Eigenschaftstests in jedem Crate, Fuzzing für jeden Parser von Fremddaten (HTTP in seda und sedat-kern, Feeds, Crawler-Seiten, EDIFACT, camt, BuErf, Manifeste, ebInterface).
 2. **Jede API:** Vertragstests gegen die OpenAPI-Beschreibung für ppc-edge, ppc-payhook, Admin-API und Zustell-API.
 3. **Jedes MCP-Werkzeug:** dieselben Vertragstests über das MCP-Protokoll, für ppc-mcp und Admin-MCP.
-4. **Jeder Ablauf:** Ende-zu-Ende-Szenarien über `ppc-testclient` gegen Staging. Stripe im Testmodus, Mails in Mailpit; Bank (EBICS), Feeds, Crawler-Quellen, Paketdienst, FinanzOnline und KMBHelp als Stubs. Die Testuhr deckt alle Fristen ab (Rücktritt, Mahnstufen, Vertragslaufzeiten, Opt-in-Ablauf, OSS-Quartale).
+4. **Jeder Ablauf:** Ende-zu-Ende-Szenarien über `ppc-testclient` gegen Staging. Stripe im Testmodus, Mails in Mailpit; Bank (EBICS), Feeds, Crawler-Quellen, Paketdienst, FinanzOnline und Ticketsystem als Stubs. Die Testuhr deckt alle Fristen ab (Rücktritt, Mahnstufen, Vertragslaufzeiten, Opt-in-Ablauf, OSS-Quartale).
 5. **Wie ein Mensch:** Playwright im Browser für Shop, Konto, Signierseite und Zustell-PWA (mit virtuellem WebAuthn-Authenticator für Passkeys), FlaUI für die Admin-App, axe-core für Barrierefreiheit.
 6. **Wie ein Prüfer:** Ein KI-Agent arbeitet mit `ppc-test-mcp` und einem Browser den Katalog ab und prüft die Rechtsangaben.
 7. **Integrität:** Nach jedem Testlauf prüft `ppc-verify` Journal und Postausgang.

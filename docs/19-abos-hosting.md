@@ -68,5 +68,5 @@ Ereignisse: VERTRAG_BEGONNEN, VERTRAG_GEAENDERT, VERTRAG_VERLAENGERT, VERTRAG_GE
 | Auftragsverarbeitung | Bei Miete und Managed Service verarbeitet PPC Daten des Kunden: AV-Vertrag nach Art 28 DSGVO wird mit dem Vertrag geschlossen. Bei reiner Colocation ohne Zugriff in der Regel nicht nötig (Prüfung V-09). |
 | Rechenzentrum | eigener Proxmox-Cluster von PPC |
 | Geräteakte | Mietgeräte, Leasinggeräte und Colocation-Geräte erscheinen in der Kundenakte ([20](20-kundenkonto.md)) |
-| Buchhaltung | Mietgeräte sind Anlagevermögen von PPC; Leasing laut KMB (O-38) |
+| Buchhaltung | Mietgeräte sind Anlagevermögen von PPC; Leasing laut Steuerberatung (O-38) |
 | Eigene Software | CRA-Pflichten, Update-Zusage je Produkt ([14](14-sicherheit-pqc.md)) |

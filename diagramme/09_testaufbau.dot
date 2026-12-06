@@ -13,7 +13,7 @@ digraph G {
     pw [label="Playwright · FlaUI · axe-core\nShop, Zustell-PWA, Admin-App", color="#0F766E"];
     ld [label="Last: goose\nseda-Budget, Kasse", color="#0F766E"];
     shop [label="PPCShop Staging\nTestuhr aktiv", color="#0F766E"];
-    dbl [label="Testdoppel\nStripe-Testmodus · EBICS-Simulator · Mailpit · camt-Generator\nFeed-Simulator · UID-Stub · Paket-Stub · KMBHelp-Stub · Brücke Prüfmodus", color="#4F46E5"];
+    dbl [label="Testdoppel\nStripe-Testmodus · EBICS-Simulator · Mailpit · camt-Generator\nFeed-Simulator · UID-Stub · Paket-Stub · Ticketsystem-Stub · Brücke Prüfmodus", color="#4F46E5"];
     ver [label="ppc-verify\nnach jedem Lauf", color="#0F766E"];
   }
   subgraph cluster_ki { label="KI-Prüfung (wöchentlich, vor Starts)"; style="rounded,filled"; fillcolor="#FFFBEB"; color="#D97706"; fontsize=13;

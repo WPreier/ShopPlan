@@ -2,9 +2,9 @@
 
 ## Aufgabenteilung
 
-PPC führt die Grundaufzeichnungen (Journal) und erstellt alle Ausgangsbelege. KMB Steuerberatung übernimmt in BMD NTCS Buchhaltung, Umsatzsteuervoranmeldung, Zusammenfassende Meldung, **OSS-Erklärung** und Abschluss. Kontoauszüge gehen als camt.053 von der Bank an KMB; PPC liest sie zusätzlich über EBICS.
+PPC führt die Grundaufzeichnungen (Journal) und erstellt alle Ausgangsbelege. Steuerberatung übernimmt in BMD NTCS Buchhaltung, Umsatzsteuervoranmeldung, Zusammenfassende Meldung, **OSS-Erklärung** und Abschluss. Kontoauszüge gehen als camt.053 von der Bank an die Steuerberatung; PPC liest sie zusätzlich über EBICS.
 
-![Übergabe an KMB](../diagramme/08_bmd_uebergabe.png)
+![Übergabe an die Steuerberatung](../diagramme/08_bmd_uebergabe.png)
 
 ## Belege
 
@@ -67,8 +67,8 @@ Die optionale **BuErf-Brücke** bleibt ein eigenes Projekt ([bmd/bruecke](../bmd
 | Guthabenbewegungen | ST |
 | Eingangsrechnungen, Spesen, Entsorgung | ER |
 | Stripe: Zahlungen, Gebühren, Auszahlungen (Verrechnungskonto) | ST/ER |
-| SEPA-Lastschriften und Rücklastschriften | aus camt.053 der Bank (KMB) |
-| Mietgeräte: Zugang, Abgang (Anlagevermögen) | Liste für KMB, O-38 |
+| SEPA-Lastschriften und Rücklastschriften | aus camt.053 der Bank (Steuerberatung) |
+| Mietgeräte: Zugang, Abgang (Anlagevermögen) | Liste für die Steuerberatung, O-38 |
 
 ## Umsatzsteuer und EU-OSS
 
@@ -79,7 +79,7 @@ Die optionale **BuErf-Brücke** bleibt ein eigenes Projekt ([bmd/bruecke](../bmd
 | Schwellenwert | laufende Summe in `sicht`; Warnung bei 80 %, OSS_SCHWELLE_ERREICHT bei Überschreiten; ab dann automatisch Steuer des Wohnsitzlandes |
 | Wohnsitznachweis | zwei sich nicht widersprechende Nachweise (Rechnungsadresse, Bankland des Mandats bzw. Kartenland, IP-Land) gespeichert |
 | Steuersätze | Tabelle je Land und Steuersatzart mit Gültigkeit; Pflege in der Admin-App; Quelle: EU-Datenbank TEDB (O-39) |
-| Meldedaten | Quartalsweise Aufstellung je Land und Satz für KMB; OSS_MELDEDATEN_ERSTELLT |
+| Meldedaten | Quartalsweise Aufstellung je Land und Satz für die Steuerberatung; OSS_MELDEDATEN_ERSTELLT |
 | Zukunft | OSS wird erweitert (ViDA); die Regeltabelle erlaubt neue Fälle ohne Codeänderung |
 
 ## Zusammenfassende Meldung
@@ -93,17 +93,17 @@ Für jede steuerfreie ig Lieferung und jede Reverse-Charge-Leistung an EU-Firmen
 | Bestand | aus dem Journal je Einheit (Seriennummer, Lagerort, Einstandskosten) |
 | Lagerorte | Pilgersdorf, unterwegs (Tour), beim Lieferanten (RMA), beim Kunden (Mietgerät) |
 | Stichtagsinventur | zum Bilanzstichtag Zählliste aus der Admin-App, Scan der Seriennummern; Abweichungen als KORREKTUR mit Begründung; INVENTUR (§§ 191 f. UGB) |
-| Bewertung | Einstandskosten je Einheit; Abwertung für Rückläufer und veraltete Ware nach Regel mit KMB (O-38) |
-| Übergabe | Inventurliste mit Bewertung als PDF/A und CSV an KMB |
+| Bewertung | Einstandskosten je Einheit; Abwertung für Rückläufer und veraltete Ware nach Regel mit der Steuerberatung (O-38) |
+| Übergabe | Inventurliste mit Bewertung als PDF/A und CSV an die Steuerberatung |
 
-## Abstimmung mit KMB (vor dem ersten Export)
+## Abstimmung mit der Steuerberatung (vor dem ersten Export)
 
 | Punkt | Inhalt |
 |---|---|
 | Importmodell | Spaltennamen, Kodierung, Soll/Haben-Konvention, Textlänge |
 | Kontenplan | Erlöse 20 %, ig Lieferung, Reverse Charge, OSS je Land, Wareneinsatz, Miete, Leasing, Colocation, Zahlungsanbieter, Kundenguthaben, Kulanz, Entsorgung, Mahnspesen, Verzugszinsen |
 | Steuercodes | Inland, ig Lieferung, Reverse Charge, OSS, Vorsteuer |
-| Buchungssymbole | AR, GU, ER, ST oder die Kürzel von KMB |
+| Buchungssymbole | AR, GU, ER, ST oder die Kürzel von der Steuerberatung |
 | Personenkonten | Nummernkreise, Übernahme bestehender Kunden (O-40) |
 | Mandantenarchiv | angelegt |
 | Übergabeweg | Brücke, BMD Com oder SFTP |

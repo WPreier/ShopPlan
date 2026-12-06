@@ -2,13 +2,13 @@
 
 | Nr. | Thema | Klärung mit | Vorlauf |
 |---|---|---|---|
-| O-01 | BuErf-Importmodell, Kontenplan, Steuercodes, Übergabeweg | KMB | V-01 |
+| O-01 | BuErf-Importmodell, Kontenplan, Steuercodes, Übergabeweg | Steuerberatung | V-01 |
 | O-02 | Paketgewicht: je angefangenem kg oder exakt, inkl. Verpackung | intern | – |
 | O-03 | PPWR-Pflichten bei eigener Zustellung an EU-Firmen | WKO | V-05 |
 | O-04 | Lizenzierung der Versandverpackungen, Erleichterungen | WKO, Sammelsystem | V-05 |
-| O-05 | Papieroriginale nach dem Scan vernichten? | KMB | V-01 |
+| O-05 | Papieroriginale nach dem Scan vernichten? | Steuerberatung | V-01 |
 | O-06 | Ablauf der Entsorgung ohne Abholung | intern, WKO | – |
-| O-07 | Buchung und Umsatzsteuer des 10-%-Zuschlags bei Defekt-Gutschriften | KMB | V-01 |
+| O-07 | Buchung und Umsatzsteuer des 10-%-Zuschlags bei Defekt-Gutschriften | Steuerberatung | V-01 |
 | O-08 | Werkverkehr bei eigener Zustellung ins Ausland | WKO | V-05 |
 | O-09 | WORM-Speicher: Anbieter oder eigene Instanz im Cluster | intern | V-08 |
 | O-12 | Rust-Treiber: `sqlx` oder `tokio-postgres` | Woche 1 | – |
@@ -21,8 +21,8 @@
 | O-21 | Qualifizierter Zeitstempel (eIDAS) für Tagessiegel zusätzlich zur Veröffentlichung? | intern | – |
 | O-22 | Angebote mPAY24 und hobex | Anbieter | V-03 |
 | O-23 | ARGE Elektroaltgeräte Versandhandel | WKO | V-05 |
-| O-24 | Schnittstelle zu KMBHelp (API, Anmeldung, Felder) | intern | – |
-| O-25 | BMD: Import auslösbar? Rückmeldung maschinell? Brücke auf dem BMD-Server? | BMD, KMB | V-01 |
+| O-24 | Schnittstelle zum Ticketsystem (API, Anmeldung, Felder) | intern | – |
+| O-25 | BMD: Import auslösbar? Rückmeldung maschinell? Brücke auf dem BMD-Server? | BMD, Steuerberatung | V-01 |
 | O-26 | Eigenes Repository für die BuErf-Brücke | intern | – |
 | O-27 | ~~Umsatz „bis 100.000 €“ pro Tag oder pro Jahr?~~ **Geklärt 6.12.2026: pro Jahr.** Kleinstunternehmen-Ausnahme im BaFG greift für den Online-Shop (Dienstleistung); WCAG 2.2 AA bleibt freiwilliges Ziel | Wolfgang Preier | erledigt |
 | O-28 | GISA-Auszug ablegen; Wortlaut der Gewerbe prüfen (Handel, IT-Dienstleistung, Vermietung) | intern | – |
@@ -35,9 +35,9 @@
 | O-35 | Stundensatz und Verfahren der Datenlöschung; Löschnorm | intern | Woche 13 |
 | O-36 | PDF/A-Stufe (2b oder 3b), E-Rechnung eingebettet oder getrennt | Test Woche 3 | – |
 | O-37 | Peppol-Zugangspunkt (Anbieter, Kosten) | intern | V-14 |
-| O-38 | Mietgeräte und Leasing: Anlagenbuchhaltung, Leasingart (Operating/Finanzierung), Bewertung Inventur | KMB | V-11 |
-| O-39 | OSS: Registrierung, Meldeweg, Quelle der Steuersätze | KMB | V-11 |
-| O-40 | Übernahme bestehender Kunden, Nummernkreise, offene Posten, laufende Verträge | KMB, intern | V-11 |
+| O-38 | Mietgeräte und Leasing: Anlagenbuchhaltung, Leasingart (Operating/Finanzierung), Bewertung Inventur | Steuerberatung | V-11 |
+| O-39 | OSS: Registrierung, Meldeweg, Quelle der Steuersätze | Steuerberatung | V-11 |
+| O-40 | Übernahme bestehender Kunden, Nummernkreise, offene Posten, laufende Verträge | Steuerberatung, intern | V-11 |
 | O-41 | Code-Signing der Admin-App ohne eigene PKI (öffentliches Zertifikat, Trusted Signing) | intern | V-16 |
 | O-42 | OpenVPN Community mit OpenSSL 3.5: hybrider Schlüsselaustausch im echten Handshake? Nur falls ein Tunnel gebraucht wird | Test Woche 1 | – |
 | O-43 | CRA: Hersteller trotz Open Source, Pflichten für die eigene Software | intern, WKO | – |

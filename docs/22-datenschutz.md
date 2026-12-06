@@ -3,7 +3,7 @@
 ## Grundsätze
 
 1. Nur notwendige Daten; Personendaten getrennt vom Journal (Pseudonym `customer_ref`).
-2. Keine Weitergabe an Dritte außer zur Vertragserfüllung (Zahlung, Paketdienst) und an KMB.
+2. Keine Weitergabe an Dritte außer zur Vertragserfüllung (Zahlung, Paketdienst) und an die Steuerberatung.
 3. Keine Cookies außer der Sitzung, keine Statistikdienste Dritter, Schriften selbst gehostet.
 4. Die KI bekommt keine Personendaten.
 
@@ -14,12 +14,12 @@
 | Kundenkonto | Name, Firma, Adressen, Mail, Telefon, UID, Passkey-Schlüssel, Benutzer und Rollen | Vertrag, Kundenakte | Art 6 Abs 1 lit b | – |
 | Bestellung und Lieferung | Bestelldaten, Lieferadresse, Unterschrift, Foto bei Abstellung, Standort bei Übergabe | Vertrag, Nachweis | lit b, lit c (Aufbewahrung), lit f (Nachweis) | Paketdienst |
 | Zahlung | Zahlart, IBAN, Mandat, Zahlungsstatus | Vertrag | lit b | Stripe, Bank |
-| Buchhaltung | Belege, Buchungen | gesetzliche Pflicht | lit c | KMB |
+| Buchhaltung | Belege, Buchungen | gesetzliche Pflicht | lit c | Steuerberatung |
 | Mahnwesen, Sperre | offene Posten, Mahnungen | Forderung | lit b, lit f | ggf. Inkasso |
 | UID- und OSS-Nachweise | UID-Abfrage, Wohnsitznachweise | gesetzliche Pflicht | lit c | FinanzOnline |
 | Verträge, Hosting | Vertragsdaten; Daten des Kunden auf gehosteten Systemen | Vertrag; Auftragsverarbeitung | lit b; Art 28 | – |
 | Newsletter, Alarme | Mail, Einwilligungsnachweis, Wunschpreise | Werbung, Information | lit a | – |
-| Tickets | Anfrage, Bezug | Support | lit b, lit f | KMBHelp (eigenes System) |
+| Tickets | Anfrage, Bezug | Support | lit b, lit f | Ticketsystem (eigenes System) |
 | Server-Logs | IP (nach 24 h gekürzt), Zeit, Pfad, User-Agent | Sicherheit, Statistik | lit f | – |
 | Kontaktformular | Name, Mail, Nachricht | Anfrage | lit b, lit f | – |
 | Datenlöschung, Entsorgung | Seriennummer, Löschprotokoll | Nachweis | lit b, lit c | Entsorger |
@@ -49,7 +49,7 @@ Gelöscht wird automatisch durch einen täglichen Lauf; das Journal bleibt pseud
 | PPC als Verantwortlicher | Stripe | Datenschutzvereinbarung von Stripe |
 | | Mailversand, falls ein externer Anbieter genutzt wird | AV-Vertrag |
 | | Paketdienst | eigener Verantwortlicher, keine AV |
-| | KMB | Steuerberater, eigene Verantwortung (Berufsrecht) |
+| | Steuerberatung | Steuerberater, eigene Verantwortung (Berufsrecht) |
 
 ## Betroffenenrechte
 

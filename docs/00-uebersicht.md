@@ -1,6 +1,6 @@
 # 00 Übersicht
 
-Fassung 0.5.0 · Stand 5. Dezember 2026 · Entwurf zur Abstimmung · ersetzt 0.4.1
+Fassung 0.5.1 · Stand 6. Dezember 2026 · zur gemeinsamen Durchsicht · ersetzt 0.4.1
 
 ## Worum es geht
 
@@ -15,7 +15,7 @@ PPC baut den Shop **vollständig selbst** und veröffentlicht ihn **vollständig
 
 ## Der Aufbau in einem Absatz
 
-**sedat** liefert über **seda** die statischen Seiten aus. Alles Dynamische läuft über **eigene Dienste mit eigenem TLS-Eingang**: `ppc-edge` (Konto, Warenkorb, Kasse, Suche, Widerruf, Zustellung), `ppc-payhook` (Zahlungs-Webhooks) und `ppc-mcp` (MCP für KI-Assistenten). Jeder dieser Dienste nutzt einen lokal eingebundenen Klon der sedat-Bausteine (TLS mit X25519MLKEM768, Limits, Sperren). Dahinter arbeiten die **Kerndienste in Rust** mit **PostgreSQL** als einziger Quelle der Wahrheit und **Redis** als Cache. **ppc-ledger** schreibt als einziger Dienst ins **unveränderliche Journal**, ein getrennter **Signierdienst** siegelt es, die Siegel werden **öffentlich** gemacht. **M-Con** verschickt alle Mails. Bezahlt wird per **Überweisung mit EPC-QR**, **SEPA-Lastschrift über EBICS**, **Stripe** (Karte, Wallets, eps), Kundenguthaben oder auf Rechnung. Rechnungen entstehen als **PDF/A mit einer Vorlagen-Engine** und als **E-Rechnung (ebInterface)**. Monatlich geht ein **BuErf-Paket** an **KMB (BMD)**. Verwaltet wird über eine **Windows-App (WPF)**, die nur über API und MCP mit dem Kern spricht. Tickets laufen über **KMBHelp**.
+**sedat** liefert über **seda** die statischen Seiten aus. Alles Dynamische läuft über **eigene Dienste mit eigenem TLS-Eingang**: `ppc-edge` (Konto, Warenkorb, Kasse, Suche, Widerruf, Zustellung), `ppc-payhook` (Zahlungs-Webhooks) und `ppc-mcp` (MCP für KI-Assistenten). Jeder dieser Dienste nutzt einen lokal eingebundenen Klon der sedat-Bausteine (TLS mit X25519MLKEM768, Limits, Sperren). Dahinter arbeiten die **Kerndienste in Rust** mit **PostgreSQL** als einziger Quelle der Wahrheit und **Redis** als Cache. **ppc-ledger** schreibt als einziger Dienst ins **unveränderliche Journal**, ein getrennter **Signierdienst** siegelt es, die Siegel werden **öffentlich** gemacht. **M-Con** verschickt alle Mails. Bezahlt wird per **Überweisung mit EPC-QR**, **SEPA-Lastschrift über EBICS**, **Stripe** (Karte, Wallets, eps), Kundenguthaben oder auf Rechnung. Rechnungen entstehen als **PDF/A mit einer Vorlagen-Engine** und als **E-Rechnung (ebInterface)**. Monatlich geht ein **BuErf-Paket** an die **Steuerberatung (BMD)**. Verwaltet wird über eine **Windows-App (WPF)**, die nur über API und MCP mit dem Kern spricht. Tickets laufen über **Ticketsystem**.
 
 ![Systemarchitektur](../diagramme/01_systemarchitektur.png)
 
@@ -40,7 +40,7 @@ Grundlage sind das [Review 0.0.1](../review/shopplan-review.md) und die Entschei
 | Mahnwesen, Sperre | nicht geplant | **Mahnstufen, Verzugszinsen, Kundensperre, Leistungssperre** | Vorgabe |
 | Abos und Hosting | Stichwort | **eigenes Kapitel [19](19-abos-hosting.md)**: Miete, Leasing, Colocation, Abos | Vorgabe |
 | Umsatzsteuer | nur AT | **EU-OSS vorgesehen** | Vorgabe |
-| Support | eigenes ppc-support | **Tickets in KMBHelp**; im Shop nur Verknüpfung und Stub-Schnittstelle | Review E-11 |
+| Support | eigenes ppc-support | **Tickets im externen Ticketsystem**; im Shop nur Verknüpfung und Stub-Schnittstelle | Review E-11 |
 | Rechnung | PDF/A | **PDF/A aus einer grafischen Vorlagen-Engine** und **E-Rechnung ebInterface 6.1 ab Start**, Peppol für EU und Bund | Vorgabe |
 | Pakete | nicht geplant | **Pakete aus Produkten, automatisch ausgepreist** | Vorgabe |
 | Marktpreise | nicht geplant | **Preisvergleich-Feeds** und **Marktpreis-Crawler** | Vorgabe |
@@ -49,7 +49,7 @@ Grundlage sind das [Review 0.0.1](../review/shopplan-review.md) und die Entschei
 | Lieferzeit | Angabe aus Feed | **Prognose** bei Produktauswahl und im Warenkorb | Vorgabe |
 | Kompatibilität | nicht geplant | **Kompatibilitätsprüfung** online, später per KI | Vorgabe |
 | MCP | angemeldete Werkzeuge | **anonym**; Warenkorb vorbereiten; Ticket-Stub; Bestellschnittstelle später signiert | Review E-07, Vorgabe |
-| Siegel | WORM und KMB | zusätzlich **öffentlich** | Vorgabe |
+| Siegel | WORM und Steuerberatung | zusätzlich **öffentlich** | Vorgabe |
 | Lizenz | offen | **Open Source** | Vorgabe |
 | Widerrufsbutton | im Kundenkonto | **ohne Anmeldung erreichbar** | § 13a FAGG (WKO-Hinweis) |
 
@@ -67,14 +67,14 @@ Grundlage sind das [Review 0.0.1](../review/shopplan-review.md) und die Entschei
 | [08 Zahlung und Forderungen](08-zahlung.md) | Zahlarten, Rabatte, SEPA über EBICS, Mahnwesen, Sperre, Rückbuchungen |
 | [09 Lieferung](09-lieferung.md) | Zustellung, Zustell-PWA, QR-Unterschrift, Paket, Lieferstörungen, Etiketten |
 | [10 Rückgaben, Gutschriften, Entsorgung](10-rueckgaben-guthaben.md) | Rücktritt, Gutschrift, Guthaben, Reklamation beim Lieferanten, Datenlöschung |
-| [11 Support, Mails, Nachverfolgung](11-support-nachverfolgung.md) | KMBHelp, Mails, Zeitleiste |
+| [11 Support, Mails, Nachverfolgung](11-support-nachverfolgung.md) | Ticketsystem, Mails, Zeitleiste |
 | [12 Buchführung, BMD, E-Rechnung, OSS](12-buchfuehrung-bmd.md) | BuErf, Rechnungsvorlagen, ebInterface, OSS, Inventur |
 | [13 Administration](13-administration.md) | Windows-App, Admin-API, Admin-MCP |
 | [14 Sicherheit und PQC](14-sicherheit-pqc.md) | Verschlüsselung, Authentisierung ohne PKI, Härtung, CRA |
 | [15 Tests](15-tests.md) | Testkonzept |
 | [16 Betrieb](16-betrieb.md) | Rechenzentrum, Auslieferung, Überwachung, Logs, Kosten |
 | [17 Umsetzungsplan](17-umsetzungsplan.md) | Modulwochen, Vorlaufpunkte |
-| [18 Offene Punkte](18-offene-punkte.md) | Fragen an KMB, WKO, Partner und intern |
+| [18 Offene Punkte](18-offene-punkte.md) | Fragen an die Steuerberatung, WKO, Partner und intern |
 | [19 Abos und Hosting](19-abos-hosting.md) | Verträge, Miete, Leasing, Colocation, Abrechnung |
 | [20 Kundenkonto und Firmen](20-kundenkonto.md) | Privat und Firma, Firmenbenutzer, Kundenakte |
 | [21 Marketing und Auffindbarkeit](21-marketing.md) | Newsletter, Alarme, Preisvergleich, SEO, Statistik |

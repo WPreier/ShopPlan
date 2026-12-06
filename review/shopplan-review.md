@@ -3,11 +3,11 @@
 | | |
 |---|---|
 | **Dokument** | Review des Shopplans (Repository `ShopPlan`) |
-| **Version** | **0.0.2** |
+| **Version** | **0.0.3** |
 | **Stand** | 5. Dezember 2026 |
 | **Geprüfte Plan-Fassung** | 0.4.1 vom 5.12.2026 (Commit `5d70054`) |
 | **Erstellt von** | Claude (Opus 5.5) im Auftrag von Wolfgang Preier |
-| **Status** | Entscheidungen eingetragen; Plan 0.5.0 als Entwurf zur gemeinsamen Durchsicht |
+| **Status** | Entscheidungen eingetragen; Plan 0.5.0 in main |
 
 ## Änderungsprotokoll
 
@@ -17,6 +17,7 @@ Versionsschema: `Major.Minor.Patch`. Jede Änderung erhöht die Patchnummer um e
 |---|---|---|---|
 | 0.0.1 | 05.12.2026 | Claude (Opus 5.5), beauftragt von Wolfgang Preier | Erstfassung: Prüfung der Vollständigkeit, offene Architekturentscheidungen, technische Risiken, Einbindung von sedat, seda, M-Con, CurdCMS und tannbru, weitere Ideen, Vorschlag für nächste Schritte |
 | 0.0.2 | 05.12.2026 | Claude (Opus 5.5), beauftragt von Wolfgang Preier (Freigabe im Projekt-Thread, Auswahl „Plan 0.5.0 + Review 0.0.2“) | Neuer Abschnitt 10: Entscheidungen von Wolfgang Preier zu E-01 bis E-14 und weiteren Vorgaben (Stand 18:23 und 22:11 Uhr), Antworten zu den Informationslücken, Verweis auf die Umsetzung in Plan 0.5.0. Inhalt der Abschnitte 1 bis 9 unverändert (Stand 0.0.1). |
+| 0.0.3 | 06.12.2026 | Claude (Opus 5.5), beauftragt von Wolfgang Preier (Auftrag im Projektchat, 6.12.2026, 01:22 Uhr) | Alle Nennungen der Steuerberatung mit Namen und des danach benannten Helpdesk-Projekts entfernt; ersetzt durch „Steuerberatung“ bzw. „externes Ticketsystem“. Abschnitt 10.3: O-27 geklärt (bis 100.000 € Umsatz pro Jahr, Antwort von Wolfgang Preier am 6.12.2026). Sonst inhaltlich unverändert. |
 
 ---
 
@@ -46,7 +47,7 @@ Ampel je Bereich:
 | Geschäftsregeln Kunde, Steuer, Lieferung | 🟢 gut | klare Regeltabelle; OSS bei Abos fehlt |
 | Recht und Pflichtangaben | 🟢 gut | sehr vollständig; Originaltexte noch nicht abgeglichen |
 | Journal und Ordnungsmäßigkeit | 🟢 gut | stark; Schreibweg zwischen den Diensten offen (E-01) |
-| BMD-Übergabe | 🟢 gut | sauber; hängt an KMB (V-01) |
+| BMD-Übergabe | 🟢 gut | sauber; hängt an die Steuerberatung (V-01) |
 | Architektur Rand (sedat, seda, Bridges) | 🟡 mittel | Lücken zwischen Plan und Ist-Stand von sedat und seda |
 | Sortiment Abos und Hosting | 🔴 fehlt | kein Konzept, kein Modul |
 | B2B-Funktionen (Firmenkonten, Angebote, Mahnwesen) | 🟡 mittel | nur angedeutet |
@@ -82,7 +83,7 @@ Ampel je Bereich:
 - **[Annahme]**: aus Namen oder Plan abgeleitet, nicht im Code bestätigt.
 - **[zu prüfen]**: rechtliche oder technische Aussage, die ich nicht gegen eine Primärquelle abgeglichen habe.
 
-Rechtliche Anmerkungen in diesem Review sind Hinweise für die Klärung mit WKO, KMB oder Anwalt und keine Rechtsberatung.
+Rechtliche Anmerkungen in diesem Review sind Hinweise für die Klärung mit WKO, Steuerberatung oder Anwalt und keine Rechtsberatung.
 
 Nummerierung in diesem Dokument:
 
@@ -124,7 +125,7 @@ Nummerierung in diesem Dokument:
 | I-01 | **Mengengerüst:**<br>• Anzahl aktiver Artikel und Artikel in den Feeds<br>• Bestellungen pro Tag (heute und Ziel)<br>• Besucher pro Tag<br>• Anteil Firma/Privat<br>• durchschnittlicher Warenkorb | Größe von seda-Budget und VMs, Lasttest (die „200 gleichzeitigen Besucher“ sind derzeit gesetzt, nicht abgeleitet), Zahlungsmix, Frage nach seda-Lazy überhaupt (E-13) | vor Woche 1 |
 | I-02 | **Unternehmensdaten:**<br>• Rechtsform<br>• Mitarbeiterzahl und Umsatz (Kleinstunternehmen ja/nein)<br>• Gewerbeberechtigungen | Ausnahme im Barrierefreiheitsgesetz, Erleichterungen bei Verpackung (O-04), Impressum | vor V-05 |
 | I-03 | **Personen und Rollen:**<br>• wer arbeitet in der Admin-App<br>• wer stellt zu<br>• Vertretung<br>• Erreichbarkeit bei Störungen | Rechte und Vier-Augen-Regeln in der Admin-App, Betriebshandbuch, Bereitschaft | vor Woche 7 |
-| I-04 | **Bestandsdaten:**<br>• bestehende Kunden<br>• Personenkonten bei KMB<br>• laufende Rechnungsnummernkreise<br>• offene Posten<br>• bestehende Abos und Hosting-Verträge | Datenübernahme, Nummernkreise ohne Kollision, Abstimmung mit KMB | vor Woche 6 |
+| I-04 | **Bestandsdaten:**<br>• bestehende Kunden<br>• Personenkonten bei der Steuerberatung<br>• laufende Rechnungsnummernkreise<br>• offene Posten<br>• bestehende Abos und Hosting-Verträge | Datenübernahme, Nummernkreise ohne Kollision, Abstimmung mit der Steuerberatung | vor Woche 6 |
 | I-05 | **Software-Abos und Hosting im Detail:**<br>• Produkte, Laufzeiten, Kündigungsfristen<br>• Abrechnungsrhythmus, Preisanpassung<br>• Bereitstellung (manuell oder automatisch)<br>• Lizenzschlüssel<br>• Rolle von Malama (Wiederverkauf oder Vermittlung, O-10) | ganzes Abo-Modul (L-01), Steuer (L-16), Rücktrittsregeln (L-02) | vor Woche 3 |
 | I-06 | **Erscheinungsbild und Adressen:**<br>• Logo, Farben, Schriften<br>• Domain des Shops<br>• Absenderadressen<br>• Verhältnis zur bestehenden PPC-Website (PPCWeb) | Templates, Zertifikate, SPF/DKIM/DMARC, Navigation zwischen Website und Shop | vor Woche 4 |
 | I-07 | **Budgetrahmen** für laufende Kosten: Rechenzentrum, Objektspeicher, Hardware-Token, Rechtsprüfung, Zahlungsgebühren, optional qualifizierter Zeitstempel | Auswahl bei O-09, O-21, E-05 und E-12 | vor V-08 |
@@ -141,7 +142,7 @@ Nummerierung in diesem Dokument:
 | L-01 | **Abo- und Hosting-Verwaltung** | Vertragsobjekt mit Laufzeit, Verlängerung und Kündigung; wiederkehrende Rechnungen; SEPA-Lastschrift-Mandate (Mollie); Preisanpassung; Zahlungsausfall und Sperre; Bereitstellung und Abschaltung. Es gibt kein Schema (`vertrag`/`abo`), keine Ereignistypen (z. B. ABO_BEGONNEN, ABO_VERLAENGERT, ABO_GEKUENDIGT) und keine Modulwoche. Woche 10 nennt „Abos“ nur als Stichwort. | hoch |
 | L-02 | **Rücktritt bei Dienstleistungen und digitalen Inhalten** | Für Software und Hosting gelten andere Regeln als für Ware: Beginn vor Ablauf der Frist nur auf ausdrücklichen Wunsch, anteiliges Entgelt, Erlöschen bei digitalen Inhalten (§§ 10, 16, 18 FAGG) [zu prüfen]. Kasse und Pflichtinformationen müssen das abbilden. | hoch |
 | L-03 | **Mahnwesen und Kreditrisiko** | Mahnstufen, Mahnspesen, Verzugszinsen (B2B nach § 456 UGB, B2C nach § 1000 ABGB) [zu prüfen]. Kriterien für die „Freigabe für Rechnungskauf“, Kreditlimit je Firma, optional Bonitätsauskunft. | mittel |
-| L-04 | **Lager und Inventur** | Wareneingang ist vorgesehen. Es fehlen Lagerorte, Jahresinventur (§§ 191 f. UGB) und Bestandsbewertung zum Stichtag für KMB. Aus dem Journal je Einheit lässt sich das gut ableiten, es muss aber beschrieben werden. | mittel |
+| L-04 | **Lager und Inventur** | Wareneingang ist vorgesehen. Es fehlen Lagerorte, Jahresinventur (§§ 191 f. UGB) und Bestandsbewertung zum Stichtag für die Steuerberatung. Aus dem Journal je Einheit lässt sich das gut ableiten, es muss aber beschrieben werden. | mittel |
 | L-05 | **Reklamation beim Lieferanten (RMA)** | Rücksendung defekter Einheiten an den Distributor, dessen Gutschrift oder Austausch, Seriennummerntausch. Es fehlen Ereignistypen wie RUECKSENDUNG_LIEFERANT und LIEFERANTENGUTSCHRIFT. Das wirkt direkt auf den „Ertrag je Einheit“. | mittel |
 | L-06 | **Angebotsprozess und Konfiguration** | ANGEBOT_ERSTELLT existiert. Es fehlen Gültigkeit, Annahme online, Umwandlung in einen Auftrag, Anzahlung und Konfigurationsregeln für Server (passende Komponenten). | mittel |
 | L-07 | **Firmenkonten mit mehreren Benutzern** | mehrere Personen je Firma, Rollen (bestellen, freigeben, nur ansehen), Bestellnummer des Kunden auf der Rechnung, Kostenstellen, Lieferadressen je Standort | mittel |
@@ -153,7 +154,7 @@ Nummerierung in diesem Dokument:
 | L-13 | **Kostenübersicht** | einmalige und laufende Kosten (VMs, Speicher, Token, Zeitstempel, Rechtsprüfung, Verpackungslizenz, Zahlungsgebühren) | mittel |
 | L-14 | **Belegarten** | Rechnungskorrektur, Anzahlungs- und Schlussrechnung (Serverprojekte), Teillieferung mit Teilrechnung, Rechnungslayout. Die Technik der PDF/A-Erzeugung ist nicht festgelegt (E-08). | mittel |
 | L-15 | **Lieferstörungen** | Rückstand, Teillieferung, Distributor liefert nicht, Storno durch PPC mit Erstattung, Information an den Kunden | mittel |
-| L-16 | **Umsatzsteuer bei elektronischen Dienstleistungen** | Software-Abos und Hosting an **Privatkunden in anderen EU-Staaten** sind elektronisch erbrachte Dienstleistungen. Ab 10.000 € EU-weitem Umsatz (Fernverkauf und elektronische Dienstleistungen zusammen) gilt die Steuer des Kundenlandes, abzuwickeln über den One-Stop-Shop (OSS) [zu prüfen mit KMB]. Die Regeltabelle in Kapitel 01 kennt nur 20 % AT für Privatkunden. Mindestens Wohnsitzland erfassen und den Schwellenwert überwachen, sonst Abos nur an Kunden in AT. | hoch |
+| L-16 | **Umsatzsteuer bei elektronischen Dienstleistungen** | Software-Abos und Hosting an **Privatkunden in anderen EU-Staaten** sind elektronisch erbrachte Dienstleistungen. Ab 10.000 € EU-weitem Umsatz (Fernverkauf und elektronische Dienstleistungen zusammen) gilt die Steuer des Kundenlandes, abzuwickeln über den One-Stop-Shop (OSS) [zu prüfen mit der Steuerberatung]. Die Regeltabelle in Kapitel 01 kennt nur 20 % AT für Privatkunden. Mindestens Wohnsitzland erfassen und den Schwellenwert überwachen, sonst Abos nur an Kunden in AT. | hoch |
 | L-17 | **Chargebacks** | Umgang mit Rückbuchungen bei Karte und SEPA-Lastschrift: Frist, Nachweise, Journal-Ereignis, Verrechnung | mittel |
 | L-18 | **Etiketten und Druck** | Seriennummern- und Packstücketiketten, Lieferschein-Druck bei Abholung, Drucker an der Admin-App | niedrig |
 
@@ -290,7 +291,7 @@ Browser können heute aber kein ML-DSA signieren.
 
 ### E-11 Tickets im eigenen Helpdesk-Produkt? (vor Woche 11, O-24)
 
-Prinzipielle Frage, weil sie entscheidet, ob ppc-support ein eigenes Modul wird. Mit KMBHelp gibt es ein Helpdesk-Projekt im Repository-Bestand. Ob es das verkaufte IT-Helpdesk-Produkt ist, ist eine [Annahme]. **Empfehlung:** vor Woche 11 entscheiden. Bis dahin ppc-support schmal halten (Ticket, Verknüpfung, Mail).
+Prinzipielle Frage, weil sie entscheidet, ob ppc-support ein eigenes Modul wird. Im Repository-Bestand gibt es ein Helpdesk-Projekt. Ob es das verkaufte IT-Helpdesk-Produkt ist, ist eine [Annahme]. **Empfehlung:** vor Woche 11 entscheiden. Bis dahin ppc-support schmal halten (Ticket, Verknüpfung, Mail).
 
 ### E-12 Hosting-Topologie (mit V-08)
 
@@ -306,7 +307,7 @@ Bei wenigen tausend Produktseiten passen die Seiten auch vollständig in den Spe
 
 **Empfehlung:**
 - ein Cargo-Workspace im Repository PPCShop für alle Shop-Dienste
-- getrennte Repositories nur für Wiederverwendbares: BuErf-Brücke (O-26) und eventuell `ppc-verify` als öffentlich prüfbares Werkzeug für KMB und Betriebsprüfung (N-13)
+- getrennte Repositories nur für Wiederverwendbares: BuErf-Brücke (O-26) und eventuell `ppc-verify` als öffentlich prüfbares Werkzeug für die Steuerberatung und Betriebsprüfung (N-13)
 
 ---
 
@@ -424,7 +425,7 @@ So hängt Woche 4 nicht an der aufwendigsten Änderung.
 |---|---|---|
 | RathEDIFact (privat) | EDIFACT-Verarbeitung für die Distributor-Schnittstellen (PRICAT, ORDERS, DESADV, INVOIC) | [Annahme] nach dem Namen, nicht gelesen |
 | BMDHelp (privat) | Wissen zu BMD-Importen für BuErf und O-25 | [Annahme] nach dem Namen, nicht gelesen |
-| KMBHelp | Helpdesk-Spezifikation für KMB; eventuell Basis oder Vorbild für das Ticketsystem (E-11) | [geprüft] nur die README |
+| Helpdesk-Projekt (privat) | Helpdesk-Spezifikation; eventuell Basis oder Vorbild für das Ticketsystem (E-11) | [geprüft] nur die README |
 | PPCWeb | bestehende Website; Navigation und Design mit dem Shop abstimmen (I-06) | [Annahme] |
 | MalamaWeb | Hosting-Angebote von Malama verlinken oder als Produkte führen (O-10) | [Annahme] |
 
@@ -443,7 +444,7 @@ Was den Shop zusätzlich „neuartig“ machen oder Kosten sparen könnte. Aufwa
 | N-03 | **E-Rechnung ab Start:** ZUGFeRD/Factur-X (PDF/A-3 mit XML) und ebInterface | B2B-Kunden und öffentliche Auftraggeber; das Rechnungsmodell ist ohnehin EN-16931-fähig geplant | S bis M |
 | N-04 | **Arbeitsplatz-Pakete** für Firmen (PC, Monitor, Dock, Einrichtung) mit Wiederbestellung | einfacher Kauf, höherer Warenkorb, passt zu „ausgewählte Komplettsysteme“ | M |
 | N-05 | **Öffentliche Siegel:** Tagessiegel-Hashes auf einer öffentlichen Seite (oder in einem öffentlichen Git-Repository) | Transparenz als Vertrauenssignal; zusätzlicher externer Ablageort ohne Kosten | S |
-| N-06 | **`ppc-verify` als Open Source** | KMB und Betriebsprüfung können das Prüfprogramm selbst prüfen | S |
+| N-06 | **`ppc-verify` als Open Source** | Steuerberatung und Betriebsprüfung können das Prüfprogramm selbst prüfen | S |
 | N-07 | **Verfügbarkeits- und Preisalarm** per Mail (mit Einwilligung) | Rückkehr von Interessenten | S |
 | N-08 | **Ankauf und Datenlöschung:** Altgeräte bei der Zustellung mitnehmen, zertifizierte Datenlöschung als Leistung | Mehrwert, passt zur Rücknahmepflicht und zur Zustell-App | M |
 | N-09 | **Kompatibilitätsprüfung** (RAM, Dock, Netzteil) als MCP-Werkzeug und auf der Produktseite | weniger Rückgaben, guter Grund für KI-Assistenten, den Shop zu nutzen | M |
@@ -469,9 +470,9 @@ Für die Modulwochen schlage ich drei Änderungen vor:
    - Direktkunden in der Admin-App bzw. per Testclient anlegen
    - Rechnung als PDF/A mit EPC-QR
    - Journal mit Siegel
-   - erstes BuErf-Paket an KMB
+   - erstes BuErf-Paket an die Steuerberatung
 
-   Das prüft den heikelsten Teil (Journal, Belege, KMB) mit echten Daten Monate früher. Dafür braucht es eine minimale Admin-Oberfläche oder ein Kommandozeilenwerkzeug vor Woche 7.
+   Das prüft den heikelsten Teil (Journal, Belege, Steuerberatung) mit echten Daten Monate früher. Dafür braucht es eine minimale Admin-Oberfläche oder ein Kommandozeilenwerkzeug vor Woche 7.
 3. **Woche 3 um das Abo-Datenmodell erweitern** (L-01) und **Woche 12 entlasten:** angemeldete MCP-Werkzeuge und KI-Hilfen nach Start 2 (E-07).
 
 ---
@@ -484,7 +485,7 @@ Für die Modulwochen schlage ich drei Änderungen vor:
 | 2. Informationen I-01 bis I-12 liefern, so weit vorhanden | Wolfgang Preier | Eckdaten |
 | 3. sedat-Branch `cursor/pqc-and-dns01-guides` prüfen und mergen | Wolfgang Preier bzw. Claude nach Auftrag | sedat-Release mit PQC |
 | 4. Plan 0.5 mit E-01, E-03, E-06, L-01, L-16 und den Korrekturen K-01 bis K-11 | Claude nach Freigabe | neue Plan-Fassung |
-| 5. Vorlaufpunkte V-01 bis V-12 starten | Wolfgang Preier | Termine mit KMB, WKO, Bank, Anbietern |
+| 5. Vorlaufpunkte V-01 bis V-12 starten | Wolfgang Preier | Termine mit der Steuerberatung, WKO, Bank, Anbietern |
 
 ---
 
@@ -507,7 +508,7 @@ Die Abschnitte 1 bis 9 zeigen den Stand der Prüfung vom 5.12.2026 und bleiben u
 | E-08 | PDF/A; E-Rechnung ab Start nach österreichischen Formaten (ebInterface, Peppol), Vorlagen-Engine für ansprechende Rechnungen (Typst) | [12](../docs/12-buchfuehrung-bmd.md) |
 | E-09 | A: Suche und Filter serverseitig; wird später erweitert | [04](../docs/04-dienste-api-mcp.md) |
 | E-10 | Abos selbst abrechnen | [19](../docs/19-abos-hosting.md) |
-| E-11 | Tickets in KMBHelp; im Shop und im MCP nur Stub-Schnittstelle | [11](../docs/11-support-nachverfolgung.md) |
+| E-11 | Tickets im externen Ticketsystem; im Shop und im MCP nur Stub-Schnittstelle | [11](../docs/11-support-nachverfolgung.md) |
 | E-12 | Rechenzentrum ist Sache von PPC (Proxmox-Cluster mit Ceph, Starlink-Backup, dreifache Sicherung); im Plan als funktionierend angenommen | [16](../docs/16-betrieb.md) |
 | E-13 | seda 0.3 vorerst ohne Laden bei Bedarf | [03](../docs/03-webseiten-seda.md) |
 | E-14 | Monorepo-Workspace | [17](../docs/17-umsetzungsplan.md) |
@@ -517,7 +518,7 @@ Die Abschnitte 1 bis 9 zeigen den Stand der Prüfung vom 5.12.2026 und bleiben u
 - Keine eigene PKI: nur Passkeys bei Personen, Let's-Encrypt-Zertifikate, private Geheimnisse.
 - MCP und APIs laufen nicht über sedat, sondern als eigene Dienste; der Unterbau ist ein lokaler Klon von sedat-Teilen (`sedat-kern`).
 - Zustell-PWA nur online, keine lokalen Daten; Übergabe per QR-Code mit Unterschrift des Empfängers oder Abstellen mit Foto.
-- CurdCMS und andere Projekte werden nicht eingebunden (Ausnahme KMBHelp für Tickets).
+- CurdCMS und andere Projekte werden nicht eingebunden (Ausnahme: das externe Ticketsystem für Tickets).
 - Kundenkonto mit allen Aktivitäten, Käufen, Belegen, Tickets und Geräten mit Seriennummern, mindestens 7 Jahre ([20](../docs/20-kundenkonto.md)).
 - Preisvergleich-Feeds und Crawler für Marktpreise ([21](../docs/21-marketing.md), [07](../docs/07-import-preis.md)); Pakete aus Produkten mit automatischer Auspreisung; Kompatibilitätsprüfung.
 - Öffentliche Siegel; der ganze Shop samt Doku wird Open Source.
@@ -528,7 +529,7 @@ Die Abschnitte 1 bis 9 zeigen den Stand der Prüfung vom 5.12.2026 und bleiben u
 
 ### 10.3 Antworten zu den Informationslücken
 
-Mengengerüst, Unternehmensdaten, Kundenmix (90 % Firmen), Banken (EBICS, Start mit der Sparkasse), Abos und Hosting, Zahlarten mit Sperre bei Nichtzahlung und EU-OSS sind in [01](../docs/01-anforderungen.md), [08](../docs/08-zahlung.md) und [19](../docs/19-abos-hosting.md) eingearbeitet. Die Lücken L-01 bis L-18 sind in den Kapiteln 07 bis 24 geplant. Offen ist noch, ob „bis 100.000 Umsatz“ je Tag oder je Jahr gilt (O-27).
+Mengengerüst, Unternehmensdaten, Kundenmix (90 % Firmen), Banken (EBICS, Start mit der Sparkasse), Abos und Hosting, Zahlarten mit Sperre bei Nichtzahlung und EU-OSS sind in [01](../docs/01-anforderungen.md), [08](../docs/08-zahlung.md) und [19](../docs/19-abos-hosting.md) eingearbeitet. Die Lücken L-01 bis L-18 sind in den Kapiteln 07 bis 24 geplant. O-27 ist geklärt: bis 100.000 € Umsatz pro Jahr (Wolfgang Preier, 6.12.2026).
 
 ## Anhang A: Zuordnung der Befunde zu den Plan-Kapiteln
 

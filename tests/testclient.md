@@ -79,7 +79,7 @@ ereignisse = ["RUECKTRITT_ERKLAERT", "GUTSCHRIFT_ERSTELLT"]
 | `postfach_lesen`, `anhang_pruefen` | Mails und PDFs prüfen |
 | `zustellung_tour`, `zustellung_bestaetigen` | Zustell-App simulieren |
 | `rueckgabe_anmelden`, `widerruf_erklaeren` | Rückgaben |
-| `ticket_anlegen`, `ticket_status` | Support über den KMBHelp-Stub (in Staging ein Simulator) |
+| `ticket_anlegen`, `ticket_status` | Support über den Ticketsystem-Stub (in Staging ein Simulator) |
 | `mandat_erteilen`, `lastschrift_lauf`, `ruecklastschrift` | SEPA über den EBICS-Simulator |
 | `vertrag_abschliessen`, `vertrag_kuendigen` | Abos, Hosting, Leasing, Colocation |
 | `qr_uebergabe`, `abstellen_mit_foto` | Übergabe-Varianten der Zustellung |

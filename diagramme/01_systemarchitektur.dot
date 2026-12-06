@@ -42,8 +42,8 @@ digraph G {
     dist [label="Distributoren · Preisportale", shape=ellipse];
     spk  [label="Sparkasse (EBICS)", shape=ellipse];
     fon  [label="FinanzOnline · VIES\nE-Rechnung.gv.at · Peppol", shape=ellipse];
-    kmb  [label="KMB (BMD)\nBuErf", shape=ellipse];
-    kh   [label="KMBHelp\nTickets (Stub)", shape=ellipse];
+    kmb  [label="Steuerberatung (BMD)\nBuErf", shape=ellipse];
+    kh   [label="Ticketsystem\nTickets (Stub)", shape=ellipse];
     mail [label="Mailserver", shape=ellipse];
   }
 

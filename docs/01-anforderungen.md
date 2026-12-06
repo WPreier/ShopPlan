@@ -95,7 +95,7 @@ Begründungen:
 | F-09 | Rückgaben werden kostenlos abgeholt; übersteigen die Abholkosten den Einkaufswert, wird ohne Abholung gutgeschrieben und entsorgt. |
 | F-10 | Gutschrift ohne Angabe von Gründen zum Verkaufspreis, bei Defekt Verkaufspreis + 10 %. |
 | F-11 | Gutschriften werden ausgezahlt oder auf Wunsch als Kundenguthaben geführt. |
-| F-12 | Monatliche Übergabe aller Bewegungen mit allen PDFs an KMB als BuErf-Paket. |
+| F-12 | Monatliche Übergabe aller Bewegungen mit allen PDFs an die Steuerberatung als BuErf-Paket. |
 | F-13 | Alle Kundenkonten mit Zwei-Faktor-Anmeldung oder Passkey. |
 | F-14 | Paketversand nur innerhalb Österreichs; jedes Packstück mit Inhalt, Materialien und Gewicht im Journal. |
 | F-15 | Webseiten statisch über seda. |
@@ -104,7 +104,7 @@ Begründungen:
 | F-18 | Importmodule und Crawler als Linux-Binaries in Rust; kein Python, kein PHP. |
 | F-19 | Alle Verbindungen mit hybridem, post-quanten-sicherem Schlüsselaustausch; Siegel hybrid signiert. |
 | F-20 | Zahlung per Überweisung (EPC-QR), SEPA-Lastschrift (EBICS), Stripe, Kundenguthaben, Rechnung. |
-| F-21 | Tickets in KMBHelp, verknüpft mit Kunde, Bestellung und Gerät; Sendungs- und Auftragsverfolgung im Konto. |
+| F-21 | Tickets im externen Ticketsystem, verknüpft mit Kunde, Bestellung und Gerät; Sendungs- und Auftragsverfolgung im Konto. |
 | F-22 | MCP-Schnittstelle (anonym) für Suche, Produktinformation, Vergleich, Liefergebiet, Kompatibilität und Vorbereitung eines Warenkorbs. |
 | F-23 | Jede Funktion, jede API und jedes MCP-Werkzeug ist automatisch testbar. |
 | F-24 | Alle Pflichtangaben je Produkt werden aus Produktdaten erzeugt; ohne Pflichtfelder keine Veröffentlichung. |

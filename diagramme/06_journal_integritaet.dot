@@ -16,10 +16,10 @@ digraph G {
   subgraph cluster_seal { label="Ebene 3: Siegel und externe Ablage"; style="rounded,filled"; fillcolor="#EFF6FF"; color="#2563EB"; fontsize=13;
     s1 [label="Tagessiegel vom ppc-signer\nletzter Hash · Ed25519 + ML-DSA-65\nöffentlich unter /siegel und im Git"];
     s2 [label="WORM-Speicher\nObject Lock (Compliance-Modus)"];
-    s3 [label="BuErf-Paket an KMB\nSiegelnummer + Hash + Quittung"];
+    s3 [label="BuErf-Paket an die Steuerberatung\nSiegelnummer + Hash + Quittung"];
     s1 -> s2; s1 -> s3;
   }
-  v [label="Ebene 4: Prüfprogramm\nnächtlich + bei jedem Export\nKette, Siegel, Belege, Lücken, Sichten\nauch durch KMB ausführbar", fillcolor="#FFFBEB", color="#D97706"];
+  v [label="Ebene 4: Prüfprogramm\nnächtlich + bei jedem Export\nKette, Siegel, Belege, Lücken, Sichten\nauch durch die Steuerberatung ausführbar", fillcolor="#FFFBEB", color="#D97706"];
   c [label="Ebene 5: Korrekturen\nnur durch neue Storno-/Korrektur-Events\nmit Verweis auf das Original", fillcolor="#F0FDF4", color="#16A34A"];
   r1 -> e1 [style=invis]; e3 -> s1; s2 -> v [dir=back, style=dashed]; e3 -> v [style=dashed]; v -> c [style=invis];
 }

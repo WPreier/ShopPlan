@@ -1,5 +1,13 @@
 # Änderungen
 
+## 0.5.1 – 2026-12-06
+
+- Wer: Claude (Opus 5.5), beauftragt von Wolfgang Preier (6.12.2026).
+- Alle Nennungen der Steuerberatung mit Namen entfernt („Steuerberatung“); das Helpdesk-Produkt heißt jetzt neutral „externes Ticketsystem“.
+- O-27 geklärt: Umsatz bis 100.000 € pro Jahr; Folgen für Umsatzsteuer und Barrierefreiheit in 01, 18, 23, 24.
+- Diagramme neu erzeugt; Bilder der archivierten Fassung 0.3 entfernt (enthielten den Namen), Bildverweise im Archiv durch Hinweis ersetzt.
+- Review auf 0.0.3.
+
 ## 0.5.0 – 2026-12-05 (Entwurf zur gemeinsamen Durchsicht)
 
 Neufassung nach dem [Review 0.0.1](review/shopplan-review.md) und den Entscheidungen von Wolfgang Preier vom 5.12.2026. Versionierung ab jetzt Major.Minor.Patch.
@@ -13,7 +21,7 @@ Neufassung nach dem [Review 0.0.1](review/shopplan-review.md) und den Entscheidu
 - **Zahlung:** SEPA-Lastschrift und Erstattungen über EBICS, Stripe, EPC-QR mit Rabatt; Rabatte je Zahlart, Artikel, Gruppe und Kunde; Mahnwesen und Sperren. Mollie nur Reserve.
 - **Neue Kapitel:** 19 Abos und Hosting, 20 Kundenkonto, 21 Marketing (Newsletter, Alarme, Feeds, Crawler), 22 Datenschutz und Statistik ohne Cookies, 23 Gestaltung, 24 Rechtstexte (R-01 bis R-39).
 - **Belege:** PDF/A mit Typst, E-Rechnung (ebInterface, Peppol) ab Start (E-08); EU-OSS.
-- **Support:** Tickets in KMBHelp, im Shop nur Stub-Schnittstelle (E-11).
+- **Support:** Tickets im externen Ticketsystem, im Shop nur Stub-Schnittstelle (E-11).
 - **Weiteres:** Pakete aus Produkten, Kompatibilitätsprüfung, Lieferprognose, Preisvergleich-Feeds und Marktpreis-Crawler, Datenlöschung und Entsorgung, Mengengerüst, Open Source.
 - **Plan:** Woche 0 bis 16 mit drei Startstufen, Vorlaufpunkte V-01 bis V-16, offene Punkte O-01 bis O-46.
 - Kapitel 04 heißt jetzt `04-dienste-api-mcp.md` (vorher `04-formulare-bridges.md`).

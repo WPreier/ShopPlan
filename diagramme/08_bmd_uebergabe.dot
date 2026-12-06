@@ -1,5 +1,5 @@
 digraph G {
-  graph [rankdir=TB, fontname="Fira Sans", fontsize=22, labelloc=t, label="Monatliche Übergabe an KMB (BMD NTCS)\n ", nodesep=0.35, ranksep=0.45, pad=0.3, newrank=true];
+  graph [rankdir=TB, fontname="Fira Sans", fontsize=22, labelloc=t, label="Monatliche Übergabe an die Steuerberatung (BMD NTCS)\n ", nodesep=0.35, ranksep=0.45, pad=0.3, newrank=true];
   node  [fontname="Fira Sans", fontsize=11, shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#A1A1AA", penwidth=1.2, margin="0.14,0.07"];
   edge  [fontname="Fira Sans", fontsize=9.5, color="#52525B", arrowsize=0.7];
   subgraph cluster_ppc { label="PPCShop"; style="rounded,filled"; fillcolor="#ECFDF5"; color="#0F766E"; fontsize=13;
@@ -11,9 +11,9 @@ digraph G {
     an  [label="Annahme\nTLS PQC · HMAC · Hash · signierte Quittung", color="#2563EB"];
     pr  [label="Prüfung\nSignatur · Profil · Konten · Summen\nPDFs · Duplikate", shape=diamond, style="filled", fillcolor="#FFFBEB", color="#D97706"];
     be  [label="Bereitstellung\n\\\\bmd\\import\\<Mandant>\\<Monat>\\", color="#2563EB"];
-    ui  [label="Oberfläche für KMB\nPrüfbericht · „importiert“", color="#2563EB"];
+    ui  [label="Oberfläche für die Steuerberatung\nPrüfbericht · „importiert“", color="#2563EB"];
   }
-  subgraph cluster_bmd { label="KMB · BMD NTCS"; style="rounded,filled"; fillcolor="#FFFBEB"; color="#D97706"; fontsize=13;
+  subgraph cluster_bmd { label="Steuerberatung · BMD NTCS"; style="rounded,filled"; fillcolor="#FFFBEB"; color="#D97706"; fontsize=13;
     pk  [label="Import PK variabel\n(neue Personenkonten)", color="#D97706"];
     im  [label="FIBU → Buchen → Import Buchungen\nImportmodell · Vorerfassung", color="#D97706", penwidth=2];
     ar  [label="Mandantenarchiv\nPDF je Buchung verknüpft", color="#D97706"];

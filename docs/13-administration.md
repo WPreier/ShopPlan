@@ -19,7 +19,7 @@ Diese Trennung hält zwei Wege offen:
 | Verträge | Abos, Miete, Leasing, Colocation: anlegen, ändern, verlängern, kündigen, sperren; Abrechnungslauf; Mietgeräte |
 | Lieferung | Touren planen und freigeben, Zustell-Konten und Passkeys sperren, Pakete, Lieferstörungen |
 | Rückgaben | Widerrufe, Abholungen, Datenlöschung, Entsorgung, Gutschriften, Guthaben, Auszahlungen |
-| Support | Liste der verknüpften KMBHelp-Tickets, Erfassung von Widerrufen und Gewährleistungsfällen aus Tickets |
+| Support | Liste der verknüpften Tickets im Ticketsystem, Erfassung von Widerrufen und Gewährleistungsfällen aus Tickets |
 | Marketing | Newsletter schreiben und versenden (nur an bestätigte Empfänger), Alarme, Feeds |
 | Belege | Archiv, Vorlagen mit Vorschau und Freigabe, Papierausnahmen |
 | Journal | nur lesen: Ereignisse je Einheit, Charge, Vorgang, Vertrag; Ergebnis von ppc-verify; Siegel; Storno als eigene Aktion |

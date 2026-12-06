@@ -40,7 +40,7 @@
 | Redis | Sitzungen, Warenkörbe, Preis-Cache, Zähler | Linux | neu |
 | PPC Admin | Verwaltung | Windows, WPF, .NET 10 | neu |
 | Zustell-PWA | Touren, Scan, Übergabe, Rücknahme; nur online | Browser | neu |
-| KMBHelp | Tickets | bestehendes Produkt | Anbindung über Stub ([11](11-support-nachverfolgung.md)) |
+| Ticketsystem | Tickets | bestehendes Produkt | Anbindung über Stub ([11](11-support-nachverfolgung.md)) |
 | `ppc-testclient`, `ppc-test-mcp` | automatische und KI-gestützte Tests | Rust | neu |
 
 ## Adressen
@@ -96,7 +96,7 @@ Die Edge-VM hat weder Datenbankzugang noch Geheimnisse der Kerndienste außer de
 | ADR-16 | Testuhr und Testdoppel als Teil der Architektur | Fristen und Partner sind sonst nicht prüfbar |
 | ADR-17 | Layout-Vertrag statt gemeinsamer Template-Dateien; askama im Shop; Liquid als spätere gemeinsame Template-Sprache für Rust und .NET | Prüfung beim Bauen; Weg zur Zusammenführung mit CurdCMS offen |
 | ADR-18 | Rechnungen über Typst-Vorlagen, E-Rechnung ebInterface 6.1 | grafisch gestaltbar, PDF/A, österreichischer Standard |
-| ADR-19 | Tickets in KMBHelp | vorhandenes Produkt; keine zweite Ticketverwaltung |
+| ADR-19 | Tickets im externen Ticketsystem | vorhandenes Produkt; keine zweite Ticketverwaltung |
 | ADR-20 | Verworfen: Shopware, Odoo, WooCommerce, Shopify, nopCommerce, MS SQL Server, WireGuard, eigene PKI, Offline-Zustell-App, CurdCMS-Einbindung | siehe Fassungen 0.2 bis 0.4.1 und Review |
 
 ## Programmiersprachen
@@ -123,8 +123,8 @@ Nicht verwendet: Python, PHP.
 | Bank (Sparkasse, später weitere) | EBICS 3.0: camt.053/054, pain.001, pain.008 | ppc-bank |
 | FinanzOnline / VIES | Webservice / REST | UID Stufe 2, OSS-Meldedaten |
 | Paketdienst AT | REST | Etikett, Sendungsverfolgung (O-15) |
-| KMB / BMD | BuErf-Paket | ppc-buerf |
-| KMBHelp | REST (Stub) | ppc-core ([11](11-support-nachverfolgung.md)) |
+| Steuerberatung / BMD | BuErf-Paket | ppc-buerf |
+| Ticketsystem | REST (Stub) | ppc-core ([11](11-support-nachverfolgung.md)) |
 | E-Rechnung | Mail mit XML, Peppol, E-Rechnung.gv.at | ppc-docgen |
 | Mailserver | SMTP | M-Con |
 | WORM-Speicher | S3-API mit Object Lock | ppc-core, ppc-ledger |

@@ -67,7 +67,7 @@ Jedes Szenario hat eine ID, eine Priorität (A = muss vor Start grün sein, B = 
 | ZAH-07 | A | Überweisung per EPC-QR, Eingang im camt.054 | Zuordnung zur Bestellung, Freigabe zur Lieferung |
 | ZAH-08 | A | Rechnung Firma, Zahlung in der Skontofrist | Skonto akzeptiert, OP ausgeglichen |
 | ZAH-09 | A | Rechnung Firma, Zahlung nach der Frist mit Skontoabzug | Restforderung offen, Mahnhinweis |
-| ZAH-10 | B | Teilerstattung | korrekter Betrag, Gebührenbehandlung laut KMB |
+| ZAH-10 | B | Teilerstattung | korrekter Betrag, Gebührenbehandlung laut Steuerberatung |
 | ZAH-11 | B | Software-Abo mit SEPA-Mandat | wiederkehrende Abbuchung, Rechnung je Periode |
 
 ## SEPA und Bank (SEP)
@@ -155,8 +155,8 @@ Jedes Szenario hat eine ID, eine Priorität (A = muss vor Start grün sein, B = 
 
 | ID | P | Ablauf | Erwartung | Grundlage |
 |---|---|---|---|---|
-| SUP-01 | A | Ticket über Kontaktformular | Übergabe an KMBHelp über die Stub-Schnittstelle, Ticketnummer zurück, Bestätigung per Mail | Plan |
-| SUP-02 | A | Ticket aus dem Konto zu einer Bestellung | Ticket in KMBHelp mit Vorgang verknüpft, im Konto sichtbar | Plan |
+| SUP-01 | A | Ticket über Kontaktformular | Übergabe an das Ticketsystem über die Stub-Schnittstelle, Ticketnummer zurück, Bestätigung per Mail | Plan |
+| SUP-02 | A | Ticket aus dem Konto zu einer Bestellung | Ticket im Ticketsystem mit Vorgang verknüpft, im Konto sichtbar | Plan |
 | SUP-03 | B | Antwort per Mail auf ein Ticket | Antwort im Ticket, nicht als neues Ticket | Plan |
 | SUP-04 | B | KI-Assistent im Support | kennzeichnet sich als KI, übergibt an einen Menschen | Art 50 KI-VO |
 | SUP-05 | B | Statusänderung | Mail an Kunden, Verlauf im Konto | Plan |

@@ -161,7 +161,7 @@ Nicht verhindern lässt sich, dass ein Superuser die Trigger abschaltet oder das
 
 Die Schlüssel liegen im **Signierdienst `ppc-signer`** auf einer eigenen VM, nie auf dem Datenbankserver (siehe unten). Das Siegel wird an drei Orten abgelegt:
 - im WORM-Speicher (Object Lock im Compliance-Modus bis Ende des siebenten Folgejahres)
-- im BuErf-Paket an KMB
+- im BuErf-Paket an die Steuerberatung
 - **öffentlich** (siehe „Öffentliche Siegel“)
 
 Optional bekommt das Tagessiegel einen qualifizierten Zeitstempel nach eIDAS (O-21).
@@ -172,7 +172,7 @@ Optional bekommt das Tagessiegel einen qualifizierten Zeitstempel nach eIDAS (O-
 - Beleg-Hashes im Archiv vorhanden und gleich
 - Sichten stimmen mit einer Neuberechnung überein
 
-`ppc-verify` ist Open Source. KMB, eine Betriebsprüfung oder jeder andere kann es mit den öffentlichen Schlüsseln selbst ausführen.
+`ppc-verify` ist Open Source. die Steuerberatung, eine Betriebsprüfung oder jeder andere kann es mit den öffentlichen Schlüsseln selbst ausführen.
 
 **Ebene 5: Korrekturen.** Es gibt keine Bearbeiten- oder Löschfunktion. Fehler werden durch STORNO mit Verweis und gegebenenfalls ein neues Ereignis behoben. Beide bleiben sichtbar.
 
@@ -200,7 +200,7 @@ Das Siegel enthält nur Hashes, keine Geschäftsdaten. Wer ein BuErf-Paket, eine
 
 ## Grenzen
 
-Wer volle Rechte über Server und Datenbank hat, kann technisch Daten verändern, etwa durch eine Wiederherstellung aus einer alten Sicherung oder durch Bearbeiten der Dateien. Das System verhindert das nicht absolut, macht es aber sicher erkennbar: Jede Änderung widerspricht den Siegeln im WORM-Speicher und den an KMB übergebenen Prüfwerten. Das ist der Ansatz der Registrierkassensicherheitsverordnung. Damit der Nachweis trägt:
+Wer volle Rechte über Server und Datenbank hat, kann technisch Daten verändern, etwa durch eine Wiederherstellung aus einer alten Sicherung oder durch Bearbeiten der Dateien. Das System verhindert das nicht absolut, macht es aber sicher erkennbar: Jede Änderung widerspricht den Siegeln im WORM-Speicher und den an die Steuerberatung übergebenen Prüfwerten. Das ist der Ansatz der Registrierkassensicherheitsverordnung. Damit der Nachweis trägt:
 
 1. Superuser-Zugang nur lokal auf der Daten-VM, im Alltag nicht verwendet, jede Nutzung protokolliert.
 2. Signaturschlüssel im Signierdienst, getrennt vom Datenbankserver.

@@ -13,7 +13,7 @@ digraph G {
   l [label="6d Firma auf Rechnung\nnach Freigabe", color="#0F766E"];
   h [label="7  Bestätigung\nPDF/A (Typst) + E-Rechnung\nüber M-Con", color="#0F766E"];
   i [label="8  Zustellung\nQR-Code → Empfänger signiert\noder Abstellen mit Foto", color="#D97706"];
-  j [label="9  Rechnung, offene Posten,\nMahnwesen, BuErf an KMB", color="#4F46E5"];
+  j [label="9  Rechnung, offene Posten,\nMahnwesen, BuErf an die Steuerberatung", color="#4F46E5"];
   {rank=same; a; b; c; d;} {rank=same; f; g; k; l;} {rank=same; h; i; j;}
   a -> b -> c -> d; d -> e; e -> f; e -> g; e -> k; e -> l; f -> h; g -> h; k -> h; l -> h; h -> i -> j;
 }
