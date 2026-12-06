@@ -38,7 +38,7 @@ Firmen sehen den Nettopreis groß und den Bruttopreis klein, Privatkunden umgeke
 
 ## Barrierefreiheit
 
-Ziel ist **WCAG 2.2 Stufe AA** für Shop, Konto, Kasse und Zustell-Signierseite, unabhängig davon, ob das BaFG für PPC gilt (O-27):
+Ziel ist **WCAG 2.2 Stufe AA** für Shop, Konto, Kasse und Zustell-Signierseite, obwohl das BaFG für PPC als Kleinstunternehmen nicht verpflichtend ist (O-27, geklärt):
 - Bedienung vollständig per Tastatur, sichtbarer Fokus
 - Kontraste nach AA, skalierbare Schrift
 - Alternativtexte für alle Bilder, Beschreibung statt nur 3D

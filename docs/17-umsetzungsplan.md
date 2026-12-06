@@ -33,7 +33,7 @@ Was keine KI verkürzt, sind Antworten und Freigaben von Partnern. Die Vorlaufpu
 
 | Woche | Modul | Inhalt | Abnahme |
 |---|---|---|---|
-| 0 | Abstimmung | Plan 0.5.0 gemeinsam prüfen, offene Punkte O-27 ff. klären, Freigabe | Plan freigegeben |
+| 0 | Abstimmung | Plan 0.5.0 gemeinsam prüfen, offene Punkte O-28 ff. klären, Freigabe | Plan freigegeben |
 | 1 | Fundament | Repositories (Workspace), Lizenz, CI (cargo-deny, SBOM, Geheimnissuche), `sedat-kern` aus sedat übernehmen, Let's Encrypt DNS-01 für alle Namen, PostgreSQL und Redis mit TLS (PQC), Rollen, Staging; Test OpenVPN-PQC (O-42) und Windows-TLS (O-13) | Handshake X25519MLKEM768 an allen Eingängen und zur Datenbank; JOU-01 |
 | 2 | Journal | Postausgang, ppc-ledger, ppc-signer, ppc-verify, Tagessiegel, WORM, öffentliche Siegel, Nummernkreise | JOU-01 bis JOU-05 |
 | 3 | Belege | ppc-docgen mit Typst-Vorlagen (Rechnung, Gutschrift, Lieferschein, Bestätigung, Mahnung, Angebot), PDF/A, ebInterface 6.1, UBL; Mails über M-Con | BEL-01 bis BEL-07 |

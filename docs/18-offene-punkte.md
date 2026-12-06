@@ -24,7 +24,7 @@
 | O-24 | Schnittstelle zu KMBHelp (API, Anmeldung, Felder) | intern | – |
 | O-25 | BMD: Import auslösbar? Rückmeldung maschinell? Brücke auf dem BMD-Server? | BMD, KMB | V-01 |
 | O-26 | Eigenes Repository für die BuErf-Brücke | intern | – |
-| O-27 | **Umsatz „bis 100.000 €“ pro Tag oder pro Jahr?** Davon hängt die Kleinstunternehmen-Ausnahme im BaFG ab (unter 10 Beschäftigte und höchstens 2 Mio. € Jahresumsatz bzw. Bilanzsumme) | Wolfgang Preier | sofort |
+| O-27 | ~~Umsatz „bis 100.000 €“ pro Tag oder pro Jahr?~~ **Geklärt 6.12.2026: pro Jahr.** Kleinstunternehmen-Ausnahme im BaFG greift für den Online-Shop (Dienstleistung); WCAG 2.2 AA bleibt freiwilliges Ziel | Wolfgang Preier | erledigt |
 | O-28 | GISA-Auszug ablegen; Wortlaut der Gewerbe prüfen (Handel, IT-Dienstleistung, Vermietung) | intern | – |
 | O-29 | Domain des Shops und Namen der Unteradressen | intern | Woche 1 |
 | O-30 | Aus welchen Netzen ist `admin.<shop>` erreichbar (Büro-IP, Starlink, mobil)? | intern | Woche 5 |

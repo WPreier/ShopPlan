@@ -10,7 +10,7 @@ Angaben von Wolfgang Preier vom 5.12.2026 als Obergrenzen für die Auslegung:
 | Medien je Artikel | bis 10 Bilder, 1 3D-Ansicht, ausführliche Beschreibung |
 | Preisänderungen | bei manchen Artikeln bis 10 je Tag durch die Distributoren |
 | Kunden und Bestellungen | bis 100 Kunden je Tag, je eine vollständige Bestellung mit einem Produkt |
-| Umsatz | bis 100.000 € (Bezugszeitraum Tag oder Jahr offen, O-27) |
+| Umsatz | bis 100.000 € **pro Jahr** (geklärt 6.12.2026, O-27). Damit liegt PPC über der Kleinunternehmergrenze (Umsatzsteuer wie bisher mit UID) und weit unter 2 Mio. € (Kleinstunternehmen im Sinne des BaFG). Die 100 Bestellungen pro Tag bleiben die Spitzenlast für die Auslegung, nicht der Durchschnitt. |
 | Kundenmix | rund 90 % Firmen, 10 % Privatpersonen |
 | Personal | derzeit eine Person für Verwaltung, Versand und Zustellung; später mehr |
 
@@ -137,4 +137,4 @@ Begründungen:
 | Testbarkeit | Testuhr, Testdoppel für alle Partner, keine Testfunktionen in Produktions-Builds |
 | Wartbarkeit | eine Person kann jede Komponente bauen, testen, ausliefern |
 | Offenheit | keine Geheimnisse, Kundendaten oder Zugangsdaten im Repository; alles andere öffentlich |
-| Barrierefreiheit | WCAG 2.2 AA als Ziel ([23](23-gestaltung.md)); Pflicht nach BaFG hängt an O-27 |
+| Barrierefreiheit | WCAG 2.2 AA als Ziel ([23](23-gestaltung.md)); nach BaFG keine Pflicht, weil PPC Kleinstunternehmen ist (unter 10 Beschäftigte, unter 2 Mio. € Jahresumsatz); freiwillig trotzdem umgesetzt |
