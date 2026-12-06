@@ -80,7 +80,7 @@ Ist kein Etikett am Paket, ist es nicht verfügbar oder nicht lesbar, kann das P
 |---|---|
 | Standort | während der Zustellfahrt alle 5 Minuten von der Zusteller-App; gilt als Standort aller Pakete der Tour |
 | Anzeige | Karte in der App und im Konto im Browser, nur für den Empfänger des jeweiligen Pakets und nur während der Fahrt |
-| geschätzte Ankunft | aus Standort, Reihenfolge der Tour und Fahrzeit; Fahrzeiten aus einem selbst betriebenen Routenplaner auf Basis von OpenStreetMap (O-55) |
+| geschätzte Ankunft | aus Standort, Reihenfolge der Tour und Fahrzeit; Fahrzeiten aus dem eigenen Routendienst **Valhalla** mit lokal gehosteten OSM-Daten für Mitteleuropa, angebunden über die austauschbare Schnittstelle `RoutePlanner` (O-55 entschieden, [28](28-eingang-sedat-cluster.md)) |
 | **Alarme** | der Kunde setzt sie in App oder Web, z. B. „**15 Minuten bevor das Paket bei mir zu Hause ist**“ oder „**30 Minuten bevor es bei xyz ist**“ (eigener Ort, z. B. Büro); Benachrichtigung per Push oder Mail |
 | Schutz des Zustellers | kein Standort vor Fahrtbeginn und nach der letzten Zustellung; Kunden sehen den Standort erst, wenn ihr Paket auf der Tour ist |
 | Aufbewahrung | Standortpunkte 30 Tage, danach nur Zeitpunkt der Übergabe |
@@ -118,10 +118,16 @@ ppc-core bildet aus offenen Lieferungen Touren je Tag, nach PLZ-Gebiet und Zeitf
 
 | Eigenschaft | Festlegung |
 |---|---|
-| Material | Papier- oder Folienetikett mit wiederablösbarem, stark haftendem Kleber [Muster testen, O-34] |
-| Größe | 40 × 40 mm für Einheiten, 70 × 70 mm für Pakete (Vorschlag) |
-| Code | QR-Code mit Fehlerkorrektur H (30 %), damit das Logo in der Mitte (höchstens 20 % der Fläche) die Lesbarkeit nicht stört; darunter die ID in Klarschrift |
-| Druck | Etikettendrucker über die Admin-App (Modell O-34) |
+| Drucker | **DYMO® LabelWriter™ 5XL** (Entscheidung 6.12.2026, O-34), 300 dpi, Etiketten bis 104 mm Breite, **direkt am LAN** (Ethernet) beim **Lagereingang**, derzeit an der Geschäftsadresse in Pilgersdorf |
+| Etiketten | nur **Original-DYMO-LabelWriter-Etiketten** (der 5XL erkennt Größe und Typ über die automatische Etikettenerkennung und druckt nur damit) |
+| Einheiten-Etikett | **DYMO 11354** (57 × 32 mm, **wiederablösbar**): QR-Code 28 × 28 mm mit Pinguin-Logo links, rechts ID in Klarschrift und Kurzname des Artikels |
+| Paket-Etikett | gleiches Etikett 11354 (ein Etikettentyp im Drucker, kein Rollenwechsel); größere ablösbare Originaletiketten werden mit den Mustern geprüft |
+| Versandetikett des Paketdienstes | auf demselben Drucker: DYMO-Versandetikett 104 × 159 mm (4 × 6 Zoll), PDF aus der Schnittstelle des Paketdienstes; dafür Rolle wechseln oder einen zweiten 5XL vorsehen (Entscheidung nach Paketmenge) |
+| Code | QR-Code mit Fehlerkorrektur H (30 %), damit das Logo in der Mitte (höchstens 20 % der Fläche) die Lesbarkeit nicht stört |
+| Treiber und Software | **Windows-Treiber von DYMO** auf den Admin-PCs, Drucker als Netzwerkdrucker (TCP/IP) mit fester Adresse eingerichtet; die **Admin-App** (WPF) zeichnet das Etikett selbst in 300 dpi (QR, Logo, Text) und druckt über die normale Windows-Druckschnittstelle (`System.Printing`) mit dem Papierformat des eingelegten Etiketts; **DYMO Connect** wird nur für Firmware-Updates und Wartung gebraucht. Kein Linux-Treiber nötig, weil nur die Admin-App druckt. |
+| Prüfung | nach dem Druck liest die Admin-App den Inhalt des Etiketts aus dem eigenen Druckbild zurück (gleicher QR-Inhalt); Druckerstatus (offline, Etiketten leer) erscheint in der Admin-App |
+| Netz | Drucker im eigenen Netzsegment der Geräte, nur von den Admin-PCs erreichbar, ohne Internetzugang ([32](32-selbstangriff-sicherheit.md)); Firmware-Stand im Betriebshandbuch |
+| Material testen | Haftung und Ablösbarkeit von 11354 auf Kartonage, Folie und Gerätegehäusen in Woche 10 prüfen |
 
 **Grenze:** Paketdienste verlangen ihr **eigenes Versandetikett** mit ihrem Barcode. Bei Paketversand klebt deshalb zusätzlich das Etikett des Paketdienstes am Paket. Das PPC-Etikett bleibt daneben. Vorgeschriebene Gefahrgut-Kennzeichen (z. B. Lithium-Batterie-Zeichen) müssen beim Paketversand ebenfalls als eigenes Zeichen sichtbar sein; sie lassen sich nicht nur über den QR-Code abbilden (O-56).
 

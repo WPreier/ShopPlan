@@ -1,5 +1,15 @@
 # Änderungen
 
+## 0.5.4 – 2026-12-06
+
+- Wer: Claude (Opus 5.5), beauftragt von Wolfgang Preier (Vorgaben vom 6.12.2026, 20:15 Uhr, und „O-26 PPCBuErf ist angelegt“).
+- **Neue Kapitel:** [28 Eingang und sedat-Cluster](docs/28-eingang-sedat-cluster.md) (Bewertung sedat zentral oder getrennt, Empfehlung drei sedat-Instanzen, sedat 0.3 als n:m-Cluster, Routendienst Valhalla), [29 Transparenz und CRA](docs/29-transparenz-cra.md) (öffentliche Seite ohne Anmeldung, Update-Aufzeichnung, Rechtsquellen nur als Verweis, Lizenzvergleich AGPL/Apache), [30 Lokale Sicherung](docs/30-lokale-sicherung.md), [31 Schnittstellentests und Risiko](docs/31-schnittstellentests-risiko.md), [32 Selbstangriff und Sicherheit](docs/32-selbstangriff-sicherheit.md), [33 Überwachung und Statusseite](docs/33-ueberwachung-statusseite.md).
+- **Entschieden:** O-07 (Defekt-Zuschlag 10 % inkl. USt, USt trägt PPC), O-12 (`tokio-postgres`), O-13 (PQC zuerst, klassischer Rückfall gezählt), O-19 (Pakete nur für Firmen), O-26 (`PPCBuErf` angelegt), O-34 (DYMO LabelWriter 5XL am LAN), O-36 (PDF/A-3b mit eingebetteter E-Rechnung), O-37 (ecosio mit API), O-38 (keine Miete, kein Leasing; O-45 entfällt), O-41 (DigiCert oder GlobalSign), O-51 (installierbare Web-App), O-52 (App regulär, Bestellen nur mit Konto), O-55 (Valhalla), O-57 (Mac mini), O-58 (PostgreSQL ohne automatisches Umschalten), O-59 (`ShopTest`).
+- **Sätze:** PC-Support 105 € je Stunde; Datenlöschungspauschale je Datenträger und Entsorgungspauschale ab 10 kg eingeführt, Beträge offen (O-35).
+- **E-Rechnung:** eingebettet (Factur-X und ebInterface 6.1), Peppol über ecosio auch für den Bund, Eingangsrechnungen über Peppol; Stand ViDA und österreichische Rechtslage eingearbeitet.
+- **Recht:** Rechtsregister um Data Act, Recht auf Reparatur, Ökodesign, NIS-2 und DSA ergänzt (O-64).
+- **Neue offene Punkte:** O-60 bis O-64; neue Vorlaufpunkte V-18 bis V-20; neue Szenarien EIN, OFF, SPI, RAU, DRU, ANG, MON, BEL-08; Testebenen 11 (Rauchtest) und 12 (Gesamttest).
+
 ## 0.5.3 – 2026-12-06
 
 - Wer: Claude (Opus 5.5), beauftragt von Wolfgang Preier (Vorgaben vom 6.12.2026, 15:51 Uhr, und Entscheidung O-53).

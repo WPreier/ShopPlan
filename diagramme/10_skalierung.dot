@@ -1,5 +1,5 @@
 digraph G {
-  graph [rankdir=TB, fontname="Fira Sans", fontsize=22, labelloc=t, label="PPCShop 0.5.3: Skalierung – 1..m Eingänge, 1..k Dienste, 1..n Datenspeicher\n ", nodesep=0.35, ranksep=0.6, pad=0.3, newrank=true];
+  graph [rankdir=TB, fontname="Fira Sans", fontsize=22, labelloc=t, label="PPCShop 0.5.4: Skalierung – 1..m Eingänge, 1..k Dienste, 1..n Datenspeicher\n ", nodesep=0.35, ranksep=0.6, pad=0.3, newrank=true];
   node  [fontname="Fira Sans", fontsize=11, shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#A1A1AA", penwidth=1.2, margin="0.14,0.07"];
   edge  [fontname="Fira Sans", fontsize=9.5, color="#52525B", arrowsize=0.7];
   inet [label="Browser · Apps · Zahlungsanbieter · KI-Assistenten", shape=ellipse];
@@ -11,7 +11,7 @@ digraph G {
   subgraph cluster_s { label="Einzeldienste mit Leiterwahl (Advisory Lock)"; style="rounded,filled"; fillcolor="#FFFBEB"; color="#D97706"; fontsize=13;
     l1 [label="ppc-ledger · ppc-bank · ppc-buerf · Abrechnung\naktiv auf genau einem Knoten, Reserve auf den anderen"]; }
   subgraph cluster_d { label="Daten 1..n"; style="rounded,filled"; fillcolor="#EEF2FF"; color="#4F46E5"; fontsize=13;
-    pw [label="PostgreSQL\nSchreibknoten", shape=cylinder, penwidth=2]; ps [label="synchrones\nReplikat", shape=cylinder]; pr [label="Leseknoten\n1..n−1", shape=cylinder];
+    pw [label="PostgreSQL\nSchreibknoten", shape=cylinder, penwidth=2]; ps [label="WAL-Archiv\nSicherung · PITR", shape=cylinder]; pr [label="Leseknoten\n1..n−1", shape=cylinder];
     rd [label="Redis\nSitzungen · Warenkorb · Limits", shape=cylinder]; q [label="Warteschlangen und Postausgang\n(SKIP LOCKED · LISTEN/NOTIFY)", shape=note]; }
   sig [label="ppc-signer\n(eine VM)", color="#C2410C"];
   pub [label="ppc-pubd\nverteilt Seiten an alle Edge-Knoten", color="#DC2626"];
@@ -19,7 +19,7 @@ digraph G {
   {e1 e2 em} -> {a1 a2 ak} [label=" HTTP/2 · TLS PQC · HMAC\nIdempotenz · Round Robin", fontsize=8];
   {e1 e2 em} -> rd [style=dashed];
   {a1 a2 ak} -> pw [label=" schreiben"]; {a1 a2 ak} -> pr [label=" lesen", style=dashed];
-  pw -> ps [label=" synchron"]; pw -> pr [label=" asynchron", style=dashed];
+  pw -> ps [label=" laufend"]; pw -> pr [label=" asynchron", style=dashed];
   {a1 a2 ak} -> q; q -> l1; l1 -> pw; l1 -> sig;
   pub -> {e1 e2 em} [style=dashed];
 }

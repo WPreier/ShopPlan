@@ -29,8 +29,8 @@ Entwürfe entstehen im nächsten Schritt (V-12) und werden vor Start 1 von einer
 | Nr. | Text | Inhalt |
 |---|---|---|
 | R-20 | **Besondere Bedingungen Software-Abo** | Nutzungsrecht, Updates und Update-Zeitraum, Laufzeit, Verlängerung, Kündigung, Wertsicherung, Sperre, Datenrückgabe |
-| R-21 | **Besondere Bedingungen Hosting – Miete** | Leistung, Verfügbarkeit, Wartung, Sicherung, Haftung, Sperre, Ende und Datenrückgabe |
-| R-22 | **Besondere Bedingungen Hosting – Leasing** (nur Firmen) | Laufzeit, Raten, Eigentum, Versicherung, Übernahmeoption, Rückgabe, vorzeitige Beendigung |
+| R-21 | **Besondere Bedingungen Hosting (Dienstleistung)** | Leistung, Verfügbarkeit, Wartung, Sicherung, Haftung, Sperre, Ende und Datenrückgabe |
+| R-22 | ~~Besondere Bedingungen Leasing~~ **entfällt** (kein Leasing, O-38) | – |
 | R-23 | **Besondere Bedingungen Colocation** | Rackplatz, Strom, Netz, Zutritt, Pflichten des Kunden (Hardware, Lizenzen, Inhalte), Haftung, Sperre (Netz und Zutritt, nicht Strom), Ende |
 | R-24 | **Leistungsbeschreibung und SLA** je Produkt | Verfügbarkeit, Reaktionszeiten, Wartungsfenster, Gutschriften bei Unterschreitung |
 | R-25 | **Auftragsverarbeitungsvertrag (AVV)** | Art 28 DSGVO mit technischen und organisatorischen Maßnahmen, Unterauftragnehmern |
@@ -49,7 +49,7 @@ Entwürfe entstehen im nächsten Schritt (V-12) und werden vor Start 1 von einer
 | R-35 | Bestätigungsmails (Bestellung, Vertrag, Widerruf, Kündigung) | M-Con |
 | R-36 | Mahnungen und Sperrankündigung | Mahnwesen |
 | R-37 | Vorabinformation zur Lastschrift | Abrechnung |
-| R-38 | Hinweis Rücktrittsausnahme bei individuell konfigurierten Servern | Produkt, Kasse (O-19) |
+| R-38 | Hinweis „Pakete nur für Firmen“ an Paketen und in der Kasse | Produkt, Kasse (O-19 entschieden) |
 | R-39 | Rechnungsvermerke (ig Lieferung, Reverse Charge, OSS) | Belegvorlagen |
 | R-40 | Store-Texte und Datenschutzangaben der App (App Privacy, Data safety) | App Store, Google Play |
 | R-41 | Vereinbarung „Erstattung auf mein Bankkonto“ (§ 14 Abs 1 FAGG) | Widerruf, Rückgabe (O-49) |

@@ -8,22 +8,22 @@
 | O-04 | Lizenzierung der Versandverpackungen, Erleichterungen | WKO, Sammelsystem | V-05 |
 | O-05 | Papieroriginale nach dem Scan vernichten? | Steuerberatung | V-01 |
 | O-06 | Ablauf der Entsorgung ohne Abholung | intern, WKO | – |
-| O-07 | Buchung und Umsatzsteuer des 10-%-Zuschlags bei Defekt-Gutschriften | Steuerberatung | V-01 |
+| O-07 | ~~Buchung und USt des 10-%-Zuschlags~~ **entschieden 6.12.2026:** 10 % vom Bruttopreis inkl. USt, die USt trägt PPC; Steuerberatung legt nur das Konto fest | Steuerberatung (Konto) | V-01 |
 | O-08 | Werkverkehr bei eigener Zustellung ins Ausland | WKO | V-05 |
 | O-09 | WORM-Speicher: Anbieter oder eigene Instanz im Cluster | intern | V-08 |
-| O-12 | Rust-Treiber: `sqlx` oder `tokio-postgres` | Woche 1 | – |
-| O-13 | Handelt Windows-TLS (.NET 10) X25519MLKEM768 aus? | Test Woche 1 | – |
+| O-12 | ~~Rust-Treiber~~ **entschieden 6.12.2026: `tokio-postgres`** (mit `deadpool-postgres`, Migrationen mit `refinery`) | – | erledigt |
+| O-13 | ~~Windows-TLS hybrid?~~ **entschieden 6.12.2026:** zuerst immer PQC, Rückfall auf klassisch eingebaut und gezählt, bis alle Gegenstellen umgestellt sind ([14](14-sicherheit-pqc.md)); Test der Windows-Seite in Woche 1 | Test Woche 1 | – |
 | O-14 | EBICS bei der Sparkasse: Auftragsarten, Kosten je Lastschrift | Sparkasse | V-04 |
 | O-15 | Paketdienst und Schnittstelle | intern | V-06 |
 | O-18 | Arbeitsspeicher der Edge-VM nach Messung der echten Mediengröße (seda bleibt ohne Laden bei Bedarf) | Messung Woche 7 | – |
-| O-19 | Ausnahme vom Rücktritt für individuell konfigurierte Server und Pakete? | WKO | V-05 |
+| O-19 | ~~Rücktrittsausnahme für Pakete~~ **entschieden 6.12.2026:** Pakete nur für Firmen, dafür kein Rücktrittsrecht | – | erledigt |
 | O-20 | „200 km“: Luftlinie oder Straßenkilometer | intern | – |
 | O-21 | Qualifizierter Zeitstempel (eIDAS) für Tagessiegel zusätzlich zur Veröffentlichung? | intern | – |
 | O-22 | Angebot und Vertrag mPAY24 (eps, Karten, Wero, Gebühren, Testsystem) | mPAY24 | V-02 |
 | O-23 | ARGE Elektroaltgeräte Versandhandel | WKO | V-05 |
 | O-24 | Schnittstelle zum Ticketsystem (API, Anmeldung, Felder) | intern | – |
 | O-25 | BMD: Import auslösbar? Rückmeldung maschinell? Brücke auf dem BMD-Server? | BMD, Steuerberatung | V-01 |
-| O-26 | Eigenes Repository für die BuErf-Brücke | intern | – |
+| O-26 | ~~Eigenes Repository für die BuErf-Brücke~~ **erledigt 6.12.2026:** Repository `PPCBuErf` angelegt | – | erledigt |
 | O-27 | ~~Umsatz „bis 100.000 €“ pro Tag oder pro Jahr?~~ **Geklärt 6.12.2026: pro Jahr.** Kleinstunternehmen-Ausnahme im BaFG greift für den Online-Shop (Dienstleistung); WCAG 2.2 AA bleibt freiwilliges Ziel | Wolfgang Preier | erledigt |
 | O-28 | GISA-Auszug ablegen; Wortlaut der Gewerbe prüfen (Handel, IT-Dienstleistung, Vermietung) | intern | – |
 | O-29 | Domain des Shops und Namen der Unteradressen | intern | Woche 1 |
@@ -31,31 +31,36 @@
 | O-31 | Signierte MCP-Bestellschnittstelle für Firmen: Verfahren, Freigabe je Firma | intern | nach Start 2 |
 | O-32 | Entsperren des Signierdienstes beim Start: Eingabe oder virtuelles TPM des Clusters | intern | Woche 2 |
 | O-33 | Marktpreis-Quellen: Nutzungsbedingungen und `robots.txt` je Quelle, offizielle Schnittstellen | intern, ggf. Anwalt | Woche 15 |
-| O-34 | Etikettendrucker (Modell) | intern | Woche 10 |
-| O-35 | Stundensatz und Verfahren der Datenlöschung; Löschnorm | intern | Woche 13 |
-| O-36 | PDF/A-Stufe (2b oder 3b), E-Rechnung eingebettet oder getrennt | Test Woche 3 | – |
-| O-37 | Peppol-Zugangspunkt (Anbieter, Kosten) | intern | V-14 |
-| O-38 | Mietgeräte und Leasing: Anlagenbuchhaltung, Leasingart (Operating/Finanzierung), Bewertung Inventur | Steuerberatung | V-11 |
+| O-34 | ~~Etikettendrucker~~ **entschieden 6.12.2026: DYMO LabelWriter 5XL** am LAN beim Lagereingang in Pilgersdorf, Original-DYMO-Etiketten (11354 ablösbar); Haftung der Muster in Woche 10 prüfen | intern | Woche 10 |
+| O-35 | Sätze: **PC-Support 105 € je Stunde** (6.12.2026; netto oder brutto bestätigen). **Offen: Betrag der Datenlöschungspauschale je Datenträger und der Entsorgungspauschale für tragbare Großgeräte ab 10 kg**; Verhältnis zu „Geräte kostenlos“ (5.12.2026) klären; Löschnorm | Wolfgang Preier | Woche 13 |
+| O-36 | ~~PDF/A-Stufe, E-Rechnung eingebettet oder getrennt~~ **entschieden 6.12.2026:** PDF/A-3b mit eingebetteter Factur-X (CII) und ebInterface 6.1 | – | erledigt |
+| O-37 | ~~Peppol-Zugangspunkt~~ **entschieden 6.12.2026: ecosio** mit API-Anbindung; offen nur Angebot, API-Beschreibung, Testzugang | ecosio | V-14 |
+| O-38 | ~~Mietgeräte und Leasing~~ **entschieden 6.12.2026:** Miete und Leasing werden nicht angeboten | – | erledigt |
 | O-39 | OSS: Registrierung, Meldeweg, Quelle der Steuersätze | Steuerberatung | V-11 |
 | O-40 | Übernahme bestehender Kunden, Nummernkreise, offene Posten, laufende Verträge | Steuerberatung, intern | V-11 |
-| O-41 | Code-Signing der Admin-App ohne eigene PKI (öffentliches Zertifikat, Trusted Signing) | intern | V-16 |
+| O-41 | ~~Code-Signing~~ **entschieden 6.12.2026: DigiCert oder GlobalSign** (OV-Zertifikat, Schlüssel auf Token bzw. Cloud-HSM); Anbieter nach Angebot | intern | V-16 |
 | O-42 | entfällt (kein VPN, Vorgabe 6.12.2026) | – | – |
 | O-43 | CRA: Hersteller trotz Open Source, Pflichten für die eigene Software | intern, WKO | – |
-| O-44 | Open-Source-Lizenz (z. B. AGPL-3.0 oder Apache-2.0) | Wolfgang Preier | Woche 1 |
-| O-45 | Leasing an Firmen: Gewerberecht und Bankwesengesetz (Finanzierungsleasing) prüfen; Leasing an Privat ausgeschlossen | WKO | V-05 |
+| O-44 | Open-Source-Lizenz: Vergleich AGPL-3.0 und Apache-2.0 in [29](29-transparenz-cra.md); **Empfehlung Apache-2.0 für Code, CC0 für Dokumentation und öffentliche Daten** | Wolfgang Preier | Woche 1 |
+| O-45 | ~~Leasing an Firmen~~ entfällt (kein Leasing, O-38) | – | – |
 | O-46 | Impressum auf ppc.at: Link auf die abgeschaltete OS-Plattform entfernen, Angaben an den Shop anpassen | intern | sofort |
 | O-47 | ~~HSTS und Sicherheits-Header für `www` und `medien`~~ **erledigt 6.12.2026**: sedat 0.2.1 bis 0.2.4 | – | erledigt |
 | O-48 | ~~Aufteilung der Zahlarten~~ **erledigt 6.12.2026**: Karten und eps über mPAY24, Apple/Google Pay über Stripe | – | erledigt |
 | O-49 | Rücktritt nach Kartenzahlung ohne Zustimmung zur Überweisung: wie ohne Erstattung über den Anbieter lösen (§ 14 Abs 1 FAGG); Formulierung der Vereinbarung | Rechtsprüfung | V-09 |
 | O-50 | Technik der Kunden-App (Empfehlung: SwiftUI und Jetpack Compose mit Rust-Kern) | Wolfgang Preier | Woche 16 |
-| O-51 | Windows und Mac: nur Webseite, installierbare Web-App oder eigene App (Empfehlung: installierbare Web-App) | Wolfgang Preier | Woche 14 |
-| O-52 | Apple-Regeln für Software-Abos und Hosting in der App (In-App-Kauf nötig oder nicht) | Apple, Rechtsprüfung | V-17 |
+| O-51 | ~~Windows und Mac~~ **entschieden 6.12.2026: installierbare Web-App** | – | erledigt |
+| O-52 | ~~Apple-Regeln~~ **entschieden 6.12.2026:** App regulär in beiden Stores; ohne Konto keine Bestellung, sonst alles nutzbar; Abos und Hosting nur im Web abschließen | Apple (Prüfung mit V-17) | V-17 |
 | O-53 | ~~Zustellfunktionen nativ oder PWA~~ **entschieden 6.12.2026: native PPC-App mit Rolle Zusteller**, PWA nur als Notweg | – | erledigt |
 | O-54 | GPS- und Zeiterfassung bei Mitarbeitern: Betriebsvereinbarung bzw. Zustimmung (§ 96a ArbVG, § 10 AVRAG) | Rechtsprüfung | vor dem ersten Mitarbeiter |
-| O-55 | Routenplaner für die Ankunftszeit: selbst betrieben (OSRM oder Valhalla mit OpenStreetMap) | intern | Woche 21 |
+| O-55 | ~~Routenplaner~~ **entschieden 6.12.2026: Valhalla** als eigener interner Dienst, OSM-Daten Mitteleuropa lokal, Schnittstelle `RoutePlanner` ([28](28-eingang-sedat-cluster.md)) | intern | Woche 21 |
 | O-56 | Paketversand: eigenes Etikett des Paketdienstes und Gefahrgutzeichen (Lithium-Batterien) neben dem QR-Etikett | Paketdienst, WKO | V-06 |
-| O-57 | Mac für den iOS-Simulator im Gesamttest (Mac mini im Rechenzentrum oder gemieteter Mac) | Wolfgang Preier | Woche 17 |
-| O-58 | Umschaltung PostgreSQL bei Ausfall: pg_auto_failover oder Hochverfügbarkeit des Proxmox-Clusters | intern | Woche 16 |
-| O-59 | Eigenes Repository `PPCShopTest` und eigenes Projekt für den Gesamttest anlegen | Wolfgang Preier | Woche 1 |
+| O-57 | ~~Mac für den iOS-Simulator~~ **entschieden 6.12.2026: Mac mini** (Kauf durch PPC) | Wolfgang Preier | Woche 17 |
+| O-58 | ~~Umschaltung PostgreSQL~~ **entschieden 6.12.2026:** PostgreSQL fällt nicht aus; kein automatisches Umschalten, Schutz gegen Datenverlust über WAL-Archiv und Sicherung | – | erledigt |
+| O-59 | ~~Repository für den Gesamttest~~ **erledigt 6.12.2026:** Repository `ShopTest` angelegt | – | erledigt |
+| O-60 | Eingang: sedat zentral für alle öffentlichen Namen in drei Instanzen (Variante C) statt getrennter Eingänge; ändert E-02/ADR-03 ([28](28-eingang-sedat-cluster.md)) | Wolfgang Preier | Woche 1 |
+| O-61 | sedat 0.3 (Limits je Route, Upstream-Pools, Gesundheitsprüfung, Cluster-Zustand) im sedat-Repository umsetzen; Reihenfolge und Termin | Wolfgang Preier | V-18 |
+| O-62 | „Hosting als Dienstleistung“ (virtuelle Server als Leistung ohne Geräteüberlassung) bleibt im Angebot? Annahme: ja, nur Miete und Leasing von Geräten entfallen | Wolfgang Preier | Woche 11 |
+| O-63 | Externe VM für Statusseite und Proben: Anbieter in der EU | intern | Woche 7 |
+| O-64 | Neue Rechtsquellen (Data Act, Recht auf Reparatur, Ökodesign, NIS-2, DSA) mit dem Skript nachladen und Betroffenheit prüfen | intern, Rechtsprüfung | V-09 |
 
 Entfallen gegenüber 0.4.1: O-10 (Hosting bei Malama, das Rechenzentrum stellt PPC selbst), O-11, O-16, O-17 (Barcode-Erkennung, jetzt eingebundene Bibliothek).

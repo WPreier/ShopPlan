@@ -81,7 +81,7 @@ ereignisse = ["RUECKTRITT_ERKLAERT", "GUTSCHRIFT_ERSTELLT"]
 | `rueckgabe_anmelden`, `widerruf_erklaeren` | Rückgaben |
 | `ticket_anlegen`, `ticket_status` | Support über den Ticketsystem-Stub (in Staging ein Simulator) |
 | `mandat_erteilen`, `lastschrift_lauf`, `ruecklastschrift` | SEPA über den EBICS-Simulator |
-| `vertrag_abschliessen`, `vertrag_kuendigen` | Abos, Hosting, Leasing, Colocation |
+| `vertrag_abschliessen`, `vertrag_kuendigen` | Abos, Hosting, Colocation |
 | `qr_uebergabe`, `abstellen_mit_foto` | Übergabe-Varianten der Zustellung |
 | `alarm_anlegen`, `optin_bestaetigen`, `abmelden` | Newsletter und Alarme |
 | `crawler_lauf` | Marktpreis-Crawler gegen eine Test-Preisseite |

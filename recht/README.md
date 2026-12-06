@@ -33,7 +33,12 @@ Stand: 5. Dezember 2026. Diese Sammlung ordnet jede Rechtsquelle den Funktionen 
 | 09.12.2026 | Neues Produkthaftungsrecht (Software ist Produkt) | eigene Software-Abos; Händlerhaftung, wenn der Hersteller nicht genannt werden kann |
 | 11.12.2027 | Cyber Resilience Act voll anwendbar | eigene Software: Sicherheitsanforderungen, SBOM, Konformität; Händlerpflichten bei Hardware |
 | 2027 | Let's Encrypt: Merkle Tree Certificates produktiv | Umstieg auf post-quanten-sichere Zertifikate (sedat und sedat-kern) |
-| 01.07.2030 | Strukturierte E-Rechnung für innergemeinschaftliche B2B-Umsätze (ViDA) | Rechnungen an EU-Firmen als EN 16931 (UBL), Meldung statt Zusammenfassender Meldung |
+| 12.09.2025 / 12.09.2026 | Daten-Verordnung (Data Act): Informationspflichten beim Verkauf vernetzter Produkte; Gestaltungspflichten für ab 12.9.2026 in Verkehr gebrachte Produkte | Pflichtblock „Datenzugang“ bei vernetzten Produkten aus Herstellerangaben (Prüfung O-64) |
+| 31.07.2026 | Recht auf Reparatur (RL (EU) 2024/1799), Umsetzung in nationales Recht | Hinweis auf Reparaturmöglichkeiten, Reparatur-Informationsformular, wenn PPC Reparaturen anbietet (Prüfung O-64) |
+| laufend | Ökodesign-Verordnung (VO (EU) 2024/1781): Vernichtungsverbot unverkaufter Ware gilt nicht für Kleinst- und Kleinunternehmen; digitaler Produktpass je Produktgruppe, sobald delegierte Rechtsakte gelten | Feld für den Produktpass-Link je Artikel vorgesehen |
+| laufend | NIS-2 und österreichische Umsetzung: PPC ist als Kleinstunternehmen voraussichtlich nicht erfasst (Rechenzentrumsdienste erst ab mittlerer Größe) | Betroffenheit prüfen (O-64); Maßnahmen aus [32](../docs/32-selbstangriff-sicherheit.md) gelten ohnehin |
+| laufend | Digital Services Act: der Shop ist keine Plattform (keine fremden Händler), nur allgemeine Pflichten für Vermittlungsdienste kommen in Frage | Prüfung O-64 |
+| 01.07.2030 | Strukturierte E-Rechnung für innergemeinschaftliche B2B-Umsätze (ViDA) | Rechnungen an EU-Firmen als EN 16931 (UBL über Peppol, eingebettet als Factur-X), Ausstellung binnen 10 Tagen, Meldung in nahezu Echtzeit statt Zusammenfassender Meldung; ab Start vorbereitet ([12](../docs/12-buchfuehrung-bmd.md)) |
 
 ## Pflichten und Umsetzung
 
@@ -51,7 +56,7 @@ Die Spalte „Umsetzung“ verweist auf Kapitel in [`docs/`](../docs/).
 | Rücktritt 14 Tage, Muster-Belehrung und Muster-Formular | §§ 11–13 FAGG, Anhang I | Rechtstexte, Konto, Rückgabeprozess ([10](../docs/10-rueckgaben-guthaben.md)) |
 | Widerrufsbutton (Online-Rücktrittsfunktion) ab 1.10.2026 | § 13a FAGG idF VerbRÄG 2026, RL (EU) 2023/2673 | Seite „Vertrag widerrufen“ auf `konto.<shop>` ohne Anmeldung, Bestätigung „Widerruf bestätigen“, sofortige Eingangsbestätigung per Mail mit Zeitpunkt ([04](../docs/04-dienste-api-mcp.md), [10](../docs/10-rueckgaben-guthaben.md)) |
 | Rückzahlung binnen 14 Tagen, gleiches Zahlungsmittel | § 14 FAGG | Erstattung über Stripe bzw. Überweisung (pain.001 über EBICS); Guthaben nur auf ausdrückliche Wahl |
-| Ausnahmen vom Rücktritt, z. B. nach Kundenspezifikation angefertigte Waren | § 18 Abs 1 Z 3 FAGG | **prüfen:** individuell konfigurierte Server; nur mit Hinweis vor Bestellung |
+| Ausnahmen vom Rücktritt, z. B. nach Kundenspezifikation angefertigte Waren | § 18 Abs 1 Z 3 FAGG | Pakete werden nur an Firmen verkauft (O-19, 6.12.2026), dort gilt das FAGG nicht; einzelne Artikel für Privatkunden ohne Ausnahme |
 | Impressum, Offenlegung, Geschäftsangaben | § 5 ECG, § 25 MedienG, § 14 UGB, § 63 GewO | statische Seite aus Markdown im Repo `inhalte/` ([03](../docs/03-webseiten-seda.md), [24](../docs/24-rechtstexte.md)) |
 | Hinweis auf Schlichtungsstelle (Internet Ombudsstelle) und Teilnahmebereitschaft | AStG | Impressum/AGB; **kein** Link auf die OS-Plattform |
 

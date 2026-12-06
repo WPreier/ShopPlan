@@ -12,11 +12,11 @@ Diese Trennung hält zwei Wege offen:
 |---|---|
 | Katalog | Produkte, Merkmale, Kategorien, Artikelgruppen, Bilder, 3D-Modelle, Pflichtangaben, Kompatibilitätsmerkmale, Zuordnung zu Händlerartikeln, Seiten neu erzeugen, Prüfung „veröffentlichbar“ |
 | Pakete | Paket-Editor: Stückliste aus Produkten und Dienstleistungen, Wahlpositionen, automatischer Preis, Kompatibilitätsprüfung, Vorschau |
-| Beschaffung | Feeds, Laufprotokolle, Lieferantenbestellungen, Wareneingang mit Seriennummern und Etikettendruck, Reklamationen beim Lieferanten |
+| Beschaffung | Feeds, Laufprotokolle, Lieferantenbestellungen, Wareneingang mit Seriennummern und Etikettendruck auf dem DYMO LabelWriter 5XL am LAN ([09](09-lieferung.md)), Reklamationen beim Lieferanten |
 | Preise | Regeln, Vorschläge freigeben, Kundenkonditionen, **Zahlart-Rabatte je Artikel, Gruppe, Kunde**, Aktionen, **Marktpreise mit Verlauf** |
 | Kunden | Konten, Firmen und Firmenbenutzer, Freigabe für Rechnungskauf, Kreditlimit, UID-Prüfungen, SEPA-Mandate, Sperren, Direktkunden, DSGVO-Anfragen |
 | Aufträge | Bestellungen, Angebote, Rechnungen, offene Posten, Skonto, **Mahnwesen**, Zahlungsabgleich (camt, Stripe), Rückbuchungen |
-| Verträge | Abos, Miete, Leasing, Colocation: anlegen, ändern, verlängern, kündigen, sperren; Abrechnungslauf; Mietgeräte |
+| Verträge | Abos, Hosting, Colocation: anlegen, ändern, verlängern, kündigen, sperren; Abrechnungslauf; Hosting-Hardware und Colocation-Geräte |
 | Lieferung | Touren planen und freigeben, Zustell-Konten und Passkeys sperren, Pakete, Lieferstörungen |
 | Rückgaben | Widerrufe, Abholungen, Datenlöschung, Entsorgung, Gutschriften, Guthaben, Rücküberweisungen |
 | Support | Liste der verknüpften Tickets im Ticketsystem, Erfassung von Widerrufen und Gewährleistungsfällen aus Tickets |
@@ -41,7 +41,7 @@ Diese Trennung hält zwei Wege offen:
    - Sperre und Entsperrung
    - Freigabe einer Belegvorlage
 5. Rollen für spätere Mitarbeiter: Verwaltung, Zustellung, Buchhaltung (nur lesen), Technik.
-6. Verteilung als MSIX-Paket, signiert mit einem Code-Signing-Zertifikat einer öffentlichen Stelle oder über Microsoft Store/Trusted Signing (O-41). Bau per PowerShell.
+6. Verteilung als MSIX-Paket, signiert mit einem **OV-Code-Signing-Zertifikat von DigiCert oder GlobalSign** (Entscheidung 6.12.2026, O-41). Der Schlüssel liegt nach den Regeln des CA/Browser-Forums auf einem Hardware-Token bzw. im Cloud-HSM des Anbieters (DigiCert KeyLocker bzw. GlobalSign-Cloud-Signatur), nie als Datei. Die Laufzeit ist begrenzt (höchstens rund 15 Monate), daher jährlicher Wechsel im Betriebshandbuch. Signiert wird beim Release-Bau auf dem Build-Rechner; zusätzlich signiert ppc-signer das Release-Manifest. Bau per PowerShell. Das ist kein Widerspruch zu „keine eigene PKI“: Das Zertifikat stammt von einer öffentlichen Stelle.
 
 ## Admin-MCP
 

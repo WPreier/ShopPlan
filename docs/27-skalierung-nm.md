@@ -7,7 +7,7 @@
 | Ziel | Bedeutung |
 |---|---|
 | Waagrecht erweiterbar | mehr Last durch **weitere Knoten**, nicht durch einen größeren Server |
-| Ausfallsicher | ein Knoten fällt aus, die anderen übernehmen ohne Datenverlust |
+| Ausfallsicher | ein Eingangs- oder Dienstknoten fällt aus, die anderen übernehmen ohne Datenverlust; die Datenbank gilt als immer verfügbar (O-58) |
 | Einfach im Kleinen | Zum Start läuft alles auf je **einem** Knoten (m = 1, n = 1). Dieselben Programme laufen ohne Umbau auf mehreren Knoten. |
 | Ohne neue Fremdsysteme | kein Kafka, kein Kubernetes, kein Konsens-Cluster. Koordination über **PostgreSQL** und **Redis**, die ohnehin da sind. |
 
@@ -27,7 +27,7 @@ Das Mengengerüst (bis 100 Bestellungen pro Tag) braucht anfangs keine Skalierun
 
 | Von → zu | Beziehung | Weg | Wie die Auswahl geschieht |
 |---|---|---|---|
-| Internet → Edge | 1:m | DNS mit mehreren Adressen je Name, kurze TTL; optional eine gemeinsame Adresse über VRRP (keepalived) je Standort | Ein Knoten mit Fehler wird aus dem DNS bzw. der VRRP-Gruppe genommen (Gesundheitsprüfung) |
+| Internet → Edge | 1:m | DNS mit mehreren Adressen je Name, kurze TTL; optional eine gemeinsame Adresse über VRRP (keepalived) je Standort; mit sedat 0.3 tauschen die Knoten Sperren und Zähler aus ([28](28-eingang-sedat-cluster.md)) | Ein Knoten mit Fehler wird aus dem DNS bzw. der VRRP-Gruppe genommen (Gesundheitsprüfung) |
 | sedat → seda | 1:1 je Knoten | lokal | jeder Edge-Knoten hat seine eigenen seda-Instanzen |
 | Edge → Dienste | m:k | HTTP/2 über TLS 1.3 (X25519MLKEM768), jede Anfrage HMAC-signiert, mit **Idempotenz-Schlüssel** | **clientseitige Lastverteilung** in `sedat-kern`: Liste der Dienstknoten aus der Konfiguration, Gesundheitsprüfung, Round Robin, Wiederholung bei Fehler auf einem anderen Knoten |
 | Dienste → PostgreSQL | k:n | TLS (PQC), `scram-sha-256` | **Schreiben** immer auf den Schreibknoten (über einen festen Namen, der bei Umschaltung neu zeigt); **Lesen** für Katalog, Suche und Auswertungen auf Leseknoten; was der Kunde gerade geschrieben hat, liest er vom Schreibknoten |
@@ -59,11 +59,11 @@ Manche Aufgaben dürfen nur einmal gleichzeitig laufen: das Journal (fortlaufend
 | Stufe | n Datenspeicher | Wann |
 |---|---|---|
 | 1 | ein PostgreSQL | Start |
-| 2 | Schreibknoten plus **synchrones Replikat** (kein Datenverlust bei Ausfall) | ab Start 1 empfohlen |
+| 2 | Schreibknoten plus Replikat **nur zum Lesen bzw. für Wartung**, nicht für die Ausfallsicherheit (O-58) | bei Bedarf |
 | 3 | zusätzlich **Leseknoten** für Katalog, Suche, Auswertungen, Crawler | wenn Lesen den Schreibknoten bremst |
 | 4 | **Aufteilung nach Fachbereich** in eigene Datenbanken: Shop und Journal, Marktpreise und Crawler, Statistik | wenn ein Bereich viel Last erzeugt; die Schemas sind dafür schon getrennt ([05](05-daten-postgresql-redis.md)) |
 
-Umschalten auf das Replikat bei Ausfall: mit einem Werkzeug ohne Python, z. B. `pg_auto_failover`, oder über die Hochverfügbarkeit des Proxmox-Clusters (E-12) [Auswahl O-58].
+**Vorgabe O-58 (6.12.2026):** PostgreSQL fällt nicht aus. Der Plan nimmt an, dass Hardware und VM-Software darunter immer korrekt laufen und alle Updates installiert sind. Deshalb **kein automatisches Umschalten** (kein `pg_auto_failover`). Gegen Datenverlust durch Angriff oder Bedienfehler bleiben laufende WAL-Archivierung, tägliche Vollsicherung und Wiederherstellung auf jeden Zeitpunkt ([16](16-betrieb.md), [32](32-selbstangriff-sicherheit.md)).
 
 ### 6. Dienstverzeichnis ohne Zusatzsystem
 
@@ -88,7 +88,7 @@ Reihenfolge kommt nie aus der Uhr eines Knotens, sondern aus der Datenbank (Sequ
 | 1 | Regeln festschreiben: zustandslos, Idempotenz, Warteschlangen-Tabelle, Leiterwahl, Dienstverzeichnis in `sedat-kern` |
 | 2 | ppc-ledger mit Leiterwahl; Test: Leiter fällt aus, zweiter übernimmt, Kette lückenlos |
 | 7 | ppc-pubd verteilt an mehrere Edge-Knoten |
-| 16 | Lasttest mit **zwei** Edge-Knoten, **zwei** App-Knoten, Schreibknoten plus Replikat; Ausfall je eines Knotens während des Tests |
+| 16 | Lasttest mit **zwei** Edge-Knoten (sedat-Cluster, [28](28-eingang-sedat-cluster.md)), **zwei** App-Knoten und einem Schreibknoten; Ausfall je eines Edge- bzw. App-Knotens während des Tests |
 
 Szenarien: SKA-01 bis SKA-06 in [tests/szenarien.md](../tests/szenarien.md).
 

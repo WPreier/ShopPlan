@@ -22,40 +22,43 @@ Was keine KI verkürzt, sind Antworten und Freigaben von Partnern. Die Vorlaufpu
 | V-08 | Objektspeicher | WORM mit Object Lock (O-09) | Woche 2 |
 | V-09 | Rechtsprüfung | Entwürfe aus [24](24-rechtstexte.md) prüfen lassen; Abgleich des Rechtsregisters mit den Originaltexten | Start 1 |
 | V-10 | Distributoren | Zugänge und Formate (PPC selbst) | Woche 4 |
-| V-11 | Steuerberatung | OSS, Anlagen (Miete, Leasing), Inventurbewertung, Übernahme bestehender Kunden (O-38 bis O-40) | Woche 6, Woche 11 |
+| V-11 | Steuerberatung | OSS, Inventurbewertung, Übernahme bestehender Kunden (O-39, O-40) | Woche 6, Woche 11 |
 | V-12 | Rechtstexte | Entwürfe erstellen (AGB Privat und Firma, Hosting-Bedingungen, AV-Vertrag u. a.) | V-09 |
 | V-13 | OeNB | Gläubiger-Identifikationsnummer für SEPA-Lastschrift | Woche 11 |
-| V-14 | E-Rechnung | Registrierung bei E-Rechnung.gv.at (USP), Peppol-Zugangspunkt wählen (O-37) | Woche 3 |
+| V-14 | E-Rechnung | Registrierung bei E-Rechnung.gv.at (USP); **ecosio**: Vertrag, API-Zugang, Testteilnehmer im Peppol-Testnetz (O-37) | Woche 3 |
 | V-15 | Preisportale | Händlerkonten Geizhals, idealo, Google Merchant Center | Woche 14 |
-| V-16 | Code-Signing | Zertifikat oder Trusted Signing für die Admin-App (O-41) | Woche 5 |
-| V-17 | Apple, Google | D-U-N-S-Nummer, Apple Developer Program und Google-Play-Konsole als Organisation | Woche 17 |
+| V-16 | Code-Signing | OV-Zertifikat bei DigiCert oder GlobalSign bestellen (Validierung der Firma dauert Tage bis Wochen) (O-41) | Woche 5 |
+| V-17 | Apple, Google | D-U-N-S-Nummer, Apple Developer Program und Google-Play-Konsole als Organisation; Mac mini kaufen (O-57) | Woche 17 |
+| V-18 | sedat (PPC) | sedat 0.3: Limits je Route, lange Streams, Upstream-Pools, Gesundheitsprüfung, Netzfilter je Route, Cluster-Zustand ([28](28-eingang-sedat-cluster.md), O-60, O-61) | Woche 8 (Umschaltung der Dienste hinter sedat) |
+| V-19 | Externer Anbieter | kleine VM in der EU für Statusseite und Proben (O-63) | Woche 7 |
+| V-20 | Wolfgang Preier | PC für die lokale Sicherung einrichten, `ppc-spiegel` täglich, zwei verschlüsselte externe Datenträger ([30](30-lokale-sicherung.md)) | Woche 1 |
 
 ## Modulwochen
 
 | Woche | Modul | Inhalt | Abnahme |
 |---|---|---|---|
-| 0 | Abstimmung | Plan 0.5.0 gemeinsam prüfen, offene Punkte O-28 ff. klären, Freigabe | Plan freigegeben |
-| 1 | Fundament | Repositories (Workspace, `PPCShopTest`), Regeln für Skalierung (zustandslos, Idempotenz, Warteschlangen, Leiterwahl), Gesamttest-Grundgerüst, Lizenz, CI (cargo-deny, SBOM, Geheimnissuche), `sedat-kern` aus sedat übernehmen, Let's Encrypt DNS-01 für alle Namen, PostgreSQL und Redis mit TLS (PQC), Rollen, Staging; Test Windows-TLS (O-13) | Handshake X25519MLKEM768 an allen Eingängen und zur Datenbank; JOU-01 |
+| 0 | Abstimmung | Plan 0.5.4 gemeinsam prüfen, offene Punkte O-28 ff. klären, Freigabe | Plan freigegeben |
+| 1 | Fundament | Repositories (Workspace, `ShopTest`, `PPCBuErf`), Spiegel auf dem PC (`ppc-spiegel`), Rauchtest-Grundgerüst mit ersten Simulatoren, `ppc-probe` mit inneren Proben, CI-Schritte als Skripte unabhängig von GitHub, Transparenzseite `/offen/` (Grundgerüst, `security.txt`), Regeln für Skalierung (zustandslos, Idempotenz, Warteschlangen, Leiterwahl), Gesamttest-Grundgerüst, Lizenz, CI (cargo-deny, SBOM, Geheimnissuche), `sedat-kern` aus sedat übernehmen, Let's Encrypt DNS-01 für alle Namen, PostgreSQL und Redis mit TLS (PQC), Rollen, Staging; Test Windows-TLS (O-13) | Handshake X25519MLKEM768 an allen Eingängen und zur Datenbank; JOU-01 |
 | 2 | Journal | Postausgang, ppc-ledger, ppc-signer, ppc-verify, Tagessiegel, WORM, öffentliche Siegel, Nummernkreise | JOU-01 bis JOU-05 |
 | 3 | Belege | ppc-docgen mit Typst-Vorlagen (Rechnung, Gutschrift, Lieferschein, Bestätigung, Mahnung, Angebot), PDF/A, ebInterface 6.1, UBL; Mails über M-Con | BEL-01 bis BEL-07 |
 | 4 | Katalog, Import, Preis | Schemas, Pflichtangaben, Artikelgruppen, zwei Feeds, Zuordnung, Kalkulation, Rabatte inkl. Zahlart, Schutzregeln, Kompatibilitätsmerkmale, Lieferzeit-Historie | IMP-01 bis IMP-03, KOM-01; 20 Produkte kalkuliert |
 | 5 | Admin-App Grundgerüst | Admin-API, Admin-MCP, Passkey-Anmeldung und -Bestätigung, Katalog, Preise, Kunden, Aufträge auf Rechnung, Journal lesen | ADM-01 bis ADM-03 |
 | 6 | Buchführung, Bank | ppc-buerf, Testimport bei der Steuerberatung, ppc-bank (camt-Abgleich), offene Posten, Skonto, Steuer-Regeltabelle, OSS-Grundlage | BUE-01 bis BUE-03, ZAH-07 bis ZAH-09 → **Start 0: interne Auftragsabwicklung** (Direktkunden, Rechnung, E-Rechnung, Journal, BuErf) |
-| 7 | Seiten | seda 0.2.4 einrichten (zwei Instanzen), ppc-sitegen, ppc-pubd, Layout-Vertrag, Produkt- und Paket-Template mit Pflichtblöcken, Medien (Bilder, 3D), Inhalte aus Markdown | KAT-01 bis KAT-09, SED-01 bis SED-05 |
-| 8 | Konto | ppc-edge mit sedat-kern, Passkeys, Firmen und Firmenbenutzer, Kundenakte, Widerruf ohne Anmeldung, DSGVO, ALTCHA | KON-01 bis KON-12, SEC-02, SEC-03 |
+| 7 | Seiten | seda 0.2.4 einrichten (zwei Instanzen), externe Status-VM und `status.<shop>`, ppc-sitegen, ppc-pubd, Layout-Vertrag, Produkt- und Paket-Template mit Pflichtblöcken, Medien (Bilder, 3D), Inhalte aus Markdown | KAT-01 bis KAT-09, SED-01 bis SED-05 |
+| 8 | Konto | ppc-edge mit sedat-kern bzw. hinter sedat-dienste (O-60), Passkeys, Firmen und Firmenbenutzer, Kundenakte, Widerruf ohne Anmeldung, DSGVO, ALTCHA | KON-01 bis KON-12, SEC-02, SEC-03 |
 | 9 | Kasse | Warenkorb, Kasse, Pflichtinformationen, Zahlart-Rabatte, Lieferprognose, Kompatibilitätswarnung, UID Stufe 2, Bestellbutton, Bestätigung | KAS-01 bis KAS-16, RUE-01 |
 | 10 | Lieferung | Zustell-API, Paketseite und QR-Etikett mit Pinguin, Zustell-PWA als Notweg, Signierseite, Abstellen mit Foto, Touren, Lieferstörungen, Wareneingangskontrolle | LIE-01 bis LIE-05, LIE-08 bis LIE-10 → **Start 1: Firmen- und Direktkunden auf Rechnung** |
-| 11 | Verträge | Abos, Miete, Leasing, Colocation, Abrechnungslauf, SEPA-Mandate, pain.008, Rücklastschriften, Mahnwesen, Kunden- und Leistungssperre | VER-01 bis VER-08, SEP-01 bis SEP-04, MAH-01 bis MAH-04 |
+| 11 | Verträge | Abos, Hosting, Colocation, Abrechnungslauf, SEPA-Mandate, pain.008, Rücklastschriften, Mahnwesen, Kunden- und Leistungssperre | VER-01 bis VER-08, SEP-01 bis SEP-04, MAH-01 bis MAH-04 |
 | 12 | Online-Zahlung | Zahlungsadapter, Stripe, mPAY24 (SOAP-Client), ppc-payhook, Erstattungen nur per pain.001 mit vereinbartem Erstattungsweg, Rückbuchungen | ZAH-01 bis ZAH-06, ZAH-10, ZAH-11 |
 | 13 | Rückgaben, Support | Widerruf-Ablauf, Rückgabe, Entsorgung, Datenlöschung, Gutschrift mit Auszahlung, RMA, Ticketsystem-Stub, Zeitleiste | RUE-01 bis RUE-10, SUP-01 bis SUP-03, LIE-07 → **Start 2: Privatkunden online** |
-| 14 | Marketing | Newsletter und Alarme mit Double-Opt-in, Preisvergleich-Feeds, Sitemap, strukturierte Daten, ppc-stats; installierbare Web-App für Windows und Mac (falls O-51 so entschieden) | ALA-01 bis ALA-06, MKT-01 |
+| 14 | Marketing | Newsletter und Alarme mit Double-Opt-in, Preisvergleich-Feeds, Sitemap, strukturierte Daten, ppc-stats; installierbare Web-App für Windows und Mac (O-51) | ALA-01 bis ALA-06, MKT-01 |
 | 15 | Pakete, Marktpreise | Paket-Editor vollständig, automatische Auspreisung, ppc-crawl mit ersten Quellen, Marktpreise in der Admin-App, Kompatibilität in Shop und Paket-Editor | PAK-01 bis PAK-04, MKT-02, MKT-03, KOM-02 |
-| 16 | Paket, MCP, Gesamtprüfung | Lasttest mit je zwei Edge- und App-Knoten und Replikat (SKA-01 bis SKA-06), Paketdienst, ppc-mcp (anonym, Warenkorb vorbereiten, Ticket-Stub), OSS-Meldedaten, Inventur, Lasttest, KI-Gesamtprüfung, eigene Sicherheitsprüfung | LIE-06, MCP-01 bis MCP-03, OSS-01 bis OSS-03, alle A-Szenarien grün |
+| 16 | Paket, MCP, Gesamtprüfung | erster vollständiger Angriffstag je Angreifer und Wiederanlauf-Übung mit Stoppuhr ([32](32-selbstangriff-sicherheit.md)); Lasttest mit je zwei Edge- und App-Knoten (SKA-01 bis SKA-06), Paketdienst, ppc-mcp (anonym, Warenkorb vorbereiten, Ticket-Stub), OSS-Meldedaten, Inventur, Lasttest, KI-Gesamtprüfung, eigene Sicherheitsprüfung | LIE-06, MCP-01 bis MCP-03, OSS-01 bis OSS-03, alle A-Szenarien grün |
 | 17 | App-Grundlage | `ppc-app-kern` (Rust, UniFFI), App-Endpunkte und Push-Registrierung in ppc-edge, Domain-Verknüpfung, Store-Konten | APP-01 |
 | 18 | iPhone-App | Katalog, Konto, Passkey, Warenkorb, Kasse | APP-02 bis APP-05 |
 | 19 | Android-App | gleicher Umfang | APP-02 bis APP-05 |
 | 20 | App fertigstellen | Push, Scan, QR-Übergabe, Barrierefreiheit | APP-06 bis APP-09 |
-| 21 | Rolle Zusteller | Zusteller-ID und Geräteschlüssel, Hintergrund-Standort alle 5 Minuten, Live-Verfolgung mit Alarmen, Routenplaner (OSM), Passwortsafe, Zeiterfassung mit GPS und Übernahme in Rechnungen, Store-Einreichung | LIE-11 bis LIE-18 → **Start 3: PPC-App** |
+| 21 | Rolle Zusteller | Zusteller-ID und Geräteschlüssel, Hintergrund-Standort alle 5 Minuten, Live-Verfolgung mit Alarmen, Routendienst Valhalla mit OSM-Daten Mitteleuropa (Routing-VM), Passwortsafe, Zeiterfassung mit GPS und Übernahme in Rechnungen, Store-Einreichung | LIE-11 bis LIE-18 → **Start 3: PPC-App** |
 
 **Start 0** (nach Woche 6): Direktkunden werden in der Admin-App erfasst, Rechnungen und E-Rechnungen kommen aus dem System, das Journal läuft mit Siegeln, der erste BuErf-Monat geht an die Steuerberatung. Kein öffentlicher Shop.
 
@@ -63,7 +66,7 @@ Was keine KI verkürzt, sind Antworten und Freigaben von Partnern. Die Vorlaufpu
 
 **Start 2** (nach Woche 13) setzt zusätzlich voraus: Stripe freigeschaltet, Widerrufsbutton und Erstattung getestet.
 
-**Jeder Start und jeder spätere Rollout** setzt einen vollständig erfolgreichen Gesamttest voraus ([26](26-gesamttest.md)).
+**Jeder Start und jeder spätere Rollout** setzt einen vollständig erfolgreichen Gesamttest voraus ([26](26-gesamttest.md)). **Jede Änderung** löst den Rauchtest aller Funktionen aus ([31](31-schnittstellentests-risiko.md)).
 
 **Start 3** (nach Woche 21) setzt voraus: Store-Konten als Organisation, Prüfung durch Apple und Google bestanden, Datenschutzangaben in beiden Stores.
 

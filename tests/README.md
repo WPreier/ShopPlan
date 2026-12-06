@@ -26,7 +26,9 @@ Ziel: **Jede Funktion, jede API und jedes MCP-Werkzeug wird automatisch geprüft
 | 7 Barrierefreiheit | jede Seitenvorlage | axe-core über Playwright | nach jeder Template-Änderung |
 | 8 Last | 200 gleichzeitige Besucher, 20 gleichzeitige Bestellungen, seda-Speicherbudget | `goose` (Rust) | vor jedem Start und monatlich |
 | 9 KI-Prüfung | erkundendes Testen aller Szenarien, Rechtsprüfung der Seiten | KI-Agent mit `ppc-test-mcp` und Browser | wöchentlich und vor jedem Start |
-| 10 Sicherheit | eigene externe Prüfung durch PPC | eigene Werkzeuge; Grundlage: Ebenen 2, 4, 5 | vor Start und nach großen Änderungen |
+| 10 Sicherheit | Selbstangriff `ppc-angriff` (automatisch) und Angriffstag je Angreifer (von Hand), [32](../docs/32-selbstangriff-sicherheit.md) | ShopTest, `testssl.sh`, `nuclei`, `ffuf`; Grundlage: Ebenen 2, 4, 5 | automatisch in jedem Gesamttest; von Hand vierteljährlich |
+| 11 Rauchtest | alle Funktionen und alle Schnittstellen IF-01 bis IF-24 hin und zurück gegen Simulatoren, [31](../docs/31-schnittstellentests-risiko.md) | ShopTest | **nach jeder Änderung**, unter 10 Minuten; in der Produktion alle 5 Minuten als Probe |
+| 12 Gesamttest | kompletter Ablauf mit virtuellen Systemen, [26](../docs/26-gesamttest.md) | ShopTest | vor jedem Rollout und jede Nacht |
 
 ## Testumgebungen
 
@@ -64,7 +66,7 @@ Alle Dienste beziehen die Zeit über eine Schnittstelle `Uhr`. In Staging-Builds
 ## Abnahmeregeln
 
 1. Kein Commit ohne grüne Ebenen 1, 3 und 4.
-2. Keine Auslieferung nach Produktion ohne grüne Ebenen 5 bis 7 auf Staging.
+2. Keine Auslieferung nach Produktion ohne grüne Ebenen 5 bis 7 und 10 bis 12 auf Staging. Jede Änderung, gleich wie klein, löst Ebene 11 aus; keine Änderung gilt als lokal.
 3. Kein Start (1 oder 2) ohne die Ebenen 8 bis 10, ohne fehlerfreien BMD-Testimport und ohne alle Szenarien mit Priorität A.
 4. Jeder gefundene Fehler bekommt zuerst einen Test, der ihn zeigt, dann die Korrektur.
 5. Nach jedem Testlauf prüft `ppc-verify` das Journal der Testumgebung. Ein Testlauf, der das Journal beschädigt, ist rot, auch wenn alle anderen Prüfungen grün sind.

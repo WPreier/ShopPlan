@@ -22,6 +22,8 @@ Das vollständige Testkonzept liegt im Ordner [`tests/`](../tests/):
 7. **Integrität:** Nach jedem Testlauf prüft `ppc-verify` Journal und Postausgang.
 8. **Belege:** Jede Belegvorlage wird mit Beispieldaten erzeugt, auf PDF/A geprüft (veraPDF) und gegen ein Referenzbild verglichen; jede E-Rechnung gegen das ebInterface- bzw. UBL-Schema und die EN-16931-Regeln.
 
+Neu in 0.5.4: **Rauchtest aller Funktionen nach jeder Änderung** und Simulatoren für jede externe Schnittstelle mit Risikobewertung ([31](31-schnittstellentests-risiko.md)); **Selbstangriff** `ppc-angriff` in jedem Gesamttest ([32](32-selbstangriff-sicherheit.md)); aktive Proben in der Produktion ([33](33-ueberwachung-statusseite.md)); Szenarien EIN, OFF, SPI, RAU, DRU, ANG, MON, BEL-08.
+
 Neu in 0.5.3: **vollautomatischer Gesamttest** mit virtuellen Systemen vor jedem Rollout, siehe [26](26-gesamttest.md); Skalierung SKA-01 bis SKA-06 ([27](27-skalierung-nm.md)); Zustellung LIE-11 bis LIE-18; Wareneingang LIE-04a; Bestellgrenze ZAH-14, ZAH-15.
 
 Neu in 0.5.2: Kunden-App (APP-01 bis APP-09), mPAY24 (ZAH-12, ZAH-13), Erstattung aufs Konto (RUE-03, RUE-06, RUE-07).

@@ -23,11 +23,24 @@ Siegel, Manifeste, Releases und BuErf-Pakete signiert `ppc-signer` mit eigenen S
 | ppc-edge, ppc-payhook, ppc-mcp → ppc-core | TLS 1.3, X25519MLKEM768 | Let's-Encrypt-Zertifikat von ppc-core; HMAC-Signatur je Anfrage |
 | ppc-core → PostgreSQL, Redis | TLS 1.3, X25519MLKEM768 (OpenSSL 3.5) | Let's-Encrypt-Zertifikat; scram-sha-256 bzw. ACL-Passwort |
 | ppc-core, ppc-ledger → ppc-signer | TLS 1.3, X25519MLKEM768 | HMAC je Client und Zweck |
-| Admin-PC → admin.<shop> | TLS 1.3 über die Windows-TLS-Bibliothek (hybride Gruppe prüfen, O-13) | Passkey; jede Änderung mit Passkey bestätigt |
+| Admin-PC → admin.<shop> | TLS 1.3 über die Windows-TLS-Bibliothek; hybrid bevorzugt, X25519 als Rückfall (O-13 entschieden) | Passkey; jede Änderung mit Passkey bestätigt |
 | PPC-App (Rolle Zusteller) → konto.<shop> | TLS 1.3 | Passkey und Geräteschlüssel (Secure Enclave bzw. StrongBox) mit Zusteller-ID; Passwortsafe Ende-zu-Ende verschlüsselt |
 | ppc-bank → Bank | EBICS 3.0 über TLS | EBICS-Schlüssel der Bank |
 | Siegel, Manifeste, Releases, BuErf-Pakete | – | Ed25519 **und** ML-DSA-65, beide Pflicht |
 | Sicherungen | Sache des Rechenzentrums; Datenbanksicherungen zusätzlich mit AES-256-GCM, Schlüssel gekapselt mit ML-KEM-768 + X25519 | – |
+
+**Rückfall auf ältere Kryptografie (O-13, entschieden 6.12.2026):** Im ersten Schritt wird **immer die höchstmögliche Sicherheit mit PQC** ausgehandelt. Weil die Umstellung aller Gegenstellen dauert, ist ein **Rückfall** eingebaut:
+
+| Verbindung | Bevorzugt | Rückfall | Regel |
+|---|---|---|---|
+| Browser, Apps, Partner → Eingang | X25519MLKEM768 | X25519, dann secp256r1 (nur TLS 1.3) | erlaubt; jede Verbindung mit Rückfall wird gezählt (Kennzahl je Name), Anteil öffentlich auf der Transparenzseite |
+| Admin-PC (Windows, .NET 10) → `admin` | X25519MLKEM768, sobald Windows es aushandelt | X25519 | erlaubt, bis die Windows-TLS-Bibliothek die hybride Gruppe kann; Test in Woche 1, danach Rückfall abschalten |
+| Dienst → Dienst (beide Seiten eigen) | X25519MLKEM768 | – | **kein Rückfall**: beide Seiten sind eigener Code |
+| PostgreSQL, Redis | X25519MLKEM768 (OpenSSL 3.5) | X25519 | nur bis zur Umstellung der Client-Bibliothek; Datum im Betriebshandbuch |
+| Bank (EBICS), Stripe, mPAY24, ecosio, Paketdienst | was der Partner anbietet, hybrid bevorzugt | klassisch | erlaubt, der Partner bestimmt; Kennzahl je Partner |
+| Siegel, Manifeste, Releases | Ed25519 **und** ML-DSA-65 | – | kein Rückfall, beide Signaturen Pflicht |
+
+Ein Rückfall wird nie still hingenommen: Die Statusseite zeigt intern Orange, wenn eine Verbindung, die schon hybrid lief, plötzlich klassisch aushandelt (möglicher Herabstufungsangriff).
 
 **Kein VPN:** Der Shop verwendet kein VPN. Jede Verbindung ist selbst mit TLS 1.3 und X25519MLKEM768 post-quanten-sicher verschlüsselt.
 
@@ -61,4 +74,4 @@ PPC ist Hersteller der eigenen Software. Dass der Shop Open Source ist, ändert 
 
 ## Sicherheitsprüfung
 
-Die Sicherheitsprüfung führt PPC selbst durch, vor jedem Start und nach großen Änderungen. Grundlage sind die automatischen Tests ([15](15-tests.md)): Fuzzing, Vertragstests mit ungültigen Eingaben, Sicherheitsszenarien SEC-01 bis SEC-08. Weil der Code öffentlich ist, können auch Dritte prüfen.
+Die Sicherheitsprüfung führt PPC selbst durch, vor jedem Start und nach großen Änderungen. Grundlage sind die automatischen Tests ([15](15-tests.md)): Fuzzing, Vertragstests mit ungültigen Eingaben, Sicherheitsszenarien SEC-01 bis SEC-08. Weil der Code öffentlich ist, können auch Dritte prüfen. Der Plan für den **Selbstangriff** und die **Sicherheitsbewertung je Angreifer** steht in [32](32-selbstangriff-sicherheit.md); die öffentliche CRA-Seite in [29](29-transparenz-cra.md).

@@ -40,8 +40,8 @@ Jedes Konto kann **lebenslang, mindestens 7 Jahre rückwirkend**, alles nachvoll
 | Aktivitäten | Anmeldungen, Änderungen an Konto, Adressen, Benutzern, Mandaten, Einwilligungen (wer, wann, was) |
 | Bestellungen | alle Bestellungen mit Zeitleiste, Positionen, Preisen, Rabatten |
 | Belege | Rechnungen, E-Rechnungen, Gutschriften, Lieferscheine, Übergabenachweise, Mahnungen, Löschprotokolle als Download |
-| Verträge | Abos, Miete, Leasing, Colocation mit Laufzeit, Kündigungsfrist, Rechnungen; Kündigen mit einem Klick |
-| Geräte | jedes gekaufte, gemietete oder geleaste Gerät mit **Seriennummer**, Kaufdatum, Lieferant (intern), **Gewährleistungsende**, Herstellergarantie, **Update-Zeitraum**, zugehörige Tickets und Reklamationen; Erinnerung vor Gewährleistungsende |
+| Verträge | Abos, Hosting, Colocation mit Laufzeit, Kündigungsfrist, Rechnungen; Kündigen mit einem Klick |
+| Geräte | jedes gekaufte Gerät und jedes Colocation-Gerät mit **Seriennummer**, Kaufdatum, Lieferant (intern), **Gewährleistungsende**, Herstellergarantie, **Update-Zeitraum**, zugehörige Tickets und Reklamationen; Erinnerung vor Gewährleistungsende |
 | Tickets | Liste der Tickets aus dem Ticketsystem mit Status und Link |
 | Zahlungen | offene Posten, Kundenguthaben mit Bewegungen, Mandate, hinterlegtes Konto für Rücküberweisungen, Bestellgrenze |
 | Alarme und Newsletter | aktive Alarme und Anmeldungen, jederzeit sperren oder löschen ohne Rückfrage ([21](21-marketing.md)) |

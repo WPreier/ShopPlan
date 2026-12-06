@@ -27,24 +27,44 @@ Rechnungen, Gutschriften, Mahnungen, Lieferscheine, Bestätigungen und Angebote 
 | Eigenschaft | Umsetzung |
 |---|---|
 | Engine | **Typst** als Rust-Bibliothek: Vorlagen als Textdateien mit Layout, Schriften, Logo, Farben, Tabellen, Seitenumbruch, Kopf- und Fußzeilen; Daten als strukturierte Eingabe |
-| Ausgabe | PDF/A (Stufe nach Prüfung PDF/A-2b oder -3b, O-36), Schriften eingebettet |
+| Ausgabe | **PDF/A-3b** mit eingebetteter E-Rechnung (O-36 entschieden), Schriften eingebettet |
 | Gestaltung | Vorlagen liegen im Repository (`vorlagen/belege/`), versioniert; Vorschau in der Admin-App mit Beispieldaten; Freigabe einer neuen Vorlagenversion mit Passkey |
 | Pflichtangaben | Prüfung vor dem Erzeugen (§ 11 UStG): fehlt ein Merkmal, entsteht kein Beleg |
 | Zusätze | EPC-QR-Code, Zahlart-Rabatt bzw. Skonto, Hinweis Gewährleistung, Leistungszeitraum, Vermerke (ig Lieferung, Reverse Charge, OSS-Land) |
 | Nachweis | Hash des PDFs im Journal; Vorlagenversion im Beleg vermerkt |
 
-## E-Rechnung (ab Start)
+## E-Rechnung (ab Start, eingebettet)
 
-In Österreich gilt anderes als in Deutschland: Es gibt **keine allgemeine B2B-Pflicht zur strukturierten E-Rechnung**. Eine PDF-Rechnung ist eine elektronische Rechnung, wenn der Empfänger zustimmt (§ 11 UStG). Strukturierte E-Rechnungen sind Pflicht an den **Bund** (über E-Rechnung.gv.at) und ab 1.7.2030 für innergemeinschaftliche B2B-Umsätze (ViDA). Der österreichische Standard ist **ebInterface**, nicht ZUGFeRD oder XRechnung.
+**Vorgabe (6.12.2026):** E-Rechnung wird **eingebettet**. Der Webshop erfüllt ab dem ersten Tag alle heute bekannten rechtlichen Maßnahmen, Vorschriften und Gesetze, auch solche, die erst später verpflichtend werden.
 
-| Empfänger | Format | Weg |
-|---|---|---|
-| Firmen in AT (auf Wunsch) | **ebInterface 6.1** (XML) zusätzlich zum PDF/A | Mail-Anhang, Download im Konto |
-| Bund, Länder, öffentliche Auftraggeber | ebInterface 6.1 oder Peppol BIS Billing 3.0 (UBL) | E-Rechnung.gv.at (Upload/Webservice) bzw. Peppol |
-| Firmen in der EU | Peppol BIS Billing 3.0 (UBL, EN 16931) | Peppol (Zugangspunkt O-37), ab 2030 Pflicht |
-| Privatkunden | PDF/A | Mail, Konto |
+Stand der Rechtslage (geprüft 6.12.2026): In Österreich gibt es **noch keine inländische B2B-Pflicht** zur strukturierten E-Rechnung; der Gesetzgeber wartet ab. Eine PDF-Rechnung ist eine elektronische Rechnung, wenn der Empfänger zustimmt (§ 11 UStG). Pflicht ist die strukturierte E-Rechnung an den **Bund** (E-Rechnung.gv.at). Mit **ViDA** (RL (EU) 2025/516) gilt ab **1.7.2030** für innergemeinschaftliche B2B-Umsätze: strukturierte Rechnung nach EN 16931, ausgestellt binnen 10 Tagen, **Meldung in nahezu Echtzeit** statt Zusammenfassender Meldung; eine Zustimmung des Empfängers ist dann nicht mehr nötig. Der Plan baut das schon jetzt so, dass 2030 nur noch die Meldung eingeschaltet wird.
 
-Das Rechnungsmodell in ppc-core enthält alle Felder von EN 16931. ebInterface (ab 5.0 EN-16931-konform) und UBL werden aus demselben Modell erzeugt und gegen das jeweilige Schema geprüft. Ob das PDF die XML zusätzlich eingebettet trägt (PDF/A-3), entscheidet die Prüfung O-36.
+| Teil | Festlegung |
+|---|---|
+| **Jede Rechnung** | **PDF/A-3b** mit **eingebetteten** XML-Dateien (O-36 entschieden): `factur-x.xml` (CII, Profil EN 16931, von Empfängern in der ganzen EU lesbar) und `ebinterface.xml` (ebInterface 6.1, österreichischer Standard), beide als zugeordnete Dateien (`AFRelationship=Alternative`) |
+| Prüfung vor dem Versand | veraPDF (PDF/A-3b), Schematron EN 16931 und Factur-X, ebInterface-Schema; fehlt etwas, entsteht kein Beleg |
+| Firmen in AT | PDF/A-3 mit eingebetteter XML per Mail und im Konto; auf Wunsch zusätzlich über Peppol |
+| Bund, Länder, öffentliche Auftraggeber | **Peppol BIS Billing 3.0 (UBL)** über **ecosio**; E-Rechnung.gv.at nimmt Peppol an. Rückfall: Upload von ebInterface im USP |
+| Firmen in der EU | Peppol BIS Billing 3.0 (UBL) über ecosio, wenn der Empfänger im Peppol-Verzeichnis steht; sonst PDF/A-3 mit eingebetteter XML |
+| Privatkunden | PDF/A-3 (die eingebettete XML stört nicht) |
+| ViDA ab 1.7.2030 | Datenmodell enthält bereits alle Felder der digitalen Meldung; Meldeweg wird eingeplant, sobald Österreich ihn festlegt |
+| Eingangsrechnungen | Lieferanten können über Peppol an PPC senden; ecosio liefert sie über die API an ppc-core, von dort ins BuErf-Paket |
+
+### Peppol über ecosio (O-37)
+
+| Punkt | Festlegung |
+|---|---|
+| Anbieter | **ecosio** (österreichischer Peppol-Zugangspunkt) |
+| Anbindung | **Adapter `ppc-peppol`** in ppc-core über die API von ecosio: Rechnung senden, Zustell- und Fehlerstatus abholen (Message Level Response), Eingangsrechnungen abholen, Teilnehmer im Peppol-Verzeichnis nachschlagen. Genaue API-Beschreibung, Testzugang und Kosten kommen mit dem Angebot (V-14). |
+| Austauschbar | Rust-Trait `PeppolZugang`; ein anderer Zugangspunkt braucht nur einen neuen Adapter |
+| Journal | ERECHNUNG_UEBERMITTELT, ERECHNUNG_ZUGESTELLT, ERECHNUNG_ABGELEHNT, EINGANGSRECHNUNG_EMPFANGEN mit Hash der XML |
+| Test ohne Partner | `peppol-sim` mit derselben Schnittstelle ([31](31-schnittstellentests-risiko.md), IF-05) |
+
+Das Rechnungsmodell in ppc-core enthält alle Felder von EN 16931. ebInterface, Factur-X (CII) und UBL entstehen aus demselben Modell.
+
+### Alle bekannten Vorschriften ab Start
+
+Grundlage ist das Rechtsregister in [recht/README.md](../recht/README.md). Jede Pflicht dort hat eine Umsetzung im Plan **und** ein Testszenario; Pflichten mit späterem Stichtag (ViDA 2030, CRA 11.12.2027) werden trotzdem ab Start erfüllt, soweit das technisch möglich ist. In 0.5.4 ergänzt: Daten-Verordnung (Data Act), Recht auf Reparatur, Ökodesign-Verordnung, NIS-2 (Prüfung, ob PPC betroffen ist), Digital Services Act (Prüfung).
 
 ## BuErf-Paket
 
@@ -68,7 +88,7 @@ Die optionale **BuErf-Brücke** bleibt ein eigenes Projekt ([bmd/bruecke](../bmd
 | Eingangsrechnungen, Spesen, Entsorgung | ER |
 | Stripe: Zahlungen, Gebühren, Auszahlungen (Verrechnungskonto) | ST/ER |
 | SEPA-Lastschriften und Rücklastschriften | aus camt.053 der Bank (Steuerberatung) |
-| Mietgeräte: Zugang, Abgang (Anlagevermögen) | Liste für die Steuerberatung, O-38 |
+| Hosting-Hardware: Zugang, Abgang (Anlagevermögen) | Liste für die Steuerberatung |
 
 ## Umsatzsteuer und EU-OSS
 
@@ -93,7 +113,7 @@ Für jede steuerfreie ig Lieferung und jede Reverse-Charge-Leistung an EU-Firmen
 | Bestand | aus dem Journal je Einheit (Seriennummer, Lagerort, Einstandskosten) |
 | Lagerorte | Pilgersdorf, unterwegs (Tour), beim Lieferanten (RMA), beim Kunden (Mietgerät) |
 | Stichtagsinventur | zum Bilanzstichtag Zählliste aus der Admin-App, Scan der Seriennummern; Abweichungen als KORREKTUR mit Begründung; INVENTUR (§§ 191 f. UGB) |
-| Bewertung | Einstandskosten je Einheit; Abwertung für Rückläufer und veraltete Ware nach Regel mit der Steuerberatung (O-38) |
+| Bewertung | Einstandskosten je Einheit; Abwertung für Rückläufer und veraltete Ware nach Regel mit der Steuerberatung (V-11) |
 | Übergabe | Inventurliste mit Bewertung als PDF/A und CSV an die Steuerberatung |
 
 ## Abstimmung mit der Steuerberatung (vor dem ersten Export)
@@ -101,15 +121,14 @@ Für jede steuerfreie ig Lieferung und jede Reverse-Charge-Leistung an EU-Firmen
 | Punkt | Inhalt |
 |---|---|
 | Importmodell | Spaltennamen, Kodierung, Soll/Haben-Konvention, Textlänge |
-| Kontenplan | Erlöse 20 %, ig Lieferung, Reverse Charge, OSS je Land, Wareneinsatz, Miete, Leasing, Colocation, Zahlungsanbieter (Stripe, mPAY24), Kundenguthaben, Kulanz, Entsorgung, Mahnspesen, Verzugszinsen |
+| Kontenplan | Erlöse 20 %, ig Lieferung, Reverse Charge, OSS je Land, Wareneinsatz, Hosting, Colocation, Zahlungsanbieter (Stripe, mPAY24), Kundenguthaben, Kulanz, Entsorgung, Mahnspesen, Verzugszinsen |
 | Steuercodes | Inland, ig Lieferung, Reverse Charge, OSS, Vorsteuer |
 | Buchungssymbole | AR, GU, ER, ST oder die Kürzel von der Steuerberatung |
 | Personenkonten | Nummernkreise, Übernahme bestehender Kunden (O-40) |
 | Mandantenarchiv | angelegt |
 | Übergabeweg | Brücke, BMD Com oder SFTP |
-| Defekt-Zuschlag | Buchung und Umsatzsteuer (O-07) |
+| Defekt-Zuschlag | 10 % vom Bruttopreis, USt trägt PPC (O-07 entschieden); nur noch Konto festlegen |
 | Papieroriginale | Vernichtung nach Scan zulässig? (O-05) |
-| Mietgeräte, Leasing | Anlagenbuchhaltung, Leasingart (O-38) |
 | OSS | Registrierung, Meldeweg (O-39) |
 
 Ein fehlerfreier Testimport eines Probemonats ist Voraussetzung für Start 1.

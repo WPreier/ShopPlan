@@ -1,13 +1,13 @@
 # 00 Übersicht
 
-Fassung 0.5.3 · Stand 6. Dezember 2026 · zur gemeinsamen Durchsicht · ersetzt 0.4.1
+Fassung 0.5.4 · Stand 6. Dezember 2026 · zur gemeinsamen Durchsicht · ersetzt 0.4.1
 
 ## Worum es geht
 
 PPCShop ist der Webshop von PPC (Einzelunternehmen Ing. Wolfgang Preier, Pilgersdorf). Kunden sind zu etwa 90 % Firmen und zu 10 % Privatpersonen, vor allem in Ostösterreich. Der Shop läuft auf Deutsch und nach österreichischem Recht. Angeboten werden:
 - ausgewählte Komplettsysteme und **Pakete** (Laptop-, Arbeitsplatz-, NAS- und Server-Pakete)
 - Peripherie und Drucker
-- **Hosting** als Miete, als Leasing und als Colocation (Kunde stellt die Hardware)
+- **Hosting** als Dienstleistung und als Colocation (Kunde stellt die Hardware); Miete und Leasing werden nicht angeboten
 - eigene **Software-Abos**
 - Dienstleistungen: Einrichtung, **Datenlöschung und Entsorgung**
 
@@ -38,24 +38,34 @@ Grundlage sind das [Review 0.0.1](../review/shopplan-review.md) und die Entschei
 | Zahlung | Stripe + Mollie | **Stripe**, **mPAY24**, **SEPA-Lastschrift direkt über EBICS**, **Direktüberweisung** mit EPC-QR und Rabatt; Karten und eps über mPAY24, Apple/Google Pay über Stripe; **Kundenguthaben**, normalerweise per Überweisung zurück, **nie Erstattung über mPAY24 oder Stripe**; Bestellgrenze 1.000 € je Kunde mit Freigabe darüber; kein Mollie | Vorgabe 6.12.2026 |
 | Zahlart-Rabatte | je Zahlart | **je Zahlart, Artikel, Artikelgruppe und Kunde**, überall angezeigt | Vorgabe |
 | Mahnwesen, Sperre | nicht geplant | **Mahnstufen, Verzugszinsen, Kundensperre, Leistungssperre** | Vorgabe |
-| Abos und Hosting | Stichwort | **eigenes Kapitel [19](19-abos-hosting.md)**: Miete, Leasing, Colocation, Abos | Vorgabe |
+| Abos und Hosting | Stichwort | **eigenes Kapitel [19](19-abos-hosting.md)**: Hosting als Dienstleistung, Colocation, Abos | Vorgabe |
 | Umsatzsteuer | nur AT | **EU-OSS vorgesehen** | Vorgabe |
 | Support | eigenes ppc-support | **Tickets im externen Ticketsystem**; im Shop nur Verknüpfung und Stub-Schnittstelle | Review E-11 |
-| Rechnung | PDF/A | **PDF/A aus einer grafischen Vorlagen-Engine** und **E-Rechnung ebInterface 6.1 ab Start**, Peppol für EU und Bund | Vorgabe |
+| Rechnung | PDF/A | **PDF/A-3b aus einer grafischen Vorlagen-Engine mit eingebetteter E-Rechnung** (Factur-X und ebInterface 6.1) ab Start, Peppol über **ecosio** für EU und Bund | Vorgabe 6.12.2026 |
 | Pakete | nicht geplant | **Pakete aus Produkten, automatisch ausgepreist** | Vorgabe |
 | Marktpreise | nicht geplant | **Preisvergleich-Feeds** und **Marktpreis-Crawler** | Vorgabe |
 | Gesamttest | Testclient und Szenarien | **vollautomatischer Gesamttest** mit virtuellen Systemen vor jedem Rollout, eigenes Repository ([26](26-gesamttest.md)) | Vorgabe 6.12.2026 |
 | Skalierung | ein Knoten je Schicht | **1 bis m Eingänge, 1 bis n Datenspeicher**, zustandslos, Leiterwahl, Warteschlangen in PostgreSQL ([27](27-skalierung-nm.md)) | Vorgabe 6.12.2026 |
 | Wareneingang | Seriennummer | **Eingangskontrolle** mit Datum, Uhrzeit, Kontrolleur, Anmerkung; Entscheidung bei Schaden | Vorgabe 6.12.2026 |
 | Zustellung | Zustell-PWA | **native App mit Rolle Zusteller**: Zusteller-ID, Passwortsafe, Zeiterfassung mit GPS, Standort alle 5 Minuten, festes QR-Etikett am Paket | Vorgabe 6.12.2026 |
-| Kunden-App | nicht geplant | **native App für iPhone und Android** ([25](25-kunden-app.md)); Windows/Mac: Empfehlung installierbare Web-App (O-51) | Vorgabe 6.12.2026 |
+| Kunden-App | nicht geplant | **native App für iPhone und Android** ([25](25-kunden-app.md)); Windows/Mac: installierbare Web-App (entschieden); Bestellen nur mit Konto | Vorgabe 6.12.2026 |
 | Kundenkonto | Bestellungen, Belege | **lebenslange Kundenakte**: Aktivitäten, Käufe, Belege, Tickets, Geräte mit Seriennummern | Vorgabe |
 | Marketing | nicht geplant | **Newsletter und Alarme mit Double-Opt-in** | Vorgabe |
 | Lieferzeit | Angabe aus Feed | **Prognose** bei Produktauswahl und im Warenkorb | Vorgabe |
 | Kompatibilität | nicht geplant | **Kompatibilitätsprüfung** online, später per KI | Vorgabe |
 | MCP | angemeldete Werkzeuge | **anonym**; Warenkorb vorbereiten; Ticket-Stub; Bestellschnittstelle später signiert | Review E-07, Vorgabe |
 | Siegel | WORM und Steuerberatung | zusätzlich **öffentlich** | Vorgabe |
-| Lizenz | offen | **Open Source** | Vorgabe |
+| Lizenz | offen | **Open Source**; Empfehlung Apache-2.0 für Code, CC0 für Dokumentation (O-44) | Vorgabe |
+| Eingang | sedat nur für Webseiten | **Vorschlag: sedat zentral in drei Instanzen, sedat 0.3 als n:m-Cluster** ([28](28-eingang-sedat-cluster.md), O-60) | Auftrag 6.12.2026 |
+| Offenheit, CRA | Hinweis im Sicherheitskapitel | **öffentliche Transparenz- und CRA-Seite** ohne Anmeldung, Inhalte gemeinfrei ([29](29-transparenz-cra.md)) | Vorgabe 6.12.2026 |
+| Unabhängigkeit von GitHub | – | **vollständiger lokaler Spiegel** auf dem PC von Wolfgang ([30](30-lokale-sicherung.md)) | Vorgabe 6.12.2026 |
+| Schnittstellentests | Testdoppel | **Simulator je Schnittstelle**, Rauchtest aller Funktionen nach jeder Änderung, Risikobewertung ([31](31-schnittstellentests-risiko.md)) | Vorgabe 6.12.2026 |
+| Sicherheit | Sicherheitsprüfung vor Start | **Selbstangriff** und Bewertung je Angreifer mit Bollwerken; Notbetrieb 1 h, Wiederanlauf 24 h, kein Datenverlust ([32](32-selbstangriff-sicherheit.md)) | Auftrag 6.12.2026 |
+| Überwachung | Prometheus, Alarme | **aktive Proben** und **öffentliche Statusseite** Grün/Orange/Rot ([33](33-ueberwachung-statusseite.md)) | Auftrag 6.12.2026 |
+| Hosting | Miete, Leasing, Colocation | **keine Miete, kein Leasing** | Vorgabe 6.12.2026 |
+| Pakete | für alle | **nur für Firmen** | Vorgabe 6.12.2026 |
+| Etikettendrucker | offen | **DYMO LabelWriter 5XL** am LAN | Vorgabe 6.12.2026 |
+| Routenplaner | offen | **Valhalla** als eigener interner Dienst | Vorgabe 6.12.2026 |
 | Widerrufsbutton | im Kundenkonto | **ohne Anmeldung erreichbar** | § 13a FAGG (WKO-Hinweis) |
 
 ## Dokumente
@@ -80,7 +90,7 @@ Grundlage sind das [Review 0.0.1](../review/shopplan-review.md) und die Entschei
 | [16 Betrieb](16-betrieb.md) | Rechenzentrum, Auslieferung, Überwachung, Logs, Kosten |
 | [17 Umsetzungsplan](17-umsetzungsplan.md) | Modulwochen, Vorlaufpunkte |
 | [18 Offene Punkte](18-offene-punkte.md) | Fragen an die Steuerberatung, WKO, Partner und intern |
-| [19 Abos und Hosting](19-abos-hosting.md) | Verträge, Miete, Leasing, Colocation, Abrechnung |
+| [19 Abos und Hosting](19-abos-hosting.md) | Verträge, Hosting, Colocation, Abrechnung |
 | [20 Kundenkonto und Firmen](20-kundenkonto.md) | Privat und Firma, Firmenbenutzer, Kundenakte |
 | [21 Marketing und Auffindbarkeit](21-marketing.md) | Newsletter, Alarme, Preisvergleich, SEO, Statistik |
 | [22 Datenschutz](22-datenschutz.md) | Verarbeitungsverzeichnis, Löschfristen, Auftragsverarbeitung |
@@ -89,5 +99,11 @@ Grundlage sind das [Review 0.0.1](../review/shopplan-review.md) und die Entschei
 | [25 PPC-App](25-kunden-app.md) | native App für iPhone und Android mit Rollen Kunde und Zusteller; Bewertung Windows/Mac |
 | [26 Gesamttest](26-gesamttest.md) | vollautomatischer Test des ganzen Ablaufs mit virtuellem Kunden, Admin, Produkt, Paket und Zahlung; eigenes Repository |
 | [27 Skalierung n:m](27-skalierung-nm.md) | 1 bis m Eingänge mit 1 bis n Datenspeichern und Diensten; Kommunikation, Leiterwahl, Warteschlangen |
+| [28 Eingang und sedat-Cluster](28-eingang-sedat-cluster.md) | sedat zentral oder getrennt, sedat 0.3 als n:m-Cluster, Routendienst Valhalla |
+| [29 Transparenz und CRA](29-transparenz-cra.md) | öffentliche Seite ohne Anmeldung, Update-Aufzeichnung, SBOM, Siegel, Rechtsverweise; Lizenzvergleich |
+| [30 Lokale Sicherung](30-lokale-sicherung.md) | Spiegel aller Bestände auf dem PC, Build ohne Internet, Vorgehen bei Sperre durch GitHub |
+| [31 Schnittstellentests und Risiko](31-schnittstellentests-risiko.md) | Simulator je Schnittstelle, Rauchtest, Risiko- und Sicherheitsbewertung |
+| [32 Selbstangriff und Sicherheit](32-selbstangriff-sicherheit.md) | Bewertung je Angreifer, Bollwerke, Notbetrieb, Wiederanlauf, Angriffsplan |
+| [33 Überwachung und Statusseite](33-ueberwachung-statusseite.md) | aktive Proben, öffentliche Statusseite Grün/Orange/Rot |
 | [Recht](../recht/README.md) | Rechtsregister |
 | [BMD](../bmd/buerf-spezifikation.md) | BuErf-Spezifikation und [Brücke](../bmd/bruecke/README.md) |

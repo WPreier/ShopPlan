@@ -51,7 +51,7 @@ Jedes Szenario hat eine ID, eine Priorität (A = muss vor Start grün sein, B = 
 | KAS-12 | A | Doppelklick auf Bestellen | genau eine Bestellung (Idempotenz) | Plan |
 | KAS-13 | A | Preis ändert sich zwischen Seite und Kasse | neuer Preis wird angezeigt und muss bestätigt werden | PrAG |
 | KAS-14 | A | Zahlart mit Rabatt | Rabatt abgezogen, nie ein Aufschlag | § 56 ZaDiG |
-| KAS-15 | B | Server nach Kundenspezifikation | Hinweis auf Ausnahme vom Rücktritt vor Bestellung (nach Klärung O-19) | § 18 FAGG |
+| KAS-15 | A | Privatkunde will ein Paket bestellen | Paket nicht bestellbar, Hinweis „nur für Firmen“; Firma kann bestellen (O-19) | Plan |
 | KAS-16 | A | Produktseite und Warenkorb | Lieferzeitprognose sichtbar, Rabatt je Zahlart je Position angezeigt; in der Übersicht keine Prognose | Plan |
 
 ## Zahlung (ZAH)
@@ -99,8 +99,8 @@ Jedes Szenario hat eine ID, eine Priorität (A = muss vor Start grün sein, B = 
 | VER-01 | A | Software-Abo abschließen | Vertrag mit Laufzeit, erste Rechnung, ABO_BEGONNEN |
 | VER-02 | A | automatische Verlängerung | Hinweis vor Ablauf, Verlängerung, neue Rechnung |
 | VER-03 | A | Kündigung im Konto | Bestätigung mit Zeitpunkt, Vertragsende korrekt |
-| VER-04 | A | Hosting-Miete mit Gerät aus dem Lager | Anlage mit Seriennummer im Vertrag, monatliche Rechnung |
-| VER-05 | A | Leasing (nur Firma) | Privatkunde kann nicht abschließen; Restwert und Laufzeit korrekt |
+| VER-04 | A | Hosting als Dienstleistung (virtueller Server) | Vertrag ohne Geräteüberlassung, monatliche Rechnung |
+| VER-05 | A | Miete oder Leasing anfragen | im Shop und in der Admin-App nicht als Vertragsart wählbar (O-38) |
 | VER-06 | A | Colocation | Kundengerät mit Seriennummer erfasst, keine Abschreibung bei PPC |
 | VER-07 | B | Preisanpassung nach Vertrag | Ankündigung mit Frist, neuer Preis ab Stichtag |
 | VER-08 | B | Vertragsende Hosting | Daten-Rückgabe bzw. Löschung mit Protokoll, Gerät zurück bzw. Leistung beendet |
@@ -122,8 +122,9 @@ Jedes Szenario hat eine ID, eine Priorität (A = muss vor Start grün sein, B = 
 | BEL-03 | A | Bestellbestätigung | Mail mit PDF, AGB, Belehrung, Formular; .eml-Hash im Journal |
 | BEL-04 | B | jede Mailart | richtige Vorlage, Links funktionieren, SPF/DKIM gültig |
 | BEL-05 | B | Papierausnahme mit QR-Code | Scan wird automatisch dem Vorgang zugeordnet, Aufgabe erledigt |
-| BEL-06 | A | E-Rechnung an Firmenkunden | gültiges ebInterface 6.1 bzw. Peppol BIS 3.0, Inhalt gleich dem PDF/A |
-| BEL-07 | B | Rechnung an Bundesdienststelle | Übermittlung über E-Rechnung.gv.at, Status zurück im Vorgang |
+| BEL-06 | A | E-Rechnung an Firmenkunden | PDF/A-3b mit eingebetteter `factur-x.xml` (EN 16931) und `ebinterface.xml` (6.1); veraPDF, Schematron und Schema grün; Inhalt gleich dem sichtbaren PDF |
+| BEL-08 | A | E-Rechnung über Peppol (ecosio, Simulator) | UBL gesendet, Zustellbestätigung bzw. Ablehnung im Journal; Eingangsrechnung eines Lieferanten landet im BuErf-Paket |
+| BEL-07 | B | Rechnung an Bundesdienststelle | Übermittlung über Peppol (ecosio) an E-Rechnung.gv.at, Status zurück im Vorgang |
 
 ## Lieferung und Nachverfolgung (LIE)
 
@@ -220,7 +221,7 @@ Jedes Szenario hat eine ID, eine Priorität (A = muss vor Start grün sein, B = 
 | SKA-02 | A | Dienstknoten antwortet nicht, Anfrage wird auf anderem Knoten wiederholt | genau eine Bestellung (Idempotenz) |
 | SKA-03 | A | Leiter von ppc-ledger fällt während der Arbeit aus | anderer Knoten übernimmt binnen Sekunden, Journal lückenlos, ppc-verify grün |
 | SKA-04 | A | 1.000 Aufträge in der Warteschlange, drei Dienstknoten | jeder Auftrag genau einmal erledigt |
-| SKA-05 | B | Schreibknoten fällt aus | Umschaltung auf das synchrone Replikat ohne Datenverlust |
+| SKA-05 | B | Bedienfehler löscht Daten (Staging) | Wiederherstellung auf den Zeitpunkt vor dem Fehler, ppc-verify grün; kein automatisches Umschalten (O-58) |
 | SKA-06 | B | neue Seiten-Generation, ein Edge-Knoten nicht erreichbar | übrige schalten um, der fehlende wird aus dem DNS genommen, bis er gleichzieht |
 
 ## Kunden-App (APP)
@@ -264,3 +265,41 @@ Jedes Szenario hat eine ID, eine Priorität (A = muss vor Start grün sein, B = 
 | REC-02 | A | Cookies nach Seitenaufruf ohne Anmeldung | keine Cookies |
 | REC-03 | A | Statistik | Auswertung nur aus Logs, gekürzte IP, kein Tracking-Skript |
 | BAR-01 | B | alle Templates | keine schweren axe-core-Befunde, Bedienung mit Tastatur |
+
+## Neu in 0.5.4: Eingang, Offenheit, Spiegel, Rauchtest, Selbstangriff, Überwachung
+
+| ID | P | Ablauf | Erwartung |
+|---|---|---|---|
+| EIN-01 | A | sedat-dienste mit zwei Upstreams für `konto`, einer fällt aus (sedat 0.3) | Anfragen gehen ohne Fehler an den zweiten; Kennzahl zeigt den Ausfall |
+| EIN-02 | A | Flut auf `www` | `pay` und `konto` antworten weiter (getrennte Instanzen und Limits) |
+| EIN-03 | A | MCP-Stream länger als 30 s | bleibt offen bis zur Höchstdauer der Route |
+| EIN-04 | A | Foto-Upload 12 MB über `konto` | angenommen; auf `www` würde dieselbe Größe abgelehnt |
+| EIN-05 | B | Sperre auf Knoten 1 | gilt binnen 2 s auch auf Knoten 2 |
+| EIN-06 | A | Routendienst aus | Ankunftszeit aus der Rückfallschätzung, Statusseite Orange |
+| OFF-01 | A | `/offen/` ohne Anmeldung, ohne Cookies | alle Bereiche sichtbar, Lizenz CC0 angegeben |
+| OFF-02 | A | neues Release | Update-Aufzeichnung, SBOM, Prüfsumme und Signatur auf `/offen/` und im Repository gleich |
+| OFF-03 | A | `/.well-known/security.txt` | gültig nach RFC 9116, Ablaufdatum in der Zukunft |
+| OFF-04 | A | Rechtsgrundlagen | nur Verweise mit CELEX bzw. Gesetzesnummer und Link, kein kopierter Text |
+| OFF-05 | B | Sicherheitshinweis als CSAF | valide, auf der Seite verlinkt |
+| SPI-01 | A | tägliche Spiegelung | alle Repositories mit vollständiger Geschichte, Protokoll ohne Fehler |
+| SPI-02 | A | Release aus dem Spiegel ohne Internet bauen | gleiche Prüfsumme wie das veröffentlichte Release |
+| SPI-03 | B | Spiegelung älter als 3 Tage | interne Statusanzeige Orange |
+| RAU-01 bis RAU-24 | A | Rauchtest je Schnittstelle IF-01 bis IF-24 ([31](../docs/31-schnittstellentests-risiko.md)) hin und zurück | ausgehend und eingehend geprüft; gesamt unter 10 Minuten; nach **jeder** Änderung |
+| DRU-01 | A | QR-Etikett 11354 für eine Einheit drucken (virtueller Drucker) | 300 dpi, QR mit Logo lesbar, Inhalt gleich der Einheiten-ID |
+| DRU-02 | B | DYMO 5XL offline bzw. ohne Etiketten | Meldung in der Admin-App, Wareneingang wartet |
+| ANG-01 | A | Berechtigungsmatrix: Kunde B ruft Objekte von Kunde A ab | überall 404, kein Datenabfluss |
+| ANG-02 | A | Preis, Rabatt, Menge im Warenkorb manipuliert | Server rechnet neu, Abweichung wird abgelehnt |
+| ANG-03 | A | Webhook mit falscher Signatur, wiederholt, zu alt | abgelehnt, keine Buchung |
+| ANG-04 | A | Admin ändert Bankverbindung von PPC | wird erst nach 24 Stunden wirksam, Meldung auf zweitem Kanal |
+| ANG-05 | A | WORM-Objekt löschen mit Admin-Rechten | scheitert |
+| ANG-06 | A | TLS-Prüfung aller Namen | nur TLS 1.3, X25519MLKEM768 ausgehandelt, Rückfall nur wo erlaubt |
+| ANG-07 | A | Herabstufung einer internen Verbindung auf X25519 | Verbindung abgelehnt (Dienst → Dienst ohne Rückfall) |
+| ANG-08 | B | gestohlenes Zusteller-Gerät | nach Sperre in der Admin-App keine Anfrage mehr gültig |
+| ANG-09 | B | Notbetrieb „Shop geschlossen“ | binnen Minuten aktiv, Statusseite zeigt Rot mit Hinweis |
+| ANG-10 | B | Wiederanlauf aus Sicherungen auf leeren VMs | unter 8 Stunden, ppc-verify grün, kein Datenverlust |
+| MON-01 | A | `status.<shop>` ohne Anmeldung | Gesamtzustand und alle Funktionen in Grün/Orange/Rot, 90-Tage-Verlauf, JSON und Atom |
+| MON-02 | A | ein Probenstandort meldet Fehler, der zweite nicht | öffentlich kein Rot, intern Hinweis |
+| MON-03 | A | Rechenzentrum nicht erreichbar | externe Statusseite zeigt Rot, Alarm kommt über den externen Mailweg |
+| MON-04 | A | Zertifikat läuft in 20 Tagen ab | interner Alarm |
+| MON-05 | B | Probe-Bestellung | erreicht die Bestellübersicht, erzeugt kein Journal-Ereignis |
+| MON-06 | B | Verbindung fällt von hybrid auf klassisch | interne Anzeige Orange |

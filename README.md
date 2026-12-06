@@ -2,7 +2,7 @@
 
 Planung, Spezifikation und Dokumentation von **PPCShop**, dem selbst gebauten Webshop von PPC (Pilgersdorf) für IT-Komplettsysteme, Peripherie, Hosting und eigene Software-Abos.
 
-**Aktuelle Fassung: 0.5.3 vom 6. Dezember 2026** (zur gemeinsamen Durchsicht)
+**Aktuelle Fassung: 0.5.4 vom 6. Dezember 2026** (zur gemeinsamen Durchsicht)
 
 ## Kurz gesagt
 
@@ -12,13 +12,15 @@ Planung, Spezifikation und Dokumentation von **PPCShop**, dem selbst gebauten We
 - **Journal:** unveränderlich, über einen Postausgang mit synchroner Quittung durch ppc-ledger; Siegel vom getrennten **Signierdienst** (Ed25519 + ML-DSA-65), öffentlich prüfbar.
 - **Sicherheit:** **keine eigene PKI**: Let's-Encrypt-Zertifikate, Passkeys bei Personen, private Geheimnisse zwischen Diensten. Kein VPN.
 - **Zahlung:** **Direktüberweisung** mit EPC-QR und Rabatt, **SEPA-Lastschrift direkt über EBICS** (Sparkasse), **mPAY24** (Karte, eps) und **Stripe** (Apple/Google Pay); Kundenguthaben, normalerweise per Überweisung zurück, nie Erstattung über die Anbieter; Bestellgrenze 1.000 € mit Freigabe; Rabatte je Zahlart, Mahnwesen und Kundensperre.
-- **Verträge:** Software-Abos, Hosting als Miete, Leasing, Colocation und Managed Service, selbst abgerechnet; EU-OSS.
-- **Belege:** PDF/A mit Typst-Vorlagen, **E-Rechnung** (ebInterface, Peppol) ab Start; monatliches **BuErf-Paket** an die Steuerberatung (BMD NTCS).
-- **Kunden-App:** native App für **iPhone und Android** ([25](docs/25-kunden-app.md)); für Windows und Mac wird eine installierbare Web-App empfohlen.
+- **Verträge:** Software-Abos, Hosting als Dienstleistung, Colocation und Managed Service (keine Miete, kein Leasing), selbst abgerechnet; EU-OSS.
+- **Belege:** PDF/A-3b mit Typst-Vorlagen und **eingebetteter E-Rechnung** (Factur-X, ebInterface 6.1) ab Start, Peppol über ecosio; monatliches **BuErf-Paket** an die Steuerberatung (BMD NTCS).
+- **Kunden-App:** native App für **iPhone und Android** ([25](docs/25-kunden-app.md)); für Windows und Mac eine installierbare Web-App (entschieden).
 - **Werkzeuge:** **Admin-App** (WPF, .NET 10, nur über Admin-API und Admin-MCP, jede Änderung per Passkey bestätigt), **PPC-App mit Rolle Zusteller** (QR-Etikett am Paket, Live-Verfolgung, Zeiterfassung; Zustell-PWA als Notweg), **öffentlicher MCP** (anonym), **Testclient** und **KI-Prüfprompt**.
 - **Gesamttest:** vollautomatisch mit virtuellem Kunden, Admin, Produkt, Paket und Zahlung, auch für Android- und iPhone-App; vor jedem Rollout ([26](docs/26-gesamttest.md)).
 - **Skalierung:** 1 bis m Eingänge mit 1 bis n Datenspeichern, zustandslose Dienste, Leiterwahl über PostgreSQL ([27](docs/27-skalierung-nm.md)).
-- **Offen:** der ganze Shop samt Doku wird Open Source; verkauft wird die Dienstleistung.
+- **Offen:** der ganze Shop samt Doku wird Open Source; verkauft wird die Dienstleistung. Öffentliche **Transparenz- und CRA-Seite** ohne Anmeldung ([29](docs/29-transparenz-cra.md)), öffentliche **Statusseite** Grün/Orange/Rot ([33](docs/33-ueberwachung-statusseite.md)).
+- **Sicherheit im Ernstfall:** Selbstangriff je Angreifer, Notbetrieb binnen 1 Stunde, Wiederanlauf binnen 24 Stunden, kein Datenverlust ([32](docs/32-selbstangriff-sicherheit.md)); Rauchtest aller Funktionen nach jeder Änderung ([31](docs/31-schnittstellentests-risiko.md)); vollständiger Spiegel unabhängig von GitHub ([30](docs/30-lokale-sicherung.md)).
+- **Eingang:** Vorschlag sedat zentral in drei Instanzen, ausgebaut zum n:m-Cluster ([28](docs/28-eingang-sedat-cluster.md)).
 - **Sprachen:** Rust, Go (bestehend), C#, Swift und Kotlin (nur Oberflächen der Kunden-App), JavaScript im Browser, Shell/PowerShell für den Betrieb. Kein Python, kein PHP.
 
 ![Systemarchitektur](diagramme/01_systemarchitektur.png)
@@ -27,7 +29,7 @@ Planung, Spezifikation und Dokumentation von **PPCShop**, dem selbst gebauten We
 
 | Ordner | Inhalt |
 |---|---|
-| [`docs/`](docs/00-uebersicht.md) | Architektur und Umsetzungsplan in 28 Kapiteln, Einstieg: [00 Übersicht](docs/00-uebersicht.md) |
+| [`docs/`](docs/00-uebersicht.md) | Architektur und Umsetzungsplan in 34 Kapiteln, Einstieg: [00 Übersicht](docs/00-uebersicht.md) |
 | [`recht/`](recht/README.md) | Rechtsregister mit allen Pflichten, Quellenliste, Download-Skripte für die Originaltexte (EUR-Lex, RIS) |
 | [`bmd/`](bmd/buerf-spezifikation.md) | BuErf-Spezifikation für die Steuerberatung und Entwurf der [BuErf-Brücke](bmd/bruecke/README.md) |
 | [`tests/`](tests/README.md) | Testkonzept, [Szenarienkatalog](tests/szenarien.md), [Testclient und Test-MCP](tests/testclient.md), [KI-Prüfprompt](tests/ki-pruefprompt.md) |

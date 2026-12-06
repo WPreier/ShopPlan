@@ -21,7 +21,9 @@ Die App ist ein zweiter Zugang zum selben Shop. Sie nutzt dieselben Schnittstell
 
 **Rolle Kunde, neu:** Paket-Etikett scannen und Empfang bestätigen, Paket zurückgeben, Live-Verfolgung mit Alarmen („15 Minuten bevor das Paket zu Hause ist“).
 
-Nicht in der App: Admin-Funktionen, Kauf von Software-Abos und Hosting (siehe „Store-Regeln“).
+**Regulärer Store-Eintrag (O-52, 6.12.2026):** Die App wird ganz normal in beiden Stores angeboten. **Ohne Konto kann man nicht bestellen**, sonst funktioniert alles: Katalog, Suche, Paketseiten, Lieferprognose, Sendungsverfolgung mit Code, Widerruf, Kontakt. Bestellen, Kasse und Konto verlangen die Anmeldung mit Passkey.
+
+Nicht in der App: Admin-Funktionen, Abschluss von Software-Abos und Hosting (siehe „Store-Regeln“).
 
 ## Technik
 
@@ -55,7 +57,7 @@ Die Vorgabe lautet „nativ“. Es gibt vier sinnvolle Wege:
 | Kosten | Apple Developer Program 99 US-$ pro Jahr; Google Play einmalig 25 US-$ |
 | Konto als Firma | Apple verlangt für Firmenkonten eine D-U-N-S-Nummer; als Einzelunternehmen geht auch ein Konto auf den Namen, dann steht „Wolfgang Preier“ als Anbieter im Store. Google verlangt für neue private Konten vor der Veröffentlichung einen geschlossenen Test mit mindestens 12 Testern über 14 Tage; Firmenkonten nicht. Empfehlung: beide als Organisation anlegen (V-17). |
 | Bezahlen | Physische Waren und Dienstleistungen außerhalb der App dürfen mit eigenen Zahlungswegen bezahlt werden (Apple-Richtlinie 3.1.3(e)); Stripe, mPAY24 und Überweisung sind erlaubt |
-| Software-Abos und digitale Leistungen | Für digitale Inhalte, die in der App genutzt werden, verlangt Apple In-App-Kauf. PPC-Software und Hosting werden außerhalb der App genutzt; ob Apple das so sieht, ist zu prüfen (O-52). Bis dahin zeigt die App Verträge nur an, abgeschlossen werden sie im Web. |
+| Software-Abos und digitale Leistungen | Für digitale Inhalte, die in der App genutzt werden, verlangt Apple In-App-Kauf. PPC-Software und Hosting werden außerhalb der App genutzt. Um jedes Risiko bei der Prüfung zu vermeiden, zeigt die App Verträge nur an; abgeschlossen werden sie im Web (Prüfung der Regeln mit V-17). |
 | Datenschutzangaben | „App Privacy“ bei Apple und „Data safety“ bei Google müssen zur Datenschutzerklärung passen ([22](22-datenschutz.md)) |
 | Prüfung | jede Version durchläuft die Prüfung von Apple und Google; Zeit dafür im Plan |
 
@@ -76,7 +78,7 @@ Die Vorgabe lautet „nativ“. Es gibt vier sinnvolle Wege:
 | 3: native Apps (WinUI bzw. WPF, SwiftUI für macOS) | volle Systemintegration | zwei weitere Oberflächen, Code-Signatur und Notarisierung, eigener Update-Weg, CRA-Pflichten für zwei weitere Produkte |
 | 4: plattformübergreifend (Tauri oder .NET MAUI) | ein Code für Windows und Mac | im Kern eine Webseite im Fenster, also kaum Mehrwert gegenüber Variante 2 |
 
-**Empfehlung: Variante 2.** 90 % der Kunden sind Firmen, die am Arbeitsplatz im Browser bestellen; viele Firmen-PCs erlauben keine Installation fremder Programme. Die installierbare Web-App kostet wenige Tage und hält sich an „nur online, keine lokalen Daten“. Eine native Desktop-App lohnt sich erst, wenn Firmenkunden eine Anbindung an ihre Beschaffung brauchen (z. B. OCI-Punchout, siehe Review Abschnitt 11). Entscheidung O-51.
+**Empfehlung: Variante 2.** 90 % der Kunden sind Firmen, die am Arbeitsplatz im Browser bestellen; viele Firmen-PCs erlauben keine Installation fremder Programme. Die installierbare Web-App kostet wenige Tage und hält sich an „nur online, keine lokalen Daten“. Eine native Desktop-App lohnt sich erst, wenn Firmenkunden eine Anbindung an ihre Beschaffung brauchen (z. B. OCI-Punchout, siehe Review Abschnitt 11). **Entschieden 6.12.2026 (O-51): Windows und Mac bekommen die installierbare Web-App.**
 
 ## Aufwand und Zeitplan
 
@@ -87,4 +89,4 @@ Die Vorgabe lautet „nativ“. Es gibt vier sinnvolle Wege:
 | 19 | Android-App: gleicher Umfang | APP-02 bis APP-05 |
 | 20 | Push, Scan von Seriennummern, QR-Übergabe, Barrierefreiheit, Store-Einreichung | APP-06 bis APP-09 → **Start 3: Kunden-App** |
 
-Die installierbare Web-App für Windows und Mac (falls Variante 2 gewählt wird) passt in Woche 14.
+Die installierbare Web-App für Windows und Mac entsteht in Woche 14.

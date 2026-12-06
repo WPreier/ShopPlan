@@ -98,7 +98,7 @@ Ein Paket ist ein eigener Artikel aus einer **Stückliste** vorhandener Produkte
 | Lieferprognose | spätester Bestandteil plus Einrichtungszeit |
 | Pflichtangaben | aus den Bestandteilen übernommen, auf der Paketseite je Bestandteil |
 | Journal | jede Einheit bleibt mit eigener Seriennummer, eigenen Kosten und eigenem Lieferanten erfasst; der Paketpreis wird nach Verkaufswert auf die Bestandteile aufgeteilt |
-| Rücktritt | ganzes Paket oder einzelne Bestandteile laut AGB; individuell konfigurierte Server ggf. ausgenommen (O-19) |
+| Kundenkreis und Rücktritt | **Pakete nur für Firmen** (O-19, 6.12.2026); für Firmen kein gesetzliches Rücktrittsrecht, Rückgabe nur laut AGB für Unternehmer |
 
 ## Kompatibilitätsprüfung
 

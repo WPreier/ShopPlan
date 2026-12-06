@@ -24,7 +24,7 @@ Der Shop braucht darin:
 2. **Ein Shell-Skript je Dienst**: Signatur prüfen, kopieren, `--validate`, Neustart, Gesundheitsprüfung, bei Fehler Rückschalten.
 3. **Admin-App** als signiertes MSIX-Paket.
 4. **Shop-Seiten, Inhalte und Zustell-PWA** über ppc-sitegen und ppc-pubd als signierte Generation.
-5. **Datenbankänderungen** nur über versionierte Migrationen (`sqlx migrate`) mit `ppc_migrate`, protokolliert als ADMIN_AKTION.
+5. **Datenbankänderungen** nur über versionierte Migrationen (`refinery`, passend zu `tokio-postgres`, O-12) mit `ppc_migrate`, protokolliert als ADMIN_AKTION.
 6. **Reihenfolge:** Auslieferung nach Produktion erst, wenn auf Staging die Testebenen 5 bis 7 grün sind.
 7. **Open Source:** Code, Dokumentation und Releases öffentlich (Lizenz O-44); Geheimnisse und Konfiguration der Produktion nie.
 
@@ -38,11 +38,11 @@ Der Shop braucht darin:
 | ppc-signer | Schlüssel verschlüsselt offline an zwei Orten | Neuaufbau der VM ohne Schlüsselverlust |
 | Seiten-Generationen | aus Git und PostgreSQL neu erzeugbar | – |
 
-Vierteljährlich wird die Wiederherstellung auf Staging getestet; danach muss `ppc-verify` die Kette bis zum letzten Siegel bestätigen.
+Zusätzlich holt ein getrennter Sicherungsrechner mit eigenen Zugangsdaten eine Kopie ab (Pull), die vom Hypervisor aus nicht gelöscht werden kann ([32](32-selbstangriff-sicherheit.md)). Code, Plan und Programme liegen zusätzlich im lokalen Spiegel ([30](30-lokale-sicherung.md)). Vierteljährlich wird die Wiederherstellung auf Staging getestet; danach muss `ppc-verify` die Kette bis zum letzten Siegel bestätigen.
 
 ## Überwachung
 
-Prometheus sammelt Messwerte von sedat, seda, ppc-edge, ppc-payhook, ppc-mcp, ppc-core, PostgreSQL und Redis. Alarme gehen über M-Con bei:
+Aktive Proben, Rauchtest in der Produktion und die öffentliche Statusseite stehen in [33](33-ueberwachung-statusseite.md). Prometheus sammelt Messwerte von sedat, seda, ppc-edge, ppc-payhook, ppc-mcp, ppc-core, PostgreSQL und Redis. Alarme gehen über M-Con bei:
 - Fehler von ppc-verify, fehlendem Tagessiegel, nicht veröffentlichtem Siegel
 - Anträgen im Postausgang ohne Quittung nach 1 Minute
 - fehlgeschlagenem Feed- oder Crawler-Lauf, Preisvorschlägen älter als 24 Stunden
@@ -74,10 +74,13 @@ Prometheus sammelt Messwerte von sedat, seda, ppc-edge, ppc-payhook, ppc-mcp, pp
 | WORM-Objektspeicher | je GB und Monat | O-09 |
 | Paketdienst | je Paket | O-15 |
 | Verpackungslizenz | je kg | O-04 |
-| Peppol-Zugangspunkt | je Rechnung oder pauschal | O-37 |
-| Code-Signing für die Admin-App | je Jahr | O-41 |
+| Peppol-Zugangspunkt ecosio | je Rechnung oder pauschal, Angebot einholen | O-37 entschieden |
+| Code-Signing (DigiCert oder GlobalSign, OV) für die Admin-App | je Jahr, Angebot einholen | O-41 entschieden |
 | Rechtsprüfung der Texte | einmalig | V-09 |
+| Externe VM für Statusseite und Proben | je Monat, gering | O-63 |
+| Mac mini für iOS-Build und -Test | einmalig | O-57 |
+| DYMO-Originaletiketten | je Rolle | O-34 |
 
 ## Betriebshandbuch (entsteht mit den Modulen)
 
-Anlauf und Herunterfahren, Schlüsselwechsel (ppc-signer, EBICS, HMAC), Wiederherstellung, Rückschalten einer Seiten-Generation, Journal-Alarm, CRA-Meldung, Datenschutzvorfall (72 Stunden), Monatsabschluss, Übergabe an die Steuerberatung, OSS-Quartal, Inventur, Leistungssperre und Entsperrung.
+Anlauf und Herunterfahren, Notbetrieb „Shop geschlossen“ und Nur-Lese-Betrieb, Wiederanlauf aus dem Nichts, Schlüsselwechsel (ppc-signer, EBICS, HMAC), Wiederherstellung, Rückschalten einer Seiten-Generation, Journal-Alarm, CRA-Meldung, Datenschutzvorfall (72 Stunden), Monatsabschluss, Übergabe an die Steuerberatung, OSS-Quartal, Inventur, Leistungssperre und Entsperrung.

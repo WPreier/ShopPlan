@@ -54,7 +54,7 @@ Gelöscht wird automatisch durch einen täglichen Lauf; das Journal bleibt pseud
 
 | Rolle | Mit wem | Vertrag |
 |---|---|---|
-| PPC als Auftragsverarbeiter | Hosting-Kunden (Miete, Managed Service) | AV-Vertrag nach Art 28 als Teil des Vertrags ([24](24-rechtstexte.md)) |
+| PPC als Auftragsverarbeiter | Hosting-Kunden (Hosting, Managed Service) | AV-Vertrag nach Art 28 als Teil des Vertrags ([24](24-rechtstexte.md)) |
 | PPC als Verantwortlicher | Stripe, mPAY24 | Datenschutzvereinbarungen der Anbieter |
 | | Apple, Google (Push-Dienste, Stores) | Bedingungen der Plattformen; Push-Inhalte ohne Personendaten |
 | | Mailversand, falls ein externer Anbieter genutzt wird | AV-Vertrag |

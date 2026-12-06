@@ -5,7 +5,7 @@
 | Fall | Ablauf | Gutschrift |
 |---|---|---|
 | Rückgabe ohne Angabe von Gründen | kostenlose Abholung | Verkaufspreis |
-| Rückgabe wegen Defekt | kostenlose Abholung | Verkaufspreis + 10 % |
+| Rückgabe wegen Defekt | kostenlose Abholung | Verkaufspreis + 10 % vom Bruttopreis (inkl. USt, die USt trägt PPC; O-07) |
 | Abholkosten höher als Einkaufswert | keine Abholung, Entsorgung (siehe unten) | wie oben |
 | Rücktritt eines Privatkunden nach FAGG | wie oben, gesetzliche Fristen | Verkaufspreis inkl. ursprünglicher Lieferkosten |
 | Rücktritt bei Abo oder Hosting (Privat) | siehe [19](19-abos-hosting.md) | anteilig |
@@ -15,7 +15,7 @@
 1. **Widerrufsbutton:** Ab 1.10.2026 (Verträge ab diesem Tag) gibt es auf jeder Seite im Fuß die Schaltfläche **„Vertrag widerrufen“**. Sie ist **ohne Anmeldung** erreichbar. Das Formular fragt Name, Bestell- oder Vertragsnummer und E-Mail ab und wird mit **„Widerruf bestätigen“** abgeschickt. Die Eingangsbestätigung geht sofort per Mail mit PDF hinaus (§ 13a FAGG). RUECKTRITT_ERKLAERT. Rücktritte per Mail, Telefon oder Brief werden genauso erfasst.
 2. **Erstattung:** Spätestens 14 Tage nach Eingang, mit demselben Zahlungsmittel, einschließlich der ursprünglichen Lieferkosten (§ 14 FAGG). Der Betrag wird dem **Kundenguthaben** gutgeschrieben und normalerweise sofort aufs Bankkonto zurücküberwiesen; nie über mPAY24 oder Stripe. Wer mit Karte, Wallet oder eps gezahlt hat, stimmt dem ausdrücklich zu (Ablauf in [08](08-zahlung.md)).
 3. **Gewährleistung:** Die Defekt-Gutschrift mit 10 % ist freiwillig. Die gesetzlichen Rechte bleiben unberührt; ab 1.10.2026 verlängert eine Verbesserung die Gewährleistung einmal um ein Jahr (§ 10 Abs 2a VGG).
-4. **Ausnahmen vom Rücktritt:** individuell konfigurierte Server ggf. nach § 18 FAGG, nur mit Hinweis vor der Bestellung (O-19).
+4. **Pakete** (Laptop-, Arbeitsplatz-, NAS-, Server-Pakete) gibt es **nur für Firmen** (O-19, 6.12.2026); für Firmen gilt kein gesetzliches Rücktrittsrecht. Privatkunden sehen Pakete nicht als bestellbar.
 5. **Guthaben:** verfällt nicht, nie bar, jederzeit kostenlos auszahlbar.
 
 ## Ablauf Rückgabe
@@ -45,8 +45,10 @@
 |---|---|---|
 | Rücknahme und Entsorgung von Elektroaltgeräten und Batterien | kostenlos | Rücknahmeschein; ENTSORGUNG |
 | Datenlöschung bei Geräten (Smartphones, Tablets, Datenträger, Peripherie mit Speicher) | kostenlos | Löschprotokoll je Seriennummer (Verfahren, Datum, Person) als PDF/A; DATENLOESCHUNG |
-| Datenlöschung bei PCs, Notebooks, Servern, NAS | nach Aufwand (Stundensatz, O-35) | wie oben |
-| Physische Vernichtung von Datenträgern auf Wunsch | nach Aufwand | Foto und Protokoll |
+| Datenlöschung bei PCs, Notebooks, Servern, NAS | **Datenlöschungspauschale je Datenträger** (Betrag O-35) | wie oben |
+| Physische Vernichtung von Datenträgern auf Wunsch | nach Aufwand (105 € je Stunde) | Foto und Protokoll |
+| Entsorgung tragbarer Großgeräte ab 10 kg | **Entsorgungspauschale** (Betrag O-35) | Rücknahmeschein |
+| PC-Support | **105 € je Stunde** (Annahme: netto zzgl. USt, Privatkunden sehen den Bruttopreis); weitere Leistungen nach Vereinbarung | Leistungsnachweis aus der Zeiterfassung |
 
 Die Rücknahme erfolgt bei Zustellung, bei Abholung in Pilgersdorf oder in einer eigenen Tour. Verfahren der Löschung: Herstellerfunktionen (Secure Erase, Crypto Erase) bzw. Überschreiben nach anerkanntem Standard (O-35).
 
@@ -66,4 +68,4 @@ Das Guthaben ist eine Verbindlichkeit gegenüber dem Kunden. Es ändert sich nur
 
 ## Buchung
 
-Gutschriften haben eigene, fortlaufende Nummern. Wie der 10-%-Zuschlag verbucht wird, legt die Steuerberatung fest (O-07).
+Gutschriften haben eigene, fortlaufende Nummern. **Defekt-Zuschlag (O-07, 6.12.2026):** 10 % vom Bruttoverkaufspreis, als Betrag einschließlich USt ausgezahlt; die USt trägt PPC, der Kunde bekommt den vollen Betrag. Auf der Gutschrift steht der Zuschlag getrennt vom Verkaufspreis. Das Erlös- bzw. Aufwandskonto legt die Steuerberatung fest (V-01).

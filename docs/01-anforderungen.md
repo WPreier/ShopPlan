@@ -38,7 +38,7 @@ Daraus abgeleitet:
 | Pakete | Laptop-Paket, Arbeitsplatz-Paket, NAS-Paket, Server-Paket | aus Produkten und Dienstleistungen zusammengesetzt, automatisch ausgepreist ([07](07-import-preis.md)) |
 | Speicher und Server | NAS, Server für Proxmox, Hyper-V, Backup | Ware, oft mit Einrichtung |
 | Peripherie | Monitore, Drucker, Tastaturen, Mäuse, Zubehör | Ware |
-| Hosting | Miete, Leasing, Colocation | wiederkehrender Vertrag ([19](19-abos-hosting.md)) |
+| Hosting | Dienstleistung, Colocation (keine Miete, kein Leasing) | wiederkehrender Vertrag ([19](19-abos-hosting.md)) |
 | Eigene Software | IT-Helpdesk, Webserver, Windows-CMS, CMS-Templates, KI-Agent-Hosting | Abo ([19](19-abos-hosting.md)) |
 | Dienstleistungen | Einrichtung, Vor-Ort-Service, Datenlöschung, Entsorgung | Stunden- oder Pauschalpreis |
 
@@ -111,7 +111,7 @@ Begründungen:
 | F-22 | MCP-Schnittstelle (anonym) für Suche, Produktinformation, Vergleich, Liefergebiet, Kompatibilität und Vorbereitung eines Warenkorbs. |
 | F-23 | Jede Funktion, jede API und jedes MCP-Werkzeug ist automatisch testbar. |
 | F-24 | Alle Pflichtangaben je Produkt werden aus Produktdaten erzeugt; ohne Pflichtfelder keine Veröffentlichung. |
-| F-25 | Abos und Hosting (Miete, Leasing, Colocation) mit Vertrag, wiederkehrender Rechnung, Verlängerung, Kündigung und Leistungssperre. |
+| F-25 | Abos und Hosting (Dienstleistung, Colocation; keine Miete, kein Leasing) mit Vertrag, wiederkehrender Rechnung, Verlängerung, Kündigung und Leistungssperre. |
 | F-26 | SEPA-Mandate (CORE und B2B), SEPA-Lastschrift, Erstattungen per SEPA-Überweisung. |
 | F-27 | Mahnwesen mit Stufen, Verzugszinsen und Kundensperre bei Nichtzahlung. |
 | F-28 | EU-OSS: Leistungsort, Steuersatz des Wohnsitzlandes, Schwellenwert, Meldedaten. |

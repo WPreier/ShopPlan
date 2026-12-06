@@ -5,7 +5,7 @@
 ## Grundsätze
 
 1. **Statisch, was statisch sein kann.** Katalog-, Inhalts- und Rechtsseiten sowie Medien liefert seda hinter sedat.
-2. **Jeder dynamische Dienst hat seinen eigenen Eingang.** APIs und MCP laufen nicht über sedat. Jeder öffentliche Dienst terminiert TLS selbst, mit einem lokal eingebundenen Klon der sedat-Bausteine.
+2. **Jeder dynamische Dienst hat seinen eigenen Eingang.** APIs und MCP laufen nicht über sedat. Jeder öffentliche Dienst terminiert TLS selbst, mit einem lokal eingebundenen Klon der sedat-Bausteine. **Vorschlag 0.5.4 (O-60):** sedat wird zentraler Eingang für alle öffentlichen Namen, aufgeteilt in drei Instanzen (Web, Dienste, Verwaltung), nach dem Ausbau zu sedat 0.3 ([28](28-eingang-sedat-cluster.md)). Jeder Dienst kann beides, die Umschaltung ist Konfiguration.
 3. **Kerndienste sind nie öffentlich.** Sie sind nur aus dem internen Netz erreichbar.
 4. **Keine eigene PKI.** Server weisen sich mit Let's-Encrypt-Zertifikaten aus, Personen mit Passkeys, Dienste untereinander mit privaten Geheimnissen (HMAC-signierte Anfragen).
 5. **Alles ist Open Source.** Sicherheit beruht auf Geheimnissen und Schlüsseln, nicht auf verborgenem Code.
@@ -32,11 +32,15 @@
 | `ppc-crawl` | Marktpreise von Lieferanten, Portalen, Mitbewerbern | Rust, systemd-Timer | neu |
 | Kunden-App iOS / Android | native Oberflächen (SwiftUI, Jetpack Compose) über `ppc-app-kern` (Rust, UniFFI); nur über `konto.<shop>` ([25](25-kunden-app.md)) | Swift, Kotlin, Rust | neu, Entscheidung O-50 |
 | `ppc-sitegen` | Katalogseiten, Feeds für Preisvergleich, Sitemap, signiertes Manifest | Rust | neu |
-| `ppc-docgen` | PDF/A aus Vorlagen (Rechnung, Gutschrift, Lieferschein, Bestätigung) und E-Rechnung (ebInterface, Peppol UBL) | Rust, Typst als Bibliothek | neu |
+| `ppc-docgen` | PDF/A-3b aus Vorlagen (Rechnung, Gutschrift, Lieferschein, Bestätigung) mit **eingebetteter E-Rechnung** (Factur-X/CII und ebInterface 6.1), dazu Peppol UBL | Rust, Typst als Bibliothek | neu |
+| `ppc-peppol` | Adapter zu ecosio: E-Rechnungen senden, Status und Eingangsrechnungen abholen ([12](12-buchfuehrung-bmd.md)) | Rust, Teil von ppc-core | neu |
+| `ppc-route` | Routendienst mit Valhalla und OSM-Daten Mitteleuropa, nur intern, über die Schnittstelle `RoutePlanner` austauschbar ([28](28-eingang-sedat-cluster.md)) | Valhalla (C++), Adapter in Rust | neu |
+| `ppc-probe` | aktive Proben, öffentliche Statusseite `status.<shop>` mit Grün/Orange/Rot ([33](33-ueberwachung-statusseite.md)) | Rust | neu |
+| `ppc-spiegel` | lokale Sicherung aller Bestände auf dem PC von Wolfgang, unabhängig von GitHub ([30](30-lokale-sicherung.md)) | PowerShell | neu |
 | `ppc-bank` | EBICS: camt.053/054 abholen, pain.008 (Lastschrift) und pain.001 (Erstattungen) einreichen | Rust | neu |
 | `ppc-buerf` | BuErf-Paket je Monat | Rust | neu |
 | `ppc-stats` | Statistik aus Logs, ohne Cookies | Rust | neu |
-| BuErf-Brücke | Annahme und Prüfung der Pakete neben dem BMD-Server | Rust, eigenes Repository | optional |
+| BuErf-Brücke | Annahme und Prüfung der Pakete neben dem BMD-Server | Rust, eigenes Repository **`PPCBuErf`** (angelegt 6.12.2026, O-26) | optional |
 | PostgreSQL | System of Record | Linux | neu |
 | Redis | Sitzungen, Warenkörbe, Preis-Cache, Zähler | Linux | neu |
 | PPC Admin | Verwaltung | Windows, WPF, .NET 10 | neu |
@@ -58,6 +62,7 @@ Die Domain des Shops ist noch festzulegen (O-29). Platzhalter `<shop>`:
 | `mcp.<shop>` | ppc-mcp | MCP (Streamable HTTP) |
 | `kontakt.<shop>` | tannbru | Kontaktformular, ALTCHA |
 | `admin.<shop>` | ppc-core Admin-API und Admin-MCP | nur aus freigegebenen Netzen (O-30) |
+| `status.<shop>` | sedat → seda auf der externen Status-VM | öffentliche Statusseite ([33](33-ueberwachung-statusseite.md)) |
 
 Alle Adressen gehören zur selben Domain und sind damit „same-site“: Das Sitzungscookie mit `SameSite=Strict` funktioniert, Formulare auf `www` senden an `konto`. Jede Adresse hat ein eigenes Let's-Encrypt-Zertifikat über DNS-01.
 
@@ -68,6 +73,8 @@ Alle Adressen gehören zur selben Domain und sind damit „same-site“: Das Sit
 | Rand | Edge-VM | sedat, seda, ppc-pubd, ppc-edge, ppc-payhook, ppc-mcp, tannbru | Internet nur auf 443 |
 | Kern | App-VM | ppc-core, ppc-admin-mcp, ppc-ledger, ppc-verify, Importe, Crawler, ppc-sitegen, ppc-docgen, ppc-bank, ppc-buerf, ppc-stats, M-Con | Edge-VM und Büro über TLS |
 | Signatur | Signier-VM | ppc-signer | nur App-VM |
+| Routing | Routing-VM | Valhalla (`ppc-route`) | nur App-VM |
+| Extern | kleine VM bei einem anderen Anbieter in der EU | ppc-probe, Statusseite | Internet auf 443 |
 | Daten | Daten-VM | PostgreSQL, Redis | nur App-VM |
 | Archiv | WORM-Objektspeicher | Belege, Siegel, Manifeste | App-VM |
 | Büro | Pilgersdorf | Admin-PCs, KI-Laufzeit, Zustellgeräte (unterwegs über das Internet) | – |
@@ -90,7 +97,7 @@ Die Edge-VM hat weder Datenbankzugang noch Geheimnisse der Kerndienste außer de
 | ADR-08 | Redis als Cache, nie Quelle der Wahrheit | Vorgabe; Valkey gleichwertig |
 | ADR-09 | Importmodule und Crawler als Rust-Binaries mit systemd-Timern | kein Python/PHP, einzeln austauschbar |
 | ADR-10 | Admin als WPF-App (.NET 10), strikt getrennt über Admin-API und Admin-MCP | Windows Hello und Passkeys; spätere Zusammenführung mit CurdCMS bleibt möglich |
-| ADR-11 | Zustell-App als PWA, nur online, ohne lokale Daten | ein Web-Stack, kein App-Store, nichts zu verlieren |
+| ADR-11 | ~~Zustell-App als PWA~~ ersetzt durch die Rolle Zusteller in der nativen PPC-App (O-53, 6.12.2026); PWA nur als Notweg | Hintergrund-Standort und Passwortsafe brauchen eine native App |
 | ADR-12 | Alle Mails über M-Con; Texte erzeugt ppc-core | M-Con bleibt unverändert und wiederverwendbar |
 | ADR-13 | Zahlungsadapter; Stripe, SEPA über EBICS, EPC-QR | Kosten, kein Anbieter-Lock-in |
 | ADR-14 | Hybride Kryptografie im Schlüsselaustausch und in den Siegeln | Belege und Siegel 7 Jahre prüfbar, Schutz vor späterer Entschlüsselung |
@@ -103,6 +110,12 @@ Die Edge-VM hat weder Datenbankzugang noch Geheimnisse der Kerndienste außer de
 | ADR-22 | seda bleibt unverändert (0.2.4); fehlende Funktionen werden außerhalb von seda gelöst oder hingenommen | Vorgabe |
 | ADR-23 | Alle Prozesse zustandslos, Arbeit über Warteschlangen in PostgreSQL, Einzeldienste mit Leiterwahl über Advisory Locks; 1 bis m Eingänge, 1 bis n Datenspeicher ([27](27-skalierung-nm.md)) | Vorgabe; waagrecht erweiterbar ohne Zusatzsysteme |
 | ADR-24 | Gesamttest in eigenem Repository, nur über öffentliche Wege, vor jedem Rollout ([26](26-gesamttest.md)) | Vorgabe |
+| ADR-25 | Öffentliche Transparenz- und CRA-Seite ohne Anmeldung, Inhalte gemeinfrei; Rechtstexte nur als Verweis ([29](29-transparenz-cra.md)) | Vorgabe |
+| ADR-26 | Kein Teil des Systems hängt allein an GitHub; vollständiger Spiegel auf dem PC von Wolfgang ([30](30-lokale-sicherung.md)) | Vorgabe |
+| ADR-27 | Jede externe Schnittstelle hat einen Simulator; Rauchtest aller Funktionen nach jeder Änderung ([31](31-schnittstellentests-risiko.md)) | Vorgabe |
+| ADR-28 | Routendienst als eigener interner Dienst, nicht in sedat ([28](28-eingang-sedat-cluster.md)) | kleinste Angriffsfläche am Eingang, austauschbar |
+| ADR-29 | Öffentliche Statusseite außerhalb des eigenen Rechenzentrums ([33](33-ueberwachung-statusseite.md)) | muss gerade dann gehen, wenn der Shop ausfällt |
+| ADR-30 | Kryptografie: zuerst immer das Stärkste (hybrid PQC), klassischer Rückfall nur wo eine Gegenstelle es noch nicht kann, jeder Rückfall wird gezählt ([14](14-sicherheit-pqc.md)) | Vorgabe O-13 |
 | ADR-20 | Verworfen: Shopware, Odoo, WooCommerce, Shopify, nopCommerce, MS SQL Server, jede Art von VPN, eigene PKI, Offline-Zustell-App, CurdCMS-Einbindung | siehe Fassungen 0.2 bis 0.4.1 und Review |
 
 ## Programmiersprachen
@@ -129,9 +142,12 @@ Nicht verwendet: Python, PHP.
 | Bank (Sparkasse, später weitere) | EBICS 3.0: camt.053/054, pain.001, pain.008 | ppc-bank |
 | FinanzOnline / VIES | Webservice / REST | UID Stufe 2, OSS-Meldedaten |
 | Paketdienst AT | REST | Etikett, Sendungsverfolgung (O-15) |
+| Etikettendrucker | DYMO LabelWriter 5XL am LAN in Pilgersdorf, Windows-Treiber | Admin-App ([09](09-lieferung.md)) |
 | Steuerberatung / BMD | BuErf-Paket | ppc-buerf |
 | Ticketsystem | REST (Stub) | ppc-core ([11](11-support-nachverfolgung.md)) |
-| E-Rechnung | Mail mit XML, Peppol, E-Rechnung.gv.at | ppc-docgen |
+| E-Rechnung | PDF/A-3 mit eingebetteter XML per Mail; Peppol über **ecosio** (API); E-Rechnung.gv.at über Peppol | ppc-docgen, ppc-peppol |
+| Routendienst | intern, Valhalla | ppc-route |
+| Push | APNs, FCM | ppc-edge |
 | Mailserver | SMTP | M-Con |
 | WORM-Speicher | S3-API mit Object Lock | ppc-core, ppc-ledger |
 | Let's Encrypt | ACME DNS-01 | sedat, sedat-kern |

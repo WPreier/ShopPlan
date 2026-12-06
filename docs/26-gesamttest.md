@@ -6,7 +6,7 @@ Dieses Kapitel ergänzt [15 Tests](15-tests.md) (Testebenen, Szenarienkatalog) u
 
 ## Eigenes Projekt und eigenes Repository
 
-**Empfehlung:** ein eigenes Repository **`PPCShopTest`** (Arbeitsname) und ein eigenes Projekt dafür.
+**Angelegt (6.12.2026, O-59):** eigenes Repository **`ShopTest`** und eigenes Projekt dafür.
 
 | Grund | Erklärung |
 |---|---|
@@ -65,17 +65,17 @@ Ein Lauf beginnt mit einer leeren, frisch aufgesetzten Staging-Umgebung und ende
 
 | Bedarf | Lösung |
 |---|---|
-| iPhone-Simulator | ein Mac (z. B. Mac mini im Rechenzentrum); ohne Mac kein iOS-Test (O-57) |
+| iPhone-Simulator | **Mac mini** (Kauf durch PPC, O-57 entschieden), im Rechenzentrum oder im Büro, nur für Build und Test; erreichbar vom Testleiter über SSH mit Schlüssel |
 | Android-Emulator | Linux-VM mit verschachtelter Virtualisierung (KVM) im Proxmox-Cluster |
 | WPF-Oberfläche | Windows-VM |
-| Steuerung | ein Testleiter (`ppc-testlauf`, Rust) im Repository `PPCShopTest`, der Staging aufbaut, die Abläufe parallel startet und den Bericht schreibt |
+| Steuerung | ein Testleiter (`ppc-testlauf`, Rust) im Repository `ShopTest`, der Staging aufbaut, die Abläufe parallel startet und den Bericht schreibt |
 | Auslöser | jeder Rollout-Kandidat aus dem Shop-Repository |
 
 ## Zeitplan
 
 | Woche | Inhalt |
 |---|---|
-| 1 | Repository `PPCShopTest`, Testleiter, Mailpit, Testuhr, Browser-Ablauf mit virtuellem Passkey |
+| 1 | Repository `ShopTest`, Testleiter, Mailpit, Testuhr, Browser-Ablauf mit virtuellem Passkey |
 | 2 bis 16 | jede Modulwoche ergänzt ihren Teil des Gesamtablaufs; Simulatoren (Feed, EBICS, Paketdienst, Ticketsystem) entstehen in der Woche des jeweiligen Moduls |
 | 17 bis 21 | Android-Emulator und iOS-Simulator, GPS-Routen, virtuelle Kamera |
 

@@ -1,17 +1,17 @@
 digraph G {
-  graph [rankdir=TB, fontname="Fira Sans", fontsize=22, labelloc=t, label="PPCShop 0.5.3: Systemarchitektur\n ", nodesep=0.3, ranksep=0.55, pad=0.3, newrank=true, splines=true];
+  graph [rankdir=TB, fontname="Fira Sans", fontsize=22, labelloc=t, label="PPCShop 0.5.4: Systemarchitektur\n ", nodesep=0.3, ranksep=0.55, pad=0.3, newrank=true, splines=true];
   node  [fontname="Fira Sans", fontsize=11, shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#A1A1AA", penwidth=1.2, margin="0.14,0.07"];
   edge  [fontname="Fira Sans", fontsize=9.5, color="#52525B", arrowsize=0.7];
   browser [label="Browser der Kunden\n(Passkey)", shape=ellipse];
   stripe  [label="Stripe · mPAY24\n(Benachrichtigungen)", shape=ellipse];
   agent   [label="KI-Assistenten\nder Kunden (MCP)", shape=ellipse];
-  mob     [label="Zustell-PWA\niPhone · Android · nur online", shape=ellipse];
+  mob     [label="PPC-App Rolle Zusteller\n(PWA nur Notweg)", shape=ellipse];
   app     [label="Kunden-App\niPhone · Android (nativ)", shape=ellipse];
 
   subgraph cluster_edge { label="Edge-VM (DMZ) · Linux · rund 32 GB · jeder Dienst mit eigenem TLS-Eingang (X25519MLKEM768, Let's Encrypt)"; style="rounded,filled"; fillcolor="#FEF2F2"; color="#DC2626"; fontsize=13;
     sedat [label="sedat\nwww.<shop> · medien.<shop>", color="#DC2626", penwidth=2];
-    seda1 [label="seda 0.3 Seiten\nalles im Speicher", color="#DC2626"];
-    seda2 [label="seda 0.3 Medien\nBilder · 3D · Range", color="#DC2626"];
+    seda1 [label="seda 0.2.4 Seiten\nalles im Speicher", color="#DC2626"];
+    seda2 [label="seda 0.2.4 Medien\nBilder · 3D", color="#DC2626"];
     edgep [label="ppc-edge (sedat-kern)\nkonto.<shop>: Konto · Warenkorb · Kasse · Suche\nWiderruf · Zustell-API · QR-Seiten", color="#DC2626", penwidth=2];
     pay   [label="ppc-payhook\npay.<shop>", color="#DC2626"];
     mcp   [label="ppc-mcp\nmcp.<shop> · anonym", color="#DC2626"];
@@ -22,7 +22,8 @@ digraph G {
     core  [label="ppc-core (Rust)\nKatalog · Preis · Kunde · Auftrag · Beleg · Zahlung · Vertrag\nLieferung · Rückgabe · Mahnwesen · OSS", color="#0F766E", penwidth=2];
     adma  [label="Admin-API · ppc-admin-mcp\nadmin.<shop> · Passkey je Änderung", color="#0F766E"];
     gen   [label="ppc-sitegen\nKatalogseiten (askama)", color="#0F766E"];
-    doc   [label="ppc-docgen\nTypst · PDF/A · ebInterface", color="#0F766E"];
+    doc   [label="ppc-docgen · ppc-peppol\nPDF/A-3 mit eingebetteter E-Rechnung", color="#0F766E"];
+    probe [label="ppc-probe\naktive Proben", color="#0F766E"];
     ledg  [label="ppc-ledger\nPostausgang → Journal", color="#0F766E", penwidth=2];
     imp   [label="ppc-feed-* · ppc-crawl\nImporte · Marktpreise", color="#0F766E"];
     bank  [label="ppc-bank\nEBICS: camt · pain.001 · pain.008", color="#0F766E"];
@@ -36,13 +37,20 @@ digraph G {
     kv  [label="Redis\nSitzungen · Warenkorb · QR-Token", shape=cylinder, color="#4F46E5"];
     sql [label="PostgreSQL\neinzige Wahrheit · Journal nur INSERT", shape=cylinder, color="#4F46E5", penwidth=2];
   }
+  subgraph cluster_route { label="Routing-VM"; style="rounded,filled"; fillcolor="#F0FDFA"; color="#0D9488"; fontsize=13;
+    route [label="ppc-route\nValhalla · OSM Mitteleuropa", color="#0D9488"];
+  }
+  subgraph cluster_stat { label="Externe VM (anderer Anbieter, EU)"; style="rounded,filled"; fillcolor="#F5F3FF"; color="#7C3AED"; fontsize=13;
+    stat [label="status.<shop>\nGrün · Orange · Rot · öffentlich", color="#7C3AED", penwidth=2];
+  }
   worm [label="WORM-Speicher\nBelege · Siegel · 7+ Jahre", fillcolor="#EFF6FF", color="#2563EB"];
   pub  [label="öffentliche Siegel\nwww.<shop>/siegel · Git", fillcolor="#EFF6FF", color="#2563EB"];
   adm  [label="PPC Admin\nWPF · .NET 10 · Windows Hello", fillcolor="#FFFBEB", color="#D97706", penwidth=2];
   subgraph cluster_ext { label="Externe Partner"; style="rounded,dashed"; color="#A1A1AA"; fontsize=13;
     dist [label="Distributoren · Preisportale", shape=ellipse];
     spk  [label="Sparkasse (EBICS)", shape=ellipse];
-    fon  [label="FinanzOnline · VIES\nE-Rechnung.gv.at · Peppol", shape=ellipse];
+    fon  [label="FinanzOnline · VIES", shape=ellipse];
+    eco  [label="ecosio (Peppol)\nEU-Firmen · Bund", shape=ellipse];
     kmb  [label="Steuerberatung (BMD)\nBuErf", shape=ellipse];
     kh   [label="Ticketsystem\nTickets (Stub)", shape=ellipse];
     mail [label="Mailserver", shape=ellipse];
@@ -60,4 +68,5 @@ digraph G {
   core -> doc; doc -> worm; core -> mcon; mcon -> mail;
   imp -> core; dist -> imp [dir=back];
   bank -> spk; core -> bank; exp -> kmb; core -> fon; core -> kh [style=dashed];
+  core -> route [label=" RoutePlanner"]; doc -> eco; probe -> stat [label=" Ergebnisse"]; browser -> stat;
 }

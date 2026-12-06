@@ -14,7 +14,7 @@ Für den reinen Import nicht. BMD NTCS liest BuErf-Dateien mit Belegverweisen un
 | Der Absender weiß nicht, ob und wann importiert wurde | Status je Paket: angenommen → geprüft → bereitgestellt → importiert / abgelehnt |
 | Jeder Absender (Shop, Pleo, domonda, Kassen) liefert anders | ein Importprofil je Mandant und Quelle, eine Oberfläche für die Steuerberatung |
 
-Damit ist die Brücke auch für andere Mandanten der Steuerberatung nützlich. Darum der Vorschlag, sie als **eigenes Repository** (Arbeitsname `BuErfBridge`) zu führen.
+Damit ist die Brücke auch für andere Mandanten der Steuerberatung nützlich. Darum wird sie als **eigenes Repository `PPCBuErf`** geführt (angelegt 6.12.2026, O-26).
 
 ## Aufbau
 
