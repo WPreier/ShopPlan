@@ -18,7 +18,7 @@ Diese Trennung hält zwei Wege offen:
 | Aufträge | Bestellungen, Angebote, Rechnungen, offene Posten, Skonto, **Mahnwesen**, Zahlungsabgleich (camt, Stripe), Rückbuchungen |
 | Verträge | Abos, Miete, Leasing, Colocation: anlegen, ändern, verlängern, kündigen, sperren; Abrechnungslauf; Mietgeräte |
 | Lieferung | Touren planen und freigeben, Zustell-Konten und Passkeys sperren, Pakete, Lieferstörungen |
-| Rückgaben | Widerrufe, Abholungen, Datenlöschung, Entsorgung, Gutschriften, Auszahlungen |
+| Rückgaben | Widerrufe, Abholungen, Datenlöschung, Entsorgung, Gutschriften, Guthaben, Rücküberweisungen |
 | Support | Liste der verknüpften Tickets im Ticketsystem, Erfassung von Widerrufen und Gewährleistungsfällen aus Tickets |
 | Marketing | Newsletter schreiben und versenden (nur an bestätigte Empfänger), Alarme, Feeds |
 | Belege | Archiv, Vorlagen mit Vorschau und Freigabe, Papierausnahmen |
@@ -35,7 +35,8 @@ Diese Trennung hält zwei Wege offen:
 4. Kritische Aktionen verlangen eine Begründung und, sobald es mehrere Personen gibt, eine zweite Person:
    - Preisfreigabe außerhalb der Schutzregel
    - Storno
-   - Auszahlung von Gutschriften und Erstattungen per Überweisung
+   - Rücküberweisung von Guthaben
+   - Bestellfreigabe über der Bestellgrenze
    - Freigabe für Rechnungskauf, Kreditlimit
    - Sperre und Entsperrung
    - Freigabe einer Belegvorlage

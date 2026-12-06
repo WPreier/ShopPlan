@@ -44,11 +44,18 @@
 | O-44 | Open-Source-Lizenz (z. B. AGPL-3.0 oder Apache-2.0) | Wolfgang Preier | Woche 1 |
 | O-45 | Leasing an Firmen: Gewerberecht und Bankwesengesetz (Finanzierungsleasing) prüfen; Leasing an Privat ausgeschlossen | WKO | V-05 |
 | O-46 | Impressum auf ppc.at: Link auf die abgeschaltete OS-Plattform entfernen, Angaben an den Shop anpassen | intern | sofort |
-| O-47 | HSTS und Sicherheits-Header für `www` und `medien`: kleine Einstellung in sedat oder bewusst hinnehmen ([03](03-webseiten-seda.md)) | Wolfgang Preier | Woche 7 |
-| O-48 | Aufteilung der Zahlarten auf Stripe und mPAY24 (Vorschlag: Karten/Wallets Stripe, eps mPAY24) | Wolfgang Preier | Woche 12 |
-| O-49 | Erstattung nur aufs Bankkonto: Formulierung der ausdrücklichen Vereinbarung nach § 14 Abs 1 FAGG prüfen lassen | Rechtsprüfung | V-09 |
+| O-47 | ~~HSTS und Sicherheits-Header für `www` und `medien`~~ **erledigt 6.12.2026**: sedat 0.2.1 bis 0.2.4 | – | erledigt |
+| O-48 | ~~Aufteilung der Zahlarten~~ **erledigt 6.12.2026**: Karten und eps über mPAY24, Apple/Google Pay über Stripe | – | erledigt |
+| O-49 | Rücktritt nach Kartenzahlung ohne Zustimmung zur Überweisung: wie ohne Erstattung über den Anbieter lösen (§ 14 Abs 1 FAGG); Formulierung der Vereinbarung | Rechtsprüfung | V-09 |
 | O-50 | Technik der Kunden-App (Empfehlung: SwiftUI und Jetpack Compose mit Rust-Kern) | Wolfgang Preier | Woche 16 |
 | O-51 | Windows und Mac: nur Webseite, installierbare Web-App oder eigene App (Empfehlung: installierbare Web-App) | Wolfgang Preier | Woche 14 |
 | O-52 | Apple-Regeln für Software-Abos und Hosting in der App (In-App-Kauf nötig oder nicht) | Apple, Rechtsprüfung | V-17 |
+| O-53 | ~~Zustellfunktionen nativ oder PWA~~ **entschieden 6.12.2026: native PPC-App mit Rolle Zusteller**, PWA nur als Notweg | – | erledigt |
+| O-54 | GPS- und Zeiterfassung bei Mitarbeitern: Betriebsvereinbarung bzw. Zustimmung (§ 96a ArbVG, § 10 AVRAG) | Rechtsprüfung | vor dem ersten Mitarbeiter |
+| O-55 | Routenplaner für die Ankunftszeit: selbst betrieben (OSRM oder Valhalla mit OpenStreetMap) | intern | Woche 21 |
+| O-56 | Paketversand: eigenes Etikett des Paketdienstes und Gefahrgutzeichen (Lithium-Batterien) neben dem QR-Etikett | Paketdienst, WKO | V-06 |
+| O-57 | Mac für den iOS-Simulator im Gesamttest (Mac mini im Rechenzentrum oder gemieteter Mac) | Wolfgang Preier | Woche 17 |
+| O-58 | Umschaltung PostgreSQL bei Ausfall: pg_auto_failover oder Hochverfügbarkeit des Proxmox-Clusters | intern | Woche 16 |
+| O-59 | Eigenes Repository `PPCShopTest` und eigenes Projekt für den Gesamttest anlegen | Wolfgang Preier | Woche 1 |
 
 Entfallen gegenüber 0.4.1: O-10 (Hosting bei Malama, das Rechenzentrum stellt PPC selbst), O-11, O-16, O-17 (Barcode-Erkennung, jetzt eingebundene Bibliothek).

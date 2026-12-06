@@ -64,7 +64,7 @@ Die optionale **BuErf-Brücke** bleibt ein eigenes Projekt ([bmd/bruecke](../bmd
 |---|---|
 | Ausgangsrechnungen (Inland, ig Lieferung, Reverse Charge, OSS je Land) | AR |
 | Gutschriften, Rechnungskorrekturen | GU |
-| Auszahlungen von Gutschriften | ST |
+| Guthabenbewegungen (Zugang, Verwendung, Auszahlung) | ST |
 | Eingangsrechnungen, Spesen, Entsorgung | ER |
 | Stripe: Zahlungen, Gebühren, Auszahlungen (Verrechnungskonto) | ST/ER |
 | SEPA-Lastschriften und Rücklastschriften | aus camt.053 der Bank (Steuerberatung) |
@@ -101,7 +101,7 @@ Für jede steuerfreie ig Lieferung und jede Reverse-Charge-Leistung an EU-Firmen
 | Punkt | Inhalt |
 |---|---|
 | Importmodell | Spaltennamen, Kodierung, Soll/Haben-Konvention, Textlänge |
-| Kontenplan | Erlöse 20 %, ig Lieferung, Reverse Charge, OSS je Land, Wareneinsatz, Miete, Leasing, Colocation, Zahlungsanbieter (Stripe, mPAY24), Kulanz, Entsorgung, Mahnspesen, Verzugszinsen |
+| Kontenplan | Erlöse 20 %, ig Lieferung, Reverse Charge, OSS je Land, Wareneinsatz, Miete, Leasing, Colocation, Zahlungsanbieter (Stripe, mPAY24), Kundenguthaben, Kulanz, Entsorgung, Mahnspesen, Verzugszinsen |
 | Steuercodes | Inland, ig Lieferung, Reverse Charge, OSS, Vorsteuer |
 | Buchungssymbole | AR, GU, ER, ST oder die Kürzel von der Steuerberatung |
 | Personenkonten | Nummernkreise, Übernahme bestehender Kunden (O-40) |

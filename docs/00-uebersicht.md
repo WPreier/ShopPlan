@@ -1,6 +1,6 @@
 # 00 Übersicht
 
-Fassung 0.5.2 · Stand 6. Dezember 2026 · zur gemeinsamen Durchsicht · ersetzt 0.4.1
+Fassung 0.5.3 · Stand 6. Dezember 2026 · zur gemeinsamen Durchsicht · ersetzt 0.4.1
 
 ## Worum es geht
 
@@ -15,7 +15,7 @@ PPC baut den Shop **vollständig selbst** und veröffentlicht ihn **vollständig
 
 ## Der Aufbau in einem Absatz
 
-**sedat** liefert über **seda** die statischen Seiten aus. Alles Dynamische läuft über **eigene Dienste mit eigenem TLS-Eingang**: `ppc-edge` (Konto, Warenkorb, Kasse, Suche, Widerruf, Zustellung), `ppc-payhook` (Zahlungs-Webhooks) und `ppc-mcp` (MCP für KI-Assistenten). Jeder dieser Dienste nutzt einen lokal eingebundenen Klon der sedat-Bausteine (TLS mit X25519MLKEM768, Limits, Sperren). Dahinter arbeiten die **Kerndienste in Rust** mit **PostgreSQL** als einziger Quelle der Wahrheit und **Redis** als Cache. **ppc-ledger** schreibt als einziger Dienst ins **unveränderliche Journal**, ein getrennter **Signierdienst** siegelt es, die Siegel werden **öffentlich** gemacht. **M-Con** verschickt alle Mails. Bezahlt wird per **Direktüberweisung mit EPC-QR**, **SEPA-Lastschrift über EBICS**, **Stripe** (Karte, Wallets), **mPAY24** (eps, Karte) oder auf Rechnung; Gutschriften gehen nur aufs Bankkonto. Rechnungen entstehen als **PDF/A mit einer Vorlagen-Engine** und als **E-Rechnung (ebInterface)**. Monatlich geht ein **BuErf-Paket** an die **Steuerberatung (BMD)**. Verwaltet wird über eine **Windows-App (WPF)**, die nur über API und MCP mit dem Kern spricht. Tickets laufen über **Ticketsystem**.
+**sedat** liefert über **seda** die statischen Seiten aus. Alles Dynamische läuft über **eigene Dienste mit eigenem TLS-Eingang**: `ppc-edge` (Konto, Warenkorb, Kasse, Suche, Widerruf, Zustellung), `ppc-payhook` (Zahlungs-Webhooks) und `ppc-mcp` (MCP für KI-Assistenten). Jeder dieser Dienste nutzt einen lokal eingebundenen Klon der sedat-Bausteine (TLS mit X25519MLKEM768, Limits, Sperren). Dahinter arbeiten die **Kerndienste in Rust** mit **PostgreSQL** als einziger Quelle der Wahrheit und **Redis** als Cache. **ppc-ledger** schreibt als einziger Dienst ins **unveränderliche Journal**, ein getrennter **Signierdienst** siegelt es, die Siegel werden **öffentlich** gemacht. **M-Con** verschickt alle Mails. Bezahlt wird per **Direktüberweisung mit EPC-QR**, **SEPA-Lastschrift über EBICS**, **mPAY24** (Karte, eps), **Stripe** (Apple Pay, Google Pay), Kundenguthaben oder auf Rechnung; Guthaben wird normalerweise aufs Bankkonto zurücküberwiesen. Rechnungen entstehen als **PDF/A mit einer Vorlagen-Engine** und als **E-Rechnung (ebInterface)**. Monatlich geht ein **BuErf-Paket** an die **Steuerberatung (BMD)**. Verwaltet wird über eine **Windows-App (WPF)**, die nur über API und MCP mit dem Kern spricht. Tickets laufen über **Ticketsystem**.
 
 ![Systemarchitektur](../diagramme/01_systemarchitektur.png)
 
@@ -35,7 +35,7 @@ Grundlage sind das [Review 0.0.1](../review/shopplan-review.md) und die Entschei
 | Admin | WPF „wie CurdCMS“ | **WPF, strikt getrennt über Admin-API und Admin-MCP**; jede Änderung mit Passkey bestätigt | Vorgabe |
 | Zustell-App | PWA mit Offline-Betrieb und Gerätezertifikat | **PWA nur online, ohne lokale Daten**; Anmeldung per Passkey; Übergabe per **QR-Code** und Unterschrift des Empfängers oder **Abstellen mit Foto** | Vorgabe |
 | seda | 0.3 mit Laden bei Bedarf | **seda unverändert (0.2.4)**, ohne Laden bei Bedarf und ohne Erweiterungen; zwei seda-Instanzen (Seiten unter `www.<shop>`, Medien unter `medien.<shop>`), alles im Arbeitsspeicher, Edge-VM rund 32 GB (siehe [03](03-webseiten-seda.md)) | Review E-13, Mengengerüst |
-| Zahlung | Stripe + Mollie | **Stripe**, **mPAY24**, **SEPA-Lastschrift direkt über EBICS**, **Direktüberweisung** mit EPC-QR und Rabatt; **Gutschriften nur aufs Bankkonto**, kein Kundenguthaben; kein Mollie | Vorgabe 6.12.2026 |
+| Zahlung | Stripe + Mollie | **Stripe**, **mPAY24**, **SEPA-Lastschrift direkt über EBICS**, **Direktüberweisung** mit EPC-QR und Rabatt; Karten und eps über mPAY24, Apple/Google Pay über Stripe; **Kundenguthaben**, normalerweise per Überweisung zurück, **nie Erstattung über mPAY24 oder Stripe**; Bestellgrenze 1.000 € je Kunde mit Freigabe darüber; kein Mollie | Vorgabe 6.12.2026 |
 | Zahlart-Rabatte | je Zahlart | **je Zahlart, Artikel, Artikelgruppe und Kunde**, überall angezeigt | Vorgabe |
 | Mahnwesen, Sperre | nicht geplant | **Mahnstufen, Verzugszinsen, Kundensperre, Leistungssperre** | Vorgabe |
 | Abos und Hosting | Stichwort | **eigenes Kapitel [19](19-abos-hosting.md)**: Miete, Leasing, Colocation, Abos | Vorgabe |
@@ -44,6 +44,10 @@ Grundlage sind das [Review 0.0.1](../review/shopplan-review.md) und die Entschei
 | Rechnung | PDF/A | **PDF/A aus einer grafischen Vorlagen-Engine** und **E-Rechnung ebInterface 6.1 ab Start**, Peppol für EU und Bund | Vorgabe |
 | Pakete | nicht geplant | **Pakete aus Produkten, automatisch ausgepreist** | Vorgabe |
 | Marktpreise | nicht geplant | **Preisvergleich-Feeds** und **Marktpreis-Crawler** | Vorgabe |
+| Gesamttest | Testclient und Szenarien | **vollautomatischer Gesamttest** mit virtuellen Systemen vor jedem Rollout, eigenes Repository ([26](26-gesamttest.md)) | Vorgabe 6.12.2026 |
+| Skalierung | ein Knoten je Schicht | **1 bis m Eingänge, 1 bis n Datenspeicher**, zustandslos, Leiterwahl, Warteschlangen in PostgreSQL ([27](27-skalierung-nm.md)) | Vorgabe 6.12.2026 |
+| Wareneingang | Seriennummer | **Eingangskontrolle** mit Datum, Uhrzeit, Kontrolleur, Anmerkung; Entscheidung bei Schaden | Vorgabe 6.12.2026 |
+| Zustellung | Zustell-PWA | **native App mit Rolle Zusteller**: Zusteller-ID, Passwortsafe, Zeiterfassung mit GPS, Standort alle 5 Minuten, festes QR-Etikett am Paket | Vorgabe 6.12.2026 |
 | Kunden-App | nicht geplant | **native App für iPhone und Android** ([25](25-kunden-app.md)); Windows/Mac: Empfehlung installierbare Web-App (O-51) | Vorgabe 6.12.2026 |
 | Kundenkonto | Bestellungen, Belege | **lebenslange Kundenakte**: Aktivitäten, Käufe, Belege, Tickets, Geräte mit Seriennummern | Vorgabe |
 | Marketing | nicht geplant | **Newsletter und Alarme mit Double-Opt-in** | Vorgabe |
@@ -66,8 +70,8 @@ Grundlage sind das [Review 0.0.1](../review/shopplan-review.md) und die Entschei
 | [06 Journal](06-journal.md) | Postausgang, Hash-Kette, Signierdienst, öffentliche Siegel |
 | [07 Katalog, Preis, Pakete](07-import-preis.md) | Import, Kalkulation, Pakete, Kompatibilität, Marktpreise, Lieferprognose |
 | [08 Zahlung und Forderungen](08-zahlung.md) | Zahlarten, Rabatte, SEPA über EBICS, Mahnwesen, Sperre, Rückbuchungen |
-| [09 Lieferung](09-lieferung.md) | Zustellung, Zustell-PWA, QR-Unterschrift, Paket, Lieferstörungen, Etiketten |
-| [10 Rückgaben, Gutschriften, Entsorgung](10-rueckgaben-guthaben.md) | Rücktritt, Gutschrift mit Auszahlung aufs Konto, Reklamation beim Lieferanten, Datenlöschung |
+| [09 Lieferung](09-lieferung.md) | Zustellung, Zustell-Rolle der App, QR-Etikett am Paket, Live-Verfolgung, Zeiterfassung, Passwortsafe, Paket, Lieferstörungen |
+| [10 Rückgaben, Gutschriften, Entsorgung](10-rueckgaben-guthaben.md) | Rücktritt, Gutschrift, Kundenguthaben mit Rücküberweisung, Reklamation beim Lieferanten, Datenlöschung |
 | [11 Support, Mails, Nachverfolgung](11-support-nachverfolgung.md) | Ticketsystem, Mails, Zeitleiste |
 | [12 Buchführung, BMD, E-Rechnung, OSS](12-buchfuehrung-bmd.md) | BuErf, Rechnungsvorlagen, ebInterface, OSS, Inventur |
 | [13 Administration](13-administration.md) | Windows-App, Admin-API, Admin-MCP |
@@ -82,6 +86,8 @@ Grundlage sind das [Review 0.0.1](../review/shopplan-review.md) und die Entschei
 | [22 Datenschutz](22-datenschutz.md) | Verarbeitungsverzeichnis, Löschfristen, Auftragsverarbeitung |
 | [23 Gestaltung und Bedienung](23-gestaltung.md) | Seitenaufbau, Produktseite, 3D, Barrierefreiheit |
 | [24 Rechtstexte](24-rechtstexte.md) | alle Texte, die der Shop braucht |
-| [25 Kunden-App](25-kunden-app.md) | native App für iPhone und Android; Bewertung Windows/Mac-App oder nur Webseite |
+| [25 PPC-App](25-kunden-app.md) | native App für iPhone und Android mit Rollen Kunde und Zusteller; Bewertung Windows/Mac |
+| [26 Gesamttest](26-gesamttest.md) | vollautomatischer Test des ganzen Ablaufs mit virtuellem Kunden, Admin, Produkt, Paket und Zahlung; eigenes Repository |
+| [27 Skalierung n:m](27-skalierung-nm.md) | 1 bis m Eingänge mit 1 bis n Datenspeichern und Diensten; Kommunikation, Leiterwahl, Warteschlangen |
 | [Recht](../recht/README.md) | Rechtsregister |
 | [BMD](../bmd/buerf-spezifikation.md) | BuErf-Spezifikation und [Brücke](../bmd/bruecke/README.md) |

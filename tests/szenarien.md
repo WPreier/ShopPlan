@@ -27,7 +27,7 @@ Jedes Szenario hat eine ID, eine Priorität (A = muss vor Start grün sein, B = 
 | KON-05 | A | Wiederherstellungscode verwenden | Code nur einmal gültig |
 | KON-06 | A | fremde Bestellnummer in URL | 404, kein Datenleck |
 | KON-07 | B | DSGVO-Auskunft | vollständige Datei binnen Frist, Ereignis im Protokoll |
-| KON-08 | B | Löschantrag mit offener Aufbewahrungspflicht | Konto gesperrt, Personendaten nach Fristablauf gelöscht, Journal bleibt pseudonym |
+| KON-08 | A | Kunde löscht sein Konto vor Fristablauf | alle verbundenen Daten und die Zuordnung `customer_ref` gelöscht; Journal lesbar und von ppc-verify geprüft, aber nicht zuordenbar; Belege nur im WORM-Archiv |
 | KON-09 | A | Kundenkonto Verlauf | alle Käufe, Belege, Tickets, Verträge und Geräte mit Seriennummer der letzten 7 Jahre sichtbar |
 | KON-10 | A | Passkey auf iPhone und Android hinzufügen und entfernen | beide Geräte melden sich an; entfernter Passkey wird abgelehnt |
 | KON-11 | A | Firmenkonto mit mehreren Personen | jede Person mit eigenem Passkey, Rechte je Person (bestellen, nur ansehen) |
@@ -58,12 +58,14 @@ Jedes Szenario hat eine ID, eine Priorität (A = muss vor Start grün sein, B = 
 
 | ID | P | Ablauf | Erwartung |
 |---|---|---|---|
-| ZAH-01 | A | Stripe Karte erfolgreich (inkl. 3-D Secure) | ZAHLUNG_EINGEGANGEN erst nach eigener Statusabfrage |
-| ZAH-02 | A | Stripe Karte abgelehnt | Bestellung bleibt offen, Kunde kann neu zahlen |
+| ZAH-01 | A | Stripe als Ausweichweg für Karten (inkl. 3-D Secure) | ZAHLUNG_EINGEGANGEN erst nach eigener Statusabfrage |
+| ZAH-02 | A | Karte abgelehnt (mPAY24 bzw. Stripe) | Bestellung bleibt offen, Kunde kann neu zahlen |
 | ZAH-03 | A | Echtzeitüberweisung per EPC-QR | Eingang über camt.054 binnen Minuten, Freigabe zur Lieferung |
 | ZAH-04 | A | Apple Pay bzw. Google Pay über Stripe | wie ZAH-01 |
+| ZAH-14 | A | Warenkorb über der Bestellgrenze (1.000 €) | Hinweis im Warenkorb, Bestellung wartet auf Freigabe, kein Zahlungseinzug vorher |
+| ZAH-15 | A | Freigabe abgelehnt | kostenloses Storno, Mail an Kunden |
 | ZAH-12 | A | eps über mPAY24 | Weiterleitung, Benachrichtigung, eigene Statusabfrage, genau eine Buchung |
-| ZAH-13 | B | Karte über mPAY24 (Ausweichweg) | wie ZAH-01 |
+| ZAH-13 | A | Karte über mPAY24 | wie ZAH-01 |
 | ZAH-05 | A | gefälschter Webhook mit fremder Zahlungs-ID | keine Statusänderung, Alarm |
 | ZAH-06 | A | Webhook doppelt oder verspätet | genau eine Buchung |
 | ZAH-07 | A | Überweisung per EPC-QR, Eingang im camt.054 | Zuordnung zur Bestellung, Freigabe zur Lieferung |
@@ -130,12 +132,21 @@ Jedes Szenario hat eine ID, eine Priorität (A = muss vor Start grün sein, B = 
 | LIE-01 | A | Tour mit drei Stopps | Reihenfolge, Zeitfenster, Mail „Zustellung heute“ |
 | LIE-02 | A | falsche Seriennummer gescannt | Bestätigung blockiert |
 | LIE-03 | A | Übergabe mit Unterschrift am Gerät des Zustellers | Lieferschein-PDF, Mail an Kunden, UEBERGABE im Journal |
-| LIE-04 | A | Zustell-PWA ohne Netz | klare Meldung „keine Verbindung“, nichts wird lokal gespeichert, keine Übergabe möglich |
+| LIE-04 | A | Zustell-App ohne Netz | klare Meldung „keine Verbindung“, keine Geschäftsdaten im Gerät, keine Übergabe möglich |
+| LIE-04a | A | Wareneingang mit Schaden | Kontrolle mit Datum, Uhrzeit, Kontrolleur, Anmerkung und Foto; Entscheidung RMA, Entsorgung, abgepreist oder unverändert; B-Ware im Kauf mit gesonderter Zustimmung |
 | LIE-05 | A | ig Lieferung | Lieferschein mit Lieferadresse im Mitgliedstaat, UID, Unterschrift |
 | LIE-06 | B | Paket AT | Etikett, Sendungsnummer, PAKET_VERSANDT mit Packstückdaten |
 | LIE-07 | B | Sendungsverfolgung | Status im Konto und per Mail |
-| LIE-08 | A | Übergabe per QR-Code | Empfänger scannt, Seite `konto.<shop>/q/…` öffnet, Unterschrift, Link danach ungültig |
-| LIE-09 | A | QR-Link zweimal oder nach Ablauf | abgelehnt, keine zweite Übergabe |
+| LIE-08 | A | Übergabe per QR-Etikett | Zusteller scannt mit der App, Signierseite auf seinem Handy, Unterschrift, UEBERGABE mit Zusteller-ID und Standort |
+| LIE-09 | A | Rückgabe über das Etikett | Kunde scannt am zurückgehenden Paket, Rückgabe startet, PAKET_ZURUECKGEGEBEN |
+| LIE-11 | A | Empfänger scannt das Paket-Etikett mit eigener App | Empfang mit Passkey bestätigt, kein Zusteller-Handy nötig |
+| LIE-12 | A | Paket-Etikett ohne Berechtigung gescannt | nur Versandangaben (Adresse, Gewicht, Größe, Art, Sicherheitshinweise), keine Positionen oder Preise |
+| LIE-13 | A | Etikett nach Zustellung erneut gescannt | „bereits zugestellt“, Auswahl „Zustellung stornieren“ (nur Zusteller) bzw. „Zurückgeben“ (Empfänger) |
+| LIE-14 | A | kein lesbares Etikett | Zustellung, Storno oder Rückgabe im Konto im Browser; QR-Code dort herunterladbar |
+| LIE-15 | A | Live-Verfolgung mit Alarm „15 Minuten vor Ankunft“ | Standort alle 5 Minuten, Alarm rechtzeitig per Push bzw. Mail; vor Fahrtbeginn kein Standort sichtbar |
+| LIE-16 | A | Passwortsafe | Eintrag nur für den zugeordneten Zusteller während des Auftrags sichtbar, Abruf protokolliert, gesperrtes Gerät hat keinen Zugriff |
+| LIE-17 | B | Zeiterfassung mit Kunde, Tätigkeit, Ort | Zeiten und Spur gespeichert, Übernahme als Rechnungsposition |
+| LIE-18 | A | Zusteller-Aktion mit fremdem Gerät oder ohne Geräteschlüssel | abgelehnt |
 | LIE-10 | A | Abstellen mit Foto | nur mit Abstellgenehmigung; Foto und Passkey-Bestätigung des Zustellers, Mail mit Foto an Kunden |
 
 ## Rückgaben (RUE)
@@ -147,8 +158,9 @@ Jedes Szenario hat eine ID, eine Priorität (A = muss vor Start grün sein, B = 
 | RUE-03 | A | Erstattung nach Rücktritt | spätestens Tag 14 nach Eingang, per Überweisung aufs Konto, inkl. Hinlieferkosten; bei Kartenzahlung nur mit ausdrücklicher Zustimmung | § 14 FAGG |
 | RUE-04 | A | Rückgabe wegen Defekt | Gutschrift Verkaufspreis + 10 % | Plan |
 | RUE-05 | A | Abholkosten > Einkaufswert | keine Abholung, Entsorgungsablauf, Gutschrift | Plan |
-| RUE-06 | A | Privatkunde hat mit Karte gezahlt, lehnt Erstattung aufs Konto ab | Erstattung über den Zahlungsanbieter (Ausnahmeweg), Vorgang dokumentiert | § 14 FAGG |
-| RUE-07 | A | Gutschrift wegen Defekt | pain.001 mit Name und IBAN, Freigabe per Passkey, GUTSCHRIFT_AUSGEZAHLT | Plan |
+| RUE-06 | A | Privatkunde hat mit Karte gezahlt und stimmt der Erstattung aufs Konto zu | Zustimmung mit Zeitpunkt (ERSTATTUNGSWEG_VEREINBART), Überweisung binnen 14 Tagen | § 14 FAGG |
+| RUE-07 | A | Gutschrift wegen Defekt | GUTHABEN_ZUGANG, Rücküberweisung per pain.001 mit Name und IBAN, Freigabe per Passkey, GUTHABEN_AUSZAHLUNG | Plan |
+| RUE-08a | B | Kunde lässt Guthaben stehen und verwendet es in der Kasse, Rest per Karte | korrekte Salden, keine Barauszahlung | Plan |
 | RUE-08 | B | Altgerät bei Neukauf zurücknehmen | Rücknahme in der Zustell-App erfasst | EAG-VO |
 | RUE-09 | A | Widerruf ohne Anmeldung | Seite „Vertrag widerrufen“, Bestellnummer und Mail, „Widerruf bestätigen“, Eingangsbestätigung | § 13a FAGG |
 | RUE-10 | B | Datenlöschung und Entsorgung | Gerät: kostenlos, Löschprotokoll; PC: nach Aufwand mit Angebot; Nachweis im Konto | Plan, EAG-VO |
@@ -199,6 +211,17 @@ Jedes Szenario hat eine ID, eine Priorität (A = muss vor Start grün sein, B = 
 | BUE-01 | A | Monatsexport | Paket nach Spezifikation, Brücke nimmt an, Kontrollliste stimmt |
 | BUE-02 | A | Paket mit fehlendem PDF bzw. unbekanntem Konto | Brücke lehnt mit Prüfbericht ab |
 | BUE-03 | A | dasselbe Paket zweimal | zweites abgewiesen (Duplikat) |
+
+## Skalierung (SKA)
+
+| ID | P | Ablauf | Erwartung |
+|---|---|---|---|
+| SKA-01 | A | zwei Edge-Knoten, Sitzung beginnt auf Knoten 1 und geht auf Knoten 2 weiter | Warenkorb und Anmeldung bleiben erhalten |
+| SKA-02 | A | Dienstknoten antwortet nicht, Anfrage wird auf anderem Knoten wiederholt | genau eine Bestellung (Idempotenz) |
+| SKA-03 | A | Leiter von ppc-ledger fällt während der Arbeit aus | anderer Knoten übernimmt binnen Sekunden, Journal lückenlos, ppc-verify grün |
+| SKA-04 | A | 1.000 Aufträge in der Warteschlange, drei Dienstknoten | jeder Auftrag genau einmal erledigt |
+| SKA-05 | B | Schreibknoten fällt aus | Umschaltung auf das synchrone Replikat ohne Datenverlust |
+| SKA-06 | B | neue Seiten-Generation, ein Edge-Knoten nicht erreichbar | übrige schalten um, der fehlende wird aus dem DNS genommen, bis er gleichzieht |
 
 ## Kunden-App (APP)
 

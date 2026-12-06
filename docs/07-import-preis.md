@@ -41,13 +41,34 @@ Jede Quelle bekommt ein eigenes Rust-Binary `ppc-feed-<name>` oder ein Format-Mo
 Nur bestätigt zugeordnete, aktuelle und lieferbare Angebote zählen. Es gewinnt der niedrigste effektive Einkaufspreis, bei Gleichstand die kürzere Lieferprognose. Ohne gültige Quelle ist das Produkt „derzeit nicht bestellbar“.
 
 ```
-Effektiver EK   = EK netto + Zuschläge des Distributors
-Gestehungspreis = Effektiver EK + Frachtanteil + Handling + Einrichtung
-                + Effektiver EK × (Gewährleistungsrücklage % + Zahlungskostenpauschale %)
+Effektiver EK   = EK netto + Zuschläge des Distributors − Rabatte und Boni des Lieferanten
+Gestehungspreis = Effektiver EK + Zoll + Transportkosten (Anteil je Einheit) + Paketsteuer bzw. Paketabgabe (falls anfällt)
 Listenpreis netto (roh) = Gestehungspreis × (1 + Aufschlag %) ± Produkt-/Gruppenrabatt
 Mindestmarge:   Listenpreis netto ≥ Gestehungspreis × (1 + Mindestmarge %)
 Rundung:        Bruttopreis auf „…9,90“ aufrunden, Netto = Brutto ÷ 1,20
 ```
+
+**Vorgabe (6.12.2026):** Lagerkosten und interne Kosten (Handling, Einrichtung, Verwaltung) werden **weder verrechnet noch berücksichtigt**. Der Gestehungspreis enthält nur die vier Bestandteile oben; jeder steht einzeln im Journal (KOSTEN_ZUGEORDNET). Dienstleistungen wie Einrichtung sind eigene Artikel mit eigenem Preis.
+
+## Wareneingang und Eingangskontrolle
+
+Jede eingehende Einheit durchläuft eine **Wareneingangskontrolle** in der Admin-App (bzw. App mit Rolle Lager):
+
+| Schritt | Inhalt | Journal |
+|---|---|---|
+| Wareneingang | Lieferant, Lieferschein, Chargennummer; fehlt sie, **Eingangsdatum und Uhrzeit** als Ersatzcharge; Seriennummer scannen; QR-Etikett anbringen | WARENEINGANG |
+| Kontrolle | **Datum, Uhrzeit, Kontrolleur** (angemeldete Person, Passkey), Ergebnis „in Ordnung“ oder „nicht in Ordnung“; bei Mangel **Anmerkung** und Fotos (Schaden, fehlendes Zubehör, falscher Artikel) | EINGANGSKONTROLLE |
+| Entscheidung bei Schaden | eine der fünf Möglichkeiten unten, mit Begründung | SCHADEN_ENTSCHEIDUNG |
+
+| Entscheidung | Ablauf |
+|---|---|
+| Rücksendung an den Lieferanten mit RMA | RMA-Nummer beim Lieferanten anfordern, Rücksendung, Gutschrift des Lieferanten abwarten (RUECKSENDUNG_LIEFERANT, LIEFERANTENGUTSCHRIFT); Prognose der betroffenen Bestellung neu |
+| Entsorgung | Entsorgungsablauf mit Nachweis ([10](10-rueckgaben-guthaben.md)); Datenlöschung, falls ein Datenträger enthalten ist |
+| Weiterverkauf abgepreist | eigener Artikel „B-Ware“ mit neuem Preis; der Schaden wird auf der Produktseite, im Warenkorb und auf der Rechnung genau beschrieben |
+| Weiterverkauf unverändert mit Schaden | gleicher Preis, Schaden wird wie oben genau beschrieben |
+| (kein Schaden) | normal einlagern |
+
+**Recht:** Wird beschädigte Ware an Verbraucher verkauft, muss der Kunde dem Mangel vor dem Kauf **ausdrücklich und gesondert zustimmen** (§ 6 Abs 2 VGG); sonst bestehen Gewährleistungsansprüche. Die Kasse verlangt dafür ein eigenes Häkchen je B-Ware-Position. Der Preis darf nicht als Streichpreis gegen den Neupreis beworben werden, ohne die Regeln des § 9a PrAG einzuhalten.
 
 ## Rabatte und Aufschläge
 
@@ -59,7 +80,7 @@ Rundung:        Bruttopreis auf „…9,90“ aufrunden, Netto = Brutto ÷ 1,20
 | Zahlart, je Produkt, Artikelgruppe oder Kunde | ja | **nein** (§ 56 Abs 3 ZaDiG 2018) | [08](08-zahlung.md) |
 | Aktion | ja | – | Streichpreis nur mit 30-Tage-Tiefstpreis (§ 9a PrAG) |
 
-Reihenfolge bei mehreren Rabatten: Produkt → Gruppe → Kunde → Aktion → Zahlart. Der höchste Kundenrabatt gewinnt, Rabatte derselben Ebene addieren sich nicht. Die Mindestmarge gilt vor dem Zahlart-Rabatt.
+Reihenfolge bei mehreren Rabatten: Produkt → Gruppe → Kunde → Aktion → Zahlart. Der höchste Kundenrabatt gewinnt, Rabatte derselben Ebene addieren sich nicht. Die Mindestmarge gilt vor dem Zahlart-Rabatt. Gewährleistungsrisiko und Zahlungskosten werden nicht als Kosten gerechnet, sondern sind im Aufschlag enthalten.
 
 ## Schutzregeln
 

@@ -3,7 +3,7 @@
 ## Grundsätze
 
 1. Firmen und Direktkunden zahlen nach Freigabe auf Rechnung, per SEPA-Lastschrift oder online. Privatkunden zahlen vor der Lieferung.
-2. Kein Bargeld, kein PayPal, kein Kundenguthaben.
+2. Kein Bargeld, kein PayPal.
 3. Je Zahlart sind nur **Rabatte** erlaubt, keine Aufschläge (§ 56 Abs 3 ZaDiG 2018).
 4. Kartendaten berühren PPC nie: Stripe und mPAY24 zeigen ihre gehosteten Zahlungsseiten.
 5. Alle Zahlarten hängen an einem **Zahlungsadapter** in ppc-core. Anbieter lassen sich je Zahlart umschalten.
@@ -15,10 +15,16 @@
 | **Direktüberweisung** mit EPC-QR-Code (auch Echtzeitüberweisung) | direkt auf das eigene Konto, Abgleich über EBICS | Vorkasse, Rechnung | nur Kontoführung |
 | **SEPA-Lastschrift** mit Mandat (CORE für Privat, B2B für Firmen) | direkt über EBICS (pain.008), ohne Zahlungsdienstleister | Abos, Hosting, freigegebene Firmen, auf Wunsch Einzelkäufe | Bankspesen je Einzug laut Sparkasse (O-14) |
 | auf Rechnung | Direktüberweisung oder Lastschrift | freigegebene Firmen und Direktkunden | – |
-| Karte, Apple Pay, Google Pay | **Stripe** | Privat und Firma | Standard-EWR-Karten 1,5 % + 0,25 € |
-| eps, Karte, Wero (sobald verfügbar) | **mPAY24** (Unzer Austria) | Privat und Firma | laut Angebot (O-22) |
+| **Karte und eps** (später Wero) | **mPAY24** (Unzer Austria) | Privat und Firma | laut Angebot (O-22) |
+| Apple Pay, Google Pay; Ausweichweg für Karten | **Stripe** | Privat und Firma | Standard-EWR-Karten 1,5 % + 0,25 € |
+| Kundenguthaben | intern, auch kombiniert mit einer zweiten Zahlart | alle | keine |
 
-Welche Zahlart über welchen Anbieter läuft, ist eine Einstellung im Zahlungsadapter. Vorschlag zum Start: Karten und Wallets über Stripe, **eps über mPAY24** (österreichisches Verfahren, österreichischer Anbieter), mPAY24 zusätzlich als Ausweichweg für Karten (O-48). Mollie, PayPal, Kauf auf Raten und ein **Kundenguthaben gibt es nicht**.
+Welche Zahlart über welchen Anbieter läuft, ist eine Einstellung im Zahlungsadapter. **Entschieden (6.12.2026): Karten und eps über mPAY24** (O-48 erledigt). Stripe bleibt für Apple Pay und Google Pay und als Ausweichweg. Mollie, PayPal und Kauf auf Raten gibt es nicht.
+
+## Bestellgrenze je Kunde
+
+Jeder Kunde hat eine **Bestellgrenze** (Standard **1.000 € brutto je Warenkorb**, je Kunde in der Admin-App änderbar). Bis zur Grenze bestellt der Kunde frei. Darüber wird die Bestellung angenommen, aber erst nach **Freigabe durch PPC** bestätigt und bezahlt bzw. geliefert (BESTELLFREIGABE_ANGEFORDERT, _ERTEILT, _ABGELEHNT). Der Kunde sieht das schon im Warenkorb („über 1.000 €: Freigabe nötig, Antwort in der Regel binnen eines Werktags“). Die Freigabe gibt PPC mit Passkey in der Admin-App; abgelehnte Bestellungen werden kostenlos storniert. Zusätzlich gilt eine **Höchstmenge je Artikel** und Kunde, wo es nötig ist (z. B. knappe Ware).
+
 
 ### mPAY24
 
@@ -36,14 +42,14 @@ Welche Zahlart über welchen Anbieter läuft, ist eine Einstellung im Zahlungsad
 | Anzeige | **überall**: Produktseite („mit Überweisung 8,30 € günstiger“), Paketseite, Warenkorb, Kasse, Angebot, Rechnung (Skonto) |
 | Rechnung | Skonto bei Zahlung binnen Frist ist ein Rabatt der Zahlart Überweisung |
 | Journal | jeder Rabatt einzeln im Ereignis VERKAUF |
-| Kalkulation | Mindestmarge gilt vor dem Zahlart-Rabatt; die Zahlungskostenpauschale berücksichtigt den Mix |
+| Kalkulation | Mindestmarge gilt vor dem Zahlart-Rabatt; Zahlungskosten stecken im Aufschlag, nicht im Gestehungspreis |
 
 ## Ablauf Stripe
 
 1. Die Kasse legt über den Adapter eine Checkout Session an, der Kunde zahlt auf der Seite von Stripe.
 2. Stripe meldet per Webhook an `ppc-payhook` (Signatur geprüft).
 3. ppc-core fragt den Status bei Stripe nach, bevor ZAHLUNG_EINGEGANGEN entsteht. Doppelte Webhooks verhindert der Idempotenz-Schlüssel.
-4. Erstattungen laufen nicht über Stripe, sondern als Überweisung auf das Konto des Kunden (siehe unten). Die Refund-API bleibt nur für den gesetzlichen Ausnahmefall.
+4. Erstattungen laufen nie über Stripe oder mPAY24, sondern als Überweisung auf das Konto des Kunden (siehe unten).
 5. Auszahlungen und Gebühren liest ppc-core täglich. Stripe ist ein eigenes Verrechnungskonto in der Buchhaltung.
 
 ## SEPA über EBICS
@@ -54,7 +60,7 @@ Welche Zahlart über welchen Anbieter läuft, ist eine Einstellung im Zahlungsad
 |---|---|---|
 | Kontoauszug, Zahlungseingänge | camt.053 (Tag), camt.054 (Einzelavis) | mehrmals täglich |
 | Lastschriften einreichen | pain.008 | täglich, mit Vorlauf laut Fälligkeit |
-| Erstattungen und Gutschriften, Lieferantenzahlungen (optional) | pain.001 | täglich; Freigabe in der Admin-App mit Passkey |
+| Rücküberweisung von Guthaben, Lieferantenzahlungen (optional) | pain.001 | täglich; Freigabe in der Admin-App mit Passkey |
 | Rücklastschriften | camt.054 bzw. pain.002 | mehrmals täglich |
 
 **Mandate:**
@@ -101,16 +107,16 @@ Sperren setzt ppc-core automatisch nach Regel oder PPC manuell; jede Sperre und 
 
 ## Erstattungen und Auszahlungen
 
-**Vorgabe (6.12.2026): Gutschriften und Erstattungen gehen nur direkt auf das Bankkonto des Kunden** (SEPA-Überweisung über pain.001, Freigabe mit Passkey in der Admin-App). Es gibt kein Kundenguthaben und keine Erstattung über Stripe oder mPAY24.
+**Vorgabe (6.12.2026):** Es gibt ein **Kundenguthaben**. Es entsteht z. B. aus einer Rücksendung, einem Rücktritt oder einer Gutschrift (GUTHABEN_ZUGANG). **Normalerweise wird es auf das Bankkonto des Kunden zurücküberwiesen** (SEPA über pain.001, Freigabe mit Passkey, GUTHABEN_AUSZAHLUNG). Will der Kunde es stehen lassen, kann er es in der Kasse verwenden (GUTHABEN_VERWENDUNG). **Es gibt keine Erstattung über mPAY24 oder Stripe.**
 
 | Fall | Umsetzung |
 |---|---|
-| Kunde hat per Überweisung oder Lastschrift gezahlt | Rückzahlung auf das Konto, von dem bzw. auf das gezahlt wurde; gleiches Zahlungsmittel, § 14 FAGG erfüllt |
-| Firmenkunde, gleich welche Zahlart | Rückzahlung auf das im Konto hinterlegte Firmenkonto |
-| **Privatkunde hat mit Karte, Wallet oder eps gezahlt** | § 14 Abs 1 FAGG verlangt dasselbe Zahlungsmittel, außer es wird **ausdrücklich etwas anderes vereinbart** und dem Kunden entstehen keine Kosten. Deshalb: Bei der Rücktrittserklärung bzw. beim Rückgabeantrag gibt der Kunde seine IBAN an und bestätigt ausdrücklich „Erstattung auf mein Bankkonto“. Die Zustimmung wird mit Zeitpunkt gespeichert (ERSTATTUNGSWEG_VEREINBART). Stimmt er nicht zu, muss PPC über den Zahlungsanbieter zurückzahlen; dieser Ausnahmeweg bleibt technisch vorhanden (O-49). |
+| Kunde hat per Überweisung oder Lastschrift gezahlt | Rücküberweisung auf das Konto, von dem bzw. auf das gezahlt wurde; gleiches Zahlungsmittel, § 14 FAGG erfüllt |
+| Firmenkunde, gleich welche Zahlart | Rücküberweisung auf das im Konto hinterlegte Firmenkonto |
+| **Privatkunde hat mit Karte, Wallet oder eps gezahlt** | § 14 Abs 1 FAGG verlangt bei einem Rücktritt dasselbe Zahlungsmittel, außer es wird **ausdrücklich etwas anderes vereinbart** und dem Kunden entstehen keine Kosten. Deshalb: Bei der Rücktrittserklärung bzw. beim Rückgabeantrag gibt der Kunde seine IBAN an und bestätigt ausdrücklich „Erstattung auf mein Bankkonto“ (ERSTATTUNGSWEG_VEREINBART). Verweigert er das, bleibt PPC gesetzlich zur Rückzahlung auf das Zahlungsmittel verpflichtet. Wie dieser seltene Fall ohne Erstattung über den Anbieter gelöst wird, klärt die Rechtsprüfung (O-49). |
 | Frist | Rücktritt: spätestens 14 Tage nach Eingang der Erklärung (§ 14 FAGG); sonst laut AGB |
-| IBAN-Prüfung | Name und IBAN werden vor der Auszahlung geprüft (Empfängerüberprüfung „Verification of Payee“ der Bank, sofern über EBICS verfügbar) |
-
+| IBAN-Prüfung | Name und IBAN werden vor der Auszahlung geprüft (Empfängerüberprüfung der Bank, sofern über EBICS verfügbar) |
+| Guthaben | verfällt nicht, nie bar, jederzeit kostenlos auszahlbar; im Konto mit allen Bewegungen sichtbar |
 
 ## Sicherheit
 

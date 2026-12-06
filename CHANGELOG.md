@@ -1,5 +1,18 @@
 # Änderungen
 
+## 0.5.3 – 2026-12-06
+
+- Wer: Claude (Opus 5.5), beauftragt von Wolfgang Preier (Vorgaben vom 6.12.2026, 15:51 Uhr, und Entscheidung O-53).
+- **sedat 0.2.4** setzt Sicherheits-Header und Antwort-Header je Route: O-47 erledigt, `Cache-Control` über sedat.
+- **Rechtstexte** sind heruntergeladen (Drive, `recht/texte`).
+- **Journal:** Chargennummer oder ersatzweise Eingangsdatum mit Uhrzeit und Lieferant; neue Ereignisse für Eingangskontrolle, Schadensentscheidung, Bestellfreigabe, Kontolöschung, Zustellungsstorno, Rückgabe per Etikett.
+- **Wareneingangskontrolle** mit Datum, Uhrzeit, Kontrolleur, Anmerkung; bei Schaden RMA, Entsorgung, abgepreist oder unverändert weiterverkaufen (B-Ware mit gesonderter Zustimmung).
+- **Gestehungspreis** = effektiver EK + Zoll + Transport + Paketsteuer; keine Lager- oder internen Kosten.
+- **Kundenguthaben** wieder vorhanden, normalerweise Rücküberweisung aufs Bankkonto, nie Erstattung über mPAY24 oder Stripe; **Bestellgrenze** 1.000 € je Kunde mit Freigabe darüber; Karten und eps über mPAY24 (O-48 erledigt).
+- **Kontolöschung** auf Wunsch sofort, Zuordnung `customer_ref` gelöscht, Journal bleibt lesbar; nur Pflichtbelege bleiben.
+- **Zustellung:** native PPC-App mit Rolle Zusteller (O-53 entschieden), Zusteller-ID mit Geräteschlüssel, Passwortsafe, Zeiterfassung mit GPS, Standort alle 5 Minuten, Live-Verfolgung mit Alarmen, festes QR-Etikett am Paket mit Pinguin-Logo als einzige Etikettenart; Woche 21.
+- **Neue Kapitel:** [26 Gesamttest](docs/26-gesamttest.md) (eigenes Repository `PPCShopTest`), [27 Skalierung n:m](docs/27-skalierung-nm.md) mit Diagramm 10.
+
 ## 0.5.2 – 2026-12-06
 
 - Wer: Claude (Opus 5.5), beauftragt von Wolfgang Preier (Vorgaben vom 6.12.2026, 01:37 Uhr).

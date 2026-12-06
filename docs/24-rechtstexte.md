@@ -54,6 +54,9 @@ Entwürfe entstehen im nächsten Schritt (V-12) und werden vor Start 1 von einer
 | R-40 | Store-Texte und Datenschutzangaben der App (App Privacy, Data safety) | App Store, Google Play |
 | R-41 | Vereinbarung „Erstattung auf mein Bankkonto“ (§ 14 Abs 1 FAGG) | Widerruf, Rückgabe (O-49) |
 | R-42 | Einwilligung zu Push-Benachrichtigungen | Kunden-App |
+| R-43 | Hinweis und gesonderte Zustimmung beim Kauf von B-Ware (§ 6 Abs 2 VGG) | Produktseite, Kasse |
+| R-44 | Information an Zusteller und Mitarbeiter zu GPS und Zeiterfassung; Vorlage Betriebsvereinbarung bzw. Zustimmung | intern (O-54) |
+| R-45 | Bedingungen für den Passwortsafe (Hinterlegung von Zugangsdaten durch den Kunden) | Kundenkonto, Verträge |
 
 ## Vorgehen
 

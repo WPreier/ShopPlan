@@ -1,4 +1,4 @@
-# 10 Rückgaben, Gutschriften und Entsorgung
+# 10 Rückgaben, Gutschriften, Guthaben und Entsorgung
 
 ## Regeln
 
@@ -13,10 +13,10 @@
 ## Rechtliche Leitplanken
 
 1. **Widerrufsbutton:** Ab 1.10.2026 (Verträge ab diesem Tag) gibt es auf jeder Seite im Fuß die Schaltfläche **„Vertrag widerrufen“**. Sie ist **ohne Anmeldung** erreichbar. Das Formular fragt Name, Bestell- oder Vertragsnummer und E-Mail ab und wird mit **„Widerruf bestätigen“** abgeschickt. Die Eingangsbestätigung geht sofort per Mail mit PDF hinaus (§ 13a FAGG). RUECKTRITT_ERKLAERT. Rücktritte per Mail, Telefon oder Brief werden genauso erfasst.
-2. **Erstattung:** Spätestens 14 Tage nach Eingang, mit demselben Zahlungsmittel, einschließlich der ursprünglichen Lieferkosten (§ 14 FAGG). Ausgezahlt wird **nur auf das Bankkonto**; wer mit Karte, Wallet oder eps gezahlt hat, stimmt dem ausdrücklich zu (Ablauf in [08](08-zahlung.md)).
+2. **Erstattung:** Spätestens 14 Tage nach Eingang, mit demselben Zahlungsmittel, einschließlich der ursprünglichen Lieferkosten (§ 14 FAGG). Der Betrag wird dem **Kundenguthaben** gutgeschrieben und normalerweise sofort aufs Bankkonto zurücküberwiesen; nie über mPAY24 oder Stripe. Wer mit Karte, Wallet oder eps gezahlt hat, stimmt dem ausdrücklich zu (Ablauf in [08](08-zahlung.md)).
 3. **Gewährleistung:** Die Defekt-Gutschrift mit 10 % ist freiwillig. Die gesetzlichen Rechte bleiben unberührt; ab 1.10.2026 verlängert eine Verbesserung die Gewährleistung einmal um ein Jahr (§ 10 Abs 2a VGG).
 4. **Ausnahmen vom Rücktritt:** individuell konfigurierte Server ggf. nach § 18 FAGG, nur mit Hinweis vor der Bestellung (O-19).
-5. **Kein Kundenguthaben:** Jede Gutschrift wird ausgezahlt, nie bar und nie als Guthaben für spätere Käufe.
+5. **Guthaben:** verfällt nicht, nie bar, jederzeit kostenlos auszahlbar.
 
 ## Ablauf Rückgabe
 
@@ -25,7 +25,7 @@
    - **Abholung:** Termin in einer Tour oder Paketabholung; RUECKNAHME in der Zustell-App mit Zustandsfotos.
    - **Keine Abholung:** Entsorgungsablauf.
 3. Gutschrift über GUTSCHRIFT_ERSTELLT mit eigener Nummer; Verkaufspreis und Defekt-Zuschlag getrennt ausgewiesen.
-4. Auszahlung per SEPA-Überweisung auf das Konto des Kunden (GUTSCHRIFT_AUSGEZAHLT).
+4. Gutschrift ins Kundenguthaben (GUTHABEN_ZUGANG), danach normalerweise Rücküberweisung aufs Bankkonto (GUTHABEN_AUSZAHLUNG); auf Wunsch bleibt es für den nächsten Kauf stehen.
 5. Die zurückgenommene Einheit wird geprüft: wieder verkaufbar (als „geprüfte Rückläufer“ mit Hinweis), Reklamation beim Lieferanten oder Entsorgung.
 
 ## Reklamation beim Lieferanten (RMA)
@@ -60,9 +60,9 @@ Die Rücknahme erfolgt bei Zustellung, bei Abholung in Pilgersdorf oder in einer
 
 Als Versandhändler nimmt PPC Elektroaltgeräte und Altbatterien zurück und informiert darüber im Warenkorb und auf jeder Produktseite (EAG-VO, Batterienverordnung). Ob PPC die ARGE Elektroaltgeräte Versandhandel nutzt, wird mit der WKO geklärt (O-23).
 
-## Kein Kundenguthaben
+## Kundenguthaben
 
-Gutschriften werden immer auf das Bankkonto ausgezahlt. Eine Verrechnung mit offenen Rechnungen gibt es nur bei Firmenkunden und nur auf deren schriftlichen Wunsch.
+Das Guthaben ist eine Verbindlichkeit gegenüber dem Kunden. Es ändert sich nur über GUTHABEN_ZUGANG, GUTHABEN_VERWENDUNG und GUTHABEN_AUSZAHLUNG. Im Konto sieht der Kunde Saldo und Bewegungen. Standard ist die Rücküberweisung aufs Bankkonto; in der Kasse kann es als Zahlart verwendet werden, auch kombiniert mit einer zweiten.
 
 ## Buchung
 

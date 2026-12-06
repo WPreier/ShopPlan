@@ -3,7 +3,8 @@
 ## Anforderung
 
 Zu jeder Transaktion eines Produkts werden gespeichert:
-- die Chargennummer oder ersatzweise Eingangsdatum und Lieferant
+- die **Chargennummer** oder ersatzweise **Eingangsdatum und Uhrzeit** und **Lieferant**
+- das Ergebnis der **Wareneingangskontrolle** mit Datum, Uhrzeit, Kontrolleur und Anmerkung
 - alle zugehörigen Kosten, der Verkaufserlös, die Spesen und die Rabatte
 
 Die Speicherung ist chronologisch und exakt. Die Anwendung hat keine Möglichkeit, diese Werte zu ändern (§ 131 BAO, § 190 UGB).
@@ -20,7 +21,7 @@ Die Speicherung ist chronologisch und exakt. Die Anwendung hat keine Möglichkei
 | `event_type` | Art (siehe unten) |
 | `actor`, `device_id` | Person oder System, Gerät |
 | `vorgang_id` | Klammer über einen Geschäftsfall |
-| `lot_id`, `unit_id` | Charge (bzw. Lieferant + Lieferschein + Eingangsdatum) und Seriennummer |
+| `lot_id`, `unit_id` | Chargennummer des Herstellers bzw. Lieferanten; fehlt sie, eine Ersatzcharge aus **Lieferant + Eingangszeitpunkt (Datum und Uhrzeit, sekundengenau) + Lieferschein**; dazu die Seriennummer |
 | `payload` | kanonisches JSON (RFC 8785), Beträge in Cent als Ganzzahl, jeder Kosten- und Rabattbestandteil einzeln |
 | `refs_event_id` | Original bei Storno und Korrektur |
 | `doc_sha256` | Hashes der zugehörigen Belege |
@@ -30,10 +31,12 @@ Die Speicherung ist chronologisch und exakt. Die Anwendung hat keine Möglichkei
 
 | Bereich | Ereignisse |
 |---|---|
-| Ware | WARENEINGANG, KOSTEN_ZUGEORDNET, PREIS_VEROEFFENTLICHT, ANGEBOT_ERSTELLT, VERKAUF, UEBERGABE, ABGESTELLT, PAKET_VERSANDT |
+| Ware | WARENEINGANG, EINGANGSKONTROLLE, SCHADEN_ENTSCHEIDUNG, KOSTEN_ZUGEORDNET, PREIS_VEROEFFENTLICHT, ANGEBOT_ERSTELLT, VERKAUF, UEBERGABE, ABGESTELLT, PAKET_VERSANDT |
+| Kunde | KUNDE_ANGELEGT, BESTELLFREIGABE_ANGEFORDERT, BESTELLFREIGABE_ERTEILT, BESTELLFREIGABE_ABGELEHNT, KUNDE_GELOESCHT (ohne Personendaten) |
+| Zustellung | ZUSTELLUNG_STORNIERT, PAKET_ZURUECKGEGEBEN, ABHOLUNG_DURCH_KUNDE |
 | Belege und Zahlung | RECHNUNG_ERSTELLT, ERECHNUNG_UEBERMITTELT, ZAHLUNG_EINGEGANGEN, ZAHLUNGSGEBUEHR, LASTSCHRIFT_EINGEREICHT, RUECKLASTSCHRIFT, RUECKBUCHUNG_KARTE, MAHNUNG_ERSTELLT, KUNDE_GESPERRT, KUNDE_ENTSPERRT |
 | Verträge | VERTRAG_BEGONNEN, VERTRAG_GEAENDERT, VERTRAG_VERLAENGERT, VERTRAG_GEKUENDIGT, VERTRAG_BEENDET, LEISTUNG_GESPERRT, LEISTUNG_ENTSPERRT, ANLAGE_ZUGANG, ANLAGE_ABGANG, MANDAT_ERTEILT, MANDAT_WIDERRUFEN |
-| Rückgabe | RUECKTRITT_ERKLAERT, RUECKNAHME, ENTSORGUNG, DATENLOESCHUNG, GUTSCHRIFT_ERSTELLT, ERSTATTUNGSWEG_VEREINBART, GUTSCHRIFT_AUSGEZAHLT, RUECKSENDUNG_LIEFERANT, LIEFERANTENGUTSCHRIFT |
+| Rückgabe | RUECKTRITT_ERKLAERT, RUECKNAHME, ENTSORGUNG, DATENLOESCHUNG, GUTSCHRIFT_ERSTELLT, GUTHABEN_ZUGANG, GUTHABEN_VERWENDUNG, GUTHABEN_AUSZAHLUNG, ERSTATTUNGSWEG_VEREINBART, RUECKSENDUNG_LIEFERANT, LIEFERANTENGUTSCHRIFT |
 | Steuer | OSS_SCHWELLE_ERREICHT, OSS_MELDEDATEN_ERSTELLT |
 | Einwilligungen | EINWILLIGUNG_ERTEILT, EINWILLIGUNG_WIDERRUFEN (Newsletter, Alarme, Abstellgenehmigung) |
 | Allgemein | STORNO, KORREKTUR, BELEG_ERFASST, MAIL_ZUGESTELLT (Hash der .eml), ADMIN_AKTION (mit Passkey-Bestätigung), EXPORT_BUERF, BUERF_QUITTUNG, INVENTUR, SIEGEL, SIEGEL_VEROEFFENTLICHT |
@@ -208,9 +211,11 @@ Wer volle Rechte über Server und Datenbank hat, kann technisch Daten verändern
 
 ## Datenschutz und Auswertungen
 
-Das Journal enthält nur ein Pseudonym (`customer_ref`). Personendaten liegen im Schema `kunde`. Solange ein Kundenkonto besteht, bleibt die Kundenakte vollständig sichtbar ([20](20-kundenkonto.md)). Nach Schließung des Kontos und Ablauf aller Fristen werden die Personendaten gelöscht. Danach ist das Journal keiner Person mehr zuordenbar ([22](22-datenschutz.md)).
+Das Journal enthält nur ein Pseudonym (`customer_ref`). Personendaten und die Zuordnung `customer_ref` → Kunde liegen im Schema `kunde`. Solange ein Kundenkonto besteht, bleibt die Kundenakte vollständig sichtbar ([20](20-kundenkonto.md)).
+
+**Löschung auf Wunsch (Vorgabe 6.12.2026):** Verlangt der Kunde die Löschung, wird das Konto mit allen verbundenen Daten **sofort** gelöscht, auch vor Ablauf der Fristen. Dabei wird die Zuordnung zu `customer_ref` gelöscht. Die Journaldaten bleiben lesbar und prüfbar, sind aber keiner Person mehr zuordenbar. Ausnahme sind nur die Belege, die PPC gesetzlich aufbewahren muss (siehe [22](22-datenschutz.md)).
 
 Folgende Werte sind Sichten, die jederzeit neu aufbaubar sind:
-- Bestände, offene Posten, Gutschriften in Auszahlung
+- Bestände, offene Posten, Kundenguthaben
 - Ertrag je Einheit
 - Gewährleistungsfristen je Einheit

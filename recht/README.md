@@ -9,7 +9,7 @@ Stand: 5. Dezember 2026. Diese Sammlung ordnet jede Rechtsquelle den Funktionen 
 | `README.md` | diese Übersicht mit allen Pflichten und ihrer Umsetzung |
 | `quellen.tsv` | maschinenlesbare Liste aller Quellen (CELEX bzw. RIS-Gesetzesnummer) |
 | `herunterladen.sh` / `herunterladen.ps1` | lädt alle Texte auf Deutsch von EUR-Lex und RIS, schreibt `texte/MANIFEST.tsv` mit SHA-256 |
-| `texte/` | die heruntergeladenen Originaltexte (nach dem ersten Lauf) |
+| `texte/` | die heruntergeladenen Originaltexte; **bereits heruntergeladen** (58 Dateien mit `MANIFEST.tsv`), abgelegt im Drive-Ordner ShopPlan unter `recht/texte`, nicht im Git |
 
 **Warum ein Skript statt fertiger Dateien:** Die Arbeitsumgebung, in der dieser Plan entstand, erreicht EUR-Lex und RIS nicht direkt. Das Skript läuft auf jedem Rechner mit Internetzugang. Es lädt die Texte in deutscher Sprache und hält mit Hash und Abrufdatum fest, welche Fassung der Planung zugrunde liegt. Bei Quellen mit Status „prüfen“ in `quellen.tsv` ist die RIS-Gesetzesnummer vor dem ersten Lauf zu kontrollieren.
 
@@ -129,4 +129,4 @@ Ausgewertet wurden Einzelbestimmungen aus RIS (VGG § 7 und § 10, ZaDiG 2018, E
 - ViDA
 - Energieetikett für Displays
 
-Die vollständigen Originaltexte waren aus der Arbeitsumgebung nicht abrufbar. **Der Abgleich jeder Zeile oben mit den heruntergeladenen Originaltexten ist Aufgabe im Vorlaufpunkt V-09** (siehe [Umsetzungsplan](../docs/17-umsetzungsplan.md)); die daraus zu schreibenden Texte stehen in [24 Rechtstexte](../docs/24-rechtstexte.md). Bei jeder Planänderung wird diese Tabelle mitgeführt.
+Die Originaltexte sind heruntergeladen (58 Dateien, Drive-Ordner ShopPlan, `recht/texte`). **Der Abgleich jeder Zeile oben mit den heruntergeladenen Originaltexten ist Aufgabe im Vorlaufpunkt V-09** (siehe [Umsetzungsplan](../docs/17-umsetzungsplan.md)); die daraus zu schreibenden Texte stehen in [24 Rechtstexte](../docs/24-rechtstexte.md). Bei jeder Planänderung wird diese Tabelle mitgeführt.

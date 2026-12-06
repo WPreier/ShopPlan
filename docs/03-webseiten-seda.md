@@ -88,14 +88,14 @@ Ohne Laden bei Bedarf braucht die Edge-VM damit **etwa 32 GB Arbeitsspeicher** (
 | Fehlt in seda 0.2.4 | Folge | Umgang ohne Änderung an seda |
 |---|---|---|
 | Keep-Alive zu sedat (jede Antwort schließt die Verbindung) | etwas mehr Last zwischen sedat und seda | bei bis zu 100 Bestellungen pro Tag unkritisch; Messung im Lasttest (Woche 16) |
-| `ETag`, `Last-Modified`, `Cache-Control` | Browser laden Dateien bei jedem Seitenaufruf neu | Bilder und CSS klein halten, wenige Dateien je Seite; seda liefert aus dem RAM, sedat über HTTP/2 |
+| `ETag`, `Last-Modified`, `Cache-Control` | ohne Cache-Header laden Browser Dateien bei jedem Aufruf neu | **`Cache-Control` setzt sedat** über `response_headers` je Route (ab sedat 0.2.2): `/assets/` und `medien.<shop>` mit Hash im Dateinamen `max-age=31536000, immutable`, HTML `max-age=60`. ETag und 304 fehlen weiterhin; unkritisch |
 | Komprimierung (gzip, Brotli) | HTML, CSS und Feeds 3- bis 5-mal größer | HTML und CSS minimieren; Feeds für Preisportale bleiben unkomprimiert |
 | Teilanfragen (`Range`) | große Dateien nur als Ganzes | keine Videos; 3D-Modelle unter 8 MB halten |
 | Prüfung eines signierten Manifests | seda prüft keine Hashes | **ppc-pubd** prüft Signatur und Hashes, bevor es eine Generation freischaltet; seda sieht nur geprüfte Verzeichnisse (schreibgeschützt) |
-| eigene Antwort-Header (CSP, HSTS, X-Content-Type-Options, Referrer-Policy) | sedat setzt sie auch nicht (sedat 0.2.0) | CSP und Referrer-Policy als `<meta>` im HTML. **HSTS lässt sich so nicht setzen** (O-47). Die dynamischen Dienste (`konto`, `pay`, `mcp`, `kontakt`) setzen alle Header selbst. |
+| eigene Antwort-Header (CSP, HSTS, Referrer-Policy, Permissions-Policy) | – | **gelöst in sedat 0.2.1 bis 0.2.4** (`[security_headers]` und `response_headers` je Route, O-47 erledigt). Die CSP wird für den Shop angepasst: `form-action` auf `konto.<shop>` und `kontakt.<shop>`, `img-src` auf `medien.<shop>`. Die dynamischen Dienste setzen ihre Header selbst. |
 | Prozent-Kodierung in Pfaden | Pfade mit Umlauten wären nicht erreichbar | ppc-sitegen erzeugt nur Pfade aus `[a-z0-9/._-]` |
 
-**Offener Punkt O-47:** Ohne `Strict-Transport-Security` auf `www.<shop>` und `medien.<shop>` kann der allererste Aufruf über `http://` umgeleitet werden. Formulare und Anmeldung liegen zwar auf `konto.<shop>`, das HSTS setzt, aber die Startseite selbst bleibt ungeschützt. Lösung entweder eine kleine Einstellung „feste Antwort-Header je Route“ in sedat oder bewusst hinnehmen. Empfehlung: in sedat ergänzen, weil es ohnehin der öffentliche Eingang ist.
+**O-47 erledigt (6.12.2026):** sedat setzt seit 0.2.1 HSTS, CSP, Permissions-Policy und Referrer-Policy am Eingang und seit 0.2.2 feste Antwort-Header je Route.
 
 ### Konfiguration (seda 0.2.4, Schema 2)
 

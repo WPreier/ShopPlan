@@ -1,4 +1,4 @@
-# 25 Kunden-App für iPhone und Android
+# 25 PPC-App für iPhone und Android (Kunden und Zusteller)
 
 **Vorgabe (6.12.2026):** Der Shop bekommt eine **native Kunden-App für iPhone und Android**. Eine eigene App für Windows und Mac ist noch zu bewerten (Abschnitt „Windows und Mac“ unten).
 
@@ -17,7 +17,11 @@ Die App ist ein zweiter Zugang zum selben Shop. Sie nutzt dieselben Schnittstell
 | Widerruf | „Vertrag widerrufen“ ist in der App genauso erreichbar wie im Web ([10](10-rueckgaben-guthaben.md)) |
 | Anmeldung | **Passkey** (Face ID, Touch ID, Fingerabdruck); dieselben Passkeys wie im Web |
 
-Nicht in der App: Admin-Funktionen, Zustell-Funktionen (bleiben in der Zustell-PWA), Kauf von Software-Abos und Hosting (siehe „Store-Regeln“).
+**Rolle Zusteller (ab 0.5.3):** Dieselbe App enthält die Zustellfunktionen: Zusteller-ID mit Geräteschlüssel, Touren, Scan des Paket-Etiketts, Übergabe, Abstellen, Passwortsafe für den Zutritt, Zeiterfassung mit GPS und die Standortmeldung alle 5 Minuten während der Fahrt ([09](09-lieferung.md)). Welche Funktionen sichtbar sind, hängt von der Anmeldung ab. Für den Hintergrund-Standort braucht die App die Berechtigung „Standort immer“ bzw. auf Android einen Vordergrunddienst mit Hinweis; Apple und Google prüfen die Begründung bei der Einreichung.
+
+**Rolle Kunde, neu:** Paket-Etikett scannen und Empfang bestätigen, Paket zurückgeben, Live-Verfolgung mit Alarmen („15 Minuten bevor das Paket zu Hause ist“).
+
+Nicht in der App: Admin-Funktionen, Kauf von Software-Abos und Hosting (siehe „Store-Regeln“).
 
 ## Technik
 

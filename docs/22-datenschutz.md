@@ -13,8 +13,11 @@
 |---|---|---|---|---|
 | Kundenkonto | Name, Firma, Adressen, Mail, Telefon, UID, Passkey-Schlüssel, Benutzer und Rollen | Vertrag, Kundenakte | Art 6 Abs 1 lit b | – |
 | Bestellung und Lieferung | Bestelldaten, Lieferadresse, Unterschrift, Foto bei Abstellung, Standort bei Übergabe | Vertrag, Nachweis | lit b, lit c (Aufbewahrung), lit f (Nachweis) | Paketdienst |
-| Zahlung | Zahlart, IBAN, Mandat, Zahlungsstatus, Zustimmung zum Erstattungsweg | Vertrag | lit b | Stripe, mPAY24, Bank |
+| Zahlung | Zahlart, IBAN, Mandat, Zahlungsstatus, Guthaben, Zustimmung zum Erstattungsweg | Vertrag | lit b | mPAY24, Stripe, Bank |
 | Kunden-App | Geräte-Token für Push, App-Version, Betriebssystem | Benachrichtigungen | lit a (Push), lit b | Apple (APNs), Google (FCM) |
+| Live-Verfolgung | Standort der Tour alle 5 Minuten, Alarm-Orte des Kunden | Information des Empfängers | lit b; Alarm-Orte lit a | – |
+| Zeiterfassung, GPS (Zusteller, Mitarbeiter) | Arbeitszeit, Standortspur während der Nutzung, Kunde, Tätigkeit | Arbeitszeitaufzeichnung, Leistungsnachweis | lit c (AZG), lit b; bei Mitarbeitern Betriebsvereinbarung bzw. Zustimmung (O-54) | – |
+| Passwortsafe | Zugangsdaten zu Kundenstandorten, Abrufprotokoll | Zutritt im Auftrag des Kunden | lit b | – |
 | Buchhaltung | Belege, Buchungen | gesetzliche Pflicht | lit c | Steuerberatung |
 | Mahnwesen, Sperre | offene Posten, Mahnungen | Forderung | lit b, lit f | ggf. Inkasso |
 | UID- und OSS-Nachweise | UID-Abfrage, Wohnsitznachweise | gesetzliche Pflicht | lit c | FinanzOnline |
@@ -31,7 +34,8 @@
 |---|---|
 | Kundenakte bei bestehendem Konto | solange das Konto besteht |
 | Belege und Buchungsdaten | 7 Jahre ab Ende des Kalenderjahres (§ 132 BAO), länger bei laufenden Verfahren |
-| Personendaten nach Kontoschließung | gesperrt bis zum Ende der Aufbewahrungspflicht, dann gelöscht |
+| Kundenkonto auf Wunsch des Kunden | **sofort** mit allen verbundenen Daten gelöscht, Zuordnung `customer_ref` gelöscht; nur gesetzlich aufzubewahrende Belege bleiben im WORM-Archiv bis Fristende ([20](20-kundenkonto.md)) |
+| Personendaten nach Kontoschließung ohne Löschwunsch | gesperrt bis zum Ende der Aufbewahrungspflicht, dann gelöscht |
 | Gewährleistungsrelevante Daten | Gewährleistungsfrist + 3 Jahre (Verjährung) |
 | Server-Logs | IP nach 24 Stunden gekürzt, vollständige Logs 7 Tage |
 | Fotos bei Abstellung | 6 Monate, sofern kein Streitfall |
@@ -39,6 +43,9 @@
 | Nicht bestätigte Opt-ins | 48 Stunden |
 | Warenkörbe | 7 Tage |
 | Push-Token der App | bis zur Abmeldung oder 90 Tage ohne Nutzung |
+| Standortpunkte von Zustellfahrten | 30 Tage |
+| GPS-Spur der Zeiterfassung | 30 Tage; Arbeitszeiten und Leistungsnachweise wie Belege |
+| Einträge im Passwortsafe | bis der Kunde sie widerruft oder der Vertrag endet; Abrufprotokoll 1 Jahr |
 | Kontaktanfragen ohne Vertrag | 1 Jahr |
 
 Gelöscht wird automatisch durch einen täglichen Lauf; das Journal bleibt pseudonym erhalten.
@@ -56,7 +63,7 @@ Gelöscht wird automatisch durch einen täglichen Lauf; das Journal bleibt pseud
 
 ## Betroffenenrechte
 
-Auskunft als Download im Konto, Berichtigung im Konto, Löschung per Antrag (mit Sperre bei Aufbewahrungspflicht), Widerspruch gegen Werbung ohne Rückfrage, Datenübertragbarkeit als JSON und CSV. Frist ein Monat; jede Anfrage wird protokolliert.
+Auskunft als Download im Konto, Berichtigung im Konto, Löschung des ganzen Kontos jederzeit im Konto oder per Antrag (sofort; nur Pflichtbelege bleiben), Widerspruch gegen Werbung ohne Rückfrage, Datenübertragbarkeit als JSON und CSV. Frist ein Monat; jede Anfrage wird protokolliert.
 
 ## Datenschutz-Folgenabschätzung
 

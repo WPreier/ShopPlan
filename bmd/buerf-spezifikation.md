@@ -79,7 +79,7 @@ Vorzeichen, Soll/Haben-Kennzeichen und die Aufteilung in mehrere Zeilen bei gemi
 | Ausgangsrechnung ig Lieferung | AR | Kunde → Erlöse ig Lieferung, Steuercode 7, UID |
 | Dienstleistung an EU-Firma (Reverse Charge) | AR | Kunde → Erlöse RC, Steuercode laut Steuerberatung |
 | Gutschrift Rückgabe | GU | Kunde ← Erlöse (Storno), Anteil Defekt-Zuschlag laut O-07 |
-| Auszahlung einer Gutschrift | ST | Kunde ↔ Bank |
+| Kundenguthaben Zugang, Verwendung, Auszahlung | ST | Kunde ↔ Verbindlichkeit Kundenguthaben ↔ Bank |
 | Eingangsrechnung Distributor | ER | Wareneinsatz/Handelsware → Lieferant, Vorsteuer |
 | Zahlungsanbieter: Auszahlung, Gebühren | ST/ER | Verrechnungskonto Stripe, Gebührenaufwand |
 | Entsorgung, Spesen | ER/ST | laut Kontenplan |
