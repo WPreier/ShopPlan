@@ -14,7 +14,7 @@ Entwürfe entstehen im nächsten Schritt (V-12) und werden vor Start 1 von einer
 | R-04 | **Widerrufsbelehrung** (Rücktrittsbelehrung) nach Muster, getrennt für Waren, Dienstleistungen und digitale Inhalte | Frist, Ausübung, **Widerrufsbutton**, Folgen, Wertersatz | FAGG Anhang I, § 13a |
 | R-05 | **Muster-Widerrufsformular** | | FAGG Anhang I Teil B |
 | R-06 | **Datenschutzerklärung** | Verantwortlicher, Zwecke, Rechtsgrundlagen, Empfänger, Fristen, Rechte, Beschwerde, keine Cookies außer Sitzung, Logs | Art 13 DSGVO, § 165 TKG |
-| R-07 | **Versand und Lieferung** | Liefergebiet, 200-km-Zone, Paketpreise, Abholung, Abstellgenehmigung, Lieferprognose | § 4 FAGG |
+| R-07 | **Versand und Lieferung** | Liefergebiet, Zustellgebiet (rund 200 km bzw. 2,5 Stunden), Zustellung ab 100 € netto, Nahbereich auf Anfrage, Paketpreise, Abholung, Abstellgenehmigung, Lieferprognose | § 4 FAGG |
 | R-08 | **Zahlung und Rabatte** | Zahlarten, Rabatte je Zahlart (keine Aufschläge), Skonto, SEPA-Lastschrift und Vorabinformation | § 4 FAGG, ZaDiG |
 | R-09 | **Gewährleistung und Garantie** | harmonisierter Hinweis, Unterschied zur Herstellergarantie, Defekt-Gutschrift + 10 % als freiwillige Leistung | VGG, RL 2024/825, DVO 2025/1960 |
 | R-10 | **Rücknahme, Altgeräte, Batterien, Datenlöschung** | kostenlose Rücknahme, Sammelstellen, Datenlöschung (Geräte kostenlos, PCs nach Aufwand) | EAG-VO, Batterienverordnung |

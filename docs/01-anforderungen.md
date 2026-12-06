@@ -63,11 +63,12 @@ Im Shop sehen beide fast dasselbe. Rechtlich und steuerlich gibt es aber Untersc
 
 | Fall | Umsatzsteuer | Lieferung | Versandkosten | Zahlung |
 |---|---|---|---|---|
-| Privat AT, ≤ 200 km | 20 %, brutto | Zustellung durch PPC oder Abholung | 0 € | online oder Überweisung vor Lieferung |
-| Privat AT, > 200 km | 20 %, brutto | Paket oder Abholung | 25 € + 10 €/kg je Paket | online oder Überweisung vor Lieferung |
+| Privat AT, im Zustellgebiet, ab 100 € netto | 20 %, brutto | Zustellung durch PPC oder Abholung | 0 € | online oder Überweisung vor Lieferung |
+| Privat AT, unter 100 € netto oder außerhalb des Zustellgebiets | 20 %, brutto | **ausnahmslos Paket** oder Abholung (Ausnahme Nahbereich, siehe unten) | 25 € + 10 €/kg je Paket | online oder Überweisung vor Lieferung |
 | Firma AT | 20 %, netto ausgewiesen | wie Privat AT | wie Privat AT | auf Rechnung mit Skonto nach Freigabe, SEPA-Lastschrift, sonst online |
 | Direktkunde (bekannt, ohne Online-Konto) | wie Firma oder Privat | wie oben | wie oben | auf Rechnung, Bestellung legt PPC an |
-| Firma EU mit UID Stufe 2, ≤ 200 km | steuerfreie ig Lieferung | nur Zustellung durch PPC, Einzelfreigabe | 0 € | Rechnung nach Freigabe oder Vorkasse |
+| Firma EU mit UID Stufe 2, im Zustellgebiet, ab 100 € netto | steuerfreie ig Lieferung | nur Zustellung durch PPC, Einzelfreigabe | 0 € | Rechnung nach Freigabe oder Vorkasse |
+| Firma EU, unter 100 € netto | nicht lieferbar (keine Pakete ins EU-Ausland, keine Abholung) | – | – | – |
 | Firma EU, Dienstleistung, Abo, Hosting | Reverse Charge | – | – | Rechnung, SEPA-Lastschrift (B2B) |
 | Firma EU ohne gültige UID | wie Privatkunde | wie Privatkunde | wie Privatkunde | online vor Lieferung |
 | Firma EU, Abholung | keine Belieferung | nicht angeboten | – | – |
@@ -78,7 +79,10 @@ Begründungen:
 1. **EU-Firmen holen nicht ab**, weil sonst der Nachweis fehlt, dass die Ware Österreich verlassen hat.
 2. **Keine Pakete ins EU-Ausland** wegen der Verpackungspflichten (PPWR) je Zielland.
 3. **Privatpersonen aus dem Ausland werden nicht ausgeschlossen** (Geoblocking-Verordnung).
-4. **„200 km“** ist der Umkreis um Pilgersdorf, technisch eine PLZ-Liste (O-20).
+4. **Zustellgebiet** (Vorgabe 6.12.2026, O-20 geklärt): Adressen mit höchstens **rund 200 Straßenkilometern oder 2,5 Stunden durchschnittlicher Fahrzeit** ab Pilgersdorf, berechnet mit dem Routendienst ([28](28-eingang-sedat-cluster.md)); technisch eine daraus erzeugte PLZ-Liste, die bei jeder Datenaktualisierung neu berechnet wird.
+5. **Zustellung durch PPC erst ab 100 € netto Warenwert.** Kleinbestellungen darunter (seltene Kunden, Laufkundschaft) gehen **ausnahmslos als Paket** mit Versandkosten.
+6. **Nahbereich** (höchstens 30 km oder 30 Minuten Fahrzeit): Auf **Anfrage des Kunden** und nach **manueller Bestätigung durch den Admin** stellt PPC auch Kleinbestellungen **kostenlos** zu. Das ist eine persönliche, nicht verrechnete Gefälligkeit ohne Leistungsnachweis und ohne Zeiterfassung. Der Verkauf selbst wird wie jeder andere belegt und ins Journal geschrieben (BAO).
+7. **Drucker, PCs, Laptops und Server** gibt es nur mit Einrichtung und Lieferung vor Ort, also nur im Zustellgebiet; außerhalb führt der Shop zur Angebotsanfrage (O-68 geklärt).
 
 ## Funktionale Anforderungen
 

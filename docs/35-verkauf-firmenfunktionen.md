@@ -59,7 +59,7 @@ Journal: ANGEBOT_ANGEFRAGT, ANGEBOT_ERSTELLT, ANGEBOT_ANGENOMMEN, ANGEBOT_ABGELA
 | Weg | Ablauf | Sicherheit |
 |---|---|---|
 | **API** | signierte Bestellschnittstelle für Firmen (O-31), über MCP oder REST | Schlüssel je Firma, Freigaben wie im Konto |
-| **Mail** | Kunde schickt Artikelnummern und Mengen an `bestellung@<shop>`; ppc-ki liest, ppc-core legt einen **Warenkorb-Entwurf** im Konto an; der Kunde bekommt einen Link und bestellt nach Anmeldung mit Passkey | Mail allein löst nie eine Bestellung aus (Absender sind fälschbar); unbekannte Absender bekommen nur einen Hinweis |
+| **Mail** | Kunde schickt Artikelnummern und Mengen an `bestellung@<shop>`; ppc-ki liest, ppc-core legt **nur einen Warenkorb-Entwurf** im Konto an; der Kunde bekommt einen Link und bestellt nach Anmeldung mit Passkey; **der Admin wird über jede Mail-Bestellung informiert** | Mail allein löst nie eine Bestellung aus (Absender sind fälschbar); unbekannte Absender bekommen nur einen Hinweis |
 | Telefon, WhatsApp | später mit KI-Agent, gleiche Regel: nur Entwurf, Bestellung im Konto | – |
 | ~~CSV~~ | **nicht angeboten** | Vorgabe |
 
@@ -134,7 +134,7 @@ Vorschlag zur gemeinsamen Planung (O-66):
 1. Jeder Artikel kann **Zusatzleistungen** haben, gepflegt je Artikelgruppe mit Ausnahmen je Artikel. Beispiele: Toner → Einbau, Entsorgung der leeren Kartusche, Druckerreinigung; Monitor → Aufstellung, Kalibrierung; Netzwerk → Einrichtung; Papier → keine.
 2. **Drucker, PCs, Laptops und Server gibt es nur komplett**: Einrichtung und **frei Haus Lieferung vor Ort** sind im Preis enthalten und nicht abwählbar. Dazu optionale Zusatzleistungen (z. B. Datenübernahme, Schulung, Altgerät mitnehmen, Datenlöschung).
 3. Zusatzleistungen sind Positionen mit eigener Artikelnummer, Preis netto zzgl. USt (Stundensatz 105 € oder Pauschale), erscheinen auf der Rechnung und werden über die Zeiterfassung der Zustell-Rolle nachgewiesen.
-4. Bewertung der Annahme: „vor Ort“ heißt Lieferung durch PPC selbst. Diese Geräte sind daher nur im eigenen Zustellgebiet bestellbar; außerhalb führt der Shop zur Angebotsanfrage (O-68).
+4. „Vor Ort“ heißt Lieferung durch PPC selbst. Diese Geräte sind daher nur im Zustellgebiet bestellbar (rund 200 Straßenkilometer oder 2,5 Stunden Fahrzeit, [01](01-anforderungen.md)); außerhalb führt der Shop zur Angebotsanfrage (O-68 geklärt).
 
 ## Abläufe sichtbar machen (SV-19)
 

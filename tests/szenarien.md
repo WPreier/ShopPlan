@@ -37,12 +37,12 @@ Jedes Szenario hat eine ID, eine Priorität (A = muss vor Start grün sein, B = 
 
 | ID | P | Kunde, Adresse, Lieferart | Erwartung | Grundlage |
 |---|---|---|---|---|
-| KAS-01 | A | Privat AT, ≤ 200 km, Zustellung | brutto, 0 € Versand, Online-Zahlung | UStG, Plan |
-| KAS-02 | A | Privat AT, > 200 km, Paket 3,2 kg | 25 € + 10 €/kg nach vereinbarter Rundung (O-02) | Plan |
+| KAS-01 | A | Privat AT, im Zustellgebiet, Warenwert ab 100 € netto, Zustellung | brutto, 0 € Versand, Online-Zahlung | UStG, Plan |
+| KAS-02 | A | Privat AT, außerhalb des Zustellgebiets, Paket 3,2 kg | 25 € + 10 €/kg nach vereinbarter Rundung (O-02) | Plan |
 | KAS-03 | A | Privat AT, Abholung | 0 € Versand | Plan |
 | KAS-04 | A | Firma AT, freigegeben für Rechnung | Zahlart Rechnung mit Skonto sichtbar | Plan |
 | KAS-05 | A | Firma AT, nicht freigegeben | nur Online-Zahlung | Plan |
-| KAS-06 | A | EU-Firma, UID Stufe 2 gültig, Adresse ≤ 200 km | netto, Vermerk ig Lieferung, nur Zustellung | Art 6, 7 BMR |
+| KAS-06 | A | EU-Firma, UID Stufe 2 gültig, Adresse im Zustellgebiet, ab 100 € netto | netto, Vermerk ig Lieferung, nur Zustellung | Art 6, 7 BMR |
 | KAS-07 | A | EU-Firma, UID ungültig oder Dienst nicht erreichbar | brutto, keine Steuerbefreiung | UStG |
 | KAS-08 | A | EU-Firma, Abholung gewählt | nicht möglich, Hinweis | Plan |
 | KAS-09 | A | Privat mit Wohnsitz im Ausland | Abholung oder Lieferadresse in AT, gleiche Preise | VO 2018/302 |
@@ -336,3 +336,14 @@ Jedes Szenario hat eine ID, eine Priorität (A = muss vor Start grün sein, B = 
 | VK-18 | A | Toner in den Warenkorb | Zusatzleistungen Einbau, Entsorgung, Druckerreinigung angeboten |
 | VK-19 | B | Artikel nur beim Distributor verfügbar | externer Lagerort, Lieferprognose aus dessen Lieferzeit |
 | VK-20 | B | Packstation als Adresse für einen PC | nicht wählbar; für Zubehör im Paketversand wählbar |
+
+## Neu in 1.0.1: Zustellregeln und Mail-Bestellung
+
+| ID | P | Ablauf | Erwartung |
+|---|---|---|---|
+| LIE-20 | A | Bestellung 80 € netto im Zustellgebiet | nur Paket mit Versandkosten oder Abholung; keine Zustellung durch PPC |
+| LIE-21 | A | Adresse mit 190 km, aber 2 h 50 min Fahrzeit | Grenze laut Regel (200 km oder 2,5 h) eindeutig angewandt und dokumentiert |
+| LIE-22 | A | Kleinbestellung im Nahbereich (25 km), Kunde fragt persönliche Zustellung an | Anfrage in der Admin-App; erst nach Bestätigung 0 € Versand und Tour; keine Zeiterfassung, keine Leistungsposition |
+| LIE-23 | A | PC mit Adresse außerhalb des Zustellgebiets | nicht bestellbar, Angebotsanfrage angeboten |
+| LIE-24 | B | EU-Firma bestellt unter 100 € netto | Hinweis „nicht lieferbar“, keine Bestellung |
+| VK-21 | A | Bestellung per Mail | Warenkorb-Entwurf beim Kunden, Info an den Admin in der Admin-App und per Mail |

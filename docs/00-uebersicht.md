@@ -1,6 +1,6 @@
 # 00 Übersicht
 
-Fassung 0.5.5 · Stand 6. Dezember 2026 · zur gemeinsamen Durchsicht · ersetzt 0.4.1
+Fassung 1.0.1 · Stand 6. Dezember 2026 · in Prüfung durch Wolfgang Preier und weitere Prüfer · ersetzt 0.5.5
 
 ## Worum es geht
 

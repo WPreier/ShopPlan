@@ -2,7 +2,7 @@
 
 Planung, Spezifikation und Dokumentation von **PPCShop**, dem selbst gebauten Webshop von PPC (Pilgersdorf) für IT-Komplettsysteme, Peripherie, Hosting und eigene Software-Abos.
 
-**Aktuelle Fassung: 0.5.5 vom 6. Dezember 2026** (zur gemeinsamen Durchsicht)
+**Aktuelle Fassung: 1.0.1 vom 6. Dezember 2026** (in Prüfung; jede Änderung bekommt eine neue Versionsnummer und einen Eintrag im [CHANGELOG](CHANGELOG.md))
 
 ## Kurz gesagt
 

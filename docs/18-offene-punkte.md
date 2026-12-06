@@ -17,7 +17,7 @@
 | O-15 | Paketdienst und Schnittstelle | intern | V-06 |
 | O-18 | Arbeitsspeicher der Edge-VM nach Messung der echten Mediengröße (seda bleibt ohne Laden bei Bedarf) | Messung Woche 7 | – |
 | O-19 | ~~Rücktrittsausnahme für Pakete~~ **entschieden 6.12.2026:** Pakete nur für Firmen, dafür kein Rücktrittsrecht | – | erledigt |
-| O-20 | „200 km“: Luftlinie oder Straßenkilometer | intern | – |
+| O-20 | ~~„200 km“: Luftlinie oder Straße~~ **geklärt 6.12.2026:** rund 200 Straßenkilometer oder 2,5 Stunden durchschnittliche Fahrzeit; Zustellung ab 100 € netto; Nahbereich 30 km bzw. 30 Minuten auf Anfrage | – | erledigt |
 | O-21 | Qualifizierter Zeitstempel (eIDAS) für Tagessiegel zusätzlich zur Veröffentlichung? | intern | – |
 | O-22 | Angebot und Vertrag mPAY24 (eps, Karten, Wero, Gebühren, Testsystem) | mPAY24 | V-02 |
 | O-23 | ARGE Elektroaltgeräte Versandhandel | WKO | V-05 |
@@ -59,13 +59,13 @@
 | O-59 | ~~Repository für den Gesamttest~~ **erledigt 6.12.2026:** Repository `ShopTest` angelegt | – | erledigt |
 | O-60 | ~~Eingang~~ **entschieden 6.12.2026:** sedat wird zentraler Eingang; Wolfgang baut sedat zum sicheren n:m-IP-Frontend-Proxy aus ([28](28-eingang-sedat-cluster.md)) | – | erledigt |
 | O-61 | sedat-Ausbau zum n:m-Proxy (Wolfgang): Termin, damit die Dienste ab Woche 8 hinter sedat laufen; Funktionsliste S-01 bis S-09 als Vorschlag | Wolfgang Preier | V-18 |
-| O-62 | „Hosting als Dienstleistung“ (virtuelle Server als Leistung ohne Geräteüberlassung) bleibt im Angebot? Annahme: ja, nur Miete und Leasing von Geräten entfallen | Wolfgang Preier | Woche 11 |
+| O-62 | ~~Hosting als Dienstleistung~~ **geklärt 6.12.2026:** bleibt im Shop; Kalkulation später auf Basis der Kosten des Rechenzentrums in Wolkersdorf | Wolfgang Preier | vor Woche 11 |
 | O-63 | Externe VM für Statusseite und Proben: Anbieter in der EU | intern | Woche 7 |
 | O-64 | Neue Rechtsquellen (Data Act, Recht auf Reparatur, Ökodesign, NIS-2, DSA) mit dem Skript nachladen und Betroffenheit prüfen | intern, Rechtsprüfung | V-09 |
-| O-65 | GPU für die KI-VM (mindestens 24 GB, besser 32 GB Grafikspeicher) beschaffen und im Proxmox-Cluster durchreichen | Wolfgang Preier | Woche 21 |
+| O-65 | KI-VM: **die KI bleibt lokal, mit oder ohne GPU** (6.12.2026); ohne GPU ein kleineres Modell bzw. längere Antwortzeiten; Messung in Woche 22 | intern | Woche 22 |
 | O-66 | Vergleichslisten (PC, Laptop, Server, NAS, Drucker): Merkmale, Pflege, Anzeige gemeinsam festlegen ([35](35-verkauf-firmenfunktionen.md)) | Wolfgang Preier | Woche 23 |
 | O-67 | Gutscheine: Mehrzweck- oder Einzweckgutschein, Buchung und USt | Steuerberatung | V-01 |
-| O-68 | Drucker, PCs, Laptops, Server nur mit Lieferung vor Ort: nur im eigenen Zustellgebiet bestellbar, außerhalb nur per Angebot? (Annahme: ja) | Wolfgang Preier | Woche 9 |
+| O-68 | ~~Geräte mit Lieferung vor Ort~~ **geklärt 6.12.2026:** nur im Zustellgebiet, außerhalb per Angebot | – | erledigt |
 | O-69 | WhatsApp-Business-Plattform (Meta): Konto, Nummer, Vertrag, Datenschutz (Auftragsverarbeitung, Übermittlung in die USA) | intern, Rechtsprüfung | Woche 8 |
 
 Entfallen gegenüber 0.4.1: O-10 (Hosting bei Malama, das Rechenzentrum stellt PPC selbst), O-11, O-16, O-17 (Barcode-Erkennung, jetzt eingebundene Bibliothek).

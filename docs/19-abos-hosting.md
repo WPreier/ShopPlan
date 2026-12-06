@@ -1,6 +1,6 @@
 # 19 Abos und Hosting
 
-**Vorgabe (6.12.2026, O-38):** Miete und Leasing von Geräten werden **nicht** angeboten. Es gibt Software-Abos, Hosting als Dienstleistung, Colocation und Managed Service.
+**Vorgabe (6.12.2026, O-38, O-62):** Miete und Leasing von Geräten werden **nicht** angeboten. Es gibt Software-Abos, Hosting als Dienstleistung (bleibt im Shop), Colocation und Managed Service. Die Preise für Hosting werden später auf Basis der Kosten des Rechenzentrums in Wolkersdorf kalkuliert.
 
 ## Vertragsarten
 

@@ -1,5 +1,17 @@
 # Änderungen
 
+Ab Fassung 1.0.1 gilt: Jede Änderung, gleich von wem sie kommt (Wolfgang Preier oder weitere Prüfer), wird hier mit Wer, Was und Wann dokumentiert und bekommt die nächste Versionsnummer (Patch + 1).
+
+## 1.0.1 – 2026-12-06
+
+- Wer: Claude (Opus 5.5), beauftragt von Wolfgang Preier (6.12.2026, 23:52 Uhr). Freigabe zum Zusammenführen in `main` durch Wolfgang Preier; der Plan geht jetzt mehrere Tage in die Prüfung durch Wolfgang Preier und weitere Personen.
+- **Version:** von 0.5.5 auf **1.0.1** (1.0.0 nicht vergeben); erste Fassung in `main` seit 0.5.1.
+- **Zustellung** (O-20 geklärt): Zustellung durch PPC ab **100 € netto** im **Zustellgebiet** (rund 200 Straßenkilometer oder 2,5 Stunden durchschnittliche Fahrzeit um Pilgersdorf); darunter **ausnahmslos Paket** mit Kosten; **Nahbereich** (30 km oder 30 Minuten) auf Anfrage des Kunden und nach Bestätigung durch den Admin kostenlos, nicht verrechnet und ohne Leistungsnachweis. Drucker, PCs, Laptops, Server nur im Zustellgebiet (O-68 geklärt).
+- **Mail-Bestellungen** bleiben Warenkorb-Entwürfe; der Admin wird über jede Mail-Bestellung informiert.
+- **Hosting als Dienstleistung** bleibt im Shop; Kalkulation später auf Basis der Kosten des Rechenzentrums in Wolkersdorf (O-62).
+- **KI:** bleibt lokal, mit oder ohne GPU (O-65); Programmieren und Gestalten online.
+- Szenarien LIE-20 bis LIE-24 und VK-21; Diagramme mit Versionsangabe 1.0.1.
+
 ## 0.5.5 – 2026-12-06
 
 - Wer: Claude (Opus 5.5), beauftragt von Wolfgang Preier (Entscheidungen vom 6.12.2026, 23:33 Uhr).

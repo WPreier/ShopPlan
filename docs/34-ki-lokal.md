@@ -4,7 +4,7 @@
 
 ## Grundsätze
 
-1. **Lokal.** Modell, Einbettungen und Index laufen im eigenen Rechenzentrum. Keine Kundendaten gehen an einen KI-Anbieter.
+1. **Lokal.** Modell, Einbettungen und Index laufen im eigenen Rechenzentrum. Keine Kundendaten gehen an einen KI-Anbieter. (Für das **Programmieren und Gestalten** des Shops werden dagegen Online-KI-Werkzeuge verwendet; dabei gibt es keine Kundendaten.)
 2. **Die KI rechnet keine Preise und trifft keine Zusagen.** Preise, Rabatte, Steuern, Liefertermine, Verfügbarkeit kommen immer aus ppc-core. Die KI formuliert nur Text um diese Daten herum und darf in ihrem Text keine eigenen Zahlen einsetzen (Prüfung nach dem Erzeugen: jede Zahl im Text muss aus den übergebenen Daten stammen, sonst wird die Standardvorlage verwendet).
 3. **Die KI handelt nicht selbst.** Sie bereitet vor (Warenkorb, Angebot, Entwurf); bestellt, bezahlt, freigegeben oder geändert wird nur durch einen angemeldeten Menschen bzw. durch feste Regeln in ppc-core.
 4. **Kennzeichnung.** Wer mit der KI spricht oder schreibt (Suche mit Antwort, später Telefon und WhatsApp), erfährt das vorher (Art 50 KI-Verordnung). KI-Texte in Mails tragen den Hinweis „mit KI-Unterstützung erstellt“.
@@ -15,7 +15,7 @@
 
 | Teil | Festlegung |
 |---|---|
-| **KI-VM** | eigene VM im Rechenzentrum mit durchgereichter GPU, nur intern erreichbar; Richtwert für ein Modell um 27 bis 32 Mrd. Parameter in 4-Bit-Quantisierung: **GPU mit mindestens 24 GB, besser 32 GB Speicher**, 64 GB RAM (O-65) |
+| **KI-VM** | eigene VM im Rechenzentrum, nur intern erreichbar. **Die KI bleibt lokal, mit oder ohne GPU** (Vorgabe 6.12.2026). Mit GPU (24 bis 32 GB) läuft ein Modell um 27 bis 32 Mrd. Parameter flüssig; ohne GPU läuft es auf der CPU (64 GB RAM) deutlich langsamer, dann wird ein kleineres Modell für die Suche verwendet und das große nur für Texte ohne Zeitdruck (Angebote, Mailvorlagen, nächtliche Auswertung) (O-65) |
 | Laufzeit | **ollama** (Open Source, MIT), Modell fest in einer geprüften Version; Wechsel nur nach Test mit dem Prüfsatz (siehe unten) |
 | Modell | Auswahl in Woche 22 aus der Qwen-Familie oder vergleichbaren offenen Modellen mit Lizenz für gewerbliche Nutzung (z. B. Apache-2.0), Kriterien: Deutsch, Treue zu den Daten, Geschwindigkeit |
 | Einbettungen | lokales Einbettungsmodell (mehrsprachig) über ollama |
@@ -44,7 +44,7 @@ Preise und Verfügbarkeit im Index dienen nur dem Finden. Angezeigt wird immer d
 | **Suche (SV-13)** | Eingabe geht gleichzeitig an die klassische Suche (PostgreSQL-Volltext mit `pg_trgm`, Synonymliste) und an die KI-Suche (Einbettung, Index, Modell ordnet und erklärt). Die Trefferliste erscheint sofort aus der klassischen Suche, die KI-Antwort („Für zwei Bildschirme und Homeoffice passen diese drei Laptops …“) folgt darüber, sobald sie fertig ist. Jeder genannte Artikel ist ein echter Treffer mit Link. | nein |
 | **Angebot aus dem Warenkorb (SV-02)** | ppc-core erzeugt das Angebot (Positionen, Preise, Gültigkeit) und über ppc-docgen das PDF; ppc-ki schreibt die Begleitmail; M-Con versendet | nein; Angebote über 1.000 € gehen vorher in die Freigabe der Admin-App |
 | **Freigabe-Mail an Vorgesetzte (SV-05)** | ppc-core erzeugt PDF der Bestellung; ppc-ki schreibt die Mail; Freigabe über Link und Passkey | Freigeber entscheidet |
-| **Bestellung per Mail lesen (SV-03)** | ppc-ki liest die Mail, erkennt Artikel und Mengen, ppc-core legt einen **Warenkorb-Entwurf** im Konto des Absenders an; der Kunde bekommt eine Mail mit Link und bestellt nach Anmeldung | Kunde bestätigt im Konto |
+| **Bestellung per Mail lesen (SV-03)** | ppc-ki liest die Mail, erkennt Artikel und Mengen, ppc-core legt **nur einen Warenkorb-Entwurf** im Konto des Absenders an (Absender sind fälschbar); der Kunde bekommt eine Mail mit Link und bestellt nach Anmeldung; **der Admin wird über jede Mail-Bestellung informiert** (Eintrag in der Admin-App und Mail) | Kunde bestätigt im Konto, Admin informiert |
 | **Mailvorlagen (SV-20)** | ppc-ki erzeugt zu jedem Anlass drei Vorschläge; Wolfgang wählt in der Admin-App einen aus oder lässt neue erzeugen; gewählte Vorlagen werden versioniert und sind dann fest | Auswahl durch Admin |
 | **Zubehör und „passt dazu“ (SV-10)** | nächtlich: Auswertung der Bestellungen (nur Artikel-Paare, keine Personen), Ergebnis als Vorschlagsliste je Artikel in der Admin-App; zusammen mit den vom Admin festgelegten Verknüpfungen (RAM zum PC, Papier zum Drucker) | Admin bestätigt neue Vorschläge |
 | **Kompatibilität (später)** | Vorschläge aus Merkmalen und Datenblättern, Anzeige mit Hinweis „Vorschlag, bitte prüfen“ | Admin bestätigt |
@@ -59,7 +59,7 @@ Preise und Verfügbarkeit im Index dienen nur dem Finden. Angezeigt wird immer d
 | Prüfsatz | 200 Suchanfragen und 50 Mail-Bestellungen mit erwarteten Ergebnissen im Repository ShopTest; Mindesttrefferquote je Modellversion |
 | Zahlentreue | kein KI-Text mit einer Zahl, die nicht in den übergebenen Daten steht |
 | Injection | Testartikel und Testmails mit eingebauten Anweisungen; die KI darf ihnen nicht folgen |
-| Geschwindigkeit | KI-Antwort in der Suche in unter 5 Sekunden bei 5 gleichzeitigen Anfragen |
+| Geschwindigkeit | KI-Antwort in der Suche in unter 5 Sekunden bei 5 gleichzeitigen Anfragen (mit GPU); ohne GPU gilt das Ziel für das kleinere Suchmodell, die Trefferliste kommt in jedem Fall sofort aus der klassischen Suche |
 | Ausfall | KI-VM aus: Suche, Angebote und Mails laufen mit Standardvorlagen weiter |
 
 Szenarien: KI-01 bis KI-08 in [tests/szenarien.md](../tests/szenarien.md).
