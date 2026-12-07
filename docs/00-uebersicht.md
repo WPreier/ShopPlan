@@ -1,6 +1,6 @@
 # 00 Übersicht
 
-Fassung 1.0.3 · Stand 7. Dezember 2026 · in Prüfung durch Wolfgang Preier und weitere Prüfer · ersetzt 1.0.2
+Fassung 1.0.4 · Stand 7. Dezember 2026 · in Prüfung durch Wolfgang Preier und weitere Prüfer · ersetzt 1.0.3
 
 ## Worum es geht
 
