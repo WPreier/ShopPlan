@@ -1,5 +1,7 @@
 # 12 Buchführung, BMD, Belege, E-Rechnung und OSS
 
+> **Korrektur 1.0.5:** Aufbewahrung je Dokumentart (OSS-Aufzeichnungen 10 Jahre, [39](39-datenklassen-loeschung.md)). PDF/A, XML-Schema und Rechnungsprofile werden getrennt geprüft, aus einem einzigen Rechnungsdatenmodell `beleg/1` ([40](40-ausfallmodell-integritaet.md)).
+
 ## Aufgabenteilung
 
 PPC führt die Grundaufzeichnungen (Journal) und erstellt alle Ausgangsbelege. Steuerberatung übernimmt in BMD NTCS Buchhaltung, Umsatzsteuervoranmeldung, Zusammenfassende Meldung, **OSS-Erklärung** und Abschluss. Kontoauszüge gehen als camt.053 von der Bank an die Steuerberatung; PPC liest sie zusätzlich über EBICS.

@@ -1,5 +1,7 @@
 # 31 Schnittstellentests ohne Partner, Rauchtest, Risiko- und Sicherheitsbewertung
 
+> **Korrektur 1.0.5:** Jede Maßnahme wird ab jetzt mit „verhindert / erkennt / begrenzt / Prüfung / nicht umkehrbar / Status“ bewertet; eine Maßnahme senkt das Risiko erst, wenn sie **getestet** ist. Drei Teststufen je Schnittstelle: Simulation, Partner-Testumgebung, kontrollierte Abnahme ([41](41-architektur-sicherheit-pruefung.md), Abschnitt 5 und 8).
+
 **Vorgabe (6.12.2026):** Alle externen Schnittstellen müssen auch **ohne Partner** getestet werden können. Jede Schnittstelle wird mit einer **Prüfung der Ergebnisse eingehend und ausgehend** getestet. Wo nötig, ist ein manueller Eingriff erlaubt, um den Test abzuschließen. Es darf **nicht** angenommen werden, dass eine Änderung an einer Stelle keine Auswirkung auf andere Stellen hat. Es muss mindestens einen vereinfachten Test geben, ob SEPA, Stripe, Apps, Datenbank, Web usw. funktionieren, oder bei jeder Änderung läuft der komplette Testzyklus.
 
 ## Grundregeln
@@ -65,7 +67,7 @@ Bewertung: **Eintritt** und **Auswirkung** je 1 (gering) bis 5 (sehr hoch), Risi
 | Peppol / E-Rechnung | S3 | falsche Rechnung an falschen Empfänger | 2 | 4 | 8 | Empfänger-ID aus Kundenakte, Schematron-Prüfung, Zustellbestätigung | 2 |
 | FinanzOnline / VIES | S3 | Nettopreis ohne gültige UID | 2 | 4 | 8 | nur mit Ergebnis Stufe 2 im Journal | 2 |
 | Paketdienst | S2 | falsche Adresse, verlorene Sendung | 3 | 3 | 9 | Adressprüfung, Status, Versicherung | 4 |
-| Feeds, Crawler | S2 | falscher Preis veröffentlicht | 4 | 4 | 16 | Schutzregeln (Mindestmarge, Sprunggrenze), Preisvorschlag statt Automatik bei Ausreißern | 4 |
+| Feeds, Crawler | S2 | falscher Preis veröffentlicht | 4 | 4 | 16 | Schutzregeln (Mindestaufschlag, Sprunggrenze), Preisvorschlag statt Automatik bei Ausreißern | 4 |
 | Mail | S2 | Phishing im Namen von PPC | 3 | 3 | 9 | SPF, DKIM, DMARC `p=reject`, keine Links zur Anmeldung in Mails | 3 |
 | Push | S2 | Personendaten im Push | 2 | 3 | 6 | nur Hinweis, Inhalt erst in der App | 1 |
 | BuErf | S3 | falsche Buchhaltung | 2 | 4 | 8 | Signatur, Summenprüfung, Prüfbericht | 2 |

@@ -38,13 +38,13 @@ Jede Quelle bekommt ein eigenes Rust-Binary `ppc-feed-<name>` oder ein Format-Mo
 
 ## Quellenauswahl und Kalkulation
 
-Nur bestätigt zugeordnete, aktuelle und lieferbare Angebote zählen. Es gewinnt der niedrigste effektive Einkaufspreis, bei Gleichstand die kürzere Lieferprognose. Ohne gültige Quelle ist das Produkt „derzeit nicht bestellbar“.
+Nur bestätigt zugeordnete, aktuelle und lieferbare Angebote zählen. **Korrektur 1.0.5:** Unter den Quellen, die den zugesagten Liefertermin einhalten, gewinnt der niedrigste effektive Einkaufspreis; hält keine den Termin, die schnellste ([42](42-geschaeftsregeln-ablaeufe.md), Abschnitt 4). Ohne gültige Quelle ist das Produkt „derzeit nicht bestellbar“.
 
 ```
 Effektiver EK   = EK netto + Zuschläge des Distributors − Rabatte und Boni des Lieferanten
 Gestehungspreis = Effektiver EK + Zoll + Transportkosten (Anteil je Einheit) + Paketsteuer bzw. Paketabgabe (falls anfällt)
 Listenpreis netto (roh) = Gestehungspreis × (1 + Aufschlag %) ± Produkt-/Gruppenrabatt
-Mindestmarge:   Listenpreis netto ≥ Gestehungspreis × (1 + Mindestmarge %)
+Mindestaufschlag: Listenpreis netto ≥ Gestehungspreis × (1 + Mindestaufschlag %)   (Aufschlag ≠ Marge; Marge: VK = Gestehung ÷ (1 − Marge), Kap. 42)
 Rundung:        Bruttopreis auf „…9,90“ aufrunden, Netto = Brutto ÷ 1,20
 ```
 
@@ -80,11 +80,11 @@ Jede eingehende Einheit durchläuft eine **Wareneingangskontrolle** in der Admin
 | Zahlart, je Produkt, Artikelgruppe oder Kunde | ja | **nein** (§ 56 Abs 3 ZaDiG 2018) | [08](08-zahlung.md) |
 | Aktion | ja | – | Streichpreis nur mit 30-Tage-Tiefstpreis (§ 9a PrAG) |
 
-Reihenfolge bei mehreren Rabatten: Produkt → Gruppe → Kunde → Aktion → Zahlart. Der höchste Kundenrabatt gewinnt, Rabatte derselben Ebene addieren sich nicht. Die Mindestmarge gilt vor dem Zahlart-Rabatt. Gewährleistungsrisiko und Zahlungskosten werden nicht als Kosten gerechnet, sondern sind im Aufschlag enthalten.
+Reihenfolge bei mehreren Rabatten: Produkt → Gruppe → Kunde → Aktion → Zahlart. Der höchste Kundenrabatt gewinnt, Rabatte derselben Ebene addieren sich nicht. Die Mindestaufschlag gilt vor dem Zahlart-Rabatt. Gewährleistungsrisiko und Zahlungskosten werden nicht als Kosten gerechnet, sondern sind im Aufschlag enthalten.
 
 ## Schutzregeln
 
-Ein neuer Preis wird automatisch veröffentlicht, wenn er innerhalb von ±5 % liegt, die Mindestmarge erfüllt und keine Anomalie vorliegt. Sonst entsteht ein Vorschlag zur Freigabe in der Admin-App. Jede Veröffentlichung erzeugt PREIS_VEROEFFENTLICHT, leert den Preis-Cache und erzeugt die betroffenen Seiten neu. Bei bis zu 10 Änderungen je Tag und Artikel bündelt ppc-pubd die Veröffentlichung ([03](03-webseiten-seda.md)).
+Ein neuer Preis wird automatisch veröffentlicht, wenn er innerhalb von ±5 % **gegenüber dem zuletzt manuell freigegebenen Referenzpreis** liegt (Korrektur 1.0.5), die Mindestaufschlag erfüllt und keine Anomalie vorliegt. Sonst entsteht ein Vorschlag zur Freigabe in der Admin-App. Jede Veröffentlichung erzeugt PREIS_VEROEFFENTLICHT, leert den Preis-Cache und erzeugt die betroffenen Seiten neu. Bei bis zu 10 Änderungen je Tag und Artikel bündelt ppc-pubd die Veröffentlichung ([03](03-webseiten-seda.md)).
 
 ## Pakete
 
@@ -93,7 +93,7 @@ Ein Paket ist ein eigener Artikel aus einer **Stückliste** vorhandener Produkte
 | Eigenschaft | Regel |
 |---|---|
 | Stückliste | Produkte, Mengen, Dienstleistungen (z. B. Einrichtung 2 h), Wahlpositionen (z. B. Monitor A oder B) |
-| Preis | automatisch: Summe der Verkaufspreise der Bestandteile ± Paketrabatt bzw. -aufschlag; Mindestmarge über das ganze Paket; Neuberechnung bei jeder Preisänderung eines Bestandteils |
+| Preis | automatisch: Summe der Verkaufspreise der Bestandteile ± Paketrabatt bzw. -aufschlag; Mindestaufschlag über das ganze Paket; Neuberechnung bei jeder Preisänderung eines Bestandteils |
 | Verfügbarkeit | das Paket ist bestellbar, wenn alle Pflichtbestandteile bestellbar sind |
 | Lieferprognose | spätester Bestandteil plus Einrichtungszeit |
 | Pflichtangaben | aus den Bestandteilen übernommen, auf der Paketseite je Bestandteil |

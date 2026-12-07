@@ -5,7 +5,7 @@
 ## Grundsätze
 
 1. **Statisch, was statisch sein kann.** Katalog-, Inhalts- und Rechtsseiten sowie Medien liefert seda hinter sedat.
-2. **Jeder dynamische Dienst hat seinen eigenen Eingang.** APIs und MCP laufen nicht über sedat. Jeder öffentliche Dienst terminiert TLS selbst, mit einem lokal eingebundenen Klon der sedat-Bausteine. **Entschieden 6.12.2026 (O-60):** sedat wird zentraler Eingang für alle öffentlichen Namen (empfohlen in drei Instanzen: Web, Dienste, Verwaltung); Wolfgang baut sedat dazu zum n:m-IP-Frontend-Proxy aus ([28](28-eingang-sedat-cluster.md)). Jeder Dienst kann beides, die Umschaltung ist Konfiguration.
+2. **Korrektur 1.0.5:** Dieser Grundsatz ist durch O-60 überholt: **sedat ist der einzige öffentliche Eingang**, die Dienste haben keine aus dem Internet erreichbaren Ports, `sedat-kern` ist ein versioniertes gemeinsames Crate aus dem sedat-Repository ([41](41-architektur-sicherheit-pruefung.md)). Bisher: ~~Jeder dynamische Dienst hat seinen eigenen Eingang.~~ APIs und MCP laufen nicht über sedat. Jeder öffentliche Dienst terminiert TLS selbst, mit einem lokal eingebundenen Klon der sedat-Bausteine. **Entschieden 6.12.2026 (O-60):** sedat wird zentraler Eingang für alle öffentlichen Namen (empfohlen in drei Instanzen: Web, Dienste, Verwaltung); Wolfgang baut sedat dazu zum n:m-IP-Frontend-Proxy aus ([28](28-eingang-sedat-cluster.md)). Jeder Dienst kann beides, die Umschaltung ist Konfiguration.
 3. **Kerndienste sind nie öffentlich.** Sie sind nur aus dem internen Netz erreichbar.
 4. **Keine eigene PKI.** Server weisen sich mit Let's-Encrypt-Zertifikaten aus, Personen mit Passkeys, Dienste untereinander mit privaten Geheimnissen (HMAC-signierte Anfragen).
 5. **Alles ist Open Source.** Sicherheit beruht auf Geheimnissen und Schlüsseln, nicht auf verborgenem Code.
@@ -16,7 +16,7 @@
 |---|---|---|---|
 | sedat | öffentlicher Eingang für die statischen Seiten: TLS 1.3 mit X25519MLKEM768, h2/h3, Limits, IP-Sperren, ACME | Rust | vorhanden 0.2.4: PQC, Sicherheits-Header, Antwort-Header je Route |
 | seda | statische Seiten und Medien aus dem Speicher | Rust | vorhanden 0.2.4, **unverändert** ([03](03-webseiten-seda.md)) |
-| `sedat-kern` | Klon der sedat-Bausteine als Bibliothek: TLS mit aws-lc-rs, ACME DNS-01, Limits, Sperren, Audit-Log, Prometheus | Rust-Crate im PPCShop-Workspace | neu (aus sedat übernommen) |
+| `sedat-kern` | **versioniertes gemeinsames Crate aus dem sedat-Repository** (kein lokaler Klon, Korrektur 1.0.5): TLS mit aws-lc-rs, ACME DNS-01, Limits, Sperren, Audit-Log, Prometheus | Rust-Crate im PPCShop-Workspace | neu (aus sedat übernommen) |
 | `ppc-edge` | ein Programm mit Modulen: Konto, Warenkorb, Kasse, Suche, Preise/Lager, Widerruf, Rückgabe, Alarme, Newsletter, Zustellung, Signierseite für Empfänger | Rust, je Modul eigener Listener möglich | neu |
 | `ppc-payhook` | Webhooks bzw. Benachrichtigungen der Zahlungsdienstleister; eigener Prozess, reicht an `ppc-pay` weiter | Rust | neu |
 | `ppc-pay` | **Zahlungs-API**: einzige Schnittstelle von ppc-core zu Online-Zahlungen; spricht über Unix-Socket und JSON mit je einem Plugin pro Zahlungsdienstleister ([08](08-zahlung.md)) | Rust | neu, Vorgabe 7.12.2026 |
@@ -45,7 +45,7 @@
 | `ppc-stats` | Statistik aus Logs, ohne Cookies | Rust | neu |
 | BuErf-Brücke | Annahme und Prüfung der Pakete neben dem BMD-Server | Rust, eigenes Repository **`PPCBuErf`** (angelegt 6.12.2026, O-26) | optional |
 | PostgreSQL | System of Record | Linux | neu |
-| Redis | Sitzungen, Warenkörbe, Preis-Cache, Zähler | Linux | neu |
+| Redis | **zum Start entfallen (Empfehlung O-80)**; Sitzungen, Warenkörbe, Tokens in PostgreSQL | Linux | später bei Bedarf |
 | PPC Admin | Verwaltung | Windows, WPF, .NET 10 | neu |
 | Zustellseite | Zusteller-ID mit Passkey, Touren, Scan, Übergabe, Passwortsafe (Passkey-PRF), Zeiterfassung mit GPS, Standort alle 5 Minuten bei geöffneter Seite ([09](09-lieferung.md)) | Browser, Teil von ppc-edge | neu, Vorgabe 7.12.2026 |
 | Ticketsystem | Tickets | bestehendes Produkt | Anbindung über Stub ([11](11-support-nachverfolgung.md)) |

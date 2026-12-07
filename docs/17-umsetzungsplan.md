@@ -37,11 +37,50 @@ Was keine KI verkürzt, sind Antworten und Freigaben von Partnern. Die Vorlaufpu
 | V-23 | Rechtsprüfung | AGB-Vorlagen beschaffen (WKO-Muster bzw. AGB-Generator, [24](24-rechtstexte.md)); fehlende Rechtsquellen nachladen (O-64, O-73) | sofort, für V-12 |
 | V-24 | austro mechana, EDM | Speichermedienvergütung und Herstellerpflichten bei Bezug aus dem Ausland klären (O-74) | Start 1 |
 
+## Ab 1.0.5: Stufen nach Abnahmekriterien statt fester Wochen
+
+Die Prüfung von 1.0.4 (RV-011) hält den Zeitplan für zu optimistisch. Das stimmt: Nicht der Code kostet die Zeit, sondern Integration, Fehlerfälle, echte Partnertests, Abnahmen durch Steuerberatung und Bank, Rechtsprüfung und Wartung. KI beschleunigt das Schreiben, ersetzt aber keine dieser Abnahmen.
+
+**Deshalb gilt ab 1.0.5:**
+1. Die **Modulwochen** unten bleiben als **Reihenfolge und Mindestaufwand**.
+2. **Planwert = Modulwochen × 2** (Integration, Fehlerfälle, Teststufen T2 und T3 aus [41](41-architektur-sicherheit-pruefung.md)); dazu die Wartezeiten der Partner. Für alle 22 Wochen ergibt das rund **44 Wochen** bis Stufe 5, bei einem Entwickler.
+3. Eine Stufe beginnt erst nach **betrieblicher Freigabe**: Die zugehörigen Abläufe, Rechtspflichten, Sicherungen und Fehlerfälle sind nachweislich beherrscht (Abnahmekriterien unten, alle Szenarien grün, Wiederherstellung geübt).
+
+| Stufe | Inhalt | Abnahmekriterien (Auszug) |
+|---|---|---|
+| **0 Fundament und interne Auftragsabwicklung** | Datenmodell, Journal, Preise, Belege, BMD, Sicherung und Wiederherstellung | Hash-Vektoren bestanden (Kap. 40); Testimport bei der Steuerberatung fehlerfrei; Wechsel auf D2 und Wiederherstellung aus D3 je einmal geübt; Löschregister nachgespielt (DSG-05) |
+| **1 Geschlossener Firmenkundenshop** | bestehende Kunden, Angebote, Rechnung, Überweisung, Kundenakte, persönliche Lieferung | E-Rechnung über ecosio an die Steuerberatung angenommen (T3); Admin-Stufen 3 und 4 getestet; Rechtstexte Firma geprüft |
+| **2 Öffentlicher Webshop** | Stripe, Privatkunden, Pflichtangaben, Rücktritt, **Erstattung**, Sicherheitsabnahme | echte Zahlung und Erstattung über Stripe (T3); Widerrufsbutton; Selbstangriff (Kap. 32) mit Status „getestet“; BaFG-Rolle geklärt |
+| **3 Logistik und Automation** | QR-Etiketten (zwei Referenzarten), Zustellseite, Routen, Lieferstatus, Lieferantenimporte | DSFA Standort (V-30); gedrucktes Etikett gescannt (ETI-05); Übergabecode in drei Browsern |
+| **4 Firmenfunktionen und lokale KI** | Budgets, Freigaben, Listen, Abos, Konfigurator, Assistenz | KI-Prüfsatz mit strukturierter Prüfung bestanden; Shop läuft mit abgeschalteter KI vollständig |
+| **5 Erweiterte Servicedienste** | Anlagenverzeichnis, Nachbestellung, danach Erweiterungskatalog ([43](43-erweiterungskatalog.md)) | Prüfpaket mit lokalem Prüfprogramm; Bedingungen R-46 veröffentlicht |
+
+Die alten Startnummern 0 bis 5 entsprechen diesen Stufen. Die Wochenangaben „nach Woche …“ unten sind Mindestwerte.
+
+## Rechtliche Nachprüfungen (neu in 1.0.5)
+
+| Nr. | Thema ([41](41-architektur-sicherheit-pruefung.md), Abschnitt 11) | benötigt für |
+|---|---|---|
+| V-25 | Fristen je Dokumentart und Löschregeln ([39](39-datenklassen-loeschung.md)) mit Steuerberatung | Stufe 0 |
+| V-26 | FAGG: Erstattung, Rücksendekosten, Dienstleistungen ([42](42-geschaeftsregeln-ablaeufe.md)) | Stufe 2 |
+| V-27 | USt: UID-Prüfung, OSS-Leistungsort und Schwelle | Stufe 1 |
+| V-28 | BaFG-Ausnahme und Rolle je Produktgruppe | Stufe 2 |
+| V-29 | CRA je Produkt: Hersteller, Händler, Einführer, Betreiber | Stufe 2 |
+| V-30 | DSFA Standort der Zustellung, Beschäftigtendatenschutz | Stufe 3 |
+| V-31 | Data Act und DSA für Hosting | vor Hosting im Shop |
+| V-32 | NISG 2026 für RZ- und IT-Dienste | Stufe 1 |
+| V-33 | Entsorgung: Rücknahmepflicht gegen entgeltliche Übernahme | Stufe 2 |
+| V-34 | Passwortsafe: Vertrag, Haftung | Stufe 3 |
+| V-35 | Bewertungsaufforderungen und Werbemails (§ 174 TKG 2021) | Stufe 4 |
+| V-36 | freiwillige Gutschriften gegen Gewährleistung | Stufe 2 |
+| V-37 | Lizenzen: CC0 nur für eigene Texte | sofort |
+| V-38 | Gutscheine und Guthaben umsatzsteuerlich | Stufe 4 |
+
 ## Modulwochen
 
 | Woche | Modul | Inhalt | Abnahme |
 |---|---|---|---|
-| 0 | Abstimmung | Plan 1.0.2 gemeinsam prüfen, offene Punkte O-28 ff. klären, Freigabe | Plan freigegeben |
+| 0 | Abstimmung | aktuelle Planfassung (Nummer nur in der README) gemeinsam prüfen, offene Punkte O-28 ff. klären, Freigabe | Plan freigegeben |
 | 1 | Fundament | Repositories (Workspace, `ShopTest`, `PPCBuErf`), Spiegel auf dem PC (`ppc-spiegel`), Rauchtest-Grundgerüst mit ersten Simulatoren, `ppc-probe` mit inneren Proben, CI-Schritte als Skripte unabhängig von GitHub, Transparenzseite `/offen/` (Grundgerüst, `security.txt`), Regeln für Skalierung (zustandslos, Idempotenz, Warteschlangen, Leiterwahl), Gesamttest-Grundgerüst, **Auslieferung mit Versionsverzeichnissen und Rückfall, Migrationsregel „erweitern, dann aufräumen“, vorwärtsverträgliche Journal-Ereignisse** ([36](36-release-zyklus-rueckfall.md)), Lizenz, CI (cargo-deny, SBOM, Geheimnissuche), `sedat-kern` aus sedat übernehmen, Let's Encrypt DNS-01 für alle Namen, PostgreSQL und Redis mit TLS (PQC), Rollen, Staging; Test Windows-TLS (O-13) | Handshake X25519MLKEM768 an allen Eingängen und zur Datenbank; JOU-01 |
 | 2 | Journal | Postausgang, ppc-ledger, ppc-signer, ppc-verify, Tagessiegel, WORM, öffentliche Siegel, Nummernkreise | JOU-01 bis JOU-05 |
 | 3 | Belege | ppc-docgen mit Typst-Vorlagen (Rechnung, Gutschrift, Lieferschein, Bestätigung, Mahnung, Angebot), PDF/A, ebInterface 6.1, UBL; Mails über M-Con | BEL-01 bis BEL-07 |

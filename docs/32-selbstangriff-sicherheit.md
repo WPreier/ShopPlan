@@ -6,12 +6,12 @@
 
 | Ziel | Wert | Wie |
 |---|---|---|
-| **Kein Datenverlust** bei Journal, Belegen, Zahlungen | RPO 0 für Belege und Siegel, höchstens 1 Minute für die übrige Datenbank | Journal-Kopie im WORM-Speicher, laufende WAL-Archivierung in einen getrennten, nicht löschbaren Speicher, tägliches Siegel öffentlich |
+| **Definiertes Ausfallmodell** statt „kein Datenverlust“ (Korrektur 1.0.5, [40](40-ausfallmodell-integritaet.md)) | RPO 0 für bestätigte Transaktionen bei Verlust des Schreibknotens (synchrone Replikation); höchstens 1 Minute bei Verlust des ganzen RZ oder Angriff | Journal-Kopie im WORM-Speicher, laufende WAL-Archivierung in einen getrennten, nicht löschbaren Speicher, tägliches Siegel öffentlich |
 | **Notbetrieb** | binnen **1 Stunde** | Schalter „Shop geschlossen“: sedat-web liefert eine statische Hinweisseite (Kontakt per Mail und Telefon), alle Dienste aus; die Statusseite läuft woanders weiter |
 | **Wiederanlauf** | binnen **24 Stunden**, Ziel 8 Stunden | Neuaufbau aller VMs aus Skripten, signierten Binaries und Sicherungen; Prüfung mit ppc-verify; Übung vierteljährlich mit Stoppuhr |
 | **Nur-Lese-Betrieb** | auf Knopfdruck | Katalog, Konto und Belege lesbar, keine Bestellungen, keine Zahlungen; für Fälle, in denen Schreibwege verdächtig sind |
 
-Damit ist ein Angriff schlimmstenfalls eine Abschaltung mit Neustart, aber kein Datenverlust.
+Ziel ist, dass ein Angriff schlimmstenfalls eine Abschaltung mit Neustart bleibt. **Korrektur 1.0.5:** Das ist ein Ziel, keine Garantie. Ein **Datenabfluss** lässt sich durch kein Backup rückgängig machen, und die Werte „mit Bollwerk“ unten gelten erst, wenn die Maßnahme **getestet** ist ([41](41-architektur-sicherheit-pruefung.md), Abschnitt 5).
 
 ## Bewertung nach Angreifer
 
@@ -24,7 +24,7 @@ Skala wie in [31](31-schnittstellentests-risiko.md): Eintritt (E) und Auswirkung
 | **Ziel** | Geld umleiten, Preise oder Belege fälschen, Spuren löschen, Daten abziehen |
 | **Nötig** | Passkey des Admins (Windows Hello oder Sicherheitsschlüssel) und Zugang aus einem freigegebenen Netz, oder ein übernommener Admin-PC |
 | **Ohne Bollwerk** | E 2, A 5 |
-| **Bollwerke** | (1) **Jede Änderung mit Passkey bestätigt**, im Journal mit Person und Zeit. (2) Journal und WORM sind für niemanden änderbar, auch nicht für den Admin; Löschung im WORM ist technisch ausgeschlossen (Compliance-Modus). (3) **Verzögerte kritische Aktionen:** Änderung der eigenen Bankverbindung, Erstattung über 1.000 €, Massenlöschung, neue Admin-Passkeys werden erst nach 24 Stunden wirksam und vorher an einen zweiten Kanal gemeldet (Mail an eine private Adresse und Push), abbrechbar. (4) Ein **eigener FIDO2-Sicherheitsschlüssel** für Admin-Aufgaben zusätzlich zu Windows Hello (empfohlen). (5) Der Signierdienst signiert nur über feste Zwecke; ein Admin kann keine Siegel für vergangene Tage erzeugen. (6) Täglicher Bericht „Admin-Aktionen“ per Mail. |
+| **Bollwerke** | (1) **Admin-Stufen 1 bis 4** (Korrektur 1.0.5, [41](41-architektur-sicherheit-pruefung.md)): jede Änderung im Journal mit Person und Zeit, kritische Aktionen mit Transaktionsbestätigung über Hardware-Schlüssel und Wartezeit. (2) Journal und WORM sind für niemanden änderbar, auch nicht für den Admin; Löschung im WORM ist technisch ausgeschlossen (Compliance-Modus). (3) **Verzögerte kritische Aktionen:** Änderung der eigenen Bankverbindung, Erstattung über 1.000 €, Massenlöschung, neue Admin-Passkeys werden erst nach 24 Stunden wirksam und vorher an einen zweiten Kanal gemeldet (Mail an eine private Adresse und Push), abbrechbar. (4) Ein **eigener FIDO2-Sicherheitsschlüssel** für Admin-Aufgaben zusätzlich zu Windows Hello (empfohlen). (5) Der Signierdienst signiert nur über feste Zwecke; ein Admin kann keine Siegel für vergangene Tage erzeugen. (6) Täglicher Bericht „Admin-Aktionen“ per Mail. |
 | **Mit Bollwerk** | E 1, A 3: Schaden begrenzt und immer nachweisbar |
 
 ### 2. Kunde

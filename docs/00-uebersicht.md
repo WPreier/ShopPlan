@@ -1,6 +1,8 @@
 # 00 Übersicht
 
-Fassung 1.0.4 · Stand 7. Dezember 2026 · in Prüfung durch Wolfgang Preier und weitere Prüfer · ersetzt 1.0.3
+Fassung 1.0.5 · Stand 7. Dezember 2026 · in Prüfung durch Wolfgang Preier und weitere Prüfer · ersetzt 1.0.4
+
+> **Korrekturfassung 1.0.5:** Eine unabhängige Prüfung von 1.0.4 ([Prüfbericht](../review/shopplan-review-1.0.4-unabhaengig.md)) wurde eingearbeitet. Neue verbindliche Kapitel: [39 Datenklassen und Löschung](39-datenklassen-loeschung.md), [40 Ausfallmodell und Journal-Vertrag](40-ausfallmodell-integritaet.md), [41 Architektur, Sicherheit, Prüfung](41-architektur-sicherheit-pruefung.md), [42 Geschäftsregeln](42-geschaeftsregeln-ablaeufe.md), [43 Erweiterungskatalog](43-erweiterungskatalog.md). Wo ältere Kapitel abweichen, gelten diese. Offene Entscheidungen: O-78 bis O-84.
 
 ## Worum es geht
 
@@ -25,14 +27,14 @@ Grundlage sind das [Review 0.0.1](../review/shopplan-review.md) und die Entschei
 
 | Thema | 0.4.1 | 0.5.0 | Grund |
 |---|---|---|---|
-| Eingang für APIs und MCP | über sedat | **eigene Dienste mit eigenem TLS-Eingang** (Klon der sedat-Bausteine je Dienst) | Vorgabe |
+| Eingang für APIs und MCP | über sedat | **sedat als einziger Eingang** (O-60); Dienste ohne öffentliche Ports, `sedat-kern` als versioniertes Crate (Korrektur 1.0.5) | Vorgabe |
 | Bridges | je Bridge ein Programm | **ein Programm `ppc-edge` mit Modulen**, `ppc-payhook` und `ppc-mcp` getrennt | Review E-02 |
 | Journal-Schreibweg | „eine Transaktion über ppc-ledger“ | **Postausgang (Outbox)** mit synchroner Quittung | Review E-01 |
 | Signaturschlüssel | Signierdienst oder Token | **eigener Signierdienst `ppc-signer`** auf eigener VM | Review E-05 |
 | Eigene PKI, mTLS | Root-CA, Zwischen-CA, Dienst- und Gerätezertifikate | **entfällt**: Let's-Encrypt-Zertifikate, Passkeys bei Personen, private Geheimnisse zwischen Diensten | Vorgabe |
 | VPN | WireGuard mit Rosenpass | **kein VPN**; jede Verbindung TLS 1.3 mit X25519MLKEM768 | Vorgabe |
 | Templates | „dieselben Templates wie CurdCMS“ | **Layout-Vertrag**, askama im Shop, Liquid als spätere gemeinsame Sprache | Review E-03; CurdCMS wird nicht eingebunden |
-| Admin | WPF „wie CurdCMS“ | **WPF, strikt getrennt über Admin-API und Admin-MCP**; jede Änderung mit Passkey bestätigt | Vorgabe |
+| Admin | WPF „wie CurdCMS“ | **WPF, strikt getrennt über Admin-API und Admin-MCP**; vier Admin-Stufen, kritische Aktionen mit Transaktionsbestätigung (Empfehlung 1.0.5, O-82) | Vorgabe |
 | Zustellseite | PWA mit Offline-Betrieb und Gerätezertifikat | **PWA nur online, ohne lokale Daten**; Anmeldung per Passkey; Übergabe per **QR-Code** und Unterschrift des Empfängers oder **Abstellen mit Foto** | Vorgabe |
 | seda | 0.3 mit Laden bei Bedarf | **seda unverändert (0.2.4)**, ohne Laden bei Bedarf und ohne Erweiterungen; zwei seda-Instanzen (Seiten unter `www.<shop>`, Medien unter `medien.<shop>`), alles im Arbeitsspeicher, Edge-VM rund 32 GB (siehe [03](03-webseiten-seda.md)) | Review E-13, Mengengerüst |
 | Zahlung | Stripe + Mollie | **Stripe**, **mPAY24**, **SEPA-Lastschrift direkt über EBICS**, **Direktüberweisung** mit EPC-QR und Rabatt; (Stand 1.0.2: zuerst nur Stripe für alle Online-Zahlarten, mPAY24 später); **Kundenguthaben**, normalerweise per Überweisung zurück, **nie Erstattung über mPAY24 oder Stripe**; Bestellgrenze 1.000 € je Kunde mit Freigabe darüber; kein Mollie | Vorgabe 6.12.2026 |
@@ -49,7 +51,7 @@ Grundlage sind das [Review 0.0.1](../review/shopplan-review.md) und die Entschei
 | Wareneingang | Seriennummer | **Eingangskontrolle** mit Datum, Uhrzeit, Kontrolleur, Anmerkung; Entscheidung bei Schaden | Vorgabe 6.12.2026 |
 | Zustellung | Zustellseite | **einfache Webseite im Browser** (1.0.2; zuvor native App): Zusteller-ID mit Passkey, Passwortsafe, Zeiterfassung mit GPS, Standort alle 5 Minuten bei geöffneter Seite, festes QR-Etikett am Paket | Vorgabe 7.12.2026 |
 | Kunden-App | nicht geplant | **Handy-Apps auf später verschoben** (1.0.2; Planung in [25](25-kunden-app.md) bleibt); Windows/Mac: installierbare Web-App (entschieden); Bestellen nur mit Konto | Vorgabe 7.12.2026 |
-| Kundenkonto | Bestellungen, Belege | **lebenslange Kundenakte**: Aktivitäten, Käufe, Belege, Tickets, Geräte mit Seriennummern | Vorgabe |
+| Kundenkonto | Bestellungen, Belege | **Kundenakte**: Aktivitäten, Käufe, Belege, Tickets, Geräte mit Seriennummern; lebenslang auf Wahl des Kunden ([39](39-datenklassen-loeschung.md)) | Vorgabe, Korrektur 1.0.5 |
 | Marketing | nicht geplant | **Newsletter und Alarme mit Double-Opt-in** | Vorgabe |
 | Lieferzeit | Angabe aus Feed | **Prognose** bei Produktauswahl und im Warenkorb | Vorgabe |
 | Kompatibilität | nicht geplant | **Kompatibilitätsprüfung** online, später per KI | Vorgabe |
@@ -62,7 +64,7 @@ Grundlage sind das [Review 0.0.1](../review/shopplan-review.md) und die Entschei
 | Offenheit, CRA | Hinweis im Sicherheitskapitel | **öffentliche Transparenz- und CRA-Seite** ohne Anmeldung, Inhalte gemeinfrei ([29](29-transparenz-cra.md)) | Vorgabe 6.12.2026 |
 | Unabhängigkeit von GitHub | – | **vollständiger lokaler Spiegel** auf dem PC von Wolfgang ([30](30-lokale-sicherung.md)) | Vorgabe 6.12.2026 |
 | Schnittstellentests | Testdoppel | **Simulator je Schnittstelle**, Rauchtest aller Funktionen nach jeder Änderung, Risikobewertung ([31](31-schnittstellentests-risiko.md)) | Vorgabe 6.12.2026 |
-| Sicherheit | Sicherheitsprüfung vor Start | **Selbstangriff** und Bewertung je Angreifer mit Bollwerken; Notbetrieb 1 h, Wiederanlauf 24 h, kein Datenverlust ([32](32-selbstangriff-sicherheit.md)) | Auftrag 6.12.2026 |
+| Sicherheit | Sicherheitsprüfung vor Start | **Selbstangriff** und Bewertung je Angreifer mit Bollwerken; Notbetrieb 1 h, Wiederanlauf 24 h, geprüftes Ausfallmodell ([40](40-ausfallmodell-integritaet.md)) ([32](32-selbstangriff-sicherheit.md)) | Auftrag 6.12.2026 |
 | Überwachung | Prometheus, Alarme | **aktive Proben** und **öffentliche Statusseite** Grün/Orange/Rot ([33](33-ueberwachung-statusseite.md)) | Auftrag 6.12.2026 |
 | Hosting | Miete, Leasing, Colocation | **keine Miete, kein Leasing** | Vorgabe 6.12.2026 |
 | Pakete | für alle | **nur für Firmen** | Vorgabe 6.12.2026 |
@@ -116,5 +118,10 @@ Grundlage sind das [Review 0.0.1](../review/shopplan-review.md) und die Entschei
 | [36 Release-Zyklus und Rückfall](36-release-zyklus-rueckfall.md) | Fehlerklassen, Monats-Release, Tests je Klasse, Rückfall auf die Vorversion, Rückfalltest |
 | [37 Servicedienste](37-servicedienste-ideen.md) | Digitaler Zwilling (B2B-Abo mit Quartalsbericht), Zero-Touch-Nachbestellung per QR, KI-Angebots-Konfigurator |
 | [38 Mehrere Läger](38-mehrere-laeger-aufwand.md) | Aufwand für Läger an mehreren Orten: Eingang bis Qualitätskontrolle |
+| [39 Datenklassen, Löschung, Aufbewahrung](39-datenklassen-loeschung.md) | drei Datenklassen, Fristen je Dokumentart, zehn Regeln, Löschregister (neu 1.0.5) |
+| [40 Ausfallmodell und Journal-Vertrag](40-ausfallmodell-integritaet.md) | Fehlerdomänen, RPO/RTO je Fall, Schreibstopp, manueller Wechsel, Idempotenz, Hash-Vertrag, Merkle, Prüfpaket, Rechnungsdatenmodell (neu 1.0.5) |
+| [41 Architektur, Sicherheit, Prüfung](41-architektur-sicherheit-pruefung.md) | modularer Monolith, sedat-Eingang, Redis, QR-Referenzen, PQC je Schnittstelle, Admin-Stufen, Restrisiken, Release-Prüfung, Teststufen, Statusfarben, KI, Rechtsprüfungen (neu 1.0.5) |
+| [42 Geschäftsregeln und Abläufe](42-geschaeftsregeln-ablaeufe.md) | Erstattung, Wirtschaftlichkeit, Preise und Rabatte, Beschaffung, Auftragsakte, Aufgabenliste, Mail-Status, Korrekturliste (neu 1.0.5) |
+| [43 Erweiterungskatalog](43-erweiterungskatalog.md) | Ideen nach dem Start: Produktausweis, Rückruf, Investitionsplanung, Zustelltage, Kundenlager, Konfigurationspass, Geschäftssimulator (neu 1.0.5) |
 | [Recht](../recht/README.md) | Rechtsregister |
 | [BMD](../bmd/buerf-spezifikation.md) | BuErf-Spezifikation und [Brücke](../bmd/bruecke/README.md) |

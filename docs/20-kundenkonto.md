@@ -38,7 +38,7 @@ Passkey bevorzugt, alternativ Passwort mit TOTP ([04](04-dienste-api-mcp.md)). J
 
 ## Kundenakte
 
-Jedes Konto kann **lebenslang, mindestens 7 Jahre rückwirkend**, alles nachvollziehen:
+Jedes Konto kann alles nachvollziehen, solange es besteht; Belege bis zum Ende ihrer gesetzlichen Frist. **Lebenslang** nur, wenn der Kunde die „Lebenslange Kundenakte“ wählt (Korrektur 1.0.5, [39](39-datenklassen-loeschung.md)):
 
 | Bereich | Inhalt |
 |---|---|
@@ -57,6 +57,8 @@ Jedes Konto kann **lebenslang, mindestens 7 Jahre rückwirkend**, alles nachvoll
 Die Geräteakte entsteht aus dem Journal (Einheit, Seriennummer, Verkauf, Übergabe, Rückgabe) und ist eine neu aufbaubare Sicht.
 
 ## Aufbewahrung
+
+> **Korrektur 1.0.5:** Verbindlich sind die Datenklassen und Regeln in [39](39-datenklassen-loeschung.md) (Vorschlag O-78). Abweichend vom Text unten wird die Zuordnung `customer_ref` → Kunde beim Löschantrag **gesperrt** statt gelöscht, Fristen gelten je Dokumentart (OSS 10 Jahre), und ein Löschregister verhindert das Wiederaufleben durch Sicherungen.
 
 - Solange das Konto besteht, bleibt die Akte vollständig.
 - Belege werden mindestens 7 Jahre aufbewahrt (§ 132 BAO), auch wenn das Konto früher geschlossen wird.

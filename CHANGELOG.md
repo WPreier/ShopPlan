@@ -2,6 +2,20 @@
 
 Ab Fassung 1.0.1 gilt: Jede Änderung, gleich von wem sie kommt (Wolfgang Preier oder weitere Prüfer), wird hier mit Wer, Was und Wann dokumentiert und bekommt die nächste Versionsnummer (Patch + 1).
 
+## 1.0.5 – 2026-12-07
+
+- Wer: Claude (Opus 5.5), beauftragt von Wolfgang Preier (7.12.2026, 23:16 Uhr). Quelle: unabhängige Prüfung der Fassung 1.0.4 durch ChatGPT, übergeben von Wolfgang Preier. Freigabe zum Zusammenführen in `main` durch Wolfgang Preier („merge den gleich in main“).
+- **Korrekturfassung:** alle Befunde geprüft und übernommen; Bewertung je Befund im neuen Prüfbericht [`review/shopplan-review-1.0.4-unabhaengig.md`](review/shopplan-review-1.0.4-unabhaengig.md) (RV-001 bis RV-068). Wo ein Befund eine frühere Entscheidung ändert, steht er als **Empfehlung** mit offener Entscheidung O-78 bis O-84.
+- **Neues Kapitel [39](docs/39-datenklassen-loeschung.md) Datenklassen, Löschung, Aufbewahrung:** drei Klassen (Pflichtaufzeichnungen, Konto und Beziehung, kurzlebige Vorgangsdaten), Fristen je Dokumentart (OSS 10 Jahre), zehn widerspruchsfreie Regeln, Sperre statt Löschung der Zuordnung, lebenslange Akte als Wahl des Kunden, Löschregister gegen Wiederaufleben aus Sicherungen (Vorschlag O-78).
+- **Neues Kapitel [40](docs/40-ausfallmodell-integritaet.md) Ausfallmodell, Idempotenz, Journal-Vertrag:** „PostgreSQL fällt nicht aus“ und „kein Datenverlust“ ersetzt durch Fehlerdomänen und RPO/RTO je Fall; synchroner Bereitschaftsknoten, Schreibstopp, manueller Wechsel mit Abschottung und Generationsnummer; dauerhafte Idempotenz in PostgreSQL; Muster „unklar → abgleichen“; Journal über geschützte Datenbankfunktion (Empfehlung O-79); byte-genauer Hash-Vertrag, Merkle-Baum, Prüfpaket mit lokalem Prüfprogramm, ein Rechnungsdatenmodell.
+- **Neues Kapitel [41](docs/41-architektur-sicherheit-pruefung.md):** modularer Monolith, sedat einziger Eingang, `sedat-kern` als versioniertes Crate, Start ohne Redis (Empfehlung O-80), zwei QR-Referenzarten und Übergabecode, PQC-Tabelle je Schnittstelle, vier Admin-Stufen (Empfehlung O-82), ehrliche Restrisiken, zwölf zusätzliche Sicherheitsmaßnahmen, Betreiberrisiko, unveränderbare Sicherungen, Release-Prüfung nach Bereich, drei Teststufen, Statusfarben Grau und Blau, KI optional mit strukturierter Prüfung, Rechtsnachprüfungen.
+- **Neues Kapitel [42](docs/42-geschaeftsregeln-ablaeufe.md):** Erstattung über Plugins (O-49 erledigt), Deckungsbeitrag kostenloser Zustellung, Aufschlag ≠ Marge, Referenzpreis für ±5 %, Rabattarten und -reihenfolge, eine Beschaffungsregel, Distributor ≠ Lager, Bestellung/Vertrag/Lieferung/Rechnung/Zahlung getrennt, kumulierte Bestellgrenze, Auftragsakte, Aufgabenliste, Mail-Status, GET/POST, Zahlungsrücksprung, Progressive Enhancement, CSV als Entwurf (O-84), „Anlagenverzeichnis“ statt „Digitaler Zwilling“, Liste aller kleinen Korrekturen.
+- **Neues Kapitel [43](docs/43-erweiterungskatalog.md) Erweiterungskatalog** X-01 bis X-08.
+- **Zeitplan (17):** Stufen 0–5 nach Abnahmekriterien, Planwert = Modulwochen × 2 (rund 44 Wochen); Rechtsnachprüfungen V-25 bis V-38.
+- **Angepasst:** 00, 01, 02, 03, 04, 05, 06, 07, 08, 09, 10, 11, 12, 13, 14, 16, 18 (O-49, O-58, O-78 bis O-84), 19, 20, 22, 26, 27, 30, 31, 32, 33, 34, 35, 36, 37, 38, README. Alte Aussagen sind durchgestrichen oder mit „Korrektur 1.0.5“ markiert, damit die Geschichte sichtbar bleibt.
+- **Tests:** DSG-01 bis DSG-08, AUS-01 bis AUS-07, HASH-01 bis HASH-03, ZAH-20 bis ZAH-24, PRE-01, PRE-02, ETI-05 bis ETI-07, ADM-20, SIC-01/02/06/09/11, MON-10, KI-13 bis KI-15.
+- **Gesamtdokument:** `gesamt/erzeugen.sh` schreibt relative Links auf den Ort `gesamt/` um, prüft alle Links und den Versionsgleichstand (README, Kapitel 00, CHANGELOG) und kennzeichnet das alte Review 0.4.1 als **historisch**. Das alte Review selbst ist unverändert (Version 0.0.4).
+
 ## 1.0.4 – 2026-12-07
 
 - Wer: Claude (Opus 5.5), beauftragt von Wolfgang Preier (7.12.2026, 22:54 Uhr).

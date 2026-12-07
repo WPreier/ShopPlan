@@ -55,6 +55,8 @@ Das Letzte ist auch für die Produkthaftung wichtig: Der Händler haftet, wenn e
 
 ## Schreibweg: Postausgang (Outbox)
 
+> **Korrektur 1.0.5:** Empfohlen wird stattdessen eine geschützte PostgreSQL-Funktion `journal.buchen()` in derselben Transaktion (O-79). Bleibt die Outbox, gelten die zusätzlichen Zustandsregeln aus [40](40-ausfallmodell-integritaet.md). Der genaue Hash-Vertrag und der Merkle-Baum stehen ebenfalls dort.
+
 Nur ppc-ledger schreibt ins Journal. Damit Auftrag, Belegnummer und Journal-Ereignis trotzdem zusammenpassen, gilt:
 
 1. ppc-core schreibt in **seiner** Transaktion den Geschäftsvorgang und einen **Ereignisantrag** in `postausgang.antrag` (UUID, Typ, kanonischer Inhalt, Belegnummer, Zeitpunkt).
@@ -217,7 +219,7 @@ Wer volle Rechte über Server und Datenbank hat, kann technisch Daten verändern
 
 Das Journal enthält nur ein Pseudonym (`customer_ref`). Personendaten und die Zuordnung `customer_ref` → Kunde liegen im Schema `kunde`. Solange ein Kundenkonto besteht, bleibt die Kundenakte vollständig sichtbar ([20](20-kundenkonto.md)).
 
-**Löschung auf Wunsch (Vorgabe 6.12.2026):** Verlangt der Kunde die Löschung, wird das Konto mit allen verbundenen Daten **sofort** gelöscht, auch vor Ablauf der Fristen. Dabei wird die Zuordnung zu `customer_ref` gelöscht. Die Journaldaten bleiben lesbar und prüfbar, sind aber keiner Person mehr zuordenbar. Ausnahme sind nur die Belege, die PPC gesetzlich aufbewahren muss (siehe [22](22-datenschutz.md)).
+**Löschung auf Wunsch (Korrektur 1.0.5, Vorschlag O-78):** Es gelten die Regeln aus [39](39-datenklassen-loeschung.md). Kurz: Konto und Beziehungsdaten werden sofort gelöscht; Journal und Belege sind Pflichtaufzeichnungen und werden **gesperrt**; die Zuordnung `customer_ref` → Kunde bleibt gesperrt bis zum Ende der längsten Frist. Das Journal gilt als personenbezogen, solange irgendwo eine Zuordnung besteht; es enthält keine Klartext-Personendaten.
 
 Folgende Werte sind Sichten, die jederzeit neu aufbaubar sind:
 - Bestände, offene Posten, Kundenguthaben

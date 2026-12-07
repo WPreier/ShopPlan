@@ -1,5 +1,7 @@
 # 14 Sicherheit und post-quanten-sichere Kryptografie
 
+> **Korrektur 1.0.5:** Welche Verfahren je Schnittstelle wirklich für Schlüsselaustausch, Authentifizierung, Daten und Signatur gelten, steht in [41](41-architektur-sicherheit-pruefung.md), Abschnitt 3. X25519MLKEM768 schützt den Schlüsselaustausch; die Authentifizierung über Let's-Encrypt-Zertifikate und Passkeys bleibt klassisch. Ein PQC-Zertifikat von Let's Encrypt ist keine Abhängigkeit. Admin-Bestätigungen nach den vier Stufen aus Kapitel 41.
+
 ![Verbindungen und Kryptografie](../diagramme/04_netz_krypto.png)
 
 ## Grundsatz: keine eigene PKI

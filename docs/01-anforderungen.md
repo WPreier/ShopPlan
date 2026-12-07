@@ -90,7 +90,7 @@ Begründungen:
 |---|---|
 | F-01 | Jedes Produkt hat mehrere Bezugsquellen mit Einkaufspreis, Lagerstand, Lieferzeit und Konditionen. |
 | F-02 | Preise und Lagerstände werden je Produkt bis zu stündlich automatisch aktualisiert. |
-| F-03 | Aus den Bezugsquellen entsteht ein Gestehungspreis, daraus mit Aufschlag der Verkaufspreis. |
+| F-03 | Aus den Bezugsquellen entsteht ein Gestehungspreis, daraus mit Aufschlag der Verkaufspreis (Aufschlag ist nicht Marge, [42](42-geschaeftsregeln-ablaeufe.md)). |
 | F-04 | Rabatte und Aufschläge je Produkt, Artikelgruppe und Kunde; je Zahlart nur Rabatte, ebenfalls je Produkt, Artikelgruppe und Kunde. |
 | F-05 | Jede Transaktion eines Produkts wird mit Charge (oder Eingangsdatum + Lieferant), allen Kosten, Erlös, Spesen und Rabatten chronologisch und unveränderlich gespeichert. |
 | F-06 | Die Anwendung kann Journalwerte weder ändern noch löschen. |
@@ -98,8 +98,8 @@ Begründungen:
 | F-08 | Jede Zustellung, Abholung und Rücknahme wird elektronisch bestätigt: Unterschrift des Empfängers über QR-Code oder am Gerät des Zustellers, oder Abstellen mit Foto und Bestätigung des Zustellers. |
 | F-09 | Rückgaben werden kostenlos abgeholt; übersteigen die Abholkosten den Einkaufswert, wird ohne Abholung gutgeschrieben und entsorgt. |
 | F-10 | Gutschrift ohne Angabe von Gründen zum Verkaufspreis, bei Defekt Verkaufspreis + 10 %. |
-| F-11 | Gutschriften gehen ins Kundenguthaben und werden normalerweise aufs Bankkonto zurücküberwiesen; keine Erstattung über mPAY24 oder Stripe. |
-| F-11a | Bestellgrenze je Kunde (Standard 1.000 € je Warenkorb); darüber Freigabe durch PPC. |
+| F-11 | Erstattungen bevorzugt per Überweisung aufs Bankkonto, wenn zulässig und vereinbart; sonst über den ursprünglichen Zahlungsanbieter. Jedes Zahlungs-Plugin kann erstatten. Kundenguthaben ist ein Angebot, nie Voraussetzung für gesetzliche Rückzahlungen ([42](42-geschaeftsregeln-ablaeufe.md)). |
+| F-11a | Bestellgrenze je Kunde (Standard 1.000 €), **kumuliert** über offene Bestellungen, offene Forderungen und neuen Warenkorb; darüber Freigabe durch PPC. |
 | F-11b | Wareneingangskontrolle mit Datum, Uhrzeit, Kontrolleur und Anmerkung; Entscheidung bei Schaden. |
 | F-11c | Löschung des Kundenkontos mit allen Daten jederzeit auf Wunsch. |
 | F-12 | Monatliche Übergabe aller Bewegungen mit allen PDFs an die Steuerberatung als BuErf-Paket. |
@@ -125,7 +125,7 @@ Begründungen:
 | F-32 | Lieferzeitprognose bei Produktauswahl und im Warenkorb, nicht in Übersichten. |
 | F-33 | Preisvergleich-Feeds ausgeben; Marktpreise von Lieferanten, Portalen und Mitbewerbern erfassen und in der Admin-App zeigen. |
 | F-34 | Newsletter, Preis- und Verfügbarkeitsalarme mit Double-Opt-in, im Konto jederzeit ohne Rückfrage sperr- und löschbar. |
-| F-35 | Kundenakte: alle Aktivitäten, Käufe, Belege, Tickets, Verträge und Geräte mit Seriennummern lebenslang, mindestens 7 Jahre rückwirkend. |
+| F-35 | Kundenakte: alle Aktivitäten, Käufe, Belege, Tickets, Verträge und Geräte mit Seriennummern, solange das Konto besteht und Belege bis zum Ende ihrer gesetzlichen Frist; **lebenslang nur auf Wahl des Kunden** ([39](39-datenklassen-loeschung.md)). |
 | F-36 | Öffentliche Siegel des Journals. |
 | F-37 | Statistik ausschließlich aus Server-Logs, keine Cookies außer technisch nötigen. |
 | F-38 | Datenlöschung und Entsorgung als Leistung: Geräte kostenlos, PCs nach Aufwand, mit Löschnachweis. |
@@ -135,11 +135,11 @@ Begründungen:
 
 | Bereich | Anforderung |
 |---|---|
-| Ordnungsmäßigkeit | §§ 131, 132 BAO: vollständig, richtig, zeitfolgerichtig, unveränderbar, 7 Jahre aufbewahrt |
+| Ordnungsmäßigkeit | §§ 131, 132 BAO: vollständig, richtig, zeitfolgerichtig, unveränderbar, aufbewahrt je Dokumentart (7 Jahre, OSS 10 Jahre, [39](39-datenklassen-loeschung.md)) |
 | Prüfbarkeit | unabhängiges, öffentliches Prüfprogramm |
 | Datenschutz | Personendaten getrennt vom Journal, Löschkonzept ([22](22-datenschutz.md)), nur notwendige Cookies |
 | Speicher | seda überschreitet nie sein Budget; Validierung lehnt zu große Inhalte ab |
-| Verfügbarkeit | Ausfall von Import, Crawler, Preisdienst, KI oder Redis stoppt den Verkauf nicht |
+| Verfügbarkeit | Ausfall von Import, Crawler, Preisdienst oder KI stoppt den Verkauf nicht; Datenbank siehe Ausfallmodell [40](40-ausfallmodell-integritaet.md) |
 | Unabhängigkeit | jede Fremdkomponente austauschbar; Zahlungsanbieter über Adapter |
 | Testbarkeit | Testuhr, Testdoppel für alle Partner, keine Testfunktionen in Produktions-Builds |
 | Wartbarkeit | eine Person kann jede Komponente bauen, testen, ausliefern |

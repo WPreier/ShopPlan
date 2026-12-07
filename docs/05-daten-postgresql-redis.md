@@ -47,6 +47,10 @@ Rollen:
 
 ## Redis
 
+> **Korrektur 1.0.5:** Redis trägt **keine** Integritätsgarantie mehr. Idempotenz steht dauerhaft als UNIQUE-Bedingung in PostgreSQL ([40](40-ausfallmodell-integritaet.md)); der Schlüssel `idem:` entfällt. Empfehlung (O-80): **zum Start ganz ohne Redis**; Sitzungen, Warenkörbe, kurzlebige Tokens, ALTCHA und Sperren liegen in PostgreSQL ([41](41-architektur-sicherheit-pruefung.md)). Die Tabelle unten gilt nur, falls Redis doch eingesetzt wird.
+
+**Erweiterungen (1.0.5):** `pg_trgm` (Volltext, Kap. 34) und `vector` (pgvector, RAG) werden in der ersten Migration im Schema `suche` angelegt; Eigentümer ist die Rolle `ppc_migration`, ppc-core und ppc-ki haben nur Leserechte auf `suche`, ppc-ki zusätzlich Schreibrecht auf die Tabelle der Einbettungen.
+
 Redis ist nur Cache und Zähler, nie Quelle der Wahrheit. Valkey ist ein gleichwertiger Ersatz.
 
 | Schlüssel | Inhalt | Lebensdauer |

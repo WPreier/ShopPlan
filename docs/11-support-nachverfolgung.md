@@ -55,7 +55,7 @@ Alle Mails gehen über M-Con. **Texte und Anhänge erzeugt ppc-core** (askama f�
 | Newsletter | Versand | – (Abmeldelink) |
 | Verlängerung, Preisanpassung, Kündigungsbestätigung | Vertrag | Bestätigung (PDF/A) |
 
-Der Hash jeder rechtlich relevanten Mail kommt als MAIL_ZUGESTELLT ins Journal (aus `content_sha256` der M-Con-Antwort und dem Webhook `sent`). SPF, DKIM und DMARC sind gesetzt.
+Der Hash jeder rechtlich relevanten Mail kommt als **MAIL_ANGENOMMEN** ins Journal (aus `content_sha256` der M-Con-Antwort und dem Webhook `sent`); `sent` heißt nur „vom eigenen Server angenommen“. Meldet der Empfängerserver die Annahme, folgt MAIL_ZUGESTELLT (Korrektur 1.0.5, [42](42-geschaeftsregeln-ablaeufe.md), Abschnitt 8). SPF, DKIM und DMARC sind gesetzt.
 
 ## Auftrags- und Sendungsverfolgung
 

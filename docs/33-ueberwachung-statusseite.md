@@ -1,5 +1,7 @@
 # 33 Funktionsüberwachung mit aktiven Proben und öffentliche Statusseite
 
+> **Korrektur 1.0.5:** Statusfarben zusätzlich **Grau** (unbekannt, Prüfung fehlt oder veraltet) und **Blau** (geplante Wartung). Fehlende Aktivität ist kein Fehler; `ppc-probe` erzeugt eigene Testvorgänge. Jede Probe hat Zeitlimit und Überschneidungsschutz ([41](41-architektur-sicherheit-pruefung.md), Abschnitt 9).
+
 **Auftrag (6.12.2026):** Ein Plan für die permanente Funktionsüberwachung mit **aktiven Proben** und Darstellung der Gesamtfunktion aller Systeme mit **Grün / Orange / Rot** auf einem Dashboard, das **jeder** einsehen kann.
 
 ## Aufbau
