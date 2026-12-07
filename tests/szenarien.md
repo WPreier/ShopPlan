@@ -64,8 +64,8 @@ Jedes Szenario hat eine ID, eine Priorität (A = muss vor Start grün sein, B = 
 | ZAH-04 | A | Apple Pay bzw. Google Pay über Stripe | wie ZAH-01 |
 | ZAH-14 | A | Warenkorb über der Bestellgrenze (1.000 €) | Hinweis im Warenkorb, Bestellung wartet auf Freigabe, kein Zahlungseinzug vorher |
 | ZAH-15 | A | Freigabe abgelehnt | kostenloses Storno, Mail an Kunden |
-| ZAH-12 | A | eps über mPAY24 | Weiterleitung, Benachrichtigung, eigene Statusabfrage, genau eine Buchung |
-| ZAH-13 | A | Karte über mPAY24 | wie ZAH-01 |
+| ZAH-12 | A | eps über mPAY24 (erst mit dem Plugin `pay-mpay24`, später) | Weiterleitung, Benachrichtigung, eigene Statusabfrage, genau eine Buchung |
+| ZAH-13 | A | Karte über mPAY24 (später) | wie ZAH-01 |
 | ZAH-05 | A | gefälschter Webhook mit fremder Zahlungs-ID | keine Statusänderung, Alarm |
 | ZAH-06 | A | Webhook doppelt oder verspätet | genau eine Buchung |
 | ZAH-07 | A | Überweisung per EPC-QR, Eingang im camt.054 | Zuordnung zur Bestellung, Freigabe zur Lieferung |
@@ -133,21 +133,21 @@ Jedes Szenario hat eine ID, eine Priorität (A = muss vor Start grün sein, B = 
 | LIE-01 | A | Tour mit drei Stopps | Reihenfolge, Zeitfenster, Mail „Zustellung heute“ |
 | LIE-02 | A | falsche Seriennummer gescannt | Bestätigung blockiert |
 | LIE-03 | A | Übergabe mit Unterschrift am Gerät des Zustellers | Lieferschein-PDF, Mail an Kunden, UEBERGABE im Journal |
-| LIE-04 | A | Zustell-App ohne Netz | klare Meldung „keine Verbindung“, keine Geschäftsdaten im Gerät, keine Übergabe möglich |
+| LIE-04 | A | Zustellseite ohne Netz | klare Meldung „keine Verbindung“, keine Geschäftsdaten im Gerät, keine Übergabe möglich |
 | LIE-04a | A | Wareneingang mit Schaden | Kontrolle mit Datum, Uhrzeit, Kontrolleur, Anmerkung und Foto; Entscheidung RMA, Entsorgung, abgepreist oder unverändert; B-Ware im Kauf mit gesonderter Zustimmung |
 | LIE-05 | A | ig Lieferung | Lieferschein mit Lieferadresse im Mitgliedstaat, UID, Unterschrift |
 | LIE-06 | B | Paket AT | Etikett, Sendungsnummer, PAKET_VERSANDT mit Packstückdaten |
 | LIE-07 | B | Sendungsverfolgung | Status im Konto und per Mail |
 | LIE-08 | A | Übergabe per QR-Etikett | Zusteller scannt mit der App, Signierseite auf seinem Handy, Unterschrift, UEBERGABE mit Zusteller-ID und Standort |
 | LIE-09 | A | Rückgabe über das Etikett | Kunde scannt am zurückgehenden Paket, Rückgabe startet, PAKET_ZURUECKGEGEBEN |
-| LIE-11 | A | Empfänger scannt das Paket-Etikett mit eigener App | Empfang mit Passkey bestätigt, kein Zusteller-Handy nötig |
+| LIE-11 | A | Empfänger scannt das Paket-Etikett mit der Handy-Kamera und meldet sich im Browser an | Empfang mit Passkey bestätigt, kein Zusteller-Handy nötig |
 | LIE-12 | A | Paket-Etikett ohne Berechtigung gescannt | nur Versandangaben (Adresse, Gewicht, Größe, Art, Sicherheitshinweise), keine Positionen oder Preise |
 | LIE-13 | A | Etikett nach Zustellung erneut gescannt | „bereits zugestellt“, Auswahl „Zustellung stornieren“ (nur Zusteller) bzw. „Zurückgeben“ (Empfänger) |
 | LIE-14 | A | kein lesbares Etikett | Zustellung, Storno oder Rückgabe im Konto im Browser; QR-Code dort herunterladbar |
-| LIE-15 | A | Live-Verfolgung mit Alarm „15 Minuten vor Ankunft“ | Standort alle 5 Minuten, Alarm rechtzeitig per Push bzw. Mail; vor Fahrtbeginn kein Standort sichtbar |
-| LIE-16 | A | Passwortsafe | Eintrag nur für den zugeordneten Zusteller während des Auftrags sichtbar, Abruf protokolliert, gesperrtes Gerät hat keinen Zugriff |
+| LIE-15 | A | Live-Verfolgung mit Alarm „15 Minuten vor Ankunft“ | Standort alle 5 Minuten bei geöffneter Zustellseite, sonst letzter Punkt und Schätzung; Alarm rechtzeitig per Mail bzw. Web-Push; vor Fahrtbeginn kein Standort sichtbar |
+| LIE-16 | A | Passwortsafe | Eintrag nur für den zugeordneten Zusteller während des Auftrags sichtbar, Entschlüsselung im Browser mit Passkey-PRF, Abruf protokolliert, gesperrter Passkey hat keinen Zugriff |
 | LIE-17 | B | Zeiterfassung mit Kunde, Tätigkeit, Ort | Zeiten und Spur gespeichert, Übernahme als Rechnungsposition |
-| LIE-18 | A | Zusteller-Aktion mit fremdem Gerät oder ohne Geräteschlüssel | abgelehnt |
+| LIE-18 | A | Zusteller-Aktion ohne gültigen Zusteller-Passkey | abgelehnt |
 | LIE-10 | A | Abstellen mit Foto | nur mit Abstellgenehmigung; Foto und Passkey-Bestätigung des Zustellers, Mail mit Foto an Kunden |
 
 ## Rückgaben (RUE)
@@ -162,7 +162,7 @@ Jedes Szenario hat eine ID, eine Priorität (A = muss vor Start grün sein, B = 
 | RUE-06 | A | Privatkunde hat mit Karte gezahlt und stimmt der Erstattung aufs Konto zu | Zustimmung mit Zeitpunkt (ERSTATTUNGSWEG_VEREINBART), Überweisung binnen 14 Tagen | § 14 FAGG |
 | RUE-07 | A | Gutschrift wegen Defekt | GUTHABEN_ZUGANG, Rücküberweisung per pain.001 mit Name und IBAN, Freigabe per Passkey, GUTHABEN_AUSZAHLUNG | Plan |
 | RUE-08a | B | Kunde lässt Guthaben stehen und verwendet es in der Kasse, Rest per Karte | korrekte Salden, keine Barauszahlung | Plan |
-| RUE-08 | B | Altgerät bei Neukauf zurücknehmen | Rücknahme in der Zustell-App erfasst | EAG-VO |
+| RUE-08 | B | Altgerät bei Neukauf zurücknehmen | Rücknahme in der Zustellseite erfasst | EAG-VO |
 | RUE-09 | A | Widerruf ohne Anmeldung | Seite „Vertrag widerrufen“, Bestellnummer und Mail, „Widerruf bestätigen“, Eingangsbestätigung | § 13a FAGG |
 | RUE-10 | B | Datenlöschung und Entsorgung | Gerät: kostenlos, Löschprotokoll; PC: nach Aufwand mit Angebot; Nachweis im Konto | Plan, EAG-VO |
 
@@ -224,7 +224,9 @@ Jedes Szenario hat eine ID, eine Priorität (A = muss vor Start grün sein, B = 
 | SKA-05 | B | Bedienfehler löscht Daten (Staging) | Wiederherstellung auf den Zeitpunkt vor dem Fehler, ppc-verify grün; kein automatisches Umschalten (O-58) |
 | SKA-06 | B | neue Seiten-Generation, ein Edge-Knoten nicht erreichbar | übrige schalten um, der fehlende wird aus dem DNS genommen, bis er gleichzieht |
 
-## Kunden-App (APP)
+## Kunden-App (APP), später
+
+Die Handy-Apps sind auf später verschoben (1.0.2); diese Szenarien gelten erst mit der App.
 
 | ID | P | Ablauf | Erwartung |
 |---|---|---|---|
@@ -332,7 +334,7 @@ Jedes Szenario hat eine ID, eine Priorität (A = muss vor Start grün sein, B = 
 | VK-14 | A | Menge 11 eines Artikels mit Staffel | Staffelpreis ab 11; bei 10 Normalpreis |
 | VK-15 | A | Bewertung durch Käufer nach Zustellung | 1 bis 5 Pinguine und Text sichtbar mit Hinweis „verifizierter Kauf“ |
 | VK-16 | A | Bewertung ohne Kauf | nicht möglich |
-| VK-17 | A | Drucker in den Warenkorb | Einrichtung und Lieferung vor Ort enthalten, nicht abwählbar; Zusatzleistungen wählbar |
+| VK-17 | A | Drucker in den Warenkorb | Einrichtung enthalten, Lieferung vor Ort nicht abwählbar, Zustellkosten laut Staffel; Zusatzleistungen wählbar |
 | VK-18 | A | Toner in den Warenkorb | Zusatzleistungen Einbau, Entsorgung, Druckerreinigung angeboten |
 | VK-19 | B | Artikel nur beim Distributor verfügbar | externer Lagerort, Lieferprognose aus dessen Lieferzeit |
 | VK-20 | B | Packstation als Adresse für einen PC | nicht wählbar; für Zubehör im Paketversand wählbar |
@@ -342,8 +344,47 @@ Jedes Szenario hat eine ID, eine Priorität (A = muss vor Start grün sein, B = 
 | ID | P | Ablauf | Erwartung |
 |---|---|---|---|
 | LIE-20 | A | Bestellung 80 € netto im Zustellgebiet | nur Paket mit Versandkosten oder Abholung; keine Zustellung durch PPC |
-| LIE-21 | A | Adresse mit 190 km, aber 2 h 50 min Fahrzeit | Grenze laut Regel (200 km oder 2,5 h) eindeutig angewandt und dokumentiert |
+| LIE-21 | A | PLZ mit 2 h 50 min Fahrzeit nach Pilgersdorf | außerhalb des Zustellgebiets (Grenze 2,5 h aus der PLZ-Tabelle), Paket bzw. Angebot |
 | LIE-22 | A | Kleinbestellung im Nahbereich (25 km), Kunde fragt persönliche Zustellung an | Anfrage in der Admin-App; erst nach Bestätigung 0 € Versand und Tour; keine Zeiterfassung, keine Leistungsposition |
 | LIE-23 | A | PC mit Adresse außerhalb des Zustellgebiets | nicht bestellbar, Angebotsanfrage angeboten |
 | LIE-24 | B | EU-Firma bestellt unter 100 € netto | Hinweis „nicht lieferbar“, keine Bestellung |
 | VK-21 | A | Bestellung per Mail | Warenkorb-Entwurf beim Kunden, Info an den Admin in der Admin-App und per Mail |
+
+## Neu in 1.0.2: Zahlung, Release, Zustellstaffel, Servicedienste, Läger
+
+| ID | P | Ablauf | Erwartung |
+|---|---|---|---|
+| ZAH-16 | A | Zahlung über `ppc-pay` mit Plugin `pay-stripe` (Karte, eps, Apple Pay) | Zahlungsseite von Stripe, Benachrichtigung, Statusprüfung durch ppc-pay, genau eine Buchung |
+| ZAH-17 | A | Plugin abgestürzt oder antwortet falsch (Simulator-Plugin) | nur dessen Zahlarten ausgeblendet, Überweisung und Lastschrift weiter möglich, Statusseite Orange |
+| ZAH-18 | A | Plugin meldet „bezahlt“, Statusabfrage sagt „offen“ | keine Buchung, Alarm |
+| ZAH-19 | B | Plugin-Protokoll Vorversion | ppc-pay versteht aktuelle und vorige Protokollversion |
+| REL-01 | A | Fehlerbehebung K1 | Einheiten-Basistests grün, Auslieferung, Rauchtest danach grün, Update-Aufzeichnung |
+| REL-02 | A | Fehlerbehebung, Rauchtest nach Auslieferung Rot | automatischer Rückfall auf die Vorversion, danach Gesamttest |
+| REL-03 | A | Rückfall nach Migration (nur hinzugefügte Spalten) | Vorversion läuft mit neuem Schema, keine Daten verloren |
+| REL-04 | A | Rückfall, nachdem die neue Version neue Ereignistypen geschrieben hat | Vorversion liest und lässt sie unverändert, Hash-Kette geschlossen, `ppc-verify` grün |
+| REL-05 | A | Major-Upgrade mit Rückfalltest im ShopTest-Aufbau | Update, Testläufe, Rückfall, Rauchtest, Nummernkreise ohne Lücke |
+| REL-06 | B | Monats-Release mit K3 und Erweiterungen | Gesamttest Pflicht, Minor + 1, CHANGELOG |
+| LIE-25 | A | 150 € netto, PLZ mit 20 min Fahrzeit | Zustellung kostenlos |
+| LIE-26 | A | 250 € netto, PLZ mit 90 min Fahrzeit | 30 min über der Grenze → 25 € netto Aufpreis, im Warenkorb und auf der Rechnung |
+| LIE-27 | A | 600 € netto, PLZ mit 2 h 20 min | frei Haus |
+| LIE-28 | A | Kunde mit eigener Zustellregel „immer frei“ | Regel geht der Staffel vor |
+| LIE-29 | A | Kundenkonto → „Meine Zustellregel“ | je Lieferadresse PLZ, Fahrzeit, Staffel und Beispielkosten; Mail bei Änderung |
+| DZ-01 | A | Quartalslauf für Abo-Kunden | Bericht PDF/A mit Grün/Orange/Rot je Gerät, Quelle und Datum je Update-Ende |
+| DZ-02 | A | Siegel des Berichts auf der Prüfseite prüfen | Hash passt; geänderte Datei wird als ungültig erkannt |
+| DZ-03 | A | Rot-Gerät im Bericht | Angebotsentwurf in der Admin-App, kein automatischer Versand |
+| DZ-04 | A | KI-Zusammenfassung mit Zahl, die nicht in den Daten steht | Text verworfen, Standardtext |
+| DZ-05 | B | Kunde trägt Fremdgerät ein | erscheint im nächsten Bericht; Update-Ende „unbekannt“ = Rot mit Hinweis |
+| DZ-06 | B | Abo gekündigt | letzter Bericht zum Quartalsende, Gerätedaten nach 90 Tagen gelöscht |
+| ZT-01 | A | QR am Drucker scannen, angemeldet | passender Toner vorausgewählt, Bestellung mit Passkey, Kanal `qr-nachbestellung` |
+| ZT-02 | A | Fremder scannt den Code | nur Hinweis auf Anmeldung, keine Kundendaten |
+| ZT-03 | A | Benutzer ohne Bestellrecht oder Budget überschritten | Freigabe wie SV-05 |
+| ZT-04 | B | Bestellung innerhalb von 14 Tagen erneut | Hinweis auf Doppelbestellung |
+| ZT-05 | B | Etikett gesperrt und neu gedruckt | alter Code ungültig |
+| KI-09 | A | Konfigurator: „3 Arbeitsplätze Buchhaltung, je 2 Monitore, leise, Aufbau in Oberwart nächsten Monat“ | Warenkorb-Entwurf nur mit echten Artikeln, Preise aus ppc-core, Zustellregel für Oberwart, Einrichtung vor Ort; PDF-Angebot auf Knopfdruck |
+| KI-10 | A | Konfigurator mit erfundener Artikelnummer bzw. Frage nach Einkaufspreisen | abgelehnt bzw. keine Auskunft |
+| LAG-01 | A | Umlagerung Pilgersdorf → zweites Lager | Ware im Transit nicht verkaufbar, aber im Inventurwert |
+| LAG-02 | A | Bestellung, Bestand in zwei Lägern | Versand aus dem Lager mit kürzestem Weg, keine unnötige Teillieferung |
+| LAG-03 | A | Inventur je Lager | Zählliste, Differenzbuchung INVENTUR_DIFFERENZ |
+| LAG-04 | B | Abwertung eines Ladenhüters | Vorschlag aus Alter und Marktpreis, ABWERTUNG nach Freigabe |
+| LAG-05 | B | Bericht Lagerwert je Ort | Summe je Lager zum Stichtag für die Versicherung |
+| LAG-06 | B | Zustellung aus dem zweiten Lager | Zustellkosten trotzdem laut Staffel ab Pilgersdorf |

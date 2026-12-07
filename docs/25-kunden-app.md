@@ -1,6 +1,8 @@
-# 25 PPC-App für iPhone und Android (Kunden und Zusteller)
+# 25 PPC-App für iPhone und Android (verschoben auf später)
 
-**Vorgabe (6.12.2026):** Der Shop bekommt eine **native Kunden-App für iPhone und Android**. Eine eigene App für Windows und Mac ist noch zu bewerten (Abschnitt „Windows und Mac“ unten).
+**Vorgabe (7.12.2026): Alle Handy-Apps werden auf später verschoben.** Zum Start gibt es nur die Webseite. Die Zustellung läuft als einfache Webseite im Browser, ebenso alles hinter den QR-Codes ([09](09-lieferung.md)). Die Wochen 17 bis 20 der App entfallen aus dem Zeitplan; die App wird erst nach Start 5 und nur bei Bedarf gebaut ([17](17-umsetzungsplan.md)). Dieses Kapitel bleibt als **fertige Planung für später** stehen. Die Rolle Zusteller kommt nicht mehr in die App (O-53 aufgehoben). Die installierbare Web-App für Windows und Mac (O-51) bleibt, weil sie keine Handy-App ist.
+
+Ursprüngliche Vorgabe (6.12.2026): Der Shop bekommt eine **native Kunden-App für iPhone und Android**.
 
 ## Zweck
 
@@ -17,7 +19,7 @@ Die App ist ein zweiter Zugang zum selben Shop. Sie nutzt dieselben Schnittstell
 | Widerruf | „Vertrag widerrufen“ ist in der App genauso erreichbar wie im Web ([10](10-rueckgaben-guthaben.md)) |
 | Anmeldung | **Passkey** (Face ID, Touch ID, Fingerabdruck); dieselben Passkeys wie im Web |
 
-**Rolle Zusteller (ab 0.5.3):** Dieselbe App enthält die Zustellfunktionen: Zusteller-ID mit Geräteschlüssel, Touren, Scan des Paket-Etiketts, Übergabe, Abstellen, Passwortsafe für den Zutritt, Zeiterfassung mit GPS und die Standortmeldung alle 5 Minuten während der Fahrt ([09](09-lieferung.md)). Welche Funktionen sichtbar sind, hängt von der Anmeldung ab. Für den Hintergrund-Standort braucht die App die Berechtigung „Standort immer“ bzw. auf Android einen Vordergrunddienst mit Hinweis; Apple und Google prüfen die Begründung bei der Einreichung.
+**Rolle Zusteller (0.5.3 bis 1.0.1, mit 1.0.2 entfallen):** ~~Dieselbe App enthält die Zustellfunktionen: Zusteller-ID mit Geräteschlüssel, Touren, Scan des Paket-Etiketts, Übergabe, Abstellen, Passwortsafe für den Zutritt, Zeiterfassung mit GPS und die Standortmeldung alle 5 Minuten während der Fahrt ([09](09-lieferung.md)). Welche Funktionen sichtbar sind, hängt von der Anmeldung ab. Für den Hintergrund-Standort braucht die App die Berechtigung „Standort immer“ bzw. auf Android einen Vordergrunddienst mit Hinweis; Apple und Google prüfen die Begründung bei der Einreichung.~~ Die Zustellung läuft jetzt im Browser ([09](09-lieferung.md)).
 
 **Rolle Kunde, neu:** Paket-Etikett scannen und Empfang bestätigen, Paket zurückgeben, Live-Verfolgung mit Alarmen („15 Minuten bevor das Paket zu Hause ist“).
 
@@ -82,13 +84,15 @@ Die Vorgabe lautet „nativ“. Es gibt vier sinnvolle Wege:
 
 **Empfehlung: Variante 2.** 90 % der Kunden sind Firmen, die am Arbeitsplatz im Browser bestellen; viele Firmen-PCs erlauben keine Installation fremder Programme. Die installierbare Web-App kostet wenige Tage und hält sich an „nur online, keine lokalen Daten“. Eine native Desktop-App lohnt sich erst, wenn Firmenkunden eine Anbindung an ihre Beschaffung brauchen (z. B. OCI-Punchout, siehe Review Abschnitt 11). **Entschieden 6.12.2026 (O-51): Windows und Mac bekommen die installierbare Web-App.**
 
-## Aufwand und Zeitplan
+## Aufwand und Zeitplan (später)
 
-| Woche | Inhalt | Abnahme |
+Ursprünglich geplant, jetzt **nach Start 5 und nur bei Bedarf** (rund 4 Wochen):
+
+| Woche (alt) | Inhalt | Abnahme |
 |---|---|---|
 | 17 | `ppc-app-kern` (Rust, UniFFI), App-Endpunkte in ppc-edge (gleiche API, Push-Registrierung), Domain-Verknüpfung, Store-Konten | APP-01 |
 | 18 | iPhone-App: Katalog, Konto, Passkey, Warenkorb, Kasse | APP-02 bis APP-05 |
 | 19 | Android-App: gleicher Umfang | APP-02 bis APP-05 |
-| 20 | Push, Scan von Seriennummern, QR-Übergabe, Barrierefreiheit, Store-Einreichung | APP-06 bis APP-09 → **Start 3: Kunden-App** |
+| 20 | Push, Scan von Seriennummern, QR-Übergabe, Barrierefreiheit, Store-Einreichung | APP-06 bis APP-09 |
 
 Die installierbare Web-App für Windows und Mac entsteht in Woche 14.

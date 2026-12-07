@@ -107,7 +107,7 @@ Die Umsetzung im Rechenzentrum ist Sache von PPC (E-12); der Plan nennt nur die 
 
 | Wann | Was | Wo | Werkzeug |
 |---|---|---|---|
-| **jeder Gesamttest** (nachts, vor jedem Rollout) | automatische Angriffsreihe `ppc-angriff` im Repository ShopTest: Berechtigungsmatrix aller Endpunkte mit zwei Kunden, Preis- und Rabattmanipulation, Webhooks mit falscher Signatur und Wiederholung, MCP mit bösartigen Eingaben, Upload übergroßer Dateien, gefälschte QR-Codes, gestohlener Zusteller-Geräteschlüssel, Rate-Limit und Sperre, TLS-Prüfung (nur TLS 1.3, X25519MLKEM768 ausgehandelt), Header | Staging | eigener Code in Rust; `testssl.sh`, `nuclei`, `ffuf` |
+| **jeder Gesamttest** (nachts, vor Monats-Release und Umbau) | automatische Angriffsreihe `ppc-angriff` im Repository ShopTest: Berechtigungsmatrix aller Endpunkte mit zwei Kunden, Preis- und Rabattmanipulation, Webhooks mit falscher Signatur und Wiederholung, MCP mit bösartigen Eingaben, Upload übergroßer Dateien, gefälschte QR-Codes, gestohlener Zusteller-Geräteschlüssel, Rate-Limit und Sperre, TLS-Prüfung (nur TLS 1.3, X25519MLKEM768 ausgehandelt), Header | Staging | eigener Code in Rust; `testssl.sh`, `nuclei`, `ffuf` |
 | **jede Woche** | nicht zerstörende Prüfung der Produktion von außen: offene Ports, TLS, Header, Zertifikate, DNS, DMARC | Produktion | dieselben Werkzeuge, nur lesend |
 | **jedes Quartal** | **Angriffstag**: je ein Angreifer aus dieser Liste wird von Hand durchgespielt (Reihenfolge rollierend), einschließlich physisch (Büro) und Management-Zugang; danach Wiederanlauf-Übung mit Stoppuhr | Staging, Büro, Rechenzentrum | Checkliste im Repository |
 | **jedes Jahr** | Prüfung durch Dritte (Hinweise der Gemeinschaft über `SECURITY.md`, optional ein externer Test) | – | – |

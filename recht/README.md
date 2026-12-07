@@ -1,6 +1,6 @@
 # Rechtsgrundlagen für PPCShop
 
-Stand: 5. Dezember 2026. Diese Sammlung ordnet jede Rechtsquelle den Funktionen des Shops zu. Sie ersetzt keine Rechtsberatung. Vor dem Start werden AGB, Rücktrittsbelehrung, Datenschutzerklärung und die Pflichtangaben einmal von einer Fachperson (WKO-Rechtsservice oder Anwalt) geprüft.
+Stand: 5. Dezember 2026, ergänzt 7. Dezember 2026 (Plan 1.0.2). Diese Sammlung ordnet jede Rechtsquelle den Funktionen des Shops zu. Sie ersetzt keine Rechtsberatung. Vor dem Start werden AGB, Rücktrittsbelehrung, Datenschutzerklärung und die Pflichtangaben einmal von einer Fachperson (WKO-Rechtsservice oder Anwalt) geprüft.
 
 ## Inhalt dieses Ordners
 
@@ -38,6 +38,7 @@ Stand: 5. Dezember 2026. Diese Sammlung ordnet jede Rechtsquelle den Funktionen 
 | laufend | Ökodesign-Verordnung (VO (EU) 2024/1781): Vernichtungsverbot unverkaufter Ware gilt nicht für Kleinst- und Kleinunternehmen; digitaler Produktpass je Produktgruppe, sobald delegierte Rechtsakte gelten | Feld für den Produktpass-Link je Artikel vorgesehen |
 | laufend | NIS-2 und österreichische Umsetzung: PPC ist als Kleinstunternehmen voraussichtlich nicht erfasst (Rechenzentrumsdienste erst ab mittlerer Größe) | Betroffenheit prüfen (O-64); Maßnahmen aus [32](../docs/32-selbstangriff-sicherheit.md) gelten ohnehin |
 | laufend | Digital Services Act: der Shop ist keine Plattform (keine fremden Händler), nur allgemeine Pflichten für Vermittlungsdienste kommen in Frage | Prüfung O-64 |
+| 01.10.2026 | **NISG 2026** (österreichische Umsetzung von NIS-2) in Kraft | PPC als Kleinstunternehmen voraussichtlich nicht erfasst; viele Firmenkunden schon, und sie geben Pflichten an Lieferanten weiter; Grundlage für das Abo Digitaler Zwilling ([37](../docs/37-servicedienste-ideen.md)) |
 | 01.07.2030 | Strukturierte E-Rechnung für innergemeinschaftliche B2B-Umsätze (ViDA) | Rechnungen an EU-Firmen als EN 16931 (UBL über Peppol, eingebettet als Factur-X), Ausstellung binnen 10 Tagen, Meldung in nahezu Echtzeit statt Zusammenfassender Meldung; ab Start vorbereitet ([12](../docs/12-buchfuehrung-bmd.md)) |
 
 ## Pflichten und Umsetzung
@@ -55,7 +56,7 @@ Die Spalte „Umsetzung“ verweist auf Kapitel in [`docs/`](../docs/).
 | Bestätigung auf dauerhaftem Datenträger | § 7 Abs 3 FAGG | PDF/A mit AGB, Belehrung, Formular über M-Con; .eml-Hash im Journal ([11](../docs/11-support-nachverfolgung.md)) |
 | Rücktritt 14 Tage, Muster-Belehrung und Muster-Formular | §§ 11–13 FAGG, Anhang I | Rechtstexte, Konto, Rückgabeprozess ([10](../docs/10-rueckgaben-guthaben.md)) |
 | Widerrufsbutton (Online-Rücktrittsfunktion) ab 1.10.2026 | § 13a FAGG idF VerbRÄG 2026, RL (EU) 2023/2673 | Seite „Vertrag widerrufen“ auf `konto.<shop>` ohne Anmeldung, Bestätigung „Widerruf bestätigen“, sofortige Eingangsbestätigung per Mail mit Zeitpunkt ([04](../docs/04-dienste-api-mcp.md), [10](../docs/10-rueckgaben-guthaben.md)) |
-| Rückzahlung binnen 14 Tagen, gleiches Zahlungsmittel | § 14 FAGG | Erstattung über Stripe bzw. Überweisung (pain.001 über EBICS); Guthaben nur auf ausdrückliche Wahl |
+| Rückzahlung binnen 14 Tagen, gleiches Zahlungsmittel | § 14 FAGG | Erstattung nur per Überweisung (pain.001 über EBICS), bei Karte/eps mit ausdrücklicher Vereinbarung „Erstattung auf mein Bankkonto“ (R-41, O-49); Guthaben nur auf ausdrückliche Wahl |
 | Ausnahmen vom Rücktritt, z. B. nach Kundenspezifikation angefertigte Waren | § 18 Abs 1 Z 3 FAGG | Pakete werden nur an Firmen verkauft (O-19, 6.12.2026), dort gilt das FAGG nicht; einzelne Artikel für Privatkunden ohne Ausnahme |
 | Impressum, Offenlegung, Geschäftsangaben | § 5 ECG, § 25 MedienG, § 14 UGB, § 63 GewO | statische Seite aus Markdown im Repo `inhalte/` ([03](../docs/03-webseiten-seda.md), [24](../docs/24-rechtstexte.md)) |
 | Hinweis auf Schlichtungsstelle (Internet Ombudsstelle) und Teilnahmebereitschaft | AStG | Impressum/AGB; **kein** Link auf die OS-Plattform |
@@ -78,7 +79,7 @@ Die Spalte „Umsetzung“ verweist auf Kapitel in [`docs/`](../docs/).
 | Hersteller (Name, Marke, Post- und E-Mail-Adresse), ggf. verantwortliche Person in der EU, Produktkennung (Typ, Charge oder Seriennummer), Abbildung, Warnhinweise in Deutsch | Art 19 GPSR | Pflichtfelder im Katalog, Seite wird ohne diese Felder nicht veröffentlicht |
 | Energieetikett und Produktdatenblatt bei Monitoren, Effizienzklasse in jeder Werbung | VO (EU) 2017/1369, Del. VO (EU) 2019/2013 | Etikett-Grafik und Datenblatt aus EPREL bzw. vom Lieferanten |
 | Ladegerät-Piktogramm, Ladeetikett (Leistungsbereich, USB PD), Kaufoption ohne Netzteil | RL (EU) 2022/2380 (Funkanlagen-RL Art 3a, 10, 12) | Varianten „mit/ohne Netzteil“, Grafiken im Template |
-| Batterie-Hinweise, Rücknahme | VO (EU) 2023/1542, Batterienverordnung | Textbaustein und Rücknahme in der Zustell-App |
+| Batterie-Hinweise, Rücknahme | VO (EU) 2023/1542, Batterienverordnung | Textbaustein und Rücknahme in der Zustellseite |
 | Aktualisierungspflicht bei Waren mit digitalen Elementen und digitalen Leistungen (auch B2B) | § 7 VGG | Update-Zeitraum je Produkt erfassen; bei eigener Software Update-Politik veröffentlichen |
 
 ### Gewährleistung, Haftung, Rücknahme
@@ -89,6 +90,10 @@ Die Spalte „Umsetzung“ verweist auf Kapitel in [`docs/`](../docs/).
 | Produkthaftung; Händler haftet, wenn er Hersteller oder Lieferanten nicht nennt | PHG, ab 9.12.2026 PHG 2026 (RL 2024/2853) | Journal speichert Lieferant und Charge je Einheit, Auskunft jederzeit möglich |
 | Rücknahme von Elektroaltgeräten und Altbatterien im Fernabsatz, Information im Shop | EAG-VO § 5, Batterienverordnung | Hinweis im Warenkorb, Rücknahme bei Zustellung; Teilnahme an der ARGE Versandhandel prüfen |
 | Verpackungen lizenzieren, PPWR-Konformität | Verpackungsverordnung 2014, VO (EU) 2025/40 | Lizenzierung der Versandverpackungen, Packstück-Erfassung, keine Pakete ins EU-Ausland |
+| Entsorgung gegen Pauschale (ab 10 kg 50 €) und Rücknahme über die gesetzliche Händler-Rücknahme hinaus: Pflichten als Abfallbesitzer bzw. -sammler (Aufzeichnungen, ggf. Erlaubnis nach § 24a AWG), Übergabe nur an befugte Sammler/Behandler | AWG 2002, EAG-VO | Abgrenzung klären (O-76); Übergabe-Nachweise je Gerät im Journal ([10](../docs/10-rueckgaben-guthaben.md)) |
+| Gewährleistung, Vertragsrecht allgemein (Warenkauf- und Digitale-Inhalte-Richtlinie umgesetzt im VGG; ABGB für Firmen und Dienstleistungen) | RL (EU) 2019/771, RL (EU) 2019/770, VGG, ABGB §§ 922 ff | AGB R-02/R-03, Fristen je Einheit aus dem Journal |
+| **Herstellerpflichten bei Bezug aus dem Ausland** (neu 1.0.2): wer Elektrogeräte, Batterien oder verpackte Ware als Erster in Österreich in Verkehr bringt, gilt als Hersteller bzw. Eigenimporteur: Registrierung im EDM, Teilnahme an einem Sammel- und Verwertungssystem, Meldungen | EAG-VO, Batterienverordnung, Verpackungsverordnung | je Distributor erfassen, ob er in AT registriert ist; sonst Pflichten für PPC (O-74, [USP](https://www.usp.gv.at/themen/betrieb-und-umwelt/abfallrecht/weitere-informationen-abfallrecht/abfall-und-produktregelungen/elektroaltgeraete/elektroaltgeraete-hersteller-eigenimporteure-haendler.html)) |
+| **Speichermedienvergütung** (neu 1.0.2): wer Speichermedien (PCs, Laptops, Festplatten, Handys) als Erster in Österreich gewerblich in Verkehr bringt, zahlt an austro mechana; weitere Händler haften wie Bürge und Zahler; Meldung quartalsweise | § 42b UrhG | bei Bezug aus dem Ausland Meldung und Zahlung durch PPC; Rückforderung bei Export und nicht privater Nutzung möglich; Feld „SMV enthalten ja/nein“ je Lieferant (O-74, [WKO](https://www.wko.at/handel/maschinen-technologie/urheberrecht-festplattenabgabe-speichermedienverguetung)) |
 
 ### Steuer, Belege, Aufbewahrung
 
@@ -117,6 +122,8 @@ Die Spalte „Umsetzung“ verweist auf Kapitel in [`docs/`](../docs/).
 | Pflicht | Grundlage | Umsetzung |
 |---|---|---|
 | Eigene Zustellung als Werkverkehr | GütbefG | Bestätigung durch WKO (offener Punkt) |
+| Zustellkosten nach Fahrzeit | § 4 FAGG, PrAG | Zustellstaffel vor der Bestellung klar angezeigt, im Kundenkonto je Adresse ([09](../docs/09-lieferung.md)) |
+| Zeiterfassung und GPS bei Mitarbeitern | AZG, §§ 96, 96a ArbVG, § 10 AVRAG, DSGVO | erst mit dem ersten Mitarbeiter (O-54) |
 | Keine Belieferung von EU-Firmen per Abholung, Pakete nur in AT | Unternehmensentscheidung, PPWR, UStG | Regeln in der Kasse ([09](../docs/09-lieferung.md)) |
 
 ## Wie diese Fassung entstanden ist
@@ -135,3 +142,19 @@ Ausgewertet wurden Einzelbestimmungen aus RIS (VGG § 7 und § 10, ZaDiG 2018, E
 - Energieetikett für Displays
 
 Die Originaltexte sind heruntergeladen (58 Dateien, Drive-Ordner ShopPlan, `recht/texte`). **Der Abgleich jeder Zeile oben mit den heruntergeladenen Originaltexten ist Aufgabe im Vorlaufpunkt V-09** (siehe [Umsetzungsplan](../docs/17-umsetzungsplan.md)); die daraus zu schreibenden Texte stehen in [24 Rechtstexte](../docs/24-rechtstexte.md). Bei jeder Planänderung wird diese Tabelle mitgeführt.
+
+## Stand des Abgleichs (7.12.2026)
+
+Frage von Wolfgang Preier (7.12.2026): Sind alle vorliegenden Rechtstexte eingebaut und berücksichtigt? Fehlen Rechtsunterlagen?
+
+| Punkt | Stand |
+|---|---|
+| Heruntergeladene Texte | 57 Rechtsquellen plus `MANIFEST.tsv` (34 EU-Rechtsakte, 23 österreichische Gesetze und Verordnungen), Abruf 5.12.2026, im Drive-Ordner `ShopPlan/recht/texte` |
+| Im Plan berücksichtigt | **alle 57**: jede Quelle ist in den Tabellen oben einer Pflicht und einem Kapitel zugeordnet |
+| Wortgenauer Abgleich jeder Zeile mit dem Originaltext | **noch nicht gemacht**; das ist Aufgabe V-09 (Rechtsprüfung), sinnvoll zusammen mit den AGB-Entwürfen |
+| In `quellen.tsv`, aber **noch nicht heruntergeladen** | Data Act, Recht auf Reparatur (gleich EU-REPARATUR), Ökodesign-Verordnung, NIS-2-Richtlinie, Digital Services Act (O-64) |
+| **Fehlt noch** (neu in `quellen.tsv` mit Status „prüfen“) | NISG 2026, Urheberrechtsgesetz (§ 42b Speichermedienvergütung), Güterbeförderungsgesetz (Werkverkehr, O-08), Arbeitszeitgesetz, ArbVG und AVRAG (GPS und Zeiterfassung bei Mitarbeitern) |
+| Weiter zu klären | Registrierkassenpflicht: Online-Zahlungen und Überweisungen sind voraussichtlich nicht betroffen; nur falls je Karte vor Ort kassiert würde (O-75, Steuerberatung) |
+| Keine Gesetze, aber nötig | AGB-Vorlagen der WKO und des FEEI ([24](../docs/24-rechtstexte.md)), WKO-Merkblätter zu Widerrufsbutton, EAG-VO und Speichermedienvergütung |
+
+Nach dem Nachladen (`herunterladen.sh` bzw. `.ps1`, Kennungen mit Status „prüfen“ vorher im RIS kontrollieren) wird diese Tabelle aktualisiert.

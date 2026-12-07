@@ -19,7 +19,7 @@
 | Bereich | Inhalt | Quelle |
 |---|---|---|
 | **Hersteller** | Name, Anschrift, Kontakt für Sicherheitsmeldungen, UID; Rolle von PPC als Hersteller der eigenen Software und Händler der Hardware | Impressum |
-| **Produkte mit digitalen Elementen** | Liste aller eigenen Software-Produkte (Shop-Dienste, PPC-App iOS/Android, installierbare Web-App, Admin-App, Software-Abos) mit Version, Zweck, **Support-Zeitraum** (Datum, bis zu dem Sicherheitsupdates garantiert sind) | `oeffentlich/produkte.toml` |
+| **Produkte mit digitalen Elementen** | Liste aller eigenen Software-Produkte (Shop-Dienste, installierbare Web-App, später PPC-App iOS/Android, Admin-App, Software-Abos) mit Version, Zweck, **Support-Zeitraum** (Datum, bis zu dem Sicherheitsupdates garantiert sind) | `oeffentlich/produkte.toml` |
 | **Schwachstellen melden** | Meldeweg, Verschlüsselung der Meldung (öffentlicher Schlüssel), Antwortzeiten, Regeln der koordinierten Offenlegung, Danksagungen | `SECURITY.md`, `/.well-known/security.txt` (RFC 9116) |
 | **Sicherheitshinweise** | jede behobene Schwachstelle mit Datum, betroffenen Versionen, Schwere, Abhilfe; maschinenlesbar als CSAF 2.0 | `oeffentlich/hinweise/` |
 | **SBOM** | je Release und Produkt als CycloneDX (JSON), signiert | CI |
@@ -63,7 +63,7 @@ Beide Repositories (ShopPlan, PPCShop) standen bis 6.12.2026 unter der **Unlicen
 
 **Meine Empfehlung: Apache-2.0 für den Code, CC0 für Dokumentation, Plan, CRA-Seite und öffentliche Daten.** Begründung:
 1. PPC verkauft die **Dienstleistung**, nicht die Software. Apache-2.0 schadet diesem Modell nicht.
-2. Die PPC-App muss in beide Stores. Mit AGPL entsteht dort ein dauerhaftes Rechtsrisiko.
+2. Die PPC-App (später) muss in beide Stores. Mit AGPL entsteht dort ein dauerhaftes Rechtsrisiko.
 3. Apache-2.0 schützt Name und Logo ausdrücklich nicht mit: Ein Nachbau darf nicht als „PPC“ auftreten.
 4. Sie passt zu sedat, seda und den Rust-Bibliotheken und ist der kleinste Schritt weg von der heutigen Unlicense, schließt aber Haftung und Patentstreit sauber aus.
 

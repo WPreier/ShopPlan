@@ -127,7 +127,7 @@ JavaScript ist erlaubt, selbst gehostet und ohne Framework. Formulare funktionie
 - Passkeys (WebAuthn)
 - Kundenpreise, Lagerstand, Lieferprognose
 - 3D-Ansicht
-- Zustell-PWA
+- Zustellseite
 - Komfort im Warenkorb und in der Suche
 
 Die Content-Security-Policy erlaubt nur eigene Skripte, kein Inline-Skript.

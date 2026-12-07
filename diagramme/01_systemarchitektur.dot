@@ -1,12 +1,11 @@
 digraph G {
-  graph [rankdir=TB, fontname="Fira Sans", fontsize=22, labelloc=t, label="PPCShop 1.0.1: Systemarchitektur\n ", nodesep=0.3, ranksep=0.55, pad=0.3, newrank=true, splines=true];
+  graph [rankdir=TB, fontname="Fira Sans", fontsize=22, labelloc=t, label="PPCShop 1.0.2: Systemarchitektur\n ", nodesep=0.3, ranksep=0.55, pad=0.3, newrank=true, splines=true];
   node  [fontname="Fira Sans", fontsize=11, shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#A1A1AA", penwidth=1.2, margin="0.14,0.07"];
   edge  [fontname="Fira Sans", fontsize=9.5, color="#52525B", arrowsize=0.7];
   browser [label="Browser der Kunden\n(Passkey)", shape=ellipse];
-  stripe  [label="Stripe · mPAY24\n(Benachrichtigungen)", shape=ellipse];
+  stripe  [label="Stripe (später ggf. mPAY24)\n(Benachrichtigungen)", shape=ellipse];
   agent   [label="KI-Assistenten\nder Kunden (MCP)", shape=ellipse];
-  mob     [label="PPC-App Rolle Zusteller\n(PWA nur Notweg)", shape=ellipse];
-  app     [label="Kunden-App\niPhone · Android (nativ)", shape=ellipse];
+  mob     [label="Zustellseite im Browser\n(Handy des Zustellers, Passkey)", shape=ellipse];
 
   subgraph cluster_edge { label="Edge-VM (DMZ) · Linux · rund 32 GB · jeder Dienst mit eigenem TLS-Eingang (X25519MLKEM768, Let's Encrypt)"; style="rounded,filled"; fillcolor="#FEF2F2"; color="#DC2626"; fontsize=13;
     sedat [label="sedat (n:m-Proxy)\nwww · medien · später alle Namen", color="#DC2626", penwidth=2];
@@ -26,6 +25,7 @@ digraph G {
     probe [label="ppc-probe\naktive Proben", color="#0F766E"];
     ledg  [label="ppc-ledger\nPostausgang → Journal", color="#0F766E", penwidth=2];
     imp   [label="ppc-feed-* · ppc-crawl\nImporte · Marktpreise", color="#0F766E"];
+    paya  [label="ppc-pay (Rust)\nZahlungs-API · Plugins pay-stripe, pay-sim\n(später pay-mpay24)", color="#0F766E"];
     bank  [label="ppc-bank\nEBICS: camt · pain.001 · pain.008", color="#0F766E"];
     mcon  [label="M-Con (Go)\nMail mit Anhängen", color="#0F766E"];
     exp   [label="ppc-buerf · ppc-stats", color="#0F766E"];
@@ -59,12 +59,12 @@ digraph G {
     mail [label="Mailserver", shape=ellipse];
   }
 
-  {rank=same; browser; app; stripe; agent; mob;}
+  {rank=same; browser; stripe; agent; mob;}
   browser -> sedat [label=" HTTPS"]; browser -> edgep; browser -> tann;
-  mob -> edgep; app -> edgep; stripe -> pay; agent -> mcp;
+  mob -> edgep; stripe -> pay; agent -> mcp;
   sedat -> seda1; sedat -> seda2;
   pubd -> seda1 [style=dashed, label=" Reload"]; gen -> pubd [label=" HMAC"];
-  edgep -> core [label=" HMAC"]; pay -> core; mcp -> core; tann -> mcon;
+  edgep -> core [label=" HMAC"]; pay -> paya; paya -> core; mcp -> core; tann -> mcon;
   adm -> adma [label=" TLS PQC + Passkey"]; adma -> core;
   core -> ledg [label=" Postausgang"]; ledg -> sig [label=" Siegel"]; sig -> worm; sig -> pub;
   core -> sql; edgep -> kv; ledg -> sql;

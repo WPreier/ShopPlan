@@ -1,8 +1,8 @@
 digraph G {
-  graph [rankdir=TB, fontname="Fira Sans", fontsize=22, labelloc=t, label="PPCShop 1.0.1: Verbindungen und Kryptografie (ohne eigene PKI, ohne VPN)\n ", nodesep=0.35, ranksep=0.7, pad=0.3];
+  graph [rankdir=TB, fontname="Fira Sans", fontsize=22, labelloc=t, label="PPCShop 1.0.2: Verbindungen und Kryptografie (ohne eigene PKI, ohne VPN)\n ", nodesep=0.35, ranksep=0.7, pad=0.3];
   node  [fontname="Fira Sans", fontsize=11, shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#A1A1AA", penwidth=1.2, margin="0.14,0.07"];
   edge  [fontname="Fira Sans", fontsize=9.5, color="#52525B", arrowsize=0.7];
-  bro [label="Browser · Zustell-PWA\nPasskey", shape=ellipse];
+  bro [label="Browser · Zustellseite\nPasskey", shape=ellipse];
   win [label="Admin-PC Windows 11\nWPF · Windows Hello", color="#D97706"];
   edge_vm [label="Edge-VM\nsedat · seda · ppc-edge · ppc-payhook · ppc-mcp · tannbru", color="#DC2626"];
   app [label="App-VM\nppc-core · Admin-API · ppc-ledger", color="#0F766E"];

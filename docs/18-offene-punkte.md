@@ -45,16 +45,16 @@
 | O-45 | ~~Leasing an Firmen~~ entfällt (kein Leasing, O-38) | – | – |
 | O-46 | Impressum auf ppc.at: Link auf die abgeschaltete OS-Plattform entfernen, Angaben an den Shop anpassen | intern | sofort |
 | O-47 | ~~HSTS und Sicherheits-Header für `www` und `medien`~~ **erledigt 6.12.2026**: sedat 0.2.1 bis 0.2.4 | – | erledigt |
-| O-48 | ~~Aufteilung der Zahlarten~~ **erledigt 6.12.2026**: Karten und eps über mPAY24, Apple/Google Pay über Stripe | – | erledigt |
+| O-48 | Aufteilung der Zahlarten: **wieder offen (7.12.2026)**. Zuerst nur Stripe für alle Online-Zahlarten; mPAY24-Plugin erst, wenn Stripe läuft und noch Bedarf besteht (oder Unzer bis dahin REST anbietet) | Wolfgang Preier | nach Start 2 |
 | O-49 | Rücktritt nach Kartenzahlung ohne Zustimmung zur Überweisung: wie ohne Erstattung über den Anbieter lösen (§ 14 Abs 1 FAGG); Formulierung der Vereinbarung | Rechtsprüfung | V-09 |
 | O-50 | ~~Technik der Kunden-App~~ **entschieden 6.12.2026: SwiftUI und Jetpack Compose**, angebunden über API bzw. MCP und damit austauschbar | – | erledigt |
 | O-51 | ~~Windows und Mac~~ **entschieden 6.12.2026: installierbare Web-App** | – | erledigt |
 | O-52 | ~~Apple-Regeln~~ **entschieden 6.12.2026:** App regulär in beiden Stores; ohne Konto keine Bestellung, sonst alles nutzbar; Abos und Hosting nur im Web abschließen | Apple (Prüfung mit V-17) | V-17 |
-| O-53 | ~~Zustellfunktionen nativ oder PWA~~ **entschieden 6.12.2026: native PPC-App mit Rolle Zusteller**, PWA nur als Notweg | – | erledigt |
+| O-53 | ~~Zustellfunktionen nativ oder PWA~~ **neu entschieden 7.12.2026: einfache Webseite im Browser**; Handy-Apps später (die Entscheidung vom 6.12. für die native App ist aufgehoben) | – | erledigt |
 | O-54 | GPS- und Zeiterfassung bei Mitarbeitern: Betriebsvereinbarung bzw. Zustimmung (§ 96a ArbVG, § 10 AVRAG) | Rechtsprüfung | vor dem ersten Mitarbeiter |
-| O-55 | ~~Routenplaner~~ **entschieden 6.12.2026: Valhalla** als eigener interner Dienst, OSM-Daten Mitteleuropa lokal, Schnittstelle `RoutePlanner` ([28](28-eingang-sedat-cluster.md)) | intern | Woche 21 |
+| O-55 | ~~Routenplaner~~ **entschieden 6.12.2026: Valhalla** als eigener interner Dienst, OSM-Daten Mitteleuropa lokal, Schnittstelle `RoutePlanner` ([28](28-eingang-sedat-cluster.md)) | intern | Woche 17 |
 | O-56 | Paketversand: eigenes Etikett des Paketdienstes und Gefahrgutzeichen (Lithium-Batterien) neben dem QR-Etikett | Paketdienst, WKO | V-06 |
-| O-57 | ~~Mac für den iOS-Simulator~~ **entschieden 6.12.2026: Mac mini** (Kauf durch PPC) | Wolfgang Preier | Woche 17 |
+| O-57 | ~~Mac für den iOS-Simulator~~ **entschieden 6.12.2026: Mac mini** (Kauf durch PPC), erst mit der App (später) | Wolfgang Preier | später |
 | O-58 | ~~Umschaltung PostgreSQL~~ **entschieden 6.12.2026:** PostgreSQL fällt nicht aus; kein automatisches Umschalten, Schutz gegen Datenverlust über WAL-Archiv und Sicherung | – | erledigt |
 | O-59 | ~~Repository für den Gesamttest~~ **erledigt 6.12.2026:** Repository `ShopTest` angelegt | – | erledigt |
 | O-60 | ~~Eingang~~ **entschieden 6.12.2026:** sedat wird zentraler Eingang; Wolfgang baut sedat zum sicheren n:m-IP-Frontend-Proxy aus ([28](28-eingang-sedat-cluster.md)) | – | erledigt |
@@ -62,10 +62,18 @@
 | O-62 | ~~Hosting als Dienstleistung~~ **geklärt 6.12.2026:** bleibt im Shop; Kalkulation später auf Basis der Kosten des Rechenzentrums in Wolkersdorf | Wolfgang Preier | vor Woche 11 |
 | O-63 | Externe VM für Statusseite und Proben: Anbieter in der EU | intern | Woche 7 |
 | O-64 | Neue Rechtsquellen (Data Act, Recht auf Reparatur, Ökodesign, NIS-2, DSA) mit dem Skript nachladen und Betroffenheit prüfen | intern, Rechtsprüfung | V-09 |
-| O-65 | KI-VM: **die KI bleibt lokal, mit oder ohne GPU** (6.12.2026); ohne GPU ein kleineres Modell bzw. längere Antwortzeiten; Messung in Woche 22 | intern | Woche 22 |
-| O-66 | Vergleichslisten (PC, Laptop, Server, NAS, Drucker): Merkmale, Pflege, Anzeige gemeinsam festlegen ([35](35-verkauf-firmenfunktionen.md)) | Wolfgang Preier | Woche 23 |
+| O-65 | KI-VM: **die KI bleibt lokal, mit oder ohne GPU** (6.12.2026); ohne GPU ein kleineres Modell bzw. längere Antwortzeiten; Messung in Woche 18 | intern | Woche 18 |
+| O-66 | Vergleichslisten (PC, Laptop, Server, NAS, Drucker): Merkmale, Pflege, Anzeige gemeinsam festlegen ([35](35-verkauf-firmenfunktionen.md)) | Wolfgang Preier | Woche 19 |
 | O-67 | Gutscheine: Mehrzweck- oder Einzweckgutschein, Buchung und USt | Steuerberatung | V-01 |
 | O-68 | ~~Geräte mit Lieferung vor Ort~~ **geklärt 6.12.2026:** nur im Zustellgebiet, außerhalb per Angebot | – | erledigt |
 | O-69 | WhatsApp-Business-Plattform (Meta): Konto, Nummer, Vertrag, Datenschutz (Auftragsverarbeitung, Übermittlung in die USA) | intern, Rechtsprüfung | Woche 8 |
+| O-70 | Digitaler Zwilling: Preis (Vorschlag 19 € netto je Monat und Firma), Laufzeit und Kündigung, Staffel nach Geräteanzahl? | Wolfgang Preier | vor Woche 21 |
+| O-71 | Siegel des Quartalsberichts: eigenes Siegel mit öffentlicher Prüfseite (geplant) oder zusätzlich qualifiziertes eIDAS-Siegel eines Vertrauensdiensteanbieters | Wolfgang Preier | später |
+| O-72 | Zustellstaffel, Lesart bestätigen: Aufpreis 50 € netto je Stunde für die **einfache** Fahrzeit **über** der Freigrenze, je angefangene Viertelstunde; gilt auch für Drucker, PCs, Laptops und Server (bisher „frei Haus“) | Wolfgang Preier | vor Woche 10 |
+| O-73 | Fehlende Rechtsquellen nachladen (NISG 2026, UrhG § 42b, GütbefG, AZG, ArbVG, AVRAG; dazu O-64) und die wortgenaue Prüfung V-09 | intern, Rechtsprüfung | V-09 |
+| O-74 | Bezug von Distributoren im Ausland: Speichermedienvergütung (austro mechana) und Herstellerpflichten nach EAG-VO, Batterie- und Verpackungsverordnung (EDM) | WKO, Steuerberatung | V-24, Start 1 |
+| O-75 | Registrierkassenpflicht: bestätigen, dass Online-Zahlungen, Überweisung und Lastschrift keine Barumsätze sind und vor Ort nicht kassiert wird | Steuerberatung | V-01 |
+| O-76 | Entsorgung gegen Pauschale: Pflichten nach AWG (Abfallsammler, Aufzeichnungen, Erlaubnis), Abgrenzung zur kostenlosen Händler-Rücknahme nach EAG-VO | WKO | Start 1 |
+| O-77 | Termin des Monats-Release (Vorschlag: erster Dienstag im Monat, 20 Uhr) | Wolfgang Preier | Woche 1 |
 
 Entfallen gegenüber 0.4.1: O-10 (Hosting bei Malama, das Rechenzentrum stellt PPC selbst), O-11, O-16, O-17 (Barcode-Erkennung, jetzt eingebundene Bibliothek).

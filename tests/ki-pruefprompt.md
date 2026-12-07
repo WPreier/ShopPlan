@@ -39,7 +39,7 @@ Führe jedes Szenario aus `tests/szenarien.md` aus. Reihenfolge: zuerst Priorit�
 Spiele mindestens diese Lebensläufe frei durch und weiche dabei vom Normalweg ab (zurück-Taste, zwei Tabs, Abbruch mitten in der Zahlung, falsche Eingaben, sehr lange Texte, Umlaute, Sonderzeichen, Mobilansicht):
 
 1. Privatkunde aus Wiener Neustadt kauft einen Laptop **ohne** Netzteil, zahlt mit Karte, bekommt ihn zugestellt, tritt am Tag 12 über den Widerrufsbutton (ohne Anmeldung) zurück.
-2. Privatkunde aus Salzburg (über 200 km) bestellt Peripherie als Paket, verfolgt die Sendung, meldet einen Defekt, bekommt Verkaufspreis + 10 % als Guthaben, das aufs Bankkonto zurücküberwiesen wird; vorher mit Karte über mPAY24 bezahlt, stimmt der Erstattung aufs Konto ausdrücklich zu.
+2. Privatkunde aus Salzburg (über 200 km) bestellt Peripherie als Paket, verfolgt die Sendung, meldet einen Defekt, bekommt Verkaufspreis + 10 % als Guthaben, das aufs Bankkonto zurücküberwiesen wird; vorher mit Karte über Stripe bezahlt, stimmt der Erstattung aufs Konto ausdrücklich zu.
 3. Firma aus Oberwart bestellt zwei Mini-PCs auf Rechnung, zahlt in der Skontofrist per EPC-QR, fragt über ein Ticket nach einer Einrichtung.
 4. Slowakische Firma mit gültiger UID (Adresse innerhalb von 200 km) bestellt einen Server: netto, Zustellung, Nachweis der innergemeinschaftlichen Lieferung. Dieselbe Firma versucht Abholung.
 5. Privatperson mit Wohnsitz in Ungarn will kaufen: nur Abholung oder Adresse in Österreich, gleiche Preise.

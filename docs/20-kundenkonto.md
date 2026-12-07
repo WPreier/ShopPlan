@@ -46,7 +46,9 @@ Jedes Konto kann **lebenslang, mindestens 7 Jahre rückwirkend**, alles nachvoll
 | Bestellungen | alle Bestellungen mit Zeitleiste, Positionen, Preisen, Rabatten |
 | Belege | Rechnungen, E-Rechnungen, Gutschriften, Lieferscheine, Übergabenachweise, Mahnungen, Löschprotokolle als Download |
 | Verträge | Abos, Hosting, Colocation mit Laufzeit, Kündigungsfrist, Rechnungen; Kündigen mit einem Klick |
-| Geräte | jedes gekaufte Gerät und jedes Colocation-Gerät mit **Seriennummer**, Kaufdatum, Lieferant (intern), **Gewährleistungsende**, Herstellergarantie, **Update-Zeitraum**, zugehörige Tickets und Reklamationen; Erinnerung vor Gewährleistungsende |
+| Geräte | jedes gekaufte Gerät und jedes Colocation-Gerät mit **Seriennummer**, Kaufdatum, Lieferant (intern), **Gewährleistungsende**, Herstellergarantie, **Update-Zeitraum**, zugehörige Tickets und Reklamationen; Erinnerung vor Gewährleistungsende; mit Abo **Digitaler Zwilling** auch selbst eingetragene Fremdgeräte, Unterstützungsende mit Quelle, Nachbestell-Codes ([37](37-servicedienste-ideen.md)) |
+| **Meine Zustellregel** | je Lieferadresse PLZ, Fahrzeit nach Pilgersdorf, geltende Zustellstaffel bzw. eigene Zustellregel, Kosten bei 100, 200 und 500 € Warenwert; Mail bei jeder Änderung ([09](09-lieferung.md)) |
+| Berichte | Quartalsberichte „IT-Sicherheits- und Update-Bericht“ (Abo Digitaler Zwilling) mit Siegel und Prüflink |
 | Tickets | Liste der Tickets aus dem Ticketsystem mit Status und Link |
 | Zahlungen | offene Posten, Kundenguthaben mit Bewegungen, Mandate, hinterlegtes Konto für Rücküberweisungen, Bestellgrenze |
 | Alarme und Newsletter | aktive Alarme und Anmeldungen, jederzeit sperren oder löschen ohne Rückfrage ([21](21-marketing.md)) |
@@ -60,7 +62,7 @@ Die Geräteakte entsteht aus dem Journal (Einheit, Seriennummer, Verkauf, Überg
 - Belege werden mindestens 7 Jahre aufbewahrt (§ 132 BAO), auch wenn das Konto früher geschlossen wird.
 - **Löschung auf Wunsch (Vorgabe 6.12.2026):** Der Kunde kann sein Konto jederzeit mit allen verbundenen Daten löschen lassen, auch vor Ablauf der Fristen. Ablauf:
   1. Antrag im Konto („Konto und alle Daten löschen“) mit Passkey-Bestätigung oder schriftlich; offene Bestellungen, Verträge, Guthaben und offene Posten werden vorher angezeigt und abgeschlossen (Guthaben wird zurücküberwiesen).
-  2. Gelöscht werden Kundenakte, Adressen, Benutzer, Passkeys, Geräteakte, Tickets-Verknüpfungen, Alarme, Einwilligungen (bis auf den Nachweis), Push-Token und **die Zuordnung `customer_ref` → Kunde**.
+  2. Gelöscht werden Kundenakte, Adressen, Benutzer, Passkeys, Geräteakte, Tickets-Verknüpfungen, Alarme, Einwilligungen (bis auf den Nachweis), Push-Token, Nachbestell-Codes, selbst eingetragene Geräte und **die Zuordnung `customer_ref` → Kunde**.
   3. Das Journal bleibt unverändert und prüfbar, ist aber keiner Person mehr zuordenbar (KUNDE_GELOESCHT ohne Personendaten).
   4. Bestätigung per Mail an die letzte Adresse, danach wird auch diese gelöscht.
 - **Grenze:** Rechnungen und andere Buchungsbelege muss PPC 7 Jahre aufbewahren (§ 132 BAO, § 11 UStG); auf ihnen stehen Name und Anschrift. Sie bleiben im WORM-Archiv, getrennt vom gelöschten Konto, und werden nur für Steuer und Prüfung verwendet. Das erlaubt Art 17 Abs 3 lit b DSGVO. Mehr bleibt nicht..

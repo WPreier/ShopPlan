@@ -22,12 +22,13 @@ Das Repository kann ich auf Wunsch privat anlegen; das zugehörige Projekt richt
 | Rolle bzw. System | Virtuelle Umsetzung | Verfügbar? |
 |---|---|---|
 | **Kunde im Browser** | Playwright mit Chromium, Firefox und WebKit; Passkey über den virtuellen WebAuthn-Authenticator | ja |
-| **Kunde und Zusteller in der Android-App** | Android-Emulator (KVM), UI-Tests mit Espresso bzw. UI Automator; Standort über die Emulator-Steuerung als abgespielte Route; Kamera über die virtuelle Szene des Emulators mit eingespieltem QR-Bild | ja; Passkeys im Emulator [zu prüfen in Woche 17] |
-| **Kunde und Zusteller in der iPhone-App** | iOS-Simulator auf einem Mac, UI-Tests mit XCUITest; Standort über `simctl location`; Push über `simctl push` | ja; **der Simulator hat keine Kamera** (QR-Bild über einen Testzugang im Test-Build einspielen); Passkeys im Simulator [zu prüfen] |
+| **Zusteller im Browser am Handy** | Playwright mit Geräteprofil iPhone bzw. Android, virtueller Passkey mit PRF, Standort als abgespielte Route über die Geolokalisierungs-Steuerung, Kamera mit eingespieltem QR-Bild | ja |
+| **Kunde in der Android-App (später)** | Android-Emulator (KVM), UI-Tests mit Espresso bzw. UI Automator; Standort über die Emulator-Steuerung als abgespielte Route; Kamera über die virtuelle Szene des Emulators mit eingespieltem QR-Bild | ja; Passkeys im Emulator [zu prüfen in Woche 17] |
+| **Kunde in der iPhone-App (später)** | iOS-Simulator auf einem Mac, UI-Tests mit XCUITest; Standort über `simctl location`; Push über `simctl push` | ja; **der Simulator hat keine Kamera** (QR-Bild über einen Testzugang im Test-Build einspielen); Passkeys im Simulator [zu prüfen] |
 | **Admin** | Admin-API und Admin-MCP direkt; die WPF-Oberfläche über UI Automation (FlaUI) auf einer Windows-VM; Passkey-Bestätigung über einen Test-Authenticator | ja; Windows Hello im Test durch Test-Passkey ersetzt |
 | **Produkt** | Feed-Simulator eines Distributors mit Testartikeln, Preisänderungen, Fehlern | selbst bauen |
 | **Paket** | Paketdienst-Simulator (Etikett, Sendungsnummer, Status); Etikettendrucker als virtueller Drucker, der PNG und PDF ablegt; das QR-Etikett wird aus dem Bild gelesen | selbst bauen |
-| **Zahlung** | mPAY24-Testsystem, Stripe-Testmodus, **EBICS-Simulator** (nimmt pain.001 und pain.008 an, erzeugt camt.053/054 und Rücklastschriften) | Testsysteme der Anbieter ja; EBICS-Simulator selbst bauen |
+| **Zahlung** | Stripe-Testmodus, Simulator-Plugin `pay-sim` (später mPAY24-Testsystem), **EBICS-Simulator** (nimmt pain.001 und pain.008 an, erzeugt camt.053/054 und Rücklastschriften) | Testsysteme der Anbieter ja; EBICS-Simulator selbst bauen |
 | **Mail** | Mailpit als Postfach, Prüfung von Text, Links und PDF-Anhängen | ja |
 | **Zeit** | Testuhr in Staging (Fristen, Mahnungen, Abos) | ja (Plan) |
 | **Steuerberatung** | BuErf-Brücke im Prüfmodus | ja (Plan) |
@@ -43,7 +44,7 @@ Ein Lauf beginnt mit einer leeren, frisch aufgesetzten Staging-Umgebung und ende
 2. **Produkt:** Feed-Simulator liefert neue Artikel; Import, Kalkulation (Gestehungspreis mit Zoll, Transport, Paketsteuer), Veröffentlichung; Seiten in seda prüfen.
 3. **Wareneingang:** virtueller Admin bucht den Eingang, Kontrolle mit einem Schaden, Entscheidung B-Ware.
 4. **Kunden:** ein Privatkunde (Browser), ein Firmenkunde mit zwei Benutzern (Android), ein Privatkunde (iPhone); Registrierung mit Passkey, Double-Opt-in.
-5. **Kauf:** je Kunde eine Bestellung mit anderer Zahlart (Karte und eps über mPAY24, Apple Pay über Stripe, Überweisung über EBICS-Simulator, Lastschrift); eine Bestellung über 1.000 € mit Freigabe durch den Admin.
+5. **Kauf:** je Kunde eine Bestellung mit anderer Zahlart (Karte, eps und Apple Pay über Stripe, Überweisung über EBICS-Simulator, Lastschrift); eine Bestellung über 1.000 € mit Freigabe durch den Admin.
 6. **Lieferung:** Paket packen, QR-Etikett drucken und lesen; Zustellfahrt mit abgespielter GPS-Route; Kunde bekommt den Alarm „15 Minuten“; Übergabe einmal mit Unterschrift am Zusteller-Handy, einmal durch Scan des Kunden, einmal Abstellen mit Foto; Paketversand über den Paketdienst-Simulator.
 7. **Nachher:** Rücktritt über den Widerrufsbutton, Guthaben und Rücküberweisung; Defekt mit RMA; Mahnlauf mit Sperre; Abo-Verlängerung.
 8. **Abschluss:** Monatsabschluss, BuErf-Paket, Prüfung durch die Brücke; Journal mit ppc-verify; öffentliches Siegel.
@@ -54,7 +55,7 @@ Ein Lauf beginnt mit einer leeren, frisch aufgesetzten Staging-Umgebung und ende
 
 | Regel | Inhalt |
 |---|---|
-| Freigabe | Kein Rollout ohne einen vollständig erfolgreichen Gesamtlauf für genau diesen Stand. Die Freigabe in der Admin-App verweist auf den Bericht. |
+| Freigabe | Kein Start, Monats-Release oder Umbau ohne einen vollständig erfolgreichen Gesamtlauf für genau diesen Stand; die Freigabe in der Admin-App verweist auf den Bericht. Fehlerbehebungen (K1/K2) brauchen ihn nur bei Hinweis auf andere Teile ([36](36-release-zyklus-rueckfall.md)). |
 | Ausgesetzte Tests | Fehlt ein virtuelles System, wird der Test als **ausgesetzt** geführt: was fehlt, warum, seit wann, was stattdessen geprüft wurde, und bis wann es gelöst sein soll. Ausgesetzte Tests erscheinen in jedem Bericht oben. |
 | Kein Abschalten | Ein fehlschlagender Test darf nicht abgeschaltet werden, um eine Freigabe zu bekommen. |
 | Gleiche IDs | Der Gesamttest verwendet die Szenario-IDs aus [tests/szenarien.md](../tests/szenarien.md). |
@@ -69,7 +70,7 @@ Ein Lauf beginnt mit einer leeren, frisch aufgesetzten Staging-Umgebung und ende
 | Android-Emulator | Linux-VM mit verschachtelter Virtualisierung (KVM) im Proxmox-Cluster |
 | WPF-Oberfläche | Windows-VM |
 | Steuerung | ein Testleiter (`ppc-testlauf`, Rust) im Repository `ShopTest`, der Staging aufbaut, die Abläufe parallel startet und den Bericht schreibt |
-| Auslöser | jeder Rollout-Kandidat aus dem Shop-Repository |
+| Auslöser | jeder Monats-Release- und Umbau-Kandidat, jede Nacht, Rückfalltest bei Major-Versionen ([36](36-release-zyklus-rueckfall.md)) |
 
 ## Zeitplan
 

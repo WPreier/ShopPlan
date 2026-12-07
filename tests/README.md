@@ -22,20 +22,21 @@ Ziel: **Jede Funktion, jede API und jedes MCP-Werkzeug wird automatisch geprüft
 | 3 Modul | ein Dienst mit echter Datenbank: PostgreSQL, Redis, Mailpit als Container | `testcontainers` (Rust) | jeder Commit |
 | 4 Vertrag | jede API gegen ihre OpenAPI-Beschreibung, positiv und negativ (falsche Typen, fehlende Felder, zu große Werte) | `ppc-testclient contract` | jeder Commit |
 | 5 Ende-zu-Ende API | alle Szenarien über HTTP gegen Staging | `ppc-testclient run` | nach jeder Auslieferung auf Staging |
-| 6 Ende-zu-Ende Oberfläche | Browser (Shop, Zustell-PWA), Windows-App | Playwright (JavaScript), FlaUI (C#) | nach jeder Auslieferung auf Staging |
+| 6 Ende-zu-Ende Oberfläche | Browser (Shop, Zustellseite), Windows-App | Playwright (JavaScript), FlaUI (C#) | nach jeder Auslieferung auf Staging |
 | 7 Barrierefreiheit | jede Seitenvorlage | axe-core über Playwright | nach jeder Template-Änderung |
 | 8 Last | 200 gleichzeitige Besucher, 20 gleichzeitige Bestellungen, seda-Speicherbudget | `goose` (Rust) | vor jedem Start und monatlich |
 | 9 KI-Prüfung | erkundendes Testen aller Szenarien, Rechtsprüfung der Seiten | KI-Agent mit `ppc-test-mcp` und Browser | wöchentlich und vor jedem Start |
 | 10 Sicherheit | Selbstangriff `ppc-angriff` (automatisch) und Angriffstag je Angreifer (von Hand), [32](../docs/32-selbstangriff-sicherheit.md) | ShopTest, `testssl.sh`, `nuclei`, `ffuf`; Grundlage: Ebenen 2, 4, 5 | automatisch in jedem Gesamttest; von Hand vierteljährlich |
 | 11 Rauchtest | alle Funktionen und alle Schnittstellen IF-01 bis IF-24 hin und zurück gegen Simulatoren, [31](../docs/31-schnittstellentests-risiko.md) | ShopTest | **nach jeder Änderung**, unter 10 Minuten; in der Produktion alle 5 Minuten als Probe |
-| 12 Gesamttest | kompletter Ablauf mit virtuellen Systemen, [26](../docs/26-gesamttest.md) | ShopTest | vor jedem Rollout und jede Nacht |
+| 12 Gesamttest | kompletter Ablauf mit virtuellen Systemen, [26](../docs/26-gesamttest.md) | ShopTest | vor Start, Monats-Release und Umbau, jede Nacht; bei Fehlerbehebungen nur bei Hinweis auf andere Teile |
+| 13 Rückfalltest | Update und Rückfall auf die Vorversion, [36](../docs/36-release-zyklus-rueckfall.md) | ShopTest | bei jeder Major-Version und auf Wunsch des Entwicklers |
 
 ## Testumgebungen
 
 | Umgebung | Zweck | Besonderheiten |
 |---|---|---|
 | lokal | Entwicklung | Container für PostgreSQL, Redis, Mailpit; Zahlungsanbieter als Stub |
-| Staging | alle automatischen Tests, KI-Prüfung | eigene VMs, Daten anonymisiert; Stripe-**Testmodus**, mPAY24-Testsystem, EBICS-Testzugang bzw. EBICS-Simulator; Testuhr aktiv |
+| Staging | alle automatischen Tests, KI-Prüfung | eigene VMs, Daten anonymisiert; Stripe-**Testmodus**, Simulator-Plugin `pay-sim`, später mPAY24-Testsystem, EBICS-Testzugang bzw. EBICS-Simulator; Testuhr aktiv |
 | Produktion | Betrieb | nur lesende Prüfungen (Erreichbarkeit, Zertifikat, Siegel vorhanden); **keine** Testkäufe |
 
 ## Testdoppel für externe Partner
@@ -66,7 +67,7 @@ Alle Dienste beziehen die Zeit über eine Schnittstelle `Uhr`. In Staging-Builds
 ## Abnahmeregeln
 
 1. Kein Commit ohne grüne Ebenen 1, 3 und 4.
-2. Keine Auslieferung nach Produktion ohne grüne Ebenen 5 bis 7 und 10 bis 12 auf Staging. Jede Änderung, gleich wie klein, löst Ebene 11 aus; keine Änderung gilt als lokal.
+2. Keine Auslieferung nach Produktion ohne grüne Ebenen 5 bis 7 und 10 bis 12 auf Staging, **außer Fehlerbehebungen K1/K2**: dort genügen die Einheiten-Basistests; Ebene 11 läuft direkt nach der Auslieferung, Ebene 12 nur bei Hinweis auf andere Teile ([36](../docs/36-release-zyklus-rueckfall.md)). Jede Änderung, gleich wie klein, löst Ebene 11 aus; keine Änderung gilt als lokal.
 3. Kein Start (1 oder 2) ohne die Ebenen 8 bis 10, ohne fehlerfreien BMD-Testimport und ohne alle Szenarien mit Priorität A.
 4. Jeder gefundene Fehler bekommt zuerst einen Test, der ihn zeigt, dann die Korrektur.
 5. Nach jedem Testlauf prüft `ppc-verify` das Journal der Testumgebung. Ein Testlauf, der das Journal beschädigt, ist rot, auch wenn alle anderen Prüfungen grün sind.
