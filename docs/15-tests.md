@@ -19,7 +19,7 @@ Das vollständige Testkonzept liegt im Ordner [`tests/`](../tests/):
 4. **Jeder Ablauf:** Ende-zu-Ende-Szenarien über `ppc-testclient` gegen Staging. Stripe im Testmodus, Mails in Mailpit; Bank (EBICS), Feeds, Crawler-Quellen, Paketdienst, FinanzOnline und Ticketsystem als Stubs. Die Testuhr deckt alle Fristen ab (Rücktritt, Mahnstufen, Vertragslaufzeiten, Opt-in-Ablauf, OSS-Quartale).
 5. **Wie ein Mensch:** Playwright im Browser für Shop, Konto, Signierseite und Zustellseite (mit virtuellem WebAuthn-Authenticator für Passkeys), FlaUI für die Admin-App, axe-core für Barrierefreiheit.
 6. **Wie ein Prüfer:** Ein KI-Agent arbeitet mit `ppc-test-mcp` und einem Browser den Katalog ab und prüft die Rechtsangaben.
-7. **Integrität:** Nach jedem Testlauf prüft `ppc-verify` Journal und Postausgang.
+7. **Integrität:** Nach jedem Testlauf prüft `ppc-verify` das Journal.
 8. **Belege:** Jede Belegvorlage wird mit Beispieldaten erzeugt, auf PDF/A geprüft (veraPDF) und gegen ein Referenzbild verglichen; jede E-Rechnung gegen das ebInterface- bzw. UBL-Schema und die EN-16931-Regeln.
 
 Neu in 1.0.2: **Release-Regeln** mit Tests je Fehlerklasse und **Rückfalltest** (Ebene 13, REL-01 bis REL-06, [36](36-release-zyklus-rueckfall.md)); Zahlungs-API mit Plugins (ZAH-16 bis ZAH-19); Zustellstaffel (LIE-25 bis LIE-29); Servicedienste (DZ-01 bis DZ-06, ZT-01 bis ZT-05, KI-09, KI-10); Mehrlager (LAG-01 bis LAG-06); Zustellseite im Browser statt App.

@@ -1,6 +1,6 @@
 # 27 Skalierung: 1 bis m Eingänge mit 1 bis n Datenspeichern und Diensten
 
-> **Korrektur 1.0.5:** Wo dieses Kapitel Redis nennt, gilt: zum Start ohne Redis (O-80), Sitzungen, Warenkörbe, Limits und Tokens in PostgreSQL bzw. in sedat. Idempotenz dauerhaft in PostgreSQL. Ausfallmodell in [40](40-ausfallmodell-integritaet.md).
+> **Korrektur 1.0.5:** Wo dieses Kapitel Redis nennt, gilt: zum Start ohne Redis (entschieden O-80), Sitzungen, Warenkörbe, Limits und Tokens in PostgreSQL bzw. in sedat. Idempotenz dauerhaft in PostgreSQL. Ausfallmodell in [40](40-ausfallmodell-integritaet.md).
 
 **Vorgabe (6.12.2026):** Der Shop muss möglichst mehrprozessor- und mehrrechnerfähig sein: **1 bis m Frontends** arbeiten mit **1 bis n Datenspeichern und sonstigen Diensten** zusammen. Dieses Kapitel beschreibt die Architektur für diese n:m-Beziehungen und wie die Teile miteinander sprechen.
 
@@ -34,7 +34,7 @@ Das Mengengerüst (bis 100 Bestellungen pro Tag) braucht anfangs keine Skalierun
 | Edge → Dienste | m:k | HTTP/2 über TLS 1.3 (X25519MLKEM768), jede Anfrage HMAC-signiert, mit **Idempotenz-Schlüssel** | **clientseitige Lastverteilung** in `sedat-kern`: Liste der Dienstknoten aus der Konfiguration, Gesundheitsprüfung, Round Robin, Wiederholung bei Fehler auf einem anderen Knoten |
 | Dienste → PostgreSQL | k:n | TLS (PQC), `scram-sha-256` | **Schreiben** immer auf den Schreibknoten (über einen festen Namen, der bei Umschaltung neu zeigt); **Lesen** für Katalog, Suche und Auswertungen auf Leseknoten; was der Kunde gerade geschrieben hat, liest er vom Schreibknoten |
 | Dienste → Redis | k:1 bzw. k:n | TLS | ein Haupt-Redis mit Replikat; ab Bedarf Redis Cluster nach Schlüssel verteilt |
-| Dienste → Einzeldienste | k:1 | **Warteschlange in PostgreSQL** (Postausgang, Aufträge), Benachrichtigung über `LISTEN/NOTIFY` | Wer die Leiter-Sperre hält, arbeitet; die anderen warten |
+| Dienste → Einzeldienste | k:1 | **Warteschlange in PostgreSQL** (Aufträge), Benachrichtigung über `LISTEN/NOTIFY` | Wer die Leiter-Sperre hält, arbeitet; die anderen warten |
 | ppc-pubd → Edge | 1:m | jede neue Seiten-Generation geht an **alle** Edge-Knoten | zweistufig: erst an alle verteilen und prüfen, dann überall umschalten; ein Knoten ohne neue Generation wird aus dem DNS genommen, bis er gleichzieht |
 | Apps, Admin → Dienste | viele:k | wie Edge → Dienste | wie oben |
 

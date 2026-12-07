@@ -53,17 +53,15 @@ Jede Einheit mit Seriennummer hat ihre eigene `unit_id`. Kosten werden nicht gem
 
 Das Letzte ist auch für die Produkthaftung wichtig: Der Händler haftet, wenn er den Lieferanten nicht nennen kann.
 
-## Schreibweg: Postausgang (Outbox)
+## Schreibweg: geschützte Datenbankfunktion
 
-> **Korrektur 1.0.5:** Empfohlen wird stattdessen eine geschützte PostgreSQL-Funktion `journal.buchen()` in derselben Transaktion (O-79). Bleibt die Outbox, gelten die zusätzlichen Zustandsregeln aus [40](40-ausfallmodell-integritaet.md). Der genaue Hash-Vertrag und der Merkle-Baum stehen ebenfalls dort.
+**Entschieden 7.12.2026 (O-79, Wolfgang Preier; ersetzt E-01 A):** ppc-core schreibt das Journal-Ereignis **in derselben Transaktion** wie den Geschäftsvorgang, über die geschützte Funktion `journal.buchen(antrag)`:
 
-Nur ppc-ledger schreibt ins Journal. Damit Auftrag, Belegnummer und Journal-Ereignis trotzdem zusammenpassen, gilt:
-
-1. ppc-core schreibt in **seiner** Transaktion den Geschäftsvorgang und einen **Ereignisantrag** in `postausgang.antrag` (UUID, Typ, kanonischer Inhalt, Belegnummer, Zeitpunkt).
-2. ppc-ledger liest neue Anträge (`LISTEN/NOTIFY`, dazu Abfrage alle 2 Sekunden), vergibt `seq`, berechnet den Hash und schreibt das Ereignis. In derselben Transaktion setzt es die Quittung am Antrag (`event_id`, `seq`).
-3. ppc-core wartet bei Bestellungen synchron auf die Quittung (Ziel unter 1 Sekunde), bei Hintergrundvorgängen nicht.
-4. Ein Antrag wird genau einmal übernommen (Eindeutigkeit über die Antrags-UUID). Abgelehnte Anträge (Schemafehler) erzeugen Alarm, nie ein stilles Verwerfen.
-5. `ppc-verify` prüft, dass jeder Antrag genau ein Ereignis hat und kein Ereignis ohne Antrag existiert.
+1. Eigentümer der Funktion und der Journaltabellen ist die Rolle `ppc_ledger` (`SECURITY DEFINER`, fester `search_path`). `ppc_core` hat nur `EXECUTE`, kein `INSERT`, `UPDATE` oder `DELETE`. Die Rechtetrennung bleibt erhalten.
+2. Die Funktion prüft Typ und Schema-Version, vergibt `seq` unter Sperre (`pg_advisory_xact_lock`), rechnet den Hash nach dem Hash-Vertrag ([40](40-ausfallmodell-integritaet.md)) und schreibt das Ereignis.
+3. Scheitert das Journal, scheitert der ganze Vorgang. Einen Zustand „Vorgang gespeichert, Journal fehlt“ gibt es nicht; der frühere Postausgang (`postausgang.antrag`) und die synchrone Quittung entfallen.
+4. Eindeutigkeit über die Antrags-UUID; eine Wiederholung derselben Anfrage erzeugt kein zweites Ereignis.
+5. Der Dienst `ppc-ledger` schreibt keine Ereignisse mehr. Er siegelt, legt im WORM-Speicher ab und bildet die Merkle-Bäume. `ppc-verify` prüft weiter Kette, Siegel und Sichten.
 
 ## Technische Absicherung
 
@@ -219,7 +217,7 @@ Wer volle Rechte über Server und Datenbank hat, kann technisch Daten verändern
 
 Das Journal enthält nur ein Pseudonym (`customer_ref`). Personendaten und die Zuordnung `customer_ref` → Kunde liegen im Schema `kunde`. Solange ein Kundenkonto besteht, bleibt die Kundenakte vollständig sichtbar ([20](20-kundenkonto.md)).
 
-**Löschung auf Wunsch (Korrektur 1.0.5, Vorschlag O-78):** Es gelten die Regeln aus [39](39-datenklassen-loeschung.md). Kurz: Konto und Beziehungsdaten werden sofort gelöscht; Journal und Belege sind Pflichtaufzeichnungen und werden **gesperrt**; die Zuordnung `customer_ref` → Kunde bleibt gesperrt bis zum Ende der längsten Frist. Das Journal gilt als personenbezogen, solange irgendwo eine Zuordnung besteht; es enthält keine Klartext-Personendaten.
+**Löschung auf Wunsch (entschieden 7.12.2026, O-78):** Es gelten die Regeln aus [39](39-datenklassen-loeschung.md). Kurz: Konto und Beziehungsdaten werden sofort gelöscht; Journal und Belege sind Pflichtaufzeichnungen und werden **gesperrt**; die Zuordnung `customer_ref` → Kunde bleibt gesperrt bis zum Ende der längsten Frist. Das Journal gilt als personenbezogen, solange irgendwo eine Zuordnung besteht; es enthält keine Klartext-Personendaten.
 
 Folgende Werte sind Sichten, die jederzeit neu aufbaubar sind:
 - Bestände, offene Posten, Kundenguthaben

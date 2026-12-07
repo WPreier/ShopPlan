@@ -42,27 +42,7 @@
 
 ## Löschfristen
 
-> **Korrektur 1.0.5:** Die vollständige, verbindliche Fristentabelle steht in [39](39-datenklassen-loeschung.md). Die Tabelle unten ist die frühere Fassung; wo sie abweicht, gilt Kapitel 39 (Standort der Zustellung 30 Tage, OSS 10 Jahre, KI-Anfragen 90 Tage, Sperre statt Löschung der Zuordnung). Für den Standort der Zustellung ist vor Stufe 3 eine Datenschutz-Folgenabschätzung zu machen (V-30). Die lokale KI verarbeitet Kundenmails und Anfragen; sie steht im Verarbeitungsverzeichnis ([41](41-architektur-sicherheit-pruefung.md), Abschnitt 10).
-
-| Daten | Frist |
-|---|---|
-| Kundenakte bei bestehendem Konto | solange das Konto besteht |
-| Belege und Buchungsdaten | 7 Jahre ab Ende des Kalenderjahres (§ 132 BAO), länger bei laufenden Verfahren |
-| Kundenkonto auf Wunsch des Kunden | **sofort** mit allen verbundenen Daten gelöscht, Zuordnung `customer_ref` gelöscht; nur gesetzlich aufzubewahrende Belege bleiben im WORM-Archiv bis Fristende ([20](20-kundenkonto.md)) |
-| Personendaten nach Kontoschließung ohne Löschwunsch | gesperrt bis zum Ende der Aufbewahrungspflicht, dann gelöscht |
-| Gewährleistungsrelevante Daten | Gewährleistungsfrist + 3 Jahre (Verjährung) |
-| Server-Logs | IP nach 24 Stunden gekürzt, vollständige Logs 7 Tage |
-| Fotos bei Abstellung | 6 Monate, sofern kein Streitfall |
-| Newsletter- und Alarmanmeldungen | bis zum Widerruf; Einwilligungsnachweis 3 Jahre danach |
-| Nicht bestätigte Opt-ins | 48 Stunden |
-| Warenkörbe | 7 Tage |
-| Push-Token der App | bis zur Abmeldung oder 90 Tage ohne Nutzung |
-| Standortpunkte von Zustellfahrten | 30 Tage |
-| GPS-Spur der Zeiterfassung | 30 Tage; Arbeitszeiten und Leistungsnachweise wie Belege |
-| Einträge im Passwortsafe | bis der Kunde sie widerruft oder der Vertrag endet; Abrufprotokoll 1 Jahr |
-| Kontaktanfragen ohne Vertrag | 1 Jahr |
-
-Gelöscht wird automatisch durch einen täglichen Lauf; das Journal bleibt pseudonym erhalten.
+**Entschieden 7.12.2026 (O-78):** Die verbindliche Fristentabelle und die Löschregeln stehen ausschließlich in [39](39-datenklassen-loeschung.md). Die frühere Tabelle dieses Abschnitts ist entfallen. Für den Standort der Zustellung ist vor Stufe 3 eine Datenschutz-Folgenabschätzung zu machen (V-30). Die lokale KI verarbeitet Kundenmails und Anfragen und steht im Verarbeitungsverzeichnis ([41](41-architektur-sicherheit-pruefung.md), Abschnitt 10).
 
 ## Auftragsverarbeitung
 

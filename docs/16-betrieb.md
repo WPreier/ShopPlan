@@ -1,6 +1,6 @@
 # 16 Betrieb
 
-> **Korrektur 1.0.5:** Datenbank: synchroner Bereitschaftsknoten, WAL-Archiv in eigener Administrationsdomäne, manueller Wechsel nach [40](40-ausfallmodell-integritaet.md). Redis entfällt zum Start (O-80). Notfallhandbuch außerhalb des RZ und zweiter Notfallzugang ([41](41-architektur-sicherheit-pruefung.md), Abschnitt 6).
+> **Korrektur 1.0.5:** Datenbank: synchroner Bereitschaftsknoten, WAL-Archiv in eigener Administrationsdomäne, manueller Wechsel nach [40](40-ausfallmodell-integritaet.md). Redis entfällt zum Start (entschieden O-80). Notfallhandbuch außerhalb des RZ und zweiter Notfallzugang ([41](41-architektur-sicherheit-pruefung.md), Abschnitt 6).
 
 ## Rechenzentrum
 
@@ -47,7 +47,7 @@ Zusätzlich holt ein getrennter Sicherungsrechner mit eigenen Zugangsdaten eine 
 
 Aktive Proben, Rauchtest in der Produktion und die öffentliche Statusseite stehen in [33](33-ueberwachung-statusseite.md). Prometheus sammelt Messwerte von sedat, seda, ppc-edge, ppc-payhook, ppc-mcp, ppc-core, PostgreSQL und Redis. Alarme gehen über M-Con bei:
 - Fehler von ppc-verify, fehlendem Tagessiegel, nicht veröffentlichtem Siegel
-- Anträgen im Postausgang ohne Quittung nach 1 Minute
+- gescheiterten Aufrufen von `journal.buchen()` (sofort)
 - fehlgeschlagenem Feed- oder Crawler-Lauf, Preisvorschlägen älter als 24 Stunden
 - seda-Speicher über 90 %, abgelehnter Datei wegen falschem Hash
 - Webhook ohne Zuordnung, offener Erstattung ab Tag 10 nach Widerruf

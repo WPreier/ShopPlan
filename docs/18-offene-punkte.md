@@ -75,11 +75,11 @@
 | O-75 | Registrierkassenpflicht: bestätigen, dass Online-Zahlungen, Überweisung und Lastschrift keine Barumsätze sind und vor Ort nicht kassiert wird | Steuerberatung | V-01 |
 | O-76 | Entsorgung gegen Pauschale: Pflichten nach AWG (Abfallsammler, Aufzeichnungen, Erlaubnis), Abgrenzung zur kostenlosen Händler-Rücknahme nach EAG-VO | WKO | Start 1 |
 | O-77 | Termin des Monats-Release (Vorschlag: erster Dienstag im Monat, 20 Uhr) | Wolfgang Preier | Woche 1 |
-| O-78 | **Löschregeln freigeben** ([39](39-datenklassen-loeschung.md)): Sperre statt sofortiger Löschung der Zuordnung, lebenslange Akte als Wahl des Kunden, inaktive Konten nach 3 Jahren | Wolfgang Preier | Stufe 0 |
-| O-79 | **Journal-Schreibweg:** geschützte PostgreSQL-Funktion in derselben Transaktion (Empfehlung) oder Outbox wie bisher (E-01 A) | Wolfgang Preier | Woche 2 |
-| O-80 | **Redis zum Start weglassen** (Empfehlung) oder behalten | Wolfgang Preier | Woche 2 |
+| O-78 | ~~Löschregeln freigeben~~ **entschieden 7.12.2026:** Regeln aus [39](39-datenklassen-loeschung.md) gelten so | – | erledigt |
+| O-79 | ~~Journal-Schreibweg~~ **entschieden 7.12.2026:** geschützte PostgreSQL-Funktion `journal.buchen()` in derselben Transaktion; Outbox entfällt (ersetzt E-01 A) | – | erledigt |
+| O-80 | ~~Redis zum Start~~ **entschieden 7.12.2026:** kein Redis; Sitzungen, Warenkörbe, Tokens, Sperren in PostgreSQL | – | erledigt |
 | O-81 | Fehlerdomänen D2 (Bereitschaftsknoten: anderer Host, anderer Speicher; besser anderer Raum) und D3 (Archiv außerhalb des RZ, eigene Administrationsdomäne) festlegen | Wolfgang Preier | Woche 2 |
-| O-82 | **Admin-Sicherheit in vier Stufen** statt Passkey bei jeder Änderung (Empfehlung); Hardware-Schlüssel für Stufe 4 beschaffen | Wolfgang Preier | Woche 3 |
+| O-82 | ~~Admin-Sicherheit~~ **entschieden 7.12.2026:** vier Stufen; offen bleibt nur die Beschaffung von zwei Hardware-Schlüsseln (FIDO2) für Stufe 4 und den Notfallzugang | Wolfgang Preier | Woche 3 |
 | O-83 | interner Stundensatz und km-Satz für die Deckungsbeitragsrechnung (Vorschlag 105 €/h, 0,50 €/km); Mindestdeckungsbeitrag je Bestellung (Vorschlag 5 %) | Wolfgang Preier | Stufe 1 |
 | O-84 | CSV-Import als nicht verbindlicher Warenkorb-Entwurf zulassen (lockert SV-03) | Wolfgang Preier | Stufe 4 |
 
