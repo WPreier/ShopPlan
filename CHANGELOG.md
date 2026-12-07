@@ -2,6 +2,11 @@
 
 Ab Fassung 1.0.1 gilt: Jede Änderung, gleich von wem sie kommt (Wolfgang Preier oder weitere Prüfer), wird hier mit Wer, Was und Wann dokumentiert und bekommt die nächste Versionsnummer (Patch + 1).
 
+## 1.0.4 – 2026-12-07
+
+- Wer: Claude (Opus 5.5), beauftragt von Wolfgang Preier (7.12.2026, 22:54 Uhr).
+- **Gesamtdokument im Repository:** [`gesamt/shopplan-gesamt.md`](gesamt/shopplan-gesamt.md) mit allen Teilen in einer Datei (README, Kapitel 00 bis 38, Rechtsregister, Review, CHANGELOG), erzeugt mit `gesamt/erzeugen.sh`; wird bei jeder Fassung neu erzeugt. Inhaltlich keine Änderung am Plan.
+
 ## 1.0.3 – 2026-12-07
 
 - Wer: Claude (Opus 5.5), beauftragt von Wolfgang Preier (7.12.2026, 22:45 Uhr). Freigabe zum Zusammenführen von 1.0.2 und 1.0.3 in `main` durch Wolfgang Preier.
