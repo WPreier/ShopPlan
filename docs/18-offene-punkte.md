@@ -46,7 +46,7 @@
 | O-46 | Impressum auf ppc.at: Link auf die abgeschaltete OS-Plattform entfernen, Angaben an den Shop anpassen | intern | sofort |
 | O-47 | ~~HSTS und Sicherheits-Header für `www` und `medien`~~ **erledigt 6.12.2026**: sedat 0.2.1 bis 0.2.4 | – | erledigt |
 | O-48 | Aufteilung der Zahlarten: **wieder offen (7.12.2026)**. Zuerst nur Stripe für alle Online-Zahlarten; mPAY24-Plugin erst, wenn Stripe läuft und noch Bedarf besteht (oder Unzer bis dahin REST anbietet) | Wolfgang Preier | nach Start 2 |
-| O-49 | Rücktritt nach Kartenzahlung ohne Zustimmung zur Überweisung: wie ohne Erstattung über den Anbieter lösen (§ 14 Abs 1 FAGG); Formulierung der Vereinbarung | Rechtsprüfung | V-09 |
+| O-49 | ~~Rücktritt nach Kartenzahlung ohne Zustimmung zur Überweisung~~ **erledigt 1.0.5:** Erstattung dann über den ursprünglichen Anbieter; jedes Plugin kann erstatten ([42](42-geschaeftsregeln-ablaeufe.md)); Formulierung der Vereinbarung R-41 bleibt bei der Rechtsprüfung | Rechtsprüfung | V-09 |
 | O-50 | ~~Technik der Kunden-App~~ **entschieden 6.12.2026: SwiftUI und Jetpack Compose**, angebunden über API bzw. MCP und damit austauschbar | – | erledigt |
 | O-51 | ~~Windows und Mac~~ **entschieden 6.12.2026: installierbare Web-App** | – | erledigt |
 | O-52 | ~~Apple-Regeln~~ **entschieden 6.12.2026:** App regulär in beiden Stores; ohne Konto keine Bestellung, sonst alles nutzbar; Abos und Hosting nur im Web abschließen | Apple (Prüfung mit V-17) | V-17 |
@@ -55,7 +55,7 @@
 | O-55 | ~~Routenplaner~~ **entschieden 6.12.2026: Valhalla** als eigener interner Dienst, OSM-Daten Mitteleuropa lokal, Schnittstelle `RoutePlanner` ([28](28-eingang-sedat-cluster.md)) | intern | Woche 17 |
 | O-56 | Paketversand: eigenes Etikett des Paketdienstes und Gefahrgutzeichen (Lithium-Batterien) neben dem QR-Etikett | Paketdienst, WKO | V-06 |
 | O-57 | ~~Mac für den iOS-Simulator~~ **entschieden 6.12.2026: Mac mini** (Kauf durch PPC), erst mit der App (später) | Wolfgang Preier | später |
-| O-58 | ~~Umschaltung PostgreSQL~~ **entschieden 6.12.2026:** PostgreSQL fällt nicht aus; kein automatisches Umschalten, Schutz gegen Datenverlust über WAL-Archiv und Sicherung | – | erledigt |
+| O-58 | ~~PostgreSQL fällt nicht aus~~ **neu 1.0.5:** Annahme entfällt; Ausfallmodell mit synchronem Bereitschaftsknoten, Schreibstopp und manuellem Wechsel ([40](40-ausfallmodell-integritaet.md)); Standort siehe O-81 | – | ersetzt |
 | O-59 | ~~Repository für den Gesamttest~~ **erledigt 6.12.2026:** Repository `ShopTest` angelegt | – | erledigt |
 | O-60 | ~~Eingang~~ **entschieden 6.12.2026:** sedat wird zentraler Eingang; Wolfgang baut sedat zum sicheren n:m-IP-Frontend-Proxy aus ([28](28-eingang-sedat-cluster.md)) | – | erledigt |
 | O-61 | sedat-Ausbau zum n:m-Proxy (Wolfgang): Termin, damit die Dienste ab Woche 8 hinter sedat laufen; Funktionsliste S-01 bis S-09 als Vorschlag | Wolfgang Preier | V-18 |
@@ -75,5 +75,12 @@
 | O-75 | Registrierkassenpflicht: bestätigen, dass Online-Zahlungen, Überweisung und Lastschrift keine Barumsätze sind und vor Ort nicht kassiert wird | Steuerberatung | V-01 |
 | O-76 | Entsorgung gegen Pauschale: Pflichten nach AWG (Abfallsammler, Aufzeichnungen, Erlaubnis), Abgrenzung zur kostenlosen Händler-Rücknahme nach EAG-VO | WKO | Start 1 |
 | O-77 | Termin des Monats-Release (Vorschlag: erster Dienstag im Monat, 20 Uhr) | Wolfgang Preier | Woche 1 |
+| O-78 | **Löschregeln freigeben** ([39](39-datenklassen-loeschung.md)): Sperre statt sofortiger Löschung der Zuordnung, lebenslange Akte als Wahl des Kunden, inaktive Konten nach 3 Jahren | Wolfgang Preier | Stufe 0 |
+| O-79 | **Journal-Schreibweg:** geschützte PostgreSQL-Funktion in derselben Transaktion (Empfehlung) oder Outbox wie bisher (E-01 A) | Wolfgang Preier | Woche 2 |
+| O-80 | **Redis zum Start weglassen** (Empfehlung) oder behalten | Wolfgang Preier | Woche 2 |
+| O-81 | Fehlerdomänen D2 (Bereitschaftsknoten: anderer Host, anderer Speicher; besser anderer Raum) und D3 (Archiv außerhalb des RZ, eigene Administrationsdomäne) festlegen | Wolfgang Preier | Woche 2 |
+| O-82 | **Admin-Sicherheit in vier Stufen** statt Passkey bei jeder Änderung (Empfehlung); Hardware-Schlüssel für Stufe 4 beschaffen | Wolfgang Preier | Woche 3 |
+| O-83 | interner Stundensatz und km-Satz für die Deckungsbeitragsrechnung (Vorschlag 105 €/h, 0,50 €/km); Mindestdeckungsbeitrag je Bestellung (Vorschlag 5 %) | Wolfgang Preier | Stufe 1 |
+| O-84 | CSV-Import als nicht verbindlicher Warenkorb-Entwurf zulassen (lockert SV-03) | Wolfgang Preier | Stufe 4 |
 
 Entfallen gegenüber 0.4.1: O-10 (Hosting bei Malama, das Rechenzentrum stellt PPC selbst), O-11, O-16, O-17 (Barcode-Erkennung, jetzt eingebundene Bibliothek).

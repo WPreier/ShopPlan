@@ -1,5 +1,7 @@
 # 22 Datenschutz
 
+> **Korrektur 1.0.5:** Verbindliche Datenklassen und Fristen: [39](39-datenklassen-loeschung.md).
+
 ## Grundsätze
 
 1. Nur notwendige Daten; Personendaten getrennt vom Journal (Pseudonym `customer_ref`).
@@ -39,6 +41,8 @@
 | Zubehör-Auswertung | nur Artikel-Paare aus Bestellungen, ohne Personenbezug | Vorschläge | lit f | – |
 
 ## Löschfristen
+
+> **Korrektur 1.0.5:** Die vollständige, verbindliche Fristentabelle steht in [39](39-datenklassen-loeschung.md). Die Tabelle unten ist die frühere Fassung; wo sie abweicht, gilt Kapitel 39 (Standort der Zustellung 30 Tage, OSS 10 Jahre, KI-Anfragen 90 Tage, Sperre statt Löschung der Zuordnung). Für den Standort der Zustellung ist vor Stufe 3 eine Datenschutz-Folgenabschätzung zu machen (V-30). Die lokale KI verarbeitet Kundenmails und Anfragen; sie steht im Verarbeitungsverzeichnis ([41](41-architektur-sicherheit-pruefung.md), Abschnitt 10).
 
 | Daten | Frist |
 |---|---|

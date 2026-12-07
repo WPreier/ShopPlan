@@ -1,5 +1,7 @@
 # 10 Rückgaben, Gutschriften, Guthaben und Entsorgung
 
+> **Korrektur 1.0.5:** Erstattung bevorzugt per Überweisung, wenn vereinbart; sonst über den ursprünglichen Zahlungsanbieter. Guthaben nie Voraussetzung. Teilrückgaben rechnen Rabatte anteilig zurück ([42](42-geschaeftsregeln-ablaeufe.md), Abschnitt 1 und 3).
+
 ## Regeln
 
 | Fall | Ablauf | Gutschrift |

@@ -1,5 +1,7 @@
 # 27 Skalierung: 1 bis m Eingänge mit 1 bis n Datenspeichern und Diensten
 
+> **Korrektur 1.0.5:** Wo dieses Kapitel Redis nennt, gilt: zum Start ohne Redis (O-80), Sitzungen, Warenkörbe, Limits und Tokens in PostgreSQL bzw. in sedat. Idempotenz dauerhaft in PostgreSQL. Ausfallmodell in [40](40-ausfallmodell-integritaet.md).
+
 **Vorgabe (6.12.2026):** Der Shop muss möglichst mehrprozessor- und mehrrechnerfähig sein: **1 bis m Frontends** arbeiten mit **1 bis n Datenspeichern und sonstigen Diensten** zusammen. Dieses Kapitel beschreibt die Architektur für diese n:m-Beziehungen und wie die Teile miteinander sprechen.
 
 ## Ziel und Grenzen
@@ -63,7 +65,7 @@ Manche Aufgaben dürfen nur einmal gleichzeitig laufen: das Journal (fortlaufend
 | 3 | zusätzlich **Leseknoten** für Katalog, Suche, Auswertungen, Crawler | wenn Lesen den Schreibknoten bremst |
 | 4 | **Aufteilung nach Fachbereich** in eigene Datenbanken: Shop und Journal, Marktpreise und Crawler, Statistik | wenn ein Bereich viel Last erzeugt; die Schemas sind dafür schon getrennt ([05](05-daten-postgresql-redis.md)) |
 
-**Vorgabe O-58 (6.12.2026):** PostgreSQL fällt nicht aus. Der Plan nimmt an, dass Hardware und VM-Software darunter immer korrekt laufen und alle Updates installiert sind. Deshalb **kein automatisches Umschalten** (kein `pg_auto_failover`). Gegen Datenverlust durch Angriff oder Bedienfehler bleiben laufende WAL-Archivierung, tägliche Vollsicherung und Wiederherstellung auf jeden Zeitpunkt ([16](16-betrieb.md), [32](32-selbstangriff-sicherheit.md)).
+**Korrektur 1.0.5:** Die Annahme „PostgreSQL fällt nicht aus“ entfällt. Es gilt das Ausfallmodell aus [40](40-ausfallmodell-integritaet.md): synchroner Bereitschaftsknoten in einer anderen Fehlerdomäne, definierter Schreibstopp, getesteter manueller Wechsel mit Abschottung des alten Schreibknotens und Generationsnummer, damit nie zwei Knoten schreiben. Bisheriger Text: ~~PostgreSQL fällt nicht aus. Der Plan nimmt an, dass Hardware und VM-Software darunter immer korrekt laufen und alle Updates installiert sind. Deshalb **kein automatisches Umschalten** (kein `pg_auto_failover`). Gegen Datenverlust durch Angriff oder Bedienfehler bleiben laufende WAL-Archivierung, tägliche Vollsicherung und Wiederherstellung auf jeden Zeitpunkt ([16](16-betrieb.md), [32](32-selbstangriff-sicherheit.md)).~~
 
 ### 6. Dienstverzeichnis ohne Zusatzsystem
 

@@ -1,5 +1,7 @@
 # 30 Lokale Sicherung unabhängig von GitHub
 
+> **Korrektur 1.0.5:** `git clone --mirror` allein ist keine historische Sicherung (er übernimmt Löschungen). Zusätzlich täglich inkrementelle, deduplizierte Sicherungen mit unveränderbaren Ständen, auch für Git-LFS, Releases, Build-Werkzeuge und Konfigurationen ([41](41-architektur-sicherheit-pruefung.md), Abschnitt 6).
+
 **Vorgabe (6.12.2026):** GitHub kann den Zugriff auf das gesamte System ohne Warnung einseitig beenden und sperren. Deshalb werden der komplette Softwarestand, Planungsunterlagen, Zusatzdokumente, Rechtstexte, Programme, Skripte, Bilder und Videos **lokal auf dem persönlichen PC** von Wolfgang gespeichert und getrennt manuell gesichert.
 
 ## Was gespiegelt wird

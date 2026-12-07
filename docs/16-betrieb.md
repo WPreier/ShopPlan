@@ -1,5 +1,7 @@
 # 16 Betrieb
 
+> **Korrektur 1.0.5:** Datenbank: synchroner Bereitschaftsknoten, WAL-Archiv in eigener Administrationsdomäne, manueller Wechsel nach [40](40-ausfallmodell-integritaet.md). Redis entfällt zum Start (O-80). Notfallhandbuch außerhalb des RZ und zweiter Notfallzugang ([41](41-architektur-sicherheit-pruefung.md), Abschnitt 6).
+
 ## Rechenzentrum
 
 Rechenzentrum, Netz und Sicherung sind Sache von PPC und gelten für den Plan als gegeben:

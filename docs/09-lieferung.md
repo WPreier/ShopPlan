@@ -43,7 +43,7 @@ Was ein Browser kann und was nicht, bestimmt den Umfang:
 
 | Funktion | Umsetzung im Browser | Unterschied zur früher geplanten App |
 |---|---|---|
-| Anmeldung | **Passkey** am Handy (Face ID, Fingerabdruck); nur freigegebene Zusteller; jedes Handy in der Admin-App einzeln sperrbar | gleich |
+| Anmeldung | **Passkey** am Handy (Face ID, Fingerabdruck); Passkey identifiziert den Zusteller, **nicht das Gerät** (Gerät wird getrennt registriert, Korrektur 1.0.5); nur freigegebene Zusteller; jedes Handy in der Admin-App einzeln sperrbar | gleich |
 | **Zusteller-ID** | jede Person hat eine Zusteller-ID; jede Zustellaktion wird mit der Passkey-Bestätigung (WebAuthn-Signatur über die Daten der Aktion) verbunden | statt eigenem Geräteschlüssel dient der **Passkey** als Gerätebindung; keine eigene PKI |
 | **Passwortsafe für Zutritt** | Zugangsdaten liegen verschlüsselt auf dem Server. Entschlüsselt wird im Browser mit einem Schlüssel, der aus dem **Passkey abgeleitet** wird (WebAuthn-Erweiterung PRF; Safari ab iOS 18, Chrome ab Android 14 mit Google-Passwortmanager, zu prüfen in Woche 17). Angezeigt wird nur, was zum aktuellen Auftrag gehört; jeder Abruf protokolliert; nach dem Schließen nichts gespeichert. Ohne PRF-Unterstützung: Freigabe über den Server nach Passkey-Bestätigung, nur für den laufenden Auftrag. | gleich sicher mit PRF, sonst etwas schwächer (Server sieht den Klartext kurz) |
 | **Zeiterfassung mit GPS** | Start und Stopp auf der Seite; Standort bei jedem Schritt (Start, Ankunft, Übergabe, Stopp) und, **solange die Seite offen ist**, laufend | kein Standort bei gesperrtem Handy |
@@ -67,7 +67,7 @@ Jedes Paket bekommt beim Packen **ein festes QR-Etikett** (siehe „Etiketten“
 
 | Wer scannt | Was er sieht und tun kann |
 |---|---|
-| jemand ohne Berechtigung (normale Kamera) | die **Paketseite als Versandetikett**: Empfängername und Lieferadresse, Gewicht, Größe, Art des Inhalts und vorgeschriebene Sicherheitshinweise (z. B. Lithium-Batterien). Keine Positionen, keine Preise, keine Seriennummern. |
+| jemand ohne Berechtigung (normale Kamera) | **Korrektur 1.0.5:** nur PPC-Kontakt und Hinweis „anmelden für mehr“, **keine Kundendaten** (kein Name, keine Adresse, kein Gewicht, kein Inhalt). Name, Adresse und Pflichthinweise stehen gedruckt auf dem Versandetikett. Die Paket-ID ist zufällig, widerrufbar, und für die Übergabe gibt es zusätzlich einen einmaligen Übergabecode ([41](41-architektur-sicherheit-pruefung.md), Abschnitt 2). |
 | **Zusteller**, im Browser mit Passkey angemeldet (Zusteller-ID) | die Zustellung dieses Pakets: Übergabe, Abstellen, Rücknahme |
 | **Empfänger**, im Browser angemeldet (Paket gehört zu seinem Konto) | Empfang bestätigen, später zurückgeben |
 
