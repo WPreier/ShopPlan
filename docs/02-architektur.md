@@ -18,7 +18,9 @@
 | seda | statische Seiten und Medien aus dem Speicher | Rust | vorhanden 0.2.4, **unverändert** ([03](03-webseiten-seda.md)) |
 | `sedat-kern` | Klon der sedat-Bausteine als Bibliothek: TLS mit aws-lc-rs, ACME DNS-01, Limits, Sperren, Audit-Log, Prometheus | Rust-Crate im PPCShop-Workspace | neu (aus sedat übernommen) |
 | `ppc-edge` | ein Programm mit Modulen: Konto, Warenkorb, Kasse, Suche, Preise/Lager, Widerruf, Rückgabe, Alarme, Newsletter, Zustellung, Signierseite für Empfänger | Rust, je Modul eigener Listener möglich | neu |
-| `ppc-payhook` | Webhooks bzw. Benachrichtigungen von Stripe und mPAY24; eigener Prozess | Rust | neu |
+| `ppc-payhook` | Webhooks bzw. Benachrichtigungen der Zahlungsdienstleister; eigener Prozess, reicht an `ppc-pay` weiter | Rust | neu |
+| `ppc-pay` | **Zahlungs-API**: einzige Schnittstelle von ppc-core zu Online-Zahlungen; spricht über Unix-Socket und JSON mit je einem Plugin pro Zahlungsdienstleister ([08](08-zahlung.md)) | Rust | neu, Vorgabe 7.12.2026 |
+| Zahlungs-Plugins | `pay-stripe` (zuerst), `pay-mpay24` (später, nur bei Bedarf), `pay-sim` (Simulator für Tests); je eigener Prozess und Systembenutzer | Rust bzw. andere Sprache (z. B. C# für SOAP) | neu |
 | `ppc-mcp` | öffentlicher MCP-Server, anonym; eigener Prozess | Rust | neu |
 | `ppc-pubd` | nimmt signierte Seiten-Generationen an, schaltet um, löst seda-Reload aus | Rust | neu |
 | tannbru | Kontaktformular mit ALTCHA, Übergabe an M-Con | Go | vorhanden (Nachfolger von ppc-contact) |
@@ -30,7 +32,7 @@
 | `ppc-verify` | unabhängige Prüfung von Journal, Siegeln, Belegen, Sichten; öffentlich nutzbar | Rust, getrennter Code | neu |
 | `ppc-feed-*` | Importmodule je Distributor bzw. Format | Rust, systemd-Timer | neu |
 | `ppc-crawl` | Marktpreise von Lieferanten, Portalen, Mitbewerbern | Rust, systemd-Timer | neu |
-| Kunden-App iOS / Android | native Oberflächen (SwiftUI, Jetpack Compose) über `ppc-app-kern` (Rust, UniFFI); nur über `konto.<shop>` (API bzw. MCP), dadurch austauschbar ([25](25-kunden-app.md)) | Swift, Kotlin, Rust | neu, entschieden 6.12.2026 (O-50) |
+| Kunden-App iOS / Android | native Oberflächen (SwiftUI, Jetpack Compose) über `ppc-app-kern` (Rust, UniFFI); nur über `konto.<shop>` (API bzw. MCP), dadurch austauschbar ([25](25-kunden-app.md)) | Swift, Kotlin, Rust | **später** (Vorgabe 7.12.2026); Technik entschieden 6.12.2026 (O-50) |
 | `ppc-sitegen` | Katalogseiten, Feeds für Preisvergleich, Sitemap, signiertes Manifest | Rust | neu |
 | `ppc-docgen` | PDF/A-3b aus Vorlagen (Rechnung, Gutschrift, Lieferschein, Bestätigung) mit **eingebetteter E-Rechnung** (Factur-X/CII und ebInterface 6.1), dazu Peppol UBL | Rust, Typst als Bibliothek | neu |
 | `ppc-peppol` | Adapter zu ecosio: E-Rechnungen senden, Status und Eingangsrechnungen abholen ([12](12-buchfuehrung-bmd.md)) | Rust, Teil von ppc-core | neu |
@@ -45,8 +47,7 @@
 | PostgreSQL | System of Record | Linux | neu |
 | Redis | Sitzungen, Warenkörbe, Preis-Cache, Zähler | Linux | neu |
 | PPC Admin | Verwaltung | Windows, WPF, .NET 10 | neu |
-| Zustell-Rolle der PPC-App | Zusteller-ID, Geräteschlüssel, Touren, Scan, Übergabe, Passwortsafe, Zeiterfassung mit GPS, Standort alle 5 Minuten | native App ([25](25-kunden-app.md)) | neu, entschieden 6.12.2026 |
-| Zustell-PWA | Notweg im Browser ohne Hintergrund-Standort und Passwortsafe | Browser | neu |
+| Zustellseite | Zusteller-ID mit Passkey, Touren, Scan, Übergabe, Passwortsafe (Passkey-PRF), Zeiterfassung mit GPS, Standort alle 5 Minuten bei geöffneter Seite ([09](09-lieferung.md)) | Browser, Teil von ppc-edge | neu, Vorgabe 7.12.2026 |
 | Ticketsystem | Tickets | bestehendes Produkt | Anbindung über Stub ([11](11-support-nachverfolgung.md)) |
 | `ppc-testclient`, `ppc-test-mcp` | automatische und KI-gestützte Tests | Rust | neu |
 
@@ -56,7 +57,7 @@ Die Domain des Shops ist noch festzulegen (O-29). Platzhalter `<shop>`:
 
 | Adresse | Dienst | Inhalt |
 |---|---|---|
-| `www.<shop>` | sedat → seda-seiten | Katalog, Inhalts- und Rechtsseiten, Zustell-PWA (Dateien) |
+| `www.<shop>` | sedat → seda-seiten | Katalog, Inhalts- und Rechtsseiten, Dateien der Zustellseite |
 | `medien.<shop>` | sedat → seda-medien | Bilder, 3D-Modelle, Datenblätter |
 | `konto.<shop>` | ppc-edge | alle dynamischen Seiten und APIs (Konto, Warenkorb, Kasse, Suche, Widerruf, Rückgabe, Alarme, Zustell-API, Signierseite) |
 | `pay.<shop>` | ppc-payhook | Webhooks der Zahlungsanbieter |
@@ -99,7 +100,7 @@ Die Edge-VM hat weder Datenbankzugang noch Geheimnisse der Kerndienste außer de
 | ADR-08 | Redis als Cache, nie Quelle der Wahrheit | Vorgabe; Valkey gleichwertig |
 | ADR-09 | Importmodule und Crawler als Rust-Binaries mit systemd-Timern | kein Python/PHP, einzeln austauschbar |
 | ADR-10 | Admin als WPF-App (.NET 10), strikt getrennt über Admin-API und Admin-MCP | Windows Hello und Passkeys; spätere Zusammenführung mit CurdCMS bleibt möglich |
-| ADR-11 | ~~Zustell-App als PWA~~ ersetzt durch die Rolle Zusteller in der nativen PPC-App (O-53, 6.12.2026); PWA nur als Notweg | Hintergrund-Standort und Passwortsafe brauchen eine native App |
+| ADR-11 | Zustellung als **einfache Webseite im Browser** (Vorgabe 7.12.2026; die native Zusteller-Rolle aus O-53 ist aufgehoben) | Handy-Apps später; Standort nur bei geöffneter Seite, Passwortsafe über Passkey-PRF |
 | ADR-12 | Alle Mails über M-Con; Texte erzeugt ppc-core | M-Con bleibt unverändert und wiederverwendbar |
 | ADR-13 | Zahlungsadapter; Stripe, SEPA über EBICS, EPC-QR | Kosten, kein Anbieter-Lock-in |
 | ADR-14 | Hybride Kryptografie im Schlüsselaustausch und in den Siegeln | Belege und Siegel 7 Jahre prüfbar, Schutz vor späterer Entschlüsselung |
@@ -108,7 +109,7 @@ Die Edge-VM hat weder Datenbankzugang noch Geheimnisse der Kerndienste außer de
 | ADR-17 | Layout-Vertrag statt gemeinsamer Template-Dateien; askama im Shop; Liquid als spätere gemeinsame Template-Sprache für Rust und .NET | Prüfung beim Bauen; Weg zur Zusammenführung mit CurdCMS offen |
 | ADR-18 | Rechnungen über Typst-Vorlagen, E-Rechnung ebInterface 6.1 | grafisch gestaltbar, PDF/A, österreichischer Standard |
 | ADR-19 | Tickets im externen Ticketsystem | vorhandenes Produkt; keine zweite Ticketverwaltung |
-| ADR-21 | Native Kunden-App für iPhone und Android ohne eigene Geschäftslogik und ohne lokale Geschäftsdaten | Vorgabe; Server bleibt einzige Wahrheit |
+| ADR-21 | Native Kunden-App für iPhone und Android ohne eigene Geschäftslogik und ohne lokale Geschäftsdaten, **auf später verschoben** (7.12.2026) | Vorgabe; Server bleibt einzige Wahrheit |
 | ADR-22 | seda bleibt unverändert (0.2.4); fehlende Funktionen werden außerhalb von seda gelöst oder hingenommen | Vorgabe |
 | ADR-23 | Alle Prozesse zustandslos, Arbeit über Warteschlangen in PostgreSQL, Einzeldienste mit Leiterwahl über Advisory Locks; 1 bis m Eingänge, 1 bis n Datenspeicher ([27](27-skalierung-nm.md)) | Vorgabe; waagrecht erweiterbar ohne Zusatzsysteme |
 | ADR-24 | Gesamttest in eigenem Repository, nur über öffentliche Wege, vor jedem Rollout ([26](26-gesamttest.md)) | Vorgabe |
@@ -120,7 +121,10 @@ Die Edge-VM hat weder Datenbankzugang noch Geheimnisse der Kerndienste außer de
 | ADR-30 | Kryptografie: zuerst immer das Stärkste (hybrid PQC), klassischer Rückfall nur wo eine Gegenstelle es noch nicht kann, jeder Rückfall wird gezählt ([14](14-sicherheit-pqc.md)) | Vorgabe O-13 |
 | ADR-31 | Lokale KI (ollama) ohne Kundendaten an Dritte; KI rechnet keine Preise und handelt nicht selbst ([34](34-ki-lokal.md)) | Vorgabe; Datenschutz, Nachvollziehbarkeit |
 | ADR-32 | Abläufe als Zustandsmodelle im Code, daraus Ablaufansicht, Dokumentation und Tests ([35](35-verkauf-firmenfunktionen.md)) | Vorgabe SV-19 |
-| ADR-20 | Verworfen: Shopware, Odoo, WooCommerce, Shopify, nopCommerce, MS SQL Server, jede Art von VPN, eigene PKI, Offline-Zustell-App, CurdCMS-Einbindung, Gastbestellung, CSV-Bestellung, Streckengeschäft, Marktplätze, Miete und Leasing | siehe Fassungen 0.2 bis 0.4.1 und Review |
+| ADR-33 | Zahlung zweigeteilt: Zahlungs-API in Rust, Plugins je Anbieter in beliebiger Sprache über ein versioniertes lokales Protokoll ([08](08-zahlung.md)) | mPAY24 nur SOAP; Anbieter austauschbar, ohne den Kern zu ändern |
+| ADR-34 | Release-Zyklus nach Fehlerklassen; jedes Update mit Rückfall auf die Vorversion (expand/contract, vorwärtsverträgliches Journal) ([36](36-release-zyklus-rueckfall.md)) | Vorgabe 7.12.2026 |
+| ADR-35 | Zustellung und QR-Seiten nur im Browser, keine Handy-App zum Start ([09](09-lieferung.md)) | Vorgabe 7.12.2026 |
+| ADR-20 | Verworfen: Shopware, Odoo, WooCommerce, Shopify, nopCommerce, MS SQL Server, jede Art von VPN, eigene PKI, Offline-Zustellseite, CurdCMS-Einbindung, Gastbestellung, CSV-Bestellung, Streckengeschäft, Marktplätze, Miete und Leasing | siehe Fassungen 0.2 bis 0.4.1 und Review |
 
 ## Programmiersprachen
 
@@ -129,7 +133,7 @@ Die Edge-VM hat weder Datenbankzugang noch Geheimnisse der Kerndienste außer de
 | alle Server-Dienste, Importe, Crawler, Prüfprogramme, Testclient | Rust |
 | M-Con, tannbru (bestehend) | Go |
 | Admin-App | C# (.NET 10) |
-| Shop-Seiten, Zustell-PWA, Browser-Tests | HTML, CSS, JavaScript ohne Framework |
+| Shop-Seiten, Zustellseite, Browser-Tests | HTML, CSS, JavaScript ohne Framework |
 | Betrieb, Auslieferung | Shell, PowerShell |
 | Templates | askama (Seiten, Mails), Typst (Belege) |
 
@@ -142,7 +146,8 @@ Nicht verwendet: Python, PHP.
 | Distributoren | HTTPS, SFTP, REST, EDIFACT | ppc-feed-* |
 | Preisportale, Mitbewerber | HTTPS (öffentliche Seiten, offizielle Schnittstellen bevorzugt) | ppc-crawl ([07](07-import-preis.md)) |
 | Preisvergleich (Geizhals, idealo, Google Merchant) | Feed-Dateien | ppc-sitegen |
-| Stripe | REST-API, Webhook | Zahlungsadapter, ppc-payhook |
+| Stripe | REST-API, Webhook | Plugin `pay-stripe`, ppc-pay, ppc-payhook |
+| mPAY24 (später) | SOAP, Benachrichtigung | Plugin `pay-mpay24`, ppc-pay, ppc-payhook |
 | Bank (Sparkasse, später weitere) | EBICS 3.0: camt.053/054, pain.001, pain.008 | ppc-bank |
 | FinanzOnline / VIES | Webservice / REST | UID Stufe 2, OSS-Meldedaten |
 | Paketdienst AT | REST | Etikett, Sendungsverfolgung (O-15) |

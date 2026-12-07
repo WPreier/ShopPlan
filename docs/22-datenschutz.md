@@ -14,8 +14,8 @@
 | Kundenkonto | Name, Firma, Adressen, Mail, Telefon, UID, Passkey-Schlüssel, Benutzer und Rollen | Vertrag, Kundenakte | Art 6 Abs 1 lit b | – |
 | Bestellung und Lieferung | Bestelldaten, Lieferadresse, Unterschrift, Foto bei Abstellung, Standort bei Übergabe | Vertrag, Nachweis | lit b, lit c (Aufbewahrung), lit f (Nachweis) | Paketdienst |
 | Zahlung | Zahlart, IBAN, Mandat, Zahlungsstatus, Guthaben, Zustimmung zum Erstattungsweg | Vertrag | lit b | mPAY24, Stripe, Bank |
-| Kunden-App | Geräte-Token für Push, App-Version, Betriebssystem | Benachrichtigungen | lit a (Push), lit b | Apple (APNs), Google (FCM) |
-| Live-Verfolgung | Standort der Tour alle 5 Minuten, Alarm-Orte des Kunden | Information des Empfängers | lit b; Alarm-Orte lit a | – |
+| Kunden-App (später) | Geräte-Token für Push, App-Version, Betriebssystem | Benachrichtigungen | lit a (Push), lit b | Apple (APNs), Google (FCM) |
+| Live-Verfolgung | Standort der Tour alle 5 Minuten bei geöffneter Zustellseite, Alarm-Orte des Kunden | Information des Empfängers | lit b; Alarm-Orte lit a | – |
 | Zeiterfassung, GPS (Zusteller, Mitarbeiter) | Arbeitszeit, Standortspur während der Nutzung, Kunde, Tätigkeit | Arbeitszeitaufzeichnung, Leistungsnachweis | lit c (AZG), lit b; bei Mitarbeitern Betriebsvereinbarung bzw. Zustimmung (O-54) | – |
 | Passwortsafe | Zugangsdaten zu Kundenstandorten, Abrufprotokoll | Zutritt im Auftrag des Kunden | lit b | – |
 | Buchhaltung | Belege, Buchungen | gesetzliche Pflicht | lit c | Steuerberatung |
@@ -27,6 +27,10 @@
 | Server-Logs | IP (nach 24 h gekürzt), Zeit, Pfad, User-Agent | Sicherheit, Statistik | lit f | – |
 | Kontaktformular | Name, Mail, Nachricht | Anfrage | lit b, lit f | – |
 | Datenlöschung, Entsorgung | Seriennummer, Löschprotokoll | Nachweis | lit b, lit c | Entsorger |
+| Digitaler Zwilling (B2B-Abo), Fremdgeräte | Geräte, Seriennummern, Anschaffungsdatum, Quelle, Wartungsverträge, vom Kunden eingetragene Benutzer und Standorte, Quartalsberichte | Vertrag; für Kundendaten Auftragsverarbeitung | lit b; Art 28 (AVV R-25) | – |
+| Zero-Touch-Nachbestellung | Code ↔ Gerät ↔ Firma, Scan-Zeitpunkt, Bestellung | Vertrag | lit b | – |
+| KI-Angebots-Konfigurator | Anfragetext, Werkzeugaufrufe, Entwurf (90 Tage), ohne Anmeldung ohne Personenbezug außer IP | Angebot, Nachvollziehbarkeit | lit b, lit f | – (lokal) |
+| Zustellregel | Lieferadresse, PLZ, Fahrzeit, eigene Zustellregel | Vertrag, Preisangabe | lit b | – |
 | Kontobestätigung | Telefonnummer, WhatsApp-Nachricht mit Code, Weg und Zeitpunkt der Bestätigung | Schutz vor Bestellbetrug | lit b, lit f | WhatsApp (Meta) nur beim Weg WhatsApp (O-69) |
 | Angebotsanfrage ohne Konto | Name, Firma, Mail, Telefon, Warenkorb | Angebot | lit b | – |
 | Mail-Bestellung | Mailinhalt, Absender | Warenkorb-Entwurf | lit b | – (lokale KI) |

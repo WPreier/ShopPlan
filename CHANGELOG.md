@@ -2,6 +2,25 @@
 
 Ab Fassung 1.0.1 gilt: Jede Änderung, gleich von wem sie kommt (Wolfgang Preier oder weitere Prüfer), wird hier mit Wer, Was und Wann dokumentiert und bekommt die nächste Versionsnummer (Patch + 1).
 
+## 1.0.3 – 2026-12-07
+
+- Wer: Claude (Opus 5.5), beauftragt von Wolfgang Preier (7.12.2026, 22:45 Uhr). Freigabe zum Zusammenführen von 1.0.2 und 1.0.3 in `main` durch Wolfgang Preier.
+- **Zustellung (O-72 entschieden):** Die Staffel gilt für **Laufkundschaft** (Aufpreis wie gelesen, auch für Geräte); **Kunden mit Abnahmevertrag** zahlen **keine Zustellkosten**, gleich welcher Aufwand. Kapitel 01, 09, 18, 24, 35; LIE-28 angepasst.
+- **Digitaler Zwilling:** Erfassung **bestehender Anlagen und Fremdgeräte** mit Anschaffungsdatum, Quelle und **Wartungsverträgen** im Kundenkonto; ausdrücklicher Hinweis „nur Bericht, keine Updates, diese gesondert angeboten“ auf Abo-Seite, Kasse, R-46 und jedem Bericht. Kapitel 20, 22, 24, 37; DZ-07, DZ-08.
+- **KI-Angebots-Konfigurator:** lokale Open-Weight-KI auf eigenem Server, jeweils das aktuell beste freie Reasoning-Modell für Textaufgaben, direkter Zugriff auf den eigenen MCP mit eigenem Profil `ki-konfigurator`; Modellwechsel nur nach Prüfsatz. Kapitel 34, 37; KI-11, KI-12.
+
+## 1.0.2 – 2026-12-07
+
+- Wer: Claude (Opus 5.5), beauftragt von Wolfgang Preier (7.12.2026, 20:34 Uhr, „Erste Änderung“).
+- **Zahlung zweigeteilt** (ADR-33): Zahlungs-API `ppc-pay` in Rust mit **Plugins je Zahlungsdienstleister** in beliebiger Sprache (Unix-Socket, JSON, versioniert); **zuerst nur Stripe** für Karte, eps, Apple Pay und Google Pay; **mPAY24** (nur SOAP) erst, wenn Stripe läuft und noch Bedarf besteht, voraussichtlich als C#-Plugin (O-48 wieder offen). Kapitel 08, 02, 00, Szenarien ZAH-16 bis ZAH-19.
+- **Release-Zyklus** (neues Kapitel [36](docs/36-release-zyklus-rueckfall.md), ADR-34): Fehler, die den Betrieb verhindern oder behindern, sofort mit Einheiten-Basistests; Gesamttest nur bei Hinweis auf andere Teile; Kleinigkeiten und Erweiterungen höchstens einmal im Monat; Wünsche nach Bedarf. **Rückfall auf die Vorversion** bei jedem Update (Versionsverzeichnisse, „erweitern, dann aufräumen“, vorwärtsverträgliches Journal); Rückfalltest bei jeder Major-Version und auf Wunsch. Kapitel 16, 17, 26, 31, tests/README angepasst; REL-01 bis REL-06.
+- **Handy-Apps auf später** (ADR-35): Zustellung und QR-Seiten als **einfache Webseite im Browser** (Passkey als Zusteller-ID, Standort bei geöffneter Seite, Passwortsafe über Passkey-PRF); O-53 neu entschieden; Kapitel 25 bleibt als Planung für später.
+- **Servicedienste** (neues Kapitel [37](docs/37-servicedienste-ideen.md)): „PPC Digitaler Zwilling“ (B2B-Abo, Vorschlag 19 €/Monat, Quartalsbericht PDF/A mit Siegel, Angebotsentwürfe), „Zero-Touch-Nachbestellung“ per QR-Etikett am Gerät oder Regal, KI-Angebots-Konfigurator; R-46, R-47, O-70, O-71.
+- **Zustellstaffel** für Kunden ohne eigene Zustellregel: ab 100 € frei bis 30 min, ab 200 € bis 60 min, ab 500 € bis 2,5 h, sonst 50 € je Stunde; Fahrzeit von der Kunden-PLZ nach Pilgersdorf ohne Stau; Anzeige „Meine Zustellregel“ im Kundenkonto; Lesart offen in O-72; LIE-25 bis LIE-29.
+- **Mehrere Läger** (neues Kapitel [38](docs/38-mehrere-laeger-aufwand.md)): Aufwand je Bereich (Eingang bis Qualitätskontrolle), Empfehlung ein eigenes Lager plus Distributoren als externe Läger; LAG-01 bis LAG-06.
+- **Recht:** Stand des Abgleichs im [Rechtsregister](recht/README.md); fehlende Quellen ergänzt (NISG 2026, UrhG § 42b, GütbefG, AZG, ArbVG, AVRAG); neue Pflichten Speichermedienvergütung und Herstellerpflichten bei Bezug aus dem Ausland, AWG bei Entsorgung; **AGB-Vorlagen** von WKO und FEEI in [24](docs/24-rechtstexte.md); O-73 bis O-77, V-23, V-24.
+- **Zeitplan:** Woche 0 bis 21, sechs Startstufen; Start 3 Zustellung und Live-Verfolgung (W17), Start 4 Verkauf und Firmen (W20), Start 5 Servicedienste (W21); Apps und mPAY24 später.
+
 ## 1.0.1 – 2026-12-06
 
 - Wer: Claude (Opus 5.5), beauftragt von Wolfgang Preier (6.12.2026, 23:52 Uhr). Freigabe zum Zusammenführen in `main` durch Wolfgang Preier; der Plan geht jetzt mehrere Tage in die Prüfung durch Wolfgang Preier und weitere Personen.

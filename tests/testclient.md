@@ -15,7 +15,7 @@ Beide laufen **nur gegen Staging oder lokal**. Die Ziel-URL wird beim Start gege
 |---|---|
 | Kunde | Registrierung, E-Mail-Bestätigung (über Mailpit), TOTP aus hinterlegtem Testgeheimnis, Passkey über virtuellen Authenticator, Sitzung mit Cookie und CSRF-Token |
 | Shop | Suche, Produktseite laden und Pflichtangaben prüfen, Warenkorb, Kasse, Bestellung, Konto, Widerrufsbutton, Rückgabe, Ticket |
-| Zahlung | Stripe-Testmodus, mPAY24-Testsystem und EBICS-Simulator (Lastschrift, Rücklastschrift): Zahlung abschließen, ablehnen, 3-D Secure, Webhook auslösen; EPC-QR-Zahlung als camt.054 erzeugen |
+| Zahlung | Stripe-Testmodus, Simulator-Plugin `pay-sim` (später mPAY24-Testsystem) und EBICS-Simulator (Lastschrift, Rücklastschrift): Zahlung abschließen, ablehnen, 3-D Secure, Webhook auslösen; EPC-QR-Zahlung als camt.054 erzeugen |
 | Postfach | Mailpit-API: Mails eines Empfängers lesen, Anhänge prüfen (PDF/A, Inhalt), Links folgen |
 | Zustellung | Zustell-API mit Test-Passkey (virtueller Authenticator): Tour abrufen, Scan, QR-Übergabe mit Empfängerunterschrift, Abstellen mit Foto |
 | Admin | Admin-API mit Testgerät und Testschlüsseln: Preisfreigabe, Kundenfreigabe, Storno, Monatsabschluss |
@@ -77,7 +77,7 @@ ereignisse = ["RUECKTRITT_ERKLAERT", "GUTSCHRIFT_ERSTELLT"]
 | `shop_suchen`, `shop_produkt`, `shop_warenkorb`, `shop_kasse`, `shop_bestellen` | Kaufablauf über die öffentlichen Schnittstellen |
 | `zahlung_abschliessen`, `zahlung_ablehnen`, `webhook_senden`, `ueberweisung_buchen` | Zahlungsfälle simulieren |
 | `postfach_lesen`, `anhang_pruefen` | Mails und PDFs prüfen |
-| `zustellung_tour`, `zustellung_bestaetigen` | Zustell-App simulieren |
+| `zustellung_tour`, `zustellung_bestaetigen` | Zustellseite simulieren |
 | `rueckgabe_anmelden`, `widerruf_erklaeren` | Rückgaben |
 | `ticket_anlegen`, `ticket_status` | Support über den Ticketsystem-Stub (in Staging ein Simulator) |
 | `mandat_erteilen`, `lastschrift_lauf`, `ruecklastschrift` | SEPA über den EBICS-Simulator |

@@ -5,8 +5,8 @@
 1. Firmen und Direktkunden zahlen nach Freigabe auf Rechnung, per SEPA-Lastschrift oder online. Privatkunden zahlen vor der Lieferung.
 2. Kein Bargeld, kein PayPal.
 3. Je Zahlart sind nur **Rabatte** erlaubt, keine Aufschläge (§ 56 Abs 3 ZaDiG 2018).
-4. Kartendaten berühren PPC nie: Stripe und mPAY24 zeigen ihre gehosteten Zahlungsseiten.
-5. Alle Zahlarten hängen an einem **Zahlungsadapter** in ppc-core. Anbieter lassen sich je Zahlart umschalten.
+4. Kartendaten berühren PPC nie: die Zahlungsdienstleister zeigen ihre gehosteten Zahlungsseiten.
+5. Online-Zahlungen laufen über die **Zahlungs-API `ppc-pay`** (Rust) mit einem **Plugin je Zahlungsdienstleister** (Vorgabe 7.12.2026, siehe unten). Anbieter lassen sich je Zahlart umschalten.
 
 ## Zahlarten (Vorgabe 6.12.2026)
 
@@ -15,22 +15,46 @@
 | **Direktüberweisung** mit EPC-QR-Code (auch Echtzeitüberweisung) | direkt auf das eigene Konto, Abgleich über EBICS | Vorkasse, Rechnung | nur Kontoführung |
 | **SEPA-Lastschrift** mit Mandat (CORE für Privat, B2B für Firmen) | direkt über EBICS (pain.008), ohne Zahlungsdienstleister | Abos, Hosting, freigegebene Firmen, auf Wunsch Einzelkäufe | Bankspesen je Einzug laut Sparkasse (O-14) |
 | auf Rechnung | Direktüberweisung oder Lastschrift | freigegebene Firmen und Direktkunden | – |
-| **Karte und eps** (später Wero) | **mPAY24** (Unzer Austria) | Privat und Firma | laut Angebot (O-22) |
-| Apple Pay, Google Pay; Ausweichweg für Karten | **Stripe** | Privat und Firma | Standard-EWR-Karten 1,5 % + 0,25 € |
+| **Karte, eps, Apple Pay, Google Pay** | **Stripe** (Plugin `pay-stripe`), zum Start einziger Online-Anbieter | Privat und Firma | Standard-EWR-Karten 1,5 % + 0,25 €; eps laut Stripe-Preisliste |
+| Karte und eps (später Wero) | **mPAY24** (Plugin `pay-mpay24`), **erst später und nur bei Bedarf** | Privat und Firma | laut Angebot (O-22) |
 | Kundenguthaben | intern, auch kombiniert mit einer zweiten Zahlart | alle | keine |
 
-Welche Zahlart über welchen Anbieter läuft, ist eine Einstellung im Zahlungsadapter. **Entschieden (6.12.2026): Karten und eps über mPAY24** (O-48 erledigt). Stripe bleibt für Apple Pay und Google Pay und als Ausweichweg. Mollie, PayPal und Kauf auf Raten gibt es nicht.
+Welche Zahlart über welchen Anbieter läuft, ist eine Einstellung in `ppc-pay`. **Geändert 7.12.2026:** Zuerst wird nur **Stripe** angebunden und übernimmt alle Online-Zahlarten. mPAY24 folgt erst, wenn Stripe funktioniert und noch Bedarf besteht (O-48 wieder offen). Mollie, PayPal und Kauf auf Raten gibt es nicht.
 
 ## Bestellgrenze je Kunde
 
 Jeder Kunde hat eine **Bestellgrenze** (Standard **1.000 € brutto je Warenkorb**, je Kunde in der Admin-App änderbar). Bis zur Grenze bestellt der Kunde frei. Darüber wird die Bestellung angenommen, aber erst nach **Freigabe durch PPC** bestätigt und bezahlt bzw. geliefert (BESTELLFREIGABE_ANGEFORDERT, _ERTEILT, _ABGELEHNT). Der Kunde sieht das schon im Warenkorb („über 1.000 €: Freigabe nötig, Antwort in der Regel binnen eines Werktags“). Die Freigabe gibt PPC mit Passkey in der Admin-App; abgelehnte Bestellungen werden kostenlos storniert. Zusätzlich gilt eine **Höchstmenge je Artikel** und Kunde, wo es nötig ist (z. B. knappe Ware).
 
 
-### mPAY24
+## Zahlungs-API und Plugins (Vorgabe 7.12.2026)
+
+**Anlass:** mPAY24 bietet seine Schnittstelle als SOAP an. Für Rust gibt es keine gepflegte SOAP-Bibliothek; man müsste den Client von Hand schreiben. Deshalb wird die Bezahlschnittstelle **zweigeteilt**:
+
+| Teil | Aufgabe | Sprache |
+|---|---|---|
+| **Zahlungs-API `ppc-pay`** | einzige Stelle, die ppc-core für Online-Zahlungen kennt: Zahlung anlegen, Status abfragen, Benachrichtigung entgegennehmen (über ppc-payhook), Auszahlungen und Gebühren lesen, Idempotenz, Journal-Ereignisse, Zahlart-Rabatte, Umschalten je Zahlart | **Rust** |
+| **Plugins**, eines je Zahlungsdienstleister | übersetzen die Zahlungs-API in die Schnittstelle des Anbieters (REST, SOAP, …) | **beliebige Sprache**, z. B. Rust für Stripe, C# (.NET hat einen eingebauten SOAP-Client) für mPAY24; kein Python, kein PHP |
+
+**Plugin-Protokoll:**
+1. Jedes Plugin ist ein **eigener Prozess** mit eigenem Systembenutzer auf der App-VM. Es spricht mit `ppc-pay` über einen **Unix-Socket** mit **JSON** (Anfrage/Antwort, versioniert, z. B. `pay-plugin/1`). Kein Netzwerk-Port nach außen, kein Zugriff auf die Datenbank.
+2. Befehle: `faehigkeiten` (welche Zahlarten), `zahlung_anlegen` (Betrag, Währung, Referenz, Rücksprung-Adressen → Adresse der Zahlungsseite des Anbieters), `status` (Referenz → bezahlt/offen/abgebrochen/zurückgebucht), `benachrichtigung_pruefen` (rohe Webhook-Daten → geprüftes Ergebnis), `auszahlungen` (Zeitraum → Auszahlungen und Gebühren).
+3. **Erstattungen gibt es im Protokoll nicht** (Vorgabe: Erstattung nur aufs Bankkonto, siehe unten).
+4. Zugangsdaten des Anbieters bekommt nur das jeweilige Plugin (systemd-Credentials); `ppc-pay` sieht sie nie.
+5. `ppc-pay` prüft jede Plugin-Antwort gegen die eigene Statusabfrage, bevor ZAHLUNG_EINGEGANGEN entsteht. Ein fehlerhaftes oder abgestürztes Plugin sperrt nur seine Zahlarten; die Kasse zeigt dann die übrigen.
+6. Für Tests gibt es ein **Simulator-Plugin** ([31](31-schnittstellentests-risiko.md)), das jedes Verhalten nachstellen kann.
+7. Das Protokoll ist versioniert; `ppc-pay` spricht immer die aktuelle und die vorige Version (Rückfall, [36](36-release-zyklus-rueckfall.md)).
+
+**Reihenfolge:**
+1. **Zuerst Stripe** (Plugin `pay-stripe` in Rust, REST). Stripe übernimmt zum Start **alle Online-Zahlarten**: Karten, eps, Apple Pay, Google Pay (welche Stripe in Österreich aktuell anbietet, wird mit V-02 geprüft).
+2. **mPAY24 erst, wenn Stripe läuft und noch Bedarf besteht** (Plugin `pay-mpay24`, voraussichtlich C#). Falls Unzer bis dahin eine REST-Schnittstelle anbietet oder Stripe den Bedarf deckt, entfällt das Plugin (O-48 neu offen).
+
+Ablauf und Webhooks bleiben wie unten beschrieben; „Stripe“ steht dort für jedes Plugin.
+
+### mPAY24 (später, nur bei Bedarf)
 
 - Anbieter: mPAY24 GmbH, heute Teil von Unzer (Dokumentation „Unzer Austria (mPAY24)“). Unterstützt laut Dokumentation Visa, Mastercard, Maestro, eps, Lastschrift, Wero und weitere Verfahren.
-- Anbindung: Weiterleitung auf die mPAY24-Zahlungsseite (PayPage) als ganze Seite, kein iframe. Die Schnittstelle ist SOAP-basiert; ppc-core bekommt dafür einen eigenen kleinen Client in Rust (Aufwand in Woche 12 eingeplant).
-- Bestätigung: Benachrichtigung an `ppc-payhook`, danach eigene Statusabfrage bei mPAY24, wie bei Stripe.
+- Anbindung: Weiterleitung auf die mPAY24-Zahlungsseite (PayPage) als ganze Seite, kein iframe. Die Schnittstelle ist SOAP-basiert; sie wird **nicht** in Rust gebaut, sondern als Plugin `pay-mpay24` (voraussichtlich C#).
+- Bestätigung: Benachrichtigung an `ppc-payhook`, weiter an `ppc-pay` und das Plugin, danach eigene Statusabfrage.
 - Kartendaten berühren PPC auch hier nie.
 
 ## Rabatte je Zahlart
@@ -46,9 +70,9 @@ Jeder Kunde hat eine **Bestellgrenze** (Standard **1.000 € brutto je Warenkorb
 
 ## Ablauf Stripe
 
-1. Die Kasse legt über den Adapter eine Checkout Session an, der Kunde zahlt auf der Seite von Stripe.
-2. Stripe meldet per Webhook an `ppc-payhook` (Signatur geprüft).
-3. ppc-core fragt den Status bei Stripe nach, bevor ZAHLUNG_EINGEGANGEN entsteht. Doppelte Webhooks verhindert der Idempotenz-Schlüssel.
+1. Die Kasse legt über `ppc-pay` und das Plugin `pay-stripe` eine Checkout Session an, der Kunde zahlt auf der Seite von Stripe.
+2. Stripe meldet per Webhook an `ppc-payhook`; die Signatur prüft das Plugin.
+3. `ppc-pay` fragt den Status über das Plugin bei Stripe nach, bevor ZAHLUNG_EINGEGANGEN entsteht. Doppelte Webhooks verhindert der Idempotenz-Schlüssel.
 4. Erstattungen laufen nie über Stripe oder mPAY24, sondern als Überweisung auf das Konto des Kunden (siehe unten).
 5. Auszahlungen und Gebühren liest ppc-core täglich. Stripe ist ein eigenes Verrechnungskonto in der Buchhaltung.
 

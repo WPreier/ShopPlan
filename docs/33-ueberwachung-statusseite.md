@@ -10,7 +10,7 @@
 | **Probenstandorte** | (1) im Rechenzentrum (sieht die inneren Dienste), (2) **außerhalb** auf einer kleinen VM bei einem anderen Anbieter in der EU, (3) im Büro Pilgersdorf. Öffentlich Rot wird eine Funktion erst, wenn **zwei Standorte** den Fehler sehen (keine Fehlalarme durch eine gestörte Leitung). |
 | **Statusseite `status.<shop>`** | statische Seiten, erzeugt von ppc-probe, ausgeliefert von sedat und seda auf der **externen** VM, damit sie auch bei Ausfall des Rechenzentrums erreichbar ist; Kopie zusätzlich im Rechenzentrum |
 | **Internes Dashboard** | alle Einzelproben mit Messwerten in der Admin-App (Prometheus-Daten) |
-| **Alarme** | über M-Con an Wolfgang und als Push in die PPC-App; fällt das Rechenzentrum aus, sendet die externe VM über einen eigenen Mailweg |
+| **Alarme** | über M-Con an Wolfgang und als Web-Push im Browser; fällt das Rechenzentrum aus, sendet die externe VM über einen eigenen Mailweg |
 
 ## Was öffentlich gezeigt wird
 
@@ -20,12 +20,12 @@
 | Suche und Filter | Antwort < 1 s | langsam | Fehler |
 | Anmelden und Konto | Probe-Konto meldet sich an | langsam | Fehler |
 | Bestellen | Probe-Bestellung bis zur Bestellübersicht | Freigaben verzögert | Fehler |
-| Bezahlen mit Karte und eps (mPAY24) | Verbindung und Testaufruf ok | langsam, Anbieter meldet Störung | nicht möglich |
+| Bezahlen mit Karte und eps (Stripe; später ggf. mPAY24) | Verbindung und Testaufruf ok | langsam, Anbieter meldet Störung | nicht möglich |
 | Apple Pay, Google Pay (Stripe) | wie oben | wie oben | wie oben |
 | Überweisung und Lastschrift (Bank) | letzter Kontoauszug < 26 h, EBICS erreichbar | Abruf verspätet | EBICS seit > 2 Tagen gestört |
 | Rechnungen und E-Rechnung | Beleg erzeugt, Peppol (ecosio) erreichbar | Peppol verzögert | Belegerzeugung gestört |
 | Zustellung und Sendungsverfolgung | Zustell-API, Routendienst ok | Routendienst im Rückfall | Zustell-API gestört |
-| PPC-App | App-Endpunkte ok, Push-Testgerät erreicht | Push verzögert | Endpunkte gestört |
+| Zustellseite | Zustell-API ok, Testanmeldung mit virtuellem Passkey | langsam | gestört |
 | MCP | Werkzeugliste und Abfrage ok | langsam | Fehler |
 | Kontaktformular | Testnachricht kommt im Postfach an | Mail verzögert | Fehler |
 | Widerruf („Vertrag widerrufen“) | Formular erreichbar und Probe-Absenden im Testmodus | – | nicht erreichbar (rechtlich kritisch) |
@@ -49,7 +49,7 @@
 | Sicherung | Alter der letzten Sicherung, letzter Wiederherstellungstest | täglich |
 | Lokale Sicherung | Alter der letzten Spiegelung ([30](30-lokale-sicherung.md)) | täglich |
 | Mail | Rundlauf: M-Con sendet, Probe-Postfach empfängt | 15 min |
-| Partner | Stripe, mPAY24, ecosio, Paketdienst, FinanzOnline: Erreichbarkeit und ein lesender Testaufruf | 5 min |
+| Partner | Stripe (später mPAY24), ecosio, Paketdienst, FinanzOnline: Erreichbarkeit und ein lesender Testaufruf | 5 min |
 | Bank | EBICS-Abruf ohne Auftrag | täglich |
 | Feeds, Crawler | letzter erfolgreicher Lauf je Quelle | je Lauf |
 | Routendienst | Testroute Pilgersdorf → Oberpullendorf | 5 min |

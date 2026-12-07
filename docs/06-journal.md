@@ -17,7 +17,7 @@ Die Speicherung ist chronologisch und exakt. Die Anwendung hat keine Möglichkei
 | `event_id` | UUID |
 | `recorded_at` | Serverzeit UTC (NTS-synchronisiert) |
 | `business_date` | fachliches Datum |
-| `device_time` | Uhrzeit des erfassenden Geräts (z. B. Zustell-PWA), nur zur Plausibilität; maßgeblich ist die Serverzeit |
+| `device_time` | Uhrzeit des erfassenden Geräts (z. B. Zustellseite), nur zur Plausibilität; maßgeblich ist die Serverzeit |
 | `event_type` | Art (siehe unten) |
 | `actor`, `device_id` | Person oder System, Gerät |
 | `vorgang_id` | Klammer über einen Geschäftsfall |
@@ -39,8 +39,11 @@ Die Speicherung ist chronologisch und exakt. Die Anwendung hat keine Möglichkei
 | Rückgabe | RUECKTRITT_ERKLAERT, RUECKNAHME, ENTSORGUNG, DATENLOESCHUNG, GUTSCHRIFT_ERSTELLT, GUTHABEN_ZUGANG, GUTHABEN_VERWENDUNG, GUTHABEN_AUSZAHLUNG, ERSTATTUNGSWEG_VEREINBART, RUECKSENDUNG_LIEFERANT, LIEFERANTENGUTSCHRIFT |
 | Steuer | OSS_SCHWELLE_ERREICHT, OSS_MELDEDATEN_ERSTELLT |
 | Verkauf (0.5.5) | KONTO_BESTAETIGT (Weg ADMIN, WHATSAPP, KI_ANRUF, UID), ANGEBOT_ANGEFRAGT, ANGEBOT_ANGENOMMEN, ANGEBOT_ABGELAUFEN, FIRMENFREIGABE_ANGEFORDERT, FIRMENFREIGABE_ERTEILT, FIRMENFREIGABE_ABGELEHNT, GUTSCHEIN_AUSGEGEBEN, GUTSCHEIN_EINGELOEST, AKTIONSCODE_ANGELEGT, BEWERTUNG_ABGEGEBEN, BEWERTUNG_ENTFERNT, UMLAGERUNG |
+| Neu in 1.0.2 | ZUSTELLREGEL_GEAENDERT, ZUSTELLAUFPREIS (Fahrzeit, Freigrenze, Betrag), BERICHT_ERSTELLT (Digitaler Zwilling, mit Siegel-Hash), GERAET_ERFASST_DURCH_KUNDE, GERAET_GEAENDERT, GERAET_AUSGEMUSTERT, WARTUNGSVERTRAG_ERFASST, NACHBESTELL_CODE_ERSTELLT, NACHBESTELL_CODE_GESPERRT, UMLAGERUNG_START, UMLAGERUNG_EINGANG, INVENTUR_DIFFERENZ, ABWERTUNG, RELEASE_INSTALLIERT, RELEASE_ZURUECKGENOMMEN (Version, Grund) |
 | Einwilligungen | EINWILLIGUNG_ERTEILT, EINWILLIGUNG_WIDERRUFEN (Newsletter, Alarme, Abstellgenehmigung) |
 | Allgemein | STORNO, KORREKTUR, BELEG_ERFASST, MAIL_ZUGESTELLT (Hash der .eml), ADMIN_AKTION (mit Passkey-Bestätigung), EXPORT_BUERF, BUERF_QUITTUNG, INVENTUR, SIEGEL, SIEGEL_VEROEFFENTLICHT |
+
+**Vorwärtsverträglichkeit (1.0.2):** Jedes Ereignis trägt eine Schema-Version. Jede Programmversion liest unbekannte, neuere Ereignistypen und Felder, prüft sie in der Hash-Kette mit und lässt sie unverändert; nur so ist der Rückfall auf die Vorversion ohne Bruch möglich ([36](36-release-zyklus-rueckfall.md)).
 
 Jede Einheit mit Seriennummer hat ihre eigene `unit_id`. Kosten werden nicht gemittelt, sondern der konkreten Einheit zugeordnet. Damit ist für jede Einheit nachvollziehbar:
 - was sie gekostet hat und wofür sie verkauft wurde

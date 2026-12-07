@@ -4,36 +4,60 @@
 
 | Lieferart | Gebiet | Kosten | Nachweis |
 |---|---|---|---|
-| Zustellung durch PPC | Zustellgebiet (rund 200 Straßenkilometer oder 2,5 Stunden Fahrzeit um Pilgersdorf), **ab 100 € netto Warenwert**; auch EU-Firmen im Ausland nach Freigabe | 0 € | Unterschrift des Empfängers (QR-Code oder Gerät des Zustellers) oder Abstellen mit Foto |
+| Zustellung durch PPC | Zustellgebiet (bis **2,5 Stunden** durchschnittliche Fahrzeit von der Kunden-PLZ nach Pilgersdorf), **ab 100 € netto Warenwert**; auch EU-Firmen im Ausland nach Freigabe | Laufkundschaft laut **Zustellstaffel** (unten); **Kunden mit Abnahmevertrag 0 €** ohne Mindestwert | Unterschrift des Empfängers (QR-Code oder Gerät des Zustellers) oder Abstellen mit Foto |
 | Nahbereich auf Anfrage | höchstens 30 km oder 30 Minuten Fahrzeit, auch unter 100 €; nur auf Anfrage des Kunden in der Kasse („Persönliche Zustellung anfragen“) und nach Bestätigung durch den Admin | 0 €, nicht verrechnet | wie oben; keine Zeiterfassung, kein Leistungsnachweis |
 | Abholung in Pilgersdorf | alle (außer EU-Firmen) | 0 € | Unterschrift des Abholers |
 | Paket Österreich | außerhalb des Zustellgebiets **und ausnahmslos jede Bestellung unter 100 € netto** (außer Nahbereich auf Anfrage) | 25 € + 10 € je kg und Paket | Etikett, Sendungsnummer, Zustellnachweis des Paketdienstes |
 
 Keine Pakete ins EU-Ausland. Als Versender betrifft die Paketsteuer PPC nicht (Schwelle 100 Mio. €); fällt sie beim Einkauf an, ist sie Teil des Gestehungspreises ([07](07-import-preis.md)).
 
-## Zustell-App
+## Zustellstaffel (Vorgabe 7.12.2026)
 
-**Vorgabe (6.12.2026):** Die Zustellung bekommt zusätzlich eine eindeutige Zusteller-ID, Zugriff auf einen gesicherten Passwortsafe für die Zutrittskontrolle, eine Zeiterfassung mit GPS und die Standortmeldung alle 5 Minuten während der Zustellfahrt. Alles so weit wie möglich online.
+Gilt für **Laufkundschaft**, also alle Kunden **ohne Abnahmevertrag** (Entscheidung 7.12.2026, O-72).
 
-**Folge für die Technik:** Eine Web-App (PWA) darf auf iPhone und Android den Standort nur abfragen, solange sie im Vordergrund offen ist; eine Meldung alle 5 Minuten bei gesperrtem Handy ist damit nicht möglich. Auch den Schlüsselbund des Handys erreicht eine Web-App nicht. Deshalb werden die Zustellfunktionen eine **Rolle „Zusteller“ in der nativen PPC-App** ([25](25-kunden-app.md)). Es ist dieselbe App, die Kunden nutzen; sie zeigt je nach Anmeldung die Funktionen für Kunde, Zusteller oder beide. Die bisherige Zustell-PWA bleibt als **Notweg im Browser** (alles außer Hintergrund-Standort und Passwortsafe). **Entschieden am 6.12.2026** (O-53).
+**Kunden mit Abnahmevertrag** (fixe Kunden, die PPC seit Jahren betreut): **keine Zustellkosten**, gleich welcher Aufwand und welche Fahrzeit, auch unter 100 € und auch für Drucker, PCs, Laptops und Server. In der Admin-App ist das die Zustellregel „Abnahmevertrag: frei“ je Kunde, mit Vertragsnummer und Gültigkeit; sie geht der Staffel immer vor. Der Aufwand wird intern trotzdem erfasst (Fahrzeit, Tour), aber nicht verrechnet. Weitere eigene Regeln (z. B. Pauschale) bleiben möglich.
 
-| Funktion | Umsetzung |
-|---|---|
-| Anmeldung | Passkey auf dem Gerät; nur freigegebene Zusteller; jedes Gerät in der Admin-App einzeln sperrbar |
-| **Zusteller-ID** | jede Person hat eine eindeutige Zusteller-ID; das Handy erzeugt bei der Freischaltung einen **Geräteschlüssel** im sicheren Speicher (Secure Enclave bzw. StrongBox). Jede Zustellaktion ist mit Zusteller-ID und Geräteschlüssel signiert. Das ist keine eigene PKI: PPC speichert nur den öffentlichen Schlüssel je Gerät, wie bei einem Passkey. |
-| **Passwortsafe für Zutritt** | Zugangsdaten zu Kundenstandorten (Türcodes, Schlüsselsafe, Alarmanlage, WLAN) liegen verschlüsselt auf dem Server. Der Schlüssel zum Entschlüsseln liegt nur im sicheren Speicher des freigegebenen Handys und wird mit Face ID bzw. Fingerabdruck freigegeben. Angezeigt wird nur, was zum aktuellen Auftrag gehört, und nur während des Einsatzes. Jeder Abruf wird protokolliert (wer, wann, welcher Eintrag). Auf dem Handy bleibt nach dem Schließen nichts lesbar gespeichert. |
-| **Zeiterfassung mit GPS** | Start und Stopp in der App; während der Nutzung wird der Standort mitgeschrieben. Zu jedem Abschnitt lassen sich **Kunde, Tätigkeit und Ort** hinzufügen. Daraus entstehen Arbeitszeitaufzeichnung und Leistungsnachweis für Dienstleistungen nach Aufwand (z. B. „PC nach Aufwand“, Einrichtung vor Ort); in der Admin-App direkt als Rechnungsposition übernehmbar. |
-| **Standort der Pakete** | während einer Zustellfahrt meldet die App **alle 5 Minuten** den Standort. Er gilt für alle Pakete der Tour ([Live-Verfolgung](#live-verfolgung-und-alarme)). Außerhalb einer Fahrt oder Zeiterfassung wird kein Standort erfasst. |
-| Tourenliste | aus der Zustell-API; Navigation per Link zur Karten-App |
-| Scannen | QR-Etiketten und Seriennummern mit der Kamera |
-| Foto | Kamera, verkleinert, sofort hochgeladen, nicht im Gerät gespeichert |
-| Rücknahme, Altgeräte, Altbatterien, Datenlöschung | eigene Abläufe mit Zustandsfotos und Entscheidung |
-| Lieferschein-PDF | erzeugt ppc-docgen nach Bestätigung, Versand per M-Con |
-| ohne Netz | Hinweis „keine Verbindung“; keine Geschäftsdaten im Gerät. Standortpunkte einer laufenden Fahrt werden kurz im Speicher gehalten und beim nächsten Netzkontakt gesendet. |
+| Warenwert netto je Lieferung | kostenlose Zustellung bis Fahrzeit | darüber |
+|---|---|---|
+| unter 100 € | – | **Paket** (25 € + 10 €/kg), Ausnahme Nahbereich auf Anfrage |
+| ab 100 € | **30 Minuten** | 50 € je Stunde Fahrzeit über der Grenze |
+| ab 200 € | **60 Minuten** | 50 € je Stunde Fahrzeit über der Grenze |
+| ab 500 € | **2,5 Stunden** (frei Haus im ganzen Zustellgebiet) | – |
+| über 2,5 Stunden Fahrzeit | – | Paket bzw. Angebot (Geräte mit Einrichtung, O-68) |
+
+**Fahrzeit:** durchschnittliche Fahrzeit **von der PLZ des Kunden nach Pilgersdorf**, einfache Strecke, **ohne Stau und Tageszeit**. Sie wird je PLZ einmal mit dem Routendienst Valhalla (OSM-Daten, ohne Verkehrsdaten) vom Mittelpunkt des PLZ-Gebiets berechnet und als **feste PLZ-Tabelle** gespeichert; neu berechnet nur bei einer OSM-Aktualisierung, Änderungen werden betroffenen Kunden mitgeteilt. Die Fahrzeit wird auf volle 5 Minuten gerundet.
+
+**Aufpreis über der Grenze** (bestätigt 7.12.2026, O-72): 50 € netto je Stunde für die einfache Fahrzeit über der Freigrenze, abgerechnet je angefangene Viertelstunde (12,50 €). Für Laufkundschaft gilt das auch für Drucker, PCs, Laptops und Server. Beispiel: 250 € Warenwert, PLZ mit 90 Minuten Fahrzeit → 30 Minuten über der Grenze → 25 € netto.
+
+**Information des Kunden:**
+1. **Kundenkonto → „Meine Zustellregel“**: je Lieferadresse PLZ, Fahrzeit, die geltende Staffel bzw. „Abnahmevertrag: keine Zustellkosten“, und was eine Bestellung ab 100, 200 und 500 € kostet. Die Seite ist immer aktuell und wird bei jeder Änderung neu erzeugt (ZUSTELLREGEL_GEAENDERT, Mail an den Kunden).
+2. **Warenkorb und Kasse**: konkrete Zustellkosten für die gewählte Adresse und der Hinweis „noch 37 € bis zur kostenlosen Zustellung“.
+3. **Produktseite**: kurzer Hinweis mit Verweis auf die Staffel; angemeldet mit dem Wert für die eigene Adresse.
+4. **Rechtstext R-07** (Versand und Lieferung) enthält die Staffel und die Berechnung der Fahrzeit.
+
+## Zustellseite im Browser
+
+**Vorgabe (7.12.2026):** Alle Handy-Apps werden auf später verschoben ([25](25-kunden-app.md)). Die Zustellung bekommt **keine App**, sondern eine **einfache Webseite im Browser** (`konto.<shop>/zustellung`), ebenso die Seiten hinter dem QR-Code. Die Entscheidung O-53 (native App mit Rolle Zusteller) ist damit aufgehoben.
+
+Was ein Browser kann und was nicht, bestimmt den Umfang:
+
+| Funktion | Umsetzung im Browser | Unterschied zur früher geplanten App |
+|---|---|---|
+| Anmeldung | **Passkey** am Handy (Face ID, Fingerabdruck); nur freigegebene Zusteller; jedes Handy in der Admin-App einzeln sperrbar | gleich |
+| **Zusteller-ID** | jede Person hat eine Zusteller-ID; jede Zustellaktion wird mit der Passkey-Bestätigung (WebAuthn-Signatur über die Daten der Aktion) verbunden | statt eigenem Geräteschlüssel dient der **Passkey** als Gerätebindung; keine eigene PKI |
+| **Passwortsafe für Zutritt** | Zugangsdaten liegen verschlüsselt auf dem Server. Entschlüsselt wird im Browser mit einem Schlüssel, der aus dem **Passkey abgeleitet** wird (WebAuthn-Erweiterung PRF; Safari ab iOS 18, Chrome ab Android 14 mit Google-Passwortmanager, zu prüfen in Woche 17). Angezeigt wird nur, was zum aktuellen Auftrag gehört; jeder Abruf protokolliert; nach dem Schließen nichts gespeichert. Ohne PRF-Unterstützung: Freigabe über den Server nach Passkey-Bestätigung, nur für den laufenden Auftrag. | gleich sicher mit PRF, sonst etwas schwächer (Server sieht den Klartext kurz) |
+| **Zeiterfassung mit GPS** | Start und Stopp auf der Seite; Standort bei jedem Schritt (Start, Ankunft, Übergabe, Stopp) und, **solange die Seite offen ist**, laufend | kein Standort bei gesperrtem Handy |
+| **Standort während der Fahrt** | alle 5 Minuten, **solange die Zustellseite geöffnet ist** (Bildschirm bleibt mit der Wake-Lock-Funktion an, Handy in der Halterung). Ist die Seite zu, zeigt die Live-Verfolgung den letzten bekannten Punkt und die Schätzung aus der Tourenreihenfolge. | Hintergrund-Standort entfällt |
+| Tourenliste | aus der Zustell-API; Navigation per Link zur Karten-App | gleich |
+| Scannen | QR-Etiketten und Seriennummern mit der Kamera im Browser (Barcode-Erkennung als WebAssembly aus Rust) | gleich |
+| Foto | Kamera, verkleinert, sofort hochgeladen, nicht gespeichert | gleich |
+| Rücknahme, Altgeräte, Altbatterien, Datenlöschung | eigene Abläufe mit Zustandsfotos und Entscheidung | gleich |
+| Lieferschein-PDF | ppc-docgen nach Bestätigung, Versand per M-Con | gleich |
+| ohne Netz | Hinweis „keine Verbindung“; keine Geschäftsdaten im Gerät | gleich |
 
 Abweichende Seriennummern blockieren die Übergabe.
 
-**Arbeitsrecht und Datenschutz:** Heute ist Wolfgang Preier der einzige Zusteller. Sobald Mitarbeiter die App nutzen, brauchen GPS-Erfassung und Zeiterfassung eine Betriebsvereinbarung bzw. ohne Betriebsrat die Zustimmung jedes Mitarbeiters (§ 96 und § 96a ArbVG, § 10 AVRAG) und eine Information nach Art 13 DSGVO ([22](22-datenschutz.md), O-54).
+**Arbeitsrecht und Datenschutz:** Heute ist Wolfgang Preier der einzige Zusteller. Sobald Mitarbeiter die Zustellseite nutzen, brauchen GPS-Erfassung und Zeiterfassung eine Betriebsvereinbarung bzw. ohne Betriebsrat die Zustimmung jedes Mitarbeiters (§ 96 und § 96a ArbVG, § 10 AVRAG) und eine Information nach Art 13 DSGVO ([22](22-datenschutz.md), O-54).
 
 ## Übergabe und Unterschrift
 
@@ -44,22 +68,21 @@ Jedes Paket bekommt beim Packen **ein festes QR-Etikett** (siehe „Etiketten“
 | Wer scannt | Was er sieht und tun kann |
 |---|---|
 | jemand ohne Berechtigung (normale Kamera) | die **Paketseite als Versandetikett**: Empfängername und Lieferadresse, Gewicht, Größe, Art des Inhalts und vorgeschriebene Sicherheitshinweise (z. B. Lithium-Batterien). Keine Positionen, keine Preise, keine Seriennummern. |
-| **Zusteller** mit der App (Zusteller-ID und Geräteschlüssel) | die Zustellung dieses Pakets: Übergabe, Abstellen, Rücknahme |
-| **Empfänger** mit der App (angemeldet, Paket gehört zu seinem Konto) | Empfang bestätigen, später zurückgeben |
-| **Empfänger** im Browser, angemeldet | wie in der App |
+| **Zusteller**, im Browser mit Passkey angemeldet (Zusteller-ID) | die Zustellung dieses Pakets: Übergabe, Abstellen, Rücknahme |
+| **Empfänger**, im Browser angemeldet (Paket gehört zu seinem Konto) | Empfang bestätigen, später zurückgeben |
 
-Der Code hat also nur zusammen mit dem Schlüssel und der ID am Handy des Zustellers bzw. mit dem Konto des Empfängers eine Bedeutung.
+Der Code hat also nur zusammen mit dem Passkey des Zustellers bzw. mit dem Konto des Empfängers eine Bedeutung. Gescannt wird mit der normalen Handy-Kamera; es öffnet sich immer eine Webseite, keine App.
 
 ### Variante A: Übergabe mit dem QR-Code (Standard)
 
-1. Der Zusteller scannt mit der App den QR-Code am Paket.
+1. Der Zusteller scannt den QR-Code am Paket (Kamera oder Scan auf der Zustellseite).
 2. Auf seinem Handy öffnet sich die **Signierseite** mit Lieferadresse, Positionen und Seriennummern. Der Empfänger unterschreibt dort mit Name in Druckbuchstaben und Unterschrift.
-3. **Oder:** Der Empfänger hat selbst die PPC-App. Dann scannt **er** denselben QR-Code an derselben Stelle und bestätigt den Empfang mit seinem Passkey. Ein Zusteller-Handy ist dafür nicht nötig.
+3. **Oder:** Der Empfänger scannt **selbst** denselben QR-Code mit seinem Handy, meldet sich im Browser an und bestätigt den Empfang mit seinem Passkey. Ein Zusteller-Handy ist dafür nicht nötig.
 4. ppc-core speichert Unterschrift bzw. Passkey-Bestätigung, Name, Zeitpunkt, Standort, Zusteller-ID und den Hash der angezeigten Daten; UEBERGABE. Der Lieferschein (PDF) geht an Kunde und Zusteller.
 
-Derselbe Ablauf gilt für **Pakete über einen Paketdienst** (der Empfänger bestätigt beim Auspacken mit der App oder im Browser), für die **Abholung durch den Kunden** in Pilgersdorf (ABHOLUNG_DURCH_KUNDE) und für **Rückgaben** (der Kunde scannt das Etikett am zurückgehenden Paket).
+Derselbe Ablauf gilt für **Pakete über einen Paketdienst** (der Empfänger bestätigt beim Auspacken im Browser), für die **Abholung durch den Kunden** in Pilgersdorf (ABHOLUNG_DURCH_KUNDE) und für **Rückgaben** (der Kunde scannt das Etikett am zurückgehenden Paket).
 
-**Erneuter Scan nach der Zustellung:** Die App meldet „Dieses Paket wurde bereits zugestellt.“ und bietet an:
+**Erneuter Scan nach der Zustellung:** Die Seite meldet „Dieses Paket wurde bereits zugestellt.“ und bietet an:
 - **Zustellung stornieren** (nur Zusteller bzw. PPC, z. B. bei Verwechslung; mit Begründung; ZUSTELLUNG_STORNIERT, Original bleibt im Journal sichtbar)
 - **Zurückgeben** (Empfänger; startet Rückgabe bzw. Rücktritt, [10](10-rueckgaben-guthaben.md); PAKET_ZURUECKGEGEBEN)
 
@@ -79,10 +102,10 @@ Ist kein Etikett am Paket, ist es nicht verfügbar oder nicht lesbar, kann das P
 
 | Punkt | Umsetzung |
 |---|---|
-| Standort | während der Zustellfahrt alle 5 Minuten von der Zusteller-App; gilt als Standort aller Pakete der Tour |
-| Anzeige | Karte in der App und im Konto im Browser, nur für den Empfänger des jeweiligen Pakets und nur während der Fahrt |
+| Standort | während der Zustellfahrt alle 5 Minuten von der geöffneten Zustellseite; gilt als Standort aller Pakete der Tour; ist die Seite zu, letzter Punkt und Schätzung |
+| Anzeige | Karte im Konto im Browser, nur für den Empfänger des jeweiligen Pakets und nur während der Fahrt |
 | geschätzte Ankunft | aus Standort, Reihenfolge der Tour und Fahrzeit; Fahrzeiten aus dem eigenen Routendienst **Valhalla** mit lokal gehosteten OSM-Daten für Mitteleuropa, angebunden über die austauschbare Schnittstelle `RoutePlanner` (O-55 entschieden, [28](28-eingang-sedat-cluster.md)) |
-| **Alarme** | der Kunde setzt sie in App oder Web, z. B. „**15 Minuten bevor das Paket bei mir zu Hause ist**“ oder „**30 Minuten bevor es bei xyz ist**“ (eigener Ort, z. B. Büro); Benachrichtigung per Push oder Mail |
+| **Alarme** | der Kunde setzt sie im Konto, z. B. „**15 Minuten bevor das Paket bei mir zu Hause ist**“ oder „**30 Minuten bevor es bei xyz ist**“ (eigener Ort, z. B. Büro); Benachrichtigung per Mail oder Web-Push (mit Einwilligung) |
 | Schutz des Zustellers | kein Standort vor Fahrtbeginn und nach der letzten Zustellung; Kunden sehen den Standort erst, wenn ihr Paket auf der Tour ist |
 | Aufbewahrung | Standortpunkte 30 Tage, danach nur Zeitpunkt der Übergabe |
 
