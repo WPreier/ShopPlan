@@ -4,7 +4,7 @@
 
 | Lieferart | Gebiet | Kosten | Nachweis |
 |---|---|---|---|
-| Zustellung durch PPC | Zustellgebiet (bis **2,5 Stunden** durchschnittliche Fahrzeit von der Kunden-PLZ nach Pilgersdorf), **ab 100 € netto Warenwert**; auch EU-Firmen im Ausland nach Freigabe | laut **Zustellstaffel** (unten) | Unterschrift des Empfängers (QR-Code oder Gerät des Zustellers) oder Abstellen mit Foto |
+| Zustellung durch PPC | Zustellgebiet (bis **2,5 Stunden** durchschnittliche Fahrzeit von der Kunden-PLZ nach Pilgersdorf), **ab 100 € netto Warenwert**; auch EU-Firmen im Ausland nach Freigabe | Laufkundschaft laut **Zustellstaffel** (unten); **Kunden mit Abnahmevertrag 0 €** ohne Mindestwert | Unterschrift des Empfängers (QR-Code oder Gerät des Zustellers) oder Abstellen mit Foto |
 | Nahbereich auf Anfrage | höchstens 30 km oder 30 Minuten Fahrzeit, auch unter 100 €; nur auf Anfrage des Kunden in der Kasse („Persönliche Zustellung anfragen“) und nach Bestätigung durch den Admin | 0 €, nicht verrechnet | wie oben; keine Zeiterfassung, kein Leistungsnachweis |
 | Abholung in Pilgersdorf | alle (außer EU-Firmen) | 0 € | Unterschrift des Abholers |
 | Paket Österreich | außerhalb des Zustellgebiets **und ausnahmslos jede Bestellung unter 100 € netto** (außer Nahbereich auf Anfrage) | 25 € + 10 € je kg und Paket | Etikett, Sendungsnummer, Zustellnachweis des Paketdienstes |
@@ -13,7 +13,9 @@ Keine Pakete ins EU-Ausland. Als Versender betrifft die Paketsteuer PPC nicht (S
 
 ## Zustellstaffel (Vorgabe 7.12.2026)
 
-Gilt für alle Kunden **ohne eigene Zustellregel**. Eine eigene Zustellregel legt PPC je Kunde in der Admin-App fest (z. B. Rahmenvertrag „immer frei Haus“ oder Pauschale); sie geht der Staffel vor.
+Gilt für **Laufkundschaft**, also alle Kunden **ohne Abnahmevertrag** (Entscheidung 7.12.2026, O-72).
+
+**Kunden mit Abnahmevertrag** (fixe Kunden, die PPC seit Jahren betreut): **keine Zustellkosten**, gleich welcher Aufwand und welche Fahrzeit, auch unter 100 € und auch für Drucker, PCs, Laptops und Server. In der Admin-App ist das die Zustellregel „Abnahmevertrag: frei“ je Kunde, mit Vertragsnummer und Gültigkeit; sie geht der Staffel immer vor. Der Aufwand wird intern trotzdem erfasst (Fahrzeit, Tour), aber nicht verrechnet. Weitere eigene Regeln (z. B. Pauschale) bleiben möglich.
 
 | Warenwert netto je Lieferung | kostenlose Zustellung bis Fahrzeit | darüber |
 |---|---|---|
@@ -25,10 +27,10 @@ Gilt für alle Kunden **ohne eigene Zustellregel**. Eine eigene Zustellregel leg
 
 **Fahrzeit:** durchschnittliche Fahrzeit **von der PLZ des Kunden nach Pilgersdorf**, einfache Strecke, **ohne Stau und Tageszeit**. Sie wird je PLZ einmal mit dem Routendienst Valhalla (OSM-Daten, ohne Verkehrsdaten) vom Mittelpunkt des PLZ-Gebiets berechnet und als **feste PLZ-Tabelle** gespeichert; neu berechnet nur bei einer OSM-Aktualisierung, Änderungen werden betroffenen Kunden mitgeteilt. Die Fahrzeit wird auf volle 5 Minuten gerundet.
 
-**Aufpreis über der Grenze** (Lesart, O-72): 50 € netto je Stunde für die einfache Fahrzeit über der Freigrenze, abgerechnet je angefangene Viertelstunde (12,50 €). Beispiel: 250 € Warenwert, PLZ mit 90 Minuten Fahrzeit → 30 Minuten über der Grenze → 25 € netto.
+**Aufpreis über der Grenze** (bestätigt 7.12.2026, O-72): 50 € netto je Stunde für die einfache Fahrzeit über der Freigrenze, abgerechnet je angefangene Viertelstunde (12,50 €). Für Laufkundschaft gilt das auch für Drucker, PCs, Laptops und Server. Beispiel: 250 € Warenwert, PLZ mit 90 Minuten Fahrzeit → 30 Minuten über der Grenze → 25 € netto.
 
 **Information des Kunden:**
-1. **Kundenkonto → „Meine Zustellregel“**: je Lieferadresse PLZ, Fahrzeit, die geltende Staffel bzw. die eigene Zustellregel, und was eine Bestellung ab 100, 200 und 500 € kostet. Die Seite ist immer aktuell und wird bei jeder Änderung neu erzeugt (ZUSTELLREGEL_GEAENDERT, Mail an den Kunden).
+1. **Kundenkonto → „Meine Zustellregel“**: je Lieferadresse PLZ, Fahrzeit, die geltende Staffel bzw. „Abnahmevertrag: keine Zustellkosten“, und was eine Bestellung ab 100, 200 und 500 € kostet. Die Seite ist immer aktuell und wird bei jeder Änderung neu erzeugt (ZUSTELLREGEL_GEAENDERT, Mail an den Kunden).
 2. **Warenkorb und Kasse**: konkrete Zustellkosten für die gewählte Adresse und der Hinweis „noch 37 € bis zur kostenlosen Zustellung“.
 3. **Produktseite**: kurzer Hinweis mit Verweis auf die Staffel; angemeldet mit dem Wert für die eigene Adresse.
 4. **Rechtstext R-07** (Versand und Lieferung) enthält die Staffel und die Berechnung der Fahrzeit.

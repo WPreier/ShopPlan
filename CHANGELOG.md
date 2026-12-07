@@ -2,6 +2,13 @@
 
 Ab Fassung 1.0.1 gilt: Jede Änderung, gleich von wem sie kommt (Wolfgang Preier oder weitere Prüfer), wird hier mit Wer, Was und Wann dokumentiert und bekommt die nächste Versionsnummer (Patch + 1).
 
+## 1.0.3 – 2026-12-07
+
+- Wer: Claude (Opus 5.5), beauftragt von Wolfgang Preier (7.12.2026, 22:45 Uhr). Freigabe zum Zusammenführen von 1.0.2 und 1.0.3 in `main` durch Wolfgang Preier.
+- **Zustellung (O-72 entschieden):** Die Staffel gilt für **Laufkundschaft** (Aufpreis wie gelesen, auch für Geräte); **Kunden mit Abnahmevertrag** zahlen **keine Zustellkosten**, gleich welcher Aufwand. Kapitel 01, 09, 18, 24, 35; LIE-28 angepasst.
+- **Digitaler Zwilling:** Erfassung **bestehender Anlagen und Fremdgeräte** mit Anschaffungsdatum, Quelle und **Wartungsverträgen** im Kundenkonto; ausdrücklicher Hinweis „nur Bericht, keine Updates, diese gesondert angeboten“ auf Abo-Seite, Kasse, R-46 und jedem Bericht. Kapitel 20, 22, 24, 37; DZ-07, DZ-08.
+- **KI-Angebots-Konfigurator:** lokale Open-Weight-KI auf eigenem Server, jeweils das aktuell beste freie Reasoning-Modell für Textaufgaben, direkter Zugriff auf den eigenen MCP mit eigenem Profil `ki-konfigurator`; Modellwechsel nur nach Prüfsatz. Kapitel 34, 37; KI-11, KI-12.
+
 ## 1.0.2 – 2026-12-07
 
 - Wer: Claude (Opus 5.5), beauftragt von Wolfgang Preier (7.12.2026, 20:34 Uhr, „Erste Änderung“).

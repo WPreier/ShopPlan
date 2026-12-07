@@ -46,7 +46,7 @@ Jedes Konto kann **lebenslang, mindestens 7 Jahre rückwirkend**, alles nachvoll
 | Bestellungen | alle Bestellungen mit Zeitleiste, Positionen, Preisen, Rabatten |
 | Belege | Rechnungen, E-Rechnungen, Gutschriften, Lieferscheine, Übergabenachweise, Mahnungen, Löschprotokolle als Download |
 | Verträge | Abos, Hosting, Colocation mit Laufzeit, Kündigungsfrist, Rechnungen; Kündigen mit einem Klick |
-| Geräte | jedes gekaufte Gerät und jedes Colocation-Gerät mit **Seriennummer**, Kaufdatum, Lieferant (intern), **Gewährleistungsende**, Herstellergarantie, **Update-Zeitraum**, zugehörige Tickets und Reklamationen; Erinnerung vor Gewährleistungsende; mit Abo **Digitaler Zwilling** auch selbst eingetragene Fremdgeräte, Unterstützungsende mit Quelle, Nachbestell-Codes ([37](37-servicedienste-ideen.md)) |
+| Geräte | jedes gekaufte Gerät und jedes Colocation-Gerät mit **Seriennummer**, Kaufdatum, Lieferant (intern), **Gewährleistungsende**, Herstellergarantie, **Update-Zeitraum**, zugehörige Tickets und Reklamationen; Erinnerung vor Gewährleistungsende; **Fremdgeräte und bestehende Anlagen** mit Anschaffungsdatum, Quelle (Händler, Beleg) und **Wartungsverträgen** (Anbieter, Leistung, Laufzeit); für den Digitalen Zwilling zusätzlich Unterstützungsende mit Quelle; Nachbestell-Codes ([37](37-servicedienste-ideen.md)) |
 | **Meine Zustellregel** | je Lieferadresse PLZ, Fahrzeit nach Pilgersdorf, geltende Zustellstaffel bzw. eigene Zustellregel, Kosten bei 100, 200 und 500 € Warenwert; Mail bei jeder Änderung ([09](09-lieferung.md)) |
 | Berichte | Quartalsberichte „IT-Sicherheits- und Update-Bericht“ (Abo Digitaler Zwilling) mit Siegel und Prüflink |
 | Tickets | Liste der Tickets aus dem Ticketsystem mit Status und Link |

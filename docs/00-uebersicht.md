@@ -1,6 +1,6 @@
 # 00 Übersicht
 
-Fassung 1.0.2 · Stand 7. Dezember 2026 · in Prüfung durch Wolfgang Preier und weitere Prüfer · ersetzt 1.0.1
+Fassung 1.0.3 · Stand 7. Dezember 2026 · in Prüfung durch Wolfgang Preier und weitere Prüfer · ersetzt 1.0.2
 
 ## Worum es geht
 
@@ -71,7 +71,7 @@ Grundlage sind das [Review 0.0.1](../review/shopplan-review.md) und die Entschei
 | Widerrufsbutton | im Kundenkonto | **ohne Anmeldung erreichbar** | § 13a FAGG (WKO-Hinweis) |
 | Online-Zahlung | ein Zahlungsadapter | **Zahlungs-API `ppc-pay` (Rust) mit Plugins**; zuerst Stripe, mPAY24 später nur bei Bedarf ([08](08-zahlung.md)) | Vorgabe 7.12.2026 |
 | Auslieferung | Gesamttest vor jedem Rollout | **Fehlerklassen**: Betriebsfehler sofort mit Basistests, Kleinigkeiten und Erweiterungen im Monats-Release, **Rückfall auf die Vorversion** bei jedem Update ([36](36-release-zyklus-rueckfall.md)) | Vorgabe 7.12.2026 |
-| Zustellkosten | ab 100 € frei | **Staffel** nach Fahrzeit ab Kunden-PLZ: 100 € → 30 min, 200 € → 60 min, 500 € → 2,5 h frei, sonst 50 €/h; Anzeige im Kundenkonto | Vorgabe 7.12.2026 |
+| Zustellkosten | ab 100 € frei | Laufkundschaft: **Staffel** nach Fahrzeit ab Kunden-PLZ: 100 € → 30 min, 200 € → 60 min, 500 € → 2,5 h frei, sonst 50 €/h; **Abnahmevertrag: keine Zustellkosten**; Anzeige im Kundenkonto | Vorgabe 7.12.2026 |
 | Servicedienste | – | **Digitaler Zwilling**, **Zero-Touch-Nachbestellung**, **KI-Angebots-Konfigurator** ([37](37-servicedienste-ideen.md)) | Vorgabe 7.12.2026 |
 
 ## Dokumente

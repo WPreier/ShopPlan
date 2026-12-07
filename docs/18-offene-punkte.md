@@ -69,7 +69,7 @@
 | O-69 | WhatsApp-Business-Plattform (Meta): Konto, Nummer, Vertrag, Datenschutz (Auftragsverarbeitung, Übermittlung in die USA) | intern, Rechtsprüfung | Woche 8 |
 | O-70 | Digitaler Zwilling: Preis (Vorschlag 19 € netto je Monat und Firma), Laufzeit und Kündigung, Staffel nach Geräteanzahl? | Wolfgang Preier | vor Woche 21 |
 | O-71 | Siegel des Quartalsberichts: eigenes Siegel mit öffentlicher Prüfseite (geplant) oder zusätzlich qualifiziertes eIDAS-Siegel eines Vertrauensdiensteanbieters | Wolfgang Preier | später |
-| O-72 | Zustellstaffel, Lesart bestätigen: Aufpreis 50 € netto je Stunde für die **einfache** Fahrzeit **über** der Freigrenze, je angefangene Viertelstunde; gilt auch für Drucker, PCs, Laptops und Server (bisher „frei Haus“) | Wolfgang Preier | vor Woche 10 |
+| O-72 | ~~Zustellstaffel~~ **entschieden 7.12.2026:** Staffel gilt für Laufkundschaft (Aufpreis 50 €/h auf die einfache Fahrzeit über der Grenze, je angefangene Viertelstunde, auch für Geräte); **Kunden mit Abnahmevertrag zahlen keine Zustellkosten**, gleich welcher Aufwand | – | erledigt |
 | O-73 | Fehlende Rechtsquellen nachladen (NISG 2026, UrhG § 42b, GütbefG, AZG, ArbVG, AVRAG; dazu O-64) und die wortgenaue Prüfung V-09 | intern, Rechtsprüfung | V-09 |
 | O-74 | Bezug von Distributoren im Ausland: Speichermedienvergütung (austro mechana) und Herstellerpflichten nach EAG-VO, Batterie- und Verpackungsverordnung (EDM) | WKO, Steuerberatung | V-24, Start 1 |
 | O-75 | Registrierkassenpflicht: bestätigen, dass Online-Zahlungen, Überweisung und Lastschrift keine Barumsätze sind und vor Ort nicht kassiert wird | Steuerberatung | V-01 |

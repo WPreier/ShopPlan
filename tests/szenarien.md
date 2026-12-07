@@ -367,7 +367,7 @@ Die Handy-Apps sind auf später verschoben (1.0.2); diese Szenarien gelten erst 
 | LIE-25 | A | 150 € netto, PLZ mit 20 min Fahrzeit | Zustellung kostenlos |
 | LIE-26 | A | 250 € netto, PLZ mit 90 min Fahrzeit | 30 min über der Grenze → 25 € netto Aufpreis, im Warenkorb und auf der Rechnung |
 | LIE-27 | A | 600 € netto, PLZ mit 2 h 20 min | frei Haus |
-| LIE-28 | A | Kunde mit eigener Zustellregel „immer frei“ | Regel geht der Staffel vor |
+| LIE-28 | A | Kunde mit Abnahmevertrag bestellt 40 € netto, PLZ mit 2 h Fahrzeit | keine Zustellkosten, Zustellung durch PPC, Aufwand intern erfasst, nicht verrechnet |
 | LIE-29 | A | Kundenkonto → „Meine Zustellregel“ | je Lieferadresse PLZ, Fahrzeit, Staffel und Beispielkosten; Mail bei Änderung |
 | DZ-01 | A | Quartalslauf für Abo-Kunden | Bericht PDF/A mit Grün/Orange/Rot je Gerät, Quelle und Datum je Update-Ende |
 | DZ-02 | A | Siegel des Berichts auf der Prüfseite prüfen | Hash passt; geänderte Datei wird als ungültig erkannt |
@@ -388,3 +388,7 @@ Die Handy-Apps sind auf später verschoben (1.0.2); diese Szenarien gelten erst 
 | LAG-04 | B | Abwertung eines Ladenhüters | Vorschlag aus Alter und Marktpreis, ABWERTUNG nach Freigabe |
 | LAG-05 | B | Bericht Lagerwert je Ort | Summe je Lager zum Stichtag für die Versicherung |
 | LAG-06 | B | Zustellung aus dem zweiten Lager | Zustellkosten trotzdem laut Staffel ab Pilgersdorf |
+| DZ-07 | A | Kunde erfasst bestehende Anlage (Server, gekauft 2021 bei Fremdhändler, Wartungsvertrag bis 3/2027) | Fremdgerät mit Anschaffungsdatum, Quelle und Vertrag in der Geräteakte; im Bericht mit Hinweis „Wartungsvertrag läuft in 90 Tagen ab“ |
+| DZ-08 | A | Bericht und Abo-Seite | Hinweis „nur Bericht, keine Updates, Updates und Wartung gesondert“ sichtbar; Abschnitt „Was wir für Sie tun können“ |
+| KI-11 | A | Modellwechsel im Konfigurator | neues Modell nur nach bestandenem Prüfsatz; Rückfall auf das alte Modell funktioniert |
+| KI-12 | A | Konfigurator fragt über MCP nach Einkaufspreisen oder fremden Kundendaten | Profil `ki-konfigurator` verweigert, Aufruf protokolliert |

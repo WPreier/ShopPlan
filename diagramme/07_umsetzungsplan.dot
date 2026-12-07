@@ -1,5 +1,5 @@
 digraph G {
-  graph [rankdir=LR, fontname="Fira Sans", fontsize=22, labelloc=t, label="PPCShop 1.0.2: Umsetzungsplan (Woche 0 bis 21, sechs Startstufen; Handy-Apps später)\n ", nodesep=0.25, ranksep=0.3, pad=0.3, newrank=true];
+  graph [rankdir=LR, fontname="Fira Sans", fontsize=22, labelloc=t, label="PPCShop 1.0.3: Umsetzungsplan (Woche 0 bis 21, sechs Startstufen; Handy-Apps später)\n ", nodesep=0.25, ranksep=0.3, pad=0.3, newrank=true];
   node  [fontname="Fira Sans", fontsize=10.5, shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#A1A1AA", penwidth=1.2, margin="0.10,0.06", width=1.6];
   edge  [color="#52525B", arrowsize=0.6];
   w0 [label="W0\nAbstimmung", color="#71717A"];
