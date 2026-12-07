@@ -58,13 +58,10 @@ Die Geräteakte entsteht aus dem Journal (Einheit, Seriennummer, Verkauf, Überg
 
 ## Aufbewahrung
 
-> **Korrektur 1.0.5:** Verbindlich sind die Datenklassen und Regeln in [39](39-datenklassen-loeschung.md) (Vorschlag O-78). Abweichend vom Text unten wird die Zuordnung `customer_ref` → Kunde beim Löschantrag **gesperrt** statt gelöscht, Fristen gelten je Dokumentart (OSS 10 Jahre), und ein Löschregister verhindert das Wiederaufleben durch Sicherungen.
+**Entschieden 7.12.2026 (O-78, Wolfgang Preier):** Es gelten ausschließlich die Datenklassen und die zehn Regeln aus [39](39-datenklassen-loeschung.md). Für das Kundenkonto heißt das:
 
-- Solange das Konto besteht, bleibt die Akte vollständig.
-- Belege werden mindestens 7 Jahre aufbewahrt (§ 132 BAO), auch wenn das Konto früher geschlossen wird.
-- **Löschung auf Wunsch (Vorgabe 6.12.2026):** Der Kunde kann sein Konto jederzeit mit allen verbundenen Daten löschen lassen, auch vor Ablauf der Fristen. Ablauf:
-  1. Antrag im Konto („Konto und alle Daten löschen“) mit Passkey-Bestätigung oder schriftlich; offene Bestellungen, Verträge, Guthaben und offene Posten werden vorher angezeigt und abgeschlossen (Guthaben wird zurücküberwiesen).
-  2. Gelöscht werden Kundenakte, Adressen, Benutzer, Passkeys, Geräteakte, Tickets-Verknüpfungen, Alarme, Einwilligungen (bis auf den Nachweis), Push-Token, Nachbestell-Codes, selbst eingetragene Geräte und **die Zuordnung `customer_ref` → Kunde**.
-  3. Das Journal bleibt unverändert und prüfbar, ist aber keiner Person mehr zuordenbar (KUNDE_GELOESCHT ohne Personendaten).
-  4. Bestätigung per Mail an die letzte Adresse, danach wird auch diese gelöscht.
-- **Grenze:** Rechnungen und andere Buchungsbelege muss PPC 7 Jahre aufbewahren (§ 132 BAO, § 11 UStG); auf ihnen stehen Name und Anschrift. Sie bleiben im WORM-Archiv, getrennt vom gelöschten Konto, und werden nur für Steuer und Prüfung verwendet. Das erlaubt Art 17 Abs 3 lit b DSGVO. Mehr bleibt nicht..
+- Die Akte zeigt alles, solange das Konto besteht; Belege bis zum Ende ihrer gesetzlichen Frist (7 Jahre, OSS 10 Jahre). Lebenslang nur, wenn der Kunde „Lebenslange Kundenakte“ wählt.
+- **Löschantrag** (im Konto mit Passkey oder schriftlich): offene Bestellungen, Verträge, offene Posten und Guthaben werden vorher angezeigt und abgeschlossen (Guthaben wird zurücküberwiesen). Konto, Benutzer, Passkeys, Adressen, Listen, Anlagenverzeichnis, Alarme, Zustellregel und Bankverbindung (Klasse B) sowie kurzlebige Daten (Klasse C) werden sofort gelöscht. Belege und Journal (Klasse A) werden **gesperrt**; die Zuordnung `customer_ref` → Kunde bleibt gesperrt bis zum Ende der längsten Frist. Der Kunde bekommt eine Bestätigung mit der Liste, was gelöscht und was bis wann gesperrt ist.
+- **Inaktive Konten:** nach 3 Jahren ohne Anmeldung, Bestellung und Vertrag eine Mail, nach weiteren 60 Tagen wie ein Löschantrag; Abnahmevertrag ausgenommen.
+- Ein **Löschregister** verhindert, dass eine Wiederherstellung aus einer Sicherung ein gelöschtes Konto zurückbringt.
+

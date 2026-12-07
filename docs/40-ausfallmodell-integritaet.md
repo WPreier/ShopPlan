@@ -72,7 +72,7 @@ Automatischer Wechsel (z. B. Patroni) ist bei dieser Größe nicht nötig; er ka
 
 ## Idempotenz: dauerhaft in PostgreSQL
 
-Redis hält keine Integritätsgarantie mehr (alter 24-h-Schlüssel `idem:` entfällt). Eindeutigkeit steht **dauerhaft** in PostgreSQL, als Teil der Klasse-A-Daten:
+Redis gibt es zum Start nicht (O-80 entschieden); Idempotenz lag früher als 24-h-Schlüssel in Redis. Eindeutigkeit steht **dauerhaft** in PostgreSQL, als Teil der Klasse-A-Daten:
 
 | Vorgang | Eindeutigkeit (UNIQUE) |
 |---|---|
@@ -95,13 +95,7 @@ Redis hält keine Integritätsgarantie mehr (alter 24-h-Schlüssel `idem:` entf�
 
 ## Journal-Schreibweg
 
-**Empfehlung (O-79, Entscheidung Wolfgang offen):** Eine eng begrenzte, geschützte PostgreSQL-Funktion `journal.buchen(antrag)` schreibt das Ereignis **in derselben Transaktion** wie den Geschäftsvorgang.
-- Eigentümer der Funktion und der Journaltabellen ist die Rolle `ppc_ledger` (`SECURITY DEFINER`, fester `search_path`). `ppc_core` hat nur `EXECUTE`, kein `INSERT`. Die Rechtetrennung bleibt also erhalten.
-- Die Funktion prüft Typ und Schema, vergibt `seq` unter Sperre (`pg_advisory_xact_lock`), rechnet den Hash nach dem Vertrag unten und schreibt.
-- Es gibt **keinen Zwischenzustand** „Vorgang gespeichert, Journal fehlt“. Scheitert das Journal, scheitert der ganze Vorgang.
-- Der Dienst `ppc-ledger` bleibt für Siegel, WORM-Ablage und Merkle-Bäume; er schreibt keine Ereignisse mehr.
-
-**Falls die Outbox bleibt (bisherige Entscheidung E-01 A),** gilt zusätzlich: Zustände des Antrags `neu → übernommen` oder `neu → dauerhaft_abgelehnt`; ein Geschäftsvorgang mit offenem Antrag zeigt `journal_offen` und darf **nicht** bestätigt, gerechnet oder versandt werden; ein dauerhaft abgelehnter Antrag löst Schreibstopp aus; Wiederholungen sind über die Antrags-UUID idempotent.
+**Entschieden 7.12.2026 (O-79):** Eine eng begrenzte, geschützte PostgreSQL-Funktion `journal.buchen(antrag)` schreibt das Ereignis **in derselben Transaktion** wie den Geschäftsvorgang. Eigentümer ist `ppc_ledger` (`SECURITY DEFINER`), `ppc_core` hat nur `EXECUTE`. Keine Zwischenzustände; scheitert das Journal, scheitert der Vorgang. `ppc-ledger` siegelt, archiviert und bildet Merkle-Bäume, schreibt aber keine Ereignisse. Die Outbox (E-01 A) entfällt. Einzelheiten in [06](06-journal.md).
 
 ## Hash-Vertrag (Ereignis-Version 1)
 
@@ -156,6 +150,4 @@ Ein PDF/A-Validator allein sagt nichts über richtige Beträge oder Steuer.
 
 ## Offen
 
-- O-79 Journal-Schreibweg: geschützte Funktion (Empfehlung) oder Outbox.
-- O-80 Redis zum Start weglassen (Empfehlung) oder behalten.
 - O-81 Standort von D2 und D3.

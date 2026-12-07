@@ -31,7 +31,7 @@ Diese Trennung hält zwei Wege offen:
 
 1. Verbindung zu `admin.<shop>` über TLS 1.3 mit X25519MLKEM768. Erreichbar nur aus freigegebenen Netzen (O-30). Kein VPN, keine eigenen Zertifikate.
 2. Anmeldung mit **Passkey** (Windows Hello oder FIDO2-Schlüssel) über die WebAuthn-Schnittstelle von Windows.
-3. **Korrektur 1.0.5 (Empfehlung O-82):** Statt Passkey-Bestätigung bei jeder Änderung gelten die **vier Admin-Stufen** aus [41](41-architektur-sicherheit-pruefung.md), Abschnitt 4; Stufe 4 mit servergebundener Transaktionsbestätigung und Hardware-Schlüssel. Bisherige Regel: **Jede ändernde Aktion wird mit dem Passkey bestätigt**: Die App bildet einen Hash über die Aktion, der Passkey signiert ihn als WebAuthn-Assertion. ppc-core prüft die Assertion und schreibt ADMIN_AKTION mit Assertion ins Journal. Für Massenaktionen gilt eine Bestätigung je Stapel.
+3. **Entschieden 7.12.2026 (O-82, Wolfgang Preier):** Es gelten die **vier Admin-Stufen** aus [41](41-architektur-sicherheit-pruefung.md), Abschnitt 4. Stufe 1 (Lesen) und Stufe 2 (gewöhnliche Änderungen, Audit und ADMIN_AKTION im Journal) ohne erneute Bestätigung; Stufe 3 (Preisfreigabe, Storno, Rechnung, Erstattung bis 1.000 €) mit erneuter Passkey-Bestätigung oder Freigabesitzung bis 15 min; Stufe 4 (Bankverbindung, Auszahlungskonten, Erstattung über 1.000 €, Schlüssel, Admin-Zugänge, Massenlöschung) mit servergebundener Transaktionsbestätigung, Kontrolle am zweiten Gerät, nicht synchronisierbarem Hardware-Schlüssel und 24 h Wartezeit. Die frühere Regel „jede ändernde Aktion mit Passkey bestätigt“ entfällt.
 4. Kritische Aktionen verlangen eine Begründung und, sobald es mehrere Personen gibt, eine zweite Person:
    - Preisfreigabe außerhalb der Schutzregel
    - Storno

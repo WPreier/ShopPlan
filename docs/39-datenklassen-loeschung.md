@@ -1,6 +1,6 @@
 # 39 Datenklassen, Löschung und Aufbewahrung
 
-Neu in 1.0.5 (Prüfung RV-005). Dieses Kapitel ist die **einzige verbindliche Regel** für Löschung, Kundenakte und Aufbewahrung. Wo andere Kapitel (06, 20, 22, 37) etwas anderes sagen, gilt dieses Kapitel. **Status: Vorschlag an Wolfgang Preier zur Freigabe (O-78).**
+Neu in 1.0.5 (Prüfung RV-005). Dieses Kapitel ist die **einzige verbindliche Regel** für Löschung, Kundenakte und Aufbewahrung. Wo andere Kapitel (06, 20, 22, 37) etwas anderes sagen, gilt dieses Kapitel. **Status: entschieden am 7.12.2026 von Wolfgang Preier (O-78).**
 
 ## Warum neu
 
@@ -80,5 +80,5 @@ Jede Tabelle und jedes WORM-Objekt bekommt im Schema eine Spalte bzw. ein Merkma
 
 ## Offen
 
-- **O-78:** Freigabe dieser Regeln durch Wolfgang Preier (insbesondere Sperre statt sofortiger Löschung der Zuordnung, lebenslange Akte als Kundenwahl, Inaktivität 3 Jahre).
+- O-78 ist entschieden (7.12.2026): die Regeln gelten so.
 - Rechtsprüfung der Fristen mit der Steuerberatung (V-25).

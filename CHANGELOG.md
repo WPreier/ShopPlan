@@ -2,6 +2,15 @@
 
 Ab Fassung 1.0.1 gilt: Jede Änderung, gleich von wem sie kommt (Wolfgang Preier oder weitere Prüfer), wird hier mit Wer, Was und Wann dokumentiert und bekommt die nächste Versionsnummer (Patch + 1).
 
+## 1.0.6 – 2026-12-07
+
+- Wer: Claude (Opus 5.5), nach den Entscheidungen von Wolfgang Preier vom 7.12.2026, 23:31 Uhr (Entscheidungskarten).
+- **O-78 entschieden:** Die Löschregeln aus [39](docs/39-datenklassen-loeschung.md) gelten. Der alte Text in Kapitel 20 (Aufbewahrung) und 22 (Löschfristen) ist entfallen und verweist nur noch auf Kapitel 39; Kapitel 06 angepasst.
+- **O-79 entschieden:** Das Journal wird über die geschützte Funktion `journal.buchen()` in derselben Transaktion geschrieben; Postausgang und synchrone Quittung entfallen (ersetzt E-01 A). Kapitel 00, 02, 04, 05, 06, 15, 16, 17, 27, 33, 40, 41.
+- **O-80 entschieden:** kein Redis zum Start. Kapitel 02, 04, 05, 16, 18, 27, 40, 41, README.
+- **O-82 entschieden:** Admin-Sicherheit in vier Stufen; die Regel „jede Änderung mit Passkey“ entfällt. Kapitel 00, 13, 18, 32, 41, README.
+- Prüfbericht um den Abschnitt „Entscheidungen“ ergänzt. Offen bleiben O-81, O-83, O-84.
+
 ## 1.0.5 – 2026-12-07
 
 - Wer: Claude (Opus 5.5), beauftragt von Wolfgang Preier (7.12.2026, 23:16 Uhr). Quelle: unabhängige Prüfung der Fassung 1.0.4 durch ChatGPT, übergeben von Wolfgang Preier. Freigabe zum Zusammenführen in `main` durch Wolfgang Preier („merge den gleich in main“).

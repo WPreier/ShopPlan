@@ -109,6 +109,10 @@ In den [Erweiterungskatalog](../docs/43-erweiterungskatalog.md) übernommen, nic
 | O-83 | Stundensatz, km-Satz, Mindestdeckungsbeitrag | 105 €/h, 0,50 €/km, 5 % |
 | O-84 | CSV-Import als Entwurf | zulassen |
 
+## Entscheidungen (Fassung 1.0.6)
+
+Am 7.12.2026 um 23:31 Uhr hat Wolfgang Preier entschieden: O-78 Löschregeln wie Kapitel 39, O-79 Journal über geschützte Datenbankfunktion, O-80 kein Redis zum Start, O-82 vier Admin-Stufen. Offen sind O-81, O-83 und O-84.
+
 ## Prüfgrenzen
 
 Die Prüfung war eine Text- und Spezifikationsprüfung des Gesamtdokuments 1.0.4 (laut Prüfer ohne Diagramme, Quellcode, SQL und vollständige Rechtsquellen). Die rechtlichen Aussagen in 1.0.5 sind Planungsannahmen; sie werden mit V-25 bis V-38 von Steuerberatung und Rechtsprüfung bestätigt.

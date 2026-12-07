@@ -1,8 +1,8 @@
 # 00 Übersicht
 
-Fassung 1.0.5 · Stand 7. Dezember 2026 · in Prüfung durch Wolfgang Preier und weitere Prüfer · ersetzt 1.0.4
+Fassung 1.0.6 · Stand 7. Dezember 2026 · in Prüfung durch Wolfgang Preier und weitere Prüfer · ersetzt 1.0.5
 
-> **Korrekturfassung 1.0.5:** Eine unabhängige Prüfung von 1.0.4 ([Prüfbericht](../review/shopplan-review-1.0.4-unabhaengig.md)) wurde eingearbeitet. Neue verbindliche Kapitel: [39 Datenklassen und Löschung](39-datenklassen-loeschung.md), [40 Ausfallmodell und Journal-Vertrag](40-ausfallmodell-integritaet.md), [41 Architektur, Sicherheit, Prüfung](41-architektur-sicherheit-pruefung.md), [42 Geschäftsregeln](42-geschaeftsregeln-ablaeufe.md), [43 Erweiterungskatalog](43-erweiterungskatalog.md). Wo ältere Kapitel abweichen, gelten diese. Offene Entscheidungen: O-78 bis O-84.
+> **Korrekturfassung 1.0.5:** Eine unabhängige Prüfung von 1.0.4 ([Prüfbericht](../review/shopplan-review-1.0.4-unabhaengig.md)) wurde eingearbeitet. Neue verbindliche Kapitel: [39 Datenklassen und Löschung](39-datenklassen-loeschung.md), [40 Ausfallmodell und Journal-Vertrag](40-ausfallmodell-integritaet.md), [41 Architektur, Sicherheit, Prüfung](41-architektur-sicherheit-pruefung.md), [42 Geschäftsregeln](42-geschaeftsregeln-ablaeufe.md), [43 Erweiterungskatalog](43-erweiterungskatalog.md). Wo ältere Kapitel abweichen, gelten diese. Entschieden in 1.0.6: O-78 (Löschregeln), O-79 (Journal über geschützte Datenbankfunktion), O-80 (kein Redis), O-82 (vier Admin-Stufen); offen: O-81, O-83, O-84.
 
 ## Worum es geht
 
@@ -29,12 +29,12 @@ Grundlage sind das [Review 0.0.1](../review/shopplan-review.md) und die Entschei
 |---|---|---|---|
 | Eingang für APIs und MCP | über sedat | **sedat als einziger Eingang** (O-60); Dienste ohne öffentliche Ports, `sedat-kern` als versioniertes Crate (Korrektur 1.0.5) | Vorgabe |
 | Bridges | je Bridge ein Programm | **ein Programm `ppc-edge` mit Modulen**, `ppc-payhook` und `ppc-mcp` getrennt | Review E-02 |
-| Journal-Schreibweg | „eine Transaktion über ppc-ledger“ | **Postausgang (Outbox)** mit synchroner Quittung | Review E-01 |
+| Journal-Schreibweg | „eine Transaktion über ppc-ledger“ | **geschützte Datenbankfunktion `journal.buchen()` in derselben Transaktion** (Postausgang entfällt) | O-79, 7.12.2026 |
 | Signaturschlüssel | Signierdienst oder Token | **eigener Signierdienst `ppc-signer`** auf eigener VM | Review E-05 |
 | Eigene PKI, mTLS | Root-CA, Zwischen-CA, Dienst- und Gerätezertifikate | **entfällt**: Let's-Encrypt-Zertifikate, Passkeys bei Personen, private Geheimnisse zwischen Diensten | Vorgabe |
 | VPN | WireGuard mit Rosenpass | **kein VPN**; jede Verbindung TLS 1.3 mit X25519MLKEM768 | Vorgabe |
 | Templates | „dieselben Templates wie CurdCMS“ | **Layout-Vertrag**, askama im Shop, Liquid als spätere gemeinsame Sprache | Review E-03; CurdCMS wird nicht eingebunden |
-| Admin | WPF „wie CurdCMS“ | **WPF, strikt getrennt über Admin-API und Admin-MCP**; vier Admin-Stufen, kritische Aktionen mit Transaktionsbestätigung (Empfehlung 1.0.5, O-82) | Vorgabe |
+| Admin | WPF „wie CurdCMS“ | **WPF, strikt getrennt über Admin-API und Admin-MCP**; vier Admin-Stufen, kritische Aktionen mit Transaktionsbestätigung (entschieden O-82) | O-82, 7.12.2026 |
 | Zustellseite | PWA mit Offline-Betrieb und Gerätezertifikat | **PWA nur online, ohne lokale Daten**; Anmeldung per Passkey; Übergabe per **QR-Code** und Unterschrift des Empfängers oder **Abstellen mit Foto** | Vorgabe |
 | seda | 0.3 mit Laden bei Bedarf | **seda unverändert (0.2.4)**, ohne Laden bei Bedarf und ohne Erweiterungen; zwei seda-Instanzen (Seiten unter `www.<shop>`, Medien unter `medien.<shop>`), alles im Arbeitsspeicher, Edge-VM rund 32 GB (siehe [03](03-webseiten-seda.md)) | Review E-13, Mengengerüst |
 | Zahlung | Stripe + Mollie | **Stripe**, **mPAY24**, **SEPA-Lastschrift direkt über EBICS**, **Direktüberweisung** mit EPC-QR und Rabatt; (Stand 1.0.2: zuerst nur Stripe für alle Online-Zahlarten, mPAY24 später); **Kundenguthaben**, normalerweise per Überweisung zurück, **nie Erstattung über mPAY24 oder Stripe**; Bestellgrenze 1.000 € je Kunde mit Freigabe darüber; kein Mollie | Vorgabe 6.12.2026 |
@@ -85,7 +85,7 @@ Grundlage sind das [Review 0.0.1](../review/shopplan-review.md) und die Entschei
 | [03 Webseiten und seda](03-webseiten-seda.md) | Seitenerzeugung, Layout-Vertrag, Medien, seda 0.2.4 und was fehlt, Pflichtangaben |
 | [04 Dienste, APIs und MCP](04-dienste-api-mcp.md) | ppc-edge, ppc-payhook, ppc-mcp, Endpunkte, Sitzungen, Kasse |
 | [05 PostgreSQL und Redis](05-daten-postgresql-redis.md) | Schemas, Rollen, Cache |
-| [06 Journal](06-journal.md) | Postausgang, Hash-Kette, Signierdienst, öffentliche Siegel |
+| [06 Journal](06-journal.md) | Schreibweg über geschützte Funktion, Hash-Kette, Signierdienst, öffentliche Siegel |
 | [07 Katalog, Preis, Pakete](07-import-preis.md) | Import, Kalkulation, Pakete, Kompatibilität, Marktpreise, Lieferprognose |
 | [08 Zahlung und Forderungen](08-zahlung.md) | Zahlarten, Rabatte, SEPA über EBICS, Mahnwesen, Sperre, Rückbuchungen |
 | [09 Lieferung](09-lieferung.md) | Zustellung, Zustellstaffel, Zustellseite im Browser, QR-Etikett am Paket, Live-Verfolgung, Zeiterfassung, Passwortsafe, Paket, Lieferstörungen |

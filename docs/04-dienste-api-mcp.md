@@ -1,6 +1,6 @@
 # 04 Dienste, APIs und MCP
 
-> **Korrektur 1.0.5:** Sitzungen liegen in PostgreSQL statt Redis (O-80). Zustandsändernde Aufrufe nur per POST; Links aus Mails öffnen eine Bestätigungsseite. Der Rücksprung von Zahlungsseiten funktioniert ohne Sitzungscookie über ein signiertes Rücksprung-Token ([42](42-geschaeftsregeln-ablaeufe.md), Abschnitt 9). Idempotenz dauerhaft in PostgreSQL ([40](40-ausfallmodell-integritaet.md)).
+> **Korrektur 1.0.5:** Sitzungen liegen in PostgreSQL statt Redis (entschieden O-80). Zustandsändernde Aufrufe nur per POST; Links aus Mails öffnen eine Bestätigungsseite. Der Rücksprung von Zahlungsseiten funktioniert ohne Sitzungscookie über ein signiertes Rücksprung-Token ([42](42-geschaeftsregeln-ablaeufe.md), Abschnitt 9). Idempotenz dauerhaft in PostgreSQL ([40](40-ausfallmodell-integritaet.md)).
 
 ## Eigene Eingänge statt sedat
 
@@ -82,7 +82,7 @@ Eigener Prozess unter `pay.<shop>`. Nimmt nur Webhooks von Stripe an, prüft die
 8. **Bestellen** erzeugt in **einer Transaktion von ppc-core**:
    - Auftrag (und bei Abo/Hosting den Vertrag)
    - Belegnummer
-   - Ereignisantrag VERKAUF im Postausgang des Journals ([06](06-journal.md))
+   - Ereignis VERKAUF über `journal.buchen()` in derselben Transaktion ([06](06-journal.md))
    - Zahlungsauftrag
 
    ppc-edge zeigt die Bestätigung erst, wenn ppc-ledger den Antrag quittiert hat (Ziel unter 1 Sekunde). Bleibt die Quittung aus, sieht der Kunde „Bestellung eingegangen, Bestätigung folgt per Mail“. Die Bestellung ist trotzdem sicher gespeichert.

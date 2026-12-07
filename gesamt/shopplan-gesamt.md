@@ -1,4 +1,4 @@
-# ShopPlan 1.0.5 – Gesamtdokument
+# ShopPlan 1.0.6 – Gesamtdokument
 
 Automatisch erzeugt mit `gesamt/erzeugen.sh` aus den Einzeldateien dieses Repositorys. Maßgeblich sind die Einzeldateien; bei Abweichung gilt die Einzeldatei. Links zeigen auf die Einzeldateien im Repository.
 
@@ -6,20 +6,20 @@ Automatisch erzeugt mit `gesamt/erzeugen.sh` aus den Einzeldateien dieses Reposi
 
 Planung, Spezifikation und Dokumentation von **PPCShop**, dem selbst gebauten Webshop von PPC (Pilgersdorf) für IT-Komplettsysteme, Peripherie, Hosting und eigene Software-Abos.
 
-**Aktuelle Fassung: 1.0.5 vom 7. Dezember 2026** (in Prüfung; jede Änderung bekommt eine neue Versionsnummer und einen Eintrag im [CHANGELOG](../CHANGELOG.md))
+**Aktuelle Fassung: 1.0.6 vom 7. Dezember 2026** (in Prüfung; jede Änderung bekommt eine neue Versionsnummer und einen Eintrag im [CHANGELOG](../CHANGELOG.md))
 
 ### Kurz gesagt
 
 - **Seiten:** statische Seiten aus Markdown und Katalogdaten über **seda 0.2.4, unverändert** (zwei Instanzen: Seiten und Medien) hinter **sedat** (TLS 1.3 mit X25519MLKEM768).
 - **Dynamik:** modularer Monolith **ppc-core** mit wenigen isolierten Diensten **ppc-edge** (Konto, Kasse, Formulare), **ppc-payhook**, **ppc-mcp**, alle **hinter sedat als einzigem Eingang** (O-60), ohne öffentliche Ports; gemeinsamer Unterbau `sedat-kern` als versioniertes Crate ([41](../docs/41-architektur-sicherheit-pruefung.md)). Kontaktformular über **tannbru**, Mails über **M-Con**.
-- **Daten:** **PostgreSQL** als einzige Quelle der Wahrheit, mit synchronem Bereitschaftsknoten und geprüftem Ausfallmodell ([40](../docs/40-ausfallmodell-integritaet.md)); Redis zum Start nicht nötig (Empfehlung O-80). Drei Datenklassen mit eindeutigen Lösch- und Aufbewahrungsregeln ([39](../docs/39-datenklassen-loeschung.md)).
-- **Journal:** unveränderlich, mit genauem Hash-Vertrag und täglichem Merkle-Baum; Schreibweg über geschützte Datenbankfunktion (Empfehlung O-79) oder Postausgang; Siegel vom getrennten **Signierdienst** (Ed25519 + ML-DSA-65), öffentlich prüfbar.
+- **Daten:** **PostgreSQL** als einzige Quelle der Wahrheit, mit synchronem Bereitschaftsknoten und geprüftem Ausfallmodell ([40](../docs/40-ausfallmodell-integritaet.md)); **kein Redis** zum Start (entschieden O-80). Drei Datenklassen mit eindeutigen Lösch- und Aufbewahrungsregeln ([39](../docs/39-datenklassen-loeschung.md)).
+- **Journal:** unveränderlich, mit genauem Hash-Vertrag und täglichem Merkle-Baum; Schreibweg über eine geschützte Datenbankfunktion in derselben Transaktion (entschieden O-79); Siegel vom getrennten **Signierdienst** (Ed25519 + ML-DSA-65), öffentlich prüfbar.
 - **Sicherheit:** **keine eigene PKI**: Let's-Encrypt-Zertifikate, Passkeys bei Personen, private Geheimnisse zwischen Diensten. Kein VPN.
 - **Zahlung:** **Direktüberweisung** mit EPC-QR und Rabatt, **SEPA-Lastschrift direkt über EBICS** (Sparkasse), **Stripe** (Karte, eps, Apple/Google Pay) über die Zahlungs-API `ppc-pay` mit Plugins, mPAY24 später nur bei Bedarf; Erstattung bevorzugt per Überweisung, sonst über den ursprünglichen Anbieter, Guthaben als Angebot ([42](../docs/42-geschaeftsregeln-ablaeufe.md)); Bestellgrenze 1.000 € kumuliert mit Freigabe; Rabatte je Zahlart, Mahnwesen und Kundensperre.
 - **Verträge:** Software-Abos, Hosting als Dienstleistung, Colocation und Managed Service (keine Miete, kein Leasing), selbst abgerechnet; EU-OSS.
 - **Belege:** PDF/A-3b mit Typst-Vorlagen und **eingebetteter E-Rechnung** (Factur-X, ebInterface 6.1) ab Start, Peppol über ecosio; monatliches **BuErf-Paket** an die Steuerberatung (BMD NTCS).
 - **Kunden-App:** Handy-Apps für iPhone und Android **auf später verschoben** (Planung in [25](../docs/25-kunden-app.md) bleibt); für Windows und Mac eine installierbare Web-App (entschieden).
-- **Werkzeuge:** **Admin-App** (WPF, .NET 10, nur über Admin-API und Admin-MCP, vier Sicherheitsstufen, kritische Aktionen mit Transaktionsbestätigung über Hardware-Schlüssel), **Zustellseite im Browser** (QR-Etikett am Paket, Live-Verfolgung, Zeiterfassung, Passwortsafe), **öffentlicher MCP** (anonym), **Testclient** und **KI-Prüfprompt**.
+- **Werkzeuge:** **Admin-App** (WPF, .NET 10, nur über Admin-API und Admin-MCP, vier Sicherheitsstufen (entschieden O-82), kritische Aktionen mit Transaktionsbestätigung über Hardware-Schlüssel), **Zustellseite im Browser** (QR-Etikett am Paket, Live-Verfolgung, Zeiterfassung, Passwortsafe), **öffentlicher MCP** (anonym), **Testclient** und **KI-Prüfprompt**.
 - **Gesamttest:** vollautomatisch mit virtuellem Kunden, Admin, Produkt, Paket und Zahlung ([26](../docs/26-gesamttest.md)); Pflicht beim Monats-Release und bei Umbauten, bei Fehlerbehebungen nur bei Hinweis auf andere Teile.
 - **Release-Zyklus:** Betriebsfehler sofort, Kleinigkeiten und Erweiterungen höchstens monatlich, Wünsche nach Bedarf; jedes Update mit Rückfall auf die Vorversion ([36](../docs/36-release-zyklus-rueckfall.md)).
 - **Servicedienste:** Anlagenverzeichnis (bisher „Digitaler Zwilling“), Zero-Touch-Nachbestellung per QR, KI-Angebots-Konfigurator ([37](../docs/37-servicedienste-ideen.md)); Aufwand mehrerer Läger ([38](../docs/38-mehrere-laeger-aufwand.md)); weitere Ideen im [Erweiterungskatalog](../docs/43-erweiterungskatalog.md).
@@ -81,9 +81,9 @@ Die rechtlichen Abschnitte ordnen Pflichten der technischen Umsetzung zu und ers
 
 ## 00 Übersicht
 
-Fassung 1.0.5 · Stand 7. Dezember 2026 · in Prüfung durch Wolfgang Preier und weitere Prüfer · ersetzt 1.0.4
+Fassung 1.0.6 · Stand 7. Dezember 2026 · in Prüfung durch Wolfgang Preier und weitere Prüfer · ersetzt 1.0.5
 
-> **Korrekturfassung 1.0.5:** Eine unabhängige Prüfung von 1.0.4 ([Prüfbericht](../review/shopplan-review-1.0.4-unabhaengig.md)) wurde eingearbeitet. Neue verbindliche Kapitel: [39 Datenklassen und Löschung](../docs/39-datenklassen-loeschung.md), [40 Ausfallmodell und Journal-Vertrag](../docs/40-ausfallmodell-integritaet.md), [41 Architektur, Sicherheit, Prüfung](../docs/41-architektur-sicherheit-pruefung.md), [42 Geschäftsregeln](../docs/42-geschaeftsregeln-ablaeufe.md), [43 Erweiterungskatalog](../docs/43-erweiterungskatalog.md). Wo ältere Kapitel abweichen, gelten diese. Offene Entscheidungen: O-78 bis O-84.
+> **Korrekturfassung 1.0.5:** Eine unabhängige Prüfung von 1.0.4 ([Prüfbericht](../review/shopplan-review-1.0.4-unabhaengig.md)) wurde eingearbeitet. Neue verbindliche Kapitel: [39 Datenklassen und Löschung](../docs/39-datenklassen-loeschung.md), [40 Ausfallmodell und Journal-Vertrag](../docs/40-ausfallmodell-integritaet.md), [41 Architektur, Sicherheit, Prüfung](../docs/41-architektur-sicherheit-pruefung.md), [42 Geschäftsregeln](../docs/42-geschaeftsregeln-ablaeufe.md), [43 Erweiterungskatalog](../docs/43-erweiterungskatalog.md). Wo ältere Kapitel abweichen, gelten diese. Entschieden in 1.0.6: O-78 (Löschregeln), O-79 (Journal über geschützte Datenbankfunktion), O-80 (kein Redis), O-82 (vier Admin-Stufen); offen: O-81, O-83, O-84.
 
 ### Worum es geht
 
@@ -110,12 +110,12 @@ Grundlage sind das [Review 0.0.1](../review/shopplan-review.md) und die Entschei
 |---|---|---|---|
 | Eingang für APIs und MCP | über sedat | **sedat als einziger Eingang** (O-60); Dienste ohne öffentliche Ports, `sedat-kern` als versioniertes Crate (Korrektur 1.0.5) | Vorgabe |
 | Bridges | je Bridge ein Programm | **ein Programm `ppc-edge` mit Modulen**, `ppc-payhook` und `ppc-mcp` getrennt | Review E-02 |
-| Journal-Schreibweg | „eine Transaktion über ppc-ledger“ | **Postausgang (Outbox)** mit synchroner Quittung | Review E-01 |
+| Journal-Schreibweg | „eine Transaktion über ppc-ledger“ | **geschützte Datenbankfunktion `journal.buchen()` in derselben Transaktion** (Postausgang entfällt) | O-79, 7.12.2026 |
 | Signaturschlüssel | Signierdienst oder Token | **eigener Signierdienst `ppc-signer`** auf eigener VM | Review E-05 |
 | Eigene PKI, mTLS | Root-CA, Zwischen-CA, Dienst- und Gerätezertifikate | **entfällt**: Let's-Encrypt-Zertifikate, Passkeys bei Personen, private Geheimnisse zwischen Diensten | Vorgabe |
 | VPN | WireGuard mit Rosenpass | **kein VPN**; jede Verbindung TLS 1.3 mit X25519MLKEM768 | Vorgabe |
 | Templates | „dieselben Templates wie CurdCMS“ | **Layout-Vertrag**, askama im Shop, Liquid als spätere gemeinsame Sprache | Review E-03; CurdCMS wird nicht eingebunden |
-| Admin | WPF „wie CurdCMS“ | **WPF, strikt getrennt über Admin-API und Admin-MCP**; vier Admin-Stufen, kritische Aktionen mit Transaktionsbestätigung (Empfehlung 1.0.5, O-82) | Vorgabe |
+| Admin | WPF „wie CurdCMS“ | **WPF, strikt getrennt über Admin-API und Admin-MCP**; vier Admin-Stufen, kritische Aktionen mit Transaktionsbestätigung (entschieden O-82) | O-82, 7.12.2026 |
 | Zustellseite | PWA mit Offline-Betrieb und Gerätezertifikat | **PWA nur online, ohne lokale Daten**; Anmeldung per Passkey; Übergabe per **QR-Code** und Unterschrift des Empfängers oder **Abstellen mit Foto** | Vorgabe |
 | seda | 0.3 mit Laden bei Bedarf | **seda unverändert (0.2.4)**, ohne Laden bei Bedarf und ohne Erweiterungen; zwei seda-Instanzen (Seiten unter `www.<shop>`, Medien unter `medien.<shop>`), alles im Arbeitsspeicher, Edge-VM rund 32 GB (siehe [03](../docs/03-webseiten-seda.md)) | Review E-13, Mengengerüst |
 | Zahlung | Stripe + Mollie | **Stripe**, **mPAY24**, **SEPA-Lastschrift direkt über EBICS**, **Direktüberweisung** mit EPC-QR und Rabatt; (Stand 1.0.2: zuerst nur Stripe für alle Online-Zahlarten, mPAY24 später); **Kundenguthaben**, normalerweise per Überweisung zurück, **nie Erstattung über mPAY24 oder Stripe**; Bestellgrenze 1.000 € je Kunde mit Freigabe darüber; kein Mollie | Vorgabe 6.12.2026 |
@@ -166,7 +166,7 @@ Grundlage sind das [Review 0.0.1](../review/shopplan-review.md) und die Entschei
 | [03 Webseiten und seda](../docs/03-webseiten-seda.md) | Seitenerzeugung, Layout-Vertrag, Medien, seda 0.2.4 und was fehlt, Pflichtangaben |
 | [04 Dienste, APIs und MCP](../docs/04-dienste-api-mcp.md) | ppc-edge, ppc-payhook, ppc-mcp, Endpunkte, Sitzungen, Kasse |
 | [05 PostgreSQL und Redis](../docs/05-daten-postgresql-redis.md) | Schemas, Rollen, Cache |
-| [06 Journal](../docs/06-journal.md) | Postausgang, Hash-Kette, Signierdienst, öffentliche Siegel |
+| [06 Journal](../docs/06-journal.md) | Schreibweg über geschützte Funktion, Hash-Kette, Signierdienst, öffentliche Siegel |
 | [07 Katalog, Preis, Pakete](../docs/07-import-preis.md) | Import, Kalkulation, Pakete, Kompatibilität, Marktpreise, Lieferprognose |
 | [08 Zahlung und Forderungen](../docs/08-zahlung.md) | Zahlarten, Rabatte, SEPA über EBICS, Mahnwesen, Sperre, Rückbuchungen |
 | [09 Lieferung](../docs/09-lieferung.md) | Zustellung, Zustellstaffel, Zustellseite im Browser, QR-Etikett am Paket, Live-Verfolgung, Zeiterfassung, Passwortsafe, Paket, Lieferstörungen |
@@ -384,7 +384,7 @@ Begründungen:
 | M-Con | Mail-Queue, Versand, .eml-Archiv | Go | vorhanden 0.1.5; keine Änderung nötig |
 | `ppc-core` | Katalog, Preis, Pakete, Kunde, Auftrag, Vertrag/Abo, Beleg, Zahlung, Mahnwesen, Lieferung, Rückgabe, Steuer/OSS; Admin-API, Zustell-API | Rust | neu |
 | `ppc-admin-mcp` | MCP-Zugang zur Verwaltung (für die Admin-App und KI-Werkzeuge im Büro) | Rust, Teil von ppc-core oder eigener Prozess | neu |
-| `ppc-ledger` | einziger Schreiber des Journals; übernimmt Anträge aus dem Postausgang | Rust | neu |
+| `ppc-ledger` | Eigentümer des Journals (Rolle `ppc_ledger`, Funktion `journal.buchen()`); Siegel, WORM-Ablage, Merkle-Bäume (O-79) | Rust | neu |
 | `ppc-signer` | Signierdienst: Ed25519 und ML-DSA-65 für Siegel, Manifeste, BuErf-Pakete, Releases | Rust, eigene VM | neu |
 | `ppc-verify` | unabhängige Prüfung von Journal, Siegeln, Belegen, Sichten; öffentlich nutzbar | Rust, getrennter Code | neu |
 | `ppc-feed-*` | Importmodule je Distributor bzw. Format | Rust, systemd-Timer | neu |
@@ -402,7 +402,7 @@ Begründungen:
 | `ppc-stats` | Statistik aus Logs, ohne Cookies | Rust | neu |
 | BuErf-Brücke | Annahme und Prüfung der Pakete neben dem BMD-Server | Rust, eigenes Repository **`PPCBuErf`** (angelegt 6.12.2026, O-26) | optional |
 | PostgreSQL | System of Record | Linux | neu |
-| Redis | **zum Start entfallen (Empfehlung O-80)**; Sitzungen, Warenkörbe, Tokens in PostgreSQL | Linux | später bei Bedarf |
+| Redis | **zum Start entfallen (entschieden O-80)**; Sitzungen, Warenkörbe, Tokens in PostgreSQL | Linux | später bei Bedarf |
 | PPC Admin | Verwaltung | Windows, WPF, .NET 10 | neu |
 | Zustellseite | Zusteller-ID mit Passkey, Touren, Scan, Übergabe, Passwortsafe (Passkey-PRF), Zeiterfassung mit GPS, Standort alle 5 Minuten bei geöffneter Seite ([09](../docs/09-lieferung.md)) | Browser, Teil von ppc-edge | neu, Vorgabe 7.12.2026 |
 | Ticketsystem | Tickets | bestehendes Produkt | Anbindung über Stub ([11](../docs/11-support-nachverfolgung.md)) |
@@ -453,7 +453,7 @@ Die Edge-VM hat weder Datenbankzugang noch Geheimnisse der Kerndienste außer de
 | ADR-04 | `ppc-edge` als ein Programm mit Modulen; `ppc-payhook` und `ppc-mcp` getrennt | weniger Betriebsaufwand für eine Person; Webhooks und MCP haben andere Angriffsflächen |
 | ADR-05 | ppc-core als modularer Monolith; ppc-ledger, ppc-signer und ppc-verify getrennt | einfacher Betrieb, getrennte Rechte am Journal und an den Schlüsseln |
 | ADR-06 | PostgreSQL als einzige Datenbank | Open Source, beste Rust-Unterstützung, PITR |
-| ADR-07 | Journal mit Postausgang, Rechte-Trennung, Hash-Kette, hybriden Siegeln, WORM-Kopie und öffentlichen Siegeln | Unveränderbarkeit unabhängig prüfbar ([06](../docs/06-journal.md)) |
+| ADR-07 | Journal über geschützte Datenbankfunktion in derselben Transaktion (O-79, ersetzt Postausgang), Rechte-Trennung, Hash-Kette, hybriden Siegeln, WORM-Kopie und öffentlichen Siegeln | Unveränderbarkeit unabhängig prüfbar ([06](../docs/06-journal.md)) |
 | ADR-08 | Redis als Cache, nie Quelle der Wahrheit | Vorgabe; Valkey gleichwertig |
 | ADR-09 | Importmodule und Crawler als Rust-Binaries mit systemd-Timern | kein Python/PHP, einzeln austauschbar |
 | ADR-10 | Admin als WPF-App (.NET 10), strikt getrennt über Admin-API und Admin-MCP | Windows Hello und Passkeys; spätere Zusammenführung mit CurdCMS bleibt möglich |
@@ -666,7 +666,7 @@ Die Content-Security-Policy erlaubt nur eigene Skripte, kein Inline-Skript.
 
 ## 04 Dienste, APIs und MCP
 
-> **Korrektur 1.0.5:** Sitzungen liegen in PostgreSQL statt Redis (O-80). Zustandsändernde Aufrufe nur per POST; Links aus Mails öffnen eine Bestätigungsseite. Der Rücksprung von Zahlungsseiten funktioniert ohne Sitzungscookie über ein signiertes Rücksprung-Token ([42](../docs/42-geschaeftsregeln-ablaeufe.md), Abschnitt 9). Idempotenz dauerhaft in PostgreSQL ([40](../docs/40-ausfallmodell-integritaet.md)).
+> **Korrektur 1.0.5:** Sitzungen liegen in PostgreSQL statt Redis (entschieden O-80). Zustandsändernde Aufrufe nur per POST; Links aus Mails öffnen eine Bestätigungsseite. Der Rücksprung von Zahlungsseiten funktioniert ohne Sitzungscookie über ein signiertes Rücksprung-Token ([42](../docs/42-geschaeftsregeln-ablaeufe.md), Abschnitt 9). Idempotenz dauerhaft in PostgreSQL ([40](../docs/40-ausfallmodell-integritaet.md)).
 
 ### Eigene Eingänge statt sedat
 
@@ -748,7 +748,7 @@ Eigener Prozess unter `pay.<shop>`. Nimmt nur Webhooks von Stripe an, prüft die
 8. **Bestellen** erzeugt in **einer Transaktion von ppc-core**:
    - Auftrag (und bei Abo/Hosting den Vertrag)
    - Belegnummer
-   - Ereignisantrag VERKAUF im Postausgang des Journals ([06](../docs/06-journal.md))
+   - Ereignis VERKAUF über `journal.buchen()` in derselben Transaktion ([06](../docs/06-journal.md))
    - Zahlungsauftrag
 
    ppc-edge zeigt die Bestätigung erst, wenn ppc-ledger den Antrag quittiert hat (Ziel unter 1 Sekunde). Bleibt die Quittung aus, sieht der Kunde „Bestellung eingegangen, Bestätigung folgt per Mail“. Die Bestellung ist trotzdem sicher gespeichert.
@@ -810,7 +810,7 @@ Begründung siehe Fassung 0.4 (Archiv). Kurz: Open Source ohne Grenzen, ausgerei
 | `steuer` | **Steuersätze je Land mit Gültigkeit**, Leistungsort-Regeln, OSS-Schwellenwert | ppc_core |
 | `ticket` | Verknüpfung Kunde, Bestellung, Gerät ↔ Ticket im Ticketsystem | ppc_core |
 | `beleg` | Dokumente mit Hash und Archivschlüssel, Nummernkreise, **Vorlagen-Versionen** | ppc_core |
-| `postausgang` | **Ereignisanträge an das Journal** (Outbox) | ppc_core (INSERT), ppc_ledger (Quittung) |
+| ~~`postausgang`~~ | entfällt (O-79): Journal über `journal.buchen()`, ppc_core nur EXECUTE | – |
 | `journal` | Ereignisse, Siegel, Exporte, Admin-Aktionen | **nur ppc_ledger** (INSERT) |
 | `sicht` | Bestand, offene Posten, Kundenguthaben, Ertrag je Einheit, Gewährleistungsfristen, **Geräteakte je Kunde**, **Umsatz je Land (OSS)** (materialisiert, neu aufbaubar) | ppc_core |
 
@@ -825,7 +825,7 @@ Rollen:
 
 ### Redis
 
-> **Korrektur 1.0.5:** Redis trägt **keine** Integritätsgarantie mehr. Idempotenz steht dauerhaft als UNIQUE-Bedingung in PostgreSQL ([40](../docs/40-ausfallmodell-integritaet.md)); der Schlüssel `idem:` entfällt. Empfehlung (O-80): **zum Start ganz ohne Redis**; Sitzungen, Warenkörbe, kurzlebige Tokens, ALTCHA und Sperren liegen in PostgreSQL ([41](../docs/41-architektur-sicherheit-pruefung.md)). Die Tabelle unten gilt nur, falls Redis doch eingesetzt wird.
+> **Korrektur 1.0.5:** Redis trägt **keine** Integritätsgarantie mehr. Idempotenz steht dauerhaft als UNIQUE-Bedingung in PostgreSQL ([40](../docs/40-ausfallmodell-integritaet.md)); der Schlüssel `idem:` entfällt. **Entschieden 7.12.2026 (O-80): zum Start ganz ohne Redis**; Sitzungen, Warenkörbe, kurzlebige Tokens, ALTCHA und Sperren liegen in PostgreSQL ([41](../docs/41-architektur-sicherheit-pruefung.md)). Die Tabelle unten gilt nur, falls Redis doch eingesetzt wird.
 
 **Erweiterungen (1.0.5):** `pg_trgm` (Volltext, Kap. 34) und `vector` (pgvector, RAG) werden in der ersten Migration im Schema `suche` angelegt; Eigentümer ist die Rolle `ppc_migration`, ppc-core und ppc-ki haben nur Leserechte auf `suche`, ppc-ki zusätzlich Schreibrecht auf die Tabelle der Einbettungen.
 
@@ -900,17 +900,15 @@ Jede Einheit mit Seriennummer hat ihre eigene `unit_id`. Kosten werden nicht gem
 
 Das Letzte ist auch für die Produkthaftung wichtig: Der Händler haftet, wenn er den Lieferanten nicht nennen kann.
 
-### Schreibweg: Postausgang (Outbox)
+### Schreibweg: geschützte Datenbankfunktion
 
-> **Korrektur 1.0.5:** Empfohlen wird stattdessen eine geschützte PostgreSQL-Funktion `journal.buchen()` in derselben Transaktion (O-79). Bleibt die Outbox, gelten die zusätzlichen Zustandsregeln aus [40](../docs/40-ausfallmodell-integritaet.md). Der genaue Hash-Vertrag und der Merkle-Baum stehen ebenfalls dort.
+**Entschieden 7.12.2026 (O-79, Wolfgang Preier; ersetzt E-01 A):** ppc-core schreibt das Journal-Ereignis **in derselben Transaktion** wie den Geschäftsvorgang, über die geschützte Funktion `journal.buchen(antrag)`:
 
-Nur ppc-ledger schreibt ins Journal. Damit Auftrag, Belegnummer und Journal-Ereignis trotzdem zusammenpassen, gilt:
-
-1. ppc-core schreibt in **seiner** Transaktion den Geschäftsvorgang und einen **Ereignisantrag** in `postausgang.antrag` (UUID, Typ, kanonischer Inhalt, Belegnummer, Zeitpunkt).
-2. ppc-ledger liest neue Anträge (`LISTEN/NOTIFY`, dazu Abfrage alle 2 Sekunden), vergibt `seq`, berechnet den Hash und schreibt das Ereignis. In derselben Transaktion setzt es die Quittung am Antrag (`event_id`, `seq`).
-3. ppc-core wartet bei Bestellungen synchron auf die Quittung (Ziel unter 1 Sekunde), bei Hintergrundvorgängen nicht.
-4. Ein Antrag wird genau einmal übernommen (Eindeutigkeit über die Antrags-UUID). Abgelehnte Anträge (Schemafehler) erzeugen Alarm, nie ein stilles Verwerfen.
-5. `ppc-verify` prüft, dass jeder Antrag genau ein Ereignis hat und kein Ereignis ohne Antrag existiert.
+1. Eigentümer der Funktion und der Journaltabellen ist die Rolle `ppc_ledger` (`SECURITY DEFINER`, fester `search_path`). `ppc_core` hat nur `EXECUTE`, kein `INSERT`, `UPDATE` oder `DELETE`. Die Rechtetrennung bleibt erhalten.
+2. Die Funktion prüft Typ und Schema-Version, vergibt `seq` unter Sperre (`pg_advisory_xact_lock`), rechnet den Hash nach dem Hash-Vertrag ([40](../docs/40-ausfallmodell-integritaet.md)) und schreibt das Ereignis.
+3. Scheitert das Journal, scheitert der ganze Vorgang. Einen Zustand „Vorgang gespeichert, Journal fehlt“ gibt es nicht; der frühere Postausgang (`postausgang.antrag`) und die synchrone Quittung entfallen.
+4. Eindeutigkeit über die Antrags-UUID; eine Wiederholung derselben Anfrage erzeugt kein zweites Ereignis.
+5. Der Dienst `ppc-ledger` schreibt keine Ereignisse mehr. Er siegelt, legt im WORM-Speicher ab und bildet die Merkle-Bäume. `ppc-verify` prüft weiter Kette, Siegel und Sichten.
 
 ### Technische Absicherung
 
@@ -1066,7 +1064,7 @@ Wer volle Rechte über Server und Datenbank hat, kann technisch Daten verändern
 
 Das Journal enthält nur ein Pseudonym (`customer_ref`). Personendaten und die Zuordnung `customer_ref` → Kunde liegen im Schema `kunde`. Solange ein Kundenkonto besteht, bleibt die Kundenakte vollständig sichtbar ([20](../docs/20-kundenkonto.md)).
 
-**Löschung auf Wunsch (Korrektur 1.0.5, Vorschlag O-78):** Es gelten die Regeln aus [39](../docs/39-datenklassen-loeschung.md). Kurz: Konto und Beziehungsdaten werden sofort gelöscht; Journal und Belege sind Pflichtaufzeichnungen und werden **gesperrt**; die Zuordnung `customer_ref` → Kunde bleibt gesperrt bis zum Ende der längsten Frist. Das Journal gilt als personenbezogen, solange irgendwo eine Zuordnung besteht; es enthält keine Klartext-Personendaten.
+**Löschung auf Wunsch (entschieden 7.12.2026, O-78):** Es gelten die Regeln aus [39](../docs/39-datenklassen-loeschung.md). Kurz: Konto und Beziehungsdaten werden sofort gelöscht; Journal und Belege sind Pflichtaufzeichnungen und werden **gesperrt**; die Zuordnung `customer_ref` → Kunde bleibt gesperrt bis zum Ende der längsten Frist. Das Journal gilt als personenbezogen, solange irgendwo eine Zuordnung besteht; es enthält keine Klartext-Personendaten.
 
 Folgende Werte sind Sichten, die jederzeit neu aufbaubar sind:
 - Bestände, offene Posten, Kundenguthaben
@@ -1845,7 +1843,7 @@ Diese Trennung hält zwei Wege offen:
 
 1. Verbindung zu `admin.<shop>` über TLS 1.3 mit X25519MLKEM768. Erreichbar nur aus freigegebenen Netzen (O-30). Kein VPN, keine eigenen Zertifikate.
 2. Anmeldung mit **Passkey** (Windows Hello oder FIDO2-Schlüssel) über die WebAuthn-Schnittstelle von Windows.
-3. **Korrektur 1.0.5 (Empfehlung O-82):** Statt Passkey-Bestätigung bei jeder Änderung gelten die **vier Admin-Stufen** aus [41](../docs/41-architektur-sicherheit-pruefung.md), Abschnitt 4; Stufe 4 mit servergebundener Transaktionsbestätigung und Hardware-Schlüssel. Bisherige Regel: **Jede ändernde Aktion wird mit dem Passkey bestätigt**: Die App bildet einen Hash über die Aktion, der Passkey signiert ihn als WebAuthn-Assertion. ppc-core prüft die Assertion und schreibt ADMIN_AKTION mit Assertion ins Journal. Für Massenaktionen gilt eine Bestätigung je Stapel.
+3. **Entschieden 7.12.2026 (O-82, Wolfgang Preier):** Es gelten die **vier Admin-Stufen** aus [41](../docs/41-architektur-sicherheit-pruefung.md), Abschnitt 4. Stufe 1 (Lesen) und Stufe 2 (gewöhnliche Änderungen, Audit und ADMIN_AKTION im Journal) ohne erneute Bestätigung; Stufe 3 (Preisfreigabe, Storno, Rechnung, Erstattung bis 1.000 €) mit erneuter Passkey-Bestätigung oder Freigabesitzung bis 15 min; Stufe 4 (Bankverbindung, Auszahlungskonten, Erstattung über 1.000 €, Schlüssel, Admin-Zugänge, Massenlöschung) mit servergebundener Transaktionsbestätigung, Kontrolle am zweiten Gerät, nicht synchronisierbarem Hardware-Schlüssel und 24 h Wartezeit. Die frühere Regel „jede ändernde Aktion mit Passkey bestätigt“ entfällt.
 4. Kritische Aktionen verlangen eine Begründung und, sobald es mehrere Personen gibt, eine zweite Person:
    - Preisfreigabe außerhalb der Schutzregel
    - Storno
@@ -1966,7 +1964,7 @@ Das vollständige Testkonzept liegt im Ordner [`tests/`](../tests/):
 4. **Jeder Ablauf:** Ende-zu-Ende-Szenarien über `ppc-testclient` gegen Staging. Stripe im Testmodus, Mails in Mailpit; Bank (EBICS), Feeds, Crawler-Quellen, Paketdienst, FinanzOnline und Ticketsystem als Stubs. Die Testuhr deckt alle Fristen ab (Rücktritt, Mahnstufen, Vertragslaufzeiten, Opt-in-Ablauf, OSS-Quartale).
 5. **Wie ein Mensch:** Playwright im Browser für Shop, Konto, Signierseite und Zustellseite (mit virtuellem WebAuthn-Authenticator für Passkeys), FlaUI für die Admin-App, axe-core für Barrierefreiheit.
 6. **Wie ein Prüfer:** Ein KI-Agent arbeitet mit `ppc-test-mcp` und einem Browser den Katalog ab und prüft die Rechtsangaben.
-7. **Integrität:** Nach jedem Testlauf prüft `ppc-verify` Journal und Postausgang.
+7. **Integrität:** Nach jedem Testlauf prüft `ppc-verify` das Journal.
 8. **Belege:** Jede Belegvorlage wird mit Beispieldaten erzeugt, auf PDF/A geprüft (veraPDF) und gegen ein Referenzbild verglichen; jede E-Rechnung gegen das ebInterface- bzw. UBL-Schema und die EN-16931-Regeln.
 
 Neu in 1.0.2: **Release-Regeln** mit Tests je Fehlerklasse und **Rückfalltest** (Ebene 13, REL-01 bis REL-06, [36](../docs/36-release-zyklus-rueckfall.md)); Zahlungs-API mit Plugins (ZAH-16 bis ZAH-19); Zustellstaffel (LIE-25 bis LIE-29); Servicedienste (DZ-01 bis DZ-06, ZT-01 bis ZT-05, KI-09, KI-10); Mehrlager (LAG-01 bis LAG-06); Zustellseite im Browser statt App.
@@ -1983,7 +1981,7 @@ Neue Szenariogruppen in 0.5.0: Verträge (VER), Mahnwesen (MAH), SEPA (SEP), OSS
 
 ## 16 Betrieb
 
-> **Korrektur 1.0.5:** Datenbank: synchroner Bereitschaftsknoten, WAL-Archiv in eigener Administrationsdomäne, manueller Wechsel nach [40](../docs/40-ausfallmodell-integritaet.md). Redis entfällt zum Start (O-80). Notfallhandbuch außerhalb des RZ und zweiter Notfallzugang ([41](../docs/41-architektur-sicherheit-pruefung.md), Abschnitt 6).
+> **Korrektur 1.0.5:** Datenbank: synchroner Bereitschaftsknoten, WAL-Archiv in eigener Administrationsdomäne, manueller Wechsel nach [40](../docs/40-ausfallmodell-integritaet.md). Redis entfällt zum Start (entschieden O-80). Notfallhandbuch außerhalb des RZ und zweiter Notfallzugang ([41](../docs/41-architektur-sicherheit-pruefung.md), Abschnitt 6).
 
 ### Rechenzentrum
 
@@ -2030,7 +2028,7 @@ Zusätzlich holt ein getrennter Sicherungsrechner mit eigenen Zugangsdaten eine 
 
 Aktive Proben, Rauchtest in der Produktion und die öffentliche Statusseite stehen in [33](../docs/33-ueberwachung-statusseite.md). Prometheus sammelt Messwerte von sedat, seda, ppc-edge, ppc-payhook, ppc-mcp, ppc-core, PostgreSQL und Redis. Alarme gehen über M-Con bei:
 - Fehler von ppc-verify, fehlendem Tagessiegel, nicht veröffentlichtem Siegel
-- Anträgen im Postausgang ohne Quittung nach 1 Minute
+- gescheiterten Aufrufen von `journal.buchen()` (sofort)
 - fehlgeschlagenem Feed- oder Crawler-Lauf, Preisvorschlägen älter als 24 Stunden
 - seda-Speicher über 90 %, abgelehnter Datei wegen falschem Hash
 - Webhook ohne Zuordnung, offener Erstattung ab Tag 10 nach Widerruf
@@ -2155,7 +2153,7 @@ Die alten Startnummern 0 bis 5 entsprechen diesen Stufen. Die Wochenangaben „n
 |---|---|---|---|
 | 0 | Abstimmung | aktuelle Planfassung (Nummer nur in der README) gemeinsam prüfen, offene Punkte O-28 ff. klären, Freigabe | Plan freigegeben |
 | 1 | Fundament | Repositories (Workspace, `ShopTest`, `PPCBuErf`), Spiegel auf dem PC (`ppc-spiegel`), Rauchtest-Grundgerüst mit ersten Simulatoren, `ppc-probe` mit inneren Proben, CI-Schritte als Skripte unabhängig von GitHub, Transparenzseite `/offen/` (Grundgerüst, `security.txt`), Regeln für Skalierung (zustandslos, Idempotenz, Warteschlangen, Leiterwahl), Gesamttest-Grundgerüst, **Auslieferung mit Versionsverzeichnissen und Rückfall, Migrationsregel „erweitern, dann aufräumen“, vorwärtsverträgliche Journal-Ereignisse** ([36](../docs/36-release-zyklus-rueckfall.md)), Lizenz, CI (cargo-deny, SBOM, Geheimnissuche), `sedat-kern` aus sedat übernehmen, Let's Encrypt DNS-01 für alle Namen, PostgreSQL und Redis mit TLS (PQC), Rollen, Staging; Test Windows-TLS (O-13) | Handshake X25519MLKEM768 an allen Eingängen und zur Datenbank; JOU-01 |
-| 2 | Journal | Postausgang, ppc-ledger, ppc-signer, ppc-verify, Tagessiegel, WORM, öffentliche Siegel, Nummernkreise | JOU-01 bis JOU-05 |
+| 2 | Journal | geschützte Funktion `journal.buchen()`, ppc-ledger, ppc-signer, ppc-verify, Tagessiegel, WORM, öffentliche Siegel, Nummernkreise | JOU-01 bis JOU-05 |
 | 3 | Belege | ppc-docgen mit Typst-Vorlagen (Rechnung, Gutschrift, Lieferschein, Bestätigung, Mahnung, Angebot), PDF/A, ebInterface 6.1, UBL; Mails über M-Con | BEL-01 bis BEL-07 |
 | 4 | Katalog, Import, Preis | Schemas, Pflichtangaben, Artikelgruppen, zwei Feeds, Zuordnung, Kalkulation, Rabatte inkl. Zahlart, Schutzregeln, Kompatibilitätsmerkmale, Lieferzeit-Historie; **Läger, Lagerorte, Distributoren als externe Lagerorte** (SV-16), **Zusatzleistungen je Artikelgruppe** (SV-17), Staffelpreise ab 11 Stück (SV-09) | IMP-01 bis IMP-03, KOM-01; 20 Produkte kalkuliert |
 | 5 | Admin-App Grundgerüst | Admin-API, Admin-MCP, Passkey-Anmeldung und -Bestätigung, Katalog, Preise, Kunden, Aufträge auf Rechnung, Journal lesen; **Ablaufansicht** aus den Zustandsmodellen (SV-19) | ADM-01 bis ADM-03 |
@@ -2272,11 +2270,11 @@ Verzögern sich Vorlaufpunkte, verschieben sich nur die Starttermine.
 | O-75 | Registrierkassenpflicht: bestätigen, dass Online-Zahlungen, Überweisung und Lastschrift keine Barumsätze sind und vor Ort nicht kassiert wird | Steuerberatung | V-01 |
 | O-76 | Entsorgung gegen Pauschale: Pflichten nach AWG (Abfallsammler, Aufzeichnungen, Erlaubnis), Abgrenzung zur kostenlosen Händler-Rücknahme nach EAG-VO | WKO | Start 1 |
 | O-77 | Termin des Monats-Release (Vorschlag: erster Dienstag im Monat, 20 Uhr) | Wolfgang Preier | Woche 1 |
-| O-78 | **Löschregeln freigeben** ([39](../docs/39-datenklassen-loeschung.md)): Sperre statt sofortiger Löschung der Zuordnung, lebenslange Akte als Wahl des Kunden, inaktive Konten nach 3 Jahren | Wolfgang Preier | Stufe 0 |
-| O-79 | **Journal-Schreibweg:** geschützte PostgreSQL-Funktion in derselben Transaktion (Empfehlung) oder Outbox wie bisher (E-01 A) | Wolfgang Preier | Woche 2 |
-| O-80 | **Redis zum Start weglassen** (Empfehlung) oder behalten | Wolfgang Preier | Woche 2 |
+| O-78 | ~~Löschregeln freigeben~~ **entschieden 7.12.2026:** Regeln aus [39](../docs/39-datenklassen-loeschung.md) gelten so | – | erledigt |
+| O-79 | ~~Journal-Schreibweg~~ **entschieden 7.12.2026:** geschützte PostgreSQL-Funktion `journal.buchen()` in derselben Transaktion; Outbox entfällt (ersetzt E-01 A) | – | erledigt |
+| O-80 | ~~Redis zum Start~~ **entschieden 7.12.2026:** kein Redis; Sitzungen, Warenkörbe, Tokens, Sperren in PostgreSQL | – | erledigt |
 | O-81 | Fehlerdomänen D2 (Bereitschaftsknoten: anderer Host, anderer Speicher; besser anderer Raum) und D3 (Archiv außerhalb des RZ, eigene Administrationsdomäne) festlegen | Wolfgang Preier | Woche 2 |
-| O-82 | **Admin-Sicherheit in vier Stufen** statt Passkey bei jeder Änderung (Empfehlung); Hardware-Schlüssel für Stufe 4 beschaffen | Wolfgang Preier | Woche 3 |
+| O-82 | ~~Admin-Sicherheit~~ **entschieden 7.12.2026:** vier Stufen; offen bleibt nur die Beschaffung von zwei Hardware-Schlüsseln (FIDO2) für Stufe 4 und den Notfallzugang | Wolfgang Preier | Woche 3 |
 | O-83 | interner Stundensatz und km-Satz für die Deckungsbeitragsrechnung (Vorschlag 105 €/h, 0,50 €/km); Mindestdeckungsbeitrag je Bestellung (Vorschlag 5 %) | Wolfgang Preier | Stufe 1 |
 | O-84 | CSV-Import als nicht verbindlicher Warenkorb-Entwurf zulassen (lockert SV-03) | Wolfgang Preier | Stufe 4 |
 
@@ -2418,16 +2416,13 @@ Die Geräteakte entsteht aus dem Journal (Einheit, Seriennummer, Verkauf, Überg
 
 ### Aufbewahrung
 
-> **Korrektur 1.0.5:** Verbindlich sind die Datenklassen und Regeln in [39](../docs/39-datenklassen-loeschung.md) (Vorschlag O-78). Abweichend vom Text unten wird die Zuordnung `customer_ref` → Kunde beim Löschantrag **gesperrt** statt gelöscht, Fristen gelten je Dokumentart (OSS 10 Jahre), und ein Löschregister verhindert das Wiederaufleben durch Sicherungen.
+**Entschieden 7.12.2026 (O-78, Wolfgang Preier):** Es gelten ausschließlich die Datenklassen und die zehn Regeln aus [39](../docs/39-datenklassen-loeschung.md). Für das Kundenkonto heißt das:
 
-- Solange das Konto besteht, bleibt die Akte vollständig.
-- Belege werden mindestens 7 Jahre aufbewahrt (§ 132 BAO), auch wenn das Konto früher geschlossen wird.
-- **Löschung auf Wunsch (Vorgabe 6.12.2026):** Der Kunde kann sein Konto jederzeit mit allen verbundenen Daten löschen lassen, auch vor Ablauf der Fristen. Ablauf:
-  1. Antrag im Konto („Konto und alle Daten löschen“) mit Passkey-Bestätigung oder schriftlich; offene Bestellungen, Verträge, Guthaben und offene Posten werden vorher angezeigt und abgeschlossen (Guthaben wird zurücküberwiesen).
-  2. Gelöscht werden Kundenakte, Adressen, Benutzer, Passkeys, Geräteakte, Tickets-Verknüpfungen, Alarme, Einwilligungen (bis auf den Nachweis), Push-Token, Nachbestell-Codes, selbst eingetragene Geräte und **die Zuordnung `customer_ref` → Kunde**.
-  3. Das Journal bleibt unverändert und prüfbar, ist aber keiner Person mehr zuordenbar (KUNDE_GELOESCHT ohne Personendaten).
-  4. Bestätigung per Mail an die letzte Adresse, danach wird auch diese gelöscht.
-- **Grenze:** Rechnungen und andere Buchungsbelege muss PPC 7 Jahre aufbewahren (§ 132 BAO, § 11 UStG); auf ihnen stehen Name und Anschrift. Sie bleiben im WORM-Archiv, getrennt vom gelöschten Konto, und werden nur für Steuer und Prüfung verwendet. Das erlaubt Art 17 Abs 3 lit b DSGVO. Mehr bleibt nicht..
+- Die Akte zeigt alles, solange das Konto besteht; Belege bis zum Ende ihrer gesetzlichen Frist (7 Jahre, OSS 10 Jahre). Lebenslang nur, wenn der Kunde „Lebenslange Kundenakte“ wählt.
+- **Löschantrag** (im Konto mit Passkey oder schriftlich): offene Bestellungen, Verträge, offene Posten und Guthaben werden vorher angezeigt und abgeschlossen (Guthaben wird zurücküberwiesen). Konto, Benutzer, Passkeys, Adressen, Listen, Anlagenverzeichnis, Alarme, Zustellregel und Bankverbindung (Klasse B) sowie kurzlebige Daten (Klasse C) werden sofort gelöscht. Belege und Journal (Klasse A) werden **gesperrt**; die Zuordnung `customer_ref` → Kunde bleibt gesperrt bis zum Ende der längsten Frist. Der Kunde bekommt eine Bestätigung mit der Liste, was gelöscht und was bis wann gesperrt ist.
+- **Inaktive Konten:** nach 3 Jahren ohne Anmeldung, Bestellung und Vertrag eine Mail, nach weiteren 60 Tagen wie ein Löschantrag; Abnahmevertrag ausgenommen.
+- Ein **Löschregister** verhindert, dass eine Wiederherstellung aus einer Sicherung ein gelöschtes Konto zurückbringt.
+
 
 ## 21 Marketing, Auffindbarkeit und Statistik
 
@@ -2524,27 +2519,7 @@ Werden Kundenbewertungen eingeführt, muss der Shop angeben, ob und wie geprüft
 
 ### Löschfristen
 
-> **Korrektur 1.0.5:** Die vollständige, verbindliche Fristentabelle steht in [39](../docs/39-datenklassen-loeschung.md). Die Tabelle unten ist die frühere Fassung; wo sie abweicht, gilt Kapitel 39 (Standort der Zustellung 30 Tage, OSS 10 Jahre, KI-Anfragen 90 Tage, Sperre statt Löschung der Zuordnung). Für den Standort der Zustellung ist vor Stufe 3 eine Datenschutz-Folgenabschätzung zu machen (V-30). Die lokale KI verarbeitet Kundenmails und Anfragen; sie steht im Verarbeitungsverzeichnis ([41](../docs/41-architektur-sicherheit-pruefung.md), Abschnitt 10).
-
-| Daten | Frist |
-|---|---|
-| Kundenakte bei bestehendem Konto | solange das Konto besteht |
-| Belege und Buchungsdaten | 7 Jahre ab Ende des Kalenderjahres (§ 132 BAO), länger bei laufenden Verfahren |
-| Kundenkonto auf Wunsch des Kunden | **sofort** mit allen verbundenen Daten gelöscht, Zuordnung `customer_ref` gelöscht; nur gesetzlich aufzubewahrende Belege bleiben im WORM-Archiv bis Fristende ([20](../docs/20-kundenkonto.md)) |
-| Personendaten nach Kontoschließung ohne Löschwunsch | gesperrt bis zum Ende der Aufbewahrungspflicht, dann gelöscht |
-| Gewährleistungsrelevante Daten | Gewährleistungsfrist + 3 Jahre (Verjährung) |
-| Server-Logs | IP nach 24 Stunden gekürzt, vollständige Logs 7 Tage |
-| Fotos bei Abstellung | 6 Monate, sofern kein Streitfall |
-| Newsletter- und Alarmanmeldungen | bis zum Widerruf; Einwilligungsnachweis 3 Jahre danach |
-| Nicht bestätigte Opt-ins | 48 Stunden |
-| Warenkörbe | 7 Tage |
-| Push-Token der App | bis zur Abmeldung oder 90 Tage ohne Nutzung |
-| Standortpunkte von Zustellfahrten | 30 Tage |
-| GPS-Spur der Zeiterfassung | 30 Tage; Arbeitszeiten und Leistungsnachweise wie Belege |
-| Einträge im Passwortsafe | bis der Kunde sie widerruft oder der Vertrag endet; Abrufprotokoll 1 Jahr |
-| Kontaktanfragen ohne Vertrag | 1 Jahr |
-
-Gelöscht wird automatisch durch einen täglichen Lauf; das Journal bleibt pseudonym erhalten.
+**Entschieden 7.12.2026 (O-78):** Die verbindliche Fristentabelle und die Löschregeln stehen ausschließlich in [39](../docs/39-datenklassen-loeschung.md). Die frühere Tabelle dieses Abschnitts ist entfallen. Für den Standort der Zustellung ist vor Stufe 3 eine Datenschutz-Folgenabschätzung zu machen (V-30). Die lokale KI verarbeitet Kundenmails und Anfragen und steht im Verarbeitungsverzeichnis ([41](../docs/41-architektur-sicherheit-pruefung.md), Abschnitt 10).
 
 ### Auftragsverarbeitung
 
@@ -2899,7 +2874,7 @@ Damit läuft der Gesamttest ab Start 0 für alles, was es schon gibt, und wächs
 
 ## 27 Skalierung: 1 bis m Eingänge mit 1 bis n Datenspeichern und Diensten
 
-> **Korrektur 1.0.5:** Wo dieses Kapitel Redis nennt, gilt: zum Start ohne Redis (O-80), Sitzungen, Warenkörbe, Limits und Tokens in PostgreSQL bzw. in sedat. Idempotenz dauerhaft in PostgreSQL. Ausfallmodell in [40](../docs/40-ausfallmodell-integritaet.md).
+> **Korrektur 1.0.5:** Wo dieses Kapitel Redis nennt, gilt: zum Start ohne Redis (entschieden O-80), Sitzungen, Warenkörbe, Limits und Tokens in PostgreSQL bzw. in sedat. Idempotenz dauerhaft in PostgreSQL. Ausfallmodell in [40](../docs/40-ausfallmodell-integritaet.md).
 
 **Vorgabe (6.12.2026):** Der Shop muss möglichst mehrprozessor- und mehrrechnerfähig sein: **1 bis m Frontends** arbeiten mit **1 bis n Datenspeichern und sonstigen Diensten** zusammen. Dieses Kapitel beschreibt die Architektur für diese n:m-Beziehungen und wie die Teile miteinander sprechen.
 
@@ -2933,7 +2908,7 @@ Das Mengengerüst (bis 100 Bestellungen pro Tag) braucht anfangs keine Skalierun
 | Edge → Dienste | m:k | HTTP/2 über TLS 1.3 (X25519MLKEM768), jede Anfrage HMAC-signiert, mit **Idempotenz-Schlüssel** | **clientseitige Lastverteilung** in `sedat-kern`: Liste der Dienstknoten aus der Konfiguration, Gesundheitsprüfung, Round Robin, Wiederholung bei Fehler auf einem anderen Knoten |
 | Dienste → PostgreSQL | k:n | TLS (PQC), `scram-sha-256` | **Schreiben** immer auf den Schreibknoten (über einen festen Namen, der bei Umschaltung neu zeigt); **Lesen** für Katalog, Suche und Auswertungen auf Leseknoten; was der Kunde gerade geschrieben hat, liest er vom Schreibknoten |
 | Dienste → Redis | k:1 bzw. k:n | TLS | ein Haupt-Redis mit Replikat; ab Bedarf Redis Cluster nach Schlüssel verteilt |
-| Dienste → Einzeldienste | k:1 | **Warteschlange in PostgreSQL** (Postausgang, Aufträge), Benachrichtigung über `LISTEN/NOTIFY` | Wer die Leiter-Sperre hält, arbeitet; die anderen warten |
+| Dienste → Einzeldienste | k:1 | **Warteschlange in PostgreSQL** (Aufträge), Benachrichtigung über `LISTEN/NOTIFY` | Wer die Leiter-Sperre hält, arbeitet; die anderen warten |
 | ppc-pubd → Edge | 1:m | jede neue Seiten-Generation geht an **alle** Edge-Knoten | zweistufig: erst an alle verteilen und prüfen, dann überall umschalten; ein Knoten ohne neue Generation wird aus dem DNS genommen, bis er gleichzieht |
 | Apps, Admin → Dienste | viele:k | wie Edge → Dienste | wie oben |
 
@@ -3337,7 +3312,7 @@ Skala wie in [31](../docs/31-schnittstellentests-risiko.md): Eintritt (E) und Au
 | **Ziel** | Geld umleiten, Preise oder Belege fälschen, Spuren löschen, Daten abziehen |
 | **Nötig** | Passkey des Admins (Windows Hello oder Sicherheitsschlüssel) und Zugang aus einem freigegebenen Netz, oder ein übernommener Admin-PC |
 | **Ohne Bollwerk** | E 2, A 5 |
-| **Bollwerke** | (1) **Admin-Stufen 1 bis 4** (Korrektur 1.0.5, [41](../docs/41-architektur-sicherheit-pruefung.md)): jede Änderung im Journal mit Person und Zeit, kritische Aktionen mit Transaktionsbestätigung über Hardware-Schlüssel und Wartezeit. (2) Journal und WORM sind für niemanden änderbar, auch nicht für den Admin; Löschung im WORM ist technisch ausgeschlossen (Compliance-Modus). (3) **Verzögerte kritische Aktionen:** Änderung der eigenen Bankverbindung, Erstattung über 1.000 €, Massenlöschung, neue Admin-Passkeys werden erst nach 24 Stunden wirksam und vorher an einen zweiten Kanal gemeldet (Mail an eine private Adresse und Push), abbrechbar. (4) Ein **eigener FIDO2-Sicherheitsschlüssel** für Admin-Aufgaben zusätzlich zu Windows Hello (empfohlen). (5) Der Signierdienst signiert nur über feste Zwecke; ein Admin kann keine Siegel für vergangene Tage erzeugen. (6) Täglicher Bericht „Admin-Aktionen“ per Mail. |
+| **Bollwerke** | (1) **Admin-Stufen 1 bis 4** (entschieden O-82, [41](../docs/41-architektur-sicherheit-pruefung.md)): jede Änderung im Journal mit Person und Zeit, kritische Aktionen mit Transaktionsbestätigung über Hardware-Schlüssel und Wartezeit. (2) Journal und WORM sind für niemanden änderbar, auch nicht für den Admin; Löschung im WORM ist technisch ausgeschlossen (Compliance-Modus). (3) **Verzögerte kritische Aktionen:** Änderung der eigenen Bankverbindung, Erstattung über 1.000 €, Massenlöschung, neue Admin-Passkeys werden erst nach 24 Stunden wirksam und vorher an einen zweiten Kanal gemeldet (Mail an eine private Adresse und Push), abbrechbar. (4) Ein **eigener FIDO2-Sicherheitsschlüssel** für Admin-Aufgaben zusätzlich zu Windows Hello (empfohlen). (5) Der Signierdienst signiert nur über feste Zwecke; ein Admin kann keine Siegel für vergangene Tage erzeugen. (6) Täglicher Bericht „Admin-Aktionen“ per Mail. |
 | **Mit Bollwerk** | E 1, A 3: Schaden begrenzt und immer nachweisbar |
 
 #### 2. Kunde
@@ -3476,7 +3451,7 @@ Szenarien: ANG-01 bis ANG-10 in [tests/szenarien.md](../tests/szenarien.md).
 | Dienste | jeder Knoten von ppc-edge, ppc-core, ppc-payhook, ppc-mcp: `/ready` | 30 s |
 | Datenbank | Schreiben und Lesen einer Probezeile, Replikationsverzug, WAL-Archiv aktuell | 1 min |
 | Redis | Schreiben, Lesen | 1 min |
-| Journal | Postausgang ohne Quittung, ppc-verify der letzten Stunde | 1 min / 1 h |
+| Journal | gescheiterte `journal.buchen()`-Aufrufe, Testbuchung der Probe, ppc-verify der letzten Stunde | 1 min / 1 h |
 | Signierdienst | Testsignatur und Prüfung | 5 min |
 | WORM | Testobjekt schreiben, lesen; Löschversuch muss scheitern | täglich |
 | Sicherung | Alter der letzten Sicherung, letzter Wiederherstellungstest | täglich |
@@ -4009,7 +3984,7 @@ LAG-01 bis LAG-06 in [tests/szenarien.md](../tests/szenarien.md).
 
 ## 39 Datenklassen, Löschung und Aufbewahrung
 
-Neu in 1.0.5 (Prüfung RV-005). Dieses Kapitel ist die **einzige verbindliche Regel** für Löschung, Kundenakte und Aufbewahrung. Wo andere Kapitel (06, 20, 22, 37) etwas anderes sagen, gilt dieses Kapitel. **Status: Vorschlag an Wolfgang Preier zur Freigabe (O-78).**
+Neu in 1.0.5 (Prüfung RV-005). Dieses Kapitel ist die **einzige verbindliche Regel** für Löschung, Kundenakte und Aufbewahrung. Wo andere Kapitel (06, 20, 22, 37) etwas anderes sagen, gilt dieses Kapitel. **Status: entschieden am 7.12.2026 von Wolfgang Preier (O-78).**
 
 ### Warum neu
 
@@ -4089,7 +4064,7 @@ Jede Tabelle und jedes WORM-Objekt bekommt im Schema eine Spalte bzw. ein Merkma
 
 ### Offen
 
-- **O-78:** Freigabe dieser Regeln durch Wolfgang Preier (insbesondere Sperre statt sofortiger Löschung der Zuordnung, lebenslange Akte als Kundenwahl, Inaktivität 3 Jahre).
+- O-78 ist entschieden (7.12.2026): die Regeln gelten so.
 - Rechtsprüfung der Fristen mit der Steuerberatung (V-25).
 
 ## 40 Ausfallmodell, Idempotenz und Journal-Vertrag
@@ -4166,7 +4141,7 @@ Automatischer Wechsel (z. B. Patroni) ist bei dieser Größe nicht nötig; er ka
 
 ### Idempotenz: dauerhaft in PostgreSQL
 
-Redis hält keine Integritätsgarantie mehr (alter 24-h-Schlüssel `idem:` entfällt). Eindeutigkeit steht **dauerhaft** in PostgreSQL, als Teil der Klasse-A-Daten:
+Redis gibt es zum Start nicht (O-80 entschieden); Idempotenz lag früher als 24-h-Schlüssel in Redis. Eindeutigkeit steht **dauerhaft** in PostgreSQL, als Teil der Klasse-A-Daten:
 
 | Vorgang | Eindeutigkeit (UNIQUE) |
 |---|---|
@@ -4189,13 +4164,7 @@ Redis hält keine Integritätsgarantie mehr (alter 24-h-Schlüssel `idem:` entf�
 
 ### Journal-Schreibweg
 
-**Empfehlung (O-79, Entscheidung Wolfgang offen):** Eine eng begrenzte, geschützte PostgreSQL-Funktion `journal.buchen(antrag)` schreibt das Ereignis **in derselben Transaktion** wie den Geschäftsvorgang.
-- Eigentümer der Funktion und der Journaltabellen ist die Rolle `ppc_ledger` (`SECURITY DEFINER`, fester `search_path`). `ppc_core` hat nur `EXECUTE`, kein `INSERT`. Die Rechtetrennung bleibt also erhalten.
-- Die Funktion prüft Typ und Schema, vergibt `seq` unter Sperre (`pg_advisory_xact_lock`), rechnet den Hash nach dem Vertrag unten und schreibt.
-- Es gibt **keinen Zwischenzustand** „Vorgang gespeichert, Journal fehlt“. Scheitert das Journal, scheitert der ganze Vorgang.
-- Der Dienst `ppc-ledger` bleibt für Siegel, WORM-Ablage und Merkle-Bäume; er schreibt keine Ereignisse mehr.
-
-**Falls die Outbox bleibt (bisherige Entscheidung E-01 A),** gilt zusätzlich: Zustände des Antrags `neu → übernommen` oder `neu → dauerhaft_abgelehnt`; ein Geschäftsvorgang mit offenem Antrag zeigt `journal_offen` und darf **nicht** bestätigt, gerechnet oder versandt werden; ein dauerhaft abgelehnter Antrag löst Schreibstopp aus; Wiederholungen sind über die Antrags-UUID idempotent.
+**Entschieden 7.12.2026 (O-79):** Eine eng begrenzte, geschützte PostgreSQL-Funktion `journal.buchen(antrag)` schreibt das Ereignis **in derselben Transaktion** wie den Geschäftsvorgang. Eigentümer ist `ppc_ledger` (`SECURITY DEFINER`), `ppc_core` hat nur `EXECUTE`. Keine Zwischenzustände; scheitert das Journal, scheitert der Vorgang. `ppc-ledger` siegelt, archiviert und bildet Merkle-Bäume, schreibt aber keine Ereignisse. Die Outbox (E-01 A) entfällt. Einzelheiten in [06](../docs/06-journal.md).
 
 ### Hash-Vertrag (Ereignis-Version 1)
 
@@ -4250,8 +4219,6 @@ Ein PDF/A-Validator allein sagt nichts über richtige Beträge oder Steuer.
 
 ### Offen
 
-- O-79 Journal-Schreibweg: geschützte Funktion (Empfehlung) oder Outbox.
-- O-80 Redis zum Start weglassen (Empfehlung) oder behalten.
 - O-81 Standort von D2 und D3.
 
 ## 41 Architektur, Sicherheit und Prüfung (Korrekturen 1.0.5)
@@ -4268,7 +4235,7 @@ Ein **Softwaremodul** ist nicht dasselbe wie ein **Netzwerkdienst**. Der Rust-Wo
 | seda | eigenständig: statische Seiten und Medien |
 | M-Con | eigenständig: Mailversand |
 | ppc-core | **zentraler modularer Geschäftskern** (Katalog, Preise, Bestellung, Konto, Lager, Lieferung, Abos, Rechnung) |
-| ppc-ledger | Siegel, WORM-Ablage, Merkle-Bäume; Schreibweg siehe Kap. 40 |
+| ppc-ledger | Eigentümer des Journals über `journal.buchen()` (O-79); Siegel, WORM-Ablage, Merkle-Bäume |
 | ppc-edge | **dünner Adapter** für Konto, Warenkorb, Kasse; keine eigenen Geschäftsregeln |
 | ppc-sitegen, ppc-pubd | Hintergrundprozesse desselben Workspace (Worker), kein eigener Port |
 | ppc-docgen | Bibliotheksmodul; Ausführung in einem isolierten Worker (Typst mit begrenzten Rechten) |
@@ -4282,7 +4249,7 @@ Ein **Softwaremodul** ist nicht dasselbe wie ein **Netzwerkdienst**. Der Rust-Wo
 
 **Eingang (RV-010):** Die frühere Regel „jeder Dienst terminiert TLS selbst“ (Kap. 02, Grundsatz 2) gilt nicht mehr. Seit O-60 ist sedat der einzige Eingang. Dienste dahinter haben **keine aus dem Internet erreichbaren Ports**; sie hören nur im internen Netz und prüfen die HMAC-Signatur jeder Anfrage. `sedat-kern` ist **kein lokaler Klon**, sondern ein **versioniertes gemeinsames Rust-Crate** aus dem sedat-Repository (Git-Tag, SemVer, `cargo-deny`, Sicherheitsmeldungen über `cargo-audit`). Eine Sicherheitskorrektur kommt damit mit einem Versionssprung in alle Dienste.
 
-**Redis (Empfehlung, O-80):** Zum Start **ohne Redis**. PostgreSQL übernimmt Sitzungen, Warenkörbe, kurzlebige Tokens, ALTCHA-Nonces, Hintergrundaufträge und Sperren (Tabellen mit Ablaufzeit, Aufräumlauf jede Minute; Sitzungen als `UNLOGGED`-Tabelle). Rate-Limits macht sedat selbst. Den Preis-Cache hält ppc-core im Speicher und leert ihn über `LISTEN/NOTIFY`. Redis oder Valkey kommen erst, wenn eine Messung einen Vorteil zeigt. Das spart einen Dienst mit eigener Konfiguration, Sicherung und Ausfallbehandlung.
+**Redis (entschieden 7.12.2026, O-80):** Zum Start **ohne Redis**. PostgreSQL übernimmt Sitzungen, Warenkörbe, kurzlebige Tokens, ALTCHA-Nonces, Hintergrundaufträge und Sperren (Tabellen mit Ablaufzeit, Aufräumlauf jede Minute; Sitzungen als `UNLOGGED`-Tabelle). Rate-Limits macht sedat selbst. Den Preis-Cache hält ppc-core im Speicher und leert ihn über `LISTEN/NOTIFY`. Redis oder Valkey kommen erst, wenn eine Messung einen Vorteil zeigt. Das spart einen Dienst mit eigener Konfiguration, Sicherung und Ausfallbehandlung.
 
 ### 2. QR-Codes: zwei Referenzarten (RV-006)
 
@@ -4315,9 +4282,9 @@ Die hybride TLS-Gruppe X25519MLKEM768 schützt den **Schlüsselaustausch**. Die 
 
 Eine Verbindung im **klassischen Rückfall** ist keine PQC-Verbindung; die Statusseite und die Messwerte zählen sie getrennt. Ein künftiges PQC-Zertifikat von Let's Encrypt ist **keine Abhängigkeit** des Projekts und hat keinen Termin im Plan.
 
-### 4. Admin-Sicherheit in vier Stufen (RV-009, Empfehlung O-82)
+### 4. Admin-Sicherheit in vier Stufen (RV-009, entschieden O-82)
 
-Die Vorgabe „jede Änderung mit Passkey bestätigt“ wird ersetzt (Entscheidung offen, O-82):
+Die Vorgabe „jede Änderung mit Passkey bestätigt“ ist ersetzt (entschieden 7.12.2026 von Wolfgang Preier, O-82):
 
 | Stufe | Aktionen | Schutz |
 |---|---|---|
@@ -4916,6 +4883,10 @@ In den [Erweiterungskatalog](../docs/43-erweiterungskatalog.md) übernommen, nic
 | O-82 | Admin-Sicherheit | vier Stufen |
 | O-83 | Stundensatz, km-Satz, Mindestdeckungsbeitrag | 105 €/h, 0,50 €/km, 5 % |
 | O-84 | CSV-Import als Entwurf | zulassen |
+
+### Entscheidungen (Fassung 1.0.6)
+
+Am 7.12.2026 um 23:31 Uhr hat Wolfgang Preier entschieden: O-78 Löschregeln wie Kapitel 39, O-79 Journal über geschützte Datenbankfunktion, O-80 kein Redis zum Start, O-82 vier Admin-Stufen. Offen sind O-81, O-83 und O-84.
 
 ### Prüfgrenzen
 
@@ -5541,6 +5512,15 @@ Erst nach deiner Entscheidung werden die Punkte in den Plan übernommen (dann Fa
 ## Änderungen
 
 Ab Fassung 1.0.1 gilt: Jede Änderung, gleich von wem sie kommt (Wolfgang Preier oder weitere Prüfer), wird hier mit Wer, Was und Wann dokumentiert und bekommt die nächste Versionsnummer (Patch + 1).
+
+### 1.0.6 – 2026-12-07
+
+- Wer: Claude (Opus 5.5), nach den Entscheidungen von Wolfgang Preier vom 7.12.2026, 23:31 Uhr (Entscheidungskarten).
+- **O-78 entschieden:** Die Löschregeln aus [39](../docs/39-datenklassen-loeschung.md) gelten. Der alte Text in Kapitel 20 (Aufbewahrung) und 22 (Löschfristen) ist entfallen und verweist nur noch auf Kapitel 39; Kapitel 06 angepasst.
+- **O-79 entschieden:** Das Journal wird über die geschützte Funktion `journal.buchen()` in derselben Transaktion geschrieben; Postausgang und synchrone Quittung entfallen (ersetzt E-01 A). Kapitel 00, 02, 04, 05, 06, 15, 16, 17, 27, 33, 40, 41.
+- **O-80 entschieden:** kein Redis zum Start. Kapitel 02, 04, 05, 16, 18, 27, 40, 41, README.
+- **O-82 entschieden:** Admin-Sicherheit in vier Stufen; die Regel „jede Änderung mit Passkey“ entfällt. Kapitel 00, 13, 18, 32, 41, README.
+- Prüfbericht um den Abschnitt „Entscheidungen“ ergänzt. Offen bleiben O-81, O-83, O-84.
 
 ### 1.0.5 – 2026-12-07
 

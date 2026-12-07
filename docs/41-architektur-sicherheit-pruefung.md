@@ -12,7 +12,7 @@ Ein **Softwaremodul** ist nicht dasselbe wie ein **Netzwerkdienst**. Der Rust-Wo
 | seda | eigenständig: statische Seiten und Medien |
 | M-Con | eigenständig: Mailversand |
 | ppc-core | **zentraler modularer Geschäftskern** (Katalog, Preise, Bestellung, Konto, Lager, Lieferung, Abos, Rechnung) |
-| ppc-ledger | Siegel, WORM-Ablage, Merkle-Bäume; Schreibweg siehe Kap. 40 |
+| ppc-ledger | Eigentümer des Journals über `journal.buchen()` (O-79); Siegel, WORM-Ablage, Merkle-Bäume |
 | ppc-edge | **dünner Adapter** für Konto, Warenkorb, Kasse; keine eigenen Geschäftsregeln |
 | ppc-sitegen, ppc-pubd | Hintergrundprozesse desselben Workspace (Worker), kein eigener Port |
 | ppc-docgen | Bibliotheksmodul; Ausführung in einem isolierten Worker (Typst mit begrenzten Rechten) |
@@ -26,7 +26,7 @@ Ein **Softwaremodul** ist nicht dasselbe wie ein **Netzwerkdienst**. Der Rust-Wo
 
 **Eingang (RV-010):** Die frühere Regel „jeder Dienst terminiert TLS selbst“ (Kap. 02, Grundsatz 2) gilt nicht mehr. Seit O-60 ist sedat der einzige Eingang. Dienste dahinter haben **keine aus dem Internet erreichbaren Ports**; sie hören nur im internen Netz und prüfen die HMAC-Signatur jeder Anfrage. `sedat-kern` ist **kein lokaler Klon**, sondern ein **versioniertes gemeinsames Rust-Crate** aus dem sedat-Repository (Git-Tag, SemVer, `cargo-deny`, Sicherheitsmeldungen über `cargo-audit`). Eine Sicherheitskorrektur kommt damit mit einem Versionssprung in alle Dienste.
 
-**Redis (Empfehlung, O-80):** Zum Start **ohne Redis**. PostgreSQL übernimmt Sitzungen, Warenkörbe, kurzlebige Tokens, ALTCHA-Nonces, Hintergrundaufträge und Sperren (Tabellen mit Ablaufzeit, Aufräumlauf jede Minute; Sitzungen als `UNLOGGED`-Tabelle). Rate-Limits macht sedat selbst. Den Preis-Cache hält ppc-core im Speicher und leert ihn über `LISTEN/NOTIFY`. Redis oder Valkey kommen erst, wenn eine Messung einen Vorteil zeigt. Das spart einen Dienst mit eigener Konfiguration, Sicherung und Ausfallbehandlung.
+**Redis (entschieden 7.12.2026, O-80):** Zum Start **ohne Redis**. PostgreSQL übernimmt Sitzungen, Warenkörbe, kurzlebige Tokens, ALTCHA-Nonces, Hintergrundaufträge und Sperren (Tabellen mit Ablaufzeit, Aufräumlauf jede Minute; Sitzungen als `UNLOGGED`-Tabelle). Rate-Limits macht sedat selbst. Den Preis-Cache hält ppc-core im Speicher und leert ihn über `LISTEN/NOTIFY`. Redis oder Valkey kommen erst, wenn eine Messung einen Vorteil zeigt. Das spart einen Dienst mit eigener Konfiguration, Sicherung und Ausfallbehandlung.
 
 ## 2. QR-Codes: zwei Referenzarten (RV-006)
 
@@ -59,9 +59,9 @@ Die hybride TLS-Gruppe X25519MLKEM768 schützt den **Schlüsselaustausch**. Die 
 
 Eine Verbindung im **klassischen Rückfall** ist keine PQC-Verbindung; die Statusseite und die Messwerte zählen sie getrennt. Ein künftiges PQC-Zertifikat von Let's Encrypt ist **keine Abhängigkeit** des Projekts und hat keinen Termin im Plan.
 
-## 4. Admin-Sicherheit in vier Stufen (RV-009, Empfehlung O-82)
+## 4. Admin-Sicherheit in vier Stufen (RV-009, entschieden O-82)
 
-Die Vorgabe „jede Änderung mit Passkey bestätigt“ wird ersetzt (Entscheidung offen, O-82):
+Die Vorgabe „jede Änderung mit Passkey bestätigt“ ist ersetzt (entschieden 7.12.2026 von Wolfgang Preier, O-82):
 
 | Stufe | Aktionen | Schutz |
 |---|---|---|
