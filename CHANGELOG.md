@@ -2,6 +2,14 @@
 
 Ab Fassung 1.0.1 gilt: Jede Änderung, gleich von wem sie kommt (Wolfgang Preier oder weitere Prüfer), wird hier mit Wer, Was und Wann dokumentiert und bekommt die nächste Versionsnummer (Patch + 1).
 
+## 1.0.8 – 2026-12-08
+
+- Wer: Claude (Opus 5.5), nach den Antworten von Wolfgang Preier vom 8.12.2026, 02:45 Uhr.
+- **O-32 entschieden:** Entsperren des Signierdienstes über Clevis mit Tang-Server, Passphrase als Rückfall (Kap. 06, 18, 32).
+- **O-83 entschieden:** Mindestdeckungsbeitrag je Bestellung 5 % des Nettoumsatzes nach allen Vergünstigungen (Kap. 18, 42).
+- **O-64 erledigt, O-73:** NISG 2026 und GütbefG von Wolfgang heruntergeladen; offen bleibt die wortgenaue Prüfung V-09.
+- **O-61:** Wolfgang baut S-01 bis S-06 selbst ein. sedat `main` 0.2.8 (747deee) geprüft, 163 Bibliothekstests grün: S-02 (Antwortdauer je Pfad) und S-06 (Netzfilter je Pfad) vorhanden, S-01 bis auf Rate-Limit je Route vorhanden; S-03, S-04, S-05, S-07 offen. Fünf Hinweise in Kap. 28 (Körpergrenze gilt auch für Ströme, keine Leerlaufgrenze, IPv4-in-IPv6-Adressen bei `[::]`, HTTP/3 global, Test am echten Proxy fehlt).
+
 ## 1.0.7 – 2026-12-08
 
 - Wer: Claude (Opus 5.5), nach den Antworten von Wolfgang Preier vom 8.12.2026, 01:50 Uhr.

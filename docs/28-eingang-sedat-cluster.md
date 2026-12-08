@@ -47,21 +47,29 @@
 
 ## Stand sedat am 8.12.2026 (O-61)
 
-Wolfgang Preier meldet den Ausbau als erledigt. Geprüft wurde der öffentliche Stand `main` von sedat (Version **0.2.6** vom 8.12.2026, Commit 6727e6f):
+Wolfgang Preier baut S-01 bis S-06 selbst ein (Antwort 8.12.2026, 02:45). Geprüft wurde jeweils der öffentliche Stand `main` von sedat: zuerst **0.2.6** (Commit 6727e6f), dann **0.2.8** (Commit 747deee, 8.12.2026). Die 163 Bibliothekstests von 0.2.8 laufen grün.
 
-| Nr. | Funktion | Im öffentlichen Stand 0.2.6 |
+| Nr. | Funktion | Stand 0.2.8 |
 |---|---|---|
 | – | mehrere Instanzen (`sedat@…`), Angriffssperren (fail2ban-ähnlich), geteilte Sperrliste über Datei mit HMAC | **vorhanden** (0.2.5, 0.2.6) |
-| S-01 | Limits je Route | nicht gefunden (`max_body_bytes`, `request_timeout_secs` nur in `[limits]`) |
-| S-02 | lange Antworten je Route | nicht gefunden |
-| S-03 | Upstream-Pools | nicht gefunden (eine `upstream`-Adresse je Route) |
-| S-04 | Gesundheitsprüfung der Upstreams | nicht gefunden |
-| S-05 | Wiederholung | nicht gefunden |
-| S-06 | Netzfilter je Route | nicht gefunden |
-| S-07 | Austausch zwischen Rechnern | teilweise: geteilte Sperrdatei; Zähler und Meldungen über Netz nicht gefunden |
+| S-01 | Limits je Route | **größtenteils vorhanden** (0.2.7): `max_body_bytes`, `request_timeout_secs`, `response_timeout_secs` je Pfad, sonst global. **Fehlt:** Rate-Limit je Route (nur je IP global) |
+| S-02 | lange Antworten je Route | **vorhanden** (0.2.7): `response_timeout_secs` je Pfad ist die Höchstdauer für Kopf und Körper der Antwort; Server-Sent Events und Streamable HTTP laufen so lange wie eingestellt |
+| S-03 | Upstream-Pools | offen (eine `upstream`-Adresse je Route) |
+| S-04 | Gesundheitsprüfung der Upstreams | offen |
+| S-05 | Wiederholung | offen |
+| S-06 | Netzfilter je Route | **vorhanden** (0.2.8): `client_allowlist` und `client_denylist` (IP/CIDR) je Pfad; Sperrliste vor Erlaubnisliste; sonst 403 ohne Angriffssperre |
+| S-07 | Austausch zwischen Rechnern | teilweise: geteilte Sperrdatei; Zähler und Meldungen über Netz offen |
 | S-08 | Kennzahlen je Upstream | teilweise (Prometheus-Zähler für Ablehnungen und Sperren) |
 
-**Bitte bestätigen (O-61):** Liegen S-01 bis S-07 in einem noch nicht veröffentlichten Stand? Sonst gilt bis dahin: je Dienst eine eigene sedat-Instanz (`sedat@…`) mit eigenen Limits, Netzfilter über nftables je Listener.
+**Hinweise aus der Prüfung (für Wolfgang, kein Fehler im Normalbetrieb):**
+
+1. **S-02 und S-01 hängen zusammen:** `max_body_bytes` je Pfad begrenzt Anfrage **und** Antwort. Ein langer Ereignisstrom (z. B. MCP über Streamable HTTP) wird nach dieser Menge abgeschnitten. Für solche Pfade `max_body_bytes` großzügig setzen, oder später getrennte Grenzen für Anfrage und Antwort vorsehen.
+2. **S-02 kennt nur eine Gesamtdauer:** Es gibt keine Leerlaufgrenze. Ein hängender Strom belegt die Verbindung bis `response_timeout_secs`. Vorschlag: zusätzlich `idle_timeout_secs` je Pfad (Abbruch, wenn so lange kein Byte kommt).
+3. **S-06 mit IPv6-Listener:** Lauscht sedat auf `[::]`, erscheinen IPv4-Clients unter Linux als `::ffff:a.b.c.d`. Dann greifen IPv4-Einträge der Listen nicht; eine IPv4-Sperre würde umgangen. Mit `0.0.0.0` (wie in den Beispielen) tritt das nicht auf. Vorschlag: Adresse vor dem Vergleich mit `IpAddr::to_canonical()` vereinheitlichen (gilt auch für Sperren und Rate-Limit).
+4. **HTTP/3:** Für eingehende HTTP/3-Anfragen gilt vor der Wahl der Route noch das globale `max_body_bytes` (in sedat dokumentiert).
+5. Die neuen Grenzen sind bisher nur über Konfigurationstests geprüft; ein Test, der 504 nach Ablauf der Zeit und 403 durch den Netzfilter am echten Proxy auslöst, fehlt noch.
+
+**Bis S-03 bis S-05 und S-07 fertig sind**, gilt für den Plan: je Dienst eine eigene sedat-Instanz (`sedat@…`); Ausfall eines Upstreams fängt der Bereitschaftsknoten ab (Kap. 40). Für den Admin-Pfad wird S-06 zusätzlich zu nftables verwendet.
 
 ## sedat 0.3: Ausbau zum n:m-Cluster
 
