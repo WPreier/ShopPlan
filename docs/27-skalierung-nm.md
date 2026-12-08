@@ -41,7 +41,7 @@ Das Mengengerüst (bis 100 Bestellungen pro Tag) braucht anfangs keine Skalierun
 
 ### 1. Zustandslose Prozesse
 
-Kein Prozess hält etwas, das ein anderer Knoten braucht. Sitzung, Warenkorb, Übergabecodes und Alarmdaten liegen in PostgreSQL (Schema `kurz`, [05](05-daten-postgresql-redis.md)), Rate-Limit-Zähler in sedat, alles Geschäftliche in PostgreSQL. Dadurch kann jede Anfrage auf jedem Knoten landen.
+Kein Prozess hält etwas, das ein anderer Knoten braucht. Sitzung, Warenkorb, Übergabecodes und Alarmdaten liegen in PostgreSQL (Schema `kurz`, [05](05-daten-postgresql.md)), Rate-Limit-Zähler in sedat, alles Geschäftliche in PostgreSQL. Dadurch kann jede Anfrage auf jedem Knoten landen.
 
 ### 2. Idempotenz überall
 
@@ -62,7 +62,7 @@ Manche Aufgaben dürfen nur einmal gleichzeitig laufen: das Journal (fortlaufend
 | 1 | Schreibknoten plus **synchroner Bereitschaftsknoten** in anderer Fehlerdomäne (O-81) | Start |
 | 2 | Bereitschaftsknoten zusätzlich für Lesezugriffe von Auswertungen | bei Bedarf |
 | 3 | zusätzlich **Leseknoten** für Katalog, Suche, Auswertungen, Crawler | wenn Lesen den Schreibknoten bremst |
-| 4 | **Aufteilung nach Fachbereich** in eigene Datenbanken: Shop und Journal, Marktpreise und Crawler, Statistik | wenn ein Bereich viel Last erzeugt; die Schemas sind dafür schon getrennt ([05](05-daten-postgresql-redis.md)) |
+| 4 | **Aufteilung nach Fachbereich** in eigene Datenbanken: Shop und Journal, Marktpreise und Crawler, Statistik | wenn ein Bereich viel Last erzeugt; die Schemas sind dafür schon getrennt ([05](05-daten-postgresql.md)) |
 
 **Ausfall der Datenbank:** Es gilt das Ausfallmodell aus [40](40-ausfallmodell-integritaet.md): synchroner Bereitschaftsknoten in einer anderen Fehlerdomäne, definierter Schreibstopp, getesteter manueller Wechsel mit Abschottung des alten Schreibknotens und Generationsnummer, damit nie zwei Knoten schreiben. Gegen Datenverlust durch Angriff oder Bedienfehler bleiben laufende WAL-Archivierung, tägliche Vollsicherung und Wiederherstellung auf jeden Zeitpunkt ([16](16-betrieb.md), [32](32-selbstangriff-sicherheit.md)).
 

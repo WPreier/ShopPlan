@@ -180,7 +180,7 @@ Grundlage sind das [Review 0.0.1](../review/shopplan-review.md) und die Entschei
 | [02 Architektur](../docs/02-architektur.md) | Komponenten, Adressen, Zonen, Entscheidungen |
 | [03 Webseiten und seda](../docs/03-webseiten-seda.md) | Seitenerzeugung, Layout-Vertrag, Medien, seda 0.2.4 und was fehlt, Pflichtangaben |
 | [04 Dienste, APIs und MCP](../docs/04-dienste-api-mcp.md) | ppc-edge, ppc-payhook, ppc-mcp, Endpunkte, Sitzungen, Kasse |
-| [05 PostgreSQL](../docs/05-daten-postgresql-redis.md) | Schemas, Rollen, kurzlebige Daten ohne Redis |
+| [05 PostgreSQL](../docs/05-daten-postgresql.md) | Schemas, Rollen, kurzlebige Daten ohne Redis |
 | [06 Journal](../docs/06-journal.md) | Schreibweg über geschützte Funktion, Hash-Kette, Signierdienst, öffentliche Siegel |
 | [07 Katalog, Preis, Pakete](../docs/07-import-preis.md) | Import, Kalkulation, Pakete, Kompatibilität, Marktpreise, Lieferprognose |
 | [08 Zahlung und Forderungen](../docs/08-zahlung.md) | Zahlarten, Rabatte, SEPA über EBICS, Mahnwesen, Sperre, Rückbuchungen |
@@ -2986,7 +2986,7 @@ Das Mengengerüst (bis 100 Bestellungen pro Tag) braucht anfangs keine Skalierun
 
 #### 1. Zustandslose Prozesse
 
-Kein Prozess hält etwas, das ein anderer Knoten braucht. Sitzung, Warenkorb, Übergabecodes und Alarmdaten liegen in PostgreSQL (Schema `kurz`, [05](../docs/05-daten-postgresql-redis.md)), Rate-Limit-Zähler in sedat, alles Geschäftliche in PostgreSQL. Dadurch kann jede Anfrage auf jedem Knoten landen.
+Kein Prozess hält etwas, das ein anderer Knoten braucht. Sitzung, Warenkorb, Übergabecodes und Alarmdaten liegen in PostgreSQL (Schema `kurz`, [05](../docs/05-daten-postgresql.md)), Rate-Limit-Zähler in sedat, alles Geschäftliche in PostgreSQL. Dadurch kann jede Anfrage auf jedem Knoten landen.
 
 #### 2. Idempotenz überall
 
@@ -3007,7 +3007,7 @@ Manche Aufgaben dürfen nur einmal gleichzeitig laufen: das Journal (fortlaufend
 | 1 | Schreibknoten plus **synchroner Bereitschaftsknoten** in anderer Fehlerdomäne (O-81) | Start |
 | 2 | Bereitschaftsknoten zusätzlich für Lesezugriffe von Auswertungen | bei Bedarf |
 | 3 | zusätzlich **Leseknoten** für Katalog, Suche, Auswertungen, Crawler | wenn Lesen den Schreibknoten bremst |
-| 4 | **Aufteilung nach Fachbereich** in eigene Datenbanken: Shop und Journal, Marktpreise und Crawler, Statistik | wenn ein Bereich viel Last erzeugt; die Schemas sind dafür schon getrennt ([05](../docs/05-daten-postgresql-redis.md)) |
+| 4 | **Aufteilung nach Fachbereich** in eigene Datenbanken: Shop und Journal, Marktpreise und Crawler, Statistik | wenn ein Bereich viel Last erzeugt; die Schemas sind dafür schon getrennt ([05](../docs/05-daten-postgresql.md)) |
 
 **Ausfall der Datenbank:** Es gilt das Ausfallmodell aus [40](../docs/40-ausfallmodell-integritaet.md): synchroner Bereitschaftsknoten in einer anderen Fehlerdomäne, definierter Schreibstopp, getesteter manueller Wechsel mit Abschottung des alten Schreibknotens und Generationsnummer, damit nie zwei Knoten schreiben. Gegen Datenverlust durch Angriff oder Bedienfehler bleiben laufende WAL-Archivierung, tägliche Vollsicherung und Wiederherstellung auf jeden Zeitpunkt ([16](../docs/16-betrieb.md), [32](../docs/32-selbstangriff-sicherheit.md)).
 

@@ -1,25 +1,24 @@
 digraph G {
-  graph [rankdir=TB, fontname="Fira Sans", fontsize=22, labelloc=t, label="PPCShop 1.0.3: Skalierung – 1..m Eingänge, 1..k Dienste, 1..n Datenspeicher\n ", nodesep=0.35, ranksep=0.6, pad=0.3, newrank=true];
-  node  [fontname="Fira Sans", fontsize=11, shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#A1A1AA", penwidth=1.2, margin="0.14,0.07"];
-  edge  [fontname="Fira Sans", fontsize=9.5, color="#52525B", arrowsize=0.7];
-  inet [label="Browser · Apps · Zahlungsanbieter · KI-Assistenten", shape=ellipse];
-  dns  [label="DNS mit mehreren Adressen\n(optional VRRP je Standort)", shape=diamond];
-  subgraph cluster_e { label="Eingang: Edge-Knoten 1..m (zustandslos)"; style="rounded,filled"; fillcolor="#FEF2F2"; color="#DC2626"; fontsize=13;
-    e1 [label="Edge 1\nsedat · seda · ppc-edge\nppc-payhook · ppc-mcp"]; e2 [label="Edge 2\n…"]; em [label="Edge m\n…"]; }
+  graph [rankdir=TB, fontname="DejaVu Sans", fontsize=22, labelloc=t, label="PPCShop 1.0.14: Skalierung – heute ein aktiver Eingang plus Failover, Dienste 1..k, PostgreSQL mit Bereitschaftsknoten\n ", nodesep=0.35, ranksep=0.6, pad=0.3, newrank=true];
+  node  [fontname="DejaVu Sans", fontsize=11, shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#A1A1AA", penwidth=1.2, margin="0.14,0.07"];
+  edge  [fontname="DejaVu Sans", fontsize=9.5, color="#52525B", arrowsize=0.7];
+  inet [label="Browser · Zahlungsanbieter · KI-Assistenten", shape=ellipse];
+  vip  [label="gemeinsame Adresse (VRRP, keepalived)\nKnoten mit fehlschlagendem /ready gibt ab", shape=diamond];
+  subgraph cluster_e { label="Eingang: ein aktiver sedat-Knoten plus Failover (O-86); mehr Knoten erst mit globalem Load-Balancer"; style="rounded,filled"; fillcolor="#FEF2F2"; color="#DC2626"; fontsize=13;
+    e1 [label="sedat aktiv\n+ seda", penwidth=2]; e2 [label="sedat Bereitschaft\n+ seda", style="rounded,dashed"]; }
   subgraph cluster_a { label="Dienste: App-Knoten 1..k (zustandslos)"; style="rounded,filled"; fillcolor="#ECFDF5"; color="#0F766E"; fontsize=13;
-    a1 [label="App 1\nppc-core · Admin-API · Arbeiter"]; a2 [label="App 2\n…"]; ak [label="App k\n…"]; }
+    a1 [label="App 1\nppc-edge · ppc-core · Worker"]; a2 [label="App 2\n…"]; ak [label="App k\n…"]; }
   subgraph cluster_s { label="Einzeldienste mit Leiterwahl (Advisory Lock)"; style="rounded,filled"; fillcolor="#FFFBEB"; color="#D97706"; fontsize=13;
-    l1 [label="ppc-ledger · ppc-bank · ppc-buerf · Abrechnung\naktiv auf genau einem Knoten, Reserve auf den anderen"]; }
-  subgraph cluster_d { label="Daten 1..n"; style="rounded,filled"; fillcolor="#EEF2FF"; color="#4F46E5"; fontsize=13;
-    pw [label="PostgreSQL\nSchreibknoten", shape=cylinder, penwidth=2]; ps [label="WAL-Archiv\nSicherung · PITR", shape=cylinder]; pr [label="Leseknoten\n1..n−1", shape=cylinder];
-    rd [label="Redis\nSitzungen · Warenkorb · Limits", shape=cylinder]; q [label="Warteschlangen und Postausgang\n(SKIP LOCKED · LISTEN/NOTIFY)", shape=note]; }
+    l1 [label="Siegel · ppc-bank · ppc-buerf · Abrechnung · Aufräumlauf\naktiv auf genau einem Knoten, Reserve auf den anderen"]; }
+  subgraph cluster_d { label="Daten"; style="rounded,filled"; fillcolor="#EEF2FF"; color="#4F46E5"; fontsize=13;
+    pw [label="D1 PostgreSQL Schreibknoten\nFachdaten · Schema kurz · Journal", shape=cylinder, penwidth=2];
+    p2 [label="D2 Bereitschaftsknoten\nsynchron, anderer Raum", shape=cylinder];
+    ps [label="D3 WAL-Archiv · PITR", shape=cylinder];
+    q [label="Hintergrundaufträge in PostgreSQL\n(SKIP LOCKED · LISTEN/NOTIFY)", shape=note]; }
   sig [label="ppc-signer\n(eine VM)", color="#C2410C"];
-  pub [label="ppc-pubd\nverteilt Seiten an alle Edge-Knoten", color="#DC2626"];
-  inet -> dns -> {e1 e2 em};
-  {e1 e2 em} -> {a1 a2 ak} [label=" HTTP/2 · TLS PQC · HMAC\nIdempotenz · Round Robin", fontsize=8];
-  {e1 e2 em} -> rd [style=dashed];
-  {a1 a2 ak} -> pw [label=" schreiben"]; {a1 a2 ak} -> pr [label=" lesen", style=dashed];
-  pw -> ps [label=" laufend"]; pw -> pr [label=" asynchron", style=dashed];
+  inet -> vip -> e1; vip -> e2 [style=dashed];
+  e1 -> {a1 a2 ak} [label=" TLS PQC · HMAC\nIdempotenz · Pool", fontsize=8];
+  {a1 a2 ak} -> pw [label=" schreiben"];
+  pw -> p2 [label=" synchron"]; pw -> ps [label=" laufend"];
   {a1 a2 ak} -> q; q -> l1; l1 -> pw; l1 -> sig;
-  pub -> {e1 e2 em} [style=dashed];
 }

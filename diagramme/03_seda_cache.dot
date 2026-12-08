@@ -1,7 +1,7 @@
 digraph G {
-  graph [rankdir=TB, fontname="Fira Sans", fontsize=22, labelloc=t, label="seda 0.3 im Shop: Veröffentlichen und Ausliefern (ohne Laden bei Bedarf)\n ", nodesep=0.4, ranksep=0.45, pad=0.3];
-  node  [fontname="Fira Sans", fontsize=11, shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#A1A1AA", penwidth=1.2, margin="0.14,0.07"];
-  edge  [fontname="Fira Sans", fontsize=9.5, color="#52525B", arrowsize=0.7];
+  graph [rankdir=TB, fontname="DejaVu Sans", fontsize=22, labelloc=t, label="seda 0.2.4 hinter sedat 0.2.10: Veröffentlichen und Ausliefern (ohne Laden bei Bedarf)\n ", nodesep=0.4, ranksep=0.45, pad=0.3];
+  node  [fontname="DejaVu Sans", fontsize=11, shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#A1A1AA", penwidth=1.2, margin="0.14,0.07"];
+  edge  [fontname="DejaVu Sans", fontsize=9.5, color="#52525B", arrowsize=0.7];
   md   [label="Inhalte (Markdown im Repo inhalte/)\nKatalogdaten aus PostgreSQL", color="#0F766E"];
   gen  [label="ppc-sitegen\nLayout-Vertrag · askama · Pflichtblöcke", color="#0F766E"];
   pubd [label="ppc-pubd\nneue Generation · signiertes Manifest\nhöchstens alle 5 Minuten", color="#DC2626"];
