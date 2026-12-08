@@ -2,7 +2,7 @@
 
 Planung, Spezifikation und Dokumentation von **PPCShop**, dem selbst gebauten Webshop von PPC (Pilgersdorf) für IT-Komplettsysteme, Peripherie, Hosting und eigene Software-Abos.
 
-**Aktuelle Fassung: 1.0.9 vom 8. Dezember 2026** (in Prüfung; jede Änderung bekommt eine neue Versionsnummer und einen Eintrag im [CHANGELOG](CHANGELOG.md))
+**Aktuelle Fassung: 1.0.10 vom 8. Dezember 2026** (in Prüfung; jede Änderung bekommt eine neue Versionsnummer und einen Eintrag im [CHANGELOG](CHANGELOG.md))
 
 ## Kurz gesagt
 
@@ -19,6 +19,7 @@ Planung, Spezifikation und Dokumentation von **PPCShop**, dem selbst gebauten We
 - **Gesamttest:** vollautomatisch mit virtuellem Kunden, Admin, Produkt, Paket und Zahlung ([26](docs/26-gesamttest.md)); Pflicht beim Monats-Release und bei Umbauten, bei Fehlerbehebungen nur bei Hinweis auf andere Teile.
 - **Release-Zyklus:** Betriebsfehler sofort, Kleinigkeiten und Erweiterungen höchstens monatlich, Wünsche nach Bedarf; jedes Update mit Rückfall auf die Vorversion ([36](docs/36-release-zyklus-rueckfall.md)).
 - **Servicedienste:** Anlagenverzeichnis (bisher „Digitaler Zwilling“), Zero-Touch-Nachbestellung per QR, KI-Angebots-Konfigurator ([37](docs/37-servicedienste-ideen.md)); Aufwand mehrerer Läger ([38](docs/38-mehrere-laeger-aufwand.md)); weitere Ideen im [Erweiterungskatalog](docs/43-erweiterungskatalog.md).
+- **PPC als Hersteller (seit 1.0.10):** alle EU-Regelungen mit Abläufen ([44](docs/44-herstellerpflichten-konformitaet.md)), Verpackungsverordnung vollständig ([45](docs/45-ppwr-verpackung.md)), Lieferkette und Sicherheitsnachweise mit SBOM, VEX, SLSA, reproduzierbaren Builds, Schwachstellen- und Vorfallablauf ([46](docs/46-lieferkette-sicherheitsnachweise.md)).
 - **Zustellung:** für Laufkundschaft Staffel nach Fahrzeit ab Kunden-PLZ (ab 100 € bis 30 min, ab 200 € bis 60 min, ab 500 € bis 2,5 h frei, sonst 50 €/h), Kunden mit Abnahmevertrag ohne Zustellkosten; Regel im Kundenkonto sichtbar ([09](docs/09-lieferung.md)).
 - **Skalierung:** 1 bis m Eingänge mit 1 bis n Datenspeichern, zustandslose Dienste, Leiterwahl über PostgreSQL ([27](docs/27-skalierung-nm.md)).
 - **Offen:** der ganze Shop samt Doku wird Open Source; verkauft wird die Dienstleistung. Öffentliche **Transparenz- und CRA-Seite** ohne Anmeldung ([29](docs/29-transparenz-cra.md)), öffentliche **Statusseite** Grün/Orange/Rot/Grau/Blau ([33](docs/33-ueberwachung-statusseite.md)).
@@ -35,7 +36,7 @@ Planung, Spezifikation und Dokumentation von **PPCShop**, dem selbst gebauten We
 
 | Ordner | Inhalt |
 |---|---|
-| [`docs/`](docs/00-uebersicht.md) | Architektur und Umsetzungsplan in 44 Kapiteln, Einstieg: [00 Übersicht](docs/00-uebersicht.md) |
+| [`docs/`](docs/00-uebersicht.md) | Architektur und Umsetzungsplan in 47 Kapiteln, Einstieg: [00 Übersicht](docs/00-uebersicht.md) |
 | [`recht/`](recht/README.md) | Rechtsregister mit allen Pflichten, Quellenliste, Download-Skripte für die Originaltexte (EUR-Lex, RIS) |
 | [`bmd/`](bmd/buerf-spezifikation.md) | BuErf-Spezifikation für die Steuerberatung und Entwurf der [BuErf-Brücke](bmd/bruecke/README.md) |
 | [`tests/`](tests/README.md) | Testkonzept, [Szenarienkatalog](tests/szenarien.md), [Testclient und Test-MCP](tests/testclient.md), [KI-Prüfprompt](tests/ki-pruefprompt.md) |
@@ -49,7 +50,7 @@ Planung, Spezifikation und Dokumentation von **PPCShop**, dem selbst gebauten We
 2. [17 Umsetzungsplan](docs/17-umsetzungsplan.md): Modulwochen, sechs Startstufen (0 bis 5) und Vorlaufpunkte bei Partnern
 3. [18 Offene Punkte](docs/18-offene-punkte.md): was mit der Steuerberatung, WKO, Bank und Anbietern zu klären ist
 4. [24 Rechtstexte](docs/24-rechtstexte.md) und [Rechtsregister](recht/README.md): Pflichten, Fristen und die zu schreibenden Texte
-5. [Unabhängige Prüfung 1.0.4](review/shopplan-review-1.0.4-unabhaengig.md) und die neuen verbindlichen Kapitel [39](docs/39-datenklassen-loeschung.md) bis [43](docs/43-erweiterungskatalog.md)
+5. [Unabhängige Prüfung 1.0.4](review/shopplan-review-1.0.4-unabhaengig.md) und die neuen verbindlichen Kapitel [39](docs/39-datenklassen-loeschung.md) bis [43](docs/43-erweiterungskatalog.md); seit 1.0.10 zusätzlich [44](docs/44-herstellerpflichten-konformitaet.md) bis [46](docs/46-lieferkette-sicherheitsnachweise.md)
 6. [Review 0.4.1 (historisch)](review/shopplan-review.md): frühere Prüfung; beschreibt teils verworfene Entscheidungen (VPN, Mollie, seda-Ausbau) und ist **keine aktuelle Anforderung**
 
 ## Rechtstexte herunterladen

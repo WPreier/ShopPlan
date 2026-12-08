@@ -63,7 +63,7 @@ Ein Rückfall wird nie still hingenommen: Die Statusseite zeigt intern Orange, w
 1. **Dienste:** eigener Systembenutzer je Dienst, systemd-Sandboxing (`ProtectSystem=strict`, `NoNewPrivileges`, `PrivateTmp`, `SystemCallFilter`), Landlock und seccomp aus sedat-kern.
 2. **Netz:** nftables; Edge-VM nur 443 von außen; App-VM, Signier-VM und Daten-VM nur aus den vorgesehenen Zonen.
 3. **Geheimnisse:** nur als systemd-Credentials, nie im Repository. Das Repository ist öffentlich; ein Prüfschritt in der CI sucht nach Geheimnissen (`gitleaks` o. Ä.).
-4. **Lieferkette:** `cargo-deny` und `cargo-audit` in jedem Build, gesperrte Abhängigkeiten, SBOM (CycloneDX) je Release, signierte Releases (ppc-signer), reproduzierbare Builds.
+4. **Lieferkette:** `cargo-deny` und `cargo-audit` in jedem Build, gesperrte Abhängigkeiten, SBOM (CycloneDX) je Release, signierte Releases (ppc-signer), reproduzierbare Builds; Einzelheiten und Abläufe seit 1.0.10 in [46](46-lieferkette-sicherheitsnachweise.md).
 5. **Header:** sedat (ab 0.2.1) setzt CSP, HSTS, Referrer-Policy und Permissions-Policy für `www` und `medien`, dazu `Cache-Control` je Route; ppc-edge setzt dieselben für dynamische Seiten.
 6. **sedat-kern:** Sicherheitskorrekturen in sedat werden in jedem Release abgeglichen (SEC-06).
 

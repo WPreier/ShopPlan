@@ -38,7 +38,7 @@
 **Entschieden 6.12.2026 (O-60):** sedat wird zentraler Eingang. Wolfgang baut sedat selbst zu einem **sicheren n:m-IP-Frontend-Proxy-Server** aus (O-61, V-18). Die Aufteilung in drei Instanzen bleibt die Empfehlung des Plans; sie ist reine Konfiguration.
 
 **Empfehlung: Variante C**, unter zwei Bedingungen:
-1. sedat bekommt die fehlenden Funktionen. **Erfüllt mit 0.2.10 (8.12.2026)** bis auf S-07 (siehe unten, O-86).
+1. sedat bekommt die fehlenden Funktionen. **Erfüllt mit 0.2.10 (8.12.2026)** bis auf S-07, das **derzeit nicht umgesetzt wird** (Entscheidung 8.12.2026, O-86: ein aktiver Knoten plus Failover; S-07 setzte einen globalen Load-Balancer voraus).
 2. Jeder Dienst lauscht nur intern; ein eigener öffentlicher Listener über `sedat-kern` bleibt als Notweg möglich (Konfiguration, kein Umbau), wird aber nicht betrieben.
 
 `sedat-kern` bleibt als Bibliothek für **interne** TLS-Verbindungen (Edge → ppc-core, ppc-core → ppc-signer) und für ausgehende Verbindungen.
@@ -58,7 +58,7 @@ Wolfgang Preier hat die gewünschten Änderungen selbst eingebaut (Meldung 8.12.
 | S-04 | Gesundheitsprüfung | **vorhanden** (0.2.10): aktive Prüfung je Mitglied (`tcp`, `head` oder `get`, Abstand und Zeitlimit einstellbar); kranke Mitglieder werden übersprungen, alle krank → 503; Kennzahl `sedat_upstream_up`, Admin-Befehl `upstreams`. **Abweichung:** keine passive Prüfung (Fehler im Betrieb nehmen ein Mitglied nicht sofort heraus); die Wiederholung (S-05) fängt das für GET und HEAD ab |
 | S-05 | Wiederholung | **vorhanden** (0.2.10): `retry_max`, `retry_backoff_ms`, `retry_methods` (Standard GET und HEAD); nur bevor ein Byte der Antwort gesendet wurde; nächstes Pool-Mitglied |
 | S-06 | Netzfilter je Route | **vorhanden** (0.2.8, 0.2.9): `client_allowlist` und `client_denylist` je Pfad; IPv4-Adressen auf `[::]`-Listenern werden vereinheitlicht (auch für Sperren und Rate-Limit) |
-| S-07 | Austausch zwischen Rechnern | **nicht enthalten**: Sperren werden über eine Datei je Rechner geteilt, nicht über das Netz (siehe O-86) |
+| S-07 | Austausch zwischen Rechnern | **derzeit nicht umgesetzt** (Entscheidung 8.12.2026, O-86): ein aktiver Knoten plus Failover; Sperren über eine Datei je Rechner |
 | S-08 | Kennzahlen je Upstream | **teilweise**: Zustand je Upstream; Antwortzeiten je Upstream fehlen |
 | S-09 | Last- und Fuzzing-Tests | **teilweise**: Integrationstests für 403 und 504; Lasttest mit Ausfall einzelner Upstreams noch offen (Teil des Gesamttests, [26](26-gesamttest.md)) |
 
@@ -86,7 +86,7 @@ Die fünf Hinweise aus der Prüfung von 0.2.8 sind in 0.2.9 alle behoben.
 | S-08 | Kennzahlen | je Upstream: Antwortzeit, Fehler, Zustand; Cluster: Nachbarn erreichbar | 1 Tag |
 | S-09 | Tests | Lasttest mit Ausfall einzelner Upstreams und Knoten; Fuzzing der neuen Konfiguration | 3 Tage |
 
-Stand 8.12.2026: S-01 bis S-06 sind umgesetzt (siehe oben); S-07 bis S-09 hängen an O-86. sedat pflegt PPC selbst (Vorlaufpunkt V-18).
+Stand 8.12.2026: S-01 bis S-06 sind umgesetzt (siehe oben). S-07 wird derzeit nicht umgesetzt (O-86 entschieden: ein aktiver Knoten plus Failover; mehr Knoten erst, wenn nötig, dann mit globalem Load-Balancer); S-08 und S-09 ebenso erst dann. sedat pflegt PPC selbst (Vorlaufpunkt V-18).
 
 **So sieht der Cluster aus:**
 
@@ -94,7 +94,7 @@ Stand 8.12.2026: S-01 bis S-06 sind umgesetzt (siehe oben); S-07 bis S-09 hänge
 |---|---|---|
 | Internet → sedat-Knoten | 1:m | DNS mit mehreren Adressen und kurzer TTL; je Standort eine gemeinsame Adresse über VRRP (keepalived). Ein Knoten, dessen `/ready` fehlschlägt, gibt die Adresse ab. |
 | sedat-Knoten → Dienste | m:k | Upstream-Pools (S-03, S-04) |
-| sedat-Knoten untereinander | m:m | Sperren und Zähler (S-07, nur nötig bei mehreren aktiven Knoten, O-86); zum Start ein aktiver Knoten je Standort, Sperrliste je Rechner |
+| sedat-Knoten untereinander | m:m | entfällt derzeit: ein aktiver Knoten plus Failover (O-86 entschieden 8.12.2026), Sperrliste je Rechner; S-07 nicht umgesetzt |
 | Zertifikate | je Knoten | jeder Knoten holt seine Zertifikate selbst über DNS-01; bei bis zu vier Knoten bleibt das weit unter den Grenzen von Let's Encrypt |
 | Konfiguration | gleich auf allen Knoten | wird aus dem Repository verteilt, `--validate` vor dem Neuladen |
 

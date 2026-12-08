@@ -68,3 +68,27 @@ AT-GUETBEFG	AT	10007643	Güterbeförderungsgesetz 1995 (Werkverkehr, BGBl 593/19
 AT-AZG	AT	10008238	Arbeitszeitgesetz (Aufzeichnungen, Zeiterfassung)	prüfen
 AT-ARBVG	AT	10008329	Arbeitsverfassungsgesetz (§§ 96, 96a Kontrollmaßnahmen)	prüfen
 AT-AVRAG	AT	10008872	Arbeitsvertragsrechts-Anpassungsgesetz (§ 10 Kontrollmaßnahmen)	prüfen
+EU-NLF-AKKREDITIERUNG	EU	32008R0765	Verordnung (EG) 765/2008 Akkreditierung und Marktüberwachung	prüfen
+EU-NLF-BESCHLUSS	EU	32008D0768	Beschluss 768/2008/EG gemeinsamer Rechtsrahmen	prüfen
+EU-MARKTUEBERWACHUNG	EU	32019R1020	Marktüberwachungs-Verordnung (EU) 2019/1020	prüfen
+EU-NIEDERSPANNUNG	EU	32014L0035	Niederspannungs-Richtlinie 2014/35/EU	prüfen
+EU-EMV	EU	32014L0030	EMV-Richtlinie 2014/30/EU	prüfen
+EU-ROHS	EU	32011L0065	RoHS-Richtlinie 2011/65/EU	prüfen
+EU-RED-CYBER	EU	32022R0030	Delegierte Verordnung (EU) 2022/30 Funkanlagen Cybersicherheit	prüfen
+EU-REACH	EU	32006R1907	REACH-Verordnung (EG) 1907/2006	prüfen
+EU-ABFALLRAHMEN	EU	32008L0098	Abfallrahmen-Richtlinie 2008/98/EG	prüfen
+EU-POP	EU	32019R1021	POP-Verordnung (EU) 2019/1021	prüfen
+EU-OEKO-COMPUTER	EU	32013R0617	Verordnung (EU) 617/2013 Ökodesign Computer	prüfen
+EU-OEKO-SERVER	EU	32019R0424	Verordnung (EU) 2019/424 Ökodesign Server und Datenspeicher	prüfen
+EU-OEKO-STANDBY	EU	32023R0826	Verordnung (EU) 2023/826 Ökodesign Aus- und Bereitschaftszustand	prüfen
+EU-NETZTEILE	EU	32019R1782	Verordnung (EU) 2019/1782 Ökodesign externe Netzteile	prüfen
+EU-NETZTEILE-USBC	EU	32025R2052	Verordnung (EU) 2025/2052 externe Netzteile (gemeinsames Ladegerät)	prüfen
+EU-OEKO-TELEFON	EU	32023R1670	Verordnung (EU) 2023/1670 Ökodesign Smartphones und Tablets	prüfen
+EU-LABEL-TELEFON	EU	32023R1669	Delegierte Verordnung (EU) 2023/1669 Energielabel Smartphones und Tablets	prüfen
+EU-EUDR	EU	32023R1115	Entwaldungs-Verordnung (EU) 2023/1115	prüfen
+EU-DMA	EU	32022R1925	Gesetz über digitale Märkte (EU) 2022/1925	prüfen
+EU-P2B	EU	32019R1150	P2B-Verordnung (EU) 2019/1150	prüfen
+EU-ZWANGSARBEIT	EU	32024R3015	Verordnung (EU) 2024/3015 Verbot von Produkten aus Zwangsarbeit	prüfen
+EU-MASCHINEN	EU	32023R1230	Maschinen-Verordnung (EU) 2023/1230	prüfen
+EU-ENTGELTTRANSPARENZ	EU	32023L0970	Entgelttransparenz-Richtlinie (EU) 2023/970	prüfen
+EU-EIDAS2	EU	32024R1183	Verordnung (EU) 2024/1183 europäische digitale Identität	prüfen

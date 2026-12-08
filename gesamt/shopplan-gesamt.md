@@ -1,4 +1,4 @@
-# ShopPlan 1.0.9 – Gesamtdokument
+# ShopPlan 1.0.10 – Gesamtdokument
 
 Automatisch erzeugt mit `gesamt/erzeugen.sh` aus den Einzeldateien dieses Repositorys. Maßgeblich sind die Einzeldateien; bei Abweichung gilt die Einzeldatei. Links zeigen auf die Einzeldateien im Repository.
 
@@ -6,7 +6,7 @@ Automatisch erzeugt mit `gesamt/erzeugen.sh` aus den Einzeldateien dieses Reposi
 
 Planung, Spezifikation und Dokumentation von **PPCShop**, dem selbst gebauten Webshop von PPC (Pilgersdorf) für IT-Komplettsysteme, Peripherie, Hosting und eigene Software-Abos.
 
-**Aktuelle Fassung: 1.0.9 vom 8. Dezember 2026** (in Prüfung; jede Änderung bekommt eine neue Versionsnummer und einen Eintrag im [CHANGELOG](../CHANGELOG.md))
+**Aktuelle Fassung: 1.0.10 vom 8. Dezember 2026** (in Prüfung; jede Änderung bekommt eine neue Versionsnummer und einen Eintrag im [CHANGELOG](../CHANGELOG.md))
 
 ### Kurz gesagt
 
@@ -23,6 +23,7 @@ Planung, Spezifikation und Dokumentation von **PPCShop**, dem selbst gebauten We
 - **Gesamttest:** vollautomatisch mit virtuellem Kunden, Admin, Produkt, Paket und Zahlung ([26](../docs/26-gesamttest.md)); Pflicht beim Monats-Release und bei Umbauten, bei Fehlerbehebungen nur bei Hinweis auf andere Teile.
 - **Release-Zyklus:** Betriebsfehler sofort, Kleinigkeiten und Erweiterungen höchstens monatlich, Wünsche nach Bedarf; jedes Update mit Rückfall auf die Vorversion ([36](../docs/36-release-zyklus-rueckfall.md)).
 - **Servicedienste:** Anlagenverzeichnis (bisher „Digitaler Zwilling“), Zero-Touch-Nachbestellung per QR, KI-Angebots-Konfigurator ([37](../docs/37-servicedienste-ideen.md)); Aufwand mehrerer Läger ([38](../docs/38-mehrere-laeger-aufwand.md)); weitere Ideen im [Erweiterungskatalog](../docs/43-erweiterungskatalog.md).
+- **PPC als Hersteller (seit 1.0.10):** alle EU-Regelungen mit Abläufen ([44](../docs/44-herstellerpflichten-konformitaet.md)), Verpackungsverordnung vollständig ([45](../docs/45-ppwr-verpackung.md)), Lieferkette und Sicherheitsnachweise mit SBOM, VEX, SLSA, reproduzierbaren Builds, Schwachstellen- und Vorfallablauf ([46](../docs/46-lieferkette-sicherheitsnachweise.md)).
 - **Zustellung:** für Laufkundschaft Staffel nach Fahrzeit ab Kunden-PLZ (ab 100 € bis 30 min, ab 200 € bis 60 min, ab 500 € bis 2,5 h frei, sonst 50 €/h), Kunden mit Abnahmevertrag ohne Zustellkosten; Regel im Kundenkonto sichtbar ([09](../docs/09-lieferung.md)).
 - **Skalierung:** 1 bis m Eingänge mit 1 bis n Datenspeichern, zustandslose Dienste, Leiterwahl über PostgreSQL ([27](../docs/27-skalierung-nm.md)).
 - **Offen:** der ganze Shop samt Doku wird Open Source; verkauft wird die Dienstleistung. Öffentliche **Transparenz- und CRA-Seite** ohne Anmeldung ([29](../docs/29-transparenz-cra.md)), öffentliche **Statusseite** Grün/Orange/Rot/Grau/Blau ([33](../docs/33-ueberwachung-statusseite.md)).
@@ -39,7 +40,7 @@ Planung, Spezifikation und Dokumentation von **PPCShop**, dem selbst gebauten We
 
 | Ordner | Inhalt |
 |---|---|
-| [`docs/`](../docs/00-uebersicht.md) | Architektur und Umsetzungsplan in 44 Kapiteln, Einstieg: [00 Übersicht](../docs/00-uebersicht.md) |
+| [`docs/`](../docs/00-uebersicht.md) | Architektur und Umsetzungsplan in 47 Kapiteln, Einstieg: [00 Übersicht](../docs/00-uebersicht.md) |
 | [`recht/`](../recht/README.md) | Rechtsregister mit allen Pflichten, Quellenliste, Download-Skripte für die Originaltexte (EUR-Lex, RIS) |
 | [`bmd/`](../bmd/buerf-spezifikation.md) | BuErf-Spezifikation für die Steuerberatung und Entwurf der [BuErf-Brücke](../bmd/bruecke/README.md) |
 | [`tests/`](../tests/README.md) | Testkonzept, [Szenarienkatalog](../tests/szenarien.md), [Testclient und Test-MCP](../tests/testclient.md), [KI-Prüfprompt](../tests/ki-pruefprompt.md) |
@@ -53,7 +54,7 @@ Planung, Spezifikation und Dokumentation von **PPCShop**, dem selbst gebauten We
 2. [17 Umsetzungsplan](../docs/17-umsetzungsplan.md): Modulwochen, sechs Startstufen (0 bis 5) und Vorlaufpunkte bei Partnern
 3. [18 Offene Punkte](../docs/18-offene-punkte.md): was mit der Steuerberatung, WKO, Bank und Anbietern zu klären ist
 4. [24 Rechtstexte](../docs/24-rechtstexte.md) und [Rechtsregister](../recht/README.md): Pflichten, Fristen und die zu schreibenden Texte
-5. [Unabhängige Prüfung 1.0.4](../review/shopplan-review-1.0.4-unabhaengig.md) und die neuen verbindlichen Kapitel [39](../docs/39-datenklassen-loeschung.md) bis [43](../docs/43-erweiterungskatalog.md)
+5. [Unabhängige Prüfung 1.0.4](../review/shopplan-review-1.0.4-unabhaengig.md) und die neuen verbindlichen Kapitel [39](../docs/39-datenklassen-loeschung.md) bis [43](../docs/43-erweiterungskatalog.md); seit 1.0.10 zusätzlich [44](../docs/44-herstellerpflichten-konformitaet.md) bis [46](../docs/46-lieferkette-sicherheitsnachweise.md)
 6. [Review 0.4.1 (historisch)](../review/shopplan-review.md): frühere Prüfung; beschreibt teils verworfene Entscheidungen (VPN, Mollie, seda-Ausbau) und ist **keine aktuelle Anforderung**
 
 ### Rechtstexte herunterladen
@@ -81,8 +82,10 @@ Die rechtlichen Abschnitte ordnen Pflichten der technischen Umsetzung zu und ers
 
 ## 00 Übersicht
 
-Fassung 1.0.9 · Stand 8. Dezember 2026 · in Prüfung durch Wolfgang Preier und weitere Prüfer · ersetzt 1.0.8
+Fassung 1.0.10 · Stand 8. Dezember 2026 · in Prüfung durch Wolfgang Preier und weitere Prüfer · ersetzt 1.0.9
 
+> **Fassung 1.0.10 (8.12.2026), PPC als Hersteller:** Entschieden O-85 (PPC ist Hersteller mit allen Pflichten), O-86 (ein aktiver sedat-Knoten plus Failover, S-07 derzeit nicht), O-87 (Stub, virtuelle Bank und virtueller Paketdienst). Neue Kapitel [44 Herstellerpflichten und Produktkonformität](../docs/44-herstellerpflichten-konformitaet.md) (alle EU-Regelungen mit Abläufen), [45 Verpackungsverordnung vollständig](../docs/45-ppwr-verpackung.md) und [46 Lieferkette, Sicherheitsnachweise und Meldewege](../docs/46-lieferkette-sicherheitsnachweise.md) (SBOM, VEX, reproduzierbare Builds, SLSA, signierte Releases, Schwachstellen, Vorfälle, Update-Nachweise). Simulatoren in [31](../docs/31-schnittstellentests-risiko.md). Zwei neue Modulwochen H1, H2 vor Stufe 1.
+>
 > **Fassung 1.0.9 (8.12.2026), Durchsicht auf Vollständigkeit und Widerspruchsfreiheit:** sedat 0.2.10 geprüft (S-01 bis S-06 umgesetzt, Regeln für die Konfiguration, [28](../docs/28-eingang-sedat-cluster.md)). Alte Texte an die Entscheidungen angeglichen (kein Redis, `journal.buchen()`, sedat als einziger Eingang, Erstattung, Anlagenverzeichnis, Admin-Stufen, Mitarbeiter, Datenlöschung). Neue Rechtslage eingearbeitet: VerbRÄG 2026 (BGBl I 59/2026), Recht auf Reparatur (BGBl I 60/2026), Produkthaftung neu (PHG 2026), KI-VO Art 50, Let's Encrypt 2027/2028, Windows-PQC. Neue offene Punkte O-85 (Eigenbau-Geräte), O-86 (mehrere aktive sedat-Knoten), O-87 (Übergang bis EBICS und Paketschnittstelle).
 >
 > **Fassung 1.0.8 (8.12.2026):** Entschieden: Entsperren des Signierdienstes über Clevis/Tang (O-32), Mindestdeckungsbeitrag 5 % (O-83). Rechtstexte NISG 2026 und GütbefG geladen (O-64). sedat 0.2.8 geprüft: S-02 und S-06 vorhanden, S-01 bis auf Rate-Limit je Route (O-61, [28](../docs/28-eingang-sedat-cluster.md)).
@@ -210,6 +213,9 @@ Grundlage sind das [Review 0.0.1](../review/shopplan-review.md) und die Entschei
 | [41 Architektur, Sicherheit, Prüfung](../docs/41-architektur-sicherheit-pruefung.md) | modularer Monolith, sedat-Eingang, kein Redis, QR-Referenzen, PQC je Schnittstelle, Admin-Stufen, Restrisiken, Release-Prüfung, Teststufen, Statusfarben, KI, Rechtsprüfungen (neu 1.0.5) |
 | [42 Geschäftsregeln und Abläufe](../docs/42-geschaeftsregeln-ablaeufe.md) | Erstattung, Wirtschaftlichkeit, Preise und Rabatte, Beschaffung, Auftragsakte, Aufgabenliste, Mail-Status, Korrekturliste (neu 1.0.5) |
 | [43 Erweiterungskatalog](../docs/43-erweiterungskatalog.md) | Ideen nach dem Start: Produktausweis, Rückruf, Investitionsplanung, Zustelltage, Kundenlager, Konfigurationspass, Geschäftssimulator (neu 1.0.5) |
+| [44 Herstellerpflichten und Produktkonformität](../docs/44-herstellerpflichten-konformitaet.md) | Rollen je Produktgruppe, Register aller EU-Regelungen mit Umsetzung, Konformitätsweg Eigenbau, Herstellerakte, Abläufe H-01 bis H-10 (neu 1.0.10) |
+| [45 Verpackungsverordnung (PPWR) vollständig](../docs/45-ppwr-verpackung.md) | Rollen, Zeitplan bis 2040, Stammdaten, Leerraum, Mehrweg, Registrierung, Mengenmeldung, Abläufe P-01 bis P-10 (neu 1.0.10) |
+| [46 Lieferkette, Sicherheitsnachweise, Meldewege](../docs/46-lieferkette-sicherheitsnachweise.md) | eingebettete SBOM, CycloneDX, OpenVEX, Feeds, `ppc-vuln`, reproduzierbare Builds, SLSA, signierte Releases, Sicherheitsakte, Update-Nachweise, Schwachstellen- und Vorfallablauf, Pflichtenkalender (neu 1.0.10) |
 | [Recht](../recht/README.md) | Rechtsregister |
 | [BMD](../bmd/buerf-spezifikation.md) | BuErf-Spezifikation und [Brücke](../bmd/bruecke/README.md) |
 
@@ -1955,7 +1961,7 @@ Ein Rückfall wird nie still hingenommen: Die Statusseite zeigt intern Orange, w
 1. **Dienste:** eigener Systembenutzer je Dienst, systemd-Sandboxing (`ProtectSystem=strict`, `NoNewPrivileges`, `PrivateTmp`, `SystemCallFilter`), Landlock und seccomp aus sedat-kern.
 2. **Netz:** nftables; Edge-VM nur 443 von außen; App-VM, Signier-VM und Daten-VM nur aus den vorgesehenen Zonen.
 3. **Geheimnisse:** nur als systemd-Credentials, nie im Repository. Das Repository ist öffentlich; ein Prüfschritt in der CI sucht nach Geheimnissen (`gitleaks` o. Ä.).
-4. **Lieferkette:** `cargo-deny` und `cargo-audit` in jedem Build, gesperrte Abhängigkeiten, SBOM (CycloneDX) je Release, signierte Releases (ppc-signer), reproduzierbare Builds.
+4. **Lieferkette:** `cargo-deny` und `cargo-audit` in jedem Build, gesperrte Abhängigkeiten, SBOM (CycloneDX) je Release, signierte Releases (ppc-signer), reproduzierbare Builds; Einzelheiten und Abläufe seit 1.0.10 in [46](../docs/46-lieferkette-sicherheitsnachweise.md).
 5. **Header:** sedat (ab 0.2.1) setzt CSP, HSTS, Referrer-Policy und Permissions-Policy für `www` und `medien`, dazu `Cache-Control` je Route; ppc-edge setzt dieselben für dynamische Seiten.
 6. **sedat-kern:** Sicherheitskorrekturen in sedat werden in jedem Release abgeglichen (SEC-06).
 
@@ -2135,7 +2141,7 @@ Was keine KI verkürzt, sind Antworten und Freigaben von Partnern. Die Vorlaufpu
 | V-15 | Preisportale | Händlerkonten Geizhals, idealo, Google Merchant Center | Woche 14 |
 | V-16 | Code-Signing | OV-Zertifikat bei DigiCert oder GlobalSign bestellen (Validierung der Firma dauert Tage bis Wochen) (O-41) | Woche 5 |
 | V-17 | Apple, Google | D-U-N-S-Nummer, Apple Developer Program und Google-Play-Konsole als Organisation; Mac mini kaufen (O-57) | **später** (mit der App) |
-| V-18 | sedat (Wolfgang) | Ausbau zum n:m-IP-Frontend-Proxy: **erledigt bis auf S-07** (sedat 0.2.10, geprüft 8.12.2026, [28](../docs/28-eingang-sedat-cluster.md)); S-07 nur bei mehreren aktiven Knoten (O-86) | erledigt |
+| V-18 | sedat (Wolfgang) | Ausbau zum n:m-IP-Frontend-Proxy: **erledigt** (sedat 0.2.10, geprüft 8.12.2026, [28](../docs/28-eingang-sedat-cluster.md)); S-07 derzeit nicht umgesetzt, ein aktiver Knoten plus Failover (O-86) | erledigt |
 | V-19 | Externer Anbieter | kleine VM in der EU für Statusseite und Proben (O-63) | Woche 7 |
 | V-20 | Wolfgang Preier | PC für die lokale Sicherung einrichten, `ppc-spiegel` täglich, zwei verschlüsselte externe Datenträger ([30](../docs/30-lokale-sicherung.md)) | Woche 1 |
 | V-21 | Meta | WhatsApp-Business-Konto und Nummer für die Kontobestätigung (O-69) | Woche 8 |
@@ -2149,7 +2155,7 @@ Die Prüfung von 1.0.4 (RV-011) hält den Zeitplan für zu optimistisch. Das sti
 
 **Deshalb gilt ab 1.0.5:**
 1. Die **Modulwochen** unten bleiben als **Reihenfolge und Mindestaufwand**.
-2. **Planwert = Modulwochen × 2** (Integration, Fehlerfälle, Teststufen T2 und T3 aus [41](../docs/41-architektur-sicherheit-pruefung.md)); dazu die Wartezeiten der Partner. Für alle 22 Wochen ergibt das rund **44 Wochen** bis Stufe 5, bei einem Entwickler.
+2. **Planwert = Modulwochen × 2** (Integration, Fehlerfälle, Teststufen T2 und T3 aus [41](../docs/41-architektur-sicherheit-pruefung.md)); dazu die Wartezeiten der Partner. Für alle 24 Modulwochen (0 bis 21 und H1, H2, seit 1.0.10) ergibt das rund **48 Wochen** bis Stufe 5, bei einem Entwickler.
 3. Eine Stufe beginnt erst nach **betrieblicher Freigabe**: Die zugehörigen Abläufe, Rechtspflichten, Sicherungen und Fehlerfälle sind nachweislich beherrscht (Abnahmekriterien unten, alle Szenarien grün, Wiederherstellung geübt).
 
 | Stufe | Inhalt | Abnahmekriterien (Auszug) |
@@ -2184,6 +2190,12 @@ Die alten Startnummern 0 bis 5 entsprechen diesen Stufen. Die Wochenangaben „n
 | V-39 | qualifizierter eIDAS-Zeitstempel für das Tagessiegel: Vertrauensdiensteanbieter wählen, Vertrag (O-21) | Stufe 0 |
 | V-40 | Produkthaftung neu (PHG 2026 nach RL 2024/2853; Begutachtung bis 12.11.2026, geplant ab 9.12.2026; Stand im RIS prüfen): eigene Software und Abos gelten als Produkt, PPC ist dafür Hersteller; Eigenbau-Geräte (O-85); Versicherung prüfen | Stufe 1 |
 | V-41 | Recht auf Reparatur (BGBl I 60/2026, ab 1.10.2026): Verlängerung der Gewährleistung um ein Jahr bei Verbesserung (Kap. 10), Pflichten als Händler, wenn der Hersteller außerhalb der EU sitzt und kein Einführer da ist (Reparaturpreise veröffentlichen) | Stufe 2 |
+| V-42 | Prüflabor: EMV- und Sicherheitsprüfung je Modellfamilie der Eigenbau-Geräte, Normenliste, Angebot ([44](../docs/44-herstellerpflichten-konformitaet.md)) | vor dem ersten Eigenbau-Verkauf |
+| V-43 | Registrierungen: EDM (Elektrogeräte, Batterien, Verpackung), Sammel- und Verwertungssysteme, LUCID (Deutschland), Bevollmächtigte für weitere Länder ([44](../docs/44-herstellerpflichten-konformitaet.md), [45](../docs/45-ppwr-verpackung.md)) | Stufe 1 |
+| V-44 | CRA: Einstufung je eigenem Produkt und Eigenbau-Gerät (Standard, wichtig Klasse I/II), Zugang zur ENISA-Meldeplattform, zuständiges CSIRT ([46](../docs/46-lieferkette-sicherheitsnachweise.md)) | Stufe 1, volle Pflichten 11.12.2027 |
+| V-45 | Produkthaftpflicht- und Rückrufkostenversicherung als Hersteller (Geräte und Software) | Stufe 1 |
+| V-46 | EUDR: betroffene Artikel (Papier, Holz) bestimmen, Angaben der Lieferanten einholen | 30.6.2027 |
+| V-47 | Data Act: Informationen der Hersteller vernetzter Produkte (Drucker, IoT) für die Produktseite | Stufe 2 |
 
 **Hinweis (8.12.2026):** EBICS bei der Sparkasse (O-14) und Paketdienst (O-15) organisiert Wolfgang Preier 2027. SEPA-Lastschrift und Paketversand kommen deshalb frühestens 2027; bis dahin Überweisung, Stripe und eigene Zustellung.
 
@@ -2192,7 +2204,7 @@ Die alten Startnummern 0 bis 5 entsprechen diesen Stufen. Die Wochenangaben „n
 | Woche | Modul | Inhalt | Abnahme |
 |---|---|---|---|
 | 0 | Abstimmung | aktuelle Planfassung (Nummer nur in der README) gemeinsam prüfen, offene Punkte O-28 ff. klären, Freigabe | Plan freigegeben |
-| 1 | Fundament | Repositories (Workspace, `ShopTest`, `PPCBuErf`), Spiegel auf dem PC (`ppc-spiegel`), Rauchtest-Grundgerüst mit ersten Simulatoren, `ppc-probe` mit inneren Proben, CI-Schritte als Skripte unabhängig von GitHub, Transparenzseite `/offen/` (Grundgerüst, `security.txt`), Regeln für Skalierung (zustandslos, Idempotenz, Warteschlangen, Leiterwahl), Gesamttest-Grundgerüst, **Auslieferung mit Versionsverzeichnissen und Rückfall, Migrationsregel „erweitern, dann aufräumen“, vorwärtsverträgliche Journal-Ereignisse** ([36](../docs/36-release-zyklus-rueckfall.md)), Lizenz, CI (cargo-deny, SBOM, Geheimnissuche), `sedat-kern` aus sedat übernehmen, Let's Encrypt DNS-01 für alle Namen, PostgreSQL mit TLS (PQC) und Bereitschaftsknoten, Rollen, Staging; Test Windows-TLS (O-13) | Handshake X25519MLKEM768 an allen Eingängen und zur Datenbank; JOU-01 |
+| 1 | Fundament | Repositories (Workspace, `ShopTest`, `PPCBuErf`), Spiegel auf dem PC (`ppc-spiegel`), Rauchtest-Grundgerüst mit ersten Simulatoren, `ppc-probe` mit inneren Proben, CI-Schritte als Skripte unabhängig von GitHub, Transparenzseite `/offen/` (Grundgerüst, `security.txt`), Regeln für Skalierung (zustandslos, Idempotenz, Warteschlangen, Leiterwahl), Gesamttest-Grundgerüst, **Auslieferung mit Versionsverzeichnissen und Rückfall, Migrationsregel „erweitern, dann aufräumen“, vorwärtsverträgliche Journal-Ereignisse** ([36](../docs/36-release-zyklus-rueckfall.md)), Lizenz, CI (cargo-deny, Geheimnissuche, **reproduzierbarer Build auf zwei Bauumgebungen, eingebettete SBOM mit `cargo auditable`, CycloneDX, SLSA-Herkunft, signiertes Release-Manifest**, [46](../docs/46-lieferkette-sicherheitsnachweise.md)), `sedat-kern` aus sedat übernehmen, Let's Encrypt DNS-01 für alle Namen, PostgreSQL mit TLS (PQC) und Bereitschaftsknoten, Rollen, Staging; Test Windows-TLS (O-13) | Handshake X25519MLKEM768 an allen Eingängen und zur Datenbank; JOU-01 |
 | 2 | Journal | geschützte Funktion `journal.buchen()`, ppc-ledger, ppc-signer, ppc-verify, Tagessiegel, WORM, öffentliche Siegel, Nummernkreise | JOU-01 bis JOU-05 |
 | 3 | Belege | ppc-docgen mit Typst-Vorlagen (Rechnung, Gutschrift, Lieferschein, Bestätigung, Mahnung, Angebot), PDF/A, ebInterface 6.1, UBL; Mails über M-Con | BEL-01 bis BEL-07 |
 | 4 | Katalog, Import, Preis | Schemas, Pflichtangaben, Artikelgruppen, zwei Feeds, Zuordnung, Kalkulation, Rabatte inkl. Zahlart, Schutzregeln, Kompatibilitätsmerkmale, Lieferzeit-Historie; **Läger, Lagerorte, Distributoren als externe Lagerorte** (SV-16), **Zusatzleistungen je Artikelgruppe** (SV-17), Staffelpreise ab 11 Stück (SV-09) | IMP-01 bis IMP-03, KOM-01; 20 Produkte kalkuliert |
@@ -2207,6 +2219,8 @@ Die alten Startnummern 0 bis 5 entsprechen diesen Stufen. Die Wochenangaben „n
 | 13 | Rückgaben, Support | Widerruf-Ablauf, Rückgabe, Entsorgung, Datenlöschung, Gutschrift mit Auszahlung, RMA, Ticketsystem-Stub, Zeitleiste | RUE-01 bis RUE-10, SUP-01 bis SUP-03, LIE-07 → **Start 2: Privatkunden online** |
 | 14 | Marketing | Newsletter und Alarme mit Double-Opt-in, Preisvergleich-Feeds, Sitemap, strukturierte Daten, ppc-stats; installierbare Web-App für Windows und Mac (O-51) | ALA-01 bis ALA-06, MKT-01 |
 | 15 | Pakete, Marktpreise | Paket-Editor vollständig, automatische Auspreisung, ppc-crawl mit ersten Quellen, Marktpreise in der Admin-App, Kompatibilität in Shop und Paket-Editor | PAK-01 bis PAK-04, MKT-02, MKT-03, KOM-02 |
+| H1 | Herstellerpflichten und Nachweise (neu 1.0.10, **vor Woche 10**) | Herstellerakte (Schema `hersteller`), Modellfreigabe H-01, Bau und Serienprüfung H-02, Pflichtfelder und Pflichtblöcke im Katalog, Rückruf-Assistent, Regelungsradar, **Pflichtenkalender**; `ppc-vuln` (Feeds, SBOM-Bestand, VEX), `ppc-nachweis` (Sicherheitsakte, Update-Nachweise, Meldeformulare), Vorfall-Ablauf ([44](../docs/44-herstellerpflichten-konformitaet.md), [46](../docs/46-lieferkette-sicherheitsnachweise.md)) | HER-01 bis HER-12, LKS-01 bis LKS-14 |
+| H2 | Verpackung (PPWR) (neu 1.0.10, **vor Woche 10**) | Schema `verpackung`, Packplatz mit Kartonvorschlag und Leerraum, Mehrwegkisten mit QR, Rücknahme, Registrierungen, Mengenmeldung, Jahresbericht ([45](../docs/45-ppwr-verpackung.md)) | PPW-01 bis PPW-12 |
 | 16 | Paket, MCP, Gesamtprüfung | erster vollständiger Angriffstag je Angreifer und Wiederanlauf-Übung mit Stoppuhr ([32](../docs/32-selbstangriff-sicherheit.md)); Lasttest mit je zwei Edge- und App-Knoten (SKA-01 bis SKA-06), Paketdienst, ppc-mcp (anonym, Warenkorb vorbereiten, Ticket-Stub), OSS-Meldedaten, Inventur, Lasttest, KI-Gesamtprüfung, eigene Sicherheitsprüfung | LIE-06, MCP-01 bis MCP-03, OSS-01 bis OSS-03, alle A-Szenarien grün |
 | 17 | Zustellung im Browser | Zusteller-ID mit Passkey, Standort alle 5 Minuten bei geöffneter Seite (Wake Lock), Live-Verfolgung mit Alarmen, Routendienst Valhalla mit OSM-Daten Mitteleuropa (Routing-VM), Passwortsafe mit Passkey-PRF, Zeiterfassung mit GPS und Übernahme in Rechnungen | LIE-11 bis LIE-18 → **Start 3: Zustellung und Live-Verfolgung** |
 | 18 | Lokale KI | KI-VM (mit oder ohne GPU), ollama, Modellauswahl mit Prüfsatz, `ppc-ki`, pgvector, tägliche RAG, **KI-Suche** neben der klassischen Suche, Mailvorlagen per KI (SV-13, SV-20) | KI-01 bis KI-05 |
@@ -2217,7 +2231,7 @@ Die alten Startnummern 0 bis 5 entsprechen diesen Stufen. Die Wochenangaben „n
 
 **Start 0** (nach Woche 6): Direktkunden werden in der Admin-App erfasst, Rechnungen und E-Rechnungen kommen aus dem System, das Journal läuft mit Siegeln, der erste BuErf-Monat geht an die Steuerberatung. Kein öffentlicher Shop.
 
-**Start 1** (nach Woche 10) setzt voraus: Testimport bei der Steuerberatung fehlerfrei, Rechtstexte geprüft, Verpackungslizenz geklärt.
+**Start 1** (nach Woche 10) setzt voraus: Testimport bei der Steuerberatung fehlerfrei, Rechtstexte geprüft, Verpackungslizenz geklärt, **Modulwochen H1 und H2 abgeschlossen, Registrierungen gültig (V-43), Eigenbau-Modelle nach H-01 freigegeben (V-42)**.
 
 **Start 2** (nach Woche 13) setzt zusätzlich voraus: Stripe freigeschaltet, Widerrufsbutton und Erstattung getestet.
 
@@ -2316,9 +2330,12 @@ Verzögern sich Vorlaufpunkte, verschieben sich nur die Starttermine.
 | O-82 | ~~Admin-Sicherheit~~ **entschieden 7.12.2026:** vier Stufen; **8.12.2026: Hardware-Schlüssel werden beschafft** | Wolfgang Preier | Woche 3 |
 | O-83 | ~~Sätze~~ **entschieden 8.12.2026:** interner Stundensatz **75 €** (wird sich noch ändern), km-Satz **0,35 €** (Elektrofahrzeuge); Mindestdeckungsbeitrag je Bestellung **5 %** des Nettoumsatzes nach allen Vergünstigungen | Wolfgang Preier | erledigt |
 | O-84 | ~~CSV~~ **entschieden 8.12.2026:** CSV wird nicht geprüft angenommen; der angemeldete Kunde lädt eine CSV-Datei **selbst auf der Webseite in seinen Warenkorb** hoch. Keine CSV per Mail. Was im Warenkorb landet, sieht und prüft der Kunde vor der Bestellung | – | erledigt |
-| O-85 | **Neu 1.0.9: Eigenbau oder fertige Geräte?** Baut PPC PCs, Arbeitsplätze oder Server aus Einzelteilen zusammen und verkauft sie unter eigenem Namen, ist PPC **Hersteller**: CE-Kennzeichnung (Niederspannung, EMV, RoHS), EU-Konformitätserklärung, technische Unterlagen, Registrierung als Hersteller nach EAG-VO, Herstellerpflichten nach GPSR und Haftung nach dem neuen Produkthaftungsrecht (PHG 2026, RL 2024/2853, ab 9.12.2026). **Vorschlag:** Pakete bestehen nur aus fertigen Geräten der Hersteller; Einrichtung und Aufrüstung nur im Rahmen der Herstellerangaben (z. B. Speicher, SSD). Eigenbau erst nach eigener Prüfung (V-40) | Wolfgang Preier | vor Stufe 1 |
-| O-86 | **Neu 1.0.9: sedat mit mehreren aktiven Knoten?** S-07 (Sperren und Zähler zwischen Rechnern) und das Rate-Limit je Route sind in sedat nicht enthalten. **Vorschlag:** zum Start je Standort **ein aktiver sedat-Knoten**, der zweite steht im anderen Raum bereit (Umschaltung über VRRP); dann ist S-07 nicht nötig. Rate-Limits je Konto (Anmeldung, Bestellung, Widerruf) zählt ppc-core in PostgreSQL. S-07 erst, wenn zwei Knoten gleichzeitig Verkehr annehmen sollen | Wolfgang Preier | vor Stufe 2 |
-| O-87 | **Neu 1.0.9: Übergang bis EBICS und Paketschnittstelle (2027, O-14, O-15).** **Vorschlag:** Kontoauszug als camt.053 aus George herunterladen und in der Admin-App hochladen (täglich, Abgleich wie mit EBICS); Lastschriften als pain.008-Datei erzeugen und in George hochladen; Paketetiketten im Geschäftskundenportal des Paketdienstes erstellen, Sendungsnummer in der Admin-App erfassen. Alle Wege laufen durch dieselben Prüfungen wie später die Schnittstellen | Wolfgang Preier | vor Stufe 1 |
+| O-85 | ~~Eigenbau oder fertige Geräte~~ **entschieden 8.12.2026:** PPC ist **Hersteller mit allen Pflichten und Rechten**; alle bekannten und künftigen EU-Regelungen werden eingebaut, auch wo Ausnahmen für kleine Unternehmen gelten (CRA, GPSR, PHG, CE, RED, EAG, Batterien, Ökodesign, REACH, EUDR, DSA, DMA, Data Act u. a.): [44](../docs/44-herstellerpflichten-konformitaet.md); PPWR vollständig mit allen Abläufen: [45](../docs/45-ppwr-verpackung.md); Lieferkette und Sicherheitsnachweise: [46](../docs/46-lieferkette-sicherheitsnachweise.md) | – | erledigt |
+| O-86 | ~~sedat mit mehreren aktiven Knoten~~ **entschieden 8.12.2026:** ein aktiver sedat-Knoten plus Failover (Bereitschaft im anderen Raum, VRRP); bei Bedarf später mehr. **S-07 wird derzeit nicht umgesetzt**, weil es einen globalen Load-Balancer voraussetzen würde. Rate-Limits je Konto zählt ppc-core in PostgreSQL | – | erledigt |
+| O-87 | ~~Übergang bis EBICS und Paketschnittstelle~~ **entschieden 8.12.2026:** für EBICS und Paketdienst je ein **Stub**, eine **virtuelle Bank** (EBICS-Empfänger) und ein **virtueller Paketdienst**, die wie echte reagieren; getestet wird gegen diese ([31](../docs/31-schnittstellentests-risiko.md)). Der Dateiweg über George und das Paketportal bleibt als Übergang bis 2027 vorgesehen (Vorschlag aus 1.0.9) | – | erledigt |
+| O-88 | **Neu 1.0.10: Ablage der Simulatoren.** Vorschlag: eigenes Repository `PPCSim` (Rust), nutzbar von PPCShop und ShopTest; Alternativen ShopTest oder `PPCShop/sim` | Wolfgang Preier | vor Woche 6 |
+| O-89 | **Neu 1.0.10: „DCA“.** Ein EU-Rechtsakt mit dieser Abkürzung ist nicht bekannt; eingebaut sind Data Act, Richtlinie digitale Inhalte und der geplante Digital Fairness Act ([44](../docs/44-herstellerpflichten-konformitaet.md)). Falls etwas anderes gemeint war: nennen | Wolfgang Preier | Stufe 1 |
+| O-90 | **Neu 1.0.10: Pfand für Mehrwegkisten** bei Laufkunden (Vorschlag 10 € je Kiste, Firmenkunden mit Vertrag ohne Pfand) ([45](../docs/45-ppwr-verpackung.md), P-03) | Wolfgang Preier | Stufe 3 |
 
 Entfallen gegenüber 0.4.1: O-10 (Hosting bei Malama, das Rechenzentrum stellt PPC selbst), O-11, O-16, O-17 (Barcode-Erkennung, jetzt eingebundene Bibliothek).
 
@@ -2949,7 +2966,7 @@ Das Mengengerüst (bis 100 Bestellungen pro Tag) braucht anfangs keine Skalierun
 
 | Von → zu | Beziehung | Weg | Wie die Auswahl geschieht |
 |---|---|---|---|
-| Internet → Edge | 1:m | DNS mit mehreren Adressen je Name, kurze TTL; optional eine gemeinsame Adresse über VRRP (keepalived) je Standort; mit S-07 (O-86) tauschen die Knoten Sperren und Zähler aus ([28](../docs/28-eingang-sedat-cluster.md)) | Ein Knoten mit Fehler wird aus dem DNS bzw. der VRRP-Gruppe genommen (Gesundheitsprüfung) |
+| Internet → Edge | 1:m | DNS mit mehreren Adressen je Name, kurze TTL; **entschieden 8.12.2026 (O-86):** ein aktiver sedat-Knoten plus Failover über VRRP (keepalived); S-07 wird derzeit nicht umgesetzt, mehrere aktive Knoten bräuchten einen globalen Load-Balancer ([28](../docs/28-eingang-sedat-cluster.md)) | Ein Knoten mit Fehler wird aus dem DNS bzw. der VRRP-Gruppe genommen (Gesundheitsprüfung) |
 | sedat → seda | 1:1 je Knoten | lokal | jeder Edge-Knoten hat seine eigenen seda-Instanzen |
 | Edge → Dienste | m:k | HTTP/2 über TLS 1.3 (X25519MLKEM768), jede Anfrage HMAC-signiert, mit **Idempotenz-Schlüssel** | **clientseitige Lastverteilung** in `sedat-kern`: Liste der Dienstknoten aus der Konfiguration, Gesundheitsprüfung, Round Robin, Wiederholung bei Fehler auf einem anderen Knoten |
 | Dienste → PostgreSQL | k:n | TLS (PQC), `scram-sha-256` | **Schreiben** immer auf den Schreibknoten (über einen festen Namen, der bei Umschaltung neu zeigt); **Lesen** für Katalog, Suche und Auswertungen auf Leseknoten; was der Kunde gerade geschrieben hat, liest er vom Schreibknoten |
@@ -3055,7 +3072,7 @@ Szenarien: SKA-01 bis SKA-06 in [tests/szenarien.md](../tests/szenarien.md).
 **Entschieden 6.12.2026 (O-60):** sedat wird zentraler Eingang. Wolfgang baut sedat selbst zu einem **sicheren n:m-IP-Frontend-Proxy-Server** aus (O-61, V-18). Die Aufteilung in drei Instanzen bleibt die Empfehlung des Plans; sie ist reine Konfiguration.
 
 **Empfehlung: Variante C**, unter zwei Bedingungen:
-1. sedat bekommt die fehlenden Funktionen. **Erfüllt mit 0.2.10 (8.12.2026)** bis auf S-07 (siehe unten, O-86).
+1. sedat bekommt die fehlenden Funktionen. **Erfüllt mit 0.2.10 (8.12.2026)** bis auf S-07, das **derzeit nicht umgesetzt wird** (Entscheidung 8.12.2026, O-86: ein aktiver Knoten plus Failover; S-07 setzte einen globalen Load-Balancer voraus).
 2. Jeder Dienst lauscht nur intern; ein eigener öffentlicher Listener über `sedat-kern` bleibt als Notweg möglich (Konfiguration, kein Umbau), wird aber nicht betrieben.
 
 `sedat-kern` bleibt als Bibliothek für **interne** TLS-Verbindungen (Edge → ppc-core, ppc-core → ppc-signer) und für ausgehende Verbindungen.
@@ -3075,7 +3092,7 @@ Wolfgang Preier hat die gewünschten Änderungen selbst eingebaut (Meldung 8.12.
 | S-04 | Gesundheitsprüfung | **vorhanden** (0.2.10): aktive Prüfung je Mitglied (`tcp`, `head` oder `get`, Abstand und Zeitlimit einstellbar); kranke Mitglieder werden übersprungen, alle krank → 503; Kennzahl `sedat_upstream_up`, Admin-Befehl `upstreams`. **Abweichung:** keine passive Prüfung (Fehler im Betrieb nehmen ein Mitglied nicht sofort heraus); die Wiederholung (S-05) fängt das für GET und HEAD ab |
 | S-05 | Wiederholung | **vorhanden** (0.2.10): `retry_max`, `retry_backoff_ms`, `retry_methods` (Standard GET und HEAD); nur bevor ein Byte der Antwort gesendet wurde; nächstes Pool-Mitglied |
 | S-06 | Netzfilter je Route | **vorhanden** (0.2.8, 0.2.9): `client_allowlist` und `client_denylist` je Pfad; IPv4-Adressen auf `[::]`-Listenern werden vereinheitlicht (auch für Sperren und Rate-Limit) |
-| S-07 | Austausch zwischen Rechnern | **nicht enthalten**: Sperren werden über eine Datei je Rechner geteilt, nicht über das Netz (siehe O-86) |
+| S-07 | Austausch zwischen Rechnern | **derzeit nicht umgesetzt** (Entscheidung 8.12.2026, O-86): ein aktiver Knoten plus Failover; Sperren über eine Datei je Rechner |
 | S-08 | Kennzahlen je Upstream | **teilweise**: Zustand je Upstream; Antwortzeiten je Upstream fehlen |
 | S-09 | Last- und Fuzzing-Tests | **teilweise**: Integrationstests für 403 und 504; Lasttest mit Ausfall einzelner Upstreams noch offen (Teil des Gesamttests, [26](../docs/26-gesamttest.md)) |
 
@@ -3103,7 +3120,7 @@ Die fünf Hinweise aus der Prüfung von 0.2.8 sind in 0.2.9 alle behoben.
 | S-08 | Kennzahlen | je Upstream: Antwortzeit, Fehler, Zustand; Cluster: Nachbarn erreichbar | 1 Tag |
 | S-09 | Tests | Lasttest mit Ausfall einzelner Upstreams und Knoten; Fuzzing der neuen Konfiguration | 3 Tage |
 
-Stand 8.12.2026: S-01 bis S-06 sind umgesetzt (siehe oben); S-07 bis S-09 hängen an O-86. sedat pflegt PPC selbst (Vorlaufpunkt V-18).
+Stand 8.12.2026: S-01 bis S-06 sind umgesetzt (siehe oben). S-07 wird derzeit nicht umgesetzt (O-86 entschieden: ein aktiver Knoten plus Failover; mehr Knoten erst, wenn nötig, dann mit globalem Load-Balancer); S-08 und S-09 ebenso erst dann. sedat pflegt PPC selbst (Vorlaufpunkt V-18).
 
 **So sieht der Cluster aus:**
 
@@ -3111,7 +3128,7 @@ Stand 8.12.2026: S-01 bis S-06 sind umgesetzt (siehe oben); S-07 bis S-09 hänge
 |---|---|---|
 | Internet → sedat-Knoten | 1:m | DNS mit mehreren Adressen und kurzer TTL; je Standort eine gemeinsame Adresse über VRRP (keepalived). Ein Knoten, dessen `/ready` fehlschlägt, gibt die Adresse ab. |
 | sedat-Knoten → Dienste | m:k | Upstream-Pools (S-03, S-04) |
-| sedat-Knoten untereinander | m:m | Sperren und Zähler (S-07, nur nötig bei mehreren aktiven Knoten, O-86); zum Start ein aktiver Knoten je Standort, Sperrliste je Rechner |
+| sedat-Knoten untereinander | m:m | entfällt derzeit: ein aktiver Knoten plus Failover (O-86 entschieden 8.12.2026), Sperrliste je Rechner; S-07 nicht umgesetzt |
 | Zertifikate | je Knoten | jeder Knoten holt seine Zertifikate selbst über DNS-01; bei bis zu vier Knoten bleibt das weit unter den Grenzen von Let's Encrypt |
 | Konfiguration | gleich auf allen Knoten | wird aus dem Repository verteilt, `--validate` vor dem Neuladen |
 
@@ -3167,7 +3184,7 @@ Szenarien: EIN-01 bis EIN-06 in [tests/szenarien.md](../tests/szenarien.md).
 | **Produkte mit digitalen Elementen** | Liste aller eigenen Software-Produkte (Shop-Dienste, installierbare Web-App, später PPC-App iOS/Android, Admin-App, Software-Abos) mit Version, Zweck, **Support-Zeitraum** (Datum, bis zu dem Sicherheitsupdates garantiert sind) | `oeffentlich/produkte.toml` |
 | **Schwachstellen melden** | Meldeweg, Verschlüsselung der Meldung (öffentlicher Schlüssel), Antwortzeiten, Regeln der koordinierten Offenlegung, Danksagungen | `SECURITY.md`, `/.well-known/security.txt` (RFC 9116) |
 | **Sicherheitshinweise** | jede behobene Schwachstelle mit Datum, betroffenen Versionen, Schwere, Abhilfe; maschinenlesbar als CSAF 2.0 | `oeffentlich/hinweise/` |
-| **SBOM** | je Release und Produkt als CycloneDX (JSON), signiert | CI |
+| **SBOM** | je Release und Produkt als CycloneDX (JSON), signiert; dazu VEX (OpenVEX, CSAF), SLSA-Herkunft und öffentlicher Teil der Sicherheitsakte ([46](../docs/46-lieferkette-sicherheitsnachweise.md)) | CI, `ppc-nachweis` |
 | **Update-Aufzeichnung** | **jedes** Release jedes Produkts: Datum und Uhrzeit, Version, Änderungen, Sicherheitsrelevanz, Prüfsumme, Signatur, Link auf den Git-Stand; dazu jede Änderung der Konfiguration der Produktion, die Kunden betrifft (z. B. neue TLS-Gruppen), ohne Geheimnisse | `CHANGELOG.md` je Komponente, Release-Protokoll von ppc-pubd |
 | **Konformität** | sobald nötig (ab 11.12.2027): EU-Konformitätserklärung je Produkt, Verweis auf die technische Dokumentation | `oeffentlich/konformitaet/` |
 | **Kennzeichnungen und Siegel** | was jede Kennzeichnung im Shop bedeutet (CE, WEEE-Tonne, Batterie, Energieetikett, Ladegerät-Piktogramm, Haltbarkeits-Label), welche Siegel PPC führt (Journal-Tagessiegel, Gütesiegel), wie man sie prüft (ppc-verify) | `oeffentlich/kennzeichnung.md` |
@@ -3303,12 +3320,12 @@ Eine Abkürzung („nur das Geänderte testen“) gibt es beim Rauchtest nicht; 
 |---|---|---|---|---|---|
 | IF-01 | **Stripe** (Apple Pay, Google Pay) | `stripe-sim`: REST wie Stripe, Webhooks mit echter Signatur über Test-Geheimnis; zusätzlich Stripe-Testmodus | Betrag, Währung, Idempotenz-Schlüssel, Metadaten | Webhook gültig, doppelt, falsch signiert, zu alt; Zahlung erfolgreich, abgelehnt, 3-D Secure, Rückbuchung | Apple Pay auf echtem Gerät einmal je Release |
 | IF-02 | **mPAY24** (Karten, eps), **erst mit dem Plugin `pay-mpay24` (später)** | `mpay24-sim`: SOAP wie mPAY24, PayPage als Testseite; zusätzlich mPAY24-Testsystem | XML gegen WSDL, Betrag, Bestellnummer, Prüfsumme | Benachrichtigung bestätigt, abgelehnt, abgebrochen, doppelt; eps-Rückleitung | eps mit Testbank im Testsystem |
-| IF-03 | **Bank / EBICS** (Sparkasse) | `ebics-sim`: EBICS 3.0 mit Testschlüsseln, nimmt pain.001/pain.008 an, liefert camt.053/054, Rücklastschriften (pacs.004-Gründe) | pain-Dateien gegen Schema und Regeln (IBAN, Mandat, Fälligkeit, Summen) | camt-Abgleich: Zahlung zugeordnet, Teilzahlung, Überzahlung, unbekannt, Rücklastschrift | INI-Brief einmalig; echter Kontoauszugsabruf (HAC/BTD) wöchentlich ohne Auftrag |
+| IF-03 | **Bank / EBICS** (Sparkasse) | **virtuelle Bank `ebics-sim`** (Abschnitt „Virtuelle Bank und virtueller Paketdienst“, O-87): EBICS 3.0 mit Testschlüsseln, nimmt pain.001/pain.008 an, liefert camt.053/054, Rücklastschriften (pacs.004-Gründe); bis 2027 auch der Dateiweg über George | pain-Dateien gegen Schema und Regeln (IBAN, Mandat, Fälligkeit, Summen) | camt-Abgleich: Zahlung zugeordnet, Teilzahlung, Überzahlung, unbekannt, Rücklastschrift | INI-Brief einmalig; echter Kontoauszugsabruf (HAC/BTD) wöchentlich ohne Auftrag |
 | IF-04 | **SEPA-Lastschrift** | wie IF-03 | Vorabinformation verschickt, Frist eingehalten | Rücklastschrift → Mahnstufe, Sperre | – |
 | IF-05 | **Peppol über ecosio** | `peppol-sim`: Schnittstelle wie die ecosio-API, prüft UBL gegen EN 16931 und Peppol BIS 3.0 (Schematron) | UBL valide, Empfänger-ID, Prüfsummen | Zustellbestätigung, Ablehnung (Message Level Response), Eingangsrechnung eines Lieferanten | Testteilnehmer bei ecosio (V-14) |
 | IF-06 | **E-Rechnung an den Bund** | über Peppol (IF-05); zusätzlich Prüfung mit dem ebInterface-Schema | ebInterface 6.1 und Factur-X valide | Zustellbestätigung | Testupload im USP einmalig |
 | IF-07 | **FinanzOnline / VIES** (UID Stufe 2) | `uid-sim` mit gültigen, ungültigen, nicht erreichbaren UIDs | Anfrageformat | Ergebnis gespeichert, Nettopreis nur bei gültiger UID | – |
-| IF-08 | **Paketdienst** | `paket-sim`: Etikett (PDF 4×6"), Sendungsnummer, Status | Gewicht, Maße, Adresse | Statusfolge, verloren, Rücksendung | erstes echtes Etikett bei Vertragsbeginn |
+| IF-08 | **Paketdienst** | **virtueller Paketdienst `paket-sim`** (Abschnitt „Virtuelle Bank und virtueller Paketdienst“, O-87): Etikett (PDF 4×6", ZPL), Sendungsnummer, Statusereignisse, Webhooks, Retouren, Fehlerfälle | Gewicht, Maße, Adresse | Statusfolge, verloren, Rücksendung | erstes echtes Etikett bei Vertragsbeginn |
 | IF-09 | **Distributoren-Feeds** | `feed-sim` je Format (CSV, XML, EDIFACT, REST, SFTP) | Abrufzeiten, Anmeldung | neue Artikel, Preisänderung, kaputte Datei, leere Datei, Dublette | – |
 | IF-10 | **Crawler-Quellen** | gespeicherte Testseiten | `robots.txt` beachtet, Abstand eingehalten | Preis erkannt, Seite geändert → Warnung statt falscher Preis | Prüfung neuer Quellen vor Freigabe |
 | IF-11 | **Mail** (M-Con, SMTP) | Mailpit | Absender, DKIM, Text, Links, Anhänge | Zustellfehler (Bounce) → Status im Konto | – |
@@ -3325,6 +3342,51 @@ Eine Abkürzung („nur das Geänderte testen“) gibt es beim Rauchtest nicht; 
 | IF-22 | **Signierdienst** | Staging | Signatur Ed25519 + ML-DSA-65 | ppc-verify bestätigt | – |
 | IF-23 | **MCP** (öffentlich, Admin) | Testclient | Werkzeugliste, Schemas | Antworten mit Quelle und Zeit | – |
 | IF-24 | **Zeit** (NTS) | Testuhr | – | Abweichung > 1 s → Alarm | – |
+| IF-25 | **Schwachstellen-Feeds** (OSV, EUVD, KEV, EPSS, Hersteller-CSAF) | `feed-sim` mit gespeicherten Feeds und eingeschleusten Einträgen | Abrufzeiten, Spiegel | neuer Eintrag trifft eine Komponente → Treffer, Alarm, VEX-Entwurf ([46](../docs/46-lieferkette-sicherheitsnachweise.md)) | – |
+| IF-26 | **Meldewege** (ENISA-Plattform, Datenschutzbehörde, Safety Business Gateway, Verpackungs- und EAG-Meldungen) | Formular-Export als Datei; Prüfung der Pflichtfelder und Fristen | Inhalt vollständig, Frist eingehalten | Bestätigung wird manuell erfasst | Absenden immer manuell (Stufe 3) |
+
+### Virtuelle Bank und virtueller Paketdienst (O-87, neu 1.0.10)
+
+**Vorgabe (8.12.2026, 16:59):** Für EBICS und Paketdienste je einen **Stub**, einen **virtuellen EBICS-Empfänger** und einen **virtuellen Paketdienst**, die so reagieren wie echte Banken und Paketdienste; getestet wird gegen diese. Beide sind eigenständige Rust-Programme (axum, tokio) mit eigenem Zustand in SQLite oder im Speicher, einem Zeitraffer (simulierte Uhr) und einer Steuer-API für Tests. Ablage: eigenes Repository (Vorschlag `PPCSim`, O-88).
+
+**Stub** heißt: die Schnittstelle im Shop (`ppc-bank` bzw. `ppc-paket`) hat eine Implementierung, die ohne Netz feste Antworten gibt (für Einheitentests). **Virtuell** heißt: ein eigener Dienst mit Zustand, Fristen und Fehlern wie in der Wirklichkeit (für Modul-, Rauch- und Gesamttests).
+
+#### Virtuelle Bank `ebics-sim`
+
+| Bereich | Verhalten wie eine echte Bank |
+|---|---|
+| Protokoll | EBICS 3.0 (H005) über HTTPS, XML mit Schema-Prüfung; Auftragsarten über BTF (BTU Hochladen, BTD Herunterladen) mit Dienstnamen SCT, SDD, STM, EOP, REP; dazu HEV, INI, HIA, HPB, HAA, HTD, HKD, SPR |
+| Teilnehmer-Initialisierung | INI und HIA senden Schlüssel; Zustand „eingereicht“ bis zur **Freischaltung über die Steuer-API** (ersetzt den INI-Brief); vorher antwortet die Bank mit `091002 EBICS_INVALID_USER_OR_USER_STATE` |
+| Schlüssel | A006 (RSA-PSS) für die Unterschrift, X002/E002 für Authentifikation und Verschlüsselung; Prüfung der Signatur des Auftrags (EU), falsche Signatur → `091301` bzw. `091302` |
+| Rückgabecodes | technische und fachliche Codes wie im EBICS-Standard: `000000` OK, `011000` Download nachbearbeiten, `090005 EBICS_NO_DOWNLOAD_DATA_AVAILABLE`, `091116` doppelte Auftragsnummer, `091117` ungültiges Dateiformat, `061099` interner Fehler, Zeitüberschreitung |
+| Überweisung pain.001 | Schema-Prüfung (pain.001.001.09), IBAN-Prüfziffer, BIC optional, Summenkontrolle, **doppelte MsgId** wird abgelehnt; Empfängerüberprüfung (VoP) mit Treffer, Teiltreffer, kein Treffer; Ausführung am nächsten **TARGET2-Geschäftstag**, Annahmeschluss 15:00; Echtzeitüberweisung sofort |
+| Lastschrift pain.008 | CORE und B2B, Fälligkeit, Vorlauf (1 Geschäftstag), Mandatsprüfung bei B2B (fehlendes Mandat → Rückgabe MD01), Gläubiger-ID |
+| Statusbericht pain.002 | je Datei und je Zahlung: ACCP, ACSC, RJCT mit Grund (AC01 falsche IBAN, AC04 Konto aufgelöst, AM04 Deckung, MD01, MS03) |
+| Kontoauszüge | camt.053 täglich nach Buchungsschnitt, camt.052 untertags, camt.054 je Buchung; laufende Auszugsnummer, Salden passen zusammen; Download erst nach Quittung (HAC/Quittung) als erledigt markiert, sonst erneut geliefert |
+| R-Transaktionen | Rücklastschrift (pacs.004) mit Gründen AC04, AM04, MD06 (Widerspruch binnen 8 Wochen), MD07, SL01; Rückweisung vor Fälligkeit; Erstattung nach Widerspruch erscheint im camt.054 |
+| Kalender | Wochenenden, TARGET-Feiertage, Bankfeiertage Österreich; simulierte Uhr für Fristtests (8 Wochen in Sekunden) |
+| George-Übergang | dieselbe Bank als Dateiweg: pain-Datei hochladen, camt-Datei herunterladen, wie in O-87 vorgesehen |
+| Steuer-API | Teilnehmer freischalten, eingehende Zahlung eines Kunden erzeugen (mit Verwendungszweck, Teil- oder Überzahlung), Rücklastschrift auslösen, Fehler einschalten (Zeitüberschreitung, 5xx, defekte XML), Uhr vorstellen |
+
+#### Virtueller Paketdienst `paket-sim`
+
+| Bereich | Verhalten wie ein echter Paketdienst |
+|---|---|
+| Schnittstelle | REST/JSON nach dem üblichen Muster der Paketdienste (Anmeldung mit API-Schlüssel und OAuth-Token mit Ablaufzeit, Ratenbegrenzung mit 429) |
+| Sendung anlegen | Adressprüfung (PLZ/Ort-Tabelle Österreich, Straße Pflicht, Hausnummer; Unbekannt → Fehler mit Feldangabe), Gewicht bis **31,5 kg**, Gurtmaß, Maße; Packstation/Paketshop als Ziel; Nachnahme abgelehnt; Rückgabe: Sendungsnummer mit Prüfziffer und **Etikett als PDF (A6/4×6") und ZPL** mit Barcode (Code 128) |
+| Stornieren | bis zur Abholung möglich, danach Fehler |
+| Tagesabschluss | Manifest/Übergabeliste je Tag; Abholung zu einem Zeitfenster |
+| Statusereignisse | angelegt → übernommen → im Verteilzentrum → in Zustellung → zugestellt (mit Name/Abstellort) bzw. Zustellversuch → im Paketshop → abgeholt; Ausnahmen: Adresse falsch, beschädigt, verloren, Annahme verweigert, Rücklauf an Absender; Zeiten nach Fahrplan der simulierten Uhr |
+| Webhooks | signiert (HMAC), Wiederholung bei Fehler mit Rückzug, **doppelte und verspätete Zustellung** und falsche Reihenfolge einstellbar |
+| Abfrage | Sendungsverfolgung je Nummer, Liste geänderter Sendungen |
+| Retouren | Retourenetikett für den Kunden (PDF, QR-Code für Abgabe ohne Drucker), eigener Statusverlauf |
+| Rechnung | Monatsabrechnung als CSV mit Zuschlägen (Übergröße, Adresskorrektur), zum Abgleich mit den eigenen Daten |
+| Portal-Übergang | Erfassung der Sendungsnummer von Hand wie in O-87; der Simulator kann auch nur „Portal“ spielen (Etikett ohne API) |
+| Steuer-API | Ereignisse auslösen, Fehler einschalten, Uhr vorstellen, Zustellfoto liefern |
+
+#### Tests gegen die Simulatoren
+
+Szenarien SIM-01 bis SIM-16 in [tests/szenarien.md](../tests/szenarien.md) laufen im Rauchtest (je ein Durchlauf) und vollständig im Gesamttest. Die Simulatoren selbst haben eigene Tests gegen die Schemas (pain, camt) und gegen aufgezeichnete Beispielnachrichten der Banken (ohne Personendaten, Grundregel 3).
 
 ### Wirkung von Änderungen
 
@@ -4684,6 +4746,397 @@ Neu in 1.0.5 (Prüfung RV-061 bis RV-068). Ideen, die **nicht** zum Start gehör
 
 **Empfohlene Reihenfolge:** X-08 (schützt vor Fehlern in den eigenen Regeln), X-02, X-01, X-04, danach nach Nachfrage.
 
+## 44 Herstellerpflichten und Produktkonformität
+
+> **Neu in 1.0.10 (8.12.2026).** Entscheidung O-85 von Wolfgang Preier (8.12.2026, 16:59): „Ja, ich bin Hersteller mit allen Pflichten und Rechten.“ Dieses Kapitel ordnet **alle** bekannten EU-Regelungen, die PPC als Hersteller, Händler, Einführer, Verpackungserzeuger, Hosting-Anbieter und Betreiber treffen, und legt für jede fest, was der Shop dafür tut. Die vollständige Verpackungsverordnung steht in [45](../docs/45-ppwr-verpackung.md), die Lieferkette der eigenen Software und die Sicherheitsnachweise in [46](../docs/46-lieferkette-sicherheitsnachweise.md). Wo ältere Kapitel (03, 10, 14, 24, 29) weniger verlangen, gilt dieses Kapitel.
+
+### 1 Grundsatz
+
+1. **PPC ist Hersteller** für alles, was unter eigenem Namen oder eigener Marke in Verkehr kommt: Eigenbau-PCs, Arbeitsplätze, Server, Speicher- und Netzwerkgeräte aus Einzelteilen, Pakete mit geänderter Hardware, eigene Software, Software-Abos, die installierbare Web-App und später die Handy-Apps, Verpackungen mit Pinguin-Aufdruck.
+2. **Alle Regelungen werden eingebaut, auch wenn eine Ausnahme für Kleinst- oder Kleinunternehmen gilt.** Das System kennt die Ausnahme (Feld `ausnahme_aktiv`), schaltet sie aber nur im Pflichtenkalender als „derzeit freiwillig“ und erfüllt die Pflicht trotzdem. Fällt die Ausnahme weg (Wachstum, Gesetzesänderung), ändert sich nur der Status, nicht der Ablauf.
+3. **Jede Pflicht hat einen Ablauf, einen Nachweis und eine Frist.** Der Nachweis liegt in der Herstellerakte (Abschnitt 5), ist im Journal versiegelt ([06](../docs/06-journal.md)) und wird so lange aufbewahrt, wie die längste Frist verlangt (Regelfall 10 Jahre nach dem letzten Stück eines Modells).
+4. **Regelungsradar:** Neue Rechtsakte, Durchführungs- und delegierte Rechtsakte und Normen werden vierteljährlich geprüft (Ablauf H-08). Jede Regel in der Tabelle unten hat ein Datum der letzten Prüfung.
+
+### 2 Rollen von PPC je Produktgruppe
+
+| Produktgruppe | Rolle | wichtigste Folgen |
+|---|---|---|
+| Eigenbau-PC, Arbeitsplatz, Server, NAS, Firewall-Gerät aus Einzelteilen | **Hersteller** | CE (Niederspannung, EMV, RoHS, bei Funkmodul RED), CRA als Produkt mit digitalen Elementen, GPSR, PHG, EAG-VO, Batterien, Ökodesign, REACH, Seriennummer, technische Unterlagen |
+| Fertige Geräte anderer Hersteller, unverändert | **Händler** | Prüfen von CE, Anleitung, Kennzeichnung, Herstellerangaben (GPSR Art 12); Pflichtangaben im Shop (GPSR Art 19); Rücknahme EAG und Batterien; Meldung bei Risiko |
+| Fertige Geräte, von PPC so verändert, dass Konformität oder Sicherheit berührt sind (z. B. anderes Netzteil, Funkmodul, eigene Firmware) | **Hersteller** (GPSR Art 13, CRA Art 22) | wie Eigenbau |
+| Aufrüstung im Rahmen der Herstellerangaben (Speicher, SSD laut Handbuch) | Händler mit Dienstleistung | Dokumentation im Gerät (Abschnitt 6), keine neue Konformität |
+| Ware aus Ländern außerhalb der EU direkt bezogen | **Einführer** | Name und Anschrift auf Gerät oder Verpackung, Prüfung der Herstellerunterlagen, EAG/Batterie/Verpackung als Erstinverkehrbringer |
+| Eigene Software, Abos, Web-App, Apps, Admin- und Kunden-Dienste | **Hersteller** | CRA, PHG (Software ist Produkt), Barrierefreiheit (BaFG) für Dienste an Verbraucher, KI-VO als Betreiber |
+| Verpackungen | **Erzeuger** im Sinn der PPWR (Versand-, Service- und Transportverpackungen), **Hersteller** der Verpackung bei eigenem Aufdruck | [45](../docs/45-ppwr-verpackung.md) |
+| Hosting, Colocation, Kundenlager mit Inhalten | **Hosting-Dienst** (DSA), **Datenverarbeitungsdienst** (Data Act) | Melde- und Abhilfeverfahren, Begründungen, Anbieterwechsel |
+| Bewertungen, Fragen und Antworten im Shop | **Hosting-Dienst** (DSA) für fremde Inhalte | Melde- und Abhilfeverfahren, Begründungen ([35](../docs/35-verkauf-firmenfunktionen.md)) |
+| Shop gegenüber Google, idealo, Geizhals, App-Stores | **gewerblicher Nutzer** (P2B-VO, DMA) | Rechte gegenüber Plattformen; keine Torwächter-Pflichten |
+| Arbeitgeber | Arbeitgeber | KI-Kompetenz (KI-VO Art 4), Entgelttransparenz, Beschäftigtendatenschutz (V-30) |
+
+### 3 Register aller Regelungen
+
+Spalten: Rechtsakt, gilt ab (und künftige Stufen), betroffen als, Pflichten, **Umsetzung im Shop** (Modul, Ablauf), Stand. „Ausnahme“ zeigt eine Erleichterung für kleine Unternehmen, die PPC trotzdem erfüllt.
+
+#### 3.1 Produktsicherheit und Konformität
+
+| Rechtsakt | gilt ab | betroffen als | Pflichten | Umsetzung | Stand |
+|---|---|---|---|---|---|
+| Rechtsrahmen CE: VO 765/2008, Beschluss 768/2008, Marktüberwachungs-VO 2019/1020 | gilt | Hersteller, Einführer, Händler | Konformitätsbewertung, CE, Anschrift, Zusammenarbeit mit Behörden; verantwortlicher Wirtschaftsakteur in der EU (Art 4 VO 2019/1020) | Herstellerakte, Ablauf H-01 | geprüft 8.12.2026 |
+| Niederspannungs-RL 2014/35 (AT: NspGV 2015) | gilt | Hersteller | Sicherheit nach EN IEC 62368-1, Modul A, technische Unterlagen, EU-Konformitätserklärung, CE | H-01; Bauregeln je Modellfamilie (Abschnitt 4) | geprüft |
+| EMV-RL 2014/30 (AT: EMVV 2015) | gilt | Hersteller | EN 55032, EN 55035, EN IEC 61000-3-2/-3-3; Modul A | H-01; Erstprüfung je Modellfamilie im Prüflabor (V-42) | geprüft |
+| RoHS-RL 2011/65 mit 2015/863 | gilt | Hersteller | Stoffgrenzen, Erklärungen der Teilelieferanten, EN IEC 63000 | Lieferantenerklärung je Teil (H-05) | geprüft |
+| Funkanlagen-RL 2014/53 (RED) und delegierte VO 2022/30 (Cybersicherheit, EN 18031-1/-2/-3) | gilt (DA seit 1.8.2025) | Hersteller, sobald WLAN-, Bluetooth- oder Mobilfunkmodul verbaut ist | Gesamtgerät ist Funkanlage; Modul-Zertifikat allein genügt nicht; Cybersicherheitsanforderungen | H-01 mit RED-Prüfpfad; Regel: **nur vorzertifizierte Module**, Einbau nach Integrationshandbuch; Antennen unverändert | geprüft; Ablösung des DA durch den CRA beobachten |
+| Produktsicherheits-VO 2023/988 (GPSR) | 13.12.2024 | Hersteller, Händler, Online-Verkauf | Risikoanalyse, technische Unterlagen, Typ-/Serienkennung, Kontaktangaben, Warnhinweise in Deutsch, Unfallmeldung über Safety Business Gateway, Rückruf mit Rückrufanzeige, Online-Pflichtangaben (Art 19) | Pflichtblöcke auf der Produktseite (Abschnitt 7), H-03 Marktbeobachtung, H-04 Rückruf | geprüft |
+| Produkthaftungs-RL 2024/2853 (AT: PHG 2026) | 9.12.2026 (Umsetzungsfrist) | Hersteller von Geräten und Software | Haftung auch für Software, Updates und fehlende Sicherheitsupdates; Offenlegung von Beweismitteln | Herstellerakte als Beweismittel, Update-Nachweise ([46](../docs/46-lieferkette-sicherheitsnachweise.md)); Versicherung (V-45) | V-40 |
+| Cyber Resilience Act VO 2024/2847 | Meldepflichten 11.9.2026, alles 11.12.2027 | Hersteller von Eigenbau-Geräten **und** eigener Software | Sicherheitsanforderungen Anhang I, Schwachstellenbehandlung, SBOM, Support-Zeitraum mindestens 5 Jahre, Meldung an ENISA/CSIRT (24 h, 72 h, 14 Tage bzw. 1 Monat), technische Dokumentation Anhang VII, Konformitätserklärung, CE; Sorgfalt bei eingebauten Komponenten Dritter (Art 13 Abs 5); Updates 10 Jahre abrufbar | [46](../docs/46-lieferkette-sicherheitsnachweise.md), Transparenzseite [29](../docs/29-transparenz-cra.md); Einstufung je Produkt (Standard, wichtig Klasse I/II; Firewall-Geräte sind „wichtig“) (V-44) | geprüft |
+| Maschinen-VO 2023/1230 | 20.1.2027 | – | betrifft PPC nicht (keine Maschinen); bei Rack-Hebetechnik o. Ä. neu prüfen | Regelradar | geprüft, nicht betroffen |
+| Zwangsarbeits-VO 2024/3015 | 14.12.2027 | alle Wirtschaftsakteure | Verbot von Produkten aus Zwangsarbeit; Behörden können Rücknahme anordnen | Lieferantenerklärung (H-05), Rücknahmeablauf H-04 | geprüft |
+
+#### 3.2 Umwelt, Stoffe, Rücknahme, Recycling
+
+| Rechtsakt | gilt ab | betroffen als | Pflichten | Umsetzung | Stand |
+|---|---|---|---|---|---|
+| Verpackungs-VO 2025/40 (PPWR) | 12.8.2026 ff. | Erzeuger, Hersteller, Einführer, Händler, Versandhändler | vollständig in [45](../docs/45-ppwr-verpackung.md) | [45](../docs/45-ppwr-verpackung.md) | geprüft |
+| WEEE-RL 2012/19 (AT: AWG 2002, EAG-VO) | gilt | Hersteller, Einführer, Fernabsatz in andere Länder | Registrierung im EDM, Teilnahme an einem Sammel- und Verwertungssystem, Mengenmeldung, Kennzeichnung (durchgestrichene Tonne, Herstellerkennung), Rücknahme 1:1 und 0:1 im Fernabsatz, Information der Kunden; für Fernabsatz an Verbraucher in anderen Ländern **Bevollmächtigter je Land** | H-06 Registrierungen, Mengenmeldung aus dem Lager, Rücknahme in Kap. 10 | geprüft |
+| Batterie-VO 2023/1542 | Hersteller-Verantwortung seit 18.8.2025; Kennzeichnung (QR, Kapazität) ab 18.8.2026; Entnehmbarkeit Gerätebatterien ab 18.2.2027; Batteriepass ab 18.2.2027 | Hersteller (CMOS-Knopfzellen, Notebook-Akkus, **USV-Batterien**) | Registrierung, Rücknahme, Kennzeichnung, Konformität; **Batteriepass** für Industriebatterien über 2 kWh (größere USV-Anlagen); Sorgfaltspflichten nur für große Unternehmen | H-06; Batterie-Stammdaten je Teil; USV über 2 kWh nur mit Pass des Herstellers | geprüft |
+| REACH VO 1907/2006 Art 33, Abfallrahmen-RL 2008/98 Art 9 (SCIP) | gilt | Hersteller, Einführer, Händler | Auskunft über SVHC über 0,1 % (Verbraucher: binnen 45 Tagen), SCIP-Meldung an ECHA für Erzeugnisse mit SVHC | SVHC-Feld je Teil, Antwortvorlage, SCIP-Nummer je Modell (H-05) | geprüft |
+| POP-VO 2019/1021 | gilt | Hersteller | Grenzwerte persistenter Stoffe | Lieferantenerklärung | geprüft |
+| Ökodesign Computer VO 617/2013 | gilt; Überarbeitung angekündigt | Hersteller Eigenbau-PC | Energieeffizienz (TEC), Informationspflichten auf der Webseite | Datenblatt je Modell, Pflichtblock Produktseite | geprüft, Überarbeitung beobachten |
+| Ökodesign Server und Datenspeicher VO 2019/424 | gilt | Hersteller Eigenbau-Server | Effizienz Netzteil, Leerlauf, Betriebsbedingungen, **Firmware-Updates verfügbar halten**, Zerlegbarkeit, Informationen | Datenblatt, Firmware-Nachweis ([46](../docs/46-lieferkette-sicherheitsnachweise.md)) | geprüft |
+| Ökodesign Standby VO 2023/826 | 9.5.2025 | Hersteller | Leistung im Aus-, Bereitschafts- und vernetzten Bereitschaftszustand | Messwert je Modell (V-42) | geprüft |
+| Externe Netzteile VO 2019/1782 und VO 2025/2052 (USB-C, Logo) | gilt; 2025/2052 ab 14.12.2028 | Hersteller bei mitgelieferten Netzteilen | Effizienz, Kennzeichnung, Gleichteil-Ladegerät | Netzteil nur von Herstellern mit Erklärung; Piktogramm „mit/ohne Ladegerät“ | geprüft |
+| Ladegerät-RL 2022/2380 (Funkanlagen) | Notebooks seit 28.4.2026 | Händler, Hersteller | USB-C, Angebot ohne Netzteil, Piktogramm | Artikelvarianten mit/ohne Netzteil, Pflichtblock | geprüft |
+| Ökodesign und Energielabel Smartphones/Tablets VO 2023/1670, 2023/1669 | 20.6.2025 | Händler (Tablets, Telefone) | Energielabel mit Reparierbarkeitsklasse, EPREL-Daten | Label-Pflichtblock aus EPREL | geprüft |
+| Energielabel-Rahmen VO 2017/1369, Displays 2019/2013 | gilt | Händler | Label und Datenblatt im Online-Angebot | Label-Pflichtblock | geprüft |
+| ESPR VO 2024/1781 (Digitaler Produktpass, Vernichtungsverbot) | gilt; Produktgruppen über delegierte Rechtsakte; Vernichtungsverbot Textilien/Schuhe ab 19.7.2026 (mittlere ab 2030, kleine ausgenommen) | Hersteller, Händler | Produktpass je Produktgruppe, sobald delegiert; Offenlegung vernichteter Ware (große Unternehmen) | Datenmodell Produktpass vorbereitet (Abschnitt 6), Vernichtungsregister freiwillig | Arbeitsplan beobachten |
+| Reparatur-RL 2024/1799 (AT: BGBl I 60/2026) | 1.10.2026; Reparaturpflichten der Hersteller ab 31.7.2027 | Hersteller und Händler | Reparaturinformation, Ersatzteile zu fairen Preisen, keine Behinderung freier Werkstätten, Gewährleistungsverlängerung bei Reparatur | Reparaturseite je Modell, Ersatzteilliste, Kap. 10 | V-41 |
+| Entwaldungs-VO 2023/1115 (EUDR) mit Änderung 2025 | große Unternehmen 30.12.2026, Kleinst- und Kleinunternehmen 30.6.2027 | Händler bzw. nachgelagerter Marktteilnehmer bei Papier und Holzwaren (Druckerpapier, Etiketten, Holzmöbel für Server-Räume); **Verpackung für ein anderes Produkt ist ausgenommen**, Druckerzeugnisse (Kap. 49) sind ausgenommen | nachgelagerte Marktteilnehmer und Händler brauchen **keine eigene Sorgfaltserklärung**; Angaben der Lieferanten (Referenznummern) aufbewahren und Behörden vorlegen | EUDR-Feld je Artikel (KN-Code, betroffen ja/nein, Referenz des Lieferanten), Prüfregel beim Import ([07](../docs/07-import-preis.md)) (V-46) | geprüft 8.12.2026 |
+
+#### 3.3 Verbraucher, digitale Dienste, Daten
+
+| Rechtsakt | gilt ab | betroffen als | Pflichten | Umsetzung | Stand |
+|---|---|---|---|---|---|
+| Digital Services Act VO 2022/2065 | 17.2.2024 | Hosting-Dienst (Hosting, Kundenlager, Bewertungen, Fragen) | Kontaktstelle (Art 11, 12), AGB mit Moderationsregeln (Art 14), **Melde- und Abhilfeverfahren** (Art 16), **Begründung** jeder Sperre (Art 17), Meldung von Straftaten (Art 18); Transparenzbericht und Plattformpflichten (Art 15, 19 ff.) entfallen für Kleinst- und Kleinunternehmen | Meldeformular „Inhalt melden“ an jedem Fremdinhalt, Moderationsablauf in der Admin-App mit Begründungsvorlage, Kontaktstelle im Impressum; **Transparenzbericht trotzdem jährlich** auf `/offen/` | geprüft |
+| Digital Markets Act VO 2022/1925 | gilt | gewerblicher Nutzer (Google, Apple, Microsoft) | keine eigenen Pflichten; Rechte: Datenzugang, eigene Zahlungswege in Apps, Seitenladen | Regelradar; bei den Apps ([25](../docs/25-kunden-app.md)) eigene Zahlung nutzen | geprüft, nicht verpflichtet |
+| Data Act VO 2023/2854 | 12.9.2025; Gestaltung vernetzter Produkte ab 12.9.2026; **keine Wechselentgelte ab 12.1.2027** | Datenverarbeitungsdienst (Hosting, Colocation-Verwaltung), Verkäufer vernetzter Produkte | Wechsel des Anbieters (Art 23 ff.): Vertragsklauseln, Ausstiegsplan, Datenexport, Frist 30 Tage, Entgelte nur bis 12.1.2027; Informationen vor Kauf vernetzter Produkte (Art 3 Abs 2); PCs, Server, Tablets sind als „Inhaltsgeräte“ ausgenommen, Drucker und IoT-Geräte nicht | Wechselablauf und Export im Hosting ([19](../docs/19-abos-hosting.md)); Pflichtblock „Daten dieses Geräts“ bei vernetzten Produkten (Angaben des Herstellers, V-47) | V-31 |
+| Verbraucherrecht: VRRL, Warenkauf-RL 2019/771, Digitale-Inhalte-RL 2019/770 (AT: FAGG, VGG; VerbRÄG 2026) | gilt; Widerrufsbutton seit 19.6.2026 | Verkäufer, Hersteller digitaler Leistungen | Gewährleistung, **Aktualisierungspflicht** für digitale Leistungen und Waren mit digitalen Elementen (§ 7 VGG) | Update-Nachweise ([46](../docs/46-lieferkette-sicherheitsnachweise.md)), Kap. 03, 10 | geprüft |
+| EmpCo-RL 2024/825 (AT: VerbRÄG 2026) | 27.9.2026 | Händler, Hersteller | keine allgemeinen Umweltaussagen ohne Nachweis, Haltbarkeits- und Update-Angaben, harmonisierte Mitteilung (VO 2025/1960) | Prüfregel im Katalog: Umweltaussage nur mit Nachweis; Haltbarkeits-Label | geprüft |
+| Green-Claims-RL | Vorschlag ruht (2025) | – | – | Regelradar | beobachten |
+| Digital Fairness Act | Vorschlag 11.2026, Datum offen | Händler, Abo-Anbieter | erwartet: Verbot von Dark Patterns, einfache Kündigung von Abos, Preisangaben ohne „Tropfpreise“, Personalisierung | **jetzt schon** eingehalten: Kündigung mit einem Klick, alle Preise inklusive aller Kosten von Anfang an, keine Countdown-Tricks, keine vorangekreuzten Felder | beobachten |
+| Barrierefreiheit RL 2019/882 (AT: BaFG) | 28.6.2025 | Anbieter von E-Commerce-Diensten; Hersteller von Computern (Hardware mit Betriebssystem) | WCAG 2.1 AA bzw. EN 301 549, Barrierefreiheitserklärung; **Computer mit Betriebssystem sind Produkte nach BaFG**: Eigenbau-PC braucht barrierefreie Informationen und Konformitätserklärung | Shop nach EN 301 549 ([23](../docs/23-gestaltung.md)); Eigenbau: Barrierefreiheit über das Betriebssystem und eine Anleitung im Kontrastformat (V-28) | V-28 |
+| P2B-VO 2019/1150 | gilt | gewerblicher Nutzer | Rechte gegenüber Preisportalen | Regelradar | geprüft |
+| Geoblocking-VO 2018/302 | gilt | Händler | gleiche Bedingungen in der EU | Kap. 03 | geprüft |
+| eIDAS 2.0 VO 2024/1183 (EUDI-Wallet) | Wallets bis Ende 2026; Annahmepflicht für regulierte Branchen und sehr große Plattformen ab Ende 2027 | freiwillig | – | Anmeldung und Altersnachweis per EUDI-Wallet als Erweiterung vorgesehen ([43](../docs/43-erweiterungskatalog.md)) | beobachten |
+| KI-VO 2024/1689 | Art 4 seit 2.2.2025, Art 50 seit 2.8.2026 | Betreiber (lokale KI) | KI-Kompetenz der Mitarbeiter (Schulungsnachweis), Kennzeichnung von KI-Interaktion und KI-Inhalten | Schulungsregister, Kennzeichnung ([34](../docs/34-ki-lokal.md)) | geprüft |
+| DSGVO, ePrivacy, DSG | gilt | Verantwortlicher | Kap. 39, Vorfall 72 h ([46](../docs/46-lieferkette-sicherheitsnachweise.md) Abschnitt 9) | | geprüft |
+| NIS2-RL 2022/2555 (AT: NISG 2026) | 2026 | RZ- und Hosting-Anbieter; Größenschwelle | V-32; Abläufe aus [46](../docs/46-lieferkette-sicherheitsnachweise.md) erfüllen die Meldepflichten auch, falls PPC betroffen wird | V-32 |
+| Sofortzahlungs-VO 2024/886 | Empfängerüberprüfung seit 9.10.2025 | Zahler | Kap. 08 | | geprüft |
+| MwSt (OSS), ViDA 2025/516 | gilt; ViDA ab 1.7.2030 | Händler | Kap. 12, 15 | | geprüft |
+
+#### 3.4 Arbeitgeber und Unternehmen (kein Shop-Code, aber im Pflichtenkalender)
+
+| Rechtsakt | gilt ab | Pflicht | Umsetzung |
+|---|---|---|---|
+| Entgelttransparenz-RL 2023/970 | 7.6.2026 (Umsetzung) | Gehaltsspanne in Stellenanzeigen, Auskunftsrecht; Berichte erst ab 100 Beschäftigten | Vorlage für Stellenanzeigen |
+| CSRD/CSDDD (Omnibus 2025) | – | nicht betroffen (Größe) | Regelradar |
+| CBAM, Konfliktmineralien VO 2017/821 | – | nicht betroffen (Schwellen) | Regelradar |
+| Arbeitszeit, Beschäftigtendatenschutz | gilt | Kap. 17 V-30 | |
+
+**Zur Abkürzung „DCA“:** Ein Rechtsakt mit dieser Abkürzung ist nicht bekannt. Gemeint ist vermutlich der **Data Act** (oben eingebaut); die Richtlinie über **digitale Inhalte** (2019/770) und der geplante **Digital Fairness Act** sind ebenfalls eingebaut. Falls ein anderer Rechtsakt gemeint war, wird er nachgetragen (O-89).
+
+### 4 Eigenbau-Geräte: Konformitätsweg
+
+Für Eigenbau-PCs und -Server gilt der Weg „Modul A“ (interne Fertigungskontrolle) nach LVD, EMV, RoHS und, mit Funkmodul, RED. Der CRA verlangt für Standardprodukte ebenfalls nur Modul A; für „wichtige Produkte“ Klasse I (z. B. Firewall-Geräte, Router) Modul A nur mit harmonisierten Normen, sonst Baumusterprüfung.
+
+| Schritt | Inhalt | Nachweis |
+|---|---|---|
+| Modellfamilie festlegen | Gehäuse, Netzteil, Mainboard-Familie, Kühlung, Funkmodul; Varianten (CPU, Speicher, SSD) innerhalb fester Grenzen | Modellblatt |
+| Bauregeln | nur CE-gekennzeichnete Teile mit Erklärung; Netzteil mit eigener LVD/EMV-Erklärung; keine Änderung am Netzteil; Kabelführung, Erdung, Schirmung nach Gehäusehersteller | Bauanleitung je Familie |
+| Erstprüfung | EMV-Messung und Sicherheitsprüfung je Modellfamilie in einem Prüflabor (Abstrahlung, Störfestigkeit, Oberschwingungen, Ableitstrom) (V-42) | Prüfbericht |
+| Serienprüfung | je Gerät: Sichtprüfung, Schutzleiterprüfung (Gerät der Schutzklasse I), Funktionstest, Belastungstest 2 h, Firmware-Stand | Prüfprotokoll je Seriennummer |
+| Risikoanalyse | GPSR und LVD: Gefahren (Strom, Hitze, Akku, Kanten, Lärm), Maßnahmen, Warnhinweise | Risikoanalyse je Familie |
+| Cybersicherheit | CRA Anhang I: sichere Grundeinstellung (BIOS-Passwort, Secure Boot an, keine Standardpasswörter, BMC-Zugang nur mit eigenem Passwort je Gerät), Update-Weg für Firmware, Schwachstellenbehandlung, Geräte-SBOM | [46](../docs/46-lieferkette-sicherheitsnachweise.md) |
+| Unterlagen | technische Unterlagen, EU-Konformitätserklärung (eine gemeinsame für alle Rechtsakte), Anleitung und Sicherheitsinformationen in Deutsch, Support-Zeitraum | Herstellerakte |
+| Kennzeichnung | CE, Typ, Seriennummer, Hersteller mit Anschrift und Kontakt (Typenschild), WEEE-Tonne, Batteriehinweis | Etikett aus ppc-docgen |
+
+### 5 Herstellerakte (Datenmodell)
+
+Die Herstellerakte ist ein eigenes Schema `hersteller` in PostgreSQL. Dokumente liegen als PDF/A im Objektspeicher, ihre Hashes im Journal.
+
+| Tabelle | Inhalt |
+|---|---|
+| `modell` | Modellfamilie, Rolle (Hersteller, Händler, Einführer), Rechtsakte (Liste), Konformitätsweg, Status (Entwurf, geprüft, freigegeben, gesperrt, ausgelaufen), Datum erstes und letztes Inverkehrbringen, Support-Ende |
+| `konformitaet` | Erklärung (PDF/A, Version, Datum, Unterschrift mit Admin-Stufe 3), technische Unterlagen (Verweise), Prüfberichte, angewandte Normen mit Ausgabe |
+| `teil` | Teil, Hersteller, Teilenummer, CE-Erklärung, RoHS, REACH-SVHC, Batterie, Funkmodul-Zertifikat, Lieferant, EUDR, Zwangsarbeitserklärung |
+| `geraet` | Seriennummer, Modell, Stückliste mit Seriennummern der Teile, Firmware-Stände (BIOS, BMC, SSD, NIC), Prüfprotokoll, Kunde, Auslieferdatum, Standort (aus dem Anlagenverzeichnis, [37](../docs/37-servicedienste-ideen.md)) |
+| `registrierung` | Art (EAG, Batterien, Verpackung, SCIP, EPREL, ENISA-Meldeplattform), Land, Nummer, gültig ab/bis, Bevollmächtigter |
+| `pflicht` | Rechtsakt, Artikel, Pflicht, Frist, Ausnahme (ja/nein, freiwillig erfüllt), Ablauf, Verantwortlicher, letzte Prüfung |
+| `vorfall` | Beschwerden, Unfälle, Meldungen an Behörden, Rückrufe, Zeitstempel je Frist |
+| `produktpass` | vorbereitet für den Digitalen Produktpass nach ESPR und den Batteriepass: Kennung, Datenträger (QR), öffentliche und eingeschränkte Felder |
+
+### 6 Abläufe
+
+| Nr. | Ablauf | Auslöser | Schritte | Frist |
+|---|---|---|---|---|
+| H-01 | Modell freigeben | neue Modellfamilie oder wesentliche Änderung | Rolle bestimmen, Rechtsakte zuordnen (Assistent in der Admin-App aus der Pflicht-Tabelle), Teile mit Erklärungen, Erstprüfung, Risikoanalyse, Unterlagen, Konformitätserklärung, Support-Zeitraum, Freigabe mit Admin-Stufe 3, Siegel im Journal; erst dann ist das Modell im Shop bestellbar | vor dem ersten Verkauf |
+| H-02 | Gerät bauen und ausliefern | Auftrag | Seriennummer, Stückliste mit Teile-Seriennummern scannen, Serienprüfung, Firmware aktualisieren und Stand speichern, Typenschild drucken, Konformitätserklärung und Anleitung beilegen (Papier oder QR, GPSR erlaubt digital nur zusätzlich) | je Gerät |
+| H-03 | Marktbeobachtung | Beschwerde, Rücksendung mit Fehler, Meldung eines Kunden oder einer Behörde, Safety Gate | Erfassen, Bewerten (Risikograd nach Safety-Gate-Methode), Häufung erkennen (gleiches Teil, gleiche Charge), Maßnahme | laufend; Beschwerdeverzeichnis |
+| H-04 | Unfall, Rücknahme, Rückruf | ernstes Risiko oder Unfall | Meldung über das Safety Business Gateway **unverzüglich**; Kunden je Seriennummer ermitteln, Rückrufanzeige (GPSR Art 36), Mail und Brief an alle Betroffenen, Abhilfe (Reparatur, Austausch, Erstattung), Rückrufseite auf `/offen/` | unverzüglich |
+| H-05 | Lieferanten und Teile prüfen | neues Teil, neuer Lieferant, jährlich | CE, RoHS, REACH, Batterie, Funk, EUDR, Zwangsarbeit, Verpackungs-Erklärung (PPWR), Gültigkeit; Teil ohne Nachweis kann nicht in ein Modell | vor Verwendung |
+| H-06 | Registrierungen | Start, neues Land im Fernabsatz, jährlich | EDM (EAG, Batterien, Verpackung), Sammel- und Verwertungssystem, Bevollmächtigte in anderen Ländern, SCIP, EPREL (falls PPC Lieferant mit Energielabel wird), ENISA-Meldeplattform | vor dem ersten Verkauf ins Land |
+| H-07 | Mengenmeldungen | Quartal/Jahr | Elektrogeräte, Batterien, Verpackungen ([45](../docs/45-ppwr-verpackung.md)) aus Verkauf, Rücknahme, Lager; Export je System | nach Fristen des Systems |
+| H-08 | Regelungsradar | vierteljährlich und bei Hinweis | EUR-Lex und RIS für alle Kennungen in `recht/quellen.tsv` abfragen (neue Fassung, neue delegierte Akte), Liste neuer Normen; Änderungen als Ticket; Pflicht-Tabelle aktualisieren | vierteljährlich |
+| H-09 | Aufbewahrung | laufend | technische Unterlagen und Erklärungen 10 Jahre nach dem letzten Stück (CRA: 10 Jahre oder Support-Zeitraum, das Längere); WORM | 10 Jahre und mehr |
+| H-10 | Support-Ende | 12 und 3 Monate vor Ende | Kunden informieren, Seite aktualisieren; Updates bleiben 10 Jahre abrufbar | CRA Art 13 |
+
+### 7 Auswirkungen auf alle Bereiche
+
+| Bereich | Auswirkung |
+|---|---|
+| Katalog ([07](../docs/07-import-preis.md)) | neue Pflichtfelder je Artikel: Rolle, Hersteller mit Anschrift und Kontakt, verantwortliche Person in der EU, Typ/Serie, Warnhinweise, CE, Energielabel/EPREL, Reparierbarkeit, Ersatzteile, Support-Zeitraum, Data-Act-Information, SVHC, EUDR, Batterie, Netzteil; **Artikel ohne vollständige Pflichtfelder sind nicht veröffentlichbar** |
+| Produktseite ([03](../docs/03-webseiten-seda.md)) | Pflichtblöcke: GPSR Art 19 (Hersteller, Kontakt, Bild, Kennung, Warnhinweise), Energielabel, Reparatur, Support-Zeitraum, Konformitätserklärung zum Herunterladen, Rückruf-Hinweis |
+| Lager und Wareneingang | Seriennummern der Teile, Prüfung der Kennzeichnung beim Eingang, Sperrlager für Rückrufware |
+| Werkstatt | Bauplatz mit Prüfgeräten (Schutzleiter, Isolation), Prüfprotokoll in der Admin-App |
+| Kundenkonto | Geräte mit Seriennummer, Unterlagen, Support-Ende, Sicherheitsmeldungen, Rückrufe |
+| Rücknahme ([10](../docs/10-rueckgaben-guthaben.md)) | EAG- und Batterie-Rücknahme, Verpackungsrücknahme |
+| Journal ([06](../docs/06-journal.md)) | Ereignisse MODELL_FREIGEGEBEN, GERAET_GEBAUT, RUECKRUF_BEGONNEN, MELDUNG_ABGESCHICKT |
+| Transparenzseite ([29](../docs/29-transparenz-cra.md)) | Konformitätserklärungen, Rückrufe, Transparenzbericht DSA |
+| Admin-App | Herstellerakte, Pflichtenkalender (alle Fristen aller Kapitel in einer Liste), Rückruf-Assistent |
+| Tests | Szenarien HER-01 bis HER-12 ([tests](../tests/szenarien.md)) |
+| Zeitplan ([17](../docs/17-umsetzungsplan.md)) | neue Modulwoche H1 vor Stufe 1; Vorlaufpunkte V-42 bis V-47 |
+| Kosten | Prüflabor je Modellfamilie (Richtwert 2.000 bis 6.000 €, Angebot einholen), Mitgliedschaften in Sammel- und Verwertungssystemen, Produkthaftpflichtversicherung |
+
+## 45 Verpackungsverordnung (PPWR) vollständig
+
+> **Neu in 1.0.10 (8.12.2026).** Vorgabe von Wolfgang Preier (8.12.2026, 16:59): „Bau auf jeden Fall die komplette PPWR mit allen notwendigen Prozessen und Workflows ein, auch wenn diese für kleine Firmen ausgesetzt ist.“ Grundlage: Verordnung (EU) 2025/40 (gilt ab 12.8.2026), in Österreich ergänzt durch AWG 2002 und die Verpackungsverordnung 2014 (bis zur Anpassung), in Deutschland durch das VerpackG (bei Fernabsatz nach Deutschland). Ausnahmen für Kleinstunternehmen (etwa bei den Mehrwegzielen und beim Leerraum) werden im System geführt, die Pflichten aber trotzdem erfüllt ([44](../docs/44-herstellerpflichten-konformitaet.md), Grundsatz 2).
+
+### 1 Rollen von PPC nach der PPWR
+
+| Rolle (Art 3) | wann | Folgen |
+|---|---|---|
+| **Erzeuger** (manufacturer) | Verpackungen mit Pinguin-Aufdruck oder nach eigener Vorgabe hergestellt; eigene Mehrwegkisten | Konformitätsbewertung (Art 38, Anhang VII Modul A), technische Unterlagen, EU-Konformitätserklärung (Art 39), Kennzeichnung, Aufbewahrung 10 Jahre (Mehrweg) bzw. 5 Jahre (Einweg) |
+| **Hersteller** im Sinn der erweiterten Herstellerverantwortung (producer) | PPC füllt oder packt Ware ab und stellt die Verpackung in einem Land erstmals bereit (Versandkartons, Füllmaterial, Schutzfolien, Serviceverpackung); Fernabsatz an Endnutzer in anderen Ländern | Registrierung je Land (Art 44), Lizenzierung bei einem System, Mengenmeldung, Bevollmächtigter in jedem anderen Land (Art 45) |
+| **Einführer** | Ware mit Verpackung direkt aus Ländern außerhalb der EU | Prüfung der Konformität der Verpackung, Name und Anschrift, Unterlagen 10 Jahre |
+| **Vertreiber** (distributor) | Ware in Herstellerverpackung aus der EU weiterverkauft | Prüfung von Kennzeichnung und Erklärung (Art 18 ff.), kein Verkauf nicht konformer Verpackung |
+| **Endvertreiber** | Abgabe an Endkunden | Rücknahme- und Informationspflichten; Mehrwegangebot (gilt für Getränke und Speisen, für PPC nur freiwillig) |
+| **Nutzer von Transportverpackung** | Paletten, Kisten, Rollbehälter zwischen Standorten, Lieferanten und Kunden | Mehrwegquoten (Art 29) |
+
+### 2 Zeitplan der Pflichten
+
+| Datum | Pflicht (Artikel) | Umsetzung im Shop |
+|---|---|---|
+| **12.8.2026** | Anwendung; Stoffgrenzen: Summe Blei, Cadmium, Quecksilber, Chrom-VI ≤ 100 mg/kg (Art 5); PFAS nur bei Lebensmittelkontakt; Konformitätsbewertung und Erklärung für neue Verpackungen (Art 38, 39); Pflichten der Wirtschaftsakteure (Art 15 ff.); Registrierung als Hersteller (Art 44, sobald das Register je Land nach Durchführungsakt besteht); Rücknahme und Information | Verpackungs-Stammdaten mit Erklärungen (Abschnitt 3), Ablauf P-01, P-05 |
+| 12.2.2027 | Mitnahme-Regel (Getränke, Speisen) | nicht betroffen, im Register vermerkt |
+| **12.2.2028** | Leerraum so gering wie möglich (Vorbereitung), Mehrwegangebot (Gastro) | Packoptimierung ab Start (P-02) |
+| **12.8.2028** (24 Monate nach Durchführungsakt) | **harmonisierte Kennzeichnung** mit Materialangabe und Piktogramm (Art 12), QR-Code mit digitalen Informationen erlaubt; Mehrwegkennzeichnung | Etikettendruck aus ppc-docgen mit Material-Code, QR auf `/v/<kennung>` |
+| **1.1.2030** | **Recyclingfähigkeit Klasse A bis C** für jede Verpackung (Art 6); **Mindestrezyklatanteil** Kunststoff (Art 7); **Minimierung** mit technischer Dokumentation (Art 10); **Leerraumverhältnis ≤ 50 %** bei Sammel-, Transport- und E-Commerce-Verpackung (Art 24); **Mehrwegquote 40 %** bei Transportverpackung (Art 29), 100 % zwischen eigenen Standorten und innerhalb eines Landes zu verbundenen Partnern | Leerraumprüfung je Sendung als Sperre, Mehrwegkreislauf (P-03), Rezyklat-Nachweis |
+| 2035 | Recycling „in großem Maßstab“ als Bedingung der Recyclingfähigkeit | Klassen aus Lieferantenangaben nachziehen |
+| **2038** | nur noch Klassen A und B | Lieferantenwechsel planen |
+| **2040** | Rezyklat 50/25/65/65 %, Mehrwegquote Transport 70 % (Ziel) | Kennzahlen im Bericht |
+
+Die genauen Daten hängen teils an Durchführungs- und delegierten Rechtsakten (Kennzeichnung, Recyclingfähigkeitsklassen, Register). Der Regelungsradar (H-08 in [44](../docs/44-herstellerpflichten-konformitaet.md)) prüft sie vierteljährlich; das Datum steht in der Pflicht-Tabelle und nicht im Code.
+
+### 3 Stammdaten
+
+Schema `verpackung` in PostgreSQL.
+
+| Tabelle | Felder |
+|---|---|
+| `typ` | Kennung, Bezeichnung, Art (Verkauf, Umverpackung, Transport, E-Commerce/Versand, Service, Füllmaterial, Mehrwegkiste), Einweg/Mehrweg, Hersteller, Lieferant, Außenmaße und Innenmaße (mm), Volumen, Leergewicht (g), Komponenten (Karton, Klebeband, Etikett, Folie, Polster) mit Material nach Code, Gewicht je Komponente, Recyclingfähigkeitsklasse, Rezyklatanteil, Stoffgrenzen-Erklärung, PFAS-frei, Konformitätserklärung (PDF/A), technische Unterlagen, gültig von/bis |
+| `material` | Material-Code nach dem harmonisierten Kennzeichen (Art 12), Gruppe für die Meldung (Papier/Pappe, Kunststoff, Holz, Metall, Glas, Verbund), EPR-Kategorie je Land (Haushalt/gewerblich) |
+| `artikel_verpackung` | Herstellerverpackung je Artikel: Typ, Gewicht, Maße, ob versandfertig („ships in own container“) |
+| `sendung_verpackung` | je Sendung: verwendete Typen und Anzahl, Füllmaterial in g, Leervolumen, berechnetes **Leerraumverhältnis**, Zielland, Kundenart (Verbraucher/Firma), Mehrweg-Kennung |
+| `mehrweg` | Mehrwegkiste oder Palette: QR-Kennung, Typ, Umläufe, Standort, aktueller Kunde, Pfand ja/nein, Zustand, Ausscheiden (Grund) |
+| `eingang_verpackung` | Verpackung aus dem Wareneingang (Lieferanten): Material, Gewicht, Mehrweg ja/nein, Rückgabe an den Lieferanten |
+| `meldung` | Zeitraum, Land, System, Materialgruppe, Kategorie, Menge in kg, Quelle (Summe der Sendungen), Status, Beleg |
+| `registrierung` | Land, Register-Nummer, System, Vertragsnummer, Bevollmächtigter (siehe auch `hersteller.registrierung`) |
+
+### 4 Abläufe
+
+| Nr. | Ablauf | Schritte | Ergebnis |
+|---|---|---|---|
+| **P-01** | Verpackung einführen | Typ anlegen, Maße und Gewicht messen, Komponenten mit Material, Lieferantenerklärung (Stoffe, Recyclingklasse, Rezyklat) hochladen; bei eigenem Aufdruck: technische Unterlagen, **eigene EU-Konformitätserklärung** (Modul A), Freigabe mit Admin-Stufe 3 | Typ „freigegeben“; ohne Freigabe nicht im Packplatz wählbar |
+| **P-02** | Packen mit Leerraumprüfung | Packplatz zeigt für die Sendung den **kleinsten passenden Karton** (Volumen der Ware aus `artikel_verpackung`, 3D-Packung nach einfacher Regel „größte Seite zuerst“); Waage erfasst Gewicht (exaktes Gewicht, O-02); System rechnet Leerraumverhältnis = (Innenvolumen − Warenvolumen) / Innenvolumen; Füllmaterial zählt als Leerraum; über 50 % → Warnung, ab 2030 Sperre mit Begründungspflicht; Herstellerverpackung, die versandfertig ist, wird ohne Umkarton verschickt | `sendung_verpackung`, Kennzahl je Monat |
+| **P-03** | Mehrweg bei eigener Zustellung | eigene Zustellung ([09](../docs/09-lieferung.md)) nutzt **Mehrwegkisten** mit QR; Ausgabe an den Kunden bei der Übergabe scannen, Rückgabe bei der nächsten Zustellung oder Abholung; offene Kisten im Kundenkonto; Erinnerung nach 30 Tagen; Pfand für Laufkunden (Vorschlag 10 €, O-90); Paletten und Rollbehälter mit Lieferanten tauschen | Mehrwegquote je Zeitraum |
+| **P-04** | Rücknahme von Verpackung | Kunde gibt Einwegverpackung bei der Zustellung zurück (Firmenkunden) oder schickt sie mit einer Rücksendung; Erfassen nach Material und Gewicht; Weitergabe an den Entsorger mit Beleg | Rücknahme-Menge im Bericht |
+| **P-05** | Registrierung und Lizenz | Österreich: Registrierung im EDM, Lizenzvertrag mit einem Sammel- und Verwertungssystem für Haushalts- und gewerbliche Verpackung; **Deutschland bei Fernabsatz an Verbraucher**: Registrierung im Verpackungsregister LUCID und Systembeteiligung **vor** dem ersten Versand; jedes weitere Land über einen **Bevollmächtigten** (Art 45). Der Shop **sperrt den Versand an Verbraucher in ein Land ohne gültige Registrierung** | `registrierung` gültig |
+| **P-06** | Mengenmeldung (PPWR Reporting) | monatlich automatisch Summen je Land, Materialgruppe, Kategorie (Haushalt/gewerblich) aus `sendung_verpackung` und Mehrweg; Abzug zurückgenommener Mengen, wo das System es erlaubt; Export als CSV und, sobald vorgegeben, im Format des Systems bzw. Registers (LUCID-Datenmeldung, EDM); Freigabe mit Admin-Stufe 2; Beleg im Journal | Meldung je Frist (Quartal/Jahr) |
+| **P-07** | Lieferantenverpackung | im Wareneingang Verpackung erfassen (Gewicht, Material, Mehrweg), Mehrweg zurückgeben, Einweg sammeln; Lieferanten mit zu viel Verpackung in der Lieferantenbewertung | Transportverpackungs-Quote |
+| **P-08** | Jahresprüfung | Ziele gegen Ist: Recyclingklassen, Rezyklat, Leerraum, Mehrwegquote, Minimierung (technische Dokumentation „so klein und leicht wie möglich“ je eigener Verpackung), Erklärungen gültig; Bericht PDF/A mit Siegel, öffentlich auf `/offen/verpackung/` | Jahresbericht |
+| **P-09** | Information der Kunden | Produktseite und Lieferschein: Material und Entsorgung jeder Verpackung, Rückgabemöglichkeit, Mehrweg; ab Art 12 harmonisierte Kennzeichnung; digitale Information per QR | Pflichtblock |
+| **P-10** | Änderung der Regeln | Regelungsradar meldet neuen Durchführungsakt (z. B. Recyclingklassen, Registerformat) → Pflicht-Tabelle, Prüfregeln und Exportformat anpassen | Ticket |
+
+### 5 Berechnungen
+
+| Kennzahl | Formel | Quelle |
+|---|---|---|
+| Leerraumverhältnis je Sendung | (Innenvolumen Umverpackung − Σ Volumen der Ware in ihrer Verkaufsverpackung) / Innenvolumen | Art 24, Packplatz |
+| Verpackungsmenge je Land und Material | Σ Gewicht der Komponenten je Sendung, getrennt Haushalt/gewerblich nach Kundenart | P-06 |
+| Mehrwegquote Transport | Mehrweg-Transporteinheiten / alle Transporteinheiten (Stück) je Jahr | Art 29 |
+| Rezyklatanteil | Σ (Gewicht × Rezyklatanteil) / Σ Gewicht je Kunststoffart | Lieferantenerklärung |
+| Mehrweg-Umläufe | Rückgaben je Kiste; Verlustquote | `mehrweg` |
+
+### 6 Auswirkungen auf alle Bereiche
+
+| Bereich | Auswirkung |
+|---|---|
+| Katalog und Import ([07](../docs/07-import-preis.md)) | Feld Herstellerverpackung (Maße, Gewicht, Material, versandfertig) je Artikel; fehlt es, schätzt der Packplatz und markiert den Artikel zur Nachmessung |
+| Kasse | Versand in ein Land ohne Registrierung gesperrt; Hinweis „Verpackung zurückgeben“ als Option für Firmenkunden |
+| Lager und Packplatz ([09](../docs/09-lieferung.md)) | Kartonvorschlag, Waage, Leerraum, Mehrwegkisten mit QR, Rücknahme |
+| Zustellung im Browser | Mehrwegkiste scannen bei Übergabe und Rückgabe |
+| Lieferanten | Erklärungen anfordern (P-01, P-07), Bewertung |
+| Buchhaltung ([12](../docs/12-buchfuehrung-bmd.md)) | Lizenzentgelte als Aufwand je System, Pfand als Verbindlichkeit |
+| Admin-App | Verpackungs-Stammdaten, Meldungen, Pflichtenkalender, Jahresbericht |
+| Transparenzseite ([29](../docs/29-transparenz-cra.md)) | Jahresbericht Verpackung, Material und Entsorgung |
+| Tests | Szenarien PPW-01 bis PPW-12 |
+| Zeitplan ([17](../docs/17-umsetzungsplan.md)) | Modulwoche H2 vor Stufe 1; Vorlaufpunkt V-43 |
+| Kosten | Lizenzentgelte (abhängig von Menge, bei 100 Paketen am Tag gering), Mehrwegkisten (Anschaffung), LUCID kostenlos, Bevollmächtigte je weiterem Land |
+
+## 46 Lieferkette, Sicherheitsnachweise und Meldewege
+
+> **Neu in 1.0.10 (8.12.2026).** Auftrag von Wolfgang Preier (8.12.2026, 16:59): Embedded SBOM Generation, CycloneDX Export, OpenVEX Support, Dependency Tracking, Vulnerability Feed, Signed Releases, Reproducible Builds, SLSA Integration sowie automatische Sicherheitsdokumentation, SBOM-Erzeugung, Update-Nachweise, Schwachstellenmanagement, Security Incident Workflow und PPWR Reporting in den Plan einbauen, mit Ort und Auswirkungen. Dieses Kapitel ist der Nachweisweg für den CRA ([44](../docs/44-herstellerpflichten-konformitaet.md)) und ersetzt die verstreuten Stichworte in 14 (Abschnitt Lieferkette), 16, 29 und 30, die weiter gelten, soweit sie hier nicht genauer stehen. Ohne PKI: Signaturen mit eigenen Schlüsseln von ppc-signer (Ed25519 und ML-DSA-65), deren öffentliche Teile auf `/offen/` und im Repository stehen.
+
+### 1 Wo welches Element hingehört
+
+| Element | Ort | Kurz |
+|---|---|---|
+| Embedded SBOM Generation | Build (CI-Skript `bauen.sh`) | `cargo auditable` schreibt die Abhängigkeitsliste in jede Binärdatei (Abschnitt `.dep-v0`); jedes ausgelieferte Programm trägt seine SBOM in sich |
+| SBOM-Erzeugung, CycloneDX Export | Build und ppc-nachweis | CycloneDX 1.6 JSON je Programm (`cargo cyclonedx`), je Systemabbild (Debian-Pakete) und je Eigenbau-Gerät (Hardware-Stückliste und Firmware als HBOM); Zusammenführung zu einer SBOM je Release und je Produkt |
+| Reproducible Builds | Build | feste Toolchain (`rust-toolchain.toml`), `Cargo.lock`, `--locked`, `SOURCE_DATE_EPOCH` aus dem Commit, `--remap-path-prefix`, Abhängigkeiten aus `cargo vendor`; **zwei unabhängige Bauumgebungen** (Build-VM im RZ und Spiegel-PC, [30](../docs/30-lokale-sicherung.md)) müssen dieselben Hashes liefern, sonst kein Release; Abweichung mit `diffoscope` untersuchen |
+| SLSA Integration | Build und ppc-signer | Ziel **SLSA Build Level 3**: Build in einer frischen, isolierten VM ohne Zugang zu Signaturschlüsseln; ppc-signer erzeugt die Herkunftsangabe (in-toto Attestation, SLSA Provenance v1) aus Commit, Toolchain, Eingaben und Ausgabehashes; Quelle: geschützter Hauptzweig, signierte Commits; Zwei-Personen-Prüfung ist mit einem Entwickler nicht möglich und wird durch die lokale Prüfung vor dem Rollout ersetzt ([32](../docs/32-selbstangriff-sicherheit.md)) |
+| Signed Releases | ppc-signer | Release-Manifest (Liste aller Dateien mit SHA-256 und SHA3-512) mit Ed25519 **und** ML-DSA-65 signiert; Signatur, SBOM, VEX und Herkunft liegen neben dem Release; das Manifest-Hash geht ins **Journal** und damit ins Tagessiegel ([06](../docs/06-journal.md)) – das Journal ist das Transparenzprotokoll, ein fremder Dienst (Sigstore/Rekor) ist nicht nötig |
+| Dependency Tracking | neuer Dienst `ppc-vuln` | Bestand aller SBOMs aller ausgelieferten Versionen (eigene Software, Systemabbilder, Eigenbau-Geräte, Geräte im Anlagenverzeichnis); Abgleich mit den Schwachstellen-Feeds; Ergebnis je Produkt und Version. Eigenbau in Rust statt Dependency-Track (Java), weil der Bestand klein ist und alles in PostgreSQL bleibt; Dependency-Track bleibt Ausweichlösung |
+| Vulnerability Feed | `ppc-vuln` | OSV.dev (enthält RustSec, GitHub Advisory, Debian, Go, npm), EU-Schwachstellendatenbank EUVD (ENISA), CVE/NVD, CISA KEV (aktiv ausgenutzt), EPSS (Wahrscheinlichkeit); dazu CSAF-Feeds der Gerätehersteller für verkaufte Hardware; Abruf stündlich, Spiegel offline |
+| OpenVEX Support | `ppc-vuln` und `/offen/` | je Schwachstelle und Produktversion eine Aussage: `not_affected` (mit Begründungscode, z. B. `vulnerable_code_not_in_execute_path`), `affected`, `fixed`, `under_investigation`; Ausgabe als **OpenVEX** und als **CSAF 2.0 VEX**; signiert |
+| Automatische Sicherheitsdokumentation | `ppc-nachweis` | Sicherheitsakte je Release (Abschnitt 4) |
+| Update-Nachweise | `ppc-nachweis` und Kundenkonto | Abschnitt 5 |
+| Schwachstellenmanagement | Ablauf SW-01 bis SW-08 | Abschnitt 7 |
+| Security Incident Workflow | Ablauf VF-01 bis VF-09 und Admin-App | Abschnitt 8 |
+| PPWR Reporting | [45](../docs/45-ppwr-verpackung.md) P-06 | hier im gemeinsamen Pflichtenkalender (Abschnitt 9) |
+
+### 2 Ablauf eines Builds bis zur Auslieferung
+
+1. Commit auf dem Hauptzweig (signiert).
+2. Build-VM startet frisch aus einem signierten Abbild; Abhängigkeiten aus dem Vendor-Verzeichnis, **kein Internet** im Build.
+3. Prüfungen: `cargo deny` (Lizenzen, Quellen, bekannte Schwachstellen), `cargo audit`, `cargo vet` für neue Abhängigkeiten, Geheimnissuche, Tests ([15](../docs/15-tests.md)), Fuzzing-Kurzlauf.
+4. Build mit `cargo auditable build --locked --release`; CycloneDX je Programm.
+5. Zweiter Build auf dem Spiegel-PC; Hashes vergleichen.
+6. `ppc-vuln` prüft die neue SBOM gegen alle Feeds; **offene kritische oder ausgenutzte Schwachstelle ohne VEX-Aussage sperrt das Release** (außer Klasse K1, wenn genau diese behoben wird, [36](../docs/36-release-zyklus-rueckfall.md)).
+7. ppc-signer signiert Manifest und Herkunftsangabe (Admin-Stufe 2 für Monats-Release, Stufe 3 für Hauptversion).
+8. `ppc-nachweis` erzeugt die Sicherheitsakte; Journal-Ereignis RELEASE_SIGNIERT mit Manifest-Hash.
+9. Veröffentlichung auf `/offen/` ([29](../docs/29-transparenz-cra.md)): Manifest, Signaturen, SBOM, VEX, Herkunft, Sicherheitsakte (öffentlicher Teil), Update-Aufzeichnung.
+10. Rollout prüft die Signatur, Rückfall wie bisher ([36](../docs/36-release-zyklus-rueckfall.md)).
+
+### 3 Was eine SBOM enthält
+
+| Ebene | Inhalt | Werkzeug |
+|---|---|---|
+| Programm | Crates mit Version, Hash, Lizenz, Herkunft (crates.io, Git), Build-Ziel | `cargo auditable`, `cargo cyclonedx` |
+| Systemabbild | Debian-Pakete, Kernel, PostgreSQL, sedat, seda | `syft` im Build-Abbild (nur Werkzeug, nicht im Shop) |
+| Web-Teile | JavaScript-Bibliotheken der Seiten (falls vorhanden) | Liste aus dem Sitegen |
+| Eigenbau-Gerät | Teile mit Hersteller und Teilenummer, Firmware (BIOS/UEFI, BMC, SSD, Netzwerkkarte) mit Version; Betriebssystem bei Auslieferung | Herstellerakte `geraet` ([44](../docs/44-herstellerpflichten-konformitaet.md)) → CycloneDX HBOM |
+| Fremdgerät im Anlagenverzeichnis | Modell und bekannte Firmware des Kunden | [37](../docs/37-servicedienste-ideen.md); nur Bericht |
+
+Die SBOM wird für jede Version aufbewahrt, solange die Version unterstützt wird, mindestens 10 Jahre (CRA).
+
+### 4 Sicherheitsakte je Release (automatische Sicherheitsdokumentation)
+
+`ppc-nachweis` erzeugt bei jedem Release eine Akte als PDF/A und JSON, signiert und im WORM-Speicher:
+
+| Teil | Inhalt | CRA |
+|---|---|---|
+| Produktbeschreibung | Zweck, Version, Support-Ende, Einstufung | Anhang VII Nr 1 |
+| Risikobewertung | Bedrohungsmodell (aus [32](../docs/32-selbstangriff-sicherheit.md)), Änderungen seit der Vorversion | Art 13 Abs 2, Anhang VII Nr 3 |
+| Erfüllung Anhang I | Liste der Anforderungen mit Nachweis (Test-ID, Konfiguration, Kapitel) | Anhang VII Nr 2 |
+| SBOM | CycloneDX, Hash | Anhang I Teil II Nr 1 |
+| Schwachstellenlage | VEX-Stand zum Zeitpunkt des Releases | Anhang I Teil II |
+| Prüfergebnisse | Rauchtest, Gesamttest, Fuzzing, Selbstangriff, Abhängigkeitsprüfungen, reproduzierbarer Build (beide Hashes) | Anhang VII Nr 6 |
+| Herkunft | SLSA-Provenance, Signaturen | – |
+| Konformitätserklärung | ab 11.12.2027 je Produkt | Anhang V |
+
+### 5 Update-Nachweise
+
+| Gegenstand | Was nachgewiesen wird | Wo sichtbar |
+|---|---|---|
+| Eigene Dienste (Shop) | jedes Rollout mit Zeit, Version, Manifest-Hash, Ergebnis, Rückfall | Update-Aufzeichnung auf `/offen/` |
+| Installierbare Web-App, später Apps | angebotene Version, Zeitpunkt, Kanal; installierte Version, soweit die App sie meldet (ohne Personendaten, nur Kontoverbindung bei angemeldeten Kunden) | Kundenkonto |
+| Software-Abos, gehostete Systeme von Kunden | jedes Sicherheitsupdate mit Zeitpunkt, Version, durch wen, Ergebnis | Kundenkonto, Quartalsbericht |
+| Eigenbau-Geräte | Firmware- und Betriebssystem-Stand bei Auslieferung und bei jedem Service; Hinweis an den Kunden bei neuer Sicherheitsfirmware | Kundenkonto „Meine Geräte“, Anlagenverzeichnis |
+| Gewährleistung (§ 7 VGG) und Produkthaftung (PHG 2026) | Nachweis, dass Aktualisierungen bereitgestellt und der Kunde informiert wurde | Journal-Ereignis UPDATE_BEREITGESTELLT und KUNDE_INFORMIERT |
+
+Sicherheitsupdates werden, wo technisch möglich, getrennt von Funktionsupdates angeboten und sind kostenlos (CRA Anhang I Teil II Nr 8). Jedes Update bleibt mindestens 10 Jahre oder bis zum Support-Ende abrufbar.
+
+### 6 `ppc-vuln` und `ppc-nachweis` (neue Dienste)
+
+| Dienst | Aufgabe | Daten | Schnittstellen |
+|---|---|---|---|
+| `ppc-vuln` | Feeds spiegeln, SBOMs einlesen, Treffer berechnen (Paket, Version, Bereich), Bewertung (CVSS 4.0, EPSS, KEV), VEX verwalten, Alarme | Schema `schwachstelle` (feed, eintrag, sbom, komponente, treffer, vex_aussage, frist) | Admin-API, Admin-MCP (lesen, VEX-Entwurf), Alarm an [33](../docs/33-ueberwachung-statusseite.md) |
+| `ppc-nachweis` | Sicherheitsakte, Update-Nachweise, Meldeformulare, Pflichtenkalender, Jahresberichte | Schema `nachweis` | ppc-docgen (PDF/A), ppc-signer, Journal |
+
+Beide sind Rust-Module im Workspace PPCShop, intern, ohne Eingang von außen.
+
+### 7 Schwachstellenmanagement
+
+| Nr. | Schritt | Inhalt | Frist |
+|---|---|---|---|
+| SW-01 | Eingang | Treffer aus `ppc-vuln`, Meldung über `security.txt`/`SECURITY.md` (verschlüsselt), Hinweis eines Herstellers, eigener Fund | Eingangsbestätigung an Melder binnen 2 Werktagen |
+| SW-02 | Bewertung | betroffen? Code-Pfad erreichbar? Konfiguration? Schwere nach CVSS 4.0, Ausnutzung nach KEV/EPSS | kritisch und ausgenutzt: sofort; sonst 2 Werktage |
+| SW-03 | VEX-Aussage | `under_investigation` sofort veröffentlichen, nach Bewertung `not_affected` mit Begründung oder `affected` | mit SW-02 |
+| SW-04 | Meldung CRA | **aktiv ausgenutzte Schwachstelle** in einem eigenen Produkt: Frühwarnung **24 h**, Meldung **72 h**, Abschlussbericht **14 Tage** nach Verfügbarkeit der Korrektur, über die zentrale Meldeplattform der ENISA an das zuständige CSIRT (Österreich) | Uhr läuft ab Kenntnis |
+| SW-05 | Behebung | Klasse nach [36](../docs/36-release-zyklus-rueckfall.md): kritisch K1 (sofort, Ziel 72 h), hoch K2 (Ziel 14 Tage), mittel nächster Monats-Release, niedrig nach Plan; Abhilfe (Konfiguration, sedat-Sperre) bis zur Korrektur | Ziele je Klasse |
+| SW-06 | Information | Kunden mit betroffenen Versionen oder Geräten (aus Update-Nachweisen und Herstellerakte) per Mail und Konto; Sicherheitshinweis CSAF auf `/offen/` | mit dem Release |
+| SW-07 | Koordinierte Offenlegung | Veröffentlichung nach Korrektur, Dank an Melder, höchstens 90 Tage Sperrfrist | – |
+| SW-08 | Nachschau | Ursache, Regel in `cargo deny`/Test ergänzt, Bedrohungsmodell aktualisiert | 14 Tage |
+
+Für verkaufte **fremde** Geräte ist PPC Händler: PPC informiert betroffene Kunden aus dem Anlagenverzeichnis über Hinweise der Hersteller und bietet das Update als Dienstleistung an ([37](../docs/37-servicedienste-ideen.md), „nur Bericht, Updates gesondert angeboten“). Für **Eigenbau-Geräte** ist PPC Hersteller und muss Firmware-Hinweise der Teilehersteller bewerten (Art 13 Abs 5, 6 CRA).
+
+### 8 Sicherheitsvorfall (Security Incident Workflow)
+
+Ein Vorfall ist jedes Ereignis, das Vertraulichkeit, Integrität oder Verfügbarkeit von Daten, Diensten oder Produkten beeinträchtigt oder beeinträchtigen könnte.
+
+| Nr. | Schritt | Inhalt |
+|---|---|---|
+| VF-01 | Erkennen | Alarm aus [33](../docs/33-ueberwachung-statusseite.md), ppc-verify (Kettenbruch), sedat-Sperren, Meldung von außen, Mitarbeiter |
+| VF-02 | Vorfall eröffnen | Admin-App „Vorfall“: Zeitpunkt der Kenntnis wird gesetzt; **alle Melde-Uhren starten** (siehe Tabelle unten); Journal-Ereignis VORFALL_ERÖFFNET |
+| VF-03 | Einstufen | Art (Angriff, Datenabfluss, Ausfall, Manipulation, Lieferkette), betroffene Systeme, Daten, Kunden; Schwere 1 bis 4 |
+| VF-04 | Eindämmen | Notbetrieb nach [32](../docs/32-selbstangriff-sicherheit.md), Schreibstopp nach [40](../docs/40-ausfallmodell-integritaet.md), Schlüssel sperren, Zugänge entziehen |
+| VF-05 | Beweise sichern | Protokolle, Journal-Auszug, Speicherabbilder in WORM, Hashes ins Journal |
+| VF-06 | Melden | Formulare aus `ppc-nachweis` vorausgefüllt; Absenden durch Wolfgang Preier (Stufe 3); Zeitpunkt und Inhalt im Journal |
+| VF-07 | Informieren | betroffene Kunden (DSGVO Art 34 bei hohem Risiko), Statusseite, Partner (Stripe, Bank) |
+| VF-08 | Wiederherstellen | Wiederanlauf nach [32](../docs/32-selbstangriff-sicherheit.md), Prüfung mit ppc-verify |
+| VF-09 | Abschluss | Abschlussbericht, Maßnahmen, Übung angepasst; Vorfallregister |
+
+| Meldepflicht | an | Fristen | gilt wenn |
+|---|---|---|---|
+| DSGVO Art 33 | Datenschutzbehörde | 72 h | Verletzung des Schutzes personenbezogener Daten |
+| CRA Art 14 Abs 3 | ENISA-Plattform / CSIRT | 24 h Frühwarnung, 72 h Meldung, 1 Monat Abschlussbericht | schwerwiegender Vorfall, der die Sicherheit eines eigenen Produkts beeinträchtigt |
+| CRA Art 14 Abs 1 | ENISA-Plattform / CSIRT | 24 h, 72 h, 14 Tage | aktiv ausgenutzte Schwachstelle |
+| NISG 2026 | CSIRT/Behörde | 24 h, 72 h, 1 Monat | nur falls PPC in den Anwendungsbereich fällt (V-32) |
+| GPSR | Safety Business Gateway | unverzüglich | Unfall durch ein Produkt |
+| Stripe | Stripe | laut Vertrag | Verdacht auf Kartendatenabfluss |
+
+### 9 Pflichtenkalender (gemeinsam für alle Kapitel)
+
+Die Admin-App zeigt **eine** Liste aller Fristen: Meldungen nach Abschnitt 8, Mengenmeldungen Verpackung ([45](../docs/45-ppwr-verpackung.md), P-06), Elektrogeräte und Batterien ([44](../docs/44-herstellerpflichten-konformitaet.md), H-07), OSS-Erklärung ([12](../docs/12-buchfuehrung-bmd.md)), Jahresberichte (DSA-Transparenzbericht, Verpackung), Regelungsradar, Support-Enden, Zertifikats- und Schlüsselwechsel, Prüfungen der Konformität. Jede Frist hat Verantwortlichen, Vorlauf (Erinnerung 14 und 3 Tage vorher) und Nachweis. Eine überfällige Pflicht färbt die interne Statusanzeige Orange.
+
+### 10 Auswirkungen auf alle Bereiche
+
+| Bereich | Auswirkung |
+|---|---|
+| Repositories | PPCShop: Crates `ppc-vuln`, `ppc-nachweis`; Skripte `bauen.sh`, `pruefen-reproduzierbar.sh`; Verzeichnis `oeffentlich/vex/`, `oeffentlich/sbom/` |
+| CI ([16](../docs/16-betrieb.md)) | Build ohne Internet, zwei Bauumgebungen, Sperre bei offener kritischer Schwachstelle; GitHub-Actions nur als Zusatz, das Release entsteht auf der eigenen Build-VM |
+| Release-Zyklus ([36](../docs/36-release-zyklus-rueckfall.md)) | Monats-Release braucht Sicherheitsakte; K1-Fehler darf mit offener Akte („wird nachgereicht binnen 24 h“) hinaus |
+| Journal ([06](../docs/06-journal.md)) | neue Ereignisse RELEASE_SIGNIERT, VEX_GEÄNDERT, UPDATE_BEREITGESTELLT, VORFALL_ERÖFFNET, MELDUNG_ABGESCHICKT |
+| Transparenzseite ([29](../docs/29-transparenz-cra.md)) | SBOM, VEX (OpenVEX, CSAF), Herkunft, Sicherheitsakte öffentlicher Teil, Rückrufe, Pflichtberichte |
+| Sicherung ([30](../docs/30-lokale-sicherung.md)) | Feeds, SBOMs, Akten, Releases im Spiegel; monatlicher Offline-Build wie bisher |
+| Überwachung ([33](../docs/33-ueberwachung-statusseite.md)) | Alarm bei neuem KEV-Treffer, bei überfälliger Frist, bei Build-Abweichung |
+| Selbstangriff ([32](../docs/32-selbstangriff-sicherheit.md)) | Angreifer „Lieferkette“: manipulierte Abhängigkeit, manipuliertes Build-Abbild – erkannt durch zweiten Build und `cargo vet` |
+| Kundenkonto ([20](../docs/20-kundenkonto.md)) | „Meine Geräte und Programme“: Version, Update-Stand, Sicherheitsmeldungen |
+| Anlagenverzeichnis ([37](../docs/37-servicedienste-ideen.md)) | Hersteller-CSAF-Feeds für Fremdgeräte, Bericht mit offenen Sicherheitshinweisen |
+| Tests | Szenarien LKS-01 bis LKS-14 |
+| Zeitplan ([17](../docs/17-umsetzungsplan.md)) | Grundlagen (reproduzierbar, eingebettete SBOM, Signatur, Herkunft) in Woche 1 und 2; `ppc-vuln`, `ppc-nachweis`, Vorfall-Ablauf in Modulwoche H1; volle CRA-Pflichten ab 11.12.2027 |
+| Förderung | genau der Inhalt der NLnet-Ausschreibung **CodeSupply** (Lieferketten-Metadaten); `ppc-vuln` und `ppc-nachweis` als eigenständige Open-Source-Werkzeuge förderfähig (siehe Förderbericht) |
+
 ## Rechtsgrundlagen für PPCShop
 
 Stand: 5. Dezember 2026, ergänzt 7. Dezember 2026 (Plan 1.0.2). Diese Sammlung ordnet jede Rechtsquelle den Funktionen des Shops zu. Sie ersetzt keine Rechtsberatung. Vor dem Start werden AGB, Rücktrittsbelehrung, Datenschutzerklärung und die Pflichtangaben einmal von einer Fachperson (WKO-Rechtsservice oder Anwalt) geprüft.
@@ -4837,6 +5290,7 @@ Frage von Wolfgang Preier (7.12.2026): Sind alle vorliegenden Rechtstexte eingeb
 |---|---|
 | Heruntergeladene Texte | **alle 67 Quellen** aus `quellen.tsv` (39 EU-Rechtsakte, 28 österreichische Gesetze und Verordnungen) plus `MANIFEST.tsv` mit SHA-256, Abruf von Wolfgang Preier am **8.12.2026** (Fassung vom 8.12.2026), im Drive-Ordner `ShopPlan/recht/texte` |
 | Im Plan berücksichtigt | **alle 67**: jede Quelle ist in den Tabellen oben einer Pflicht und einem Kapitel zugeordnet |
+| **Neu 1.0.10 (8.12.2026)** | **24 weitere EU-Rechtsakte** für die Herstellerpflichten (O-85): Rechtsrahmen CE (765/2008, 768/2008, 2019/1020), Niederspannung, EMV, RoHS, RED-Cybersicherheit 2022/30, REACH, Abfallrahmen (SCIP), POP, Ökodesign Computer, Server, Standby, Netzteile (2019/1782, 2025/2052), Smartphones/Tablets mit Energielabel, EUDR, DMA, P2B, Zwangsarbeit, Maschinen (nicht betroffen), Entgelttransparenz, eIDAS 2.0; Status „prüfen“, **noch nicht heruntergeladen**: bitte `herunterladen.sh` erneut laufen lassen (O-64 neu). Zuordnung zu Pflichten und Abläufen im Register von [44](../docs/44-herstellerpflichten-konformitaet.md), Verpackung in [45](../docs/45-ppwr-verpackung.md). `quellen.tsv` enthält jetzt 91 Einträge (63 EU, 28 AT) |
 | Wortgenauer Abgleich jeder Zeile mit dem Originaltext | **noch nicht gemacht**; das ist Aufgabe V-09 (Rechtsprüfung), sinnvoll zusammen mit den AGB-Entwürfen |
 | Nachgeladen am 8.12.2026 | Data Act, Recht auf Reparatur, Ökodesign-Verordnung, NIS-2-Richtlinie, DSA, NISG 2026 (20013065), Urheberrechtsgesetz, Güterbeförderungsgesetz (10007643), AZG, ArbVG, AVRAG (O-64 erledigt) |
 | Noch nicht im RIS konsolidiert | Produkthaftungsgesetz 2026 (Umsetzung RL 2024/2853; Entwurf in Begutachtung bis 12.11.2026, geplant ab 9.12.2026): nach Kundmachung `AT-PHG` neu laden (V-40) |
@@ -4964,7 +5418,7 @@ Am 7.12.2026 um 23:31 Uhr hat Wolfgang Preier entschieden: O-78 Löschregeln wie
 
 Die Prüfung war eine Text- und Spezifikationsprüfung des Gesamtdokuments 1.0.4 (laut Prüfer ohne Diagramme, Quellcode, SQL und vollständige Rechtsquellen). Die rechtlichen Aussagen in 1.0.5 sind Planungsannahmen; sie werden mit V-25 bis V-38 von Steuerberatung und Rechtsprüfung bestätigt.
 
-> **Historisches Dokument.** Das folgende Review prüfte die Fassung 0.4.1. Es beschreibt teils längst verworfene Entscheidungen (z. B. VPN, Mollie, Ausbau von seda) und ist **keine aktuelle Anforderung**. Maßgeblich sind die Kapitel 00 bis 43 und die Prüfung 1.0.4.
+> **Historisches Dokument.** Das folgende Review prüfte die Fassung 0.4.1. Es beschreibt teils längst verworfene Entscheidungen (z. B. VPN, Mollie, Ausbau von seda) und ist **keine aktuelle Anforderung**. Maßgeblich sind die Kapitel 00 bis 46 und die Prüfung 1.0.4.
 
 ## Review des Shopplans PPCShop
 
@@ -5584,6 +6038,20 @@ Erst nach deiner Entscheidung werden die Punkte in den Plan übernommen (dann Fa
 ## Änderungen
 
 Ab Fassung 1.0.1 gilt: Jede Änderung, gleich von wem sie kommt (Wolfgang Preier oder weitere Prüfer), wird hier mit Wer, Was und Wann dokumentiert und bekommt die nächste Versionsnummer (Patch + 1).
+
+### 1.0.10 – 2026-12-08
+
+- Wer: Claude (Opus 5.5), nach den Antworten und dem Auftrag von Wolfgang Preier vom 8.12.2026, 16:59 Uhr.
+- **O-85 entschieden:** PPC ist Hersteller mit allen Pflichten und Rechten. **Neues Kapitel 44** Herstellerpflichten und Produktkonformität: Rollen je Produktgruppe, Register aller bekannten und künftigen EU-Regelungen (CE-Rechtsrahmen, LVD, EMV, RoHS, RED mit DA 2022/30, GPSR, PHG/PLD, CRA, Zwangsarbeit, WEEE/EAG, Batterien mit Batteriepass für USV, REACH/SCIP, POP, Ökodesign Computer/Server/Standby/Netzteile/Telefone, Energielabel, ESPR, Reparatur, EUDR, DSA, DMA, Data Act, Verbraucherrecht, EmpCo, Digital Fairness Act, BaFG, P2B, eIDAS 2.0, KI-VO, NIS2, Entgelttransparenz) mit Umsetzung im Shop; Konformitätsweg Eigenbau; Herstellerakte; Abläufe H-01 bis H-10; Auswirkungen auf alle Bereiche. Ausnahmen für kleine Unternehmen werden geführt, die Pflichten trotzdem erfüllt.
+- **Neues Kapitel 45** Verpackungsverordnung (PPWR) vollständig: Rollen, Zeitplan 2026 bis 2040, Stammdaten, Packplatz mit Leerraumprüfung, Mehrwegkisten mit QR, Rücknahme, Registrierung (EDM, LUCID, Bevollmächtigte), Mengenmeldung (PPWR Reporting), Jahresbericht; Abläufe P-01 bis P-10.
+- **Neues Kapitel 46** Lieferkette, Sicherheitsnachweise und Meldewege: eingebettete SBOM (`cargo auditable`), CycloneDX, OpenVEX und CSAF-VEX, Dependency Tracking und Feeds mit neuem Dienst `ppc-vuln`, reproduzierbare Builds auf zwei Bauumgebungen, SLSA Build L3, signierte Releases mit Journal als Transparenzprotokoll (ohne PKI), Sicherheitsakte je Release (`ppc-nachweis`), Update-Nachweise, Schwachstellenablauf SW-01 bis SW-08, Vorfallablauf VF-01 bis VF-09 mit allen Melde-Uhren, gemeinsamer Pflichtenkalender.
+- **O-86 entschieden:** ein aktiver sedat-Knoten plus Failover; S-07 wird derzeit nicht umgesetzt (Kap. 18, 27, 28, 17).
+- **O-87 entschieden:** Stub, virtuelle Bank (EBICS 3.0) und virtueller Paketdienst mit realem Verhalten; Spezifikation in Kap. 31, Szenarien SIM-01 bis SIM-16; Schnittstellen IF-25 (Schwachstellen-Feeds), IF-26 (Meldewege).
+- **Neue offene Punkte:** O-88 Ablage der Simulatoren, O-89 Bedeutung von „DCA“, O-90 Pfand für Mehrwegkisten.
+- **Zeitplan (Kap. 17):** Modulwochen H1 (Herstellerpflichten und Nachweise) und H2 (Verpackung) vor Stufe 1, Planwert jetzt rund 48 Wochen; Woche 1 mit reproduzierbarem Build, eingebetteter SBOM und SLSA-Herkunft; Vorlaufpunkte V-42 bis V-47; Bedingungen für Start 1 erweitert.
+- **Rechtsquellen:** 24 neue EU-Rechtsakte in `recht/quellen.tsv` (jetzt 91), noch herunterzuladen.
+- **Szenarien:** HER-01 bis HER-12, PPW-01 bis PPW-12, LKS-01 bis LKS-14, SIM-01 bis SIM-16.
+- Verweise in 00, 14, 29, README; Hinweis in `gesamt/erzeugen.sh` auf Kapitel 00 bis 46.
 
 ### 1.0.9 – 2026-12-08
 
