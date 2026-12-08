@@ -10,7 +10,7 @@
 |---|---|
 | **`ppc-probe`** (Rust) | führt die Proben aus, schreibt Ergebnisse mit Zeitstempel, berechnet den Zustand je Funktion |
 | **Probenstandorte** | (1) im Rechenzentrum (sieht die inneren Dienste), (2) **außerhalb** auf einer kleinen VM bei einem anderen Anbieter in der EU, (3) im Büro Pilgersdorf. Öffentlich Rot wird eine Funktion erst, wenn **zwei Standorte** den Fehler sehen (keine Fehlalarme durch eine gestörte Leitung). |
-| **Statusseite `status.<shop>`** | statische Seiten, erzeugt von ppc-probe, ausgeliefert von sedat und seda auf der **externen** VM, damit sie auch bei Ausfall des Rechenzentrums erreichbar ist; Kopie zusätzlich im Rechenzentrum |
+| **Statusseite `status.ppcshop.online`** | statische Seiten, erzeugt von ppc-probe, ausgeliefert von sedat und seda auf der **externen** VM, damit sie auch bei Ausfall des Rechenzentrums erreichbar ist; Kopie zusätzlich im Rechenzentrum |
 | **Internes Dashboard** | alle Einzelproben mit Messwerten in der Admin-App (Prometheus-Daten) |
 | **Alarme** | über M-Con an Wolfgang und als Web-Push im Browser; fällt das Rechenzentrum aus, sendet die externe VM über einen eigenen Mailweg |
 
@@ -69,7 +69,7 @@ Ein eigenes Kundenkonto „Probe“ mit einem Passkey nur für ppc-probe. Probe-
 | Woche | Inhalt |
 |---|---|
 | 1 | ppc-probe Grundgerüst, interne Proben für Datenbank und Journal |
-| 7 | externe VM, `status.<shop>`, öffentliche Funktionen „Shop ansehen“ |
+| 7 | externe VM, `status.ppcshop.online`, öffentliche Funktionen „Shop ansehen“ |
 | 8 bis 13 | jede neue Funktion bekommt ihre Probe im selben Modul |
 | 16 | Auswertung 90 Tage, Atom-Feed, Alarmwege getestet (Rechenzentrum aus → externe Meldung) |
 

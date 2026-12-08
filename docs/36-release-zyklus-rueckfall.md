@@ -18,7 +18,7 @@ Diese Regeln ersetzen für die Auslieferung die bisherigen Regeln „Gesamttest 
 
 Wer die Klasse festlegt: Wolfgang Preier bzw. der Entwickler beim Anlegen des Tickets; im Zweifel die höhere Klasse. Eine Sicherheitslücke ist immer K1 und löst zusätzlich den CRA-Ablauf aus ([14](14-sicherheit-pqc.md), [29](29-transparenz-cra.md)).
 
-Der Monats-Release hat einen festen Termin (Vorschlag: erster Dienstag im Monat, 20 Uhr, außerhalb der Servicezeiten). Fällt nichts an, entfällt er. Ein K1/K2-Fix zwischendurch geht immer auch in den nächsten Monats-Release ein.
+Der Monats-Release hat einen festen Termin: **erster Dienstag im Monat, 20:00 Uhr** (entschieden 8.12.2026, O-77). Fällt nichts an, entfällt er. Ein K1/K2-Fix zwischendurch geht immer auch in den nächsten Monats-Release ein.
 
 ## Tests je Klasse
 

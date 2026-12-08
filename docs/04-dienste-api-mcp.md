@@ -30,7 +30,7 @@ Jeder Dienst bindet `sedat-kern` lokal ein und wird unabhängig von sedat aktual
 
 ## ppc-edge: Module und Endpunkte
 
-Alle unter `konto.<shop>`.
+Alle unter `konto.ppcshop.online`.
 
 | Modul | Pfad | Zweck |
 |---|---|---|
@@ -57,13 +57,13 @@ Alle unter `konto.<shop>`.
 
 ## ppc-payhook
 
-Eigener Prozess unter `pay.<shop>`. Nimmt nur Webhooks von Stripe an, prüft die Signatur und fragt den Status bei Stripe nach, bevor ppc-core eine Zahlung verbucht. Rate-Limit, Größenlimit, keine weiteren Pfade.
+Eigener Prozess unter `pay.ppcshop.online`. Nimmt nur Webhooks von Stripe an, prüft die Signatur und fragt den Status bei Stripe nach, bevor ppc-core eine Zahlung verbucht. Rate-Limit, Größenlimit, keine weiteren Pfade.
 
 ## Sitzungen und Anmeldung
 
 | Thema | Umsetzung |
 |---|---|
-| Sitzung | Zufalls-ID 256 Bit, Cookie `__Host-ppc`, Secure, HttpOnly, SameSite=Strict, nur auf `konto.<shop>`; Inhalt in Redis; 30 min Leerlauf, max. 12 h |
+| Sitzung | Zufalls-ID 256 Bit, Cookie `__Host-ppc`, Secure, HttpOnly, SameSite=Strict, nur auf `konto.ppcshop.online`; Inhalt in Redis; 30 min Leerlauf, max. 12 h |
 | CSRF | SameSite=Strict, Origin-Prüfung, Token in Formularen |
 | Anmeldung | **Passkey bevorzugt**; alternativ Passwort (Argon2id, Abgleich mit Liste geleakter Passwörter) plus TOTP; zehn Wiederherstellungscodes |
 | Kontosperre | steigende Wartezeit je Konto und je IP; Mail an Kunden |
@@ -90,7 +90,7 @@ Eigener Prozess unter `pay.<shop>`. Nimmt nur Webhooks von Stripe an, prüft die
 
 ## MCP-Server `ppc-mcp`
 
-Eigener Prozess unter `mcp.<shop>`, Streamable HTTP, **ohne Anmeldung**. Jede Antwort trägt Quelle und Zeitpunkt.
+Eigener Prozess unter `mcp.ppcshop.online`, Streamable HTTP, **ohne Anmeldung**. Jede Antwort trägt Quelle und Zeitpunkt.
 
 | Werkzeug | Inhalt |
 |---|---|
@@ -101,7 +101,7 @@ Eigener Prozess unter `mcp.<shop>`, Streamable HTTP, **ohne Anmeldung**. Jede An
 | `kompatibilitaet_pruefen` | passt Produkt A zu Produkt B bzw. zu einer Konfiguration |
 | `liefergebiet_pruefen` | PLZ: Zustellung, Paket oder nur Abholung |
 | `lieferprognose` | voraussichtlicher Liefertermin für Produkt und Menge |
-| `warenkorb_vorbereiten` | legt einen Warenkorb an und liefert einen Link `konto.<shop>/warenkorb/{token}` (gültig 7 Tage). **Gekauft wird nur im Shop** mit allen Pflichtinformationen und dem Bestellbutton. |
+| `warenkorb_vorbereiten` | legt einen Warenkorb an und liefert einen Link `konto.ppcshop.online/warenkorb/{token}` (gültig 7 Tage). **Gekauft wird nur im Shop** mit allen Pflichtinformationen und dem Bestellbutton. |
 | `ticket_uebergeben` | **Stub** für die Übergabe an das Ticketsystem; antwortet vorerst mit dem Kontaktweg ([11](11-support-nachverfolgung.md)) |
 
 Regeln:

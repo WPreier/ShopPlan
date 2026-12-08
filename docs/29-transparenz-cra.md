@@ -6,7 +6,7 @@
 
 | Punkt | Festlegung |
 |---|---|
-| Adresse | `www.<shop>/offen/` (statisch über sedat-web und seda), Link „Offenheit und Sicherheit“ im Fuß jeder Seite und in der App |
+| Adresse | `www.ppcshop.online/offen/` (statisch über sedat-web und seda), Link „Offenheit und Sicherheit“ im Fuß jeder Seite und in der App |
 | Anmeldung, Cookies | keine |
 | Quelle | Verzeichnis `oeffentlich/` im Repository PPCShop; ppc-sitegen erzeugt daraus die Seiten bei jedem Release |
 | GitHub | derselbe Inhalt liegt im Repository und ist dort ohne Anmeldung lesbar; zusätzlich in der lokalen Sicherung ([30](30-lokale-sicherung.md)) |

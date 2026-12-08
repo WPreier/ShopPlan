@@ -11,15 +11,29 @@ Tickets werden im **externen Ticketsystem** bearbeitet. Der Shop führt keine ei
 | Mail, Telefon | direkt im Ticketsystem |
 | MCP | Werkzeug `ticket_uebergeben` (Stub, siehe unten) |
 
-### Schnittstelle zum Ticketsystem (Stub, offen)
+### Ticketschnittstelle (Vorschlag O-24, 8.12.2026)
 
-Die Schnittstelle ist bewusst offen gelassen (O-24). Der Shop bringt einen Adapter mit festem Vertrag mit, der vorerst nur protokolliert und eine Mail an das Support-Postfach schickt:
+Wolfgang Preier setzt die Gegenseite im externen Ticketsystem selbst um. Der Shop braucht dafür eine kleine, versionierte HTTP-Schnittstelle in **beide Richtungen**:
 
-| Funktion | Eingabe | Ausgabe |
+**Shop → Ticketsystem** (Basis `/api/v1/partner/shop`, Dienstkonto mit eigener Rolle, nur diese Routen):
+
+| Aufruf | Inhalt | Antwort |
 |---|---|---|
-| `ticket_anlegen` | Kundennummer, Betreff, Text, Bezug (Bestellung, Vertrag, Seriennummer), Anhänge | Ticket-ID oder „angenommen per Mail“ |
-| `ticket_status` | Ticket-ID | Status, letzte Änderung |
-| `tickets_des_kunden` | Kundennummer | Liste mit ID, Betreff, Status, Link |
+| `POST /tickets` | `shop_ref` (eindeutig, Idempotenz), Kunde (Kundennummer, Name, Mail, Telefon; nur so viel wie nötig), Kategorie, Priorität, Betreff, Text, Bezug (Bestellnummer, Vertrag, Seriennummer, Gerät), Anhänge (max. 10 MB, Typen begrenzt), Fristhinweis (z. B. „Rücktritt“, „Gewährleistung“) | `ticket_id`, Ticketnummer, Status, Link für den Kunden |
+| `GET /tickets/{ticket_id}` | – | Status, letzte Änderung, öffentliche Antworten |
+| `GET /tickets?kunde={kundennummer}` | – | Liste für das Kundenkonto (ID, Betreff, Status, Link) |
+| `POST /tickets/{ticket_id}/kommentare` | Nachricht des Kunden aus dem Konto | Kommentar-ID |
+| `DELETE /kunden/{kundennummer}` | Löschantrag nach Kap. 39 | Liste: gelöscht bzw. gesperrt bis |
+
+**Ticketsystem → Shop** (Webhook an `konto.ppcshop.online/hooks/tickets`, hinter sedat): `ticket.status_geaendert`, `ticket.antwort`, `ticket.geschlossen`, `ticket.frist` (Rücktritt oder Gewährleistung erkannt → Aufgabe in der Admin-App, Kap. 42).
+
+| Regel | Festlegung |
+|---|---|
+| Sicherheit | TLS 1.3 (hybrid), jede Anfrage **HMAC-SHA-256** über Methode, Pfad, Zeitstempel, Nonce und Inhalt; Zeitfenster 5 min; Nonce 24 h gespeichert; je Richtung eigener Schlüssel; nur erlaubte Quell-Adressen |
+| Idempotenz | `shop_ref` bzw. `ereignis_id` dauerhaft eindeutig (Kap. 40) |
+| Datenschutz | nur nötige Daten; Löschung nach Kap. 39 über `DELETE /kunden/…`; AV-Vertrag nötig, wenn das Ticketsystem für PPC von Dritten betrieben wird |
+| Ausfall | ist das Ticketsystem nicht erreichbar, legt der Shop das Ticket in eine Warteschlange und schickt zusätzlich eine Mail an das Support-Postfach; die Statusseite zeigt Orange |
+| Version | `/api/v1/…`, OpenAPI-Beschreibung von beiden Seiten; Testsimulator `ticket-sim` im Shop (Kap. 31) |
 
 Im öffentlichen MCP gibt es `ticket_uebergeben` als Stub: ohne Anmeldung keine Personendaten; das Werkzeug antwortet mit dem Kontaktweg und einem Link zum Kontaktformular. Sobald Ticketsystem eine API hat, wird nur der Adapter getauscht.
 

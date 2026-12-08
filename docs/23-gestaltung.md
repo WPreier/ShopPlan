@@ -2,7 +2,7 @@
 
 ## Vorgaben, die noch fehlen
 
-Logo, Farben, Schriften, Bildsprache und das Verhältnis zur Website ppc.at liefert PPC (O-29 und Liste in [18](18-offene-punkte.md)). Bis dahin entsteht ein schlichtes, gut lesbares Layout, das sich über CSS-Variablen anpassen lässt.
+Logo, Farben, Schriften und Bildsprache liefert PPC. Bis dahin entsteht ein schlichtes, gut lesbares Layout, das sich über CSS-Variablen anpassen lässt.
 
 ## Seitenaufbau
 

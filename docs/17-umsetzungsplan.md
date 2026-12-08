@@ -75,6 +75,9 @@ Die alten Startnummern 0 bis 5 entsprechen diesen Stufen. Die Wochenangaben „n
 | V-36 | freiwillige Gutschriften gegen Gewährleistung | Stufe 2 |
 | V-37 | Lizenzen: CC0 nur für eigene Texte | sofort |
 | V-38 | Gutscheine und Guthaben umsatzsteuerlich | Stufe 4 |
+| V-39 | qualifizierter eIDAS-Zeitstempel für das Tagessiegel: Vertrauensdiensteanbieter wählen, Vertrag (O-21) | Stufe 0 |
+
+**Hinweis (8.12.2026):** EBICS bei der Sparkasse (O-14) und Paketdienst (O-15) organisiert Wolfgang Preier 2027. SEPA-Lastschrift und Paketversand kommen deshalb frühestens 2027; bis dahin Überweisung, Stripe und eigene Zustellung.
 
 ## Modulwochen
 
@@ -87,7 +90,7 @@ Die alten Startnummern 0 bis 5 entsprechen diesen Stufen. Die Wochenangaben „n
 | 4 | Katalog, Import, Preis | Schemas, Pflichtangaben, Artikelgruppen, zwei Feeds, Zuordnung, Kalkulation, Rabatte inkl. Zahlart, Schutzregeln, Kompatibilitätsmerkmale, Lieferzeit-Historie; **Läger, Lagerorte, Distributoren als externe Lagerorte** (SV-16), **Zusatzleistungen je Artikelgruppe** (SV-17), Staffelpreise ab 11 Stück (SV-09) | IMP-01 bis IMP-03, KOM-01; 20 Produkte kalkuliert |
 | 5 | Admin-App Grundgerüst | Admin-API, Admin-MCP, Passkey-Anmeldung und -Bestätigung, Katalog, Preise, Kunden, Aufträge auf Rechnung, Journal lesen; **Ablaufansicht** aus den Zustandsmodellen (SV-19) | ADM-01 bis ADM-03 |
 | 6 | Buchführung, Bank | ppc-buerf, Testimport bei der Steuerberatung, ppc-bank (camt-Abgleich), offene Posten, Skonto, Steuer-Regeltabelle, OSS-Grundlage | BUE-01 bis BUE-03, ZAH-07 bis ZAH-09 → **Start 0: interne Auftragsabwicklung** (Direktkunden, Rechnung, E-Rechnung, Journal, BuErf) |
-| 7 | Seiten | seda 0.2.4 einrichten (zwei Instanzen), externe Status-VM und `status.<shop>`, ppc-sitegen, ppc-pubd, Layout-Vertrag, Produkt- und Paket-Template mit Pflichtblöcken, Medien (Bilder, 3D), Inhalte aus Markdown | KAT-01 bis KAT-09, SED-01 bis SED-05 |
+| 7 | Seiten | seda 0.2.4 einrichten (zwei Instanzen), externe Status-VM und `status.ppcshop.online`, ppc-sitegen, ppc-pubd, Layout-Vertrag, Produkt- und Paket-Template mit Pflichtblöcken, Medien (Bilder, 3D), Inhalte aus Markdown | KAT-01 bis KAT-09, SED-01 bis SED-05 |
 | 8 | Konto | ppc-edge mit sedat-kern bzw. hinter sedat-dienste (O-60), Passkeys, Firmen und Firmenbenutzer, Kundenakte, Widerruf ohne Anmeldung, DSGVO, ALTCHA; **Kontobestätigung** (Admin, WhatsApp, UID; KI-Anruf später), mehrere Lieferadressen und Packstationen (SV-01, SV-23) | KON-01 bis KON-12, SEC-02, SEC-03 |
 | 9 | Kasse | Warenkorb, Kasse, Pflichtinformationen, Zahlart-Rabatte, Lieferprognose, Kompatibilitätswarnung, UID Stufe 2, Bestellbutton, Bestätigung; Geräte nur komplett mit Einrichtung und Lieferung vor Ort (SV-17), Servicezeiten und Betriebsurlaub (SV-21) | KAS-01 bis KAS-16, RUE-01 |
 | 10 | Lieferung | Zustell-API, Paketseite und QR-Etikett mit Pinguin, **Zustellseite im Browser** (Grundfunktionen), Signierseite, **Zustellstaffel mit PLZ-Fahrzeittabelle und Anzeige im Konto**, Abstellen mit Foto, Touren, Lieferstörungen, Wareneingangskontrolle | LIE-01 bis LIE-05, LIE-08 bis LIE-10 → **Start 1: Firmen- und Direktkunden auf Rechnung** |

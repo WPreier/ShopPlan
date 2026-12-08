@@ -4,9 +4,13 @@
 
 Ursprüngliche Vorgabe (6.12.2026): Der Shop bekommt eine **native Kunden-App für iPhone und Android**.
 
+## Inhalt des späteren App-Pakets (8.12.2026)
+
+Zum App-Paket gehören laut Wolfgang Preier auch: die **signierte MCP-Bestellschnittstelle für Firmen** (O-31), das **mPAY24-Plugin**, falls dann noch Bedarf besteht (O-48), der reguläre Store-Eintrag (O-52) und der **Mac mini** für den iOS-Simulator (O-57).
+
 ## Zweck
 
-Die App ist ein zweiter Zugang zum selben Shop. Sie nutzt dieselben Schnittstellen wie die Webseite (`konto.<shop>`) und hat **keine eigene Geschäftslogik** und **keine lokalen Geschäftsdaten**. Preise, Steuern, Verfügbarkeit und Rechtstexte kommen immer vom Server.
+Die App ist ein zweiter Zugang zum selben Shop. Sie nutzt dieselben Schnittstellen wie die Webseite (`konto.ppcshop.online`) und hat **keine eigene Geschäftslogik** und **keine lokalen Geschäftsdaten**. Preise, Steuern, Verfügbarkeit und Rechtstexte kommen immer vom Server.
 
 | Bereich | Inhalt |
 |---|---|
@@ -45,8 +49,8 @@ Die Vorgabe lautet „nativ“. Es gibt vier sinnvolle Wege:
 | Thema | Festlegung |
 |---|---|
 | Mindestversionen | iOS 17, Android 10 (API 29); Passkeys über AuthenticationServices bzw. Credential Manager |
-| Verbindung | nur `konto.<shop>` und `medien.<shop>`, TLS 1.3; auf iOS mit X25519MLKEM768, sobald das System es anbietet (laut Apple handelt iOS 26 es für URLSession bereits aus); auf Android je nach TLS-Bibliothek [zu prüfen in Woche 17] |
-| Verknüpfung mit der Domain | `apple-app-site-association` und `assetlinks.json` unter `konto.<shop>/.well-known/` (für Passkeys und Links in Mails) |
+| Verbindung | nur `konto.ppcshop.online` und `medien.ppcshop.online`, TLS 1.3; auf iOS mit X25519MLKEM768, sobald das System es anbietet (laut Apple handelt iOS 26 es für URLSession bereits aus); auf Android je nach TLS-Bibliothek [zu prüfen in Woche 17] |
+| Verknüpfung mit der Domain | `apple-app-site-association` und `assetlinks.json` unter `konto.ppcshop.online/.well-known/` (für Passkeys und Links in Mails) |
 | Lokale Daten | nur Sitzung im Schlüsselbund bzw. Keystore, Bild-Zwischenspeicher; keine Bestellungen, keine Belege dauerhaft auf dem Gerät |
 | Ohne Netz | Hinweis „keine Verbindung“, kein Offline-Betrieb |
 | Push | Apple Push Notification Service bzw. Firebase Cloud Messaging; Inhalt ohne Personendaten („Ihre Bestellung ist unterwegs“), Details erst nach Öffnen in der App |
