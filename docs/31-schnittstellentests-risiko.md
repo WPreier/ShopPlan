@@ -55,7 +55,7 @@ Eine Abkürzung („nur das Geänderte testen“) gibt es beim Rauchtest nicht; 
 
 ## Virtuelle Bank und virtueller Paketdienst (O-87, neu 1.0.10)
 
-**Vorgabe (8.12.2026, 16:59):** Für EBICS und Paketdienste je einen **Stub**, einen **virtuellen EBICS-Empfänger** und einen **virtuellen Paketdienst**, die so reagieren wie echte Banken und Paketdienste; getestet wird gegen diese. Beide sind eigenständige Rust-Programme (axum, tokio) mit eigenem Zustand in SQLite oder im Speicher, einem Zeitraffer (simulierte Uhr) und einer Steuer-API für Tests. Ablage: eigenes Repository (Vorschlag `PPCSim`, O-88).
+**Vorgabe (8.12.2026, 16:59):** Für EBICS und Paketdienste je einen **Stub**, einen **virtuellen EBICS-Empfänger** und einen **virtuellen Paketdienst**, die so reagieren wie echte Banken und Paketdienste; getestet wird gegen diese. Beide sind eigenständige Rust-Programme (axum, tokio) mit eigenem Zustand in SQLite oder im Speicher, einem Zeitraffer (simulierte Uhr) und einer Steuer-API für Tests. Ablage: **Repository ShopTest** (O-88, entschieden von Wolfgang Preier am 8.12.2026), Rust-Workspace mit `sim-kern`, `ebics-sim` und `paket-sim`.
 
 **Stub** heißt: die Schnittstelle im Shop (`ppc-bank` bzw. `ppc-paket`) hat eine Implementierung, die ohne Netz feste Antworten gibt (für Einheitentests). **Virtuell** heißt: ein eigener Dienst mit Zustand, Fristen und Fehlern wie in der Wirklichkeit (für Modul-, Rauch- und Gesamttests).
 
@@ -66,7 +66,7 @@ Eine Abkürzung („nur das Geänderte testen“) gibt es beim Rauchtest nicht; 
 | Protokoll | EBICS 3.0 (H005) über HTTPS, XML mit Schema-Prüfung; Auftragsarten über BTF (BTU Hochladen, BTD Herunterladen) mit Dienstnamen SCT, SDD, STM, EOP, REP; dazu HEV, INI, HIA, HPB, HAA, HTD, HKD, SPR |
 | Teilnehmer-Initialisierung | INI und HIA senden Schlüssel; Zustand „eingereicht“ bis zur **Freischaltung über die Steuer-API** (ersetzt den INI-Brief); vorher antwortet die Bank mit `091002 EBICS_INVALID_USER_OR_USER_STATE` |
 | Schlüssel | A006 (RSA-PSS) für die Unterschrift, X002/E002 für Authentifikation und Verschlüsselung; Prüfung der Signatur des Auftrags (EU), falsche Signatur → `091301` bzw. `091302` |
-| Rückgabecodes | technische und fachliche Codes wie im EBICS-Standard: `000000` OK, `011000` Download nachbearbeiten, `090005 EBICS_NO_DOWNLOAD_DATA_AVAILABLE`, `091116` doppelte Auftragsnummer, `091117` ungültiges Dateiformat, `061099` interner Fehler, Zeitüberschreitung |
+| Rückgabecodes | technische und fachliche Codes wie im EBICS-Standard: `000000` OK, `011000` Download nachbearbeiten, `090005 EBICS_NO_DOWNLOAD_DATA_AVAILABLE`, `090004` ungültiges Format der Auftragsdaten, `091103` Nachricht wiederholt (Nonce), `091101` unbekannte Transaktion, `061099` interner Fehler, Zeitüberschreitung. **Doppelte Einreichung** (gleiche MsgId) nimmt die Bank technisch an (`000000`) und weist sie fachlich im pain.002 mit `DU01` ab, wie es Banken tun. Liste der Codes in `sim/ebics/src/codes.rs`, vor der Abnahme gegen Anhang 1 der EBICS-Spezifikation prüfen |
 | Überweisung pain.001 | Schema-Prüfung (pain.001.001.09), IBAN-Prüfziffer, BIC optional, Summenkontrolle, **doppelte MsgId** wird abgelehnt; Empfängerüberprüfung (VoP) mit Treffer, Teiltreffer, kein Treffer; Ausführung am nächsten **TARGET2-Geschäftstag**, Annahmeschluss 15:00; Echtzeitüberweisung sofort |
 | Lastschrift pain.008 | CORE und B2B, Fälligkeit, Vorlauf (1 Geschäftstag), Mandatsprüfung bei B2B (fehlendes Mandat → Rückgabe MD01), Gläubiger-ID |
 | Statusbericht pain.002 | je Datei und je Zahlung: ACCP, ACSC, RJCT mit Grund (AC01 falsche IBAN, AC04 Konto aufgelöst, AM04 Deckung, MD01, MS03) |
@@ -91,6 +91,10 @@ Eine Abkürzung („nur das Geänderte testen“) gibt es beim Rauchtest nicht; 
 | Rechnung | Monatsabrechnung als CSV mit Zuschlägen (Übergröße, Adresskorrektur), zum Abgleich mit den eigenen Daten |
 | Portal-Übergang | Erfassung der Sendungsnummer von Hand wie in O-87; der Simulator kann auch nur „Portal“ spielen (Etikett ohne API) |
 | Steuer-API | Ereignisse auslösen, Fehler einschalten, Uhr vorstellen, Zustellfoto liefern |
+
+### Umsetzungsstand (ShopTest, 8.12.2026)
+
+Erste Fassung beider Simulatoren in ShopTest (PR 1), 42 Tests grün, SIM-01 bis SIM-16 abgedeckt. Bewusst noch **nicht** umgesetzt (Nachtrag vor Woche 6): E002-Verschlüsselung und X002-Authentifikation (Schlüssel als `RSAKeyValue` statt Zertifikat), Auftragsarten HAA, HTD, HKD, SPR, Schema-Prüfung gegen die XSD (die Leser prüfen fachlich), Echtzeitüberweisung, Rückgabegründe MS03, MD07, SL01, pacs.004; beim Paketdienst vollständige PLZ-Liste (eingebaut ist ein Auszug, eigene Liste per `PAKETSIM_PLZ_CSV`), QR als Bild, Webhook-Zustellung über HTTPS. Statt SQLite halten beide den Zustand im Speicher.
 
 ### Tests gegen die Simulatoren
 

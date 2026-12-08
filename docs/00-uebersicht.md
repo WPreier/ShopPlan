@@ -1,6 +1,8 @@
 # 00 Übersicht
 
-Fassung 1.0.10 · Stand 8. Dezember 2026 · in Prüfung durch Wolfgang Preier und weitere Prüfer · ersetzt 1.0.9
+Fassung 1.0.11 · Stand 8. Dezember 2026 · in Prüfung durch Wolfgang Preier und weitere Prüfer · ersetzt 1.0.10
+
+> **Fassung 1.0.11 (8.12.2026), KI-Verordnung vollständig:** O-89 geklärt (gemeint war der AI Act). PPC ist **Anbieter und Betreiber** der eigenen KI; Rollen, Verbote, feste Einsatzregeln (keine KI bei Bonität, Personal, Biometrie, Sicherheitsfunktionen), maschinenlesbare Kennzeichnung, KI-Akte und Abläufe H-11 bis H-14 in [44](44-herstellerpflichten-konformitaet.md), Abschnitt 8. O-88 entschieden: Simulatoren im Repository ShopTest ([31](31-schnittstellentests-risiko.md), Umsetzungsstand und Rückgabecodes angeglichen).
 
 > **Fassung 1.0.10 (8.12.2026), PPC als Hersteller:** Entschieden O-85 (PPC ist Hersteller mit allen Pflichten), O-86 (ein aktiver sedat-Knoten plus Failover, S-07 derzeit nicht), O-87 (Stub, virtuelle Bank und virtueller Paketdienst). Neue Kapitel [44 Herstellerpflichten und Produktkonformität](44-herstellerpflichten-konformitaet.md) (alle EU-Regelungen mit Abläufen), [45 Verpackungsverordnung vollständig](45-ppwr-verpackung.md) und [46 Lieferkette, Sicherheitsnachweise und Meldewege](46-lieferkette-sicherheitsnachweise.md) (SBOM, VEX, reproduzierbare Builds, SLSA, signierte Releases, Schwachstellen, Vorfälle, Update-Nachweise). Simulatoren in [31](31-schnittstellentests-risiko.md). Zwei neue Modulwochen H1, H2 vor Stufe 1.
 >
@@ -131,7 +133,7 @@ Grundlage sind das [Review 0.0.1](../review/shopplan-review.md) und die Entschei
 | [41 Architektur, Sicherheit, Prüfung](41-architektur-sicherheit-pruefung.md) | modularer Monolith, sedat-Eingang, kein Redis, QR-Referenzen, PQC je Schnittstelle, Admin-Stufen, Restrisiken, Release-Prüfung, Teststufen, Statusfarben, KI, Rechtsprüfungen (neu 1.0.5) |
 | [42 Geschäftsregeln und Abläufe](42-geschaeftsregeln-ablaeufe.md) | Erstattung, Wirtschaftlichkeit, Preise und Rabatte, Beschaffung, Auftragsakte, Aufgabenliste, Mail-Status, Korrekturliste (neu 1.0.5) |
 | [43 Erweiterungskatalog](43-erweiterungskatalog.md) | Ideen nach dem Start: Produktausweis, Rückruf, Investitionsplanung, Zustelltage, Kundenlager, Konfigurationspass, Geschäftssimulator (neu 1.0.5) |
-| [44 Herstellerpflichten und Produktkonformität](44-herstellerpflichten-konformitaet.md) | Rollen je Produktgruppe, Register aller EU-Regelungen mit Umsetzung, Konformitätsweg Eigenbau, Herstellerakte, Abläufe H-01 bis H-10 (neu 1.0.10) |
+| [44 Herstellerpflichten und Produktkonformität](44-herstellerpflichten-konformitaet.md) | Rollen je Produktgruppe, Register aller EU-Regelungen mit Umsetzung, Konformitätsweg Eigenbau, Herstellerakte, Abläufe H-01 bis H-10 (neu 1.0.10); KI-Verordnung vollständig mit KI-Akte, H-11 bis H-14 (1.0.11) |
 | [45 Verpackungsverordnung (PPWR) vollständig](45-ppwr-verpackung.md) | Rollen, Zeitplan bis 2040, Stammdaten, Leerraum, Mehrweg, Registrierung, Mengenmeldung, Abläufe P-01 bis P-10 (neu 1.0.10) |
 | [46 Lieferkette, Sicherheitsnachweise, Meldewege](46-lieferkette-sicherheitsnachweise.md) | eingebettete SBOM, CycloneDX, OpenVEX, Feeds, `ppc-vuln`, reproduzierbare Builds, SLSA, signierte Releases, Sicherheitsakte, Update-Nachweise, Schwachstellen- und Vorfallablauf, Pflichtenkalender (neu 1.0.10) |
 | [Recht](../recht/README.md) | Rechtsregister |

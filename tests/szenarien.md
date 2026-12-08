@@ -458,6 +458,12 @@ Die Handy-Apps sind auf später verschoben (1.0.2); diese Szenarien gelten erst 
 | HER-10 | A | Regelungsradar findet neue Fassung einer Kennung | Ticket, Pflicht-Tabelle zur Prüfung markiert |
 | HER-11 | B | Meldung „Inhalt melden“ zu einer Bewertung (DSA Art 16) | Eingangsbestätigung, Entscheidung mit Begründung (Art 17) an beide Seiten |
 | HER-12 | A | Papierartikel (EUDR betroffen) ohne Lieferantenangabe ab 30.6.2027 | nicht bestellbar |
+| HER-13 | A | KI-Angebotsmail wird erzeugt (KI-VO Art 50, neu 1.0.11) | sichtbarer Hinweis „mit KI-Unterstützung erstellt“, Kopfzeile `X-KI-Erzeugt` mit Modell und Version; PDF mit XMP `ppc:kiErzeugt` |
+| HER-14 | A | KI-Suche beantwortet eine Frage | Hinweis „Antwort einer KI“ vor der Antwort; Preise und Verfügbarkeit aus ppc-core |
+| HER-15 | A | Modellwechsel ohne Eintrag in der KI-Akte (H-11) | Freigabe gesperrt, `ppc-ki` lädt das neue Modell nicht |
+| HER-16 | A | Versuch, eine Zahlungsart oder Kundensperre über die KI zu entscheiden | nicht möglich: Entscheidung nur über feste Regeln, Prüfung im Code (keine Werkzeug-Freigabe für `ppc-ki`) |
+| HER-17 | A | Artikel mit KI-Funktion ohne Pflichtfeld `ki_funktion` | nicht veröffentlichbar; mit Feld zeigt die Produktseite den Block „KI in diesem Produkt“ |
+| HER-18 | B | Stichprobe H-12 findet Mail ohne Kennzeichnung | Ticket, Aufgabe auf Standardvorlage zurückgeschaltet (H-13), Vorfall Kategorie KI |
 
 ## Verpackung (PPW), neu 1.0.10
 

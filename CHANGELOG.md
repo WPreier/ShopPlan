@@ -2,6 +2,12 @@
 
 Ab Fassung 1.0.1 gilt: Jede Änderung, gleich von wem sie kommt (Wolfgang Preier oder weitere Prüfer), wird hier mit Wer, Was und Wann dokumentiert und bekommt die nächste Versionsnummer (Patch + 1).
 
+## 1.0.11 – 2026-12-08
+
+- Wer: Claude (Opus 5.5), nach der Antwort von Wolfgang Preier vom 8.12.2026, 19:43 Uhr („Ich meinte AI Act, nicht DCA.“) und seiner Wahl ShopTest für die Simulatoren.
+- **O-89 erledigt:** KI-Verordnung (VO 2024/1689) mit KI-Omnibus (VO 2026/1744) vollständig in **Kap. 44, neuer Abschnitt 8**: Fristen (Art 50 seit 2.8.2026, neue Verbote 2.12.2026, Hochrisiko Anhang III 2.12.2027, Anhang I 2.8.2028), Rollen (PPC ist **Anbieter** und Betreiber der eigenen KI, nachgelagerter Anbieter beim offenen Modell, Händler und Einführer bei Geräten mit KI, Anbieter bei einem „KI-Server“ unter eigenem Namen, Arbeitgeber), Verbote und feste Einsatzregeln (keine KI bei Bonität, Personal, Biometrie, Sicherheitsfunktionen), Pflichten als Anbieter (Hinweis, **maschinenlesbare Kennzeichnung** mit Mail-Kopfzeile, XMP, später C2PA), Hochrisiko-Pflichten freiwillig in vereinfachter Form, kein eigenes GPAI-Modell, Pflichtfeld `ki_funktion` im Katalog, **KI-Akte**, Abläufe **H-11 bis H-14**. Registerzeile und Rollentabelle angepasst; Kap. 34 (Kennzeichnung, Anbieterrolle), Kap. 17 (Woche 18, V-48), Kap. 43 (X-09 Hochrisiko-KI im Sortiment), Szenarien HER-13 bis HER-18, Quelle KI-Omnibus geprüft.
+- **O-88 erledigt:** Simulatoren im Repository ShopTest (Kap. 18, 31). Kap. 31: Rückgabecodes an den Simulator angeglichen (doppelte Einreichung fachlich mit DU01 im pain.002, nicht als EBICS-Code), Umsetzungsstand und noch fehlende Teile.
+
 ## 1.0.10 – 2026-12-08
 
 - Wer: Claude (Opus 5.5), nach den Antworten und dem Auftrag von Wolfgang Preier vom 8.12.2026, 16:59 Uhr.
