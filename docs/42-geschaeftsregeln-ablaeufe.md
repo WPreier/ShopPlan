@@ -49,7 +49,7 @@ Aufschlag:  VK = Gestehungspreis × (1 + Aufschlag)
 Marge:      VK = Gestehungspreis ÷ (1 − Marge)
 ```
 
-Kap. 07 rechnet den Listenpreis weiter mit **Aufschlag**; die Schutzregel heißt ab jetzt **Mindestaufschlag** (bisher „Mindestmarge“) und meint den Aufschlag auf den Gestehungspreis. Zusätzlich gilt ein **Mindestdeckungsbeitrag je Bestellung nach Anwendung aller Vergünstigungen** (Vorschlag 5 % des Nettoumsatzes; O-83).
+Kap. 07 rechnet den Listenpreis weiter mit **Aufschlag**; die Schutzregel heißt ab jetzt **Mindestaufschlag** (bisher „Mindestmarge“) und meint den Aufschlag auf den Gestehungspreis. Zusätzlich gilt ein **Mindestdeckungsbeitrag je Bestellung nach Anwendung aller Vergünstigungen** **5 % des Nettoumsatzes** (entschieden 8.12.2026, O-83).
 
 **Automatische Preisfreigabe:** Die Grenze ±5 % wird immer gegen den **zuletzt manuell freigegebenen Referenzpreis** gerechnet, nicht gegen den letzten veröffentlichten Preis. Mehrere kleine Schritte summieren sich damit nicht unbemerkt.
 

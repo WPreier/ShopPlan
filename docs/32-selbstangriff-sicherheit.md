@@ -54,7 +54,7 @@ Skala wie in [31](31-schnittstellentests-risiko.md): Eintritt (E) und Auswirkung
 | **Ziel** | Festplatten, Admin-PC, Zusteller-Handy, persönlichen PC mit der lokalen Sicherung oder Sicherungsdatenträger stehlen bzw. auslesen; Gerät im Rechenzentrum manipulieren |
 | **Nötig** | Einbruch oder unbeaufsichtigter Zugang |
 | **Ohne Bollwerk** | E 1, A 5 |
-| **Bollwerke** | Datenträger im Rechenzentrum verschlüsselt (Ceph mit Verschlüsselung im Ruhezustand bzw. LUKS); PCs mit BitLocker, TPM und PIN; Handy mit Gerätesperre, Geräteschlüssel in Secure Enclave bzw. StrongBox, Sperre aus der Admin-App; Schlüssel des Signierdienstes nur verschlüsselt, Entsperren beim Start (O-32); externe Sicherungen verschlüsselt ([30](30-lokale-sicherung.md)); Diebstahl eines Geräts → Passkey und Geräteschlüssel in der Admin-App sperren |
+| **Bollwerke** | Datenträger im Rechenzentrum verschlüsselt (Ceph mit Verschlüsselung im Ruhezustand bzw. LUKS); PCs mit BitLocker, TPM und PIN; Handy mit Gerätesperre, Geräteschlüssel in Secure Enclave bzw. StrongBox, Sperre aus der Admin-App; Schlüssel des Signierdienstes nur verschlüsselt, Entsperren beim Start über Clevis/Tang (O-32); externe Sicherungen verschlüsselt ([30](30-lokale-sicherung.md)); Diebstahl eines Geräts → Passkey und Geräteschlüssel in der Admin-App sperren |
 | **Mit Bollwerk** | E 1, A 2 |
 
 ### 5. Externer (Angreifer aus dem Internet)

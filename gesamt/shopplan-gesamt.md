@@ -1,4 +1,4 @@
-# ShopPlan 1.0.7 – Gesamtdokument
+# ShopPlan 1.0.8 – Gesamtdokument
 
 Automatisch erzeugt mit `gesamt/erzeugen.sh` aus den Einzeldateien dieses Repositorys. Maßgeblich sind die Einzeldateien; bei Abweichung gilt die Einzeldatei. Links zeigen auf die Einzeldateien im Repository.
 
@@ -6,7 +6,7 @@ Automatisch erzeugt mit `gesamt/erzeugen.sh` aus den Einzeldateien dieses Reposi
 
 Planung, Spezifikation und Dokumentation von **PPCShop**, dem selbst gebauten Webshop von PPC (Pilgersdorf) für IT-Komplettsysteme, Peripherie, Hosting und eigene Software-Abos.
 
-**Aktuelle Fassung: 1.0.7 vom 8. Dezember 2026** (in Prüfung; jede Änderung bekommt eine neue Versionsnummer und einen Eintrag im [CHANGELOG](../CHANGELOG.md))
+**Aktuelle Fassung: 1.0.8 vom 8. Dezember 2026** (in Prüfung; jede Änderung bekommt eine neue Versionsnummer und einen Eintrag im [CHANGELOG](../CHANGELOG.md))
 
 ### Kurz gesagt
 
@@ -81,8 +81,10 @@ Die rechtlichen Abschnitte ordnen Pflichten der technischen Umsetzung zu und ers
 
 ## 00 Übersicht
 
-Fassung 1.0.7 · Stand 8. Dezember 2026 · in Prüfung durch Wolfgang Preier und weitere Prüfer · ersetzt 1.0.6
+Fassung 1.0.8 · Stand 8. Dezember 2026 · in Prüfung durch Wolfgang Preier und weitere Prüfer · ersetzt 1.0.7
 
+> **Fassung 1.0.8 (8.12.2026):** Entschieden: Entsperren des Signierdienstes über Clevis/Tang (O-32), Mindestdeckungsbeitrag 5 % (O-83). Rechtstexte NISG 2026 und GütbefG geladen (O-64). sedat 0.2.8 geprüft: S-02 und S-06 vorhanden, S-01 bis auf Rate-Limit je Route (O-61, [28](../docs/28-eingang-sedat-cluster.md)).
+>
 > **Fassung 1.0.7 (8.12.2026):** Domain **`ppcshop.online`** (O-29). Weitere Antworten von Wolfgang Preier zu 31 offenen Punkten eingetragen ([18](../docs/18-offene-punkte.md)): u. a. Bereitschaftsknoten in anderem Raum (O-81), Admin nur aus dem Büronetz (O-30), Monats-Release erster Dienstag 20:00 (O-77), qualifizierter Zeitstempel (O-21), Sätze 75 €/h und 0,35 €/km (O-83), CSV-Upload in den Warenkorb (O-84), Vorschlag Ticketschnittstelle (O-24) und Entsperren des Signierdienstes (O-32), Prüfung von sedat 0.2.6 (O-61).
 
 > **Korrekturfassung 1.0.5:** Eine unabhängige Prüfung von 1.0.4 ([Prüfbericht](../review/shopplan-review-1.0.4-unabhaengig.md)) wurde eingearbeitet. Neue verbindliche Kapitel: [39 Datenklassen und Löschung](../docs/39-datenklassen-loeschung.md), [40 Ausfallmodell und Journal-Vertrag](../docs/40-ausfallmodell-integritaet.md), [41 Architektur, Sicherheit, Prüfung](../docs/41-architektur-sicherheit-pruefung.md), [42 Geschäftsregeln](../docs/42-geschaeftsregeln-ablaeufe.md), [43 Erweiterungskatalog](../docs/43-erweiterungskatalog.md). Wo ältere Kapitel abweichen, gelten diese. Entschieden in 1.0.6: O-78 (Löschregeln), O-79 (Journal über geschützte Datenbankfunktion), O-80 (kein Redis), O-82 (vier Admin-Stufen); O-81, O-83, O-84 am 8.12.2026.
@@ -1040,20 +1042,20 @@ Die Schlüssel liegen im **Signierdienst `ppc-signer`** auf einer eigenen VM, ni
 |---|---|
 | Ort | eigene VM, nur aus der App-VM erreichbar |
 | Schlüssel | Ed25519 und ML-DSA-65 je Zweck: Journal-Siegel, Seiten-Manifeste, BuErf-Pakete, Releases |
-| Ablage | verschlüsselt auf der VM; Entschlüsselung beim Start mit einem Geheimnis, das nicht auf der VM liegt (Vorschlag O-32, siehe unten); Sicherungskopie offline |
+| Ablage | verschlüsselt auf der VM; Entschlüsselung beim Start mit einem Geheimnis, das nicht auf der VM liegt (entschieden O-32, siehe unten); Sicherungskopie offline |
 | Zugriff | HMAC-signierte Anfrage je Client; jeder Client darf nur seine Zwecke |
 | Prüfung | signiert nur Inhalte in erwarteter Form (z. B. Siegel mit lückenlosem Bereich, der an das letzte Siegel anschließt) |
 | Protokoll | jede Signatur mit Zweck, Hash und Zeitpunkt; das Protokoll wird selbst gesiegelt |
 | Öffentliche Schlüssel | im Repository, auf der Siegel-Seite und in jedem BuErf-Paket |
 
-#### Entsperren beim Start (Vorschlag O-32, 8.12.2026)
+#### Entsperren beim Start (entschieden O-32, 8.12.2026)
 
 **Frage von Wolfgang:** Was ist praktikabel, was ist ein virtuelles TPM, der Host hat doch ein TPM?
 
 - Ein **virtuelles TPM** (vTPM) ist ein in Software nachgebildetes TPM (unter Proxmox `swtpm`). Sein Zustand liegt als Datei auf dem Speicher des Clusters, neben der Platte der VM. Wer Zugriff auf den Speicher oder eine Sicherung der VM hat, hat damit auch das vTPM. Es schützt also kaum mehr als ein Schlüssel auf der Platte.
 - Das **TPM des Hosts** gehört dem Host. Proxmox reicht es nicht an eine VM durch, und eine VM, die mit einem bestimmten Host-TPM verheiratet ist, startet auf keinem anderen Knoten des Clusters mehr. Das verträgt sich nicht mit Umzug und Wiederanlauf (Kap. 40).
 
-**Praktikabel (Vorschlag):** Die Schlüsseldatei des Signierdienstes ist verschlüsselt. Beim Start entsperrt sie **Clevis** automatisch über einen **Tang-Server**, der im Admin-Netz läuft (getrennte kleine VM bzw. Gerät im anderen Raum). Tang gibt den Schlüssel nur her, wenn die VM ihn im richtigen Netz erreicht; eine gestohlene Platte oder Sicherung ist ohne Tang wertlos. Fällt Tang aus oder startet die VM woanders, entsperrt Wolfgang einmal **von Hand mit einer Passphrase** (Rückfall). Zwei Tang-Server (beide Räume) verhindern, dass ein Ausfall den Start blockiert. Kosten: keine Lizenz, wenige Stunden Einrichtung.
+**Entschieden (Wolfgang Preier, 8.12.2026, 02:45): Clevis/Tang.** Die Schlüsseldatei des Signierdienstes ist verschlüsselt. Beim Start entsperrt sie **Clevis** automatisch über einen **Tang-Server**, der im Admin-Netz läuft (getrennte kleine VM bzw. Gerät im anderen Raum). Tang gibt den Schlüssel nur her, wenn die VM ihn im richtigen Netz erreicht; eine gestohlene Platte oder Sicherung ist ohne Tang wertlos. Fällt Tang aus oder startet die VM woanders, entsperrt Wolfgang einmal **von Hand mit einer Passphrase** (Rückfall). Zwei Tang-Server (beide Räume) verhindern, dass ein Ausfall den Start blockiert. Kosten: keine Lizenz, wenige Stunden Einrichtung.
 
 ### Öffentliche Siegel
 
@@ -2252,7 +2254,7 @@ Verzögern sich Vorlaufpunkte, verschieben sich nur die Starttermine.
 | O-29 | ~~Domain~~ **entschieden 8.12.2026:** `ppcshop.online`; Unteradressen wie im Plan (`www.`, `konto.`, `medien.`, `pay.`, `mcp.`, `admin.`, `offen.` …) | – | erledigt |
 | O-30 | ~~Erreichbarkeit admin~~ **entschieden 8.12.2026:** `admin.ppcshop.online` nur aus dem **lokalen Büronetz**. Fernzugriff ausschließlich über das VPN des Büros direkt ins Büronetz (Infrastruktur des Büros, nicht Teil des Shops). Externe Zugriffe laufen über ein **Internet-Transportnetz ohne Verbindung zum Admin-Netz** | – | erledigt |
 | O-31 | Signierte MCP-Bestellschnittstelle für Firmen: **8.12.2026: Inhalt des späteren App-Pakets** (Kap. 25) | Wolfgang Preier | später, mit der App |
-| O-32 | Entsperren des Signierdienstes beim Start: **Vorschlag 8.12.2026** Tang-Server im Admin-Netz (Clevis), Eingabe als Rückfall; kein virtuelles TPM (Begründung Kap. 06) | Wolfgang Preier | Woche 2 |
+| O-32 | ~~Entsperren des Signierdienstes~~ **entschieden 8.12.2026:** Clevis mit Tang-Server im Admin-Netz (zwei Tang-Server, beide Räume), Passphrase von Hand als Rückfall; kein virtuelles TPM (Kap. 06) | Wolfgang Preier | erledigt |
 | O-33 | Marktpreis-Quellen: Nutzungsbedingungen und `robots.txt` je Quelle; **später** (8.12.2026) | intern, ggf. Anwalt | später |
 | O-34 | ~~Etikettendrucker~~ **entschieden 6.12.2026: DYMO LabelWriter 5XL** am LAN beim Lagereingang in Pilgersdorf, Original-DYMO-Etiketten (11354 ablösbar); Haftung der Muster in Woche 10 prüfen | intern | Woche 10 |
 | O-35 | ~~Sätze~~ **entschieden 6.12.2026:** PC-Support 105 €/h, Datenlöschung 105 € je Datenträger, Entsorgung ab 10 kg 50 €, alles netto zzgl. USt; offen nur die Löschnorm (Verfahren) | intern | Woche 13 |
@@ -2280,10 +2282,10 @@ Verzögern sich Vorlaufpunkte, verschieben sich nur die Starttermine.
 | O-58 | ~~PostgreSQL fällt nicht aus~~ **neu 1.0.5:** Annahme entfällt; Ausfallmodell mit synchronem Bereitschaftsknoten, Schreibstopp und manuellem Wechsel ([40](../docs/40-ausfallmodell-integritaet.md)); Standort siehe O-81 | – | ersetzt |
 | O-59 | ~~Repository für den Gesamttest~~ **erledigt 6.12.2026:** Repository `ShopTest` angelegt | – | erledigt |
 | O-60 | ~~Eingang~~ **entschieden 6.12.2026:** sedat wird zentraler Eingang; Wolfgang baut sedat zum sicheren n:m-IP-Frontend-Proxy aus ([28](../docs/28-eingang-sedat-cluster.md)) | – | erledigt |
-| O-61 | sedat-Ausbau zum n:m-Proxy: **laut Wolfgang 8.12.2026 erledigt.** Prüfung von sedat `main` 0.2.6 (8.12.2026) siehe Kap. 28: vorhanden sind mehrere Instanzen, Angriffssperren und geteilte Sperrliste; im öffentlichen Stand nicht gefunden: Upstream-Pools, Gesundheitsprüfung, Limits und Netzfilter je Route, Austausch zwischen Rechnern (S-01 bis S-07). Bitte bestätigen, ob diese Teile in einem anderen Stand liegen | Wolfgang Preier | V-18 |
+| O-61 | sedat-Ausbau zum n:m-Proxy: **Wolfgang baut S-01 bis S-06 selbst ein (8.12.2026).** Geprüft in 0.2.8 (Kap. 28): S-02 und S-06 vorhanden, S-01 bis auf Rate-Limit je Route vorhanden; offen S-03, S-04, S-05, S-07; fünf Hinweise in Kap. 28 | Wolfgang Preier | V-18 |
 | O-62 | ~~Hosting als Dienstleistung~~ **geklärt 6.12.2026:** bleibt im Shop; Kalkulation **später** | Wolfgang Preier | später |
 | O-63 | ~~Externe VM~~ **entschieden 8.12.2026:** vorhanden, PPC hat eigene externe Server; Statusseite und Proben laufen dort | – | erledigt |
-| O-64 | Neue Rechtsquellen nachladen: **8.12.2026** Download von NISG 2026 und GütbefG schlug fehl, weil die Kennung fehlte; korrigiert in `recht/quellen.tsv` (NISG 2026: 20013065, GütbefG 1995: 10007643); erneut laden | Wolfgang Preier (Skript) | V-09 |
+| O-64 | ~~Neue Rechtsquellen nachladen~~ **erledigt 8.12.2026:** Kennungen korrigiert (NISG 2026: 20013065, GütbefG 1995: 10007643), Texte von Wolfgang heruntergeladen (Drive ShopPlan/recht/texte) | Wolfgang Preier (Skript) | erledigt |
 | O-65 | KI-VM: die KI bleibt lokal, mit oder ohne GPU; **später** (8.12.2026) | intern | später |
 | O-66 | Vergleichslisten: **später** (8.12.2026) | Wolfgang Preier | später |
 | O-67 | Gutscheine: Mehrzweck- oder Einzweckgutschein, Buchung und USt | Steuerberatung | V-01 |
@@ -2292,7 +2294,7 @@ Verzögern sich Vorlaufpunkte, verschieben sich nur die Starttermine.
 | O-70 | Anlagenverzeichnis: Preis (Vorschlag 19 € netto je Monat und Firma), Laufzeit; **später** (8.12.2026) | Wolfgang Preier | später |
 | O-71 | Siegel des Quartalsberichts: eigenes Siegel oder zusätzlich qualifiziertes eIDAS-Siegel; **später** (8.12.2026) | Wolfgang Preier | später |
 | O-72 | ~~Zustellstaffel~~ **entschieden 7.12.2026:** Staffel gilt für Laufkundschaft (Aufpreis 50 €/h auf die einfache Fahrzeit über der Grenze, je angefangene Viertelstunde, auch für Geräte); **Kunden mit Abnahmevertrag zahlen keine Zustellkosten**, gleich welcher Aufwand | – | erledigt |
-| O-73 | Fehlende Rechtsquellen: Kennungen für NISG 2026 und GütbefG **korrigiert 8.12.2026** (siehe O-64); erneut laden, dann wortgenaue Prüfung V-09 | intern, Rechtsprüfung | V-09 |
+| O-73 | Fehlende Rechtsquellen: NISG 2026 und GütbefG **heruntergeladen 8.12.2026** (siehe O-64); offen bleibt nur die wortgenaue Prüfung V-09 | intern, Rechtsprüfung | V-09 |
 | O-74 | Bezug von Distributoren im Ausland: Speichermedienvergütung (austro mechana) und Herstellerpflichten nach EAG-VO, Batterie- und Verpackungsverordnung (EDM) | WKO, Steuerberatung | V-24, Start 1 |
 | O-75 | Registrierkassenpflicht: bestätigen, dass Online-Zahlungen, Überweisung und Lastschrift keine Barumsätze sind und vor Ort nicht kassiert wird | Steuerberatung | V-01 |
 | O-76 | Entsorgung gegen Pauschale: Pflichten nach AWG (Abfallsammler, Aufzeichnungen, Erlaubnis), Abgrenzung zur kostenlosen Händler-Rücknahme nach EAG-VO | WKO | Start 1 |
@@ -2302,7 +2304,7 @@ Verzögern sich Vorlaufpunkte, verschieben sich nur die Starttermine.
 | O-80 | ~~Redis zum Start~~ **entschieden 7.12.2026:** kein Redis; Sitzungen, Warenkörbe, Tokens, Sperren in PostgreSQL | – | erledigt |
 | O-81 | ~~Fehlerdomänen~~ **entschieden 8.12.2026:** D2 = Bereitschaftsknoten auf einem **anderen Proxmox-Cluster in einem anderen Raum**, verbunden über eine doppelte, ausfallsichere 100-Gbit/s-LWL-Leitung; D3 = Administrationsdomäne **außerhalb** | – | erledigt |
 | O-82 | ~~Admin-Sicherheit~~ **entschieden 7.12.2026:** vier Stufen; **8.12.2026: Hardware-Schlüssel werden beschafft** | Wolfgang Preier | Woche 3 |
-| O-83 | ~~Sätze~~ **entschieden 8.12.2026:** interner Stundensatz **75 €** (wird sich noch ändern), km-Satz **0,35 €** (Elektrofahrzeuge); Mindestdeckungsbeitrag je Bestellung bleibt Vorschlag 5 % | Wolfgang Preier | Mindest-DB offen |
+| O-83 | ~~Sätze~~ **entschieden 8.12.2026:** interner Stundensatz **75 €** (wird sich noch ändern), km-Satz **0,35 €** (Elektrofahrzeuge); Mindestdeckungsbeitrag je Bestellung **5 %** des Nettoumsatzes nach allen Vergünstigungen | Wolfgang Preier | erledigt |
 | O-84 | ~~CSV~~ **entschieden 8.12.2026:** CSV wird nicht geprüft angenommen; der angemeldete Kunde lädt eine CSV-Datei **selbst auf der Webseite in seinen Warenkorb** hoch. Keine CSV per Mail. Was im Warenkorb landet, sieht und prüft der Kunde vor der Bestellung | – | erledigt |
 
 Entfallen gegenüber 0.4.1: O-10 (Hosting bei Malama, das Rechenzentrum stellt PPC selbst), O-11, O-16, O-17 (Barcode-Erkennung, jetzt eingebundene Bibliothek).
@@ -3050,21 +3052,29 @@ Szenarien: SKA-01 bis SKA-06 in [tests/szenarien.md](../tests/szenarien.md).
 
 ### Stand sedat am 8.12.2026 (O-61)
 
-Wolfgang Preier meldet den Ausbau als erledigt. Geprüft wurde der öffentliche Stand `main` von sedat (Version **0.2.6** vom 8.12.2026, Commit 6727e6f):
+Wolfgang Preier baut S-01 bis S-06 selbst ein (Antwort 8.12.2026, 02:45). Geprüft wurde jeweils der öffentliche Stand `main` von sedat: zuerst **0.2.6** (Commit 6727e6f), dann **0.2.8** (Commit 747deee, 8.12.2026). Die 163 Bibliothekstests von 0.2.8 laufen grün.
 
-| Nr. | Funktion | Im öffentlichen Stand 0.2.6 |
+| Nr. | Funktion | Stand 0.2.8 |
 |---|---|---|
 | – | mehrere Instanzen (`sedat@…`), Angriffssperren (fail2ban-ähnlich), geteilte Sperrliste über Datei mit HMAC | **vorhanden** (0.2.5, 0.2.6) |
-| S-01 | Limits je Route | nicht gefunden (`max_body_bytes`, `request_timeout_secs` nur in `[limits]`) |
-| S-02 | lange Antworten je Route | nicht gefunden |
-| S-03 | Upstream-Pools | nicht gefunden (eine `upstream`-Adresse je Route) |
-| S-04 | Gesundheitsprüfung der Upstreams | nicht gefunden |
-| S-05 | Wiederholung | nicht gefunden |
-| S-06 | Netzfilter je Route | nicht gefunden |
-| S-07 | Austausch zwischen Rechnern | teilweise: geteilte Sperrdatei; Zähler und Meldungen über Netz nicht gefunden |
+| S-01 | Limits je Route | **größtenteils vorhanden** (0.2.7): `max_body_bytes`, `request_timeout_secs`, `response_timeout_secs` je Pfad, sonst global. **Fehlt:** Rate-Limit je Route (nur je IP global) |
+| S-02 | lange Antworten je Route | **vorhanden** (0.2.7): `response_timeout_secs` je Pfad ist die Höchstdauer für Kopf und Körper der Antwort; Server-Sent Events und Streamable HTTP laufen so lange wie eingestellt |
+| S-03 | Upstream-Pools | offen (eine `upstream`-Adresse je Route) |
+| S-04 | Gesundheitsprüfung der Upstreams | offen |
+| S-05 | Wiederholung | offen |
+| S-06 | Netzfilter je Route | **vorhanden** (0.2.8): `client_allowlist` und `client_denylist` (IP/CIDR) je Pfad; Sperrliste vor Erlaubnisliste; sonst 403 ohne Angriffssperre |
+| S-07 | Austausch zwischen Rechnern | teilweise: geteilte Sperrdatei; Zähler und Meldungen über Netz offen |
 | S-08 | Kennzahlen je Upstream | teilweise (Prometheus-Zähler für Ablehnungen und Sperren) |
 
-**Bitte bestätigen (O-61):** Liegen S-01 bis S-07 in einem noch nicht veröffentlichten Stand? Sonst gilt bis dahin: je Dienst eine eigene sedat-Instanz (`sedat@…`) mit eigenen Limits, Netzfilter über nftables je Listener.
+**Hinweise aus der Prüfung (für Wolfgang, kein Fehler im Normalbetrieb):**
+
+1. **S-02 und S-01 hängen zusammen:** `max_body_bytes` je Pfad begrenzt Anfrage **und** Antwort. Ein langer Ereignisstrom (z. B. MCP über Streamable HTTP) wird nach dieser Menge abgeschnitten. Für solche Pfade `max_body_bytes` großzügig setzen, oder später getrennte Grenzen für Anfrage und Antwort vorsehen.
+2. **S-02 kennt nur eine Gesamtdauer:** Es gibt keine Leerlaufgrenze. Ein hängender Strom belegt die Verbindung bis `response_timeout_secs`. Vorschlag: zusätzlich `idle_timeout_secs` je Pfad (Abbruch, wenn so lange kein Byte kommt).
+3. **S-06 mit IPv6-Listener:** Lauscht sedat auf `[::]`, erscheinen IPv4-Clients unter Linux als `::ffff:a.b.c.d`. Dann greifen IPv4-Einträge der Listen nicht; eine IPv4-Sperre würde umgangen. Mit `0.0.0.0` (wie in den Beispielen) tritt das nicht auf. Vorschlag: Adresse vor dem Vergleich mit `IpAddr::to_canonical()` vereinheitlichen (gilt auch für Sperren und Rate-Limit).
+4. **HTTP/3:** Für eingehende HTTP/3-Anfragen gilt vor der Wahl der Route noch das globale `max_body_bytes` (in sedat dokumentiert).
+5. Die neuen Grenzen sind bisher nur über Konfigurationstests geprüft; ein Test, der 504 nach Ablauf der Zeit und 403 durch den Netzfilter am echten Proxy auslöst, fehlt noch.
+
+**Bis S-03 bis S-05 und S-07 fertig sind**, gilt für den Plan: je Dienst eine eigene sedat-Instanz (`sedat@…`); Ausfall eines Upstreams fängt der Bereitschaftsknoten ab (Kap. 40). Für den Admin-Pfad wird S-06 zusätzlich zu nftables verwendet.
 
 ### sedat 0.3: Ausbau zum n:m-Cluster
 
@@ -3391,7 +3401,7 @@ Skala wie in [31](../docs/31-schnittstellentests-risiko.md): Eintritt (E) und Au
 | **Ziel** | Festplatten, Admin-PC, Zusteller-Handy, persönlichen PC mit der lokalen Sicherung oder Sicherungsdatenträger stehlen bzw. auslesen; Gerät im Rechenzentrum manipulieren |
 | **Nötig** | Einbruch oder unbeaufsichtigter Zugang |
 | **Ohne Bollwerk** | E 1, A 5 |
-| **Bollwerke** | Datenträger im Rechenzentrum verschlüsselt (Ceph mit Verschlüsselung im Ruhezustand bzw. LUKS); PCs mit BitLocker, TPM und PIN; Handy mit Gerätesperre, Geräteschlüssel in Secure Enclave bzw. StrongBox, Sperre aus der Admin-App; Schlüssel des Signierdienstes nur verschlüsselt, Entsperren beim Start (O-32); externe Sicherungen verschlüsselt ([30](../docs/30-lokale-sicherung.md)); Diebstahl eines Geräts → Passkey und Geräteschlüssel in der Admin-App sperren |
+| **Bollwerke** | Datenträger im Rechenzentrum verschlüsselt (Ceph mit Verschlüsselung im Ruhezustand bzw. LUKS); PCs mit BitLocker, TPM und PIN; Handy mit Gerätesperre, Geräteschlüssel in Secure Enclave bzw. StrongBox, Sperre aus der Admin-App; Schlüssel des Signierdienstes nur verschlüsselt, Entsperren beim Start über Clevis/Tang (O-32); externe Sicherungen verschlüsselt ([30](../docs/30-lokale-sicherung.md)); Diebstahl eines Geräts → Passkey und Geräteschlüssel in der Admin-App sperren |
 | **Mit Bollwerk** | E 1, A 2 |
 
 #### 5. Externer (Angreifer aus dem Internet)
@@ -4521,7 +4531,7 @@ Aufschlag:  VK = Gestehungspreis × (1 + Aufschlag)
 Marge:      VK = Gestehungspreis ÷ (1 − Marge)
 ```
 
-Kap. 07 rechnet den Listenpreis weiter mit **Aufschlag**; die Schutzregel heißt ab jetzt **Mindestaufschlag** (bisher „Mindestmarge“) und meint den Aufschlag auf den Gestehungspreis. Zusätzlich gilt ein **Mindestdeckungsbeitrag je Bestellung nach Anwendung aller Vergünstigungen** (Vorschlag 5 % des Nettoumsatzes; O-83).
+Kap. 07 rechnet den Listenpreis weiter mit **Aufschlag**; die Schutzregel heißt ab jetzt **Mindestaufschlag** (bisher „Mindestmarge“) und meint den Aufschlag auf den Gestehungspreis. Zusätzlich gilt ein **Mindestdeckungsbeitrag je Bestellung nach Anwendung aller Vergünstigungen** **5 % des Nettoumsatzes** (entschieden 8.12.2026, O-83).
 
 **Automatische Preisfreigabe:** Die Grenze ±5 % wird immer gegen den **zuletzt manuell freigegebenen Referenzpreis** gerechnet, nicht gegen den letzten veröffentlichten Preis. Mehrere kleine Schritte summieren sich damit nicht unbemerkt.
 
@@ -5560,6 +5570,14 @@ Erst nach deiner Entscheidung werden die Punkte in den Plan übernommen (dann Fa
 ## Änderungen
 
 Ab Fassung 1.0.1 gilt: Jede Änderung, gleich von wem sie kommt (Wolfgang Preier oder weitere Prüfer), wird hier mit Wer, Was und Wann dokumentiert und bekommt die nächste Versionsnummer (Patch + 1).
+
+### 1.0.8 – 2026-12-08
+
+- Wer: Claude (Opus 5.5), nach den Antworten von Wolfgang Preier vom 8.12.2026, 02:45 Uhr.
+- **O-32 entschieden:** Entsperren des Signierdienstes über Clevis mit Tang-Server, Passphrase als Rückfall (Kap. 06, 18, 32).
+- **O-83 entschieden:** Mindestdeckungsbeitrag je Bestellung 5 % des Nettoumsatzes nach allen Vergünstigungen (Kap. 18, 42).
+- **O-64 erledigt, O-73:** NISG 2026 und GütbefG von Wolfgang heruntergeladen; offen bleibt die wortgenaue Prüfung V-09.
+- **O-61:** Wolfgang baut S-01 bis S-06 selbst ein. sedat `main` 0.2.8 (747deee) geprüft, 163 Bibliothekstests grün: S-02 (Antwortdauer je Pfad) und S-06 (Netzfilter je Pfad) vorhanden, S-01 bis auf Rate-Limit je Route vorhanden; S-03, S-04, S-05, S-07 offen. Fünf Hinweise in Kap. 28 (Körpergrenze gilt auch für Ströme, keine Leerlaufgrenze, IPv4-in-IPv6-Adressen bei `[::]`, HTTP/3 global, Test am echten Proxy fehlt).
 
 ### 1.0.7 – 2026-12-08
 

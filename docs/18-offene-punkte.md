@@ -29,7 +29,7 @@
 | O-29 | ~~Domain~~ **entschieden 8.12.2026:** `ppcshop.online`; Unteradressen wie im Plan (`www.`, `konto.`, `medien.`, `pay.`, `mcp.`, `admin.`, `offen.` …) | – | erledigt |
 | O-30 | ~~Erreichbarkeit admin~~ **entschieden 8.12.2026:** `admin.ppcshop.online` nur aus dem **lokalen Büronetz**. Fernzugriff ausschließlich über das VPN des Büros direkt ins Büronetz (Infrastruktur des Büros, nicht Teil des Shops). Externe Zugriffe laufen über ein **Internet-Transportnetz ohne Verbindung zum Admin-Netz** | – | erledigt |
 | O-31 | Signierte MCP-Bestellschnittstelle für Firmen: **8.12.2026: Inhalt des späteren App-Pakets** (Kap. 25) | Wolfgang Preier | später, mit der App |
-| O-32 | Entsperren des Signierdienstes beim Start: **Vorschlag 8.12.2026** Tang-Server im Admin-Netz (Clevis), Eingabe als Rückfall; kein virtuelles TPM (Begründung Kap. 06) | Wolfgang Preier | Woche 2 |
+| O-32 | ~~Entsperren des Signierdienstes~~ **entschieden 8.12.2026:** Clevis mit Tang-Server im Admin-Netz (zwei Tang-Server, beide Räume), Passphrase von Hand als Rückfall; kein virtuelles TPM (Kap. 06) | Wolfgang Preier | erledigt |
 | O-33 | Marktpreis-Quellen: Nutzungsbedingungen und `robots.txt` je Quelle; **später** (8.12.2026) | intern, ggf. Anwalt | später |
 | O-34 | ~~Etikettendrucker~~ **entschieden 6.12.2026: DYMO LabelWriter 5XL** am LAN beim Lagereingang in Pilgersdorf, Original-DYMO-Etiketten (11354 ablösbar); Haftung der Muster in Woche 10 prüfen | intern | Woche 10 |
 | O-35 | ~~Sätze~~ **entschieden 6.12.2026:** PC-Support 105 €/h, Datenlöschung 105 € je Datenträger, Entsorgung ab 10 kg 50 €, alles netto zzgl. USt; offen nur die Löschnorm (Verfahren) | intern | Woche 13 |
@@ -57,10 +57,10 @@
 | O-58 | ~~PostgreSQL fällt nicht aus~~ **neu 1.0.5:** Annahme entfällt; Ausfallmodell mit synchronem Bereitschaftsknoten, Schreibstopp und manuellem Wechsel ([40](40-ausfallmodell-integritaet.md)); Standort siehe O-81 | – | ersetzt |
 | O-59 | ~~Repository für den Gesamttest~~ **erledigt 6.12.2026:** Repository `ShopTest` angelegt | – | erledigt |
 | O-60 | ~~Eingang~~ **entschieden 6.12.2026:** sedat wird zentraler Eingang; Wolfgang baut sedat zum sicheren n:m-IP-Frontend-Proxy aus ([28](28-eingang-sedat-cluster.md)) | – | erledigt |
-| O-61 | sedat-Ausbau zum n:m-Proxy: **laut Wolfgang 8.12.2026 erledigt.** Prüfung von sedat `main` 0.2.6 (8.12.2026) siehe Kap. 28: vorhanden sind mehrere Instanzen, Angriffssperren und geteilte Sperrliste; im öffentlichen Stand nicht gefunden: Upstream-Pools, Gesundheitsprüfung, Limits und Netzfilter je Route, Austausch zwischen Rechnern (S-01 bis S-07). Bitte bestätigen, ob diese Teile in einem anderen Stand liegen | Wolfgang Preier | V-18 |
+| O-61 | sedat-Ausbau zum n:m-Proxy: **Wolfgang baut S-01 bis S-06 selbst ein (8.12.2026).** Geprüft in 0.2.8 (Kap. 28): S-02 und S-06 vorhanden, S-01 bis auf Rate-Limit je Route vorhanden; offen S-03, S-04, S-05, S-07; fünf Hinweise in Kap. 28 | Wolfgang Preier | V-18 |
 | O-62 | ~~Hosting als Dienstleistung~~ **geklärt 6.12.2026:** bleibt im Shop; Kalkulation **später** | Wolfgang Preier | später |
 | O-63 | ~~Externe VM~~ **entschieden 8.12.2026:** vorhanden, PPC hat eigene externe Server; Statusseite und Proben laufen dort | – | erledigt |
-| O-64 | Neue Rechtsquellen nachladen: **8.12.2026** Download von NISG 2026 und GütbefG schlug fehl, weil die Kennung fehlte; korrigiert in `recht/quellen.tsv` (NISG 2026: 20013065, GütbefG 1995: 10007643); erneut laden | Wolfgang Preier (Skript) | V-09 |
+| O-64 | ~~Neue Rechtsquellen nachladen~~ **erledigt 8.12.2026:** Kennungen korrigiert (NISG 2026: 20013065, GütbefG 1995: 10007643), Texte von Wolfgang heruntergeladen (Drive ShopPlan/recht/texte) | Wolfgang Preier (Skript) | erledigt |
 | O-65 | KI-VM: die KI bleibt lokal, mit oder ohne GPU; **später** (8.12.2026) | intern | später |
 | O-66 | Vergleichslisten: **später** (8.12.2026) | Wolfgang Preier | später |
 | O-67 | Gutscheine: Mehrzweck- oder Einzweckgutschein, Buchung und USt | Steuerberatung | V-01 |
@@ -69,7 +69,7 @@
 | O-70 | Anlagenverzeichnis: Preis (Vorschlag 19 € netto je Monat und Firma), Laufzeit; **später** (8.12.2026) | Wolfgang Preier | später |
 | O-71 | Siegel des Quartalsberichts: eigenes Siegel oder zusätzlich qualifiziertes eIDAS-Siegel; **später** (8.12.2026) | Wolfgang Preier | später |
 | O-72 | ~~Zustellstaffel~~ **entschieden 7.12.2026:** Staffel gilt für Laufkundschaft (Aufpreis 50 €/h auf die einfache Fahrzeit über der Grenze, je angefangene Viertelstunde, auch für Geräte); **Kunden mit Abnahmevertrag zahlen keine Zustellkosten**, gleich welcher Aufwand | – | erledigt |
-| O-73 | Fehlende Rechtsquellen: Kennungen für NISG 2026 und GütbefG **korrigiert 8.12.2026** (siehe O-64); erneut laden, dann wortgenaue Prüfung V-09 | intern, Rechtsprüfung | V-09 |
+| O-73 | Fehlende Rechtsquellen: NISG 2026 und GütbefG **heruntergeladen 8.12.2026** (siehe O-64); offen bleibt nur die wortgenaue Prüfung V-09 | intern, Rechtsprüfung | V-09 |
 | O-74 | Bezug von Distributoren im Ausland: Speichermedienvergütung (austro mechana) und Herstellerpflichten nach EAG-VO, Batterie- und Verpackungsverordnung (EDM) | WKO, Steuerberatung | V-24, Start 1 |
 | O-75 | Registrierkassenpflicht: bestätigen, dass Online-Zahlungen, Überweisung und Lastschrift keine Barumsätze sind und vor Ort nicht kassiert wird | Steuerberatung | V-01 |
 | O-76 | Entsorgung gegen Pauschale: Pflichten nach AWG (Abfallsammler, Aufzeichnungen, Erlaubnis), Abgrenzung zur kostenlosen Händler-Rücknahme nach EAG-VO | WKO | Start 1 |
@@ -79,7 +79,7 @@
 | O-80 | ~~Redis zum Start~~ **entschieden 7.12.2026:** kein Redis; Sitzungen, Warenkörbe, Tokens, Sperren in PostgreSQL | – | erledigt |
 | O-81 | ~~Fehlerdomänen~~ **entschieden 8.12.2026:** D2 = Bereitschaftsknoten auf einem **anderen Proxmox-Cluster in einem anderen Raum**, verbunden über eine doppelte, ausfallsichere 100-Gbit/s-LWL-Leitung; D3 = Administrationsdomäne **außerhalb** | – | erledigt |
 | O-82 | ~~Admin-Sicherheit~~ **entschieden 7.12.2026:** vier Stufen; **8.12.2026: Hardware-Schlüssel werden beschafft** | Wolfgang Preier | Woche 3 |
-| O-83 | ~~Sätze~~ **entschieden 8.12.2026:** interner Stundensatz **75 €** (wird sich noch ändern), km-Satz **0,35 €** (Elektrofahrzeuge); Mindestdeckungsbeitrag je Bestellung bleibt Vorschlag 5 % | Wolfgang Preier | Mindest-DB offen |
+| O-83 | ~~Sätze~~ **entschieden 8.12.2026:** interner Stundensatz **75 €** (wird sich noch ändern), km-Satz **0,35 €** (Elektrofahrzeuge); Mindestdeckungsbeitrag je Bestellung **5 %** des Nettoumsatzes nach allen Vergünstigungen | Wolfgang Preier | erledigt |
 | O-84 | ~~CSV~~ **entschieden 8.12.2026:** CSV wird nicht geprüft angenommen; der angemeldete Kunde lädt eine CSV-Datei **selbst auf der Webseite in seinen Warenkorb** hoch. Keine CSV per Mail. Was im Warenkorb landet, sieht und prüft der Kunde vor der Bestellung | – | erledigt |
 
 Entfallen gegenüber 0.4.1: O-10 (Hosting bei Malama, das Rechenzentrum stellt PPC selbst), O-11, O-16, O-17 (Barcode-Erkennung, jetzt eingebundene Bibliothek).

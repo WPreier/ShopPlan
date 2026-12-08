@@ -191,20 +191,20 @@ Die Schlüssel liegen im **Signierdienst `ppc-signer`** auf einer eigenen VM, ni
 |---|---|
 | Ort | eigene VM, nur aus der App-VM erreichbar |
 | Schlüssel | Ed25519 und ML-DSA-65 je Zweck: Journal-Siegel, Seiten-Manifeste, BuErf-Pakete, Releases |
-| Ablage | verschlüsselt auf der VM; Entschlüsselung beim Start mit einem Geheimnis, das nicht auf der VM liegt (Vorschlag O-32, siehe unten); Sicherungskopie offline |
+| Ablage | verschlüsselt auf der VM; Entschlüsselung beim Start mit einem Geheimnis, das nicht auf der VM liegt (entschieden O-32, siehe unten); Sicherungskopie offline |
 | Zugriff | HMAC-signierte Anfrage je Client; jeder Client darf nur seine Zwecke |
 | Prüfung | signiert nur Inhalte in erwarteter Form (z. B. Siegel mit lückenlosem Bereich, der an das letzte Siegel anschließt) |
 | Protokoll | jede Signatur mit Zweck, Hash und Zeitpunkt; das Protokoll wird selbst gesiegelt |
 | Öffentliche Schlüssel | im Repository, auf der Siegel-Seite und in jedem BuErf-Paket |
 
-### Entsperren beim Start (Vorschlag O-32, 8.12.2026)
+### Entsperren beim Start (entschieden O-32, 8.12.2026)
 
 **Frage von Wolfgang:** Was ist praktikabel, was ist ein virtuelles TPM, der Host hat doch ein TPM?
 
 - Ein **virtuelles TPM** (vTPM) ist ein in Software nachgebildetes TPM (unter Proxmox `swtpm`). Sein Zustand liegt als Datei auf dem Speicher des Clusters, neben der Platte der VM. Wer Zugriff auf den Speicher oder eine Sicherung der VM hat, hat damit auch das vTPM. Es schützt also kaum mehr als ein Schlüssel auf der Platte.
 - Das **TPM des Hosts** gehört dem Host. Proxmox reicht es nicht an eine VM durch, und eine VM, die mit einem bestimmten Host-TPM verheiratet ist, startet auf keinem anderen Knoten des Clusters mehr. Das verträgt sich nicht mit Umzug und Wiederanlauf (Kap. 40).
 
-**Praktikabel (Vorschlag):** Die Schlüsseldatei des Signierdienstes ist verschlüsselt. Beim Start entsperrt sie **Clevis** automatisch über einen **Tang-Server**, der im Admin-Netz läuft (getrennte kleine VM bzw. Gerät im anderen Raum). Tang gibt den Schlüssel nur her, wenn die VM ihn im richtigen Netz erreicht; eine gestohlene Platte oder Sicherung ist ohne Tang wertlos. Fällt Tang aus oder startet die VM woanders, entsperrt Wolfgang einmal **von Hand mit einer Passphrase** (Rückfall). Zwei Tang-Server (beide Räume) verhindern, dass ein Ausfall den Start blockiert. Kosten: keine Lizenz, wenige Stunden Einrichtung.
+**Entschieden (Wolfgang Preier, 8.12.2026, 02:45): Clevis/Tang.** Die Schlüsseldatei des Signierdienstes ist verschlüsselt. Beim Start entsperrt sie **Clevis** automatisch über einen **Tang-Server**, der im Admin-Netz läuft (getrennte kleine VM bzw. Gerät im anderen Raum). Tang gibt den Schlüssel nur her, wenn die VM ihn im richtigen Netz erreicht; eine gestohlene Platte oder Sicherung ist ohne Tang wertlos. Fällt Tang aus oder startet die VM woanders, entsperrt Wolfgang einmal **von Hand mit einer Passphrase** (Rückfall). Zwei Tang-Server (beide Räume) verhindern, dass ein Ausfall den Start blockiert. Kosten: keine Lizenz, wenige Stunden Einrichtung.
 
 ## Öffentliche Siegel
 
