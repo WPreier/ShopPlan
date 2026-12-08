@@ -46,7 +46,7 @@ Eine Abkürzung („nur das Geänderte testen“) gibt es beim Rauchtest nicht; 
 | IF-18 | **Etikettendrucker** DYMO LabelWriter 5XL | virtueller Drucker (PNG/PDF), QR wird aus dem Bild gelesen | Größe, Auflösung 300 dpi, Inhalt des QR | Drucker offline, Etiketten leer → Meldung in der Admin-App | Probedruck je Release auf dem echten Drucker |
 | IF-19 | **Apps** (iOS, Android, installierbare Web-App) | Simulator, Emulator, Playwright | Anfragen an `konto` | Anmeldung, Kauf, Zustellrolle | Store-Prüfung nicht simulierbar |
 | IF-20 | **Web** (`www`, `medien`, `konto`, `pay`, `mcp`, `kontakt`, `admin`, `status`) | Staging | TLS-Gruppe X25519MLKEM768, Header, Antwortcodes | Inhalt, Seiten-Generation, Signatur | – |
-| IF-21 | **Datenbank, Redis** | Staging | schreiben, lesen, Migration vor- und zurück | Journal-Quittung, Leiterwechsel | – |
+| IF-21 | **Datenbank** | Staging | schreiben, lesen, Migration vor- und zurück | `journal.buchen()`, Leiterwechsel, Wechsel auf den Bereitschaftsknoten | – |
 | IF-22 | **Signierdienst** | Staging | Signatur Ed25519 + ML-DSA-65 | ppc-verify bestätigt | – |
 | IF-23 | **MCP** (öffentlich, Admin) | Testclient | Werkzeugliste, Schemas | Antworten mit Quelle und Zeit | – |
 | IF-24 | **Zeit** (NTS) | Testuhr | – | Abweichung > 1 s → Alarm | – |

@@ -52,7 +52,7 @@ Alle unter `konto.ppcshop.online`.
 | | `POST /kompatibel` | Kompatibilitätsprüfung |
 | alarme | `POST /alarm`, `POST /newsletter` | Anmeldung mit Double-Opt-in ([21](21-marketing.md)) |
 | | `GET /bestaetigen/{token}` | Bestätigungslink |
-| zustellung | `/zustellung/*` | Zustell-API für die PWA (Passkey-Sitzung) |
+| zustellung | `/zustellung/*` | Zustell-API für die Zustellseite im Browser (Passkey-Sitzung) |
 | | `GET /q/{token}`, `POST /q/{token}` | Signierseite für den Empfänger (QR-Code, [09](09-lieferung.md)) |
 
 ## ppc-payhook
@@ -63,7 +63,7 @@ Eigener Prozess unter `pay.ppcshop.online`. Nimmt nur Webhooks von Stripe an, pr
 
 | Thema | Umsetzung |
 |---|---|
-| Sitzung | Zufalls-ID 256 Bit, Cookie `__Host-ppc`, Secure, HttpOnly, SameSite=Strict, nur auf `konto.ppcshop.online`; Inhalt in Redis; 30 min Leerlauf, max. 12 h |
+| Sitzung | Zufalls-ID 256 Bit, Cookie `__Host-ppc`, Secure, HttpOnly, SameSite=Strict, nur auf `konto.ppcshop.online`; Inhalt in PostgreSQL (`kurz.sitzung`); 30 min Leerlauf, max. 12 h |
 | CSRF | SameSite=Strict, Origin-Prüfung, Token in Formularen |
 | Anmeldung | **Passkey bevorzugt**; alternativ Passwort (Argon2id, Abgleich mit Liste geleakter Passwörter) plus TOTP; zehn Wiederherstellungscodes |
 | Kontosperre | steigende Wartezeit je Konto und je IP; Mail an Kunden |

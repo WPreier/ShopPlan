@@ -5,7 +5,7 @@
 ## Grundsätze
 
 1. **Statisch, was statisch sein kann.** Katalog-, Inhalts- und Rechtsseiten sowie Medien liefert seda hinter sedat.
-2. **Korrektur 1.0.5:** Dieser Grundsatz ist durch O-60 überholt: **sedat ist der einzige öffentliche Eingang**, die Dienste haben keine aus dem Internet erreichbaren Ports, `sedat-kern` ist ein versioniertes gemeinsames Crate aus dem sedat-Repository ([41](41-architektur-sicherheit-pruefung.md)). Bisher: ~~Jeder dynamische Dienst hat seinen eigenen Eingang.~~ APIs und MCP laufen nicht über sedat. Jeder öffentliche Dienst terminiert TLS selbst, mit einem lokal eingebundenen Klon der sedat-Bausteine. **Entschieden 6.12.2026 (O-60):** sedat wird zentraler Eingang für alle öffentlichen Namen (empfohlen in drei Instanzen: Web, Dienste, Verwaltung); Wolfgang baut sedat dazu zum n:m-IP-Frontend-Proxy aus ([28](28-eingang-sedat-cluster.md)). Jeder Dienst kann beides, die Umschaltung ist Konfiguration.
+2. **sedat ist der einzige öffentliche Eingang** (O-60). Alle Namen laufen über sedat, das nach Name und Pfad auf Upstream-Pools verteilt; die Dienste haben keine aus dem Internet erreichbaren Ports. `sedat-kern` ist ein versioniertes gemeinsames Crate aus dem sedat-Repository für interne TLS-Verbindungen ([28](28-eingang-sedat-cluster.md), [41](41-architektur-sicherheit-pruefung.md)).
 3. **Kerndienste sind nie öffentlich.** Sie sind nur aus dem internen Netz erreichbar.
 4. **Keine eigene PKI.** Server weisen sich mit Let's-Encrypt-Zertifikaten aus, Personen mit Passkeys, Dienste untereinander mit privaten Geheimnissen (HMAC-signierte Anfragen).
 5. **Alles ist Open Source.** Sicherheit beruht auf Geheimnissen und Schlüsseln, nicht auf verborgenem Code.
@@ -14,7 +14,7 @@
 
 | Komponente | Aufgabe | Technik | Status |
 |---|---|---|---|
-| sedat | öffentlicher Eingang für die statischen Seiten: TLS 1.3 mit X25519MLKEM768, h2/h3, Limits, IP-Sperren, ACME | Rust | vorhanden 0.2.4: PQC, Sicherheits-Header, Antwort-Header je Route |
+| sedat | **einziger öffentlicher Eingang** für alle Namen: TLS 1.3 mit X25519MLKEM768, h2/h3, ACME DNS-01 mit ARI, Limits und Netzfilter je Route, Upstream-Pools mit Gesundheitsprüfung und Wiederholung, Angriffssperren | Rust | vorhanden **0.2.10** (geprüft 8.12.2026, [28](28-eingang-sedat-cluster.md)) |
 | seda | statische Seiten und Medien aus dem Speicher | Rust | vorhanden 0.2.4, **unverändert** ([03](03-webseiten-seda.md)) |
 | `sedat-kern` | **versioniertes gemeinsames Crate aus dem sedat-Repository** (kein lokaler Klon, Korrektur 1.0.5): TLS mit aws-lc-rs, ACME DNS-01, Limits, Sperren, Audit-Log, Prometheus | Rust-Crate im PPCShop-Workspace | neu (aus sedat übernommen) |
 | `ppc-edge` | ein Programm mit Modulen: Konto, Warenkorb, Kasse, Suche, Preise/Lager, Widerruf, Rückgabe, Alarme, Newsletter, Zustellung, Signierseite für Empfänger | Rust, je Modul eigener Listener möglich | neu |
@@ -40,7 +40,7 @@
 | `ppc-probe` | aktive Proben, öffentliche Statusseite `status.ppcshop.online` mit Grün/Orange/Rot ([33](33-ueberwachung-statusseite.md)) | Rust | neu |
 | `ppc-ki` | einzige Stelle zur lokalen KI (ollama): Suche mit RAG, Begleittexte für Angebote und Freigaben, Mail-Bestellungen lesen, Mailvorlagen, Zubehör-Vorschläge ([34](34-ki-lokal.md)) | Rust; ollama auf eigener KI-VM mit GPU | neu |
 | `ppc-spiegel` | lokale Sicherung aller Bestände auf dem PC von Wolfgang, unabhängig von GitHub ([30](30-lokale-sicherung.md)) | PowerShell | neu |
-| `ppc-bank` | EBICS: camt.053/054 abholen, pain.008 (Lastschrift) und pain.001 (Erstattungen) einreichen | Rust | neu |
+| `ppc-bank` | Bankdateien: camt.053/054 einlesen, pain.008 und pain.001 erzeugen; bis 2027 Dateiaustausch über George, danach EBICS (O-14, O-87): camt.053/054 abholen, pain.008 (Lastschrift) und pain.001 (Erstattungen) einreichen | Rust | neu |
 | `ppc-buerf` | BuErf-Paket je Monat | Rust | neu |
 | `ppc-stats` | Statistik aus Logs, ohne Cookies | Rust | neu |
 | BuErf-Brücke | Annahme und Prüfung der Pakete neben dem BMD-Server | Rust, eigenes Repository **`PPCBuErf`** (angelegt 6.12.2026, O-26) | optional |
@@ -48,7 +48,7 @@
 | Redis | **zum Start entfallen (entschieden O-80)**; Sitzungen, Warenkörbe, Tokens in PostgreSQL | Linux | später bei Bedarf |
 | PPC Admin | Verwaltung | Windows, WPF, .NET 10 | neu |
 | Zustellseite | Zusteller-ID mit Passkey, Touren, Scan, Übergabe, Passwortsafe (Passkey-PRF), Zeiterfassung mit GPS, Standort alle 5 Minuten bei geöffneter Seite ([09](09-lieferung.md)) | Browser, Teil von ppc-edge | neu, Vorgabe 7.12.2026 |
-| Ticketsystem | Tickets | bestehendes Produkt | Anbindung über Stub ([11](11-support-nachverfolgung.md)) |
+| Ticketsystem | Tickets | bestehendes externes Produkt | allgemeine Ticketschnittstelle in beide Richtungen mit HMAC ([11](11-support-nachverfolgung.md)) |
 | `ppc-testclient`, `ppc-test-mcp` | automatische und KI-gestützte Tests | Rust | neu |
 
 ## Adressen
@@ -59,11 +59,11 @@ Die Domain des Shops ist **`ppcshop.online`** (entschieden 8.12.2026, O-29):
 |---|---|---|
 | `www.ppcshop.online` | sedat → seda-seiten | Katalog, Inhalts- und Rechtsseiten, Dateien der Zustellseite |
 | `medien.ppcshop.online` | sedat → seda-medien | Bilder, 3D-Modelle, Datenblätter |
-| `konto.ppcshop.online` | ppc-edge | alle dynamischen Seiten und APIs (Konto, Warenkorb, Kasse, Suche, Widerruf, Rückgabe, Alarme, Zustell-API, Signierseite) |
-| `pay.ppcshop.online` | ppc-payhook | Webhooks der Zahlungsanbieter |
-| `mcp.ppcshop.online` | ppc-mcp | MCP (Streamable HTTP) |
-| `kontakt.ppcshop.online` | tannbru | Kontaktformular, ALTCHA |
-| `admin.ppcshop.online` | ppc-core Admin-API und Admin-MCP | nur aus dem lokalen Büronetz; Fernzugriff nur über das VPN des Büros ins Büronetz (O-30) |
+| `konto.ppcshop.online` | sedat → ppc-edge | alle dynamischen Seiten und APIs (Konto, Warenkorb, Kasse, Suche, Widerruf, Rückgabe, Alarme, Zustell-API, Signierseite) |
+| `pay.ppcshop.online` | sedat → ppc-payhook | Webhooks der Zahlungsanbieter |
+| `mcp.ppcshop.online` | sedat → ppc-mcp | MCP (Streamable HTTP) |
+| `kontakt.ppcshop.online` | sedat → tannbru | Kontaktformular, ALTCHA |
+| `admin.ppcshop.online` | sedat (Netzfilter: nur Büronetz) → ppc-core Admin-API und Admin-MCP | nur aus dem lokalen Büronetz; Fernzugriff nur über das VPN des Büros ins Büronetz (O-30) |
 | `status.ppcshop.online` | sedat → seda auf der externen Status-VM | öffentliche Statusseite ([33](33-ueberwachung-statusseite.md)) |
 
 Alle Adressen gehören zur selben Domain und sind damit „same-site“: Das Sitzungscookie mit `SameSite=Strict` funktioniert, Formulare auf `www` senden an `konto`. Jede Adresse hat ein eigenes Let's-Encrypt-Zertifikat über DNS-01.
@@ -72,17 +72,17 @@ Alle Adressen gehören zur selben Domain und sind damit „same-site“: Das Sit
 
 | Zone | Rechner | Dienste | Erreichbar von |
 |---|---|---|---|
-| Rand | Edge-VM | sedat, seda, ppc-pubd, ppc-edge, ppc-payhook, ppc-mcp, tannbru | Internet nur auf 443 |
+| Rand | Edge-VM | sedat, seda, ppc-pubd, ppc-edge, ppc-payhook, ppc-mcp, tannbru | Internet nur auf 443 (TCP und UDP für HTTP/3), und nur zu sedat |
 | Kern | App-VM | ppc-core, ppc-admin-mcp, ppc-ledger, ppc-verify, Importe, Crawler, ppc-sitegen, ppc-docgen, ppc-bank, ppc-buerf, ppc-stats, M-Con | Edge-VM und Büro über TLS |
 | Signatur | Signier-VM | ppc-signer | nur App-VM |
 | Routing | Routing-VM | Valhalla (`ppc-route`) | nur App-VM |
 | KI | KI-VM mit GPU | ollama, Modell, Einbettungen | nur `ppc-ki` auf der App-VM |
 | Extern | kleine VM bei einem anderen Anbieter in der EU | ppc-probe, Statusseite | Internet auf 443 |
-| Daten | Daten-VM | PostgreSQL, Redis | nur App-VM |
+| Daten | Daten-VM D1 und Bereitschafts-VM D2 (anderer Raum, O-81) | PostgreSQL | nur App-VM |
 | Archiv | WORM-Objektspeicher | Belege, Siegel, Manifeste | App-VM |
 | Büro | Pilgersdorf | Admin-PCs, KI-Laufzeit, Zustellgeräte (unterwegs über das Internet) | – |
 
-Rechenzentrum, Cluster, Netz und Sicherung verantwortet PPC selbst (Proxmox-Cluster mit Ceph, mehrfache Absicherung, Starlink als Management-Rückfall, dreifache Sicherung lokal und entfernt). Der Plan nimmt an, dass diese Ebene immer funktioniert.
+Rechenzentrum, Cluster, Netz und Sicherung verantwortet PPC selbst (Proxmox-Cluster mit Ceph, mehrfache Absicherung, Starlink als Management-Rückfall, dreifache Sicherung lokal und entfernt). Für den Shop gilt trotzdem das Ausfallmodell aus [40](40-ausfallmodell-integritaet.md): Ausfälle einzelner Knoten, eines Raums (D1) oder des ganzen Rechenzentrums sind beschrieben und geübt.
 
 Die Edge-VM hat weder Datenbankzugang noch Geheimnisse der Kerndienste außer den eigenen HMAC-Schlüsseln zu ppc-core.
 
@@ -92,12 +92,12 @@ Die Edge-VM hat weder Datenbankzugang noch Geheimnisse der Kerndienste außer de
 |---|---|---|
 | ADR-01 | Eigenbau statt Shop-Software, Open Source | keine Abhängigkeit; verkauft wird die Dienstleistung |
 | ADR-02 | Statische Seiten über sedat und seda | kleinste Angriffsfläche, schnell, billig |
-| ADR-03 | APIs und MCP als eigene Dienste mit eigenem TLS-Eingang (`sedat-kern`) | Vorgabe; Trennung der Angriffsflächen, unabhängige Updates |
+| ADR-03 | APIs und MCP als eigene Dienste **hinter sedat** als einzigem Eingang (O-60, ersetzt den früheren eigenen TLS-Eingang je Dienst) | Vorgabe; ein Eingang mit Limits, Netzfilter und Sperren je Route; Dienste ohne öffentliche Ports |
 | ADR-04 | `ppc-edge` als ein Programm mit Modulen; `ppc-payhook` und `ppc-mcp` getrennt | weniger Betriebsaufwand für eine Person; Webhooks und MCP haben andere Angriffsflächen |
 | ADR-05 | ppc-core als modularer Monolith; ppc-ledger, ppc-signer und ppc-verify getrennt | einfacher Betrieb, getrennte Rechte am Journal und an den Schlüsseln |
 | ADR-06 | PostgreSQL als einzige Datenbank | Open Source, beste Rust-Unterstützung, PITR |
 | ADR-07 | Journal über geschützte Datenbankfunktion in derselben Transaktion (O-79, ersetzt Postausgang), Rechte-Trennung, Hash-Kette, hybriden Siegeln, WORM-Kopie und öffentlichen Siegeln | Unveränderbarkeit unabhängig prüfbar ([06](06-journal.md)) |
-| ADR-08 | Redis als Cache, nie Quelle der Wahrheit | Vorgabe; Valkey gleichwertig |
+| ADR-08 | Kein Redis zum Start; falls später nötig, nur als Cache, nie Quelle der Wahrheit (O-80) | Vorgabe; Valkey gleichwertig |
 | ADR-09 | Importmodule und Crawler als Rust-Binaries mit systemd-Timern | kein Python/PHP, einzeln austauschbar |
 | ADR-10 | Admin als WPF-App (.NET 10), strikt getrennt über Admin-API und Admin-MCP | Windows Hello und Passkeys; spätere Zusammenführung mit CurdCMS bleibt möglich |
 | ADR-11 | Zustellung als **einfache Webseite im Browser** (Vorgabe 7.12.2026; die native Zusteller-Rolle aus O-53 ist aufgehoben) | Handy-Apps später; Standort nur bei geöffneter Seite, Passwortsafe über Passkey-PRF |
@@ -124,7 +124,7 @@ Die Edge-VM hat weder Datenbankzugang noch Geheimnisse der Kerndienste außer de
 | ADR-33 | Zahlung zweigeteilt: Zahlungs-API in Rust, Plugins je Anbieter in beliebiger Sprache über ein versioniertes lokales Protokoll ([08](08-zahlung.md)) | mPAY24 nur SOAP; Anbieter austauschbar, ohne den Kern zu ändern |
 | ADR-34 | Release-Zyklus nach Fehlerklassen; jedes Update mit Rückfall auf die Vorversion (expand/contract, vorwärtsverträgliches Journal) ([36](36-release-zyklus-rueckfall.md)) | Vorgabe 7.12.2026 |
 | ADR-35 | Zustellung und QR-Seiten nur im Browser, keine Handy-App zum Start ([09](09-lieferung.md)) | Vorgabe 7.12.2026 |
-| ADR-20 | Verworfen: Shopware, Odoo, WooCommerce, Shopify, nopCommerce, MS SQL Server, jede Art von VPN, eigene PKI, Offline-Zustellseite, CurdCMS-Einbindung, Gastbestellung, CSV-Bestellung, Streckengeschäft, Marktplätze, Miete und Leasing | siehe Fassungen 0.2 bis 0.4.1 und Review |
+| ADR-20 | Verworfen: Shopware, Odoo, WooCommerce, Shopify, nopCommerce, MS SQL Server, jede Art von VPN im Shop (das Büro-VPN für den Admin-Fernzugang gehört nicht zum Shop, O-30), eigene PKI, Offline-Zustellseite, CurdCMS-Einbindung, Gastbestellung, CSV-Bestellung per Mail (CSV-Upload in den eigenen Warenkorb ist erlaubt, O-84), Streckengeschäft, Marktplätze, Miete und Leasing | siehe Fassungen 0.2 bis 0.4.1 und Review |
 
 ## Programmiersprachen
 

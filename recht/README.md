@@ -34,7 +34,7 @@ Stand: 5. Dezember 2026, ergänzt 7. Dezember 2026 (Plan 1.0.2). Diese Sammlung 
 | 11.12.2027 | Cyber Resilience Act voll anwendbar | eigene Software: Sicherheitsanforderungen, SBOM, Konformität; Händlerpflichten bei Hardware |
 | 2027 | Let's Encrypt: Merkle Tree Certificates produktiv | Umstieg auf post-quanten-sichere Zertifikate (sedat und sedat-kern) |
 | 12.09.2025 / 12.09.2026 | Daten-Verordnung (Data Act): Informationspflichten beim Verkauf vernetzter Produkte; Gestaltungspflichten für ab 12.9.2026 in Verkehr gebrachte Produkte | Pflichtblock „Datenzugang“ bei vernetzten Produkten aus Herstellerangaben (Prüfung O-64) |
-| 31.07.2026 | Recht auf Reparatur (RL (EU) 2024/1799), Umsetzung in nationales Recht | Hinweis auf Reparaturmöglichkeiten, Reparatur-Informationsformular, wenn PPC Reparaturen anbietet (Prüfung O-64) |
+| 1.10.2026 | Recht auf Reparatur (RL (EU) 2024/1799), umgesetzt mit dem Warenreparaturrichtlinie-Umsetzungsgesetz (BGBl I 60/2026; KSchG, VGG, VBKG) | Verlängerung der Gewährleistung um ein Jahr, wenn der Verbraucher Verbesserung wählt ([10](../docs/10-rueckgaben-guthaben.md)); Europäisches Reparaturformular (30 Tage bindend), wenn PPC Reparaturen anbietet; Reparaturpflichten nur für Hersteller bzw. ersatzweise Einführer und Händler bestimmter Produktgruppen (V-41) |
 | laufend | Ökodesign-Verordnung (VO (EU) 2024/1781): Vernichtungsverbot unverkaufter Ware gilt nicht für Kleinst- und Kleinunternehmen; digitaler Produktpass je Produktgruppe, sobald delegierte Rechtsakte gelten | Feld für den Produktpass-Link je Artikel vorgesehen |
 | laufend | NIS-2 und österreichische Umsetzung: PPC ist als Kleinstunternehmen voraussichtlich nicht erfasst (Rechenzentrumsdienste erst ab mittlerer Größe) | Betroffenheit prüfen (O-64); Maßnahmen aus [32](../docs/32-selbstangriff-sicherheit.md) gelten ohnehin |
 | laufend | Digital Services Act: der Shop ist keine Plattform (keine fremden Händler), nur allgemeine Pflichten für Vermittlungsdienste kommen in Frage | Prüfung O-64 |
@@ -50,12 +50,12 @@ Die Spalte „Umsetzung“ verweist auf Kapitel in [`docs/`](../docs/).
 | Pflicht | Grundlage | Umsetzung |
 |---|---|---|
 | Vorvertragliche Informationen (wesentliche Eigenschaften, Gesamtpreis brutto, Lieferkosten, Lieferzeit, Zahlungsarten, Rücktrittsrecht, Gewährleistung, Kontakt) | § 4 FAGG, Art 6 VRRL | Kasse zeigt alle Punkte vor dem Bestellbutton ([04](../docs/04-dienste-api-mcp.md)) |
-| Neue Informationen ab 27.9.2026: harmonisierter Hinweis zur gesetzlichen Gewährleistung, Label für gewerbliche Haltbarkeitsgarantie des Herstellers, Software-Aktualisierungen, Reparierbarkeit, soweit vom Hersteller verfügbar | RL (EU) 2024/825, DVO (EU) 2025/1960, FAGG/KSchG idF VerbRÄG 2026 | Pflichtblöcke im Produkt-Template; Felder im Katalog ([03](../docs/03-webseiten-seda.md), [07](../docs/07-import-preis.md)) |
+| Neue Informationen ab 27.9.2026: harmonisierter Hinweis zur gesetzlichen Gewährleistung, Label für gewerbliche Haltbarkeitsgarantie des Herstellers, Software-Aktualisierungen, Reparierbarkeit, soweit vom Hersteller verfügbar | RL (EU) 2024/825, DVO (EU) 2025/1960, FAGG/KSchG idF VerbRÄG 2026 (BGBl I 59/2026, in Kraft teils 27.9., teils 1.10.2026) | Pflichtblöcke im Produkt-Template; Felder im Katalog ([03](../docs/03-webseiten-seda.md), [07](../docs/07-import-preis.md)) |
 | Bestellbutton eindeutig beschriftet | § 8 Abs 2 FAGG | „Zahlungspflichtig bestellen“ |
 | Eingabefehler vor Absenden korrigierbar, Zugang bestätigen | §§ 9–11 ECG | Zusammenfassung mit „Ändern“, sofortige Eingangsbestätigung |
 | Bestätigung auf dauerhaftem Datenträger | § 7 Abs 3 FAGG | PDF/A mit AGB, Belehrung, Formular über M-Con; .eml-Hash im Journal ([11](../docs/11-support-nachverfolgung.md)) |
 | Rücktritt 14 Tage, Muster-Belehrung und Muster-Formular | §§ 11–13 FAGG, Anhang I | Rechtstexte, Konto, Rückgabeprozess ([10](../docs/10-rueckgaben-guthaben.md)) |
-| Widerrufsbutton (Online-Rücktrittsfunktion) ab 1.10.2026 | § 13a FAGG idF VerbRÄG 2026, RL (EU) 2023/2673 | Seite „Vertrag widerrufen“ auf `konto.ppcshop.online` ohne Anmeldung, Bestätigung „Widerruf bestätigen“, sofortige Eingangsbestätigung per Mail mit Zeitpunkt ([04](../docs/04-dienste-api-mcp.md), [10](../docs/10-rueckgaben-guthaben.md)) |
+| Widerrufsbutton (Online-Rücktrittsfunktion) ab 1.10.2026 | § 13a FAGG idF VerbRÄG 2026 (BGBl I 59/2026), RL (EU) 2023/2673 | Seite „Vertrag widerrufen“ auf `konto.ppcshop.online` ohne Anmeldung, Bestätigung „Widerruf bestätigen“, sofortige Eingangsbestätigung per Mail mit Zeitpunkt ([04](../docs/04-dienste-api-mcp.md), [10](../docs/10-rueckgaben-guthaben.md)) |
 | Rückzahlung binnen 14 Tagen, gleiches Zahlungsmittel | § 14 FAGG | Erstattung nur per Überweisung (pain.001 über EBICS), bei Karte/eps mit ausdrücklicher Vereinbarung „Erstattung auf mein Bankkonto“ (R-41, O-49); Guthaben nur auf ausdrückliche Wahl |
 | Ausnahmen vom Rücktritt, z. B. nach Kundenspezifikation angefertigte Waren | § 18 Abs 1 Z 3 FAGG | Pakete werden nur an Firmen verkauft (O-19, 6.12.2026), dort gilt das FAGG nicht; einzelne Artikel für Privatkunden ohne Ausnahme |
 | Impressum, Offenlegung, Geschäftsangaben | § 5 ECG, § 25 MedienG, § 14 UGB, § 63 GewO | statische Seite aus Markdown im Repo `inhalte/` ([03](../docs/03-webseiten-seda.md), [24](../docs/24-rechtstexte.md)) |
@@ -149,11 +149,11 @@ Frage von Wolfgang Preier (7.12.2026): Sind alle vorliegenden Rechtstexte eingeb
 
 | Punkt | Stand |
 |---|---|
-| Heruntergeladene Texte | 57 Rechtsquellen plus `MANIFEST.tsv` (34 EU-Rechtsakte, 23 österreichische Gesetze und Verordnungen), Abruf 5.12.2026, im Drive-Ordner `ShopPlan/recht/texte` |
-| Im Plan berücksichtigt | **alle 57**: jede Quelle ist in den Tabellen oben einer Pflicht und einem Kapitel zugeordnet |
+| Heruntergeladene Texte | **alle 67 Quellen** aus `quellen.tsv` (39 EU-Rechtsakte, 28 österreichische Gesetze und Verordnungen) plus `MANIFEST.tsv` mit SHA-256, Abruf von Wolfgang Preier am **8.12.2026** (Fassung vom 8.12.2026), im Drive-Ordner `ShopPlan/recht/texte` |
+| Im Plan berücksichtigt | **alle 67**: jede Quelle ist in den Tabellen oben einer Pflicht und einem Kapitel zugeordnet |
 | Wortgenauer Abgleich jeder Zeile mit dem Originaltext | **noch nicht gemacht**; das ist Aufgabe V-09 (Rechtsprüfung), sinnvoll zusammen mit den AGB-Entwürfen |
-| In `quellen.tsv`, aber **noch nicht heruntergeladen** | Data Act, Recht auf Reparatur (gleich EU-REPARATUR), Ökodesign-Verordnung, NIS-2-Richtlinie, Digital Services Act (O-64) |
-| **Fehlt noch** (neu in `quellen.tsv` mit Status „prüfen“) | NISG 2026, Urheberrechtsgesetz (§ 42b Speichermedienvergütung), Güterbeförderungsgesetz (Werkverkehr, O-08), Arbeitszeitgesetz, ArbVG und AVRAG (GPS und Zeiterfassung bei Mitarbeitern) |
+| Nachgeladen am 8.12.2026 | Data Act, Recht auf Reparatur, Ökodesign-Verordnung, NIS-2-Richtlinie, DSA, NISG 2026 (20013065), Urheberrechtsgesetz, Güterbeförderungsgesetz (10007643), AZG, ArbVG, AVRAG (O-64 erledigt) |
+| Noch nicht im RIS konsolidiert | Produkthaftungsgesetz 2026 (Umsetzung RL 2024/2853; Entwurf in Begutachtung bis 12.11.2026, geplant ab 9.12.2026): nach Kundmachung `AT-PHG` neu laden (V-40) |
 | Weiter zu klären | Registrierkassenpflicht: Online-Zahlungen und Überweisungen sind voraussichtlich nicht betroffen; nur falls je Karte vor Ort kassiert würde (O-75, Steuerberatung) |
 | Keine Gesetze, aber nötig | AGB-Vorlagen der WKO und des FEEI ([24](../docs/24-rechtstexte.md)), WKO-Merkblätter zu Widerrufsbutton, EAG-VO und Speichermedienvergütung |
 

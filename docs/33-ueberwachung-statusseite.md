@@ -44,7 +44,6 @@
 | Eingang | jeder sedat-Knoten: `/ready`, TLS-Gruppe, Zertifikat-Restlaufzeit, Anteil klassischer Rückfälle | 1 min |
 | Dienste | jeder Knoten von ppc-edge, ppc-core, ppc-payhook, ppc-mcp: `/ready` | 30 s |
 | Datenbank | Schreiben und Lesen einer Probezeile, Replikationsverzug, WAL-Archiv aktuell | 1 min |
-| Redis | Schreiben, Lesen | 1 min |
 | Journal | gescheiterte `journal.buchen()`-Aufrufe, Testbuchung der Probe, ppc-verify der letzten Stunde | 1 min / 1 h |
 | Signierdienst | Testsignatur und Prüfung | 5 min |
 | WORM | Testobjekt schreiben, lesen; Löschversuch muss scheitern | täglich |

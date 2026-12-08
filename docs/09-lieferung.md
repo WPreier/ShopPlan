@@ -116,7 +116,7 @@ ppc-core bildet aus offenen Lieferungen Touren je Tag, nach PLZ-Gebiet und Zeitf
 ## Paket Österreich
 
 1. **Gewicht** inklusive Verpackung je Packstück, **exakt** mit der eigenen Waage gewogen (O-02 entschieden).
-2. **Etikett und Sendungsnummer** über die Schnittstelle des Paketdienstes (O-15).
+2. **Etikett und Sendungsnummer** über die Schnittstelle des Paketdienstes (O-15, ab 2027). **Bis dahin (Vorschlag O-87):** Etikett im Geschäftskundenportal des Paketdienstes erstellen, Sendungsnummer in der Admin-App erfassen (Prüfung des Formats je Paketdienst); der Sendungsstatus wird bis zur Schnittstelle über den Link des Paketdienstes angezeigt.
 3. **PAKET_VERSANDT** ins Journal mit Packstück-ID, Inhalt mit Seriennummern, Verpackungsmaterialien und Gewicht, Paketdienst und Sendungsnummer.
 4. **Versandverpackungen** werden lizenziert (O-04).
 5. **Sendungsstatus** wird regelmäßig abgefragt und im Konto angezeigt.

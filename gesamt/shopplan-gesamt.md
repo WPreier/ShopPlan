@@ -1,4 +1,4 @@
-# ShopPlan 1.0.8 – Gesamtdokument
+# ShopPlan 1.0.9 – Gesamtdokument
 
 Automatisch erzeugt mit `gesamt/erzeugen.sh` aus den Einzeldateien dieses Repositorys. Maßgeblich sind die Einzeldateien; bei Abweichung gilt die Einzeldatei. Links zeigen auf die Einzeldateien im Repository.
 
@@ -6,7 +6,7 @@ Automatisch erzeugt mit `gesamt/erzeugen.sh` aus den Einzeldateien dieses Reposi
 
 Planung, Spezifikation und Dokumentation von **PPCShop**, dem selbst gebauten Webshop von PPC (Pilgersdorf) für IT-Komplettsysteme, Peripherie, Hosting und eigene Software-Abos.
 
-**Aktuelle Fassung: 1.0.8 vom 8. Dezember 2026** (in Prüfung; jede Änderung bekommt eine neue Versionsnummer und einen Eintrag im [CHANGELOG](../CHANGELOG.md))
+**Aktuelle Fassung: 1.0.9 vom 8. Dezember 2026** (in Prüfung; jede Änderung bekommt eine neue Versionsnummer und einen Eintrag im [CHANGELOG](../CHANGELOG.md))
 
 ### Kurz gesagt
 
@@ -81,8 +81,10 @@ Die rechtlichen Abschnitte ordnen Pflichten der technischen Umsetzung zu und ers
 
 ## 00 Übersicht
 
-Fassung 1.0.8 · Stand 8. Dezember 2026 · in Prüfung durch Wolfgang Preier und weitere Prüfer · ersetzt 1.0.7
+Fassung 1.0.9 · Stand 8. Dezember 2026 · in Prüfung durch Wolfgang Preier und weitere Prüfer · ersetzt 1.0.8
 
+> **Fassung 1.0.9 (8.12.2026), Durchsicht auf Vollständigkeit und Widerspruchsfreiheit:** sedat 0.2.10 geprüft (S-01 bis S-06 umgesetzt, Regeln für die Konfiguration, [28](../docs/28-eingang-sedat-cluster.md)). Alte Texte an die Entscheidungen angeglichen (kein Redis, `journal.buchen()`, sedat als einziger Eingang, Erstattung, Anlagenverzeichnis, Admin-Stufen, Mitarbeiter, Datenlöschung). Neue Rechtslage eingearbeitet: VerbRÄG 2026 (BGBl I 59/2026), Recht auf Reparatur (BGBl I 60/2026), Produkthaftung neu (PHG 2026), KI-VO Art 50, Let's Encrypt 2027/2028, Windows-PQC. Neue offene Punkte O-85 (Eigenbau-Geräte), O-86 (mehrere aktive sedat-Knoten), O-87 (Übergang bis EBICS und Paketschnittstelle).
+>
 > **Fassung 1.0.8 (8.12.2026):** Entschieden: Entsperren des Signierdienstes über Clevis/Tang (O-32), Mindestdeckungsbeitrag 5 % (O-83). Rechtstexte NISG 2026 und GütbefG geladen (O-64). sedat 0.2.8 geprüft: S-02 und S-06 vorhanden, S-01 bis auf Rate-Limit je Route (O-61, [28](../docs/28-eingang-sedat-cluster.md)).
 >
 > **Fassung 1.0.7 (8.12.2026):** Domain **`ppcshop.online`** (O-29). Weitere Antworten von Wolfgang Preier zu 31 offenen Punkten eingetragen ([18](../docs/18-offene-punkte.md)): u. a. Bereitschaftsknoten in anderem Raum (O-81), Admin nur aus dem Büronetz (O-30), Monats-Release erster Dienstag 20:00 (O-77), qualifizierter Zeitstempel (O-21), Sätze 75 €/h und 0,35 €/km (O-83), CSV-Upload in den Warenkorb (O-84), Vorschlag Ticketschnittstelle (O-24) und Entsperren des Signierdienstes (O-32), Prüfung von sedat 0.2.6 (O-61).
@@ -102,7 +104,7 @@ PPC baut den Shop **vollständig selbst** und veröffentlicht ihn **vollständig
 
 ### Der Aufbau in einem Absatz
 
-**sedat** liefert über **seda** die statischen Seiten aus. Alles Dynamische läuft über **eigene Dienste mit eigenem TLS-Eingang**: `ppc-edge` (Konto, Warenkorb, Kasse, Suche, Widerruf, Zustellung), `ppc-payhook` (Zahlungs-Webhooks) und `ppc-mcp` (MCP für KI-Assistenten). Jeder dieser Dienste nutzt einen lokal eingebundenen Klon der sedat-Bausteine (TLS mit X25519MLKEM768, Limits, Sperren). Dahinter arbeiten die **Kerndienste in Rust** mit **PostgreSQL** als einziger Quelle der Wahrheit und **Redis** als Cache. **ppc-ledger** schreibt als einziger Dienst ins **unveränderliche Journal**, ein getrennter **Signierdienst** siegelt es, die Siegel werden **öffentlich** gemacht. **M-Con** verschickt alle Mails. Bezahlt wird per **Direktüberweisung mit EPC-QR**, **SEPA-Lastschrift über EBICS**, **Stripe** (Karte, eps, Apple Pay, Google Pay; über die Zahlungs-API `ppc-pay` mit Plugins, mPAY24 später nur bei Bedarf), Kundenguthaben oder auf Rechnung; Guthaben wird normalerweise aufs Bankkonto zurücküberwiesen. Rechnungen entstehen als **PDF/A mit einer Vorlagen-Engine** und als **E-Rechnung (ebInterface)**. Monatlich geht ein **BuErf-Paket** an die **Steuerberatung (BMD)**. Verwaltet wird über eine **Windows-App (WPF)**, die nur über API und MCP mit dem Kern spricht. Tickets laufen über **Ticketsystem**.
+**sedat** liefert über **seda** die statischen Seiten aus. **sedat ist der einzige öffentliche Eingang** (O-60) und verteilt nach Name und Pfad auf Upstream-Pools mit Gesundheitsprüfung ([28](../docs/28-eingang-sedat-cluster.md)). Alles Dynamische läuft über **eigene Dienste hinter sedat**: `ppc-edge` (Konto, Warenkorb, Kasse, Suche, Widerruf, Zustellung), `ppc-payhook` (Zahlungs-Webhooks) und `ppc-mcp` (MCP für KI-Assistenten). Diese Dienste nutzen die Bibliothek `sedat-kern` für interne TLS-Verbindungen (X25519MLKEM768). Dahinter arbeiten die **Kerndienste in Rust** mit **PostgreSQL** als einziger Quelle der Wahrheit (kein Redis, O-80; synchroner Bereitschaftsknoten, [40](../docs/40-ausfallmodell-integritaet.md)). Ins **unveränderliche Journal** wird nur über die geschützte Funktion `journal.buchen()` in derselben Transaktion geschrieben (O-79), ein getrennter **Signierdienst** siegelt es, die Siegel werden **öffentlich** gemacht. **M-Con** verschickt alle Mails. Bezahlt wird per **Direktüberweisung mit EPC-QR**, **SEPA-Lastschrift** (EBICS ab 2027, O-14; bis dahin Dateiaustausch über das Bankportal), **Stripe** (Karte, eps, Apple Pay, Google Pay; über die Zahlungs-API `ppc-pay` mit Plugins, mPAY24 später nur bei Bedarf), Kundenguthaben oder auf Rechnung; Guthaben wird normalerweise aufs Bankkonto zurücküberwiesen. Rechnungen entstehen als **PDF/A mit einer Vorlagen-Engine** und als **E-Rechnung (ebInterface)**. Monatlich geht ein **BuErf-Paket** an die **Steuerberatung (BMD)**. Verwaltet wird über eine **Windows-App (WPF)**, die nur über API und MCP mit dem Kern spricht. Tickets laufen über ein **externes Ticketsystem** mit allgemeiner Schnittstelle ([11](../docs/11-support-nachverfolgung.md)).
 
 ![Systemarchitektur](../diagramme/01_systemarchitektur.png)
 
@@ -117,12 +119,12 @@ Grundlage sind das [Review 0.0.1](../review/shopplan-review.md) und die Entschei
 | Journal-Schreibweg | „eine Transaktion über ppc-ledger“ | **geschützte Datenbankfunktion `journal.buchen()` in derselben Transaktion** (Postausgang entfällt) | O-79, 7.12.2026 |
 | Signaturschlüssel | Signierdienst oder Token | **eigener Signierdienst `ppc-signer`** auf eigener VM | Review E-05 |
 | Eigene PKI, mTLS | Root-CA, Zwischen-CA, Dienst- und Gerätezertifikate | **entfällt**: Let's-Encrypt-Zertifikate, Passkeys bei Personen, private Geheimnisse zwischen Diensten | Vorgabe |
-| VPN | WireGuard mit Rosenpass | **kein VPN**; jede Verbindung TLS 1.3 mit X25519MLKEM768 | Vorgabe |
+| VPN | WireGuard mit Rosenpass | **kein VPN im Shop**; jede Verbindung TLS 1.3 mit X25519MLKEM768. Fernzugang zur Administration nur über das VPN des Büros ins Büronetz (O-30); das gehört zur Büro-Infrastruktur, nicht zum Shop | Vorgabe |
 | Templates | „dieselben Templates wie CurdCMS“ | **Layout-Vertrag**, askama im Shop, Liquid als spätere gemeinsame Sprache | Review E-03; CurdCMS wird nicht eingebunden |
 | Admin | WPF „wie CurdCMS“ | **WPF, strikt getrennt über Admin-API und Admin-MCP**; vier Admin-Stufen, kritische Aktionen mit Transaktionsbestätigung (entschieden O-82) | O-82, 7.12.2026 |
-| Zustellseite | PWA mit Offline-Betrieb und Gerätezertifikat | **PWA nur online, ohne lokale Daten**; Anmeldung per Passkey; Übergabe per **QR-Code** und Unterschrift des Empfängers oder **Abstellen mit Foto** | Vorgabe |
+| Zustellseite | PWA mit Offline-Betrieb und Gerätezertifikat | **Webseite im Browser, nur online, ohne lokale Daten**; Anmeldung per Passkey; Übergabe per **QR-Code** und Unterschrift des Empfängers oder **Abstellen mit Foto** | Vorgabe |
 | seda | 0.3 mit Laden bei Bedarf | **seda unverändert (0.2.4)**, ohne Laden bei Bedarf und ohne Erweiterungen; zwei seda-Instanzen (Seiten unter `www.ppcshop.online`, Medien unter `medien.ppcshop.online`), alles im Arbeitsspeicher, Edge-VM rund 32 GB (siehe [03](../docs/03-webseiten-seda.md)) | Review E-13, Mengengerüst |
-| Zahlung | Stripe + Mollie | **Stripe**, **mPAY24**, **SEPA-Lastschrift direkt über EBICS**, **Direktüberweisung** mit EPC-QR und Rabatt; (Stand 1.0.2: zuerst nur Stripe für alle Online-Zahlarten, mPAY24 später); **Kundenguthaben**, normalerweise per Überweisung zurück, **nie Erstattung über mPAY24 oder Stripe**; Bestellgrenze 1.000 € je Kunde mit Freigabe darüber; kein Mollie | Vorgabe 6.12.2026 |
+| Zahlung | Stripe + Mollie | **Stripe**, **mPAY24**, **SEPA-Lastschrift direkt über EBICS**, **Direktüberweisung** mit EPC-QR und Rabatt; (Stand 1.0.2: zuerst nur Stripe für alle Online-Zahlarten, mPAY24 später); **Kundenguthaben**, normalerweise per Überweisung zurück; Erstattung über den ursprünglichen Anbieter, wenn keine Überweisung vereinbart ist (Korrektur 1.0.5, § 14 FAGG); Bestellgrenze 1.000 € je Kunde mit Freigabe darüber; kein Mollie | Vorgabe 6.12.2026 |
 | Zahlart-Rabatte | je Zahlart | **je Zahlart, Artikel, Artikelgruppe und Kunde**, überall angezeigt | Vorgabe |
 | Mahnwesen, Sperre | nicht geplant | **Mahnstufen, Verzugszinsen, Kundensperre, Leistungssperre** | Vorgabe |
 | Abos und Hosting | Stichwort | **eigenes Kapitel [19](../docs/19-abos-hosting.md)**: Hosting als Dienstleistung, Colocation, Abos | Vorgabe |
@@ -159,7 +161,7 @@ Grundlage sind das [Review 0.0.1](../review/shopplan-review.md) und die Entschei
 | Online-Zahlung | ein Zahlungsadapter | **Zahlungs-API `ppc-pay` (Rust) mit Plugins**; zuerst Stripe, mPAY24 später nur bei Bedarf ([08](../docs/08-zahlung.md)) | Vorgabe 7.12.2026 |
 | Auslieferung | Gesamttest vor jedem Rollout | **Fehlerklassen**: Betriebsfehler sofort mit Basistests, Kleinigkeiten und Erweiterungen im Monats-Release, **Rückfall auf die Vorversion** bei jedem Update ([36](../docs/36-release-zyklus-rueckfall.md)) | Vorgabe 7.12.2026 |
 | Zustellkosten | ab 100 € frei | Laufkundschaft: **Staffel** nach Fahrzeit ab Kunden-PLZ: 100 € → 30 min, 200 € → 60 min, 500 € → 2,5 h frei, sonst 50 €/h; **Abnahmevertrag: keine Zustellkosten**; Anzeige im Kundenkonto | Vorgabe 7.12.2026 |
-| Servicedienste | – | **Digitaler Zwilling**, **Zero-Touch-Nachbestellung**, **KI-Angebots-Konfigurator** ([37](../docs/37-servicedienste-ideen.md)) | Vorgabe 7.12.2026 |
+| Servicedienste | – | **Anlagenverzeichnis** (bisher „Digitaler Zwilling“), **Zero-Touch-Nachbestellung**, **KI-Angebots-Konfigurator** ([37](../docs/37-servicedienste-ideen.md)) | Vorgabe 7.12.2026 |
 
 ### Dokumente
 
@@ -169,7 +171,7 @@ Grundlage sind das [Review 0.0.1](../review/shopplan-review.md) und die Entschei
 | [02 Architektur](../docs/02-architektur.md) | Komponenten, Adressen, Zonen, Entscheidungen |
 | [03 Webseiten und seda](../docs/03-webseiten-seda.md) | Seitenerzeugung, Layout-Vertrag, Medien, seda 0.2.4 und was fehlt, Pflichtangaben |
 | [04 Dienste, APIs und MCP](../docs/04-dienste-api-mcp.md) | ppc-edge, ppc-payhook, ppc-mcp, Endpunkte, Sitzungen, Kasse |
-| [05 PostgreSQL und Redis](../docs/05-daten-postgresql-redis.md) | Schemas, Rollen, Cache |
+| [05 PostgreSQL](../docs/05-daten-postgresql-redis.md) | Schemas, Rollen, kurzlebige Daten ohne Redis |
 | [06 Journal](../docs/06-journal.md) | Schreibweg über geschützte Funktion, Hash-Kette, Signierdienst, öffentliche Siegel |
 | [07 Katalog, Preis, Pakete](../docs/07-import-preis.md) | Import, Kalkulation, Pakete, Kompatibilität, Marktpreise, Lieferprognose |
 | [08 Zahlung und Forderungen](../docs/08-zahlung.md) | Zahlarten, Rabatte, SEPA über EBICS, Mahnwesen, Sperre, Rückbuchungen |
@@ -192,7 +194,7 @@ Grundlage sind das [Review 0.0.1](../review/shopplan-review.md) und die Entschei
 | [25 PPC-App (später)](../docs/25-kunden-app.md) | native App für iPhone und Android, auf später verschoben; Bewertung Windows/Mac |
 | [26 Gesamttest](../docs/26-gesamttest.md) | vollautomatischer Test des ganzen Ablaufs mit virtuellem Kunden, Admin, Produkt, Paket und Zahlung; eigenes Repository |
 | [27 Skalierung n:m](../docs/27-skalierung-nm.md) | 1 bis m Eingänge mit 1 bis n Datenspeichern und Diensten; Kommunikation, Leiterwahl, Warteschlangen |
-| [28 Eingang und sedat-Cluster](../docs/28-eingang-sedat-cluster.md) | sedat zentral oder getrennt, sedat 0.3 als n:m-Cluster, Routendienst Valhalla |
+| [28 Eingang und sedat-Cluster](../docs/28-eingang-sedat-cluster.md) | sedat als einziger Eingang, Stand 0.2.10 mit Pools, Gesundheitsprüfung und Limits je Route, Regeln für die Konfiguration, Routendienst Valhalla |
 | [29 Transparenz und CRA](../docs/29-transparenz-cra.md) | öffentliche Seite ohne Anmeldung, Update-Aufzeichnung, SBOM, Siegel, Rechtsverweise; Lizenzvergleich |
 | [30 Lokale Sicherung](../docs/30-lokale-sicherung.md) | Spiegel aller Bestände auf dem PC, Build ohne Internet, Vorgehen bei Sperre durch GitHub |
 | [31 Schnittstellentests und Risiko](../docs/31-schnittstellentests-risiko.md) | Simulator je Schnittstelle, Rauchtest, Risiko- und Sicherheitsbewertung |
@@ -201,11 +203,11 @@ Grundlage sind das [Review 0.0.1](../review/shopplan-review.md) und die Entschei
 | [34 KI im Shop](../docs/34-ki-lokal.md) | lokales Modell, RAG, KI-Suche, Agenten für Angebote, Freigaben, Mail-Bestellungen |
 | [35 Verkauf und Firmenfunktionen](../docs/35-verkauf-firmenfunktionen.md) | Entscheidungen SV-01 bis SV-24 und ihre Umsetzung |
 | [36 Release-Zyklus und Rückfall](../docs/36-release-zyklus-rueckfall.md) | Fehlerklassen, Monats-Release, Tests je Klasse, Rückfall auf die Vorversion, Rückfalltest |
-| [37 Servicedienste](../docs/37-servicedienste-ideen.md) | Digitaler Zwilling (B2B-Abo mit Quartalsbericht), Zero-Touch-Nachbestellung per QR, KI-Angebots-Konfigurator |
+| [37 Servicedienste](../docs/37-servicedienste-ideen.md) | Anlagenverzeichnis (B2B-Abo mit Quartalsbericht), Zero-Touch-Nachbestellung per QR, KI-Angebots-Konfigurator |
 | [38 Mehrere Läger](../docs/38-mehrere-laeger-aufwand.md) | Aufwand für Läger an mehreren Orten: Eingang bis Qualitätskontrolle |
 | [39 Datenklassen, Löschung, Aufbewahrung](../docs/39-datenklassen-loeschung.md) | drei Datenklassen, Fristen je Dokumentart, zehn Regeln, Löschregister (neu 1.0.5) |
 | [40 Ausfallmodell und Journal-Vertrag](../docs/40-ausfallmodell-integritaet.md) | Fehlerdomänen, RPO/RTO je Fall, Schreibstopp, manueller Wechsel, Idempotenz, Hash-Vertrag, Merkle, Prüfpaket, Rechnungsdatenmodell (neu 1.0.5) |
-| [41 Architektur, Sicherheit, Prüfung](../docs/41-architektur-sicherheit-pruefung.md) | modularer Monolith, sedat-Eingang, Redis, QR-Referenzen, PQC je Schnittstelle, Admin-Stufen, Restrisiken, Release-Prüfung, Teststufen, Statusfarben, KI, Rechtsprüfungen (neu 1.0.5) |
+| [41 Architektur, Sicherheit, Prüfung](../docs/41-architektur-sicherheit-pruefung.md) | modularer Monolith, sedat-Eingang, kein Redis, QR-Referenzen, PQC je Schnittstelle, Admin-Stufen, Restrisiken, Release-Prüfung, Teststufen, Statusfarben, KI, Rechtsprüfungen (neu 1.0.5) |
 | [42 Geschäftsregeln und Abläufe](../docs/42-geschaeftsregeln-ablaeufe.md) | Erstattung, Wirtschaftlichkeit, Preise und Rabatte, Beschaffung, Auftragsakte, Aufgabenliste, Mail-Status, Korrekturliste (neu 1.0.5) |
 | [43 Erweiterungskatalog](../docs/43-erweiterungskatalog.md) | Ideen nach dem Start: Produktausweis, Rückruf, Investitionsplanung, Zustelltage, Kundenlager, Konfigurationspass, Geschäftssimulator (neu 1.0.5) |
 | [Recht](../recht/README.md) | Rechtsregister |
@@ -223,9 +225,9 @@ Angaben von Wolfgang Preier vom 5.12.2026 als Obergrenzen für die Auslegung:
 | Medien je Artikel | bis 10 Bilder, 1 3D-Ansicht, ausführliche Beschreibung |
 | Preisänderungen | bei manchen Artikeln bis 10 je Tag durch die Distributoren |
 | Kunden und Bestellungen | bis 100 Kunden je Tag, je eine vollständige Bestellung mit einem Produkt |
-| Umsatz | bis 100.000 € **pro Jahr** (geklärt 6.12.2026, O-27). Damit liegt PPC über der Kleinunternehmergrenze (Umsatzsteuer wie bisher mit UID) und weit unter 2 Mio. € (Kleinstunternehmen im Sinne des BaFG). Die 100 Bestellungen pro Tag bleiben die Spitzenlast für die Auslegung, nicht der Durchschnitt. |
+| Umsatz | bis 100.000 € **pro Jahr** (geklärt 6.12.2026, O-27). Damit liegt PPC über der Kleinunternehmergrenze (Umsatzsteuer wie bisher mit UID) und weit unter 2 Mio. €. Kleinstunternehmen im Sinne des BaFG ist PPC nur, solange **weniger als 10 Personen** beschäftigt sind (V-28). Die 100 Bestellungen pro Tag bleiben die Spitzenlast für die Auslegung, nicht der Durchschnitt. |
 | Kundenmix | rund 90 % Firmen, 10 % Privatpersonen |
-| Personal | derzeit eine Person für Verwaltung, Versand und Zustellung; später mehr |
+| Personal | Wolfgang Preier (Admin) und **Mitarbeiter** (bestätigt 8.12.2026, O-54); Rollen und Rechte je Person in der Admin-App, Beschäftigtendatenschutz bei der Zustellung (V-30) |
 
 Daraus abgeleitet:
 - bis 10.000 Seitenneuerzeugungen je Tag (Preisänderungen), jeweils nur die betroffene Seite
@@ -240,8 +242,8 @@ Daraus abgeleitet:
 | Sitz | Sportplatzgasse 3, 7441 Pilgersdorf |
 | UID | ATU44653709 |
 | Gewerbebehörde | Bezirkshauptmannschaft Oberpullendorf; Mitglied der WK Burgenland |
-| Gewerbe | laut Inhaber Handel mit Waren aller Art, auch online; GISA-Auszug als Beleg ablegen (O-28) |
-| Bank | Sparkasse (George), EBICS möglich; weitere EBICS-Banken: Raiffeisen Burgenland Mitte, Bank Austria |
+| Gewerbe | GISA 10457535 Handelsgewerbe und Handelsagentengewerbe; GISA 10457719 Dienstleistungen in der automatischen Datenverarbeitung und Informationstechnik; beide freie Gewerbe, Standort Pilgersdorf (O-28 erledigt, Auszüge im Drive) |
+| Bank | Sparkasse (George), EBICS ab 2027 (O-14), bis dahin Dateiaustausch über George (O-87); weitere EBICS-Banken: Raiffeisen Burgenland Mitte, Bank Austria |
 
 ### Geschäftsmodell
 
@@ -269,7 +271,7 @@ Im Shop sehen beide fast dasselbe. Rechtlich und steuerlich gibt es aber Untersc
 | Steuer im EU-Ausland | AT 20 % bei Ware (Abholung/Lieferung in AT); bei elektronischen Leistungen ggf. Steuer des Wohnsitzlandes (OSS) | mit UID: steuerfreie ig Lieferung bzw. Reverse Charge |
 | Verzugszinsen | 4 % (§ 1000 ABGB) | 9,2 %-Punkte über Basiszins, 40 € Pauschale (§§ 456, 458 UGB) |
 | Zahlung auf Rechnung | nein | nach Freigabe |
-| Leasing | nicht angeboten (Verbraucherkreditrecht) | ja |
+| Leasing, Miete | nicht angeboten (O-38) | nicht angeboten (O-38) |
 | AGB | strengere Kontrolle (§ 6 KSchG) | Unternehmer-AGB |
 
 ### Kunden-, Steuer- und Lieferregeln
@@ -314,16 +316,16 @@ Begründungen:
 | F-11 | Erstattungen bevorzugt per Überweisung aufs Bankkonto, wenn zulässig und vereinbart; sonst über den ursprünglichen Zahlungsanbieter. Jedes Zahlungs-Plugin kann erstatten. Kundenguthaben ist ein Angebot, nie Voraussetzung für gesetzliche Rückzahlungen ([42](../docs/42-geschaeftsregeln-ablaeufe.md)). |
 | F-11a | Bestellgrenze je Kunde (Standard 1.000 €), **kumuliert** über offene Bestellungen, offene Forderungen und neuen Warenkorb; darüber Freigabe durch PPC. |
 | F-11b | Wareneingangskontrolle mit Datum, Uhrzeit, Kontrolleur und Anmerkung; Entscheidung bei Schaden. |
-| F-11c | Löschung des Kundenkontos mit allen Daten jederzeit auf Wunsch. |
+| F-11c | Löschung des Kundenkontos jederzeit auf Wunsch nach den Regeln von [39](../docs/39-datenklassen-loeschung.md): Klasse B und C sofort löschen, Pflichtbelege (Klasse A) bis zum Fristende sperren. |
 | F-12 | Monatliche Übergabe aller Bewegungen mit allen PDFs an die Steuerberatung als BuErf-Paket. |
 | F-13 | Alle Kundenkonten mit Zwei-Faktor-Anmeldung oder Passkey. |
 | F-14 | Paketversand nur innerhalb Österreichs; jedes Packstück mit Inhalt, Materialien und Gewicht im Journal. |
 | F-15 | Webseiten statisch über seda. |
-| F-16 | Dynamik nur über eigene Dienste mit eigenem TLS-Eingang; keine Geheimnisse und keine Geschäftslogik im Browser. |
+| F-16 | Dynamik nur über eigene Dienste hinter sedat als einzigem öffentlichem Eingang (O-60); keine Geheimnisse und keine Geschäftslogik im Browser. |
 | F-17 | Administration als Windows-App, die nur über Admin-API und Admin-MCP arbeitet. |
 | F-18 | Importmodule und Crawler als Linux-Binaries in Rust; kein Python, kein PHP. |
 | F-19 | Alle Verbindungen mit hybridem, post-quanten-sicherem Schlüsselaustausch; Siegel hybrid signiert. |
-| F-20 | Zahlung per Direktüberweisung (EPC-QR), SEPA-Lastschrift (EBICS), Stripe (Karte, eps, Wallets) über die Zahlungs-API mit Plugins, später ggf. mPAY24, Kundenguthaben, Rechnung. |
+| F-20 | Zahlung per Direktüberweisung (EPC-QR), SEPA-Lastschrift (EBICS ab 2027, bis dahin Dateiaustausch, O-87), Stripe (Karte, eps, Wallets) über die Zahlungs-API mit Plugins, später ggf. mPAY24, Kundenguthaben, Rechnung. |
 | F-21 | Tickets im externen Ticketsystem, verknüpft mit Kunde, Bestellung und Gerät; Sendungs- und Auftragsverfolgung im Konto. |
 | F-22 | MCP-Schnittstelle (anonym) für Suche, Produktinformation, Vergleich, Liefergebiet, Kompatibilität und Vorbereitung eines Warenkorbs. |
 | F-23 | Jede Funktion, jede API und jedes MCP-Werkzeug ist automatisch testbar. |
@@ -341,7 +343,7 @@ Begründungen:
 | F-35 | Kundenakte: alle Aktivitäten, Käufe, Belege, Tickets, Verträge und Geräte mit Seriennummern, solange das Konto besteht und Belege bis zum Ende ihrer gesetzlichen Frist; **lebenslang nur auf Wahl des Kunden** ([39](../docs/39-datenklassen-loeschung.md)). |
 | F-36 | Öffentliche Siegel des Journals. |
 | F-37 | Statistik ausschließlich aus Server-Logs, keine Cookies außer technisch nötigen. |
-| F-38 | Datenlöschung und Entsorgung als Leistung: Geräte kostenlos, PCs nach Aufwand, mit Löschnachweis. |
+| F-38 | Datenlöschung und Entsorgung als Leistung mit Löschnachweis: Handys, Tablets und Peripherie kostenlos; PCs, Notebooks, Server, NAS 105 € netto je Datenträger; Entsorgung ab 10 kg 50 € netto (O-35, [10](../docs/10-rueckgaben-guthaben.md)). |
 | F-39 | Gesamter Code und Dokumentation als Open Source veröffentlicht. |
 
 ### Nicht-funktionale Anforderungen
@@ -366,7 +368,7 @@ Begründungen:
 ### Grundsätze
 
 1. **Statisch, was statisch sein kann.** Katalog-, Inhalts- und Rechtsseiten sowie Medien liefert seda hinter sedat.
-2. **Korrektur 1.0.5:** Dieser Grundsatz ist durch O-60 überholt: **sedat ist der einzige öffentliche Eingang**, die Dienste haben keine aus dem Internet erreichbaren Ports, `sedat-kern` ist ein versioniertes gemeinsames Crate aus dem sedat-Repository ([41](../docs/41-architektur-sicherheit-pruefung.md)). Bisher: ~~Jeder dynamische Dienst hat seinen eigenen Eingang.~~ APIs und MCP laufen nicht über sedat. Jeder öffentliche Dienst terminiert TLS selbst, mit einem lokal eingebundenen Klon der sedat-Bausteine. **Entschieden 6.12.2026 (O-60):** sedat wird zentraler Eingang für alle öffentlichen Namen (empfohlen in drei Instanzen: Web, Dienste, Verwaltung); Wolfgang baut sedat dazu zum n:m-IP-Frontend-Proxy aus ([28](../docs/28-eingang-sedat-cluster.md)). Jeder Dienst kann beides, die Umschaltung ist Konfiguration.
+2. **sedat ist der einzige öffentliche Eingang** (O-60). Alle Namen laufen über sedat, das nach Name und Pfad auf Upstream-Pools verteilt; die Dienste haben keine aus dem Internet erreichbaren Ports. `sedat-kern` ist ein versioniertes gemeinsames Crate aus dem sedat-Repository für interne TLS-Verbindungen ([28](../docs/28-eingang-sedat-cluster.md), [41](../docs/41-architektur-sicherheit-pruefung.md)).
 3. **Kerndienste sind nie öffentlich.** Sie sind nur aus dem internen Netz erreichbar.
 4. **Keine eigene PKI.** Server weisen sich mit Let's-Encrypt-Zertifikaten aus, Personen mit Passkeys, Dienste untereinander mit privaten Geheimnissen (HMAC-signierte Anfragen).
 5. **Alles ist Open Source.** Sicherheit beruht auf Geheimnissen und Schlüsseln, nicht auf verborgenem Code.
@@ -375,7 +377,7 @@ Begründungen:
 
 | Komponente | Aufgabe | Technik | Status |
 |---|---|---|---|
-| sedat | öffentlicher Eingang für die statischen Seiten: TLS 1.3 mit X25519MLKEM768, h2/h3, Limits, IP-Sperren, ACME | Rust | vorhanden 0.2.4: PQC, Sicherheits-Header, Antwort-Header je Route |
+| sedat | **einziger öffentlicher Eingang** für alle Namen: TLS 1.3 mit X25519MLKEM768, h2/h3, ACME DNS-01 mit ARI, Limits und Netzfilter je Route, Upstream-Pools mit Gesundheitsprüfung und Wiederholung, Angriffssperren | Rust | vorhanden **0.2.10** (geprüft 8.12.2026, [28](../docs/28-eingang-sedat-cluster.md)) |
 | seda | statische Seiten und Medien aus dem Speicher | Rust | vorhanden 0.2.4, **unverändert** ([03](../docs/03-webseiten-seda.md)) |
 | `sedat-kern` | **versioniertes gemeinsames Crate aus dem sedat-Repository** (kein lokaler Klon, Korrektur 1.0.5): TLS mit aws-lc-rs, ACME DNS-01, Limits, Sperren, Audit-Log, Prometheus | Rust-Crate im PPCShop-Workspace | neu (aus sedat übernommen) |
 | `ppc-edge` | ein Programm mit Modulen: Konto, Warenkorb, Kasse, Suche, Preise/Lager, Widerruf, Rückgabe, Alarme, Newsletter, Zustellung, Signierseite für Empfänger | Rust, je Modul eigener Listener möglich | neu |
@@ -401,7 +403,7 @@ Begründungen:
 | `ppc-probe` | aktive Proben, öffentliche Statusseite `status.ppcshop.online` mit Grün/Orange/Rot ([33](../docs/33-ueberwachung-statusseite.md)) | Rust | neu |
 | `ppc-ki` | einzige Stelle zur lokalen KI (ollama): Suche mit RAG, Begleittexte für Angebote und Freigaben, Mail-Bestellungen lesen, Mailvorlagen, Zubehör-Vorschläge ([34](../docs/34-ki-lokal.md)) | Rust; ollama auf eigener KI-VM mit GPU | neu |
 | `ppc-spiegel` | lokale Sicherung aller Bestände auf dem PC von Wolfgang, unabhängig von GitHub ([30](../docs/30-lokale-sicherung.md)) | PowerShell | neu |
-| `ppc-bank` | EBICS: camt.053/054 abholen, pain.008 (Lastschrift) und pain.001 (Erstattungen) einreichen | Rust | neu |
+| `ppc-bank` | Bankdateien: camt.053/054 einlesen, pain.008 und pain.001 erzeugen; bis 2027 Dateiaustausch über George, danach EBICS (O-14, O-87): camt.053/054 abholen, pain.008 (Lastschrift) und pain.001 (Erstattungen) einreichen | Rust | neu |
 | `ppc-buerf` | BuErf-Paket je Monat | Rust | neu |
 | `ppc-stats` | Statistik aus Logs, ohne Cookies | Rust | neu |
 | BuErf-Brücke | Annahme und Prüfung der Pakete neben dem BMD-Server | Rust, eigenes Repository **`PPCBuErf`** (angelegt 6.12.2026, O-26) | optional |
@@ -409,7 +411,7 @@ Begründungen:
 | Redis | **zum Start entfallen (entschieden O-80)**; Sitzungen, Warenkörbe, Tokens in PostgreSQL | Linux | später bei Bedarf |
 | PPC Admin | Verwaltung | Windows, WPF, .NET 10 | neu |
 | Zustellseite | Zusteller-ID mit Passkey, Touren, Scan, Übergabe, Passwortsafe (Passkey-PRF), Zeiterfassung mit GPS, Standort alle 5 Minuten bei geöffneter Seite ([09](../docs/09-lieferung.md)) | Browser, Teil von ppc-edge | neu, Vorgabe 7.12.2026 |
-| Ticketsystem | Tickets | bestehendes Produkt | Anbindung über Stub ([11](../docs/11-support-nachverfolgung.md)) |
+| Ticketsystem | Tickets | bestehendes externes Produkt | allgemeine Ticketschnittstelle in beide Richtungen mit HMAC ([11](../docs/11-support-nachverfolgung.md)) |
 | `ppc-testclient`, `ppc-test-mcp` | automatische und KI-gestützte Tests | Rust | neu |
 
 ### Adressen
@@ -420,11 +422,11 @@ Die Domain des Shops ist **`ppcshop.online`** (entschieden 8.12.2026, O-29):
 |---|---|---|
 | `www.ppcshop.online` | sedat → seda-seiten | Katalog, Inhalts- und Rechtsseiten, Dateien der Zustellseite |
 | `medien.ppcshop.online` | sedat → seda-medien | Bilder, 3D-Modelle, Datenblätter |
-| `konto.ppcshop.online` | ppc-edge | alle dynamischen Seiten und APIs (Konto, Warenkorb, Kasse, Suche, Widerruf, Rückgabe, Alarme, Zustell-API, Signierseite) |
-| `pay.ppcshop.online` | ppc-payhook | Webhooks der Zahlungsanbieter |
-| `mcp.ppcshop.online` | ppc-mcp | MCP (Streamable HTTP) |
-| `kontakt.ppcshop.online` | tannbru | Kontaktformular, ALTCHA |
-| `admin.ppcshop.online` | ppc-core Admin-API und Admin-MCP | nur aus dem lokalen Büronetz; Fernzugriff nur über das VPN des Büros ins Büronetz (O-30) |
+| `konto.ppcshop.online` | sedat → ppc-edge | alle dynamischen Seiten und APIs (Konto, Warenkorb, Kasse, Suche, Widerruf, Rückgabe, Alarme, Zustell-API, Signierseite) |
+| `pay.ppcshop.online` | sedat → ppc-payhook | Webhooks der Zahlungsanbieter |
+| `mcp.ppcshop.online` | sedat → ppc-mcp | MCP (Streamable HTTP) |
+| `kontakt.ppcshop.online` | sedat → tannbru | Kontaktformular, ALTCHA |
+| `admin.ppcshop.online` | sedat (Netzfilter: nur Büronetz) → ppc-core Admin-API und Admin-MCP | nur aus dem lokalen Büronetz; Fernzugriff nur über das VPN des Büros ins Büronetz (O-30) |
 | `status.ppcshop.online` | sedat → seda auf der externen Status-VM | öffentliche Statusseite ([33](../docs/33-ueberwachung-statusseite.md)) |
 
 Alle Adressen gehören zur selben Domain und sind damit „same-site“: Das Sitzungscookie mit `SameSite=Strict` funktioniert, Formulare auf `www` senden an `konto`. Jede Adresse hat ein eigenes Let's-Encrypt-Zertifikat über DNS-01.
@@ -433,17 +435,17 @@ Alle Adressen gehören zur selben Domain und sind damit „same-site“: Das Sit
 
 | Zone | Rechner | Dienste | Erreichbar von |
 |---|---|---|---|
-| Rand | Edge-VM | sedat, seda, ppc-pubd, ppc-edge, ppc-payhook, ppc-mcp, tannbru | Internet nur auf 443 |
+| Rand | Edge-VM | sedat, seda, ppc-pubd, ppc-edge, ppc-payhook, ppc-mcp, tannbru | Internet nur auf 443 (TCP und UDP für HTTP/3), und nur zu sedat |
 | Kern | App-VM | ppc-core, ppc-admin-mcp, ppc-ledger, ppc-verify, Importe, Crawler, ppc-sitegen, ppc-docgen, ppc-bank, ppc-buerf, ppc-stats, M-Con | Edge-VM und Büro über TLS |
 | Signatur | Signier-VM | ppc-signer | nur App-VM |
 | Routing | Routing-VM | Valhalla (`ppc-route`) | nur App-VM |
 | KI | KI-VM mit GPU | ollama, Modell, Einbettungen | nur `ppc-ki` auf der App-VM |
 | Extern | kleine VM bei einem anderen Anbieter in der EU | ppc-probe, Statusseite | Internet auf 443 |
-| Daten | Daten-VM | PostgreSQL, Redis | nur App-VM |
+| Daten | Daten-VM D1 und Bereitschafts-VM D2 (anderer Raum, O-81) | PostgreSQL | nur App-VM |
 | Archiv | WORM-Objektspeicher | Belege, Siegel, Manifeste | App-VM |
 | Büro | Pilgersdorf | Admin-PCs, KI-Laufzeit, Zustellgeräte (unterwegs über das Internet) | – |
 
-Rechenzentrum, Cluster, Netz und Sicherung verantwortet PPC selbst (Proxmox-Cluster mit Ceph, mehrfache Absicherung, Starlink als Management-Rückfall, dreifache Sicherung lokal und entfernt). Der Plan nimmt an, dass diese Ebene immer funktioniert.
+Rechenzentrum, Cluster, Netz und Sicherung verantwortet PPC selbst (Proxmox-Cluster mit Ceph, mehrfache Absicherung, Starlink als Management-Rückfall, dreifache Sicherung lokal und entfernt). Für den Shop gilt trotzdem das Ausfallmodell aus [40](../docs/40-ausfallmodell-integritaet.md): Ausfälle einzelner Knoten, eines Raums (D1) oder des ganzen Rechenzentrums sind beschrieben und geübt.
 
 Die Edge-VM hat weder Datenbankzugang noch Geheimnisse der Kerndienste außer den eigenen HMAC-Schlüsseln zu ppc-core.
 
@@ -453,12 +455,12 @@ Die Edge-VM hat weder Datenbankzugang noch Geheimnisse der Kerndienste außer de
 |---|---|---|
 | ADR-01 | Eigenbau statt Shop-Software, Open Source | keine Abhängigkeit; verkauft wird die Dienstleistung |
 | ADR-02 | Statische Seiten über sedat und seda | kleinste Angriffsfläche, schnell, billig |
-| ADR-03 | APIs und MCP als eigene Dienste mit eigenem TLS-Eingang (`sedat-kern`) | Vorgabe; Trennung der Angriffsflächen, unabhängige Updates |
+| ADR-03 | APIs und MCP als eigene Dienste **hinter sedat** als einzigem Eingang (O-60, ersetzt den früheren eigenen TLS-Eingang je Dienst) | Vorgabe; ein Eingang mit Limits, Netzfilter und Sperren je Route; Dienste ohne öffentliche Ports |
 | ADR-04 | `ppc-edge` als ein Programm mit Modulen; `ppc-payhook` und `ppc-mcp` getrennt | weniger Betriebsaufwand für eine Person; Webhooks und MCP haben andere Angriffsflächen |
 | ADR-05 | ppc-core als modularer Monolith; ppc-ledger, ppc-signer und ppc-verify getrennt | einfacher Betrieb, getrennte Rechte am Journal und an den Schlüsseln |
 | ADR-06 | PostgreSQL als einzige Datenbank | Open Source, beste Rust-Unterstützung, PITR |
 | ADR-07 | Journal über geschützte Datenbankfunktion in derselben Transaktion (O-79, ersetzt Postausgang), Rechte-Trennung, Hash-Kette, hybriden Siegeln, WORM-Kopie und öffentlichen Siegeln | Unveränderbarkeit unabhängig prüfbar ([06](../docs/06-journal.md)) |
-| ADR-08 | Redis als Cache, nie Quelle der Wahrheit | Vorgabe; Valkey gleichwertig |
+| ADR-08 | Kein Redis zum Start; falls später nötig, nur als Cache, nie Quelle der Wahrheit (O-80) | Vorgabe; Valkey gleichwertig |
 | ADR-09 | Importmodule und Crawler als Rust-Binaries mit systemd-Timern | kein Python/PHP, einzeln austauschbar |
 | ADR-10 | Admin als WPF-App (.NET 10), strikt getrennt über Admin-API und Admin-MCP | Windows Hello und Passkeys; spätere Zusammenführung mit CurdCMS bleibt möglich |
 | ADR-11 | Zustellung als **einfache Webseite im Browser** (Vorgabe 7.12.2026; die native Zusteller-Rolle aus O-53 ist aufgehoben) | Handy-Apps später; Standort nur bei geöffneter Seite, Passwortsafe über Passkey-PRF |
@@ -485,7 +487,7 @@ Die Edge-VM hat weder Datenbankzugang noch Geheimnisse der Kerndienste außer de
 | ADR-33 | Zahlung zweigeteilt: Zahlungs-API in Rust, Plugins je Anbieter in beliebiger Sprache über ein versioniertes lokales Protokoll ([08](../docs/08-zahlung.md)) | mPAY24 nur SOAP; Anbieter austauschbar, ohne den Kern zu ändern |
 | ADR-34 | Release-Zyklus nach Fehlerklassen; jedes Update mit Rückfall auf die Vorversion (expand/contract, vorwärtsverträgliches Journal) ([36](../docs/36-release-zyklus-rueckfall.md)) | Vorgabe 7.12.2026 |
 | ADR-35 | Zustellung und QR-Seiten nur im Browser, keine Handy-App zum Start ([09](../docs/09-lieferung.md)) | Vorgabe 7.12.2026 |
-| ADR-20 | Verworfen: Shopware, Odoo, WooCommerce, Shopify, nopCommerce, MS SQL Server, jede Art von VPN, eigene PKI, Offline-Zustellseite, CurdCMS-Einbindung, Gastbestellung, CSV-Bestellung, Streckengeschäft, Marktplätze, Miete und Leasing | siehe Fassungen 0.2 bis 0.4.1 und Review |
+| ADR-20 | Verworfen: Shopware, Odoo, WooCommerce, Shopify, nopCommerce, MS SQL Server, jede Art von VPN im Shop (das Büro-VPN für den Admin-Fernzugang gehört nicht zum Shop, O-30), eigene PKI, Offline-Zustellseite, CurdCMS-Einbindung, Gastbestellung, CSV-Bestellung per Mail (CSV-Upload in den eigenen Warenkorb ist erlaubt, O-84), Streckengeschäft, Marktplätze, Miete und Leasing | siehe Fassungen 0.2 bis 0.4.1 und Review |
 
 ### Programmiersprachen
 
@@ -564,13 +566,14 @@ Fehlt ein Pflichtfeld, veröffentlicht `ppc-sitegen` die Seite nicht und meldet 
 | Block | Inhalt | Grundlage |
 |---|---|---|
 | Preis | Bruttopreis und Nettopreis; bei Aktion der niedrigste Preis der letzten 30 Tage; Rabatt je Zahlart | PrAG, § 9a PrAG |
-| Lieferung | Lieferprognose, Liefergebiet, Versandkosten-Regel | § 4 FAGG |
+| Lieferung | Lieferprognose, Liefergebiet, Versandkosten-Regel; Hinweis auf umweltfreundliche Lieferoptionen (eigene Zustellung mit Elektrofahrzeugen, Sammellieferung), nur mit belegbaren Angaben | § 4 FAGG idF VerbRÄG 2026 |
 | Produktsicherheit | Hersteller (Name, Marke, Post- und E-Mail-Adresse), ggf. verantwortliche Person in der EU, Produktkennung, Abbildung, Warnhinweise auf Deutsch | Art 19 GPSR |
 | Energie | Energieetikett und Produktdatenblatt bei Monitoren | VO 2017/1369, VO 2019/2013 |
 | Ladegerät | Piktogramm mit oder ohne Netzteil, Ladeetikett; Variante ohne Netzteil | RL 2022/2380 |
 | Gewährleistung | harmonisierter Hinweis zur gesetzlichen Gewährleistung | RL 2024/825, DVO 2025/1960 |
 | Haltbarkeitsgarantie | harmonisiertes Label, wenn der Hersteller eine Garantie gibt | RL 2024/825, DVO 2025/1960 |
 | Software und Updates | Update-Zeitraum laut Hersteller; bei eigener Software die eigene Zusage | § 7 VGG |
+| Reparierbarkeit und Ersatzteile | Reparaturwert (falls vorhanden), Verfügbarkeit von Ersatzteilen und Reparaturanleitung laut Hersteller; Feld leer → Hinweis „keine Angabe des Herstellers“ | FAGG idF VerbRÄG 2026 (BGBl I 59/2026), RL 2024/825 |
 | Kompatibilität | passende und nicht passende Produkte ([07](../docs/07-import-preis.md)) | Plan |
 | Batterie und Altgerät | Hinweis auf Rücknahme, Datenlöschung und Entsorgung | EAG-VO, Batterienverordnung |
 | Rücktritt | Hinweis, wenn eine Ausnahme gilt | § 18 FAGG |
@@ -722,7 +725,7 @@ Alle unter `konto.ppcshop.online`.
 | | `POST /kompatibel` | Kompatibilitätsprüfung |
 | alarme | `POST /alarm`, `POST /newsletter` | Anmeldung mit Double-Opt-in ([21](../docs/21-marketing.md)) |
 | | `GET /bestaetigen/{token}` | Bestätigungslink |
-| zustellung | `/zustellung/*` | Zustell-API für die PWA (Passkey-Sitzung) |
+| zustellung | `/zustellung/*` | Zustell-API für die Zustellseite im Browser (Passkey-Sitzung) |
 | | `GET /q/{token}`, `POST /q/{token}` | Signierseite für den Empfänger (QR-Code, [09](../docs/09-lieferung.md)) |
 
 ### ppc-payhook
@@ -733,7 +736,7 @@ Eigener Prozess unter `pay.ppcshop.online`. Nimmt nur Webhooks von Stripe an, pr
 
 | Thema | Umsetzung |
 |---|---|
-| Sitzung | Zufalls-ID 256 Bit, Cookie `__Host-ppc`, Secure, HttpOnly, SameSite=Strict, nur auf `konto.ppcshop.online`; Inhalt in Redis; 30 min Leerlauf, max. 12 h |
+| Sitzung | Zufalls-ID 256 Bit, Cookie `__Host-ppc`, Secure, HttpOnly, SameSite=Strict, nur auf `konto.ppcshop.online`; Inhalt in PostgreSQL (`kurz.sitzung`); 30 min Leerlauf, max. 12 h |
 | CSRF | SameSite=Strict, Origin-Prüfung, Token in Formularen |
 | Anmeldung | **Passkey bevorzugt**; alternativ Passwort (Argon2id, Abgleich mit Liste geleakter Passwörter) plus TOTP; zehn Wiederherstellungscodes |
 | Kontosperre | steigende Wartezeit je Konto und je IP; Mail an Kunden |
@@ -780,7 +783,7 @@ Regeln:
 3. **Später:** Bestellschnittstelle für Firmenkunden über einen **eigenen, signierten MCP-Zugang** (Anfrage mit Firmenschlüssel signiert, Freigabe je Firma). Nicht Teil von Start 1 und 2 (O-31).
 4. Testwerkzeuge gibt es nur in `ppc-test-mcp` auf Staging.
 
-## 05 PostgreSQL und Redis
+## 05 PostgreSQL
 
 ### Warum PostgreSQL
 
@@ -788,10 +791,10 @@ Begründung siehe Fassung 0.4 (Archiv). Kurz: Open Source ohne Grenzen, ausgerei
 
 ### Version und Betrieb
 
-- Aktuelle Hauptversion aus den offiziellen Paketquellen (PGDG). Hauptversionswechsel einmal jährlich nach Test auf Staging.
-- Verbindung nur aus der App-VM. **TLS 1.3 mit X25519MLKEM768** (OpenSSL 3.5), Serverzertifikat von Let's Encrypt für einen internen Namen unter der eigenen Domain (DNS-01). Anmeldung mit `scram-sha-256`, Passwort je Dienst als systemd-Credential. Kein VPN, keine eigene PKI.
+- Aktuelle Hauptversion aus den offiziellen Paketquellen (PGDG), zum Start **PostgreSQL 18**. Hauptversionswechsel einmal jährlich nach Test auf Staging; die Rechte- und Funktionsblöcke aus [06](../docs/06-journal.md) (bisher auf 16 geprüft) werden dabei jedes Mal neu getestet.
+- Verbindung nur aus der App-VM. **TLS 1.3 mit X25519MLKEM768** (OpenSSL 3.5; in PostgreSQL 18 über den Parameter `ssl_groups`, z. B. `X25519MLKEM768:X25519`, Prüfung des ausgehandelten Verfahrens in Modulwoche 1), Serverzertifikat von Let's Encrypt für einen internen Namen unter der eigenen Domain (DNS-01). Anmeldung mit `scram-sha-256`, Passwort je Dienst als systemd-Credential. Kein VPN, keine eigene PKI.
 - Sicherung: kontinuierliche WAL-Archivierung (z. B. pgBackRest), tägliche Vollsicherung, vierteljährlicher Wiederherstellungstest mit `ppc-verify`. Ablageorte und Redundanz stellt das Rechenzentrum ([16](../docs/16-betrieb.md)).
-- Erweiterungen nur aus dem Kern: `pgcrypto`, `pg_stat_statements`.
+- Erweiterungen: aus dem Kern `pgcrypto`, `pg_stat_statements`, `pg_trgm`; dazu `vector` (pgvector, PGDG-Paket) für die KI-Suche.
 
 ### Schemas und Rollen
 
@@ -827,27 +830,22 @@ Rollen:
 
 **Volltextsuche und Filter:** `tsvector` mit deutscher Konfiguration über Titel, Hersteller und Merkmale. Filter über Merkmale (`jsonb` mit GIN-Index). Ergebnisse rendert ppc-edge serverseitig. Die Suche wird später stark erweitert, das Schema hält dafür Merkmalsdefinitionen je Kategorie bereit.
 
-### Redis
+### Kurzlebige Daten (ohne Redis)
 
-> **Korrektur 1.0.5:** Redis trägt **keine** Integritätsgarantie mehr. Idempotenz steht dauerhaft als UNIQUE-Bedingung in PostgreSQL ([40](../docs/40-ausfallmodell-integritaet.md)); der Schlüssel `idem:` entfällt. **Entschieden 7.12.2026 (O-80): zum Start ganz ohne Redis**; Sitzungen, Warenkörbe, kurzlebige Tokens, ALTCHA und Sperren liegen in PostgreSQL ([41](../docs/41-architektur-sicherheit-pruefung.md)). Die Tabelle unten gilt nur, falls Redis doch eingesetzt wird.
+**Entschieden 7.12.2026 (O-80): zum Start ohne Redis.** Alles, was früher in Redis lag, liegt in PostgreSQL im Schema `kurz` ([41](../docs/41-architektur-sicherheit-pruefung.md)). Idempotenz steht dauerhaft als UNIQUE-Bedingung in PostgreSQL ([40](../docs/40-ausfallmodell-integritaet.md)), nicht in einem Zwischenspeicher. Redis oder Valkey kommen nur dazu, wenn Messungen es verlangen, und dann nur als Cache, nie als Quelle der Wahrheit.
 
 **Erweiterungen (1.0.5):** `pg_trgm` (Volltext, Kap. 34) und `vector` (pgvector, RAG) werden in der ersten Migration im Schema `suche` angelegt; Eigentümer ist die Rolle `ppc_migration`, ppc-core und ppc-ki haben nur Leserechte auf `suche`, ppc-ki zusätzlich Schreibrecht auf die Tabelle der Einbettungen.
 
-Redis ist nur Cache und Zähler, nie Quelle der Wahrheit. Valkey ist ein gleichwertiger Ersatz.
+| Tabelle in `kurz` | Inhalt | Lebensdauer | Art |
+|---|---|---|---|
+| `sitzung` | Sitzung (Kunde, Rolle, CSRF-Token) | 30 min Leerlauf, max. 12 h | `UNLOGGED` (geht beim Wechsel auf den Bereitschaftsknoten verloren; Kunden melden sich neu an) |
+| `warenkorb` | Warenkorb, auch vom MCP vorbereitet oder per CSV hochgeladen | 7 Tage, angemeldet 90 Tage | normal (repliziert) |
+| `preis_cache` | berechneter Preis je Artikel und Kondition | bis zur nächsten Preisveröffentlichung | `UNLOGGED` |
+| `altcha` | verbrauchte ALTCHA-Aufgaben (gemeinsam für tannbru und ppc-edge) | bis Ablauf | `UNLOGGED` |
+| `uebergabecode` | Einmal-Code der Signierseite für den Empfänger | 15 Minuten, einmalig | normal |
+| `sperre` | Sperre gegen parallele Läufe (zusätzlich Advisory Locks) | Laufzeit | normal |
 
-| Schlüssel | Inhalt | Lebensdauer |
-|---|---|---|
-| `sess:{id}` | Sitzung (Kunde, Rolle, CSRF-Token) | 30 min Leerlauf, max. 12 h |
-| `cart:{kunde\|sitzung\|token}` | Warenkorb, auch vom MCP vorbereitet | 7 Tage |
-| `price:{artikel}:{kondition}` | berechneter Preis | bis zur nächsten Preisveröffentlichung |
-| `stock:{artikel}` | Lagerstand, Prognose | bis zum nächsten Feed-Lauf |
-| `rl:{dienst}:{ip}` | Rate-Limit-Zähler | Sekunden bis Minuten |
-| `altcha:{nonce}` | verbrauchte ALTCHA-Aufgaben (gemeinsam für tannbru und ppc-edge) | bis Ablauf |
-| `idem:{schlüssel}` | Idempotenz für Bestellungen, Webhooks, MCP | 24 h |
-| `qr:{token}` | Signierseite für den Empfänger | 15 Minuten, einmalig |
-| `lock:{job}` | Sperre gegen parallele Läufe | Laufzeit |
-
-Redis läuft mit ACL-Benutzer je Dienst, TLS 1.3 und gebunden an das interne Netz. Warenkörbe werden mit AOF (`everysec`) gesichert. Fällt Redis aus, melden sich Kunden neu an. Keine Bestellung und kein Journalwert gehen verloren.
+Rate-Limits je IP und je Route macht sedat ([28](../docs/28-eingang-sedat-cluster.md)); Rate-Limits je Konto (Anmeldung, Bestellgrenze) zählt ppc-core in PostgreSQL. Ein Aufräumlauf löscht abgelaufene Zeilen jede Minute.
 
 ## 06 Unveränderliches Transaktionsjournal
 
@@ -890,7 +888,7 @@ Die Speicherung ist chronologisch und exakt. Die Anwendung hat keine Möglichkei
 | Rückgabe | RUECKTRITT_ERKLAERT, RUECKNAHME, ENTSORGUNG, DATENLOESCHUNG, GUTSCHRIFT_ERSTELLT, GUTHABEN_ZUGANG, GUTHABEN_VERWENDUNG, GUTHABEN_AUSZAHLUNG, ERSTATTUNGSWEG_VEREINBART, RUECKSENDUNG_LIEFERANT, LIEFERANTENGUTSCHRIFT |
 | Steuer | OSS_SCHWELLE_ERREICHT, OSS_MELDEDATEN_ERSTELLT |
 | Verkauf (0.5.5) | KONTO_BESTAETIGT (Weg ADMIN, WHATSAPP, KI_ANRUF, UID), ANGEBOT_ANGEFRAGT, ANGEBOT_ANGENOMMEN, ANGEBOT_ABGELAUFEN, FIRMENFREIGABE_ANGEFORDERT, FIRMENFREIGABE_ERTEILT, FIRMENFREIGABE_ABGELEHNT, GUTSCHEIN_AUSGEGEBEN, GUTSCHEIN_EINGELOEST, AKTIONSCODE_ANGELEGT, BEWERTUNG_ABGEGEBEN, BEWERTUNG_ENTFERNT, UMLAGERUNG |
-| Neu in 1.0.2 | ZUSTELLREGEL_GEAENDERT, ZUSTELLAUFPREIS (Fahrzeit, Freigrenze, Betrag), BERICHT_ERSTELLT (Digitaler Zwilling, mit Siegel-Hash), GERAET_ERFASST_DURCH_KUNDE, GERAET_GEAENDERT, GERAET_AUSGEMUSTERT, WARTUNGSVERTRAG_ERFASST, NACHBESTELL_CODE_ERSTELLT, NACHBESTELL_CODE_GESPERRT, UMLAGERUNG_START, UMLAGERUNG_EINGANG, INVENTUR_DIFFERENZ, ABWERTUNG, RELEASE_INSTALLIERT, RELEASE_ZURUECKGENOMMEN (Version, Grund) |
+| Neu in 1.0.2 | ZUSTELLREGEL_GEAENDERT, ZUSTELLAUFPREIS (Fahrzeit, Freigrenze, Betrag), BERICHT_ERSTELLT (Anlagenverzeichnis; Prüfung über getrenntes signiertes Manifest, [42](../docs/42-geschaeftsregeln-ablaeufe.md)), GERAET_ERFASST_DURCH_KUNDE, GERAET_GEAENDERT, GERAET_AUSGEMUSTERT, WARTUNGSVERTRAG_ERFASST, NACHBESTELL_CODE_ERSTELLT, NACHBESTELL_CODE_GESPERRT, UMLAGERUNG_START, UMLAGERUNG_EINGANG, INVENTUR_DIFFERENZ, ABWERTUNG, RELEASE_INSTALLIERT, RELEASE_ZURUECKGENOMMEN (Version, Grund) |
 | Einwilligungen | EINWILLIGUNG_ERTEILT, EINWILLIGUNG_WIDERRUFEN (Newsletter, Alarme, Abstellgenehmigung) |
 | Allgemein | STORNO, KORREKTUR, BELEG_ERFASST, MAIL_ZUGESTELLT (Hash der .eml), ADMIN_AKTION (mit Passkey-Bestätigung), EXPORT_BUERF, BUERF_QUITTUNG, INVENTUR, SIEGEL, SIEGEL_VEROEFFENTLICHT |
 
@@ -1306,6 +1304,8 @@ Ablauf und Webhooks bleiben wie unten beschrieben; „Stripe“ steht dort für 
 
 ### SEPA über EBICS
 
+**Übergang bis EBICS (O-14 erst 2027, Vorschlag O-87):** `ppc-bank` liest und schreibt dieselben Dateien auch ohne EBICS. Der Kontoauszug wird täglich als camt.053 aus George heruntergeladen und in der Admin-App hochgeladen (Stufe 2 der Admin-Sicherheit); der Abgleich läuft wie mit EBICS. Lastschriften und Rücküberweisungen erzeugt `ppc-bank` als pain.008 bzw. pain.001; Wolfgang lädt sie in George hoch und gibt sie dort frei. Ein Hochladen derselben Datei zweimal wird über die Nachrichten-ID erkannt und abgelehnt.
+
 `ppc-bank` spricht EBICS 3.0 mit der Sparkasse (weitere Banken später). Die EBICS-Schlüssel sind Bankschlüssel und keine eigene PKI. Sie liegen auf der App-VM als verschlüsselte Datei, die Freischaltung erfolgt einmalig über den INI-Brief der Bank (V-04).
 
 | Aufgabe | Nachricht | Takt |
@@ -1494,7 +1494,7 @@ ppc-core bildet aus offenen Lieferungen Touren je Tag, nach PLZ-Gebiet und Zeitf
 ### Paket Österreich
 
 1. **Gewicht** inklusive Verpackung je Packstück, **exakt** mit der eigenen Waage gewogen (O-02 entschieden).
-2. **Etikett und Sendungsnummer** über die Schnittstelle des Paketdienstes (O-15).
+2. **Etikett und Sendungsnummer** über die Schnittstelle des Paketdienstes (O-15, ab 2027). **Bis dahin (Vorschlag O-87):** Etikett im Geschäftskundenportal des Paketdienstes erstellen, Sendungsnummer in der Admin-App erfassen (Prüfung des Formats je Paketdienst); der Sendungsstatus wird bis zur Schnittstelle über den Link des Paketdienstes angezeigt.
 3. **PAKET_VERSANDT** ins Journal mit Packstück-ID, Inhalt mit Seriennummern, Verpackungsmaterialien und Gewicht, Paketdienst und Sendungsnummer.
 4. **Versandverpackungen** werden lizenziert (O-04).
 5. **Sendungsstatus** wird regelmäßig abgefragt und im Konto angezeigt.
@@ -1884,7 +1884,7 @@ Diese Trennung hält zwei Wege offen:
 
 ### Admin-MCP
 
-Der Admin-MCP bietet dieselben Funktionen wie die Admin-API als MCP-Werkzeuge, mit derselben Anmeldung und derselben Passkey-Bestätigung für Änderungen. Lesende Werkzeuge (Berichte, Suche, Status) dürfen KI-Assistenten im Büro ohne Bestätigung nutzen, ändernde nie ohne Passkey.
+Der Admin-MCP bietet dieselben Funktionen wie die Admin-API als MCP-Werkzeuge, mit derselben Anmeldung und derselben Bestätigung je Admin-Stufe ([41](../docs/41-architektur-sicherheit-pruefung.md), O-82). Lesende Werkzeuge (Berichte, Suche, Status) dürfen KI-Assistenten im Büro ohne Bestätigung nutzen, ändernde nie ohne Passkey.
 
 ### Tests
 
@@ -1904,7 +1904,7 @@ Es gibt keine eigene Zertifizierungsstelle. Identitäten entstehen auf drei Wege
 |---|---|
 | Server und Dienste nach außen und innen | **Zertifikate von Let's Encrypt** über ACME DNS-01, auch für interne Namen unter der eigenen Domain |
 | Personen (Kunden, Zusteller, Admin) | **Passkeys** (WebAuthn) |
-| Dienst zu Dienst | **private Geheimnisse**: HMAC-signierte Anfragen mit Zeitstempel und Nonce (Muster M-Con), Passwörter für PostgreSQL (scram-sha-256) und Redis (ACL) |
+| Dienst zu Dienst | **private Geheimnisse**: HMAC-signierte Anfragen mit Zeitstempel und Nonce (Muster M-Con), Passwörter für PostgreSQL (scram-sha-256) |
 
 Siegel, Manifeste, Releases und BuErf-Pakete signiert `ppc-signer` mit eigenen Schlüsselpaaren (Ed25519 und ML-DSA-65). Das sind Signaturschlüssel, keine Zertifikate. Die öffentlichen Schlüssel sind veröffentlicht.
 
@@ -1915,9 +1915,9 @@ Siegel, Manifeste, Releases und BuErf-Pakete signiert `ppc-signer` mit eigenen S
 | Browser → sedat, ppc-edge, ppc-payhook, ppc-mcp, tannbru | TLS 1.3, **X25519MLKEM768** bevorzugt, X25519 als Rückfall | Let's-Encrypt-Zertifikat (ECDSA); Kunden mit Passkey bzw. Sitzung |
 | sedat → seda | Loopback, PROXY-Protokoll | Peer-Allowlist |
 | ppc-edge, ppc-payhook, ppc-mcp → ppc-core | TLS 1.3, X25519MLKEM768 | Let's-Encrypt-Zertifikat von ppc-core; HMAC-Signatur je Anfrage |
-| ppc-core → PostgreSQL, Redis | TLS 1.3, X25519MLKEM768 (OpenSSL 3.5) | Let's-Encrypt-Zertifikat; scram-sha-256 bzw. ACL-Passwort |
+| ppc-core → PostgreSQL | TLS 1.3, X25519MLKEM768 (OpenSSL 3.5) | Let's-Encrypt-Zertifikat; scram-sha-256 |
 | ppc-core, ppc-ledger → ppc-signer | TLS 1.3, X25519MLKEM768 | HMAC je Client und Zweck |
-| Admin-PC → admin.ppcshop.online | TLS 1.3 über die Windows-TLS-Bibliothek; hybrid bevorzugt, X25519 als Rückfall (O-13 entschieden) | Passkey; jede Änderung mit Passkey bestätigt |
+| Admin-PC → admin.ppcshop.online | TLS 1.3 über die Windows-TLS-Bibliothek; hybrid bevorzugt, X25519 als Rückfall (O-13 entschieden) | Passkey; Bestätigung je Admin-Stufe ([41](../docs/41-architektur-sicherheit-pruefung.md), O-82); nur aus dem Büronetz (O-30) |
 | Zustellseite im Browser → konto.ppcshop.online | TLS 1.3 | Passkey mit Zusteller-ID; Passwortsafe mit aus dem Passkey abgeleitetem Schlüssel (PRF) verschlüsselt |
 | ppc-bank → Bank | EBICS 3.0 über TLS | EBICS-Schlüssel der Bank |
 | Siegel, Manifeste, Releases, BuErf-Pakete | – | Ed25519 **und** ML-DSA-65, beide Pflicht |
@@ -1928,9 +1928,9 @@ Siegel, Manifeste, Releases und BuErf-Pakete signiert `ppc-signer` mit eigenen S
 | Verbindung | Bevorzugt | Rückfall | Regel |
 |---|---|---|---|
 | Browser, Apps, Partner → Eingang | X25519MLKEM768 | X25519, dann secp256r1 (nur TLS 1.3) | erlaubt; jede Verbindung mit Rückfall wird gezählt (Kennzahl je Name), Anteil öffentlich auf der Transparenzseite |
-| Admin-PC (Windows, .NET 10) → `admin` | X25519MLKEM768, sobald Windows es aushandelt | X25519 | erlaubt, bis die Windows-TLS-Bibliothek die hybride Gruppe kann; Test in Woche 1, danach Rückfall abschalten |
+| Admin-PC (Windows, .NET 10) → `admin` | X25519MLKEM768: Windows 11 24H2/25H2 kann die hybride Gruppe in Schannel seit dem Update vom 26.5.2026 (KB5089573), **standardmäßig aus**; auf allen Admin-PCs per Gruppenrichtlinie „ECC Curve Order“ bzw. `Enable-TlsEccCurve` einschalten (nicht mit dem alten FIPS-Modus vereinbar) | X25519 | Test in Modulwoche 1; sobald alle Admin-PCs hybrid aushandeln, Rückfall für `admin` abschalten |
 | Dienst → Dienst (beide Seiten eigen) | X25519MLKEM768 | – | **kein Rückfall**: beide Seiten sind eigener Code |
-| PostgreSQL, Redis | X25519MLKEM768 (OpenSSL 3.5) | X25519 | nur bis zur Umstellung der Client-Bibliothek; Datum im Betriebshandbuch |
+| PostgreSQL | X25519MLKEM768 (OpenSSL 3.5) | X25519 | nur bis zur Umstellung der Client-Bibliothek; Datum im Betriebshandbuch |
 | Bank (EBICS), Stripe, mPAY24, ecosio, Paketdienst | was der Partner anbietet, hybrid bevorzugt | klassisch | erlaubt, der Partner bestimmt; Kennzahl je Partner |
 | Siegel, Manifeste, Releases | Ed25519 **und** ML-DSA-65 | – | kein Rückfall, beide Signaturen Pflicht |
 
@@ -1941,6 +1941,14 @@ Ein Rückfall wird nie still hingenommen: Die Statusseite zeigt intern Orange, w
 **Warum hybrid:** ML-KEM und ML-DSA sind standardisiert (FIPS 203, 204). Hybride Verfahren bleiben sicher, solange eines der beiden hält. Verbindungen mit Kundendaten sollen auch später nicht entschlüsselbar sein. Siegel müssen mindestens sieben Jahre prüfbar bleiben.
 
 **Passkeys und Zertifikate** nutzen heute klassische Signaturen. Für die Anmeldung ist das unkritisch, weil ein Angreifer die Signatur in Echtzeit fälschen müsste. Let's Encrypt plant post-quanten-sichere Zertifikate (Merkle Tree Certificates) für 2027; sedat und sedat-kern ziehen nach, sobald sie verfügbar sind.
+
+**Änderungen bei Let's Encrypt (Stand Dezember 2026), die der Plan berücksichtigt:**
+
+| Änderung | Datum | Folge für PPC |
+|---|---|---|
+| keine Zertifikate mehr für **TLS-Client-Authentifizierung** | seit 11.2.2026 (Profil `tlsclient` entfernt am 8.7.2026) | keine Folge: Dienste weisen sich untereinander mit HMAC aus, nicht mit Client-Zertifikaten; `upstream_mtls` in sedat wird nicht mit Let's-Encrypt-Zertifikaten verwendet |
+| kein OCSP mehr, nur noch Sperrlisten (CRL) | seit 7.5.2025 | keine OCSP-Abfrage einplanen |
+| Laufzeit **64 Tage**, später **45 Tage**; Wiederverwendung der Domain-Prüfung nur noch 10 Tage bzw. 7 Stunden | 10.2.2027 bzw. 16.2.2028 | Erneuerung nur automatisch mit ARI (sedat kann das); Kennzahl „Restlaufzeit“ alarmiert ab 10 Tagen; DNS-01 muss jederzeit ohne Handgriff funktionieren (API-Schlüssel des DNS-Anbieters nur für `_acme-challenge`) |
 
 ### Härtung
 
@@ -2024,7 +2032,8 @@ Der Shop braucht darin:
 | Edge | sedat, seda-seiten, seda-medien, ppc-pubd, ppc-edge, ppc-payhook, ppc-mcp, tannbru | 4 vCPU, **32 GB RAM** (Medien im Speicher, [03](../docs/03-webseiten-seda.md)), 100 GB |
 | App | ppc-core, ppc-ledger, ppc-verify, Importe, Crawler, ppc-sitegen, ppc-docgen, ppc-bank, ppc-buerf, ppc-stats, M-Con | 4 vCPU, 16 GB RAM, 200 GB |
 | Signatur | ppc-signer | 1 vCPU, 2 GB RAM |
-| Daten | PostgreSQL, Redis | 4 vCPU, 16 GB RAM, 200 GB |
+| Daten (D1) | PostgreSQL Schreibknoten | 4 vCPU, 16 GB RAM, 200 GB |
+| Daten (D2) | PostgreSQL synchroner Bereitschaftsknoten, anderer Proxmox-Cluster im anderen Raum (O-81) | wie D1 |
 | Staging | Kopie mit anonymisierten Daten | kleiner |
 | WORM | Objektspeicher mit Object Lock im Compliance-Modus (O-09) | wächst mit den Belegen |
 
@@ -2044,7 +2053,6 @@ Der Shop braucht darin:
 | System | Sicherung | Ziel |
 |---|---|---|
 | PostgreSQL | WAL-Archivierung laufend, Vollsicherung täglich, verschlüsselt | Wiederherstellung auf jeden Zeitpunkt |
-| Redis | AOF für Warenkörbe | nur Sitzungen gehen verloren |
 | WORM-Archiv | Object Lock + Replikation | kein Verlust |
 | ppc-signer | Schlüssel verschlüsselt offline an zwei Orten | Neuaufbau der VM ohne Schlüsselverlust |
 | Seiten-Generationen | aus Git und PostgreSQL neu erzeugbar | – |
@@ -2053,7 +2061,7 @@ Zusätzlich holt ein getrennter Sicherungsrechner mit eigenen Zugangsdaten eine 
 
 ### Überwachung
 
-Aktive Proben, Rauchtest in der Produktion und die öffentliche Statusseite stehen in [33](../docs/33-ueberwachung-statusseite.md). Prometheus sammelt Messwerte von sedat, seda, ppc-edge, ppc-payhook, ppc-mcp, ppc-core, PostgreSQL und Redis. Alarme gehen über M-Con bei:
+Aktive Proben, Rauchtest in der Produktion und die öffentliche Statusseite stehen in [33](../docs/33-ueberwachung-statusseite.md). Prometheus sammelt Messwerte von sedat, seda, ppc-edge, ppc-payhook, ppc-mcp, ppc-core und PostgreSQL. Alarme gehen über M-Con bei:
 - Fehler von ppc-verify, fehlendem Tagessiegel, nicht veröffentlichtem Siegel
 - gescheiterten Aufrufen von `journal.buchen()` (sofort)
 - fehlgeschlagenem Feed- oder Crawler-Lauf, Preisvorschlägen älter als 24 Stunden
@@ -2113,11 +2121,11 @@ Was keine KI verkürzt, sind Antworten und Freigaben von Partnern. Die Vorlaufpu
 | V-01 | Steuerberatung | Importmodell, Kontenplan, Steuercodes, Übergabeweg, Testmandant (O-01, O-05, O-07) | Woche 6, Start 0 |
 | V-02 | Stripe | Konto, Identitätsprüfung, Testzugang; prüfen, welche Zahlarten (Karte, eps, Apple Pay, Google Pay) Stripe für PPC in Österreich freischaltet | Woche 12 |
 | V-03 | mPAY24, hobex | Vergleichsangebote (O-22), **erst wenn Stripe läuft und noch Bedarf besteht** | später |
-| V-04 | Sparkasse | EBICS-Vertrag (camt.053/054, pain.001, pain.008), INI-Brief, Konditionen Lastschrift (O-14) | Woche 6, Woche 11 |
+| V-04 | Sparkasse | EBICS-Vertrag (camt.053/054, pain.001, pain.008), INI-Brief, Konditionen Lastschrift (O-14); **erst 2027**, bis dahin Dateiaustausch über George (O-87) | 2027 |
 | V-05 | WKO | PPWR, Werkverkehr, ARGE Versandhandel, Verpackungslizenz, § 18 FAGG (O-03, O-04, O-08, O-19, O-23) | Start 1 und 2 |
-| V-06 | Paketdienst | Vertrag und Schnittstelle (O-15) | Woche 16 |
+| V-06 | Paketdienst | Vertrag und Schnittstelle (O-15); **Schnittstelle erst 2027**, bis dahin Geschäftskundenportal (O-87); Vertrag vor Stufe 2 | Vertrag vor Stufe 2, Schnittstelle 2027 |
 | V-07 | FinanzOnline | Webservice-Benutzer für UID-Abfrage; OSS-Registrierung vorbereiten | Woche 9 |
-| V-08 | Objektspeicher | WORM mit Object Lock (O-09) | Woche 2 |
+| V-08 | Objektspeicher | WORM mit Object Lock (O-09): Zwischenlösung als eigener Objektspeicher mit Objektsperre auf den externen Servern (Kap. 40), endgültiger Anbieter später | Woche 2 (Zwischenlösung) |
 | V-09 | Rechtsprüfung | Entwürfe aus [24](../docs/24-rechtstexte.md) prüfen lassen; Abgleich des Rechtsregisters mit den Originaltexten | Start 1 |
 | V-10 | Distributoren | Zugänge und Formate (PPC selbst) | Woche 4 |
 | V-11 | Steuerberatung | OSS, Inventurbewertung, Übernahme bestehender Kunden (O-39, O-40) | Woche 6, Woche 11 |
@@ -2127,12 +2135,12 @@ Was keine KI verkürzt, sind Antworten und Freigaben von Partnern. Die Vorlaufpu
 | V-15 | Preisportale | Händlerkonten Geizhals, idealo, Google Merchant Center | Woche 14 |
 | V-16 | Code-Signing | OV-Zertifikat bei DigiCert oder GlobalSign bestellen (Validierung der Firma dauert Tage bis Wochen) (O-41) | Woche 5 |
 | V-17 | Apple, Google | D-U-N-S-Nummer, Apple Developer Program und Google-Play-Konsole als Organisation; Mac mini kaufen (O-57) | **später** (mit der App) |
-| V-18 | sedat (Wolfgang) | Ausbau von sedat zum sicheren n:m-IP-Frontend-Proxy: Limits je Route, lange Streams, Upstream-Pools, Gesundheitsprüfung, Netzfilter je Route, Cluster-Zustand ([28](../docs/28-eingang-sedat-cluster.md), O-60 entschieden, O-61) | Woche 8 (Umschaltung der Dienste hinter sedat) |
+| V-18 | sedat (Wolfgang) | Ausbau zum n:m-IP-Frontend-Proxy: **erledigt bis auf S-07** (sedat 0.2.10, geprüft 8.12.2026, [28](../docs/28-eingang-sedat-cluster.md)); S-07 nur bei mehreren aktiven Knoten (O-86) | erledigt |
 | V-19 | Externer Anbieter | kleine VM in der EU für Statusseite und Proben (O-63) | Woche 7 |
 | V-20 | Wolfgang Preier | PC für die lokale Sicherung einrichten, `ppc-spiegel` täglich, zwei verschlüsselte externe Datenträger ([30](../docs/30-lokale-sicherung.md)) | Woche 1 |
 | V-21 | Meta | WhatsApp-Business-Konto und Nummer für die Kontobestätigung (O-69) | Woche 8 |
 | V-22 | Hardware | GPU für die KI-VM, falls gewünscht (O-65; die KI bleibt lokal, mit oder ohne GPU) | Woche 18 |
-| V-23 | Rechtsprüfung | AGB-Vorlagen beschaffen (WKO-Muster bzw. AGB-Generator, [24](../docs/24-rechtstexte.md)); fehlende Rechtsquellen nachladen (O-64, O-73) | sofort, für V-12 |
+| V-23 | Rechtsprüfung | AGB-Vorlagen beschaffen (WKO-Muster bzw. AGB-Generator, [24](../docs/24-rechtstexte.md)); fehlende Rechtsquellen nachladen (O-64, O-73: **erledigt 8.12.2026**) | sofort, für V-12 |
 | V-24 | austro mechana, EDM | Speichermedienvergütung und Herstellerpflichten bei Bezug aus dem Ausland klären (O-74) | Start 1 |
 
 ### Ab 1.0.5: Stufen nach Abnahmekriterien statt fester Wochen
@@ -2174,6 +2182,8 @@ Die alten Startnummern 0 bis 5 entsprechen diesen Stufen. Die Wochenangaben „n
 | V-37 | Lizenzen: CC0 nur für eigene Texte | sofort |
 | V-38 | Gutscheine und Guthaben umsatzsteuerlich | Stufe 4 |
 | V-39 | qualifizierter eIDAS-Zeitstempel für das Tagessiegel: Vertrauensdiensteanbieter wählen, Vertrag (O-21) | Stufe 0 |
+| V-40 | Produkthaftung neu (PHG 2026 nach RL 2024/2853; Begutachtung bis 12.11.2026, geplant ab 9.12.2026; Stand im RIS prüfen): eigene Software und Abos gelten als Produkt, PPC ist dafür Hersteller; Eigenbau-Geräte (O-85); Versicherung prüfen | Stufe 1 |
+| V-41 | Recht auf Reparatur (BGBl I 60/2026, ab 1.10.2026): Verlängerung der Gewährleistung um ein Jahr bei Verbesserung (Kap. 10), Pflichten als Händler, wenn der Hersteller außerhalb der EU sitzt und kein Einführer da ist (Reparaturpreise veröffentlichen) | Stufe 2 |
 
 **Hinweis (8.12.2026):** EBICS bei der Sparkasse (O-14) und Paketdienst (O-15) organisiert Wolfgang Preier 2027. SEPA-Lastschrift und Paketversand kommen deshalb frühestens 2027; bis dahin Überweisung, Stripe und eigene Zustellung.
 
@@ -2182,7 +2192,7 @@ Die alten Startnummern 0 bis 5 entsprechen diesen Stufen. Die Wochenangaben „n
 | Woche | Modul | Inhalt | Abnahme |
 |---|---|---|---|
 | 0 | Abstimmung | aktuelle Planfassung (Nummer nur in der README) gemeinsam prüfen, offene Punkte O-28 ff. klären, Freigabe | Plan freigegeben |
-| 1 | Fundament | Repositories (Workspace, `ShopTest`, `PPCBuErf`), Spiegel auf dem PC (`ppc-spiegel`), Rauchtest-Grundgerüst mit ersten Simulatoren, `ppc-probe` mit inneren Proben, CI-Schritte als Skripte unabhängig von GitHub, Transparenzseite `/offen/` (Grundgerüst, `security.txt`), Regeln für Skalierung (zustandslos, Idempotenz, Warteschlangen, Leiterwahl), Gesamttest-Grundgerüst, **Auslieferung mit Versionsverzeichnissen und Rückfall, Migrationsregel „erweitern, dann aufräumen“, vorwärtsverträgliche Journal-Ereignisse** ([36](../docs/36-release-zyklus-rueckfall.md)), Lizenz, CI (cargo-deny, SBOM, Geheimnissuche), `sedat-kern` aus sedat übernehmen, Let's Encrypt DNS-01 für alle Namen, PostgreSQL und Redis mit TLS (PQC), Rollen, Staging; Test Windows-TLS (O-13) | Handshake X25519MLKEM768 an allen Eingängen und zur Datenbank; JOU-01 |
+| 1 | Fundament | Repositories (Workspace, `ShopTest`, `PPCBuErf`), Spiegel auf dem PC (`ppc-spiegel`), Rauchtest-Grundgerüst mit ersten Simulatoren, `ppc-probe` mit inneren Proben, CI-Schritte als Skripte unabhängig von GitHub, Transparenzseite `/offen/` (Grundgerüst, `security.txt`), Regeln für Skalierung (zustandslos, Idempotenz, Warteschlangen, Leiterwahl), Gesamttest-Grundgerüst, **Auslieferung mit Versionsverzeichnissen und Rückfall, Migrationsregel „erweitern, dann aufräumen“, vorwärtsverträgliche Journal-Ereignisse** ([36](../docs/36-release-zyklus-rueckfall.md)), Lizenz, CI (cargo-deny, SBOM, Geheimnissuche), `sedat-kern` aus sedat übernehmen, Let's Encrypt DNS-01 für alle Namen, PostgreSQL mit TLS (PQC) und Bereitschaftsknoten, Rollen, Staging; Test Windows-TLS (O-13) | Handshake X25519MLKEM768 an allen Eingängen und zur Datenbank; JOU-01 |
 | 2 | Journal | geschützte Funktion `journal.buchen()`, ppc-ledger, ppc-signer, ppc-verify, Tagessiegel, WORM, öffentliche Siegel, Nummernkreise | JOU-01 bis JOU-05 |
 | 3 | Belege | ppc-docgen mit Typst-Vorlagen (Rechnung, Gutschrift, Lieferschein, Bestätigung, Mahnung, Angebot), PDF/A, ebInterface 6.1, UBL; Mails über M-Con | BEL-01 bis BEL-07 |
 | 4 | Katalog, Import, Preis | Schemas, Pflichtangaben, Artikelgruppen, zwei Feeds, Zuordnung, Kalkulation, Rabatte inkl. Zahlart, Schutzregeln, Kompatibilitätsmerkmale, Lieferzeit-Historie; **Läger, Lagerorte, Distributoren als externe Lagerorte** (SV-16), **Zusatzleistungen je Artikelgruppe** (SV-17), Staffelpreise ab 11 Stück (SV-09) | IMP-01 bis IMP-03, KOM-01; 20 Produkte kalkuliert |
@@ -2202,7 +2212,7 @@ Die alten Startnummern 0 bis 5 entsprechen diesen Stufen. Die Wochenangaben „n
 | 18 | Lokale KI | KI-VM (mit oder ohne GPU), ollama, Modellauswahl mit Prüfsatz, `ppc-ki`, pgvector, tägliche RAG, **KI-Suche** neben der klassischen Suche, Mailvorlagen per KI (SV-13, SV-20) | KI-01 bis KI-05 |
 | 19 | Firmen und Angebote | **Angebotsanfrage aus dem Warenkorb ohne Anmeldung** mit PDF und KI-Mail, **KI-Angebots-Konfigurator** ([37](../docs/37-servicedienste-ideen.md)), **Merk- und Bestelllisten** mit Nummer, **Budgets und Freigaben** mit Mail an den Chef, **Mail-Bestellung** per KI als Warenkorb-Entwurf, Vergleichslisten nach Abstimmung O-66 (SV-02 bis SV-05, SV-11) | VK-01 bis VK-10, KI-06 bis KI-10 |
 | 20 | Verkaufshilfen | **Gutscheine und Aktionscodes**, **Bewertungen mit 1 bis 5 Pinguinen**, **Zubehör und „passt dazu“** (Admin und KI), **Mehrlager**: Umlagerung mit Transit, Lagerwahl beim Versand, Inventur und Kostenstelle je Lager ([38](../docs/38-mehrere-laeger-aufwand.md)) (SV-08, SV-10, SV-12, SV-16) | VK-11 bis VK-20, LAG-01 bis LAG-06 → **Start 4: Verkaufs- und Firmenfunktionen** |
-| 21 | Servicedienste | **Digitaler Zwilling** (Geräte-Erfassung durch den Kunden, Unterstützungsende mit Quelle, Quartalsbericht PDF/A mit Siegel und Prüfseite, Angebotsentwürfe), **Zero-Touch-Nachbestellung** (Codes, mobile Bestellseite, Etikett) ([37](../docs/37-servicedienste-ideen.md)) | DZ-01 bis DZ-06, ZT-01 bis ZT-05 → **Start 5: Servicedienste** |
+| 21 | Servicedienste | **Anlagenverzeichnis** (Geräte-Erfassung durch den Kunden, Unterstützungsende mit Quelle, Quartalsbericht PDF/A mit Siegel und Prüfseite, Angebotsentwürfe), **Zero-Touch-Nachbestellung** (Codes, mobile Bestellseite, Etikett) ([37](../docs/37-servicedienste-ideen.md)) | DZ-01 bis DZ-06, ZT-01 bis ZT-05 → **Start 5: Servicedienste** |
 | später | Handy-Apps | iPhone- und Android-App nach [25](../docs/25-kunden-app.md), rund 4 Wochen, nur bei Bedarf; mPAY24-Plugin nur bei Bedarf | APP-01 bis APP-09 |
 
 **Start 0** (nach Woche 6): Direktkunden werden in der Admin-App erfasst, Rechnungen und E-Rechnungen kommen aus dem System, das Journal läuft mit Siegeln, der erste BuErf-Monat geht an die Steuerberatung. Kein öffentlicher Shop.
@@ -2217,7 +2227,7 @@ Die alten Startnummern 0 bis 5 entsprechen diesen Stufen. Die Wochenangaben „n
 
 **Start 4** (nach Woche 20) setzt voraus: KI-VM läuft (mit oder ohne GPU, O-65), Prüfsatz der KI bestanden, Regeln für Bewertungen und Gutscheine veröffentlicht (R-16, R-17), Buchung der Gutscheine mit der Steuerberatung geklärt (O-67).
 
-**Start 5** (nach Woche 21) setzt voraus: Bedingungen Digitaler Zwilling (R-46) veröffentlicht, Prüfseite für Siegel öffentlich, Preis des Abos festgelegt (O-70).
+**Start 5** (nach Woche 21) setzt voraus: Bedingungen Anlagenverzeichnis (R-46) veröffentlicht, Prüfseite für Siegel öffentlich, Preis des Abos festgelegt (O-70).
 
 Die Wochen 18 bis 21 können vor Woche 17 gezogen werden, wenn Verkaufsfunktionen wichtiger sind als die Live-Verfolgung.
 
@@ -2237,14 +2247,14 @@ Verzögern sich Vorlaufpunkte, verschieben sich nur die Starttermine.
 | O-08 | Werkverkehr bei eigener Zustellung ins Ausland | WKO | V-05 |
 | O-09 | WORM-Speicher: **8.12.2026: derzeit kein Anbieter, kommt später.** Vor der Abnahme von Stufe 0 nötig (D4, Kap. 40); Zwischenlösung bis dahin siehe Kap. 40 | Wolfgang Preier | vor Stufe 0 |
 | O-12 | ~~Rust-Treiber~~ **entschieden 6.12.2026: `tokio-postgres`** (mit `deadpool-postgres`, Migrationen mit `refinery`) | – | erledigt |
-| O-13 | ~~Windows-TLS hybrid?~~ **entschieden 6.12.2026:** zuerst immer PQC, Rückfall auf klassisch eingebaut und gezählt, bis alle Gegenstellen umgestellt sind ([14](../docs/14-sicherheit-pqc.md)); Test der Windows-Seite in Woche 1 | Test Woche 1 | – |
+| O-13 | ~~Windows-TLS hybrid?~~ **entschieden 6.12.2026:** zuerst immer PQC, Rückfall auf klassisch eingebaut und gezählt, bis alle Gegenstellen umgestellt sind ([14](../docs/14-sicherheit-pqc.md)); Test der Windows-Seite in Woche 1. **Stand 1.0.9:** Windows 11 24H2/25H2 kann X25519MLKEM768 seit 26.5.2026, muss aber per Gruppenrichtlinie eingeschaltet werden (Kap. 14) | Test Woche 1 | – |
 | O-14 | EBICS bei der Sparkasse: Auftragsarten, Kosten je Lastschrift; **organisiert Wolfgang Preier 2027** | Wolfgang Preier | 2027 |
 | O-15 | Paketdienst und Schnittstelle; **organisiert Wolfgang Preier 2027** | Wolfgang Preier | 2027 |
 | O-18 | Arbeitsspeicher der Edge-VM nach Messung der echten Mediengröße; **später** (8.12.2026) | Messung | später |
 | O-19 | ~~Rücktrittsausnahme für Pakete~~ **entschieden 6.12.2026:** Pakete nur für Firmen, dafür kein Rücktrittsrecht | – | erledigt |
 | O-20 | ~~„200 km“: Luftlinie oder Straße~~ **geklärt 6.12.2026:** rund 200 Straßenkilometer oder 2,5 Stunden durchschnittliche Fahrzeit; Zustellung ab 100 € netto; Nahbereich 30 km bzw. 30 Minuten auf Anfrage | – | erledigt |
 | O-21 | ~~Qualifizierter Zeitstempel~~ **entschieden 8.12.2026: ja**, wie bei einer Registrierkasse: Tagessiegel zusätzlich mit qualifiziertem eIDAS-Zeitstempel eines Vertrauensdiensteanbieters (V-39) | – | erledigt |
-| O-22 | Angebot und Vertrag mPAY24 (eps, Karten, Wero, Gebühren, Testsystem) | mPAY24 | V-02 |
+| O-22 | Angebot und Vertrag mPAY24 (eps, Karten, Wero, Gebühren, Testsystem): **erst nötig, wenn Stripe läuft und noch Bedarf besteht** (O-48, Vorgabe 7.12.2026) | mPAY24 | später |
 | O-23 | ARGE Elektroaltgeräte Versandhandel | WKO | V-05 |
 | O-24 | Schnittstelle zum externen Ticketsystem: **Vorschlag 8.12.2026** in Kap. 11 (Abschnitt „Ticketschnittstelle“); Wolfgang setzt sie im Ticketsystem selbst um | Wolfgang Preier | vor Stufe 1 |
 | O-25 | BMD: Import auslösbar? Rückmeldung maschinell? Brücke auf dem BMD-Server? | BMD, Steuerberatung | V-01 |
@@ -2282,7 +2292,7 @@ Verzögern sich Vorlaufpunkte, verschieben sich nur die Starttermine.
 | O-58 | ~~PostgreSQL fällt nicht aus~~ **neu 1.0.5:** Annahme entfällt; Ausfallmodell mit synchronem Bereitschaftsknoten, Schreibstopp und manuellem Wechsel ([40](../docs/40-ausfallmodell-integritaet.md)); Standort siehe O-81 | – | ersetzt |
 | O-59 | ~~Repository für den Gesamttest~~ **erledigt 6.12.2026:** Repository `ShopTest` angelegt | – | erledigt |
 | O-60 | ~~Eingang~~ **entschieden 6.12.2026:** sedat wird zentraler Eingang; Wolfgang baut sedat zum sicheren n:m-IP-Frontend-Proxy aus ([28](../docs/28-eingang-sedat-cluster.md)) | – | erledigt |
-| O-61 | sedat-Ausbau zum n:m-Proxy: **Wolfgang baut S-01 bis S-06 selbst ein (8.12.2026).** Geprüft in 0.2.8 (Kap. 28): S-02 und S-06 vorhanden, S-01 bis auf Rate-Limit je Route vorhanden; offen S-03, S-04, S-05, S-07; fünf Hinweise in Kap. 28 | Wolfgang Preier | V-18 |
+| O-61 | ~~sedat-Ausbau zum n:m-Proxy~~ **erledigt 8.12.2026:** sedat 0.2.10 geprüft, 220 Tests grün; S-01 bis S-06 umgesetzt, Abweichungen und Regeln für die PPC-Konfiguration in Kap. 28; Rest siehe O-86 | Wolfgang Preier | erledigt |
 | O-62 | ~~Hosting als Dienstleistung~~ **geklärt 6.12.2026:** bleibt im Shop; Kalkulation **später** | Wolfgang Preier | später |
 | O-63 | ~~Externe VM~~ **entschieden 8.12.2026:** vorhanden, PPC hat eigene externe Server; Statusseite und Proben laufen dort | – | erledigt |
 | O-64 | ~~Neue Rechtsquellen nachladen~~ **erledigt 8.12.2026:** Kennungen korrigiert (NISG 2026: 20013065, GütbefG 1995: 10007643), Texte von Wolfgang heruntergeladen (Drive ShopPlan/recht/texte) | Wolfgang Preier (Skript) | erledigt |
@@ -2295,9 +2305,9 @@ Verzögern sich Vorlaufpunkte, verschieben sich nur die Starttermine.
 | O-71 | Siegel des Quartalsberichts: eigenes Siegel oder zusätzlich qualifiziertes eIDAS-Siegel; **später** (8.12.2026) | Wolfgang Preier | später |
 | O-72 | ~~Zustellstaffel~~ **entschieden 7.12.2026:** Staffel gilt für Laufkundschaft (Aufpreis 50 €/h auf die einfache Fahrzeit über der Grenze, je angefangene Viertelstunde, auch für Geräte); **Kunden mit Abnahmevertrag zahlen keine Zustellkosten**, gleich welcher Aufwand | – | erledigt |
 | O-73 | Fehlende Rechtsquellen: NISG 2026 und GütbefG **heruntergeladen 8.12.2026** (siehe O-64); offen bleibt nur die wortgenaue Prüfung V-09 | intern, Rechtsprüfung | V-09 |
-| O-74 | Bezug von Distributoren im Ausland: Speichermedienvergütung (austro mechana) und Herstellerpflichten nach EAG-VO, Batterie- und Verpackungsverordnung (EDM) | WKO, Steuerberatung | V-24, Start 1 |
+| O-74 | Bezug von Distributoren im Ausland: Speichermedienvergütung (austro mechana) und Herstellerpflichten nach EAG-VO, Batterie- und Verpackungsverordnung (EDM) | WKO, Steuerberatung | V-24, Stufe 1 |
 | O-75 | Registrierkassenpflicht: bestätigen, dass Online-Zahlungen, Überweisung und Lastschrift keine Barumsätze sind und vor Ort nicht kassiert wird | Steuerberatung | V-01 |
-| O-76 | Entsorgung gegen Pauschale: Pflichten nach AWG (Abfallsammler, Aufzeichnungen, Erlaubnis), Abgrenzung zur kostenlosen Händler-Rücknahme nach EAG-VO | WKO | Start 1 |
+| O-76 | Entsorgung gegen Pauschale: Pflichten nach AWG (Abfallsammler, Aufzeichnungen, Erlaubnis), Abgrenzung zur kostenlosen Händler-Rücknahme nach EAG-VO | WKO | Stufe 1 |
 | O-77 | ~~Termin des Monats-Release~~ **entschieden 8.12.2026:** erster Dienstag im Monat, 20:00 Uhr | – | erledigt |
 | O-78 | ~~Löschregeln freigeben~~ **entschieden 7.12.2026:** Regeln aus [39](../docs/39-datenklassen-loeschung.md) gelten so | – | erledigt |
 | O-79 | ~~Journal-Schreibweg~~ **entschieden 7.12.2026:** geschützte PostgreSQL-Funktion `journal.buchen()` in derselben Transaktion; Outbox entfällt (ersetzt E-01 A) | – | erledigt |
@@ -2306,6 +2316,9 @@ Verzögern sich Vorlaufpunkte, verschieben sich nur die Starttermine.
 | O-82 | ~~Admin-Sicherheit~~ **entschieden 7.12.2026:** vier Stufen; **8.12.2026: Hardware-Schlüssel werden beschafft** | Wolfgang Preier | Woche 3 |
 | O-83 | ~~Sätze~~ **entschieden 8.12.2026:** interner Stundensatz **75 €** (wird sich noch ändern), km-Satz **0,35 €** (Elektrofahrzeuge); Mindestdeckungsbeitrag je Bestellung **5 %** des Nettoumsatzes nach allen Vergünstigungen | Wolfgang Preier | erledigt |
 | O-84 | ~~CSV~~ **entschieden 8.12.2026:** CSV wird nicht geprüft angenommen; der angemeldete Kunde lädt eine CSV-Datei **selbst auf der Webseite in seinen Warenkorb** hoch. Keine CSV per Mail. Was im Warenkorb landet, sieht und prüft der Kunde vor der Bestellung | – | erledigt |
+| O-85 | **Neu 1.0.9: Eigenbau oder fertige Geräte?** Baut PPC PCs, Arbeitsplätze oder Server aus Einzelteilen zusammen und verkauft sie unter eigenem Namen, ist PPC **Hersteller**: CE-Kennzeichnung (Niederspannung, EMV, RoHS), EU-Konformitätserklärung, technische Unterlagen, Registrierung als Hersteller nach EAG-VO, Herstellerpflichten nach GPSR und Haftung nach dem neuen Produkthaftungsrecht (PHG 2026, RL 2024/2853, ab 9.12.2026). **Vorschlag:** Pakete bestehen nur aus fertigen Geräten der Hersteller; Einrichtung und Aufrüstung nur im Rahmen der Herstellerangaben (z. B. Speicher, SSD). Eigenbau erst nach eigener Prüfung (V-40) | Wolfgang Preier | vor Stufe 1 |
+| O-86 | **Neu 1.0.9: sedat mit mehreren aktiven Knoten?** S-07 (Sperren und Zähler zwischen Rechnern) und das Rate-Limit je Route sind in sedat nicht enthalten. **Vorschlag:** zum Start je Standort **ein aktiver sedat-Knoten**, der zweite steht im anderen Raum bereit (Umschaltung über VRRP); dann ist S-07 nicht nötig. Rate-Limits je Konto (Anmeldung, Bestellung, Widerruf) zählt ppc-core in PostgreSQL. S-07 erst, wenn zwei Knoten gleichzeitig Verkehr annehmen sollen | Wolfgang Preier | vor Stufe 2 |
+| O-87 | **Neu 1.0.9: Übergang bis EBICS und Paketschnittstelle (2027, O-14, O-15).** **Vorschlag:** Kontoauszug als camt.053 aus George herunterladen und in der Admin-App hochladen (täglich, Abgleich wie mit EBICS); Lastschriften als pain.008-Datei erzeugen und in George hochladen; Paketetiketten im Geschäftskundenportal des Paketdienstes erstellen, Sendungsnummer in der Admin-App erfassen. Alle Wege laufen durch dieselben Prüfungen wie später die Schnittstellen | Wolfgang Preier | vor Stufe 1 |
 
 Entfallen gegenüber 0.4.1: O-10 (Hosting bei Malama, das Rechenzentrum stellt PPC selbst), O-11, O-16, O-17 (Barcode-Erkennung, jetzt eingebundene Bibliothek).
 
@@ -2433,9 +2446,9 @@ Jedes Konto kann alles nachvollziehen, solange es besteht; Belege bis zum Ende i
 | Bestellungen | alle Bestellungen mit Zeitleiste, Positionen, Preisen, Rabatten |
 | Belege | Rechnungen, E-Rechnungen, Gutschriften, Lieferscheine, Übergabenachweise, Mahnungen, Löschprotokolle als Download |
 | Verträge | Abos, Hosting, Colocation mit Laufzeit, Kündigungsfrist, Rechnungen; Kündigen mit einem Klick |
-| Geräte | jedes gekaufte Gerät und jedes Colocation-Gerät mit **Seriennummer**, Kaufdatum, Lieferant (intern), **Gewährleistungsende**, Herstellergarantie, **Update-Zeitraum**, zugehörige Tickets und Reklamationen; Erinnerung vor Gewährleistungsende; **Fremdgeräte und bestehende Anlagen** mit Anschaffungsdatum, Quelle (Händler, Beleg) und **Wartungsverträgen** (Anbieter, Leistung, Laufzeit); für den Digitalen Zwilling zusätzlich Unterstützungsende mit Quelle; Nachbestell-Codes ([37](../docs/37-servicedienste-ideen.md)) |
+| Geräte | jedes gekaufte Gerät und jedes Colocation-Gerät mit **Seriennummer**, Kaufdatum, Lieferant (intern), **Gewährleistungsende**, Herstellergarantie, **Update-Zeitraum**, zugehörige Tickets und Reklamationen; Erinnerung vor Gewährleistungsende; **Fremdgeräte und bestehende Anlagen** mit Anschaffungsdatum, Quelle (Händler, Beleg) und **Wartungsverträgen** (Anbieter, Leistung, Laufzeit); für das Anlagenverzeichnis zusätzlich Unterstützungsende mit Quelle; Nachbestell-Codes ([37](../docs/37-servicedienste-ideen.md)) |
 | **Meine Zustellregel** | je Lieferadresse PLZ, Fahrzeit nach Pilgersdorf, geltende Zustellstaffel bzw. eigene Zustellregel, Kosten bei 100, 200 und 500 € Warenwert; Mail bei jeder Änderung ([09](../docs/09-lieferung.md)) |
-| Berichte | Quartalsberichte „IT-Sicherheits- und Update-Bericht“ (Abo Digitaler Zwilling) mit Siegel und Prüflink |
+| Berichte | Quartalsberichte „IT-Sicherheits- und Update-Bericht“ (Abo Anlagenverzeichnis) mit Siegel und Prüflink |
 | Tickets | Liste der Tickets aus dem Ticketsystem mit Status und Link |
 | Zahlungen | offene Posten, Kundenguthaben mit Bewegungen, Mandate, hinterlegtes Konto für Rücküberweisungen, Bestellgrenze |
 | Alarme und Newsletter | aktive Alarme und Anmeldungen, jederzeit sperren oder löschen ohne Rückfrage ([21](../docs/21-marketing.md)) |
@@ -2535,7 +2548,7 @@ Werden Kundenbewertungen eingeführt, muss der Shop angeben, ob und wie geprüft
 | Server-Logs | IP (nach 24 h gekürzt), Zeit, Pfad, User-Agent | Sicherheit, Statistik | lit f | – |
 | Kontaktformular | Name, Mail, Nachricht | Anfrage | lit b, lit f | – |
 | Datenlöschung, Entsorgung | Seriennummer, Löschprotokoll | Nachweis | lit b, lit c | Entsorger |
-| Digitaler Zwilling (B2B-Abo), Fremdgeräte | Geräte, Seriennummern, Anschaffungsdatum, Quelle, Wartungsverträge, vom Kunden eingetragene Benutzer und Standorte, Quartalsberichte | Vertrag; für Kundendaten Auftragsverarbeitung | lit b; Art 28 (AVV R-25) | – |
+| Anlagenverzeichnis (B2B-Abo), Fremdgeräte | Geräte, Seriennummern, Anschaffungsdatum, Quelle, Wartungsverträge, vom Kunden eingetragene Benutzer und Standorte, Quartalsberichte | Vertrag; für Kundendaten Auftragsverarbeitung | lit b; Art 28 (AVV R-25) | – |
 | Zero-Touch-Nachbestellung | Code ↔ Gerät ↔ Firma, Scan-Zeitpunkt, Bestellung | Vertrag | lit b | – |
 | KI-Angebots-Konfigurator | Anfragetext, Werkzeugaufrufe, Entwurf (90 Tage), ohne Anmeldung ohne Personenbezug außer IP | Angebot, Nachvollziehbarkeit | lit b, lit f | – (lokal) |
 | Zustellregel | Lieferadresse, PLZ, Fahrzeit, eigene Zustellregel | Vertrag, Preisangabe | lit b | – |
@@ -2646,7 +2659,7 @@ Entwürfe entstehen im nächsten Schritt (V-12) und werden vor Start 1 von einer
 | R-07 | **Versand und Lieferung** | Liefergebiet, Zustellgebiet (2,5 Stunden Fahrzeit ab Kunden-PLZ), **Zustellstaffel** (ab 100 € bis 30 min, ab 200 € bis 60 min, ab 500 € bis 2,5 h frei, sonst 50 €/h), Berechnung der Fahrzeit, keine Zustellkosten bei Abnahmevertrag, Nahbereich auf Anfrage, Paketpreise, Abholung, Abstellgenehmigung, Lieferprognose | § 4 FAGG |
 | R-08 | **Zahlung und Rabatte** | Zahlarten, Rabatte je Zahlart (keine Aufschläge), Skonto, SEPA-Lastschrift und Vorabinformation | § 4 FAGG, ZaDiG |
 | R-09 | **Gewährleistung und Garantie** | harmonisierter Hinweis, Unterschied zur Herstellergarantie, Defekt-Gutschrift + 10 % als freiwillige Leistung | VGG, RL 2024/825, DVO 2025/1960 |
-| R-10 | **Rücknahme, Altgeräte, Batterien, Datenlöschung** | kostenlose Rücknahme, Sammelstellen, Datenlöschung (Geräte kostenlos, PCs nach Aufwand) | EAG-VO, Batterienverordnung |
+| R-10 | **Rücknahme, Altgeräte, Batterien, Datenlöschung** | kostenlose Rücknahme, Sammelstellen, Datenlöschung (Handys, Tablets, Peripherie kostenlos; PCs, Notebooks, Server, NAS 105 € netto je Datenträger; Entsorgung ab 10 kg 50 € netto, O-35) | EAG-VO, Batterienverordnung |
 | R-11 | **Streitbeilegung** | Internet Ombudsstelle, Bereitschaft zur Teilnahme; **kein** Link auf die OS-Plattform | AStG, VO 2024/3228 |
 | R-12 | **Erklärung zur Barrierefreiheit** | Stand, Ausnahmen, Kontakt; freiwillig, weil PPC Kleinstunternehmen ist | BaFG (O-27, geklärt) |
 | R-13 | **Produktsicherheit und Rückrufe** | Kontakt für Meldungen, Hinweise zu Rückrufen | GPSR |
@@ -2668,7 +2681,7 @@ Entwürfe entstehen im nächsten Schritt (V-12) und werden vor Start 1 von einer
 | R-25 | **Auftragsverarbeitungsvertrag (AVV)** | Art 28 DSGVO mit technischen und organisatorischen Maßnahmen, Unterauftragnehmern |
 | R-26 | **SEPA-Lastschriftmandat** CORE und B2B | Pflichttext des Mandats, Gläubiger-ID, Mandatsreferenz |
 | R-27 | **Datenlöschung: Leistungsbeschreibung und Löschprotokoll** | Verfahren, Nachweis, Haftung |
-| R-46 | **Besondere Bedingungen Digitaler Zwilling** (neu 1.0.2) | nur B2B, Leistung (Quartalsbericht), **ausdrücklich: nur Bericht, keine Updates und keine Wartung; diese werden gesondert angeboten**, Angaben des Kunden zu Fremdgeräten, Datenquellen und deren Grenzen, keine NIS-2-Konformitätsbestätigung, Haftung, Laufzeit, Kündigung, Daten des Kunden (AVV) ([37](../docs/37-servicedienste-ideen.md)) |
+| R-46 | **Besondere Bedingungen Anlagenverzeichnis** (neu 1.0.2, bisher „Digitaler Zwilling“) | nur B2B, Leistung (Quartalsbericht), **ausdrücklich: nur Bericht, keine Updates und keine Wartung; diese werden gesondert angeboten**, Angaben des Kunden zu Fremdgeräten, Datenquellen und deren Grenzen, keine NIS-2-Konformitätsbestätigung, Haftung, Laufzeit, Kündigung, Daten des Kunden (AVV) ([37](../docs/37-servicedienste-ideen.md)) |
 | R-47 | **Bedingungen Zero-Touch-Nachbestellung** (neu 1.0.2, als Teil von R-03) | wer bestellen darf, Budgets, Sperre und Ersatz der Etiketten |
 
 ### Texte im Ablauf
@@ -2710,7 +2723,7 @@ Für den Start und die Detailplanung gibt es passende, kostenlose Vorlagen der W
 | R-03 AGB Unternehmer (Hardware) | **Allgemeine Lieferbedingungen des FEEI** (Elektro- und Elektronikindustrie) | [wko.at/oe/agb/feei-lieferbedingungen.pdf](https://wko.at/oe/agb/feei-lieferbedingungen.pdf), dazu [Checkliste Hardware](https://wko.at/oe/agb/feei-checkliste-hardware.pdf) | in Österreich üblicher B2B-Standard; Gewährleistung, Eigentumsvorbehalt, Haftung |
 | R-20 Software-Abo | **FEEI Allgemeine Softwarebedingungen** und **AGB Softwaresupport (B2B)** | [feei-allgemeine-softwarebedingungen.pdf](https://wko.at/oe/agb/feei-allgemeine-softwarebedingungen.pdf), [agb-software-support-b2b.pdf](https://wko.at/oe/agb/agb-software-support-b2b.pdf) | Open-Source-Lizenz (Apache-2.0) ergänzen |
 | R-21 Hosting, R-23 Colocation, R-24 SLA | **AGB für Betreiberdienstleistung in der Informationstechnologie (B2B)** des Fachverbands UBIT | [agb-it-betreiberdienstleistungen-b2b.pdf](https://wko.at/oe/agb/agb-it-betreiberdienstleistungen-b2b.pdf), Übersicht: [WKO IT-Dienstleister](https://www.wko.at/oe/information-consulting/unternehmensberatung-buchhaltung-informationstechnologie/it-dienstleistung/allgemeine-geschaeftsbedingungen) | passt genau zu Hosting und Betrieb; Leistungssperre und Datenrückgabe ergänzen |
-| R-24 Wartung, R-46 | **FEEI Wartungsbedingungen** | [feei-wartungsbedingungen.pdf](https://wko.at/oe/agb/feei-wartungsbedingungen.pdf) | Grundlage für Wartung und Digitalen Zwilling |
+| R-24 Wartung, R-46 | **FEEI Wartungsbedingungen** | [feei-wartungsbedingungen.pdf](https://wko.at/oe/agb/feei-wartungsbedingungen.pdf) | Grundlage für Wartung und Anlagenverzeichnis |
 | Einrichtung, Programmierung | **AGB Programmierleistungen (B2B)** mit Zusatz Sicherheitslösungen | [agb-it-programmierdienstleistungen-b2b.pdf](https://wko.at/oe/agb/agb-it-programmierdienstleistungen-b2b.pdf) | für Einrichtung und Dienstleistungen nach Aufwand |
 | R-25 AVV | Muster der Datenschutzbehörde bzw. WKO-Muster zur Auftragsverarbeitung | [dsb.gv.at](https://www.dsb.gv.at), WKO | beim Schreiben aktuell prüfen |
 
@@ -2907,7 +2920,7 @@ Damit läuft der Gesamttest ab Start 0 für alles, was es schon gibt, und wächs
 
 ## 27 Skalierung: 1 bis m Eingänge mit 1 bis n Datenspeichern und Diensten
 
-> **Korrektur 1.0.5:** Wo dieses Kapitel Redis nennt, gilt: zum Start ohne Redis (entschieden O-80), Sitzungen, Warenkörbe, Limits und Tokens in PostgreSQL bzw. in sedat. Idempotenz dauerhaft in PostgreSQL. Ausfallmodell in [40](../docs/40-ausfallmodell-integritaet.md).
+> **Stand 1.0.9:** ohne Redis (O-80), Idempotenz dauerhaft in PostgreSQL, Ausfallmodell in [40](../docs/40-ausfallmodell-integritaet.md).
 
 **Vorgabe (6.12.2026):** Der Shop muss möglichst mehrprozessor- und mehrrechnerfähig sein: **1 bis m Frontends** arbeiten mit **1 bis n Datenspeichern und sonstigen Diensten** zusammen. Dieses Kapitel beschreibt die Architektur für diese n:m-Beziehungen und wie die Teile miteinander sprechen.
 
@@ -2916,9 +2929,9 @@ Damit läuft der Gesamttest ab Start 0 für alles, was es schon gibt, und wächs
 | Ziel | Bedeutung |
 |---|---|
 | Waagrecht erweiterbar | mehr Last durch **weitere Knoten**, nicht durch einen größeren Server |
-| Ausfallsicher | ein Eingangs- oder Dienstknoten fällt aus, die anderen übernehmen ohne Datenverlust; die Datenbank gilt als immer verfügbar (O-58) |
+| Ausfallsicher | ein Eingangs- oder Dienstknoten fällt aus, die anderen übernehmen ohne Datenverlust; die Datenbank fällt nach dem Ausfallmodell auf den synchronen Bereitschaftsknoten zurück ([40](../docs/40-ausfallmodell-integritaet.md)) |
 | Einfach im Kleinen | Zum Start läuft alles auf je **einem** Knoten (m = 1, n = 1). Dieselben Programme laufen ohne Umbau auf mehreren Knoten. |
-| Ohne neue Fremdsysteme | kein Kafka, kein Kubernetes, kein Konsens-Cluster. Koordination über **PostgreSQL** und **Redis**, die ohnehin da sind. |
+| Ohne neue Fremdsysteme | kein Kafka, kein Kubernetes, kein Konsens-Cluster. Koordination über **PostgreSQL**, das ohnehin da ist (kein Redis, O-80). |
 
 Das Mengengerüst (bis 100 Bestellungen pro Tag) braucht anfangs keine Skalierung. Die Regeln unten gelten trotzdem **ab Woche 1**, weil ein späterer Umbau teuer wäre.
 
@@ -2926,21 +2939,20 @@ Das Mengengerüst (bis 100 Bestellungen pro Tag) braucht anfangs keine Skalierun
 
 | Schicht | Knoten | Programme | Zustand |
 |---|---|---|---|
-| **Eingang (Frontends)** | 1 bis m Edge-Knoten | sedat, zwei seda-Instanzen, ppc-edge, ppc-payhook, ppc-mcp, tannbru | **zustandslos**: Sitzungen, Warenkörbe, Limits und QR-Daten liegen in Redis |
+| **Eingang (Frontends)** | 1 bis m Edge-Knoten | sedat, zwei seda-Instanzen, ppc-edge, ppc-payhook, ppc-mcp, tannbru | **zustandslos**: Sitzungen, Warenkörbe und Übergabecodes liegen in PostgreSQL, Rate-Limits in sedat |
 | **Dienste** | 1 bis k App-Knoten | ppc-core, Admin-API, ppc-admin-mcp, ppc-docgen, ppc-sitegen, ppc-feed-*, ppc-crawl, ppc-stats | **zustandslos**; Arbeit kommt aus Warteschlangen in PostgreSQL |
 | **Einzeldienste** | laufen auf mehreren Knoten, arbeiten aber immer nur auf **einem** | ppc-ledger, ppc-bank, ppc-buerf, Abrechnungs- und Mahnlauf, ppc-pubd-Koordinator | Leiter wird über eine PostgreSQL-Sperre bestimmt (siehe unten) |
 | **Signierdienst** | 1 (plus kalte Reserve) | ppc-signer | Schlüssel; getrennte VM |
-| **Daten** | 1 bis n Datenspeicher | PostgreSQL (ein Schreibknoten, 0 bis n−1 Leseknoten), Redis (mit Replikat), WORM-Speicher | einzige Wahrheit |
+| **Daten** | 1 bis n Datenspeicher | PostgreSQL (ein Schreibknoten, synchroner Bereitschaftsknoten, 0 bis n−1 Leseknoten), WORM-Speicher | einzige Wahrheit |
 
 ### Die n:m-Beziehungen und wie sie sprechen
 
 | Von → zu | Beziehung | Weg | Wie die Auswahl geschieht |
 |---|---|---|---|
-| Internet → Edge | 1:m | DNS mit mehreren Adressen je Name, kurze TTL; optional eine gemeinsame Adresse über VRRP (keepalived) je Standort; mit sedat 0.3 tauschen die Knoten Sperren und Zähler aus ([28](../docs/28-eingang-sedat-cluster.md)) | Ein Knoten mit Fehler wird aus dem DNS bzw. der VRRP-Gruppe genommen (Gesundheitsprüfung) |
+| Internet → Edge | 1:m | DNS mit mehreren Adressen je Name, kurze TTL; optional eine gemeinsame Adresse über VRRP (keepalived) je Standort; mit S-07 (O-86) tauschen die Knoten Sperren und Zähler aus ([28](../docs/28-eingang-sedat-cluster.md)) | Ein Knoten mit Fehler wird aus dem DNS bzw. der VRRP-Gruppe genommen (Gesundheitsprüfung) |
 | sedat → seda | 1:1 je Knoten | lokal | jeder Edge-Knoten hat seine eigenen seda-Instanzen |
 | Edge → Dienste | m:k | HTTP/2 über TLS 1.3 (X25519MLKEM768), jede Anfrage HMAC-signiert, mit **Idempotenz-Schlüssel** | **clientseitige Lastverteilung** in `sedat-kern`: Liste der Dienstknoten aus der Konfiguration, Gesundheitsprüfung, Round Robin, Wiederholung bei Fehler auf einem anderen Knoten |
 | Dienste → PostgreSQL | k:n | TLS (PQC), `scram-sha-256` | **Schreiben** immer auf den Schreibknoten (über einen festen Namen, der bei Umschaltung neu zeigt); **Lesen** für Katalog, Suche und Auswertungen auf Leseknoten; was der Kunde gerade geschrieben hat, liest er vom Schreibknoten |
-| Dienste → Redis | k:1 bzw. k:n | TLS | ein Haupt-Redis mit Replikat; ab Bedarf Redis Cluster nach Schlüssel verteilt |
 | Dienste → Einzeldienste | k:1 | **Warteschlange in PostgreSQL** (Aufträge), Benachrichtigung über `LISTEN/NOTIFY` | Wer die Leiter-Sperre hält, arbeitet; die anderen warten |
 | ppc-pubd → Edge | 1:m | jede neue Seiten-Generation geht an **alle** Edge-Knoten | zweistufig: erst an alle verteilen und prüfen, dann überall umschalten; ein Knoten ohne neue Generation wird aus dem DNS genommen, bis er gleichzieht |
 | Apps, Admin → Dienste | viele:k | wie Edge → Dienste | wie oben |
@@ -2949,7 +2961,7 @@ Das Mengengerüst (bis 100 Bestellungen pro Tag) braucht anfangs keine Skalierun
 
 #### 1. Zustandslose Prozesse
 
-Kein Prozess hält etwas, das ein anderer Knoten braucht. Sitzung, Warenkorb, Rate-Limit-Zähler, QR- und Alarmdaten liegen in Redis, alles Geschäftliche in PostgreSQL. Dadurch kann jede Anfrage auf jedem Knoten landen.
+Kein Prozess hält etwas, das ein anderer Knoten braucht. Sitzung, Warenkorb, Übergabecodes und Alarmdaten liegen in PostgreSQL (Schema `kurz`, [05](../docs/05-daten-postgresql-redis.md)), Rate-Limit-Zähler in sedat, alles Geschäftliche in PostgreSQL. Dadurch kann jede Anfrage auf jedem Knoten landen.
 
 #### 2. Idempotenz überall
 
@@ -2967,12 +2979,12 @@ Manche Aufgaben dürfen nur einmal gleichzeitig laufen: das Journal (fortlaufend
 
 | Stufe | n Datenspeicher | Wann |
 |---|---|---|
-| 1 | ein PostgreSQL | Start |
-| 2 | Schreibknoten plus Replikat **nur zum Lesen bzw. für Wartung**, nicht für die Ausfallsicherheit (O-58) | bei Bedarf |
+| 1 | Schreibknoten plus **synchroner Bereitschaftsknoten** in anderer Fehlerdomäne (O-81) | Start |
+| 2 | Bereitschaftsknoten zusätzlich für Lesezugriffe von Auswertungen | bei Bedarf |
 | 3 | zusätzlich **Leseknoten** für Katalog, Suche, Auswertungen, Crawler | wenn Lesen den Schreibknoten bremst |
 | 4 | **Aufteilung nach Fachbereich** in eigene Datenbanken: Shop und Journal, Marktpreise und Crawler, Statistik | wenn ein Bereich viel Last erzeugt; die Schemas sind dafür schon getrennt ([05](../docs/05-daten-postgresql-redis.md)) |
 
-**Korrektur 1.0.5:** Die Annahme „PostgreSQL fällt nicht aus“ entfällt. Es gilt das Ausfallmodell aus [40](../docs/40-ausfallmodell-integritaet.md): synchroner Bereitschaftsknoten in einer anderen Fehlerdomäne, definierter Schreibstopp, getesteter manueller Wechsel mit Abschottung des alten Schreibknotens und Generationsnummer, damit nie zwei Knoten schreiben. Bisheriger Text: ~~PostgreSQL fällt nicht aus. Der Plan nimmt an, dass Hardware und VM-Software darunter immer korrekt laufen und alle Updates installiert sind. Deshalb **kein automatisches Umschalten** (kein `pg_auto_failover`). Gegen Datenverlust durch Angriff oder Bedienfehler bleiben laufende WAL-Archivierung, tägliche Vollsicherung und Wiederherstellung auf jeden Zeitpunkt ([16](../docs/16-betrieb.md), [32](../docs/32-selbstangriff-sicherheit.md)).~~
+**Ausfall der Datenbank:** Es gilt das Ausfallmodell aus [40](../docs/40-ausfallmodell-integritaet.md): synchroner Bereitschaftsknoten in einer anderen Fehlerdomäne, definierter Schreibstopp, getesteter manueller Wechsel mit Abschottung des alten Schreibknotens und Generationsnummer, damit nie zwei Knoten schreiben. Gegen Datenverlust durch Angriff oder Bedienfehler bleiben laufende WAL-Archivierung, tägliche Vollsicherung und Wiederherstellung auf jeden Zeitpunkt ([16](../docs/16-betrieb.md), [32](../docs/32-selbstangriff-sicherheit.md)).
 
 #### 6. Dienstverzeichnis ohne Zusatzsystem
 
@@ -3007,7 +3019,7 @@ Szenarien: SKA-01 bis SKA-06 in [tests/szenarien.md](../tests/szenarien.md).
 
 **Auftrag (6.12.2026):** Bewerten, ob sedat als **zentraler Eintrittspunkt für alle Dienste** taugt, im Gegensatz zu getrennten Eingängen je Dienst mit sedat nur für die Webseiten. Dazu überlegen, sedat zu einem **n:m-Cluster mit Lastverteilung** auszubauen. Für den Routenplaner (O-55) bewerten, ob ein eigener Dienst einfacher, sicherer und billiger ist als ein Ausbau von sedat.
 
-### Was sedat 0.2.4 heute kann (geprüft am Code, Stand 6.12.2026)
+### Was sedat 0.2.4 konnte (geprüft am Code, Stand 6.12.2026; aktueller Stand 0.2.10 siehe unten)
 
 | Fähigkeit | Stand |
 |---|---|
@@ -3043,8 +3055,8 @@ Szenarien: SKA-01 bis SKA-06 in [tests/szenarien.md](../tests/szenarien.md).
 **Entschieden 6.12.2026 (O-60):** sedat wird zentraler Eingang. Wolfgang baut sedat selbst zu einem **sicheren n:m-IP-Frontend-Proxy-Server** aus (O-61, V-18). Die Aufteilung in drei Instanzen bleibt die Empfehlung des Plans; sie ist reine Konfiguration.
 
 **Empfehlung: Variante C**, unter zwei Bedingungen:
-1. sedat bekommt die fehlenden Funktionen (sedat 0.3, siehe unten). Bis dahin laufen die Dienste wie in A mit `sedat-kern`.
-2. Jeder Dienst kann **beides**: hinter sedat (internes HTTP/TLS) oder mit eigenem Listener über `sedat-kern`. Die Umschaltung ist Konfiguration, kein Umbau. Damit bleibt die Entscheidung umkehrbar.
+1. sedat bekommt die fehlenden Funktionen. **Erfüllt mit 0.2.10 (8.12.2026)** bis auf S-07 (siehe unten, O-86).
+2. Jeder Dienst lauscht nur intern; ein eigener öffentlicher Listener über `sedat-kern` bleibt als Notweg möglich (Konfiguration, kein Umbau), wird aber nicht betrieben.
 
 `sedat-kern` bleibt als Bibliothek für **interne** TLS-Verbindungen (Edge → ppc-core, ppc-core → ppc-signer) und für ausgehende Verbindungen.
 
@@ -3052,31 +3064,32 @@ Szenarien: SKA-01 bis SKA-06 in [tests/szenarien.md](../tests/szenarien.md).
 
 ### Stand sedat am 8.12.2026 (O-61)
 
-Wolfgang Preier baut S-01 bis S-06 selbst ein (Antwort 8.12.2026, 02:45). Geprüft wurde jeweils der öffentliche Stand `main` von sedat: zuerst **0.2.6** (Commit 6727e6f), dann **0.2.8** (Commit 747deee, 8.12.2026). Die 163 Bibliothekstests von 0.2.8 laufen grün.
+Wolfgang Preier hat die gewünschten Änderungen selbst eingebaut (Meldung 8.12.2026, 03:38). Geprüft wurde der öffentliche Stand `main` von sedat **0.2.10** (Commit 9fda529, 8.12.2026), davor 0.2.6 und 0.2.8. **Alle 220 Tests** (Bibliothek und Integration) laufen grün, darunter neue Tests am echten Proxy für 403 durch den Netzfilter und 504 bei hängendem Upstream.
 
-| Nr. | Funktion | Stand 0.2.8 |
+| Nr. | Funktion | Stand 0.2.10 |
 |---|---|---|
-| – | mehrere Instanzen (`sedat@…`), Angriffssperren (fail2ban-ähnlich), geteilte Sperrliste über Datei mit HMAC | **vorhanden** (0.2.5, 0.2.6) |
-| S-01 | Limits je Route | **größtenteils vorhanden** (0.2.7): `max_body_bytes`, `request_timeout_secs`, `response_timeout_secs` je Pfad, sonst global. **Fehlt:** Rate-Limit je Route (nur je IP global) |
-| S-02 | lange Antworten je Route | **vorhanden** (0.2.7): `response_timeout_secs` je Pfad ist die Höchstdauer für Kopf und Körper der Antwort; Server-Sent Events und Streamable HTTP laufen so lange wie eingestellt |
-| S-03 | Upstream-Pools | offen (eine `upstream`-Adresse je Route) |
-| S-04 | Gesundheitsprüfung der Upstreams | offen |
-| S-05 | Wiederholung | offen |
-| S-06 | Netzfilter je Route | **vorhanden** (0.2.8): `client_allowlist` und `client_denylist` (IP/CIDR) je Pfad; Sperrliste vor Erlaubnisliste; sonst 403 ohne Angriffssperre |
-| S-07 | Austausch zwischen Rechnern | teilweise: geteilte Sperrdatei; Zähler und Meldungen über Netz offen |
-| S-08 | Kennzahlen je Upstream | teilweise (Prometheus-Zähler für Ablehnungen und Sperren) |
+| – | mehrere Instanzen (`sedat@…`), Angriffssperren (fail2ban-ähnlich), geteilte Sperrliste über Datei mit HMAC; gemeinsames `/run/sedat` bleibt bei Neustarts erhalten | **vorhanden** (0.2.5, 0.2.6, 9fda529) |
+| S-01 | Limits je Route | **vorhanden** (0.2.7, 0.2.9): `max_body_bytes`, `max_response_body_bytes` (0 = unbegrenzt für Ströme), `request_timeout_secs`, `response_timeout_secs`, `response_idle_timeout_secs` je Pfad. **Nicht enthalten:** Rate-Limit je Route; es gibt nur das globale Limit je IP (siehe O-86) |
+| S-02 | lange Antworten je Route | **vorhanden** (0.2.7, 0.2.9): Höchstdauer und Leerlaufgrenze je Pfad; Server-Sent Events und Streamable HTTP werden nicht mehr von der Körpergrenze der Anfrage abgeschnitten |
+| S-03 | Upstream-Pools | **vorhanden** (0.2.10): `upstreams = […]` mit `upstream_policy` `first`, `rr` oder `random`. **Abweichung vom Plan:** kein Gewicht und kein Verfahren „wenigste offene Anfragen“; für PPC zum Start ohne Bedeutung (ein bis zwei Knoten je Dienst) |
+| S-04 | Gesundheitsprüfung | **vorhanden** (0.2.10): aktive Prüfung je Mitglied (`tcp`, `head` oder `get`, Abstand und Zeitlimit einstellbar); kranke Mitglieder werden übersprungen, alle krank → 503; Kennzahl `sedat_upstream_up`, Admin-Befehl `upstreams`. **Abweichung:** keine passive Prüfung (Fehler im Betrieb nehmen ein Mitglied nicht sofort heraus); die Wiederholung (S-05) fängt das für GET und HEAD ab |
+| S-05 | Wiederholung | **vorhanden** (0.2.10): `retry_max`, `retry_backoff_ms`, `retry_methods` (Standard GET und HEAD); nur bevor ein Byte der Antwort gesendet wurde; nächstes Pool-Mitglied |
+| S-06 | Netzfilter je Route | **vorhanden** (0.2.8, 0.2.9): `client_allowlist` und `client_denylist` je Pfad; IPv4-Adressen auf `[::]`-Listenern werden vereinheitlicht (auch für Sperren und Rate-Limit) |
+| S-07 | Austausch zwischen Rechnern | **nicht enthalten**: Sperren werden über eine Datei je Rechner geteilt, nicht über das Netz (siehe O-86) |
+| S-08 | Kennzahlen je Upstream | **teilweise**: Zustand je Upstream; Antwortzeiten je Upstream fehlen |
+| S-09 | Last- und Fuzzing-Tests | **teilweise**: Integrationstests für 403 und 504; Lasttest mit Ausfall einzelner Upstreams noch offen (Teil des Gesamttests, [26](../docs/26-gesamttest.md)) |
 
-**Hinweise aus der Prüfung (für Wolfgang, kein Fehler im Normalbetrieb):**
+Die fünf Hinweise aus der Prüfung von 0.2.8 sind in 0.2.9 alle behoben.
 
-1. **S-02 und S-01 hängen zusammen:** `max_body_bytes` je Pfad begrenzt Anfrage **und** Antwort. Ein langer Ereignisstrom (z. B. MCP über Streamable HTTP) wird nach dieser Menge abgeschnitten. Für solche Pfade `max_body_bytes` großzügig setzen, oder später getrennte Grenzen für Anfrage und Antwort vorsehen.
-2. **S-02 kennt nur eine Gesamtdauer:** Es gibt keine Leerlaufgrenze. Ein hängender Strom belegt die Verbindung bis `response_timeout_secs`. Vorschlag: zusätzlich `idle_timeout_secs` je Pfad (Abbruch, wenn so lange kein Byte kommt).
-3. **S-06 mit IPv6-Listener:** Lauscht sedat auf `[::]`, erscheinen IPv4-Clients unter Linux als `::ffff:a.b.c.d`. Dann greifen IPv4-Einträge der Listen nicht; eine IPv4-Sperre würde umgangen. Mit `0.0.0.0` (wie in den Beispielen) tritt das nicht auf. Vorschlag: Adresse vor dem Vergleich mit `IpAddr::to_canonical()` vereinheitlichen (gilt auch für Sperren und Rate-Limit).
-4. **HTTP/3:** Für eingehende HTTP/3-Anfragen gilt vor der Wahl der Route noch das globale `max_body_bytes` (in sedat dokumentiert).
-5. Die neuen Grenzen sind bisher nur über Konfigurationstests geprüft; ein Test, der 504 nach Ablauf der Zeit und 403 durch den Netzfilter am echten Proxy auslöst, fehlt noch.
+**Regeln für die PPC-Konfiguration (verbindlich):**
 
-**Bis S-03 bis S-05 und S-07 fertig sind**, gilt für den Plan: je Dienst eine eigene sedat-Instanz (`sedat@…`); Ausfall eines Upstreams fängt der Bereitschaftsknoten ab (Kap. 40). Für den Admin-Pfad wird S-06 zusätzlich zu nftables verwendet.
+1. `retry_methods` bleibt **GET und HEAD**. POST, PUT, PATCH und DELETE werden nie in die Liste aufgenommen: sedat kann nicht wissen, ob der erste Versuch beim Upstream schon gewirkt hat. Die dauerhafte Idempotenz in PostgreSQL ([40](../docs/40-ausfallmodell-integritaet.md)) schützt zwar vor Doppelbuchungen, aber Wiederholungen schreibender Anfragen gehören in den Client, der den `Idempotency-Key` setzt. Vorschlag an sedat (optional): `retry_require_header = "Idempotency-Key"` für Methoden außer GET und HEAD.
+2. Für den Pfad von `ppc-mcp` (Streamable HTTP) gelten `max_response_body_bytes = 0`, `response_timeout_secs = 3600` und `response_idle_timeout_secs = 120`.
+3. Für `admin.ppcshop.online` gilt `client_allowlist` = Büronetz (O-30), zusätzlich zu nftables.
+4. Gesundheitsprüfung mit `get` auf `/ready` jedes Dienstes, Abstand 2 s, Zeitlimit 1 s.
+5. Webhook-Pfad von `ppc-payhook`: `max_body_bytes = 1 MiB`, `request_timeout_secs = 10`, keine Wiederholung.
 
-### sedat 0.3: Ausbau zum n:m-Cluster
+### Ursprüngliche Anforderungen an sedat (S-01 bis S-09)
 
 | Nr. | Funktion | Inhalt | Aufwand (Schätzung) |
 |---|---|---|---|
@@ -3090,7 +3103,7 @@ Wolfgang Preier baut S-01 bis S-06 selbst ein (Antwort 8.12.2026, 02:45). Geprü
 | S-08 | Kennzahlen | je Upstream: Antwortzeit, Fehler, Zustand; Cluster: Nachbarn erreichbar | 1 Tag |
 | S-09 | Tests | Lasttest mit Ausfall einzelner Upstreams und Knoten; Fuzzing der neuen Konfiguration | 3 Tage |
 
-Zusammen rund **drei bis vier Wochen**. sedat pflegt PPC selbst; die Arbeit läuft im sedat-Repository parallel zu den Wochen 1 bis 7 (Vorlaufpunkt V-18).
+Stand 8.12.2026: S-01 bis S-06 sind umgesetzt (siehe oben); S-07 bis S-09 hängen an O-86. sedat pflegt PPC selbst (Vorlaufpunkt V-18).
 
 **So sieht der Cluster aus:**
 
@@ -3098,7 +3111,7 @@ Zusammen rund **drei bis vier Wochen**. sedat pflegt PPC selbst; die Arbeit läu
 |---|---|---|
 | Internet → sedat-Knoten | 1:m | DNS mit mehreren Adressen und kurzer TTL; je Standort eine gemeinsame Adresse über VRRP (keepalived). Ein Knoten, dessen `/ready` fehlschlägt, gibt die Adresse ab. |
 | sedat-Knoten → Dienste | m:k | Upstream-Pools (S-03, S-04) |
-| sedat-Knoten untereinander | m:m | Sperren und Zähler (S-07) |
+| sedat-Knoten untereinander | m:m | Sperren und Zähler (S-07, nur nötig bei mehreren aktiven Knoten, O-86); zum Start ein aktiver Knoten je Standort, Sperrliste je Rechner |
 | Zertifikate | je Knoten | jeder Knoten holt seine Zertifikate selbst über DNS-01; bei bis zu vier Knoten bleibt das weit unter den Grenzen von Let's Encrypt |
 | Konfiguration | gleich auf allen Knoten | wird aus dem Repository verteilt, `--validate` vor dem Neuladen |
 
@@ -3308,7 +3321,7 @@ Eine Abkürzung („nur das Geänderte testen“) gibt es beim Rauchtest nicht; 
 | IF-18 | **Etikettendrucker** DYMO LabelWriter 5XL | virtueller Drucker (PNG/PDF), QR wird aus dem Bild gelesen | Größe, Auflösung 300 dpi, Inhalt des QR | Drucker offline, Etiketten leer → Meldung in der Admin-App | Probedruck je Release auf dem echten Drucker |
 | IF-19 | **Apps** (iOS, Android, installierbare Web-App) | Simulator, Emulator, Playwright | Anfragen an `konto` | Anmeldung, Kauf, Zustellrolle | Store-Prüfung nicht simulierbar |
 | IF-20 | **Web** (`www`, `medien`, `konto`, `pay`, `mcp`, `kontakt`, `admin`, `status`) | Staging | TLS-Gruppe X25519MLKEM768, Header, Antwortcodes | Inhalt, Seiten-Generation, Signatur | – |
-| IF-21 | **Datenbank, Redis** | Staging | schreiben, lesen, Migration vor- und zurück | Journal-Quittung, Leiterwechsel | – |
+| IF-21 | **Datenbank** | Staging | schreiben, lesen, Migration vor- und zurück | `journal.buchen()`, Leiterwechsel, Wechsel auf den Bereitschaftsknoten | – |
 | IF-22 | **Signierdienst** | Staging | Signatur Ed25519 + ML-DSA-65 | ppc-verify bestätigt | – |
 | IF-23 | **MCP** (öffentlich, Admin) | Testclient | Werkzeugliste, Schemas | Antworten mit Quelle und Zeit | – |
 | IF-24 | **Zeit** (NTS) | Testuhr | – | Abweichung > 1 s → Alarm | – |
@@ -3418,6 +3431,8 @@ Skala wie in [31](../docs/31-schnittstellentests-risiko.md): Eintritt (E) und Au
 
 Der Shop selbst verwendet **kein VPN**. Ein VPN bzw. Fernzugang kann es aber für die Verwaltung des Rechenzentrums geben (Proxmox, Management-Netz, Starlink-Rückfall). Wer dort hineinkommt, steht unter allen VMs.
 
+**Neu 1.0.9 (O-30):** Auch die Administration des Shops ist von außen nur über das **VPN des Büros** ins Büronetz erreichbar. Wer das Büro-VPN übernimmt, steht damit im selben Netz wie die Admin-PCs. Deshalb gilt zusätzlich: VPN-Zugang nur mit eigenem Konto je Person und zweitem Faktor; VPN-Benutzer landen in einem eigenen Segment, das nur `admin.ppcshop.online` erreicht (nicht Drucker, Proxmox oder Management-Netz); Admin-Stufe 3 und 4 verlangen trotzdem Passkey bzw. Hardware-Schlüssel (O-82); jede VPN-Anmeldung erzeugt einen Eintrag im Audit-Log und eine Mitteilung an Wolfgang.
+
 | | |
 |---|---|
 | **Ziel** | Hypervisor übernehmen, VMs kopieren, Sicherungen löschen |
@@ -3509,7 +3524,6 @@ Szenarien: ANG-01 bis ANG-10 in [tests/szenarien.md](../tests/szenarien.md).
 | Eingang | jeder sedat-Knoten: `/ready`, TLS-Gruppe, Zertifikat-Restlaufzeit, Anteil klassischer Rückfälle | 1 min |
 | Dienste | jeder Knoten von ppc-edge, ppc-core, ppc-payhook, ppc-mcp: `/ready` | 30 s |
 | Datenbank | Schreiben und Lesen einer Probezeile, Replikationsverzug, WAL-Archiv aktuell | 1 min |
-| Redis | Schreiben, Lesen | 1 min |
 | Journal | gescheiterte `journal.buchen()`-Aufrufe, Testbuchung der Probe, ppc-verify der letzten Stunde | 1 min / 1 h |
 | Signierdienst | Testsignatur und Prüfung | 5 min |
 | WORM | Testobjekt schreiben, lesen; Löschversuch muss scheitern | täglich |
@@ -3551,7 +3565,7 @@ Szenarien: MON-01 bis MON-06 in [tests/szenarien.md](../tests/szenarien.md).
 1. **Lokal.** Modell, Einbettungen und Index laufen im eigenen Rechenzentrum. Keine Kundendaten gehen an einen KI-Anbieter. (Für das **Programmieren und Gestalten** des Shops werden dagegen Online-KI-Werkzeuge verwendet; dabei gibt es keine Kundendaten.)
 2. **Die KI rechnet keine Preise und trifft keine Zusagen.** Preise, Rabatte, Steuern, Liefertermine, Verfügbarkeit kommen immer aus ppc-core. Die KI formuliert nur Text um diese Daten herum und darf in ihrem Text keine eigenen Zahlen einsetzen (Prüfung nach dem Erzeugen: jede Zahl im Text muss aus den übergebenen Daten stammen, sonst wird die Standardvorlage verwendet).
 3. **Die KI handelt nicht selbst.** Sie bereitet vor (Warenkorb, Angebot, Entwurf); bestellt, bezahlt, freigegeben oder geändert wird nur durch einen angemeldeten Menschen bzw. durch feste Regeln in ppc-core.
-4. **Kennzeichnung.** Wer mit der KI spricht oder schreibt (Suche mit Antwort, später Telefon und WhatsApp), erfährt das vorher (Art 50 KI-Verordnung). KI-Texte in Mails tragen den Hinweis „mit KI-Unterstützung erstellt“.
+4. **Kennzeichnung.** Wer mit der KI spricht oder schreibt (Suche mit Antwort, später Telefon und WhatsApp), erfährt das vorher (Art 50 KI-Verordnung). KI-Texte in Mails tragen den Hinweis „mit KI-Unterstützung erstellt“. Das gilt auch für den KI-Anruf zur Kontobestätigung (SV-01): Der erste Satz sagt, dass eine KI spricht. Die Transparenzpflichten nach Art 50 gelten seit **2.8.2026**; der KI-Omnibus (VO 2026/1744) hat nach den verfügbaren Übersichten vor allem die Hochrisiko-Pflichten verschoben, nicht Art 50 (Wortlaut bei V-09 prüfen).
 5. **Rückfall.** Fällt die KI aus, funktioniert alles weiter: klassische Suche, Standardvorlagen für Mails und Angebote. Die Statusseite zeigt Orange.
 6. **Fremde Texte sind Daten.** Herstellertexte, Feeds, Kundenmails und Bewertungen können versteckte Anweisungen enthalten (Prompt-Injection). Die KI bekommt sie nur als Daten, hat keine Werkzeuge mit Schreibrechten und keinen Zugang zu Geheimnissen.
 
@@ -3855,13 +3869,13 @@ Die Software (PPCShop) zählt eigene Versionen nach **Major.Minor.Patch**, getre
 
 REL-01 bis REL-06 in [tests/szenarien.md](../tests/szenarien.md).
 
-## 37 Servicedienste: Digitaler Zwilling, Zero-Touch-Nachbestellung, KI-Angebots-Konfigurator
+## 37 Servicedienste: Anlagenverzeichnis, Zero-Touch-Nachbestellung, KI-Angebots-Konfigurator
 
 > **Korrektur 1.0.5:** Der „Digitale Zwilling“ heißt ab jetzt **„PPC Anlagenverzeichnis“** (Lebenszyklus- und Sicherheitsübersicht); Status Grün/Orange/Rot/**Grau** mit Datum und Quelle der letzten Prüfung ([42](../docs/42-geschaeftsregeln-ablaeufe.md), Abschnitt 10). Der Bericht enthält keinen eigenen Hash mehr; geprüft wird über ein getrenntes signiertes Manifest ([40](../docs/40-ausfallmodell-integritaet.md)). Neue Ideen stehen im [Erweiterungskatalog](../docs/43-erweiterungskatalog.md).
 
 **Vorgabe (7.12.2026):** Drei Ideen werden eingeplant. Alle drei bauen auf vorhandenen Teilen auf: Geräteakte mit Seriennummern ([20](../docs/20-kundenkonto.md)), Update-Zeiträume nach VGG und CRA ([24](../docs/24-rechtstexte.md)), DYMO-Etiketten ([09](../docs/09-lieferung.md)), Pakete und Lager ([07](../docs/07-import-preis.md), [35](../docs/35-verkauf-firmenfunktionen.md)), lokale KI ([34](../docs/34-ki-lokal.md)) und Angebotsanfrage (SV-02).
 
-### 1 „PPC Digitaler Zwilling“: Service-Abo für Firmenkunden
+### 1 „PPC Anlagenverzeichnis“: Service-Abo für Firmenkunden (bisher „Digitaler Zwilling“)
 
 #### Leistung
 
@@ -3869,7 +3883,7 @@ Ein B2B-Abo (Vorschlag **19 € netto je Monat und Firma**, O-70) für Firmenkun
 
 **Ausdrücklicher Hinweis (Vorgabe 7.12.2026)**, auf der Abo-Seite, in der Kasse, in den Bedingungen R-46 und auf der ersten Seite jedes Berichts:
 
-> Der Digitale Zwilling ist **ein Bericht**. Er enthält **keine Updates** und keine Wartung. Das Einspielen von Updates, Wartung und Ersatz bietet PPC gerne **gesondert** an.
+> Das Anlagenverzeichnis ist **ein Bericht**. Er enthält **keine Updates** und keine Wartung. Das Einspielen von Updates, Wartung und Ersatz bietet PPC gerne **gesondert** an.
 
 Jeder Bericht endet deshalb mit dem Abschnitt „Was wir für Sie tun können“ (Update-Service, Wartungsvertrag, Ersatzangebot) mit Link zur Angebotsanfrage.
 
@@ -3886,7 +3900,7 @@ Jeder Bericht endet deshalb mit dem Abschnitt „Was wir für Sie tun können“
 
 #### Bestandsanlagen erfassen (Vorgabe 7.12.2026)
 
-Zum Digitalen Zwilling gehören auch die **Anlagen, die beim Kunden schon bestehen**, also Geräte, die nicht bei PPC gekauft wurden. Das Kundenkonto wird dafür um **Fremdgeräte** erweitert:
+Zum Anlagenverzeichnis gehören auch die **Anlagen, die beim Kunden schon bestehen**, also Geräte, die nicht bei PPC gekauft wurden. Das Kundenkonto wird dafür um **Fremdgeräte** erweitert:
 
 | Feld | Inhalt |
 |---|---|
@@ -3917,7 +3931,7 @@ Fremdgeräte stehen in der Geräteakte getrennt von den bei PPC gekauften Gerät
 | Punkt | Festlegung |
 |---|---|
 | Vertrag | Software-Abo im Sinn von [19](../docs/19-abos-hosting.md), nur für Firmen (B2B), monatlich kündbar zum Quartalsende (Vorschlag), Abrechnung über SEPA-B2B-Lastschrift oder Rechnung |
-| Bedingungen | neuer Rechtstext **R-46 „Besondere Bedingungen Digitaler Zwilling“**: Bericht ist eine Information auf Basis der verfügbaren Herstellerangaben, **keine** Bestätigung der NIS-2-Konformität, keine Haftung für falsche Herstellerangaben; Daten des Kunden (vom Kunden eingetragene Geräte) sind Auftragsverarbeitung, soweit Personendaten (Benutzernamen) enthalten sind → AVV (R-25) |
+| Bedingungen | neuer Rechtstext **R-46 „Besondere Bedingungen Anlagenverzeichnis“**: Bericht ist eine Information auf Basis der verfügbaren Herstellerangaben, **keine** Bestätigung der NIS-2-Konformität, keine Haftung für falsche Herstellerangaben; Daten des Kunden (vom Kunden eingetragene Geräte) sind Auftragsverarbeitung, soweit Personendaten (Benutzernamen) enthalten sind → AVV (R-25) |
 | NIS-2 | PPC selbst ist voraussichtlich nicht erfasst (Kleinstunternehmen, [recht/](../recht/README.md)); Kunden, die unter das **NISG 2026** fallen (in Kraft seit 1.10.2026), brauchen ein Verzeichnis ihrer Anlagen und ein Schwachstellen- und Patchmanagement. Der Bericht ist dafür ein Baustein, nicht die ganze Pflicht. So wird er beworben. |
 | Datenschutz | Gerätedaten mit Benutzer- oder Standortangaben sind Personendaten des Kunden; Verarbeitung nur für den Bericht; Löschung mit Vertragsende plus 90 Tage, Belege bleiben |
 
@@ -3986,7 +4000,7 @@ Rund **drei Tage** in Woche 19 (zusammen mit SV-02): Werkzeugsatz für die KI, P
 | Woche | Inhalt |
 |---|---|
 | 19 | KI-Angebots-Konfigurator (mit Firmen und Angeboten) |
-| 21 | Digitaler Zwilling und Zero-Touch-Nachbestellung → **Start 5** |
+| 21 | Anlagenverzeichnis und Zero-Touch-Nachbestellung → **Start 5** |
 
 Szenarien: DZ-01 bis DZ-06, ZT-01 bis ZT-05, KI-09 und KI-10 in [tests/szenarien.md](../tests/szenarien.md).
 
@@ -4706,7 +4720,7 @@ Stand: 5. Dezember 2026, ergänzt 7. Dezember 2026 (Plan 1.0.2). Diese Sammlung 
 | 11.12.2027 | Cyber Resilience Act voll anwendbar | eigene Software: Sicherheitsanforderungen, SBOM, Konformität; Händlerpflichten bei Hardware |
 | 2027 | Let's Encrypt: Merkle Tree Certificates produktiv | Umstieg auf post-quanten-sichere Zertifikate (sedat und sedat-kern) |
 | 12.09.2025 / 12.09.2026 | Daten-Verordnung (Data Act): Informationspflichten beim Verkauf vernetzter Produkte; Gestaltungspflichten für ab 12.9.2026 in Verkehr gebrachte Produkte | Pflichtblock „Datenzugang“ bei vernetzten Produkten aus Herstellerangaben (Prüfung O-64) |
-| 31.07.2026 | Recht auf Reparatur (RL (EU) 2024/1799), Umsetzung in nationales Recht | Hinweis auf Reparaturmöglichkeiten, Reparatur-Informationsformular, wenn PPC Reparaturen anbietet (Prüfung O-64) |
+| 1.10.2026 | Recht auf Reparatur (RL (EU) 2024/1799), umgesetzt mit dem Warenreparaturrichtlinie-Umsetzungsgesetz (BGBl I 60/2026; KSchG, VGG, VBKG) | Verlängerung der Gewährleistung um ein Jahr, wenn der Verbraucher Verbesserung wählt ([10](../docs/10-rueckgaben-guthaben.md)); Europäisches Reparaturformular (30 Tage bindend), wenn PPC Reparaturen anbietet; Reparaturpflichten nur für Hersteller bzw. ersatzweise Einführer und Händler bestimmter Produktgruppen (V-41) |
 | laufend | Ökodesign-Verordnung (VO (EU) 2024/1781): Vernichtungsverbot unverkaufter Ware gilt nicht für Kleinst- und Kleinunternehmen; digitaler Produktpass je Produktgruppe, sobald delegierte Rechtsakte gelten | Feld für den Produktpass-Link je Artikel vorgesehen |
 | laufend | NIS-2 und österreichische Umsetzung: PPC ist als Kleinstunternehmen voraussichtlich nicht erfasst (Rechenzentrumsdienste erst ab mittlerer Größe) | Betroffenheit prüfen (O-64); Maßnahmen aus [32](../docs/32-selbstangriff-sicherheit.md) gelten ohnehin |
 | laufend | Digital Services Act: der Shop ist keine Plattform (keine fremden Händler), nur allgemeine Pflichten für Vermittlungsdienste kommen in Frage | Prüfung O-64 |
@@ -4722,12 +4736,12 @@ Die Spalte „Umsetzung“ verweist auf Kapitel in [`docs/`](../docs/).
 | Pflicht | Grundlage | Umsetzung |
 |---|---|---|
 | Vorvertragliche Informationen (wesentliche Eigenschaften, Gesamtpreis brutto, Lieferkosten, Lieferzeit, Zahlungsarten, Rücktrittsrecht, Gewährleistung, Kontakt) | § 4 FAGG, Art 6 VRRL | Kasse zeigt alle Punkte vor dem Bestellbutton ([04](../docs/04-dienste-api-mcp.md)) |
-| Neue Informationen ab 27.9.2026: harmonisierter Hinweis zur gesetzlichen Gewährleistung, Label für gewerbliche Haltbarkeitsgarantie des Herstellers, Software-Aktualisierungen, Reparierbarkeit, soweit vom Hersteller verfügbar | RL (EU) 2024/825, DVO (EU) 2025/1960, FAGG/KSchG idF VerbRÄG 2026 | Pflichtblöcke im Produkt-Template; Felder im Katalog ([03](../docs/03-webseiten-seda.md), [07](../docs/07-import-preis.md)) |
+| Neue Informationen ab 27.9.2026: harmonisierter Hinweis zur gesetzlichen Gewährleistung, Label für gewerbliche Haltbarkeitsgarantie des Herstellers, Software-Aktualisierungen, Reparierbarkeit, soweit vom Hersteller verfügbar | RL (EU) 2024/825, DVO (EU) 2025/1960, FAGG/KSchG idF VerbRÄG 2026 (BGBl I 59/2026, in Kraft teils 27.9., teils 1.10.2026) | Pflichtblöcke im Produkt-Template; Felder im Katalog ([03](../docs/03-webseiten-seda.md), [07](../docs/07-import-preis.md)) |
 | Bestellbutton eindeutig beschriftet | § 8 Abs 2 FAGG | „Zahlungspflichtig bestellen“ |
 | Eingabefehler vor Absenden korrigierbar, Zugang bestätigen | §§ 9–11 ECG | Zusammenfassung mit „Ändern“, sofortige Eingangsbestätigung |
 | Bestätigung auf dauerhaftem Datenträger | § 7 Abs 3 FAGG | PDF/A mit AGB, Belehrung, Formular über M-Con; .eml-Hash im Journal ([11](../docs/11-support-nachverfolgung.md)) |
 | Rücktritt 14 Tage, Muster-Belehrung und Muster-Formular | §§ 11–13 FAGG, Anhang I | Rechtstexte, Konto, Rückgabeprozess ([10](../docs/10-rueckgaben-guthaben.md)) |
-| Widerrufsbutton (Online-Rücktrittsfunktion) ab 1.10.2026 | § 13a FAGG idF VerbRÄG 2026, RL (EU) 2023/2673 | Seite „Vertrag widerrufen“ auf `konto.ppcshop.online` ohne Anmeldung, Bestätigung „Widerruf bestätigen“, sofortige Eingangsbestätigung per Mail mit Zeitpunkt ([04](../docs/04-dienste-api-mcp.md), [10](../docs/10-rueckgaben-guthaben.md)) |
+| Widerrufsbutton (Online-Rücktrittsfunktion) ab 1.10.2026 | § 13a FAGG idF VerbRÄG 2026 (BGBl I 59/2026), RL (EU) 2023/2673 | Seite „Vertrag widerrufen“ auf `konto.ppcshop.online` ohne Anmeldung, Bestätigung „Widerruf bestätigen“, sofortige Eingangsbestätigung per Mail mit Zeitpunkt ([04](../docs/04-dienste-api-mcp.md), [10](../docs/10-rueckgaben-guthaben.md)) |
 | Rückzahlung binnen 14 Tagen, gleiches Zahlungsmittel | § 14 FAGG | Erstattung nur per Überweisung (pain.001 über EBICS), bei Karte/eps mit ausdrücklicher Vereinbarung „Erstattung auf mein Bankkonto“ (R-41, O-49); Guthaben nur auf ausdrückliche Wahl |
 | Ausnahmen vom Rücktritt, z. B. nach Kundenspezifikation angefertigte Waren | § 18 Abs 1 Z 3 FAGG | Pakete werden nur an Firmen verkauft (O-19, 6.12.2026), dort gilt das FAGG nicht; einzelne Artikel für Privatkunden ohne Ausnahme |
 | Impressum, Offenlegung, Geschäftsangaben | § 5 ECG, § 25 MedienG, § 14 UGB, § 63 GewO | statische Seite aus Markdown im Repo `inhalte/` ([03](../docs/03-webseiten-seda.md), [24](../docs/24-rechtstexte.md)) |
@@ -4821,11 +4835,11 @@ Frage von Wolfgang Preier (7.12.2026): Sind alle vorliegenden Rechtstexte eingeb
 
 | Punkt | Stand |
 |---|---|
-| Heruntergeladene Texte | 57 Rechtsquellen plus `MANIFEST.tsv` (34 EU-Rechtsakte, 23 österreichische Gesetze und Verordnungen), Abruf 5.12.2026, im Drive-Ordner `ShopPlan/recht/texte` |
-| Im Plan berücksichtigt | **alle 57**: jede Quelle ist in den Tabellen oben einer Pflicht und einem Kapitel zugeordnet |
+| Heruntergeladene Texte | **alle 67 Quellen** aus `quellen.tsv` (39 EU-Rechtsakte, 28 österreichische Gesetze und Verordnungen) plus `MANIFEST.tsv` mit SHA-256, Abruf von Wolfgang Preier am **8.12.2026** (Fassung vom 8.12.2026), im Drive-Ordner `ShopPlan/recht/texte` |
+| Im Plan berücksichtigt | **alle 67**: jede Quelle ist in den Tabellen oben einer Pflicht und einem Kapitel zugeordnet |
 | Wortgenauer Abgleich jeder Zeile mit dem Originaltext | **noch nicht gemacht**; das ist Aufgabe V-09 (Rechtsprüfung), sinnvoll zusammen mit den AGB-Entwürfen |
-| In `quellen.tsv`, aber **noch nicht heruntergeladen** | Data Act, Recht auf Reparatur (gleich EU-REPARATUR), Ökodesign-Verordnung, NIS-2-Richtlinie, Digital Services Act (O-64) |
-| **Fehlt noch** (neu in `quellen.tsv` mit Status „prüfen“) | NISG 2026, Urheberrechtsgesetz (§ 42b Speichermedienvergütung), Güterbeförderungsgesetz (Werkverkehr, O-08), Arbeitszeitgesetz, ArbVG und AVRAG (GPS und Zeiterfassung bei Mitarbeitern) |
+| Nachgeladen am 8.12.2026 | Data Act, Recht auf Reparatur, Ökodesign-Verordnung, NIS-2-Richtlinie, DSA, NISG 2026 (20013065), Urheberrechtsgesetz, Güterbeförderungsgesetz (10007643), AZG, ArbVG, AVRAG (O-64 erledigt) |
+| Noch nicht im RIS konsolidiert | Produkthaftungsgesetz 2026 (Umsetzung RL 2024/2853; Entwurf in Begutachtung bis 12.11.2026, geplant ab 9.12.2026): nach Kundmachung `AT-PHG` neu laden (V-40) |
 | Weiter zu klären | Registrierkassenpflicht: Online-Zahlungen und Überweisungen sind voraussichtlich nicht betroffen; nur falls je Karte vor Ort kassiert würde (O-75, Steuerberatung) |
 | Keine Gesetze, aber nötig | AGB-Vorlagen der WKO und des FEEI ([24](../docs/24-rechtstexte.md)), WKO-Merkblätter zu Widerrufsbutton, EAG-VO und Speichermedienvergütung |
 
@@ -5570,6 +5584,17 @@ Erst nach deiner Entscheidung werden die Punkte in den Plan übernommen (dann Fa
 ## Änderungen
 
 Ab Fassung 1.0.1 gilt: Jede Änderung, gleich von wem sie kommt (Wolfgang Preier oder weitere Prüfer), wird hier mit Wer, Was und Wann dokumentiert und bekommt die nächste Versionsnummer (Patch + 1).
+
+### 1.0.9 – 2026-12-08
+
+- Wer: Claude (Opus 5.5), Auftrag von Wolfgang Preier vom 8.12.2026, 03:38 Uhr: sedat prüfen, den ganzen Plan auf Vollständigkeit und Widersprüche durcharbeiten, neue Informationen aus dem Internet holen.
+- **sedat 0.2.10 geprüft (O-61 erledigt, Kap. 28):** 220 Tests grün; S-01 bis S-06 umgesetzt (Limits und Leerlaufgrenze je Route, Upstream-Pools, aktive Gesundheitsprüfung, Wiederholung, Netzfilter, IPv4-in-IPv6 vereinheitlicht). Abweichungen: kein Rate-Limit je Route, keine Gewichte, keine passive Gesundheitsprüfung, kein Austausch zwischen Rechnern (O-86). Verbindliche Regeln für die PPC-Konfiguration (keine Wiederholung schreibender Anfragen, MCP-Strom, Admin-Netzfilter, Webhooks). Kap. 00, 02, 17, 27, Szenarien EIN-07 bis EIN-10.
+- **Widersprüche bereinigt:** Redis aus Kap. 02, 04, 05 (neu: Schema `kurz` in PostgreSQL), 14, 16, 27, 31, 33 und den Tests entfernt; Postausgang-Szenario JOU-06 auf `journal.buchen()` umgestellt; „Datenbank immer verfügbar“ (O-58) in 02 und 27 durch das Ausfallmodell ersetzt; „eigener TLS-Eingang je Dienst“ in 00, 01 (F-16), 02 (Grundsatz 2, ADR-03, Adressen) durch sedat als einzigen Eingang ersetzt; „nie Erstattung über Stripe“ in 00 korrigiert; „Digitaler Zwilling“ überall in „Anlagenverzeichnis“ umbenannt; „jede Änderung mit Passkey“ in 13 und 14 durch die Admin-Stufen ersetzt; CSV-Upload (O-84) in ADR-20; Personal, GISA, Leasing in 01; Datenlöschungs-Sätze in 01 (F-38) und R-10 an O-35 angeglichen; F-11c an Kap. 39; Bereitschaftsknoten D2 in 02 und 16; PWA-Reste in 00 und 04.
+- **Neue Rechtslage (Internet, 8.12.2026):** VerbRÄG 2026 BGBl I 59/2026 (Widerrufsbutton, neue Informationen zu Reparierbarkeit, Ersatzteilen und umweltfreundlichen Lieferoptionen) in 03 und recht/README; Warenreparaturrichtlinie-Umsetzungsgesetz BGBl I 60/2026 (ab 1.10.2026) in recht/README und V-41; Produkthaftungsgesetz 2026 (Entwurf, geplant ab 9.12.2026, Software als Produkt) als V-40 und O-85; KI-VO Art 50 seit 2.8.2026, auch für den KI-Anruf (Kap. 34); Let's Encrypt ohne Client-Authentifizierung, 64 bzw. 45 Tage Laufzeit (Kap. 14); Windows 11 kann X25519MLKEM768 seit 26.5.2026, standardmäßig aus (Kap. 14, O-13); PostgreSQL 18 mit `ssl_groups` (Kap. 05); keine österreichische B2B-E-Rechnungspflicht, ViDA ab 1.7.2030 (unverändert).
+- **Rechtsquellen:** alle 67 Quellen am 8.12.2026 von Wolfgang geladen (MANIFEST.tsv im Drive); recht/README angepasst; O-64 erledigt.
+- **Übergang bis 2027:** Bankdateien über George statt EBICS (Kap. 08) und Paketetiketten über das Geschäftskundenportal (Kap. 09) als Vorschlag O-87; Szenarien SEP-10, SEP-11; V-04, V-06, V-08 angepasst.
+- **Sicherheit:** Angreifer über das Büro-VPN (Kap. 32, Abschnitt 6) mit eigenem Segment, zweitem Faktor und Audit.
+- **Neue offene Punkte:** O-85 Eigenbau-Geräte (Herstellerpflichten), O-86 mehrere aktive sedat-Knoten, O-87 Übergang bis EBICS und Paketschnittstelle. O-22 (mPAY24) auf „später“.
 
 ### 1.0.8 – 2026-12-08
 

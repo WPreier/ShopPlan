@@ -17,7 +17,7 @@ Entwürfe entstehen im nächsten Schritt (V-12) und werden vor Start 1 von einer
 | R-07 | **Versand und Lieferung** | Liefergebiet, Zustellgebiet (2,5 Stunden Fahrzeit ab Kunden-PLZ), **Zustellstaffel** (ab 100 € bis 30 min, ab 200 € bis 60 min, ab 500 € bis 2,5 h frei, sonst 50 €/h), Berechnung der Fahrzeit, keine Zustellkosten bei Abnahmevertrag, Nahbereich auf Anfrage, Paketpreise, Abholung, Abstellgenehmigung, Lieferprognose | § 4 FAGG |
 | R-08 | **Zahlung und Rabatte** | Zahlarten, Rabatte je Zahlart (keine Aufschläge), Skonto, SEPA-Lastschrift und Vorabinformation | § 4 FAGG, ZaDiG |
 | R-09 | **Gewährleistung und Garantie** | harmonisierter Hinweis, Unterschied zur Herstellergarantie, Defekt-Gutschrift + 10 % als freiwillige Leistung | VGG, RL 2024/825, DVO 2025/1960 |
-| R-10 | **Rücknahme, Altgeräte, Batterien, Datenlöschung** | kostenlose Rücknahme, Sammelstellen, Datenlöschung (Geräte kostenlos, PCs nach Aufwand) | EAG-VO, Batterienverordnung |
+| R-10 | **Rücknahme, Altgeräte, Batterien, Datenlöschung** | kostenlose Rücknahme, Sammelstellen, Datenlöschung (Handys, Tablets, Peripherie kostenlos; PCs, Notebooks, Server, NAS 105 € netto je Datenträger; Entsorgung ab 10 kg 50 € netto, O-35) | EAG-VO, Batterienverordnung |
 | R-11 | **Streitbeilegung** | Internet Ombudsstelle, Bereitschaft zur Teilnahme; **kein** Link auf die OS-Plattform | AStG, VO 2024/3228 |
 | R-12 | **Erklärung zur Barrierefreiheit** | Stand, Ausnahmen, Kontakt; freiwillig, weil PPC Kleinstunternehmen ist | BaFG (O-27, geklärt) |
 | R-13 | **Produktsicherheit und Rückrufe** | Kontakt für Meldungen, Hinweise zu Rückrufen | GPSR |
@@ -39,7 +39,7 @@ Entwürfe entstehen im nächsten Schritt (V-12) und werden vor Start 1 von einer
 | R-25 | **Auftragsverarbeitungsvertrag (AVV)** | Art 28 DSGVO mit technischen und organisatorischen Maßnahmen, Unterauftragnehmern |
 | R-26 | **SEPA-Lastschriftmandat** CORE und B2B | Pflichttext des Mandats, Gläubiger-ID, Mandatsreferenz |
 | R-27 | **Datenlöschung: Leistungsbeschreibung und Löschprotokoll** | Verfahren, Nachweis, Haftung |
-| R-46 | **Besondere Bedingungen Digitaler Zwilling** (neu 1.0.2) | nur B2B, Leistung (Quartalsbericht), **ausdrücklich: nur Bericht, keine Updates und keine Wartung; diese werden gesondert angeboten**, Angaben des Kunden zu Fremdgeräten, Datenquellen und deren Grenzen, keine NIS-2-Konformitätsbestätigung, Haftung, Laufzeit, Kündigung, Daten des Kunden (AVV) ([37](37-servicedienste-ideen.md)) |
+| R-46 | **Besondere Bedingungen Anlagenverzeichnis** (neu 1.0.2, bisher „Digitaler Zwilling“) | nur B2B, Leistung (Quartalsbericht), **ausdrücklich: nur Bericht, keine Updates und keine Wartung; diese werden gesondert angeboten**, Angaben des Kunden zu Fremdgeräten, Datenquellen und deren Grenzen, keine NIS-2-Konformitätsbestätigung, Haftung, Laufzeit, Kündigung, Daten des Kunden (AVV) ([37](37-servicedienste-ideen.md)) |
 | R-47 | **Bedingungen Zero-Touch-Nachbestellung** (neu 1.0.2, als Teil von R-03) | wer bestellen darf, Budgets, Sperre und Ersatz der Etiketten |
 
 ## Texte im Ablauf
@@ -81,7 +81,7 @@ Für den Start und die Detailplanung gibt es passende, kostenlose Vorlagen der W
 | R-03 AGB Unternehmer (Hardware) | **Allgemeine Lieferbedingungen des FEEI** (Elektro- und Elektronikindustrie) | [wko.at/oe/agb/feei-lieferbedingungen.pdf](https://wko.at/oe/agb/feei-lieferbedingungen.pdf), dazu [Checkliste Hardware](https://wko.at/oe/agb/feei-checkliste-hardware.pdf) | in Österreich üblicher B2B-Standard; Gewährleistung, Eigentumsvorbehalt, Haftung |
 | R-20 Software-Abo | **FEEI Allgemeine Softwarebedingungen** und **AGB Softwaresupport (B2B)** | [feei-allgemeine-softwarebedingungen.pdf](https://wko.at/oe/agb/feei-allgemeine-softwarebedingungen.pdf), [agb-software-support-b2b.pdf](https://wko.at/oe/agb/agb-software-support-b2b.pdf) | Open-Source-Lizenz (Apache-2.0) ergänzen |
 | R-21 Hosting, R-23 Colocation, R-24 SLA | **AGB für Betreiberdienstleistung in der Informationstechnologie (B2B)** des Fachverbands UBIT | [agb-it-betreiberdienstleistungen-b2b.pdf](https://wko.at/oe/agb/agb-it-betreiberdienstleistungen-b2b.pdf), Übersicht: [WKO IT-Dienstleister](https://www.wko.at/oe/information-consulting/unternehmensberatung-buchhaltung-informationstechnologie/it-dienstleistung/allgemeine-geschaeftsbedingungen) | passt genau zu Hosting und Betrieb; Leistungssperre und Datenrückgabe ergänzen |
-| R-24 Wartung, R-46 | **FEEI Wartungsbedingungen** | [feei-wartungsbedingungen.pdf](https://wko.at/oe/agb/feei-wartungsbedingungen.pdf) | Grundlage für Wartung und Digitalen Zwilling |
+| R-24 Wartung, R-46 | **FEEI Wartungsbedingungen** | [feei-wartungsbedingungen.pdf](https://wko.at/oe/agb/feei-wartungsbedingungen.pdf) | Grundlage für Wartung und Anlagenverzeichnis |
 | Einrichtung, Programmierung | **AGB Programmierleistungen (B2B)** mit Zusatz Sicherheitslösungen | [agb-it-programmierdienstleistungen-b2b.pdf](https://wko.at/oe/agb/agb-it-programmierdienstleistungen-b2b.pdf) | für Einrichtung und Dienstleistungen nach Aufwand |
 | R-25 AVV | Muster der Datenschutzbehörde bzw. WKO-Muster zur Auftragsverarbeitung | [dsb.gv.at](https://www.dsb.gv.at), WKO | beim Schreiben aktuell prüfen |
 

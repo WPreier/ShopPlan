@@ -208,7 +208,7 @@ Jedes Szenario hat eine ID, eine Priorität (A = muss vor Start grün sein, B = 
 | JOU-03 | A | Tagessiegel | beide Signaturen gültig, im WORM-Speicher |
 | JOU-04 | A | Storno einer Rechnung | STORNO mit Verweis, Original bleibt sichtbar |
 | JOU-05 | A | öffentliches Siegel | Siegel unter `www.ppcshop.online/siegel/` und im Git-Repository, ppc-verify prüft es ohne Zugang zum Shop |
-| JOU-06 | A | ppc-ledger nicht erreichbar | Bestellung wird nicht bestätigt, Postausgang hält den Antrag, keine Lücke |
+| JOU-06 | A | `journal.buchen()` scheitert (z. B. Kettenprüfung) | Transaktion wird zurückgerollt, Bestellung nicht bestätigt, Kunde sieht Fehlerseite, keine Lücke im Journal |
 | BUE-01 | A | Monatsexport | Paket nach Spezifikation, Brücke nimmt an, Kontrollliste stimmt |
 | BUE-02 | A | Paket mit fehlendem PDF bzw. unbekanntem Konto | Brücke lehnt mit Prüfbericht ab |
 | BUE-03 | A | dasselbe Paket zweimal | zweites abgewiesen (Duplikat) |
@@ -221,7 +221,7 @@ Jedes Szenario hat eine ID, eine Priorität (A = muss vor Start grün sein, B = 
 | SKA-02 | A | Dienstknoten antwortet nicht, Anfrage wird auf anderem Knoten wiederholt | genau eine Bestellung (Idempotenz) |
 | SKA-03 | A | Leiter von ppc-ledger fällt während der Arbeit aus | anderer Knoten übernimmt binnen Sekunden, Journal lückenlos, ppc-verify grün |
 | SKA-04 | A | 1.000 Aufträge in der Warteschlange, drei Dienstknoten | jeder Auftrag genau einmal erledigt |
-| SKA-05 | B | Bedienfehler löscht Daten (Staging) | Wiederherstellung auf den Zeitpunkt vor dem Fehler, ppc-verify grün; kein automatisches Umschalten (O-58) |
+| SKA-05 | B | Bedienfehler löscht Daten (Staging) | Wiederherstellung auf den Zeitpunkt vor dem Fehler, ppc-verify grün; kein automatisches Umschalten ([40](../docs/40-ausfallmodell-integritaet.md)) |
 | SKA-06 | B | neue Seiten-Generation, ein Edge-Knoten nicht erreichbar | übrige schalten um, der fehlende wird aus dem DNS genommen, bis er gleichzieht |
 
 ## Kunden-App (APP), später
@@ -272,12 +272,18 @@ Die Handy-Apps sind auf später verschoben (1.0.2); diese Szenarien gelten erst 
 
 | ID | P | Ablauf | Erwartung |
 |---|---|---|---|
-| EIN-01 | A | sedat-dienste mit zwei Upstreams für `konto`, einer fällt aus (sedat 0.3) | Anfragen gehen ohne Fehler an den zweiten; Kennzahl zeigt den Ausfall |
+| EIN-01 | A | sedat-dienste mit zwei Upstreams für `konto`, einer fällt aus (sedat 0.2.10, Pool mit Gesundheitsprüfung) | Anfragen gehen ohne Fehler an den zweiten; Kennzahl zeigt den Ausfall |
 | EIN-02 | A | Flut auf `www` | `pay` und `konto` antworten weiter (getrennte Instanzen und Limits) |
 | EIN-03 | A | MCP-Stream länger als 30 s | bleibt offen bis zur Höchstdauer der Route |
 | EIN-04 | A | Foto-Upload 12 MB über `konto` | angenommen; auf `www` würde dieselbe Größe abgelehnt |
-| EIN-05 | B | Sperre auf Knoten 1 | gilt binnen 2 s auch auf Knoten 2 |
+| EIN-05 | B | Sperre auf Knoten 1 | gilt binnen 2 s auch auf Knoten 2 (nur mit S-07; bis dahin gilt die Sperre je Rechner, O-86) |
 | EIN-06 | A | Routendienst aus | Ankunftszeit aus der Rückfallschätzung, Statusseite Orange |
+| EIN-07 | A | Upstream von `konto` bricht bei POST die Verbindung ab | sedat wiederholt **nicht**; Client bekommt 502; der Client wiederholt mit demselben `Idempotency-Key`, es entsteht genau eine Bestellung |
+| EIN-08 | A | Aufruf von `admin.ppcshop.online` von außerhalb des Büronetzes (auch über eine IPv4-Adresse auf einem `[::]`-Listener) | 403 `client_net_deny`, keine Angriffssperre, Eintrag im Audit-Log |
+| EIN-09 | A | MCP-Strom ohne Daten länger als `response_idle_timeout_secs` | Verbindung wird beendet, ppc-mcp protokolliert den Abbruch |
+| EIN-10 | A | alle Mitglieder eines Pools krank | 503, Statusseite Rot für die Funktion |
+| SEP-10 | A | camt.053 aus George zweimal hochgeladen (Übergang bis EBICS, O-87) | zweiter Upload abgelehnt (gleiche Nachrichten-ID), keine doppelte Zahlungszuordnung |
+| SEP-11 | A | pain.008 erzeugt, aber in George nicht hochgeladen | Aufgabe in der Aufgabenliste am Fälligkeitstag minus Vorlauf, Lastschriften bleiben „erzeugt, nicht eingereicht“ |
 | OFF-01 | A | `/offen/` ohne Anmeldung, ohne Cookies | alle Bereiche sichtbar, Lizenz CC0 angegeben |
 | OFF-02 | A | neues Release | Update-Aufzeichnung, SBOM, Prüfsumme und Signatur auf `/offen/` und im Repository gleich |
 | OFF-03 | A | `/.well-known/security.txt` | gültig nach RFC 9116, Ablaufdatum in der Zukunft |
