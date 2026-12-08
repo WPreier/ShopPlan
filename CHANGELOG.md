@@ -2,6 +2,31 @@
 
 Ab Fassung 1.0.1 gilt: Jede Änderung, gleich von wem sie kommt (Wolfgang Preier oder weitere Prüfer), wird hier mit Wer, Was und Wann dokumentiert und bekommt die nächste Versionsnummer (Patch + 1).
 
+## 1.0.10 – 2026-12-08
+
+- Wer: Claude (Opus 5.5), nach den Antworten und dem Auftrag von Wolfgang Preier vom 8.12.2026, 16:59 Uhr.
+- **O-85 entschieden:** PPC ist Hersteller mit allen Pflichten und Rechten. **Neues Kapitel 44** Herstellerpflichten und Produktkonformität: Rollen je Produktgruppe, Register aller bekannten und künftigen EU-Regelungen (CE-Rechtsrahmen, LVD, EMV, RoHS, RED mit DA 2022/30, GPSR, PHG/PLD, CRA, Zwangsarbeit, WEEE/EAG, Batterien mit Batteriepass für USV, REACH/SCIP, POP, Ökodesign Computer/Server/Standby/Netzteile/Telefone, Energielabel, ESPR, Reparatur, EUDR, DSA, DMA, Data Act, Verbraucherrecht, EmpCo, Digital Fairness Act, BaFG, P2B, eIDAS 2.0, KI-VO, NIS2, Entgelttransparenz) mit Umsetzung im Shop; Konformitätsweg Eigenbau; Herstellerakte; Abläufe H-01 bis H-10; Auswirkungen auf alle Bereiche. Ausnahmen für kleine Unternehmen werden geführt, die Pflichten trotzdem erfüllt.
+- **Neues Kapitel 45** Verpackungsverordnung (PPWR) vollständig: Rollen, Zeitplan 2026 bis 2040, Stammdaten, Packplatz mit Leerraumprüfung, Mehrwegkisten mit QR, Rücknahme, Registrierung (EDM, LUCID, Bevollmächtigte), Mengenmeldung (PPWR Reporting), Jahresbericht; Abläufe P-01 bis P-10.
+- **Neues Kapitel 46** Lieferkette, Sicherheitsnachweise und Meldewege: eingebettete SBOM (`cargo auditable`), CycloneDX, OpenVEX und CSAF-VEX, Dependency Tracking und Feeds mit neuem Dienst `ppc-vuln`, reproduzierbare Builds auf zwei Bauumgebungen, SLSA Build L3, signierte Releases mit Journal als Transparenzprotokoll (ohne PKI), Sicherheitsakte je Release (`ppc-nachweis`), Update-Nachweise, Schwachstellenablauf SW-01 bis SW-08, Vorfallablauf VF-01 bis VF-09 mit allen Melde-Uhren, gemeinsamer Pflichtenkalender.
+- **O-86 entschieden:** ein aktiver sedat-Knoten plus Failover; S-07 wird derzeit nicht umgesetzt (Kap. 18, 27, 28, 17).
+- **O-87 entschieden:** Stub, virtuelle Bank (EBICS 3.0) und virtueller Paketdienst mit realem Verhalten; Spezifikation in Kap. 31, Szenarien SIM-01 bis SIM-16; Schnittstellen IF-25 (Schwachstellen-Feeds), IF-26 (Meldewege).
+- **Neue offene Punkte:** O-88 Ablage der Simulatoren, O-89 Bedeutung von „DCA“, O-90 Pfand für Mehrwegkisten.
+- **Zeitplan (Kap. 17):** Modulwochen H1 (Herstellerpflichten und Nachweise) und H2 (Verpackung) vor Stufe 1, Planwert jetzt rund 48 Wochen; Woche 1 mit reproduzierbarem Build, eingebetteter SBOM und SLSA-Herkunft; Vorlaufpunkte V-42 bis V-47; Bedingungen für Start 1 erweitert.
+- **Rechtsquellen:** 24 neue EU-Rechtsakte in `recht/quellen.tsv` (jetzt 91), noch herunterzuladen.
+- **Szenarien:** HER-01 bis HER-12, PPW-01 bis PPW-12, LKS-01 bis LKS-14, SIM-01 bis SIM-16.
+- Verweise in 00, 14, 29, README; Hinweis in `gesamt/erzeugen.sh` auf Kapitel 00 bis 46.
+
+## 1.0.9 – 2026-12-08
+
+- Wer: Claude (Opus 5.5), Auftrag von Wolfgang Preier vom 8.12.2026, 03:38 Uhr: sedat prüfen, den ganzen Plan auf Vollständigkeit und Widersprüche durcharbeiten, neue Informationen aus dem Internet holen.
+- **sedat 0.2.10 geprüft (O-61 erledigt, Kap. 28):** 220 Tests grün; S-01 bis S-06 umgesetzt (Limits und Leerlaufgrenze je Route, Upstream-Pools, aktive Gesundheitsprüfung, Wiederholung, Netzfilter, IPv4-in-IPv6 vereinheitlicht). Abweichungen: kein Rate-Limit je Route, keine Gewichte, keine passive Gesundheitsprüfung, kein Austausch zwischen Rechnern (O-86). Verbindliche Regeln für die PPC-Konfiguration (keine Wiederholung schreibender Anfragen, MCP-Strom, Admin-Netzfilter, Webhooks). Kap. 00, 02, 17, 27, Szenarien EIN-07 bis EIN-10.
+- **Widersprüche bereinigt:** Redis aus Kap. 02, 04, 05 (neu: Schema `kurz` in PostgreSQL), 14, 16, 27, 31, 33 und den Tests entfernt; Postausgang-Szenario JOU-06 auf `journal.buchen()` umgestellt; „Datenbank immer verfügbar“ (O-58) in 02 und 27 durch das Ausfallmodell ersetzt; „eigener TLS-Eingang je Dienst“ in 00, 01 (F-16), 02 (Grundsatz 2, ADR-03, Adressen) durch sedat als einzigen Eingang ersetzt; „nie Erstattung über Stripe“ in 00 korrigiert; „Digitaler Zwilling“ überall in „Anlagenverzeichnis“ umbenannt; „jede Änderung mit Passkey“ in 13 und 14 durch die Admin-Stufen ersetzt; CSV-Upload (O-84) in ADR-20; Personal, GISA, Leasing in 01; Datenlöschungs-Sätze in 01 (F-38) und R-10 an O-35 angeglichen; F-11c an Kap. 39; Bereitschaftsknoten D2 in 02 und 16; PWA-Reste in 00 und 04.
+- **Neue Rechtslage (Internet, 8.12.2026):** VerbRÄG 2026 BGBl I 59/2026 (Widerrufsbutton, neue Informationen zu Reparierbarkeit, Ersatzteilen und umweltfreundlichen Lieferoptionen) in 03 und recht/README; Warenreparaturrichtlinie-Umsetzungsgesetz BGBl I 60/2026 (ab 1.10.2026) in recht/README und V-41; Produkthaftungsgesetz 2026 (Entwurf, geplant ab 9.12.2026, Software als Produkt) als V-40 und O-85; KI-VO Art 50 seit 2.8.2026, auch für den KI-Anruf (Kap. 34); Let's Encrypt ohne Client-Authentifizierung, 64 bzw. 45 Tage Laufzeit (Kap. 14); Windows 11 kann X25519MLKEM768 seit 26.5.2026, standardmäßig aus (Kap. 14, O-13); PostgreSQL 18 mit `ssl_groups` (Kap. 05); keine österreichische B2B-E-Rechnungspflicht, ViDA ab 1.7.2030 (unverändert).
+- **Rechtsquellen:** alle 67 Quellen am 8.12.2026 von Wolfgang geladen (MANIFEST.tsv im Drive); recht/README angepasst; O-64 erledigt.
+- **Übergang bis 2027:** Bankdateien über George statt EBICS (Kap. 08) und Paketetiketten über das Geschäftskundenportal (Kap. 09) als Vorschlag O-87; Szenarien SEP-10, SEP-11; V-04, V-06, V-08 angepasst.
+- **Sicherheit:** Angreifer über das Büro-VPN (Kap. 32, Abschnitt 6) mit eigenem Segment, zweitem Faktor und Audit.
+- **Neue offene Punkte:** O-85 Eigenbau-Geräte (Herstellerpflichten), O-86 mehrere aktive sedat-Knoten, O-87 Übergang bis EBICS und Paketschnittstelle. O-22 (mPAY24) auf „später“.
+
 ## 1.0.8 – 2026-12-08
 
 - Wer: Claude (Opus 5.5), nach den Antworten von Wolfgang Preier vom 8.12.2026, 02:45 Uhr.

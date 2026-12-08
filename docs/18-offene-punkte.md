@@ -12,14 +12,14 @@
 | O-08 | Werkverkehr bei eigener Zustellung ins Ausland | WKO | V-05 |
 | O-09 | WORM-Speicher: **8.12.2026: derzeit kein Anbieter, kommt später.** Vor der Abnahme von Stufe 0 nötig (D4, Kap. 40); Zwischenlösung bis dahin siehe Kap. 40 | Wolfgang Preier | vor Stufe 0 |
 | O-12 | ~~Rust-Treiber~~ **entschieden 6.12.2026: `tokio-postgres`** (mit `deadpool-postgres`, Migrationen mit `refinery`) | – | erledigt |
-| O-13 | ~~Windows-TLS hybrid?~~ **entschieden 6.12.2026:** zuerst immer PQC, Rückfall auf klassisch eingebaut und gezählt, bis alle Gegenstellen umgestellt sind ([14](14-sicherheit-pqc.md)); Test der Windows-Seite in Woche 1 | Test Woche 1 | – |
+| O-13 | ~~Windows-TLS hybrid?~~ **entschieden 6.12.2026:** zuerst immer PQC, Rückfall auf klassisch eingebaut und gezählt, bis alle Gegenstellen umgestellt sind ([14](14-sicherheit-pqc.md)); Test der Windows-Seite in Woche 1. **Stand 1.0.9:** Windows 11 24H2/25H2 kann X25519MLKEM768 seit 26.5.2026, muss aber per Gruppenrichtlinie eingeschaltet werden (Kap. 14) | Test Woche 1 | – |
 | O-14 | EBICS bei der Sparkasse: Auftragsarten, Kosten je Lastschrift; **organisiert Wolfgang Preier 2027** | Wolfgang Preier | 2027 |
 | O-15 | Paketdienst und Schnittstelle; **organisiert Wolfgang Preier 2027** | Wolfgang Preier | 2027 |
 | O-18 | Arbeitsspeicher der Edge-VM nach Messung der echten Mediengröße; **später** (8.12.2026) | Messung | später |
 | O-19 | ~~Rücktrittsausnahme für Pakete~~ **entschieden 6.12.2026:** Pakete nur für Firmen, dafür kein Rücktrittsrecht | – | erledigt |
 | O-20 | ~~„200 km“: Luftlinie oder Straße~~ **geklärt 6.12.2026:** rund 200 Straßenkilometer oder 2,5 Stunden durchschnittliche Fahrzeit; Zustellung ab 100 € netto; Nahbereich 30 km bzw. 30 Minuten auf Anfrage | – | erledigt |
 | O-21 | ~~Qualifizierter Zeitstempel~~ **entschieden 8.12.2026: ja**, wie bei einer Registrierkasse: Tagessiegel zusätzlich mit qualifiziertem eIDAS-Zeitstempel eines Vertrauensdiensteanbieters (V-39) | – | erledigt |
-| O-22 | Angebot und Vertrag mPAY24 (eps, Karten, Wero, Gebühren, Testsystem) | mPAY24 | V-02 |
+| O-22 | Angebot und Vertrag mPAY24 (eps, Karten, Wero, Gebühren, Testsystem): **erst nötig, wenn Stripe läuft und noch Bedarf besteht** (O-48, Vorgabe 7.12.2026) | mPAY24 | später |
 | O-23 | ARGE Elektroaltgeräte Versandhandel | WKO | V-05 |
 | O-24 | Schnittstelle zum externen Ticketsystem: **Vorschlag 8.12.2026** in Kap. 11 (Abschnitt „Ticketschnittstelle“); Wolfgang setzt sie im Ticketsystem selbst um | Wolfgang Preier | vor Stufe 1 |
 | O-25 | BMD: Import auslösbar? Rückmeldung maschinell? Brücke auf dem BMD-Server? | BMD, Steuerberatung | V-01 |
@@ -57,7 +57,7 @@
 | O-58 | ~~PostgreSQL fällt nicht aus~~ **neu 1.0.5:** Annahme entfällt; Ausfallmodell mit synchronem Bereitschaftsknoten, Schreibstopp und manuellem Wechsel ([40](40-ausfallmodell-integritaet.md)); Standort siehe O-81 | – | ersetzt |
 | O-59 | ~~Repository für den Gesamttest~~ **erledigt 6.12.2026:** Repository `ShopTest` angelegt | – | erledigt |
 | O-60 | ~~Eingang~~ **entschieden 6.12.2026:** sedat wird zentraler Eingang; Wolfgang baut sedat zum sicheren n:m-IP-Frontend-Proxy aus ([28](28-eingang-sedat-cluster.md)) | – | erledigt |
-| O-61 | sedat-Ausbau zum n:m-Proxy: **Wolfgang baut S-01 bis S-06 selbst ein (8.12.2026).** Geprüft in 0.2.8 (Kap. 28): S-02 und S-06 vorhanden, S-01 bis auf Rate-Limit je Route vorhanden; offen S-03, S-04, S-05, S-07; fünf Hinweise in Kap. 28 | Wolfgang Preier | V-18 |
+| O-61 | ~~sedat-Ausbau zum n:m-Proxy~~ **erledigt 8.12.2026:** sedat 0.2.10 geprüft, 220 Tests grün; S-01 bis S-06 umgesetzt, Abweichungen und Regeln für die PPC-Konfiguration in Kap. 28; Rest siehe O-86 | Wolfgang Preier | erledigt |
 | O-62 | ~~Hosting als Dienstleistung~~ **geklärt 6.12.2026:** bleibt im Shop; Kalkulation **später** | Wolfgang Preier | später |
 | O-63 | ~~Externe VM~~ **entschieden 8.12.2026:** vorhanden, PPC hat eigene externe Server; Statusseite und Proben laufen dort | – | erledigt |
 | O-64 | ~~Neue Rechtsquellen nachladen~~ **erledigt 8.12.2026:** Kennungen korrigiert (NISG 2026: 20013065, GütbefG 1995: 10007643), Texte von Wolfgang heruntergeladen (Drive ShopPlan/recht/texte) | Wolfgang Preier (Skript) | erledigt |
@@ -70,9 +70,9 @@
 | O-71 | Siegel des Quartalsberichts: eigenes Siegel oder zusätzlich qualifiziertes eIDAS-Siegel; **später** (8.12.2026) | Wolfgang Preier | später |
 | O-72 | ~~Zustellstaffel~~ **entschieden 7.12.2026:** Staffel gilt für Laufkundschaft (Aufpreis 50 €/h auf die einfache Fahrzeit über der Grenze, je angefangene Viertelstunde, auch für Geräte); **Kunden mit Abnahmevertrag zahlen keine Zustellkosten**, gleich welcher Aufwand | – | erledigt |
 | O-73 | Fehlende Rechtsquellen: NISG 2026 und GütbefG **heruntergeladen 8.12.2026** (siehe O-64); offen bleibt nur die wortgenaue Prüfung V-09 | intern, Rechtsprüfung | V-09 |
-| O-74 | Bezug von Distributoren im Ausland: Speichermedienvergütung (austro mechana) und Herstellerpflichten nach EAG-VO, Batterie- und Verpackungsverordnung (EDM) | WKO, Steuerberatung | V-24, Start 1 |
+| O-74 | Bezug von Distributoren im Ausland: Speichermedienvergütung (austro mechana) und Herstellerpflichten nach EAG-VO, Batterie- und Verpackungsverordnung (EDM) | WKO, Steuerberatung | V-24, Stufe 1 |
 | O-75 | Registrierkassenpflicht: bestätigen, dass Online-Zahlungen, Überweisung und Lastschrift keine Barumsätze sind und vor Ort nicht kassiert wird | Steuerberatung | V-01 |
-| O-76 | Entsorgung gegen Pauschale: Pflichten nach AWG (Abfallsammler, Aufzeichnungen, Erlaubnis), Abgrenzung zur kostenlosen Händler-Rücknahme nach EAG-VO | WKO | Start 1 |
+| O-76 | Entsorgung gegen Pauschale: Pflichten nach AWG (Abfallsammler, Aufzeichnungen, Erlaubnis), Abgrenzung zur kostenlosen Händler-Rücknahme nach EAG-VO | WKO | Stufe 1 |
 | O-77 | ~~Termin des Monats-Release~~ **entschieden 8.12.2026:** erster Dienstag im Monat, 20:00 Uhr | – | erledigt |
 | O-78 | ~~Löschregeln freigeben~~ **entschieden 7.12.2026:** Regeln aus [39](39-datenklassen-loeschung.md) gelten so | – | erledigt |
 | O-79 | ~~Journal-Schreibweg~~ **entschieden 7.12.2026:** geschützte PostgreSQL-Funktion `journal.buchen()` in derselben Transaktion; Outbox entfällt (ersetzt E-01 A) | – | erledigt |
@@ -81,5 +81,11 @@
 | O-82 | ~~Admin-Sicherheit~~ **entschieden 7.12.2026:** vier Stufen; **8.12.2026: Hardware-Schlüssel werden beschafft** | Wolfgang Preier | Woche 3 |
 | O-83 | ~~Sätze~~ **entschieden 8.12.2026:** interner Stundensatz **75 €** (wird sich noch ändern), km-Satz **0,35 €** (Elektrofahrzeuge); Mindestdeckungsbeitrag je Bestellung **5 %** des Nettoumsatzes nach allen Vergünstigungen | Wolfgang Preier | erledigt |
 | O-84 | ~~CSV~~ **entschieden 8.12.2026:** CSV wird nicht geprüft angenommen; der angemeldete Kunde lädt eine CSV-Datei **selbst auf der Webseite in seinen Warenkorb** hoch. Keine CSV per Mail. Was im Warenkorb landet, sieht und prüft der Kunde vor der Bestellung | – | erledigt |
+| O-85 | ~~Eigenbau oder fertige Geräte~~ **entschieden 8.12.2026:** PPC ist **Hersteller mit allen Pflichten und Rechten**; alle bekannten und künftigen EU-Regelungen werden eingebaut, auch wo Ausnahmen für kleine Unternehmen gelten (CRA, GPSR, PHG, CE, RED, EAG, Batterien, Ökodesign, REACH, EUDR, DSA, DMA, Data Act u. a.): [44](44-herstellerpflichten-konformitaet.md); PPWR vollständig mit allen Abläufen: [45](45-ppwr-verpackung.md); Lieferkette und Sicherheitsnachweise: [46](46-lieferkette-sicherheitsnachweise.md) | – | erledigt |
+| O-86 | ~~sedat mit mehreren aktiven Knoten~~ **entschieden 8.12.2026:** ein aktiver sedat-Knoten plus Failover (Bereitschaft im anderen Raum, VRRP); bei Bedarf später mehr. **S-07 wird derzeit nicht umgesetzt**, weil es einen globalen Load-Balancer voraussetzen würde. Rate-Limits je Konto zählt ppc-core in PostgreSQL | – | erledigt |
+| O-87 | ~~Übergang bis EBICS und Paketschnittstelle~~ **entschieden 8.12.2026:** für EBICS und Paketdienst je ein **Stub**, eine **virtuelle Bank** (EBICS-Empfänger) und ein **virtueller Paketdienst**, die wie echte reagieren; getestet wird gegen diese ([31](31-schnittstellentests-risiko.md)). Der Dateiweg über George und das Paketportal bleibt als Übergang bis 2027 vorgesehen (Vorschlag aus 1.0.9) | – | erledigt |
+| O-88 | **Neu 1.0.10: Ablage der Simulatoren.** Vorschlag: eigenes Repository `PPCSim` (Rust), nutzbar von PPCShop und ShopTest; Alternativen ShopTest oder `PPCShop/sim` | Wolfgang Preier | vor Woche 6 |
+| O-89 | **Neu 1.0.10: „DCA“.** Ein EU-Rechtsakt mit dieser Abkürzung ist nicht bekannt; eingebaut sind Data Act, Richtlinie digitale Inhalte und der geplante Digital Fairness Act ([44](44-herstellerpflichten-konformitaet.md)). Falls etwas anderes gemeint war: nennen | Wolfgang Preier | Stufe 1 |
+| O-90 | **Neu 1.0.10: Pfand für Mehrwegkisten** bei Laufkunden (Vorschlag 10 € je Kiste, Firmenkunden mit Vertrag ohne Pfand) ([45](45-ppwr-verpackung.md), P-03) | Wolfgang Preier | Stufe 3 |
 
 Entfallen gegenüber 0.4.1: O-10 (Hosting bei Malama, das Rechenzentrum stellt PPC selbst), O-11, O-16, O-17 (Barcode-Erkennung, jetzt eingebundene Bibliothek).

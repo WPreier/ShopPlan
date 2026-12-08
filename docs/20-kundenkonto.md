@@ -46,9 +46,9 @@ Jedes Konto kann alles nachvollziehen, solange es besteht; Belege bis zum Ende i
 | Bestellungen | alle Bestellungen mit Zeitleiste, Positionen, Preisen, Rabatten |
 | Belege | Rechnungen, E-Rechnungen, Gutschriften, Lieferscheine, Übergabenachweise, Mahnungen, Löschprotokolle als Download |
 | Verträge | Abos, Hosting, Colocation mit Laufzeit, Kündigungsfrist, Rechnungen; Kündigen mit einem Klick |
-| Geräte | jedes gekaufte Gerät und jedes Colocation-Gerät mit **Seriennummer**, Kaufdatum, Lieferant (intern), **Gewährleistungsende**, Herstellergarantie, **Update-Zeitraum**, zugehörige Tickets und Reklamationen; Erinnerung vor Gewährleistungsende; **Fremdgeräte und bestehende Anlagen** mit Anschaffungsdatum, Quelle (Händler, Beleg) und **Wartungsverträgen** (Anbieter, Leistung, Laufzeit); für den Digitalen Zwilling zusätzlich Unterstützungsende mit Quelle; Nachbestell-Codes ([37](37-servicedienste-ideen.md)) |
+| Geräte | jedes gekaufte Gerät und jedes Colocation-Gerät mit **Seriennummer**, Kaufdatum, Lieferant (intern), **Gewährleistungsende**, Herstellergarantie, **Update-Zeitraum**, zugehörige Tickets und Reklamationen; Erinnerung vor Gewährleistungsende; **Fremdgeräte und bestehende Anlagen** mit Anschaffungsdatum, Quelle (Händler, Beleg) und **Wartungsverträgen** (Anbieter, Leistung, Laufzeit); für das Anlagenverzeichnis zusätzlich Unterstützungsende mit Quelle; Nachbestell-Codes ([37](37-servicedienste-ideen.md)) |
 | **Meine Zustellregel** | je Lieferadresse PLZ, Fahrzeit nach Pilgersdorf, geltende Zustellstaffel bzw. eigene Zustellregel, Kosten bei 100, 200 und 500 € Warenwert; Mail bei jeder Änderung ([09](09-lieferung.md)) |
-| Berichte | Quartalsberichte „IT-Sicherheits- und Update-Bericht“ (Abo Digitaler Zwilling) mit Siegel und Prüflink |
+| Berichte | Quartalsberichte „IT-Sicherheits- und Update-Bericht“ (Abo Anlagenverzeichnis) mit Siegel und Prüflink |
 | Tickets | Liste der Tickets aus dem Ticketsystem mit Status und Link |
 | Zahlungen | offene Posten, Kundenguthaben mit Bewegungen, Mandate, hinterlegtes Konto für Rücküberweisungen, Bestellgrenze |
 | Alarme und Newsletter | aktive Alarme und Anmeldungen, jederzeit sperren oder löschen ohne Rückfrage ([21](21-marketing.md)) |

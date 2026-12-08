@@ -53,7 +53,7 @@ einfuegen() {
   for f in README.md docs/[0-9]*.md recht/README.md review/shopplan-review-1.0.4-unabhaengig.md; do
     einfuegen "$f"
   done
-  echo "> **Historisches Dokument.** Das folgende Review prüfte die Fassung 0.4.1. Es beschreibt teils längst verworfene Entscheidungen (z. B. VPN, Mollie, Ausbau von seda) und ist **keine aktuelle Anforderung**. Maßgeblich sind die Kapitel 00 bis 43 und die Prüfung 1.0.4."
+  echo "> **Historisches Dokument.** Das folgende Review prüfte die Fassung 0.4.1. Es beschreibt teils längst verworfene Entscheidungen (z. B. VPN, Mollie, Ausbau von seda) und ist **keine aktuelle Anforderung**. Maßgeblich sind die Kapitel 00 bis 46 und die Prüfung 1.0.4."
   echo
   einfuegen review/shopplan-review.md
   einfuegen CHANGELOG.md

@@ -16,7 +16,8 @@ Der Shop braucht darin:
 | Edge | sedat, seda-seiten, seda-medien, ppc-pubd, ppc-edge, ppc-payhook, ppc-mcp, tannbru | 4 vCPU, **32 GB RAM** (Medien im Speicher, [03](03-webseiten-seda.md)), 100 GB |
 | App | ppc-core, ppc-ledger, ppc-verify, Importe, Crawler, ppc-sitegen, ppc-docgen, ppc-bank, ppc-buerf, ppc-stats, M-Con | 4 vCPU, 16 GB RAM, 200 GB |
 | Signatur | ppc-signer | 1 vCPU, 2 GB RAM |
-| Daten | PostgreSQL, Redis | 4 vCPU, 16 GB RAM, 200 GB |
+| Daten (D1) | PostgreSQL Schreibknoten | 4 vCPU, 16 GB RAM, 200 GB |
+| Daten (D2) | PostgreSQL synchroner Bereitschaftsknoten, anderer Proxmox-Cluster im anderen Raum (O-81) | wie D1 |
 | Staging | Kopie mit anonymisierten Daten | kleiner |
 | WORM | Objektspeicher mit Object Lock im Compliance-Modus (O-09) | wächst mit den Belegen |
 
@@ -36,7 +37,6 @@ Der Shop braucht darin:
 | System | Sicherung | Ziel |
 |---|---|---|
 | PostgreSQL | WAL-Archivierung laufend, Vollsicherung täglich, verschlüsselt | Wiederherstellung auf jeden Zeitpunkt |
-| Redis | AOF für Warenkörbe | nur Sitzungen gehen verloren |
 | WORM-Archiv | Object Lock + Replikation | kein Verlust |
 | ppc-signer | Schlüssel verschlüsselt offline an zwei Orten | Neuaufbau der VM ohne Schlüsselverlust |
 | Seiten-Generationen | aus Git und PostgreSQL neu erzeugbar | – |
@@ -45,7 +45,7 @@ Zusätzlich holt ein getrennter Sicherungsrechner mit eigenen Zugangsdaten eine 
 
 ## Überwachung
 
-Aktive Proben, Rauchtest in der Produktion und die öffentliche Statusseite stehen in [33](33-ueberwachung-statusseite.md). Prometheus sammelt Messwerte von sedat, seda, ppc-edge, ppc-payhook, ppc-mcp, ppc-core, PostgreSQL und Redis. Alarme gehen über M-Con bei:
+Aktive Proben, Rauchtest in der Produktion und die öffentliche Statusseite stehen in [33](33-ueberwachung-statusseite.md). Prometheus sammelt Messwerte von sedat, seda, ppc-edge, ppc-payhook, ppc-mcp, ppc-core und PostgreSQL. Alarme gehen über M-Con bei:
 - Fehler von ppc-verify, fehlendem Tagessiegel, nicht veröffentlichtem Siegel
 - gescheiterten Aufrufen von `journal.buchen()` (sofort)
 - fehlgeschlagenem Feed- oder Crawler-Lauf, Preisvorschlägen älter als 24 Stunden

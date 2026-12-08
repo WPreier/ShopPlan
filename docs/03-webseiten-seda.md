@@ -38,13 +38,14 @@ Fehlt ein Pflichtfeld, veröffentlicht `ppc-sitegen` die Seite nicht und meldet 
 | Block | Inhalt | Grundlage |
 |---|---|---|
 | Preis | Bruttopreis und Nettopreis; bei Aktion der niedrigste Preis der letzten 30 Tage; Rabatt je Zahlart | PrAG, § 9a PrAG |
-| Lieferung | Lieferprognose, Liefergebiet, Versandkosten-Regel | § 4 FAGG |
+| Lieferung | Lieferprognose, Liefergebiet, Versandkosten-Regel; Hinweis auf umweltfreundliche Lieferoptionen (eigene Zustellung mit Elektrofahrzeugen, Sammellieferung), nur mit belegbaren Angaben | § 4 FAGG idF VerbRÄG 2026 |
 | Produktsicherheit | Hersteller (Name, Marke, Post- und E-Mail-Adresse), ggf. verantwortliche Person in der EU, Produktkennung, Abbildung, Warnhinweise auf Deutsch | Art 19 GPSR |
 | Energie | Energieetikett und Produktdatenblatt bei Monitoren | VO 2017/1369, VO 2019/2013 |
 | Ladegerät | Piktogramm mit oder ohne Netzteil, Ladeetikett; Variante ohne Netzteil | RL 2022/2380 |
 | Gewährleistung | harmonisierter Hinweis zur gesetzlichen Gewährleistung | RL 2024/825, DVO 2025/1960 |
 | Haltbarkeitsgarantie | harmonisiertes Label, wenn der Hersteller eine Garantie gibt | RL 2024/825, DVO 2025/1960 |
 | Software und Updates | Update-Zeitraum laut Hersteller; bei eigener Software die eigene Zusage | § 7 VGG |
+| Reparierbarkeit und Ersatzteile | Reparaturwert (falls vorhanden), Verfügbarkeit von Ersatzteilen und Reparaturanleitung laut Hersteller; Feld leer → Hinweis „keine Angabe des Herstellers“ | FAGG idF VerbRÄG 2026 (BGBl I 59/2026), RL 2024/825 |
 | Kompatibilität | passende und nicht passende Produkte ([07](07-import-preis.md)) | Plan |
 | Batterie und Altgerät | Hinweis auf Rücknahme, Datenlöschung und Entsorgung | EAG-VO, Batterienverordnung |
 | Rücktritt | Hinweis, wenn eine Ausnahme gilt | § 18 FAGG |

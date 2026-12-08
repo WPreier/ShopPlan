@@ -29,7 +29,7 @@
 | Server-Logs | IP (nach 24 h gekürzt), Zeit, Pfad, User-Agent | Sicherheit, Statistik | lit f | – |
 | Kontaktformular | Name, Mail, Nachricht | Anfrage | lit b, lit f | – |
 | Datenlöschung, Entsorgung | Seriennummer, Löschprotokoll | Nachweis | lit b, lit c | Entsorger |
-| Digitaler Zwilling (B2B-Abo), Fremdgeräte | Geräte, Seriennummern, Anschaffungsdatum, Quelle, Wartungsverträge, vom Kunden eingetragene Benutzer und Standorte, Quartalsberichte | Vertrag; für Kundendaten Auftragsverarbeitung | lit b; Art 28 (AVV R-25) | – |
+| Anlagenverzeichnis (B2B-Abo), Fremdgeräte | Geräte, Seriennummern, Anschaffungsdatum, Quelle, Wartungsverträge, vom Kunden eingetragene Benutzer und Standorte, Quartalsberichte | Vertrag; für Kundendaten Auftragsverarbeitung | lit b; Art 28 (AVV R-25) | – |
 | Zero-Touch-Nachbestellung | Code ↔ Gerät ↔ Firma, Scan-Zeitpunkt, Bestellung | Vertrag | lit b | – |
 | KI-Angebots-Konfigurator | Anfragetext, Werkzeugaufrufe, Entwurf (90 Tage), ohne Anmeldung ohne Personenbezug außer IP | Angebot, Nachvollziehbarkeit | lit b, lit f | – (lokal) |
 | Zustellregel | Lieferadresse, PLZ, Fahrzeit, eigene Zustellregel | Vertrag, Preisangabe | lit b | – |

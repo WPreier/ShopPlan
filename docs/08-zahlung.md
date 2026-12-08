@@ -78,6 +78,8 @@ Ablauf und Webhooks bleiben wie unten beschrieben; „Stripe“ steht dort für 
 
 ## SEPA über EBICS
 
+**Übergang bis EBICS (O-14 erst 2027, Vorschlag O-87):** `ppc-bank` liest und schreibt dieselben Dateien auch ohne EBICS. Der Kontoauszug wird täglich als camt.053 aus George heruntergeladen und in der Admin-App hochgeladen (Stufe 2 der Admin-Sicherheit); der Abgleich läuft wie mit EBICS. Lastschriften und Rücküberweisungen erzeugt `ppc-bank` als pain.008 bzw. pain.001; Wolfgang lädt sie in George hoch und gibt sie dort frei. Ein Hochladen derselben Datei zweimal wird über die Nachrichten-ID erkannt und abgelehnt.
+
 `ppc-bank` spricht EBICS 3.0 mit der Sparkasse (weitere Banken später). Die EBICS-Schlüssel sind Bankschlüssel und keine eigene PKI. Sie liegen auf der App-VM als verschlüsselte Datei, die Freischaltung erfolgt einmalig über den INI-Brief der Bank (V-04).
 
 | Aufgabe | Nachricht | Takt |

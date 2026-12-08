@@ -19,7 +19,7 @@ Ziel: **Jede Funktion, jede API und jedes MCP-Werkzeug wird automatisch geprüft
 |---|---|---|---|
 | 1 Einheit | Funktionen, Kalkulation, Steuerlogik, Rundung, Hash-Kette, Parser | `cargo test`, `proptest` (Eigenschaftstests), xUnit für .NET | jeder Commit |
 | 2 Fuzzing | alle Parser für Fremdeingaben: HTTP in seda, BuErf, camt.053, EDIFACT, Feeds, Manifeste | `cargo-fuzz` | nächtlich |
-| 3 Modul | ein Dienst mit echter Datenbank: PostgreSQL, Redis, Mailpit als Container | `testcontainers` (Rust) | jeder Commit |
+| 3 Modul | ein Dienst mit echter Datenbank: PostgreSQL, Mailpit als Container | `testcontainers` (Rust) | jeder Commit |
 | 4 Vertrag | jede API gegen ihre OpenAPI-Beschreibung, positiv und negativ (falsche Typen, fehlende Felder, zu große Werte) | `ppc-testclient contract` | jeder Commit |
 | 5 Ende-zu-Ende API | alle Szenarien über HTTP gegen Staging | `ppc-testclient run` | nach jeder Auslieferung auf Staging |
 | 6 Ende-zu-Ende Oberfläche | Browser (Shop, Zustellseite), Windows-App | Playwright (JavaScript), FlaUI (C#) | nach jeder Auslieferung auf Staging |
@@ -35,7 +35,7 @@ Ziel: **Jede Funktion, jede API und jedes MCP-Werkzeug wird automatisch geprüft
 
 | Umgebung | Zweck | Besonderheiten |
 |---|---|---|
-| lokal | Entwicklung | Container für PostgreSQL, Redis, Mailpit; Zahlungsanbieter als Stub |
+| lokal | Entwicklung | Container für PostgreSQL, Mailpit; Zahlungsanbieter als Stub |
 | Staging | alle automatischen Tests, KI-Prüfung | eigene VMs, Daten anonymisiert; Stripe-**Testmodus**, Simulator-Plugin `pay-sim`, später mPAY24-Testsystem, EBICS-Testzugang bzw. EBICS-Simulator; Testuhr aktiv |
 | Produktion | Betrieb | nur lesende Prüfungen (Erreichbarkeit, Zertifikat, Siegel vorhanden); **keine** Testkäufe |
 

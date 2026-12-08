@@ -28,12 +28,12 @@ Eine Abkürzung („nur das Geänderte testen“) gibt es beim Rauchtest nicht; 
 |---|---|---|---|---|---|
 | IF-01 | **Stripe** (Apple Pay, Google Pay) | `stripe-sim`: REST wie Stripe, Webhooks mit echter Signatur über Test-Geheimnis; zusätzlich Stripe-Testmodus | Betrag, Währung, Idempotenz-Schlüssel, Metadaten | Webhook gültig, doppelt, falsch signiert, zu alt; Zahlung erfolgreich, abgelehnt, 3-D Secure, Rückbuchung | Apple Pay auf echtem Gerät einmal je Release |
 | IF-02 | **mPAY24** (Karten, eps), **erst mit dem Plugin `pay-mpay24` (später)** | `mpay24-sim`: SOAP wie mPAY24, PayPage als Testseite; zusätzlich mPAY24-Testsystem | XML gegen WSDL, Betrag, Bestellnummer, Prüfsumme | Benachrichtigung bestätigt, abgelehnt, abgebrochen, doppelt; eps-Rückleitung | eps mit Testbank im Testsystem |
-| IF-03 | **Bank / EBICS** (Sparkasse) | `ebics-sim`: EBICS 3.0 mit Testschlüsseln, nimmt pain.001/pain.008 an, liefert camt.053/054, Rücklastschriften (pacs.004-Gründe) | pain-Dateien gegen Schema und Regeln (IBAN, Mandat, Fälligkeit, Summen) | camt-Abgleich: Zahlung zugeordnet, Teilzahlung, Überzahlung, unbekannt, Rücklastschrift | INI-Brief einmalig; echter Kontoauszugsabruf (HAC/BTD) wöchentlich ohne Auftrag |
+| IF-03 | **Bank / EBICS** (Sparkasse) | **virtuelle Bank `ebics-sim`** (Abschnitt „Virtuelle Bank und virtueller Paketdienst“, O-87): EBICS 3.0 mit Testschlüsseln, nimmt pain.001/pain.008 an, liefert camt.053/054, Rücklastschriften (pacs.004-Gründe); bis 2027 auch der Dateiweg über George | pain-Dateien gegen Schema und Regeln (IBAN, Mandat, Fälligkeit, Summen) | camt-Abgleich: Zahlung zugeordnet, Teilzahlung, Überzahlung, unbekannt, Rücklastschrift | INI-Brief einmalig; echter Kontoauszugsabruf (HAC/BTD) wöchentlich ohne Auftrag |
 | IF-04 | **SEPA-Lastschrift** | wie IF-03 | Vorabinformation verschickt, Frist eingehalten | Rücklastschrift → Mahnstufe, Sperre | – |
 | IF-05 | **Peppol über ecosio** | `peppol-sim`: Schnittstelle wie die ecosio-API, prüft UBL gegen EN 16931 und Peppol BIS 3.0 (Schematron) | UBL valide, Empfänger-ID, Prüfsummen | Zustellbestätigung, Ablehnung (Message Level Response), Eingangsrechnung eines Lieferanten | Testteilnehmer bei ecosio (V-14) |
 | IF-06 | **E-Rechnung an den Bund** | über Peppol (IF-05); zusätzlich Prüfung mit dem ebInterface-Schema | ebInterface 6.1 und Factur-X valide | Zustellbestätigung | Testupload im USP einmalig |
 | IF-07 | **FinanzOnline / VIES** (UID Stufe 2) | `uid-sim` mit gültigen, ungültigen, nicht erreichbaren UIDs | Anfrageformat | Ergebnis gespeichert, Nettopreis nur bei gültiger UID | – |
-| IF-08 | **Paketdienst** | `paket-sim`: Etikett (PDF 4×6"), Sendungsnummer, Status | Gewicht, Maße, Adresse | Statusfolge, verloren, Rücksendung | erstes echtes Etikett bei Vertragsbeginn |
+| IF-08 | **Paketdienst** | **virtueller Paketdienst `paket-sim`** (Abschnitt „Virtuelle Bank und virtueller Paketdienst“, O-87): Etikett (PDF 4×6", ZPL), Sendungsnummer, Statusereignisse, Webhooks, Retouren, Fehlerfälle | Gewicht, Maße, Adresse | Statusfolge, verloren, Rücksendung | erstes echtes Etikett bei Vertragsbeginn |
 | IF-09 | **Distributoren-Feeds** | `feed-sim` je Format (CSV, XML, EDIFACT, REST, SFTP) | Abrufzeiten, Anmeldung | neue Artikel, Preisänderung, kaputte Datei, leere Datei, Dublette | – |
 | IF-10 | **Crawler-Quellen** | gespeicherte Testseiten | `robots.txt` beachtet, Abstand eingehalten | Preis erkannt, Seite geändert → Warnung statt falscher Preis | Prüfung neuer Quellen vor Freigabe |
 | IF-11 | **Mail** (M-Con, SMTP) | Mailpit | Absender, DKIM, Text, Links, Anhänge | Zustellfehler (Bounce) → Status im Konto | – |
@@ -46,10 +46,55 @@ Eine Abkürzung („nur das Geänderte testen“) gibt es beim Rauchtest nicht; 
 | IF-18 | **Etikettendrucker** DYMO LabelWriter 5XL | virtueller Drucker (PNG/PDF), QR wird aus dem Bild gelesen | Größe, Auflösung 300 dpi, Inhalt des QR | Drucker offline, Etiketten leer → Meldung in der Admin-App | Probedruck je Release auf dem echten Drucker |
 | IF-19 | **Apps** (iOS, Android, installierbare Web-App) | Simulator, Emulator, Playwright | Anfragen an `konto` | Anmeldung, Kauf, Zustellrolle | Store-Prüfung nicht simulierbar |
 | IF-20 | **Web** (`www`, `medien`, `konto`, `pay`, `mcp`, `kontakt`, `admin`, `status`) | Staging | TLS-Gruppe X25519MLKEM768, Header, Antwortcodes | Inhalt, Seiten-Generation, Signatur | – |
-| IF-21 | **Datenbank, Redis** | Staging | schreiben, lesen, Migration vor- und zurück | Journal-Quittung, Leiterwechsel | – |
+| IF-21 | **Datenbank** | Staging | schreiben, lesen, Migration vor- und zurück | `journal.buchen()`, Leiterwechsel, Wechsel auf den Bereitschaftsknoten | – |
 | IF-22 | **Signierdienst** | Staging | Signatur Ed25519 + ML-DSA-65 | ppc-verify bestätigt | – |
 | IF-23 | **MCP** (öffentlich, Admin) | Testclient | Werkzeugliste, Schemas | Antworten mit Quelle und Zeit | – |
 | IF-24 | **Zeit** (NTS) | Testuhr | – | Abweichung > 1 s → Alarm | – |
+| IF-25 | **Schwachstellen-Feeds** (OSV, EUVD, KEV, EPSS, Hersteller-CSAF) | `feed-sim` mit gespeicherten Feeds und eingeschleusten Einträgen | Abrufzeiten, Spiegel | neuer Eintrag trifft eine Komponente → Treffer, Alarm, VEX-Entwurf ([46](46-lieferkette-sicherheitsnachweise.md)) | – |
+| IF-26 | **Meldewege** (ENISA-Plattform, Datenschutzbehörde, Safety Business Gateway, Verpackungs- und EAG-Meldungen) | Formular-Export als Datei; Prüfung der Pflichtfelder und Fristen | Inhalt vollständig, Frist eingehalten | Bestätigung wird manuell erfasst | Absenden immer manuell (Stufe 3) |
+
+## Virtuelle Bank und virtueller Paketdienst (O-87, neu 1.0.10)
+
+**Vorgabe (8.12.2026, 16:59):** Für EBICS und Paketdienste je einen **Stub**, einen **virtuellen EBICS-Empfänger** und einen **virtuellen Paketdienst**, die so reagieren wie echte Banken und Paketdienste; getestet wird gegen diese. Beide sind eigenständige Rust-Programme (axum, tokio) mit eigenem Zustand in SQLite oder im Speicher, einem Zeitraffer (simulierte Uhr) und einer Steuer-API für Tests. Ablage: eigenes Repository (Vorschlag `PPCSim`, O-88).
+
+**Stub** heißt: die Schnittstelle im Shop (`ppc-bank` bzw. `ppc-paket`) hat eine Implementierung, die ohne Netz feste Antworten gibt (für Einheitentests). **Virtuell** heißt: ein eigener Dienst mit Zustand, Fristen und Fehlern wie in der Wirklichkeit (für Modul-, Rauch- und Gesamttests).
+
+### Virtuelle Bank `ebics-sim`
+
+| Bereich | Verhalten wie eine echte Bank |
+|---|---|
+| Protokoll | EBICS 3.0 (H005) über HTTPS, XML mit Schema-Prüfung; Auftragsarten über BTF (BTU Hochladen, BTD Herunterladen) mit Dienstnamen SCT, SDD, STM, EOP, REP; dazu HEV, INI, HIA, HPB, HAA, HTD, HKD, SPR |
+| Teilnehmer-Initialisierung | INI und HIA senden Schlüssel; Zustand „eingereicht“ bis zur **Freischaltung über die Steuer-API** (ersetzt den INI-Brief); vorher antwortet die Bank mit `091002 EBICS_INVALID_USER_OR_USER_STATE` |
+| Schlüssel | A006 (RSA-PSS) für die Unterschrift, X002/E002 für Authentifikation und Verschlüsselung; Prüfung der Signatur des Auftrags (EU), falsche Signatur → `091301` bzw. `091302` |
+| Rückgabecodes | technische und fachliche Codes wie im EBICS-Standard: `000000` OK, `011000` Download nachbearbeiten, `090005 EBICS_NO_DOWNLOAD_DATA_AVAILABLE`, `091116` doppelte Auftragsnummer, `091117` ungültiges Dateiformat, `061099` interner Fehler, Zeitüberschreitung |
+| Überweisung pain.001 | Schema-Prüfung (pain.001.001.09), IBAN-Prüfziffer, BIC optional, Summenkontrolle, **doppelte MsgId** wird abgelehnt; Empfängerüberprüfung (VoP) mit Treffer, Teiltreffer, kein Treffer; Ausführung am nächsten **TARGET2-Geschäftstag**, Annahmeschluss 15:00; Echtzeitüberweisung sofort |
+| Lastschrift pain.008 | CORE und B2B, Fälligkeit, Vorlauf (1 Geschäftstag), Mandatsprüfung bei B2B (fehlendes Mandat → Rückgabe MD01), Gläubiger-ID |
+| Statusbericht pain.002 | je Datei und je Zahlung: ACCP, ACSC, RJCT mit Grund (AC01 falsche IBAN, AC04 Konto aufgelöst, AM04 Deckung, MD01, MS03) |
+| Kontoauszüge | camt.053 täglich nach Buchungsschnitt, camt.052 untertags, camt.054 je Buchung; laufende Auszugsnummer, Salden passen zusammen; Download erst nach Quittung (HAC/Quittung) als erledigt markiert, sonst erneut geliefert |
+| R-Transaktionen | Rücklastschrift (pacs.004) mit Gründen AC04, AM04, MD06 (Widerspruch binnen 8 Wochen), MD07, SL01; Rückweisung vor Fälligkeit; Erstattung nach Widerspruch erscheint im camt.054 |
+| Kalender | Wochenenden, TARGET-Feiertage, Bankfeiertage Österreich; simulierte Uhr für Fristtests (8 Wochen in Sekunden) |
+| George-Übergang | dieselbe Bank als Dateiweg: pain-Datei hochladen, camt-Datei herunterladen, wie in O-87 vorgesehen |
+| Steuer-API | Teilnehmer freischalten, eingehende Zahlung eines Kunden erzeugen (mit Verwendungszweck, Teil- oder Überzahlung), Rücklastschrift auslösen, Fehler einschalten (Zeitüberschreitung, 5xx, defekte XML), Uhr vorstellen |
+
+### Virtueller Paketdienst `paket-sim`
+
+| Bereich | Verhalten wie ein echter Paketdienst |
+|---|---|
+| Schnittstelle | REST/JSON nach dem üblichen Muster der Paketdienste (Anmeldung mit API-Schlüssel und OAuth-Token mit Ablaufzeit, Ratenbegrenzung mit 429) |
+| Sendung anlegen | Adressprüfung (PLZ/Ort-Tabelle Österreich, Straße Pflicht, Hausnummer; Unbekannt → Fehler mit Feldangabe), Gewicht bis **31,5 kg**, Gurtmaß, Maße; Packstation/Paketshop als Ziel; Nachnahme abgelehnt; Rückgabe: Sendungsnummer mit Prüfziffer und **Etikett als PDF (A6/4×6") und ZPL** mit Barcode (Code 128) |
+| Stornieren | bis zur Abholung möglich, danach Fehler |
+| Tagesabschluss | Manifest/Übergabeliste je Tag; Abholung zu einem Zeitfenster |
+| Statusereignisse | angelegt → übernommen → im Verteilzentrum → in Zustellung → zugestellt (mit Name/Abstellort) bzw. Zustellversuch → im Paketshop → abgeholt; Ausnahmen: Adresse falsch, beschädigt, verloren, Annahme verweigert, Rücklauf an Absender; Zeiten nach Fahrplan der simulierten Uhr |
+| Webhooks | signiert (HMAC), Wiederholung bei Fehler mit Rückzug, **doppelte und verspätete Zustellung** und falsche Reihenfolge einstellbar |
+| Abfrage | Sendungsverfolgung je Nummer, Liste geänderter Sendungen |
+| Retouren | Retourenetikett für den Kunden (PDF, QR-Code für Abgabe ohne Drucker), eigener Statusverlauf |
+| Rechnung | Monatsabrechnung als CSV mit Zuschlägen (Übergröße, Adresskorrektur), zum Abgleich mit den eigenen Daten |
+| Portal-Übergang | Erfassung der Sendungsnummer von Hand wie in O-87; der Simulator kann auch nur „Portal“ spielen (Etikett ohne API) |
+| Steuer-API | Ereignisse auslösen, Fehler einschalten, Uhr vorstellen, Zustellfoto liefern |
+
+### Tests gegen die Simulatoren
+
+Szenarien SIM-01 bis SIM-16 in [tests/szenarien.md](../tests/szenarien.md) laufen im Rauchtest (je ein Durchlauf) und vollständig im Gesamttest. Die Simulatoren selbst haben eigene Tests gegen die Schemas (pain, camt) und gegen aufgezeichnete Beispielnachrichten der Banken (ohne Personendaten, Grundregel 3).
 
 ## Wirkung von Änderungen
 

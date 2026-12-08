@@ -10,9 +10,9 @@ Angaben von Wolfgang Preier vom 5.12.2026 als Obergrenzen für die Auslegung:
 | Medien je Artikel | bis 10 Bilder, 1 3D-Ansicht, ausführliche Beschreibung |
 | Preisänderungen | bei manchen Artikeln bis 10 je Tag durch die Distributoren |
 | Kunden und Bestellungen | bis 100 Kunden je Tag, je eine vollständige Bestellung mit einem Produkt |
-| Umsatz | bis 100.000 € **pro Jahr** (geklärt 6.12.2026, O-27). Damit liegt PPC über der Kleinunternehmergrenze (Umsatzsteuer wie bisher mit UID) und weit unter 2 Mio. € (Kleinstunternehmen im Sinne des BaFG). Die 100 Bestellungen pro Tag bleiben die Spitzenlast für die Auslegung, nicht der Durchschnitt. |
+| Umsatz | bis 100.000 € **pro Jahr** (geklärt 6.12.2026, O-27). Damit liegt PPC über der Kleinunternehmergrenze (Umsatzsteuer wie bisher mit UID) und weit unter 2 Mio. €. Kleinstunternehmen im Sinne des BaFG ist PPC nur, solange **weniger als 10 Personen** beschäftigt sind (V-28). Die 100 Bestellungen pro Tag bleiben die Spitzenlast für die Auslegung, nicht der Durchschnitt. |
 | Kundenmix | rund 90 % Firmen, 10 % Privatpersonen |
-| Personal | derzeit eine Person für Verwaltung, Versand und Zustellung; später mehr |
+| Personal | Wolfgang Preier (Admin) und **Mitarbeiter** (bestätigt 8.12.2026, O-54); Rollen und Rechte je Person in der Admin-App, Beschäftigtendatenschutz bei der Zustellung (V-30) |
 
 Daraus abgeleitet:
 - bis 10.000 Seitenneuerzeugungen je Tag (Preisänderungen), jeweils nur die betroffene Seite
@@ -27,8 +27,8 @@ Daraus abgeleitet:
 | Sitz | Sportplatzgasse 3, 7441 Pilgersdorf |
 | UID | ATU44653709 |
 | Gewerbebehörde | Bezirkshauptmannschaft Oberpullendorf; Mitglied der WK Burgenland |
-| Gewerbe | laut Inhaber Handel mit Waren aller Art, auch online; GISA-Auszug als Beleg ablegen (O-28) |
-| Bank | Sparkasse (George), EBICS möglich; weitere EBICS-Banken: Raiffeisen Burgenland Mitte, Bank Austria |
+| Gewerbe | GISA 10457535 Handelsgewerbe und Handelsagentengewerbe; GISA 10457719 Dienstleistungen in der automatischen Datenverarbeitung und Informationstechnik; beide freie Gewerbe, Standort Pilgersdorf (O-28 erledigt, Auszüge im Drive) |
+| Bank | Sparkasse (George), EBICS ab 2027 (O-14), bis dahin Dateiaustausch über George (O-87); weitere EBICS-Banken: Raiffeisen Burgenland Mitte, Bank Austria |
 
 ## Geschäftsmodell
 
@@ -56,7 +56,7 @@ Im Shop sehen beide fast dasselbe. Rechtlich und steuerlich gibt es aber Untersc
 | Steuer im EU-Ausland | AT 20 % bei Ware (Abholung/Lieferung in AT); bei elektronischen Leistungen ggf. Steuer des Wohnsitzlandes (OSS) | mit UID: steuerfreie ig Lieferung bzw. Reverse Charge |
 | Verzugszinsen | 4 % (§ 1000 ABGB) | 9,2 %-Punkte über Basiszins, 40 € Pauschale (§§ 456, 458 UGB) |
 | Zahlung auf Rechnung | nein | nach Freigabe |
-| Leasing | nicht angeboten (Verbraucherkreditrecht) | ja |
+| Leasing, Miete | nicht angeboten (O-38) | nicht angeboten (O-38) |
 | AGB | strengere Kontrolle (§ 6 KSchG) | Unternehmer-AGB |
 
 ## Kunden-, Steuer- und Lieferregeln
@@ -101,16 +101,16 @@ Begründungen:
 | F-11 | Erstattungen bevorzugt per Überweisung aufs Bankkonto, wenn zulässig und vereinbart; sonst über den ursprünglichen Zahlungsanbieter. Jedes Zahlungs-Plugin kann erstatten. Kundenguthaben ist ein Angebot, nie Voraussetzung für gesetzliche Rückzahlungen ([42](42-geschaeftsregeln-ablaeufe.md)). |
 | F-11a | Bestellgrenze je Kunde (Standard 1.000 €), **kumuliert** über offene Bestellungen, offene Forderungen und neuen Warenkorb; darüber Freigabe durch PPC. |
 | F-11b | Wareneingangskontrolle mit Datum, Uhrzeit, Kontrolleur und Anmerkung; Entscheidung bei Schaden. |
-| F-11c | Löschung des Kundenkontos mit allen Daten jederzeit auf Wunsch. |
+| F-11c | Löschung des Kundenkontos jederzeit auf Wunsch nach den Regeln von [39](39-datenklassen-loeschung.md): Klasse B und C sofort löschen, Pflichtbelege (Klasse A) bis zum Fristende sperren. |
 | F-12 | Monatliche Übergabe aller Bewegungen mit allen PDFs an die Steuerberatung als BuErf-Paket. |
 | F-13 | Alle Kundenkonten mit Zwei-Faktor-Anmeldung oder Passkey. |
 | F-14 | Paketversand nur innerhalb Österreichs; jedes Packstück mit Inhalt, Materialien und Gewicht im Journal. |
 | F-15 | Webseiten statisch über seda. |
-| F-16 | Dynamik nur über eigene Dienste mit eigenem TLS-Eingang; keine Geheimnisse und keine Geschäftslogik im Browser. |
+| F-16 | Dynamik nur über eigene Dienste hinter sedat als einzigem öffentlichem Eingang (O-60); keine Geheimnisse und keine Geschäftslogik im Browser. |
 | F-17 | Administration als Windows-App, die nur über Admin-API und Admin-MCP arbeitet. |
 | F-18 | Importmodule und Crawler als Linux-Binaries in Rust; kein Python, kein PHP. |
 | F-19 | Alle Verbindungen mit hybridem, post-quanten-sicherem Schlüsselaustausch; Siegel hybrid signiert. |
-| F-20 | Zahlung per Direktüberweisung (EPC-QR), SEPA-Lastschrift (EBICS), Stripe (Karte, eps, Wallets) über die Zahlungs-API mit Plugins, später ggf. mPAY24, Kundenguthaben, Rechnung. |
+| F-20 | Zahlung per Direktüberweisung (EPC-QR), SEPA-Lastschrift (EBICS ab 2027, bis dahin Dateiaustausch, O-87), Stripe (Karte, eps, Wallets) über die Zahlungs-API mit Plugins, später ggf. mPAY24, Kundenguthaben, Rechnung. |
 | F-21 | Tickets im externen Ticketsystem, verknüpft mit Kunde, Bestellung und Gerät; Sendungs- und Auftragsverfolgung im Konto. |
 | F-22 | MCP-Schnittstelle (anonym) für Suche, Produktinformation, Vergleich, Liefergebiet, Kompatibilität und Vorbereitung eines Warenkorbs. |
 | F-23 | Jede Funktion, jede API und jedes MCP-Werkzeug ist automatisch testbar. |
@@ -128,7 +128,7 @@ Begründungen:
 | F-35 | Kundenakte: alle Aktivitäten, Käufe, Belege, Tickets, Verträge und Geräte mit Seriennummern, solange das Konto besteht und Belege bis zum Ende ihrer gesetzlichen Frist; **lebenslang nur auf Wahl des Kunden** ([39](39-datenklassen-loeschung.md)). |
 | F-36 | Öffentliche Siegel des Journals. |
 | F-37 | Statistik ausschließlich aus Server-Logs, keine Cookies außer technisch nötigen. |
-| F-38 | Datenlöschung und Entsorgung als Leistung: Geräte kostenlos, PCs nach Aufwand, mit Löschnachweis. |
+| F-38 | Datenlöschung und Entsorgung als Leistung mit Löschnachweis: Handys, Tablets und Peripherie kostenlos; PCs, Notebooks, Server, NAS 105 € netto je Datenträger; Entsorgung ab 10 kg 50 € netto (O-35, [10](10-rueckgaben-guthaben.md)). |
 | F-39 | Gesamter Code und Dokumentation als Open Source veröffentlicht. |
 
 ## Nicht-funktionale Anforderungen

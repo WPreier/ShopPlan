@@ -1,4 +1,4 @@
-# 05 PostgreSQL und Redis
+# 05 PostgreSQL
 
 ## Warum PostgreSQL
 
@@ -6,10 +6,10 @@ Begründung siehe Fassung 0.4 (Archiv). Kurz: Open Source ohne Grenzen, ausgerei
 
 ## Version und Betrieb
 
-- Aktuelle Hauptversion aus den offiziellen Paketquellen (PGDG). Hauptversionswechsel einmal jährlich nach Test auf Staging.
-- Verbindung nur aus der App-VM. **TLS 1.3 mit X25519MLKEM768** (OpenSSL 3.5), Serverzertifikat von Let's Encrypt für einen internen Namen unter der eigenen Domain (DNS-01). Anmeldung mit `scram-sha-256`, Passwort je Dienst als systemd-Credential. Kein VPN, keine eigene PKI.
+- Aktuelle Hauptversion aus den offiziellen Paketquellen (PGDG), zum Start **PostgreSQL 18**. Hauptversionswechsel einmal jährlich nach Test auf Staging; die Rechte- und Funktionsblöcke aus [06](06-journal.md) (bisher auf 16 geprüft) werden dabei jedes Mal neu getestet.
+- Verbindung nur aus der App-VM. **TLS 1.3 mit X25519MLKEM768** (OpenSSL 3.5; in PostgreSQL 18 über den Parameter `ssl_groups`, z. B. `X25519MLKEM768:X25519`, Prüfung des ausgehandelten Verfahrens in Modulwoche 1), Serverzertifikat von Let's Encrypt für einen internen Namen unter der eigenen Domain (DNS-01). Anmeldung mit `scram-sha-256`, Passwort je Dienst als systemd-Credential. Kein VPN, keine eigene PKI.
 - Sicherung: kontinuierliche WAL-Archivierung (z. B. pgBackRest), tägliche Vollsicherung, vierteljährlicher Wiederherstellungstest mit `ppc-verify`. Ablageorte und Redundanz stellt das Rechenzentrum ([16](16-betrieb.md)).
-- Erweiterungen nur aus dem Kern: `pgcrypto`, `pg_stat_statements`.
+- Erweiterungen: aus dem Kern `pgcrypto`, `pg_stat_statements`, `pg_trgm`; dazu `vector` (pgvector, PGDG-Paket) für die KI-Suche.
 
 ## Schemas und Rollen
 
@@ -45,24 +45,19 @@ Rollen:
 
 **Volltextsuche und Filter:** `tsvector` mit deutscher Konfiguration über Titel, Hersteller und Merkmale. Filter über Merkmale (`jsonb` mit GIN-Index). Ergebnisse rendert ppc-edge serverseitig. Die Suche wird später stark erweitert, das Schema hält dafür Merkmalsdefinitionen je Kategorie bereit.
 
-## Redis
+## Kurzlebige Daten (ohne Redis)
 
-> **Korrektur 1.0.5:** Redis trägt **keine** Integritätsgarantie mehr. Idempotenz steht dauerhaft als UNIQUE-Bedingung in PostgreSQL ([40](40-ausfallmodell-integritaet.md)); der Schlüssel `idem:` entfällt. **Entschieden 7.12.2026 (O-80): zum Start ganz ohne Redis**; Sitzungen, Warenkörbe, kurzlebige Tokens, ALTCHA und Sperren liegen in PostgreSQL ([41](41-architektur-sicherheit-pruefung.md)). Die Tabelle unten gilt nur, falls Redis doch eingesetzt wird.
+**Entschieden 7.12.2026 (O-80): zum Start ohne Redis.** Alles, was früher in Redis lag, liegt in PostgreSQL im Schema `kurz` ([41](41-architektur-sicherheit-pruefung.md)). Idempotenz steht dauerhaft als UNIQUE-Bedingung in PostgreSQL ([40](40-ausfallmodell-integritaet.md)), nicht in einem Zwischenspeicher. Redis oder Valkey kommen nur dazu, wenn Messungen es verlangen, und dann nur als Cache, nie als Quelle der Wahrheit.
 
 **Erweiterungen (1.0.5):** `pg_trgm` (Volltext, Kap. 34) und `vector` (pgvector, RAG) werden in der ersten Migration im Schema `suche` angelegt; Eigentümer ist die Rolle `ppc_migration`, ppc-core und ppc-ki haben nur Leserechte auf `suche`, ppc-ki zusätzlich Schreibrecht auf die Tabelle der Einbettungen.
 
-Redis ist nur Cache und Zähler, nie Quelle der Wahrheit. Valkey ist ein gleichwertiger Ersatz.
+| Tabelle in `kurz` | Inhalt | Lebensdauer | Art |
+|---|---|---|---|
+| `sitzung` | Sitzung (Kunde, Rolle, CSRF-Token) | 30 min Leerlauf, max. 12 h | `UNLOGGED` (geht beim Wechsel auf den Bereitschaftsknoten verloren; Kunden melden sich neu an) |
+| `warenkorb` | Warenkorb, auch vom MCP vorbereitet oder per CSV hochgeladen | 7 Tage, angemeldet 90 Tage | normal (repliziert) |
+| `preis_cache` | berechneter Preis je Artikel und Kondition | bis zur nächsten Preisveröffentlichung | `UNLOGGED` |
+| `altcha` | verbrauchte ALTCHA-Aufgaben (gemeinsam für tannbru und ppc-edge) | bis Ablauf | `UNLOGGED` |
+| `uebergabecode` | Einmal-Code der Signierseite für den Empfänger | 15 Minuten, einmalig | normal |
+| `sperre` | Sperre gegen parallele Läufe (zusätzlich Advisory Locks) | Laufzeit | normal |
 
-| Schlüssel | Inhalt | Lebensdauer |
-|---|---|---|
-| `sess:{id}` | Sitzung (Kunde, Rolle, CSRF-Token) | 30 min Leerlauf, max. 12 h |
-| `cart:{kunde\|sitzung\|token}` | Warenkorb, auch vom MCP vorbereitet | 7 Tage |
-| `price:{artikel}:{kondition}` | berechneter Preis | bis zur nächsten Preisveröffentlichung |
-| `stock:{artikel}` | Lagerstand, Prognose | bis zum nächsten Feed-Lauf |
-| `rl:{dienst}:{ip}` | Rate-Limit-Zähler | Sekunden bis Minuten |
-| `altcha:{nonce}` | verbrauchte ALTCHA-Aufgaben (gemeinsam für tannbru und ppc-edge) | bis Ablauf |
-| `idem:{schlüssel}` | Idempotenz für Bestellungen, Webhooks, MCP | 24 h |
-| `qr:{token}` | Signierseite für den Empfänger | 15 Minuten, einmalig |
-| `lock:{job}` | Sperre gegen parallele Läufe | Laufzeit |
-
-Redis läuft mit ACL-Benutzer je Dienst, TLS 1.3 und gebunden an das interne Netz. Warenkörbe werden mit AOF (`everysec`) gesichert. Fällt Redis aus, melden sich Kunden neu an. Keine Bestellung und kein Journalwert gehen verloren.
+Rate-Limits je IP und je Route macht sedat ([28](28-eingang-sedat-cluster.md)); Rate-Limits je Konto (Anmeldung, Bestellgrenze) zählt ppc-core in PostgreSQL. Ein Aufräumlauf löscht abgelaufene Zeilen jede Minute.
