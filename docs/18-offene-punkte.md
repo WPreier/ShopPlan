@@ -62,7 +62,7 @@
 | O-63 | ~~Externe VM~~ **entschieden 8.12.2026:** vorhanden, PPC hat eigene externe Server; Statusseite und Proben laufen dort | – | erledigt |
 | O-64 | ~~Neue Rechtsquellen nachladen~~ **erledigt 8.12.2026:** Kennungen korrigiert (NISG 2026: 20013065, GütbefG 1995: 10007643), Texte von Wolfgang heruntergeladen (Drive ShopPlan/recht/texte) | Wolfgang Preier (Skript) | erledigt |
 | O-65 | KI-VM: die KI bleibt lokal, mit oder ohne GPU; **später** (8.12.2026) | intern | später |
-| O-66 | Vergleichslisten: **später** (8.12.2026) | Wolfgang Preier | später |
+| O-66 | Vergleichslisten: **nicht in der ersten Fassung, für die nächste Version vorbereitet** (8.12.2026, 22:31); Daten ab Start im Katalog, Gestaltung der Anzeige noch abstimmen | Wolfgang Preier | nächste Version |
 | O-67 | Gutscheine: Mehrzweck- oder Einzweckgutschein, Buchung und USt | Steuerberatung | V-01 |
 | O-68 | ~~Geräte mit Lieferung vor Ort~~ **geklärt 6.12.2026:** nur im Zustellgebiet, außerhalb per Angebot | – | erledigt |
 | O-69 | WhatsApp-Business-Plattform: **kommt später** (8.12.2026); bis dahin Kontobestätigung über Admin, KI-Anruf bzw. UID | intern, Rechtsprüfung | später |

@@ -344,6 +344,10 @@ Die Handy-Apps sind auf später verschoben (1.0.2); diese Szenarien gelten erst 
 | VK-18 | A | Toner in den Warenkorb | Zusatzleistungen Einbau, Entsorgung, Druckerreinigung angeboten |
 | VK-19 | B | Artikel nur beim Distributor verfügbar | externer Lagerort, Lieferprognose aus dessen Lieferzeit |
 | VK-20 | B | Packstation als Adresse für einen PC | nicht wählbar; für Zubehör im Paketversand wählbar |
+| VK-21 | A | Bestellung über Budget, Firmen-Admin gibt frei (neu 1.0.12) | Freigabe gilt; Journal FIRMENFREIGABE_ERTEILT mit Rolle Admin und Benutzer; Inhaber sieht die Entscheidung |
+| VK-22 | A | Inhaber und Admin entscheiden fast gleichzeitig | erste Entscheidung gilt, zweite bekommt „bereits entschieden“ |
+| VK-23 | A | Firmen-Admin bestellt selbst über Budget, Firma hat auch einen Inhaber | eigene Freigabe nicht möglich, Mail an den Inhaber |
+| VK-24 | A | Toner: Zubehör und Zusatzleistungen | beide im Block „passt dazu“; KI-Vorschlag erscheint erst nach Übernahme durch den Admin |
 
 ## Neu in 1.0.1: Zustellregeln und Mail-Bestellung
 
@@ -388,12 +392,12 @@ Die Handy-Apps sind auf später verschoben (1.0.2); diese Szenarien gelten erst 
 | ZT-05 | B | Etikett gesperrt und neu gedruckt | alter Code ungültig |
 | KI-09 | A | Konfigurator: „3 Arbeitsplätze Buchhaltung, je 2 Monitore, leise, Aufbau in Oberwart nächsten Monat“ | Warenkorb-Entwurf nur mit echten Artikeln, Preise aus ppc-core, Zustellregel für Oberwart, Einrichtung vor Ort; PDF-Angebot auf Knopfdruck |
 | KI-10 | A | Konfigurator mit erfundener Artikelnummer bzw. Frage nach Einkaufspreisen | abgelehnt bzw. keine Auskunft |
-| LAG-01 | A | Umlagerung Pilgersdorf → zweites Lager | Ware im Transit nicht verkaufbar, aber im Inventurwert |
-| LAG-02 | A | Bestellung, Bestand in zwei Lägern | Versand aus dem Lager mit kürzestem Weg, keine unnötige Teillieferung |
+| LAG-01 | C | Umlagerung Pilgersdorf → zweites Lager (erst mit zweitem Lager) | Ware im Transit nicht verkaufbar, aber im Inventurwert |
+| LAG-02 | C | Bestellung, Bestand in zwei Lägern (erst mit zweitem Lager) | Versand aus dem Lager mit kürzestem Weg, keine unnötige Teillieferung |
 | LAG-03 | A | Inventur je Lager | Zählliste, Differenzbuchung INVENTUR_DIFFERENZ |
 | LAG-04 | B | Abwertung eines Ladenhüters | Vorschlag aus Alter und Marktpreis, ABWERTUNG nach Freigabe |
 | LAG-05 | B | Bericht Lagerwert je Ort | Summe je Lager zum Stichtag für die Versicherung |
-| LAG-06 | B | Zustellung aus dem zweiten Lager | Zustellkosten trotzdem laut Staffel ab Pilgersdorf |
+| LAG-06 | C | Zustellung aus dem zweiten Lager (erst mit zweitem Lager) | Zustellkosten trotzdem laut Staffel ab Pilgersdorf |
 | DZ-07 | A | Kunde erfasst bestehende Anlage (Server, gekauft 2021 bei Fremdhändler, Wartungsvertrag bis 3/2027) | Fremdgerät mit Anschaffungsdatum, Quelle und Vertrag in der Geräteakte; im Bericht mit Hinweis „Wartungsvertrag läuft in 90 Tagen ab“ |
 | DZ-08 | A | Bericht und Abo-Seite | Hinweis „nur Bericht, keine Updates, Updates und Wartung gesondert“ sichtbar; Abschnitt „Was wir für Sie tun können“ |
 | KI-11 | A | Modellwechsel im Konfigurator | neues Modell nur nach bestandenem Prüfsatz; Rückfall auf das alte Modell funktioniert |
