@@ -1,0 +1,14 @@
+digraph G {
+  graph [rankdir=TB, fontname="DejaVu Sans", fontsize=20, labelloc=t, label="PPCShop 1.0.14: Schreibstopp und Wechsel des Schreibknotens (A-29)\n ", nodesep=0.3, ranksep=0.45, pad=0.3];
+  node  [fontname="DejaVu Sans", fontsize=11, shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#A1A1AA", penwidth=1.2, margin="0.14,0.07"];
+  edge  [fontname="DejaVu Sans", fontsize=9.5, color="#52525B", arrowsize=0.7];
+  n [label="Normalbetrieb\nD1 schreibt · D2 synchron · D3 WAL-Archiv", color="#0F766E", penwidth=2];
+  s [label="D2 > 60 s nicht synchron\n→ SCHREIBSTOPP", color="#DC2626", penwidth=2];
+  k [label="Kunden: Lesen geht, Schreiben freundlich abgelehnt\nWarenkorb bleibt · nichts belastet (G-07)", shape=note, fillcolor="#FFFBEB", color="#D97706"];
+  a [label="Alarm sofort · Statusseite nach 2 min"];
+  q [label="D2 wieder synchron?", shape=diamond, fillcolor="#FFFBEB", color="#D97706"];
+  w [label="manueller Wechsel auf D2\nFencing D1 · neue Generationsnummer"];
+  r [label="beide weg: Neuaufbau aus D3\nAbgleich Stripe · Bank · Paketdienst · Mail", fillcolor="#FEF2F2", color="#DC2626"];
+  e [label="Schreiben wieder möglich\nFristen um Dauer des Stopps verlängert\nBericht im Betriebsbuch", color="#0F766E", penwidth=2];
+  n -> s -> a -> q; s -> k [style=dotted, arrowhead=none]; q -> e [label="ja"]; q -> w [label="nein, D1 defekt"]; w -> e; q -> r [style=dashed, label="beide defekt"]; r -> e;
+}

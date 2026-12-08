@@ -1,5 +1,7 @@
 # 20 Kundenkonto, Firmen und Kundenakte
 
+> **Abläufe mit Rückfällen (1.0.14):** Abbruch, Zeitüberschreitung, Fehler und ordnungsgemäßer Abschluss stehen in [47](47-ablaeufe-rueckfaelle.md) (A-01 bis A-03).
+
 ## Kontoarten
 
 | Art | Merkmal | Regeln |

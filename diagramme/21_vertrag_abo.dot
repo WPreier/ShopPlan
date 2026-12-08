@@ -1,0 +1,14 @@
+digraph G {
+  graph [rankdir=LR, fontname="DejaVu Sans", fontsize=20, labelloc=t, label="PPCShop 1.0.14: Abo und Hosting (A-22)\n ", nodesep=0.3, ranksep=0.45, pad=0.3];
+  node  [fontname="DejaVu Sans", fontsize=11, shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#A1A1AA", penwidth=1.2, margin="0.14,0.07"];
+  edge  [fontname="DejaVu Sans", fontsize=9.5, color="#52525B", arrowsize=0.7];
+  a [label="Abschluss\nShop oder Angebot\nPrivat: vorzeitiger Beginn?", color="#DC2626", penwidth=2];
+  l [label="laufend\ntägliche Abrechnung\nLastschrift Standard"];
+  u [label="Änderung\nUpgrade sofort anteilig\nDowngrade zum Periodenende"];
+  v [label="Verlängerung\nErinnerung vor Kündigungsfrist"];
+  k [label="Kündigung mit einem Klick\nBestätigung mit Enddatum\n(zurücknehmbar bis Ende)"];
+  s [label="Leistungssperre\nnach 2. Mahnung + Frist\nDaten bleiben", fillcolor="#FEF2F2", color="#DC2626"];
+  e [label="Ende\nDatenrückgabe · Löschung (A-32)\nHardware-Rückgabe", color="#0F766E", penwidth=2];
+  r [label="Rücktritt Privat\nanteilig (§ 16 FAGG)", fillcolor="#F4F4F5"];
+  a -> l; l -> u -> l; l -> v -> l; l -> k -> e; l -> s [style=dashed]; s -> l [label="Zahlung"]; s -> e [style=dashed, label="Kündigung PPC"]; a -> r [style=dashed]; r -> e;
+}

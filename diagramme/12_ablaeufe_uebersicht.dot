@@ -1,0 +1,25 @@
+digraph G {
+  graph [rankdir=LR, fontname="DejaVu Sans", fontsize=20, labelloc=t, label="PPCShop 1.0.14: Übersicht der Abläufe A-01 bis A-36 (Kap. 47)\n ", nodesep=0.3, ranksep=0.45, pad=0.3];
+  node  [fontname="DejaVu Sans", fontsize=11, shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#A1A1AA", penwidth=1.2, margin="0.14,0.07"];
+  edge  [fontname="DejaVu Sans", fontsize=9.5, color="#52525B", arrowsize=0.7];
+  subgraph cluster_k { label="Konto"; fontname="DejaVu Sans"; color="#A1A1AA"; style=rounded;
+    a01 [label="A-01 Registrierung"]; a02 [label="A-02 Kontobestätigung"]; a03 [label="A-03 Anmeldung"]; }
+  subgraph cluster_v { label="Verkauf"; fontname="DejaVu Sans"; color="#DC2626"; style=rounded;
+    a04 [label="A-04 Warenkorb"]; a23 [label="A-23 Angebot"]; a24 [label="A-24 Schnellbestellung\nMail · CSV · API"];
+    a05 [label="A-05 Kasse\nPrüfkette K-01…K-20", color="#DC2626", penwidth=2]; a06 [label="A-06 Bestellung annehmen"];
+    a07 [label="A-07 Firmenfreigabe"]; a08 [label="A-08 PPC-Bestellfreigabe"]; }
+  subgraph cluster_z { label="Geld"; fontname="DejaVu Sans"; color="#0F766E"; style=rounded;
+    a09 [label="A-09 Stripe"]; a10 [label="A-10 Überweisung"]; a11 [label="A-11 Lastschrift"]; a12 [label="A-12 Guthaben"];
+    a17 [label="A-17 Rechnung"]; a21 [label="A-21 Mahnung · Sperre"]; a20 [label="A-20 Erstattung"]; }
+  subgraph cluster_w { label="Ware"; fontname="DejaVu Sans"; color="#D97706"; style=rounded;
+    a13 [label="A-13 Beschaffung"]; a14 [label="A-14 Wareneingang"]; a15 [label="A-15 Zustellung"]; a16 [label="A-16 Paket"];
+    a18 [label="A-18 Widerruf"]; a19 [label="A-19 Rückgabe"]; a31 [label="A-31 RMA"]; }
+  subgraph cluster_b { label="Betrieb"; fontname="DejaVu Sans"; color="#4F46E5"; style=rounded;
+    a22 [label="A-22 Abo · Hosting"]; a25 [label="A-25 Import · Preis"]; a26 [label="A-26 Preisfreigabe"]; a27 [label="A-27 Monatsabschluss"];
+    a28 [label="A-28 Mitteilungen"]; a29 [label="A-29 Schreibstopp"]; a30 [label="A-30 Release"]; a32 [label="A-32 Löschung"];
+    a33 [label="A-33 Support"]; a34 [label="A-34 Schwachstelle · Vorfall"]; a35 [label="A-35 Herstellerpflichten"]; a36 [label="A-36 Inventur"]; }
+  a01 -> a02 -> a03 -> a04; a23 -> a04; a24 -> a04; a04 -> a05 -> a06; a05 -> a07 [style=dashed]; a05 -> a08 [style=dashed];
+  a07 -> a06; a08 -> a06; a06 -> a09; a06 -> a10; a06 -> a11; a06 -> a13; a13 -> a14 -> a15; a14 -> a16;
+  a15 -> a17; a16 -> a17; a17 -> a21; a15 -> a18 [style=dashed]; a16 -> a18 [style=dashed]; a18 -> a19 -> a20 -> a12; a19 -> a31;
+  a22 -> a27 -> a28 -> a29 [style=invis]; a30 -> a32 -> a33 -> a36 [style=invis]; a34 -> a35 [style=invis]; a25 -> a26; a25 -> a05 [style=dotted, label="Preis ändert sich"]; a35 -> a05 [style=dotted, label="Sperre"]; a21 -> a05 [style=dotted, label="Sperre"];
+}

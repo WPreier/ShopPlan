@@ -1,0 +1,19 @@
+digraph G {
+  graph [rankdir=TB, fontname="DejaVu Sans", fontsize=20, labelloc=t, label="PPCShop 1.0.14: Kasse (A-05) mit Kassenstand und Prüfkette\n ", nodesep=0.3, ranksep=0.45, pad=0.3];
+  node  [fontname="DejaVu Sans", fontsize=11, shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#A1A1AA", penwidth=1.2, margin="0.14,0.07"];
+  edge  [fontname="DejaVu Sans", fontsize=9.5, color="#52525B", arrowsize=0.7];
+  w [label="Warenkorb (A-04)\nPreis beim Hinzufügen gemerkt"];
+  p [label="Prüfkette K-01 … K-20\nKonto · Artikel · Preis · Angebot · Menge · Staffel ·\nVerfügbarkeit · Pflichtleistung · Aktionscode · Gutschein ·\nMindest-DB · Zustellstaffel · Gebiet · Lieferkosten · Termin ·\nSteuer · Zahlart · Budget · Bestellgrenze · Pflichtinfos", color="#0F766E", penwidth=2];
+  s [label="Kassenstand vN\nVersion + Prüfsumme · gilt 30 min"];
+  q [label="Bestätigung nötig\noder Hindernis?", shape=diamond, fillcolor="#FFFBEB", color="#D97706"];
+  k [label="Änderungskasten (6.3)\nannehmen · Position löschen · Menge ändern ·\nin Bestellliste verschieben · alles löschen · Angebot", shape=note, fillcolor="#FFFBEB", color="#D97706"];
+  b [label="„Zahlungspflichtig bestellen“", color="#DC2626", penwidth=2];
+  t [label="EINE Transaktion:\nPrüfkette neu mit Zeilensperren\n(Budget · Grenze · Gutschein · Bestand)"];
+  c [label="Prüfsumme gleich?", shape=diamond, fillcolor="#FFFBEB", color="#D97706"];
+  o [label="Bestellung + Reservierungen (mit Ablaufzeit)\nBESTELLUNG_EINGEGANGEN · journal.buchen()\n→ A-06 · erst danach Zahlungsseite", color="#0F766E", penwidth=2];
+  ab [label="Abbruch: Kasse verlassen\nWarenkorb bleibt, nichts im Journal", fillcolor="#F4F4F5"];
+  fe [label="Fehler technisch / Schreibstopp:\n„Kasse gerade nicht verfügbar“\nnichts belastet", fillcolor="#FEF2F2", color="#DC2626"];
+  w -> p -> s -> q; q -> k [label="ja"]; k -> p [label="ganze Kette neu"]; q -> b [label="nein"];
+  b -> t -> c; c -> o [label="ja"]; c -> k [label="nein: Unterschiede markiert"];
+  s -> ab [style=dashed]; t -> fe [style=dashed];
+}

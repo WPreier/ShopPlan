@@ -1,5 +1,7 @@
 # 19 Abos und Hosting
 
+> **Abläufe mit Rückfällen (1.0.14):** Abbruch, Zeitüberschreitung, Fehler und ordnungsgemäßer Abschluss stehen in [47](47-ablaeufe-rueckfaelle.md) (A-22).
+
 > **Korrektur 1.0.5:** Miete und Leasing sind nicht im Angebot (O-38); wo ältere Texte sie nennen, ist das Geschichte. Für Hosting sind Data Act und DSA getrennt zu prüfen (V-31).
 
 **Vorgabe (6.12.2026, O-38, O-62):** Miete und Leasing von Geräten werden **nicht** angeboten. Es gibt Software-Abos, Hosting als Dienstleistung (bleibt im Shop), Colocation und Managed Service. Die Preise für Hosting werden später auf Basis der Kosten des Rechenzentrums in Wolkersdorf kalkuliert.

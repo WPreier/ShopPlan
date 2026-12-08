@@ -1,5 +1,7 @@
 # 40 Ausfallmodell, Idempotenz und Journal-Vertrag
 
+> **Abläufe mit Rückfällen (1.0.14):** Abbruch, Zeitüberschreitung, Fehler und ordnungsgemäßer Abschluss stehen in [47](47-ablaeufe-rueckfaelle.md) (A-29 und Grundregeln G-01 bis G-10).
+
 Neu in 1.0.5 (Prüfung RV-002, RV-003, RV-004, RV-013 bis RV-017). Dieses Kapitel ersetzt die Aussagen „PostgreSQL fällt nicht aus“ (O-58, Kap. 27) und „kein Datenverlust“ (Kap. 00, 32) durch ein **geprüftes Ausfallmodell**. Wo andere Kapitel etwas anderes sagen, gilt dieses Kapitel.
 
 ## Was welche Maßnahme wirklich leistet

@@ -1,5 +1,7 @@
 # 10 Rückgaben, Gutschriften, Guthaben und Entsorgung
 
+> **Abläufe mit Rückfällen (1.0.14):** Abbruch, Zeitüberschreitung, Fehler und ordnungsgemäßer Abschluss stehen in [47](47-ablaeufe-rueckfaelle.md) (A-18 bis A-20, A-31).
+
 > **Korrektur 1.0.5:** Erstattung bevorzugt per Überweisung, wenn vereinbart; sonst über den ursprünglichen Zahlungsanbieter. Guthaben nie Voraussetzung. Teilrückgaben rechnen Rabatte anteilig zurück ([42](42-geschaeftsregeln-ablaeufe.md), Abschnitt 1 und 3).
 
 ## Regeln
