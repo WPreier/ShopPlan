@@ -1,6 +1,6 @@
 # 04 Dienste, APIs und MCP
 
-> **Korrektur 1.0.5:** Sitzungen liegen in PostgreSQL statt Redis (entschieden O-80). Zustandsändernde Aufrufe nur per POST; Links aus Mails öffnen eine Bestätigungsseite. Der Rücksprung von Zahlungsseiten funktioniert ohne Sitzungscookie über ein signiertes Rücksprung-Token ([42](42-geschaeftsregeln-ablaeufe.md), Abschnitt 9). Idempotenz dauerhaft in PostgreSQL ([40](40-ausfallmodell-integritaet.md)).
+> **Verbindlich (seit 1.0.5):** Sitzungen liegen in PostgreSQL statt Redis (entschieden O-80). Zustandsändernde Aufrufe nur per POST; Links aus Mails öffnen eine Bestätigungsseite. Der Rücksprung von Zahlungsseiten funktioniert ohne Sitzungscookie über ein signiertes Rücksprung-Token ([42](42-geschaeftsregeln-ablaeufe.md), Abschnitt 9). Idempotenz dauerhaft in PostgreSQL ([40](40-ausfallmodell-integritaet.md)).
 
 ## Eingang über sedat, Bausteine aus `sedat-kern`
 

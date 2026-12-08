@@ -1,6 +1,6 @@
 # 38 Mehrere Läger an verschiedenen Orten: Aufwand
 
-> **Korrektur 1.0.5:** Ein Distributor ist **kein Lager**: seine Verfügbarkeit heißt `lieferbar_extern`, zählt nicht als eigener Bestand und wird nicht inventiert ([42](42-geschaeftsregeln-ablaeufe.md), Abschnitt 4).
+> **Verbindlich (seit 1.0.5):** Ein Distributor ist **kein Lager**: seine Verfügbarkeit heißt `lieferbar_extern`, zählt nicht als eigener Bestand und wird nicht inventiert ([42](42-geschaeftsregeln-ablaeufe.md), Abschnitt 4).
 
 **Frage (7.12.2026):** Wie viel Aufwand ist es, mehrere Läger an unterschiedlichen Orten für Teile zu führen und zu verwalten: Eingang, Ausgang, Inventur, Bewertung, Abwertung, Kosten, Versicherung, Transportwege zum Kunden, Qualitätskontrolle?
 

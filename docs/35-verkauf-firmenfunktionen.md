@@ -2,7 +2,7 @@
 
 > **Abläufe mit Rückfällen (1.0.14):** Abbruch, Zeitüberschreitung, Fehler und ordnungsgemäßer Abschluss stehen in [47](47-ablaeufe-rueckfaelle.md) (A-04 bis A-08, A-23, A-24).
 
-> **Korrektur 1.0.5:** CSV: der angemeldete Kunde lädt sie selbst in seinen Warenkorb (O-84 entschieden). Jeder Auftrag hat eine Auftragsakte mit parallelen Teilzuständen; Startseite der Admin-App ist die zentrale Aufgabenliste ([42](42-geschaeftsregeln-ablaeufe.md), Abschnitt 6, 7, 9).
+> **Verbindlich (seit 1.0.5):** CSV: der angemeldete Kunde lädt sie selbst in seinen Warenkorb (O-84 entschieden). Jeder Auftrag hat eine Auftragsakte mit parallelen Teilzuständen; Startseite der Admin-App ist die zentrale Aufgabenliste ([42](42-geschaeftsregeln-ablaeufe.md), Abschnitt 6, 7, 9).
 
 Grundlage ist der Vergleich mit den europäischen Shopsystemen im Review 0.0.4, Abschnitt 11. Wolfgang Preier hat am 6.12.2026 (23:33 Uhr) zu jedem Punkt entschieden und am **8.12.2026 (22:31 Uhr) alle Punkte noch einmal bestätigt** (Fassung 1.0.12). Dabei kamen vier Präzisierungen: SV-07 wird **später** umgesetzt, SV-11 **nicht in der ersten Fassung, aber vorbereitet**, SV-16 **derzeit ein Lager plus Distributoren**, SV-17 **folgt demselben Ablauf wie SV-10**; dazu: **Freigaben im Firmenkonto darf auch der Firmen-Admin erteilen**, nicht nur der Chef. Präzisiert am 8.12.2026, 22:48 (Fassung 1.0.13): **Kunden-Admin und PPC-Admin sind bei Freigaben dem Entscheider des Kunden gleichgestellt**; welche Accounts entscheiden, wird beim Kunden hinterlegt und im Kundenkonto angezeigt. Dieses Kapitel beschreibt die Umsetzung.
 

@@ -1,6 +1,6 @@
 # 27 Skalierung: 1 bis m Eingänge mit 1 bis n Datenspeichern und Diensten
 
-> **Stand 1.0.9:** ohne Redis (O-80), Idempotenz dauerhaft in PostgreSQL, Ausfallmodell in [40](40-ausfallmodell-integritaet.md).
+> **Verbindlich (seit 1.0.9):** ohne Redis (O-80), Idempotenz dauerhaft in PostgreSQL, Ausfallmodell in [40](40-ausfallmodell-integritaet.md).
 
 **Vorgabe (6.12.2026):** Der Shop muss möglichst mehrprozessor- und mehrrechnerfähig sein: **1 bis m Frontends** arbeiten mit **1 bis n Datenspeichern und sonstigen Diensten** zusammen. Dieses Kapitel beschreibt die Architektur für diese n:m-Beziehungen und wie die Teile miteinander sprechen.
 

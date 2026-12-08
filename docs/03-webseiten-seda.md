@@ -1,6 +1,6 @@
 # 03 Webseiten und seda
 
-> **Korrektur 1.0.5:** Verbindlich ist der Preis, den ppc-core in Warenkorb und Kasse berechnet; jede Seite trägt Preisversion und Zeitpunkt. „Ohne JavaScript“ gilt für Katalog, Suche, Warenkorb, Widerruf und Konto-Lesen (Progressive Enhancement); Passkeys, Zahlungsseiten und Zustellseite brauchen JavaScript ([42](42-geschaeftsregeln-ablaeufe.md), Abschnitt 3 und 9).
+> **Verbindlich (seit 1.0.5):** Verbindlich ist der Preis, den ppc-core in Warenkorb und Kasse berechnet; jede Seite trägt Preisversion und Zeitpunkt. „Ohne JavaScript“ gilt für Katalog, Suche, Warenkorb, Widerruf und Konto-Lesen (Progressive Enhancement); Passkeys, Zahlungsseiten und Zustellseite brauchen JavaScript ([42](42-geschaeftsregeln-ablaeufe.md), Abschnitt 3 und 9).
 
 ## Erzeugung der Seiten
 
