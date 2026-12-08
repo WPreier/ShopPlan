@@ -1,4 +1,4 @@
-# ShopPlan 1.0.10 – Gesamtdokument
+# ShopPlan 1.0.11 – Gesamtdokument
 
 Automatisch erzeugt mit `gesamt/erzeugen.sh` aus den Einzeldateien dieses Repositorys. Maßgeblich sind die Einzeldateien; bei Abweichung gilt die Einzeldatei. Links zeigen auf die Einzeldateien im Repository.
 
@@ -6,7 +6,7 @@ Automatisch erzeugt mit `gesamt/erzeugen.sh` aus den Einzeldateien dieses Reposi
 
 Planung, Spezifikation und Dokumentation von **PPCShop**, dem selbst gebauten Webshop von PPC (Pilgersdorf) für IT-Komplettsysteme, Peripherie, Hosting und eigene Software-Abos.
 
-**Aktuelle Fassung: 1.0.10 vom 8. Dezember 2026** (in Prüfung; jede Änderung bekommt eine neue Versionsnummer und einen Eintrag im [CHANGELOG](../CHANGELOG.md))
+**Aktuelle Fassung: 1.0.11 vom 8. Dezember 2026** (in Prüfung; jede Änderung bekommt eine neue Versionsnummer und einen Eintrag im [CHANGELOG](../CHANGELOG.md))
 
 ### Kurz gesagt
 
@@ -23,7 +23,7 @@ Planung, Spezifikation und Dokumentation von **PPCShop**, dem selbst gebauten We
 - **Gesamttest:** vollautomatisch mit virtuellem Kunden, Admin, Produkt, Paket und Zahlung ([26](../docs/26-gesamttest.md)); Pflicht beim Monats-Release und bei Umbauten, bei Fehlerbehebungen nur bei Hinweis auf andere Teile.
 - **Release-Zyklus:** Betriebsfehler sofort, Kleinigkeiten und Erweiterungen höchstens monatlich, Wünsche nach Bedarf; jedes Update mit Rückfall auf die Vorversion ([36](../docs/36-release-zyklus-rueckfall.md)).
 - **Servicedienste:** Anlagenverzeichnis (bisher „Digitaler Zwilling“), Zero-Touch-Nachbestellung per QR, KI-Angebots-Konfigurator ([37](../docs/37-servicedienste-ideen.md)); Aufwand mehrerer Läger ([38](../docs/38-mehrere-laeger-aufwand.md)); weitere Ideen im [Erweiterungskatalog](../docs/43-erweiterungskatalog.md).
-- **PPC als Hersteller (seit 1.0.10):** alle EU-Regelungen mit Abläufen ([44](../docs/44-herstellerpflichten-konformitaet.md)), Verpackungsverordnung vollständig ([45](../docs/45-ppwr-verpackung.md)), Lieferkette und Sicherheitsnachweise mit SBOM, VEX, SLSA, reproduzierbaren Builds, Schwachstellen- und Vorfallablauf ([46](../docs/46-lieferkette-sicherheitsnachweise.md)).
+- **PPC als Hersteller (seit 1.0.10):** alle EU-Regelungen mit Abläufen ([44](../docs/44-herstellerpflichten-konformitaet.md)), seit 1.0.11 mit vollständiger KI-Verordnung, Verpackungsverordnung vollständig ([45](../docs/45-ppwr-verpackung.md)), Lieferkette und Sicherheitsnachweise mit SBOM, VEX, SLSA, reproduzierbaren Builds, Schwachstellen- und Vorfallablauf ([46](../docs/46-lieferkette-sicherheitsnachweise.md)).
 - **Zustellung:** für Laufkundschaft Staffel nach Fahrzeit ab Kunden-PLZ (ab 100 € bis 30 min, ab 200 € bis 60 min, ab 500 € bis 2,5 h frei, sonst 50 €/h), Kunden mit Abnahmevertrag ohne Zustellkosten; Regel im Kundenkonto sichtbar ([09](../docs/09-lieferung.md)).
 - **Skalierung:** 1 bis m Eingänge mit 1 bis n Datenspeichern, zustandslose Dienste, Leiterwahl über PostgreSQL ([27](../docs/27-skalierung-nm.md)).
 - **Offen:** der ganze Shop samt Doku wird Open Source; verkauft wird die Dienstleistung. Öffentliche **Transparenz- und CRA-Seite** ohne Anmeldung ([29](../docs/29-transparenz-cra.md)), öffentliche **Statusseite** Grün/Orange/Rot/Grau/Blau ([33](../docs/33-ueberwachung-statusseite.md)).
@@ -82,7 +82,9 @@ Die rechtlichen Abschnitte ordnen Pflichten der technischen Umsetzung zu und ers
 
 ## 00 Übersicht
 
-Fassung 1.0.10 · Stand 8. Dezember 2026 · in Prüfung durch Wolfgang Preier und weitere Prüfer · ersetzt 1.0.9
+Fassung 1.0.11 · Stand 8. Dezember 2026 · in Prüfung durch Wolfgang Preier und weitere Prüfer · ersetzt 1.0.10
+
+> **Fassung 1.0.11 (8.12.2026), KI-Verordnung vollständig:** O-89 geklärt (gemeint war der AI Act). PPC ist **Anbieter und Betreiber** der eigenen KI; Rollen, Verbote, feste Einsatzregeln (keine KI bei Bonität, Personal, Biometrie, Sicherheitsfunktionen), maschinenlesbare Kennzeichnung, KI-Akte und Abläufe H-11 bis H-14 in [44](../docs/44-herstellerpflichten-konformitaet.md), Abschnitt 8. O-88 entschieden: Simulatoren im Repository ShopTest ([31](../docs/31-schnittstellentests-risiko.md), Umsetzungsstand und Rückgabecodes angeglichen).
 
 > **Fassung 1.0.10 (8.12.2026), PPC als Hersteller:** Entschieden O-85 (PPC ist Hersteller mit allen Pflichten), O-86 (ein aktiver sedat-Knoten plus Failover, S-07 derzeit nicht), O-87 (Stub, virtuelle Bank und virtueller Paketdienst). Neue Kapitel [44 Herstellerpflichten und Produktkonformität](../docs/44-herstellerpflichten-konformitaet.md) (alle EU-Regelungen mit Abläufen), [45 Verpackungsverordnung vollständig](../docs/45-ppwr-verpackung.md) und [46 Lieferkette, Sicherheitsnachweise und Meldewege](../docs/46-lieferkette-sicherheitsnachweise.md) (SBOM, VEX, reproduzierbare Builds, SLSA, signierte Releases, Schwachstellen, Vorfälle, Update-Nachweise). Simulatoren in [31](../docs/31-schnittstellentests-risiko.md). Zwei neue Modulwochen H1, H2 vor Stufe 1.
 >
@@ -213,7 +215,7 @@ Grundlage sind das [Review 0.0.1](../review/shopplan-review.md) und die Entschei
 | [41 Architektur, Sicherheit, Prüfung](../docs/41-architektur-sicherheit-pruefung.md) | modularer Monolith, sedat-Eingang, kein Redis, QR-Referenzen, PQC je Schnittstelle, Admin-Stufen, Restrisiken, Release-Prüfung, Teststufen, Statusfarben, KI, Rechtsprüfungen (neu 1.0.5) |
 | [42 Geschäftsregeln und Abläufe](../docs/42-geschaeftsregeln-ablaeufe.md) | Erstattung, Wirtschaftlichkeit, Preise und Rabatte, Beschaffung, Auftragsakte, Aufgabenliste, Mail-Status, Korrekturliste (neu 1.0.5) |
 | [43 Erweiterungskatalog](../docs/43-erweiterungskatalog.md) | Ideen nach dem Start: Produktausweis, Rückruf, Investitionsplanung, Zustelltage, Kundenlager, Konfigurationspass, Geschäftssimulator (neu 1.0.5) |
-| [44 Herstellerpflichten und Produktkonformität](../docs/44-herstellerpflichten-konformitaet.md) | Rollen je Produktgruppe, Register aller EU-Regelungen mit Umsetzung, Konformitätsweg Eigenbau, Herstellerakte, Abläufe H-01 bis H-10 (neu 1.0.10) |
+| [44 Herstellerpflichten und Produktkonformität](../docs/44-herstellerpflichten-konformitaet.md) | Rollen je Produktgruppe, Register aller EU-Regelungen mit Umsetzung, Konformitätsweg Eigenbau, Herstellerakte, Abläufe H-01 bis H-10 (neu 1.0.10); KI-Verordnung vollständig mit KI-Akte, H-11 bis H-14 (1.0.11) |
 | [45 Verpackungsverordnung (PPWR) vollständig](../docs/45-ppwr-verpackung.md) | Rollen, Zeitplan bis 2040, Stammdaten, Leerraum, Mehrweg, Registrierung, Mengenmeldung, Abläufe P-01 bis P-10 (neu 1.0.10) |
 | [46 Lieferkette, Sicherheitsnachweise, Meldewege](../docs/46-lieferkette-sicherheitsnachweise.md) | eingebettete SBOM, CycloneDX, OpenVEX, Feeds, `ppc-vuln`, reproduzierbare Builds, SLSA, signierte Releases, Sicherheitsakte, Update-Nachweise, Schwachstellen- und Vorfallablauf, Pflichtenkalender (neu 1.0.10) |
 | [Recht](../recht/README.md) | Rechtsregister |
@@ -2196,6 +2198,7 @@ Die alten Startnummern 0 bis 5 entsprechen diesen Stufen. Die Wochenangaben „n
 | V-45 | Produkthaftpflicht- und Rückrufkostenversicherung als Hersteller (Geräte und Software) | Stufe 1 |
 | V-46 | EUDR: betroffene Artikel (Papier, Holz) bestimmen, Angaben der Lieferanten einholen | 30.6.2027 |
 | V-47 | Data Act: Informationen der Hersteller vernetzter Produkte (Drucker, IoT) für die Produktseite | Stufe 2 |
+| V-48 | KI-VO: Wortlaut nach KI-Omnibus VO 2026/1744 abgleichen (Art 4, 50, Fristen), Verhaltenskodex der Kommission zur Kennzeichnung KI-erzeugter Inhalte einarbeiten, KI-Akte für `ppc-ki` anlegen (H-11), erste Schulung (H-14) ([44](../docs/44-herstellerpflichten-konformitaet.md) Abschnitt 8) | vor dem ersten KI-Einsatz, spätestens Stufe 1 |
 
 **Hinweis (8.12.2026):** EBICS bei der Sparkasse (O-14) und Paketdienst (O-15) organisiert Wolfgang Preier 2027. SEPA-Lastschrift und Paketversand kommen deshalb frühestens 2027; bis dahin Überweisung, Stripe und eigene Zustellung.
 
@@ -2223,7 +2226,7 @@ Die alten Startnummern 0 bis 5 entsprechen diesen Stufen. Die Wochenangaben „n
 | H2 | Verpackung (PPWR) (neu 1.0.10, **vor Woche 10**) | Schema `verpackung`, Packplatz mit Kartonvorschlag und Leerraum, Mehrwegkisten mit QR, Rücknahme, Registrierungen, Mengenmeldung, Jahresbericht ([45](../docs/45-ppwr-verpackung.md)) | PPW-01 bis PPW-12 |
 | 16 | Paket, MCP, Gesamtprüfung | erster vollständiger Angriffstag je Angreifer und Wiederanlauf-Übung mit Stoppuhr ([32](../docs/32-selbstangriff-sicherheit.md)); Lasttest mit je zwei Edge- und App-Knoten (SKA-01 bis SKA-06), Paketdienst, ppc-mcp (anonym, Warenkorb vorbereiten, Ticket-Stub), OSS-Meldedaten, Inventur, Lasttest, KI-Gesamtprüfung, eigene Sicherheitsprüfung | LIE-06, MCP-01 bis MCP-03, OSS-01 bis OSS-03, alle A-Szenarien grün |
 | 17 | Zustellung im Browser | Zusteller-ID mit Passkey, Standort alle 5 Minuten bei geöffneter Seite (Wake Lock), Live-Verfolgung mit Alarmen, Routendienst Valhalla mit OSM-Daten Mitteleuropa (Routing-VM), Passwortsafe mit Passkey-PRF, Zeiterfassung mit GPS und Übernahme in Rechnungen | LIE-11 bis LIE-18 → **Start 3: Zustellung und Live-Verfolgung** |
-| 18 | Lokale KI | KI-VM (mit oder ohne GPU), ollama, Modellauswahl mit Prüfsatz, `ppc-ki`, pgvector, tägliche RAG, **KI-Suche** neben der klassischen Suche, Mailvorlagen per KI (SV-13, SV-20) | KI-01 bis KI-05 |
+| 18 | Lokale KI | KI-VM (mit oder ohne GPU), ollama, Modellauswahl mit Prüfsatz, `ppc-ki`, pgvector, tägliche RAG, **KI-Suche** neben der klassischen Suche, Mailvorlagen per KI (SV-13, SV-20); **KI-VO (1.0.11): KI-Akte und Einstufung H-11, Hinweis und maschinenlesbare Kennzeichnung (Mail-Kopfzeile, XMP), Stichprobe H-12, Abschalten bei Fehler H-13** | KI-01 bis KI-05, HER-13 bis HER-18 |
 | 19 | Firmen und Angebote | **Angebotsanfrage aus dem Warenkorb ohne Anmeldung** mit PDF und KI-Mail, **KI-Angebots-Konfigurator** ([37](../docs/37-servicedienste-ideen.md)), **Merk- und Bestelllisten** mit Nummer, **Budgets und Freigaben** mit Mail an den Chef, **Mail-Bestellung** per KI als Warenkorb-Entwurf, Vergleichslisten nach Abstimmung O-66 (SV-02 bis SV-05, SV-11) | VK-01 bis VK-10, KI-06 bis KI-10 |
 | 20 | Verkaufshilfen | **Gutscheine und Aktionscodes**, **Bewertungen mit 1 bis 5 Pinguinen**, **Zubehör und „passt dazu“** (Admin und KI), **Mehrlager**: Umlagerung mit Transit, Lagerwahl beim Versand, Inventur und Kostenstelle je Lager ([38](../docs/38-mehrere-laeger-aufwand.md)) (SV-08, SV-10, SV-12, SV-16) | VK-11 bis VK-20, LAG-01 bis LAG-06 → **Start 4: Verkaufs- und Firmenfunktionen** |
 | 21 | Servicedienste | **Anlagenverzeichnis** (Geräte-Erfassung durch den Kunden, Unterstützungsende mit Quelle, Quartalsbericht PDF/A mit Siegel und Prüfseite, Angebotsentwürfe), **Zero-Touch-Nachbestellung** (Codes, mobile Bestellseite, Etikett) ([37](../docs/37-servicedienste-ideen.md)) | DZ-01 bis DZ-06, ZT-01 bis ZT-05 → **Start 5: Servicedienste** |
@@ -2333,8 +2336,8 @@ Verzögern sich Vorlaufpunkte, verschieben sich nur die Starttermine.
 | O-85 | ~~Eigenbau oder fertige Geräte~~ **entschieden 8.12.2026:** PPC ist **Hersteller mit allen Pflichten und Rechten**; alle bekannten und künftigen EU-Regelungen werden eingebaut, auch wo Ausnahmen für kleine Unternehmen gelten (CRA, GPSR, PHG, CE, RED, EAG, Batterien, Ökodesign, REACH, EUDR, DSA, DMA, Data Act u. a.): [44](../docs/44-herstellerpflichten-konformitaet.md); PPWR vollständig mit allen Abläufen: [45](../docs/45-ppwr-verpackung.md); Lieferkette und Sicherheitsnachweise: [46](../docs/46-lieferkette-sicherheitsnachweise.md) | – | erledigt |
 | O-86 | ~~sedat mit mehreren aktiven Knoten~~ **entschieden 8.12.2026:** ein aktiver sedat-Knoten plus Failover (Bereitschaft im anderen Raum, VRRP); bei Bedarf später mehr. **S-07 wird derzeit nicht umgesetzt**, weil es einen globalen Load-Balancer voraussetzen würde. Rate-Limits je Konto zählt ppc-core in PostgreSQL | – | erledigt |
 | O-87 | ~~Übergang bis EBICS und Paketschnittstelle~~ **entschieden 8.12.2026:** für EBICS und Paketdienst je ein **Stub**, eine **virtuelle Bank** (EBICS-Empfänger) und ein **virtueller Paketdienst**, die wie echte reagieren; getestet wird gegen diese ([31](../docs/31-schnittstellentests-risiko.md)). Der Dateiweg über George und das Paketportal bleibt als Übergang bis 2027 vorgesehen (Vorschlag aus 1.0.9) | – | erledigt |
-| O-88 | **Neu 1.0.10: Ablage der Simulatoren.** Vorschlag: eigenes Repository `PPCSim` (Rust), nutzbar von PPCShop und ShopTest; Alternativen ShopTest oder `PPCShop/sim` | Wolfgang Preier | vor Woche 6 |
-| O-89 | **Neu 1.0.10: „DCA“.** Ein EU-Rechtsakt mit dieser Abkürzung ist nicht bekannt; eingebaut sind Data Act, Richtlinie digitale Inhalte und der geplante Digital Fairness Act ([44](../docs/44-herstellerpflichten-konformitaet.md)). Falls etwas anderes gemeint war: nennen | Wolfgang Preier | Stufe 1 |
+| O-88 | ~~Ablage der Simulatoren~~ **entschieden 8.12.2026: Repository ShopTest** (Rust-Workspace `sim/`, [31](../docs/31-schnittstellentests-risiko.md)) | – | erledigt |
+| O-89 | ~~„DCA“~~ **geklärt 8.12.2026, 19:43: gemeint war der AI Act.** KI-Verordnung vollständig in [44](../docs/44-herstellerpflichten-konformitaet.md), Abschnitt 8 (1.0.11) | – | erledigt |
 | O-90 | **Neu 1.0.10: Pfand für Mehrwegkisten** bei Laufkunden (Vorschlag 10 € je Kiste, Firmenkunden mit Vertrag ohne Pfand) ([45](../docs/45-ppwr-verpackung.md), P-03) | Wolfgang Preier | Stufe 3 |
 
 Entfallen gegenüber 0.4.1: O-10 (Hosting bei Malama, das Rechenzentrum stellt PPC selbst), O-11, O-16, O-17 (Barcode-Erkennung, jetzt eingebundene Bibliothek).
@@ -3347,7 +3350,7 @@ Eine Abkürzung („nur das Geänderte testen“) gibt es beim Rauchtest nicht; 
 
 ### Virtuelle Bank und virtueller Paketdienst (O-87, neu 1.0.10)
 
-**Vorgabe (8.12.2026, 16:59):** Für EBICS und Paketdienste je einen **Stub**, einen **virtuellen EBICS-Empfänger** und einen **virtuellen Paketdienst**, die so reagieren wie echte Banken und Paketdienste; getestet wird gegen diese. Beide sind eigenständige Rust-Programme (axum, tokio) mit eigenem Zustand in SQLite oder im Speicher, einem Zeitraffer (simulierte Uhr) und einer Steuer-API für Tests. Ablage: eigenes Repository (Vorschlag `PPCSim`, O-88).
+**Vorgabe (8.12.2026, 16:59):** Für EBICS und Paketdienste je einen **Stub**, einen **virtuellen EBICS-Empfänger** und einen **virtuellen Paketdienst**, die so reagieren wie echte Banken und Paketdienste; getestet wird gegen diese. Beide sind eigenständige Rust-Programme (axum, tokio) mit eigenem Zustand in SQLite oder im Speicher, einem Zeitraffer (simulierte Uhr) und einer Steuer-API für Tests. Ablage: **Repository ShopTest** (O-88, entschieden von Wolfgang Preier am 8.12.2026), Rust-Workspace mit `sim-kern`, `ebics-sim` und `paket-sim`.
 
 **Stub** heißt: die Schnittstelle im Shop (`ppc-bank` bzw. `ppc-paket`) hat eine Implementierung, die ohne Netz feste Antworten gibt (für Einheitentests). **Virtuell** heißt: ein eigener Dienst mit Zustand, Fristen und Fehlern wie in der Wirklichkeit (für Modul-, Rauch- und Gesamttests).
 
@@ -3358,7 +3361,7 @@ Eine Abkürzung („nur das Geänderte testen“) gibt es beim Rauchtest nicht; 
 | Protokoll | EBICS 3.0 (H005) über HTTPS, XML mit Schema-Prüfung; Auftragsarten über BTF (BTU Hochladen, BTD Herunterladen) mit Dienstnamen SCT, SDD, STM, EOP, REP; dazu HEV, INI, HIA, HPB, HAA, HTD, HKD, SPR |
 | Teilnehmer-Initialisierung | INI und HIA senden Schlüssel; Zustand „eingereicht“ bis zur **Freischaltung über die Steuer-API** (ersetzt den INI-Brief); vorher antwortet die Bank mit `091002 EBICS_INVALID_USER_OR_USER_STATE` |
 | Schlüssel | A006 (RSA-PSS) für die Unterschrift, X002/E002 für Authentifikation und Verschlüsselung; Prüfung der Signatur des Auftrags (EU), falsche Signatur → `091301` bzw. `091302` |
-| Rückgabecodes | technische und fachliche Codes wie im EBICS-Standard: `000000` OK, `011000` Download nachbearbeiten, `090005 EBICS_NO_DOWNLOAD_DATA_AVAILABLE`, `091116` doppelte Auftragsnummer, `091117` ungültiges Dateiformat, `061099` interner Fehler, Zeitüberschreitung |
+| Rückgabecodes | technische und fachliche Codes wie im EBICS-Standard: `000000` OK, `011000` Download nachbearbeiten, `090005 EBICS_NO_DOWNLOAD_DATA_AVAILABLE`, `090004` ungültiges Format der Auftragsdaten, `091103` Nachricht wiederholt (Nonce), `091101` unbekannte Transaktion, `061099` interner Fehler, Zeitüberschreitung. **Doppelte Einreichung** (gleiche MsgId) nimmt die Bank technisch an (`000000`) und weist sie fachlich im pain.002 mit `DU01` ab, wie es Banken tun. Liste der Codes in `sim/ebics/src/codes.rs`, vor der Abnahme gegen Anhang 1 der EBICS-Spezifikation prüfen |
 | Überweisung pain.001 | Schema-Prüfung (pain.001.001.09), IBAN-Prüfziffer, BIC optional, Summenkontrolle, **doppelte MsgId** wird abgelehnt; Empfängerüberprüfung (VoP) mit Treffer, Teiltreffer, kein Treffer; Ausführung am nächsten **TARGET2-Geschäftstag**, Annahmeschluss 15:00; Echtzeitüberweisung sofort |
 | Lastschrift pain.008 | CORE und B2B, Fälligkeit, Vorlauf (1 Geschäftstag), Mandatsprüfung bei B2B (fehlendes Mandat → Rückgabe MD01), Gläubiger-ID |
 | Statusbericht pain.002 | je Datei und je Zahlung: ACCP, ACSC, RJCT mit Grund (AC01 falsche IBAN, AC04 Konto aufgelöst, AM04 Deckung, MD01, MS03) |
@@ -3383,6 +3386,10 @@ Eine Abkürzung („nur das Geänderte testen“) gibt es beim Rauchtest nicht; 
 | Rechnung | Monatsabrechnung als CSV mit Zuschlägen (Übergröße, Adresskorrektur), zum Abgleich mit den eigenen Daten |
 | Portal-Übergang | Erfassung der Sendungsnummer von Hand wie in O-87; der Simulator kann auch nur „Portal“ spielen (Etikett ohne API) |
 | Steuer-API | Ereignisse auslösen, Fehler einschalten, Uhr vorstellen, Zustellfoto liefern |
+
+#### Umsetzungsstand (ShopTest, 8.12.2026)
+
+Erste Fassung beider Simulatoren in ShopTest (PR 1), 42 Tests grün, SIM-01 bis SIM-16 abgedeckt. Bewusst noch **nicht** umgesetzt (Nachtrag vor Woche 6): E002-Verschlüsselung und X002-Authentifikation (Schlüssel als `RSAKeyValue` statt Zertifikat), Auftragsarten HAA, HTD, HKD, SPR, Schema-Prüfung gegen die XSD (die Leser prüfen fachlich), Echtzeitüberweisung, Rückgabegründe MS03, MD07, SL01, pacs.004; beim Paketdienst vollständige PLZ-Liste (eingebaut ist ein Auszug, eigene Liste per `PAKETSIM_PLZ_CSV`), QR als Bild, Webhook-Zustellung über HTTPS. Statt SQLite halten beide den Zustand im Speicher.
 
 #### Tests gegen die Simulatoren
 
@@ -3627,7 +3634,7 @@ Szenarien: MON-01 bis MON-06 in [tests/szenarien.md](../tests/szenarien.md).
 1. **Lokal.** Modell, Einbettungen und Index laufen im eigenen Rechenzentrum. Keine Kundendaten gehen an einen KI-Anbieter. (Für das **Programmieren und Gestalten** des Shops werden dagegen Online-KI-Werkzeuge verwendet; dabei gibt es keine Kundendaten.)
 2. **Die KI rechnet keine Preise und trifft keine Zusagen.** Preise, Rabatte, Steuern, Liefertermine, Verfügbarkeit kommen immer aus ppc-core. Die KI formuliert nur Text um diese Daten herum und darf in ihrem Text keine eigenen Zahlen einsetzen (Prüfung nach dem Erzeugen: jede Zahl im Text muss aus den übergebenen Daten stammen, sonst wird die Standardvorlage verwendet).
 3. **Die KI handelt nicht selbst.** Sie bereitet vor (Warenkorb, Angebot, Entwurf); bestellt, bezahlt, freigegeben oder geändert wird nur durch einen angemeldeten Menschen bzw. durch feste Regeln in ppc-core.
-4. **Kennzeichnung.** Wer mit der KI spricht oder schreibt (Suche mit Antwort, später Telefon und WhatsApp), erfährt das vorher (Art 50 KI-Verordnung). KI-Texte in Mails tragen den Hinweis „mit KI-Unterstützung erstellt“. Das gilt auch für den KI-Anruf zur Kontobestätigung (SV-01): Der erste Satz sagt, dass eine KI spricht. Die Transparenzpflichten nach Art 50 gelten seit **2.8.2026**; der KI-Omnibus (VO 2026/1744) hat nach den verfügbaren Übersichten vor allem die Hochrisiko-Pflichten verschoben, nicht Art 50 (Wortlaut bei V-09 prüfen).
+4. **Kennzeichnung.** Wer mit der KI spricht oder schreibt (Suche mit Antwort, später Telefon und WhatsApp), erfährt das vorher (Art 50 KI-Verordnung). KI-Texte in Mails tragen den Hinweis „mit KI-Unterstützung erstellt“. Das gilt auch für den KI-Anruf zur Kontobestätigung (SV-01): Der erste Satz sagt, dass eine KI spricht. Die Transparenzpflichten nach Art 50 gelten seit **2.8.2026**; der KI-Omnibus (VO 2026/1744, in Kraft 27.7.2026) hat die Hochrisiko-Pflichten auf 2.12.2027 bzw. 2.8.2028 verschoben, nicht Art 50. **Zusätzlich (1.0.11): maschinenlesbare Kennzeichnung** aller erzeugten Inhalte nach Art 50 Abs 2: Mail-Kopfzeile `X-KI-Erzeugt`, XMP-Metadaten in PDF-Angeboten, später C2PA für Bilder und Ton. PPC ist **Anbieter** dieser KI, nicht nur Betreiber; alle Rollen, Verbote, Einsatzregeln und die KI-Akte stehen in [44](../docs/44-herstellerpflichten-konformitaet.md), Abschnitt 8 (Abläufe H-11 bis H-14).
 5. **Rückfall.** Fällt die KI aus, funktioniert alles weiter: klassische Suche, Standardvorlagen für Mails und Angebote. Die Statusseite zeigt Orange.
 6. **Fremde Texte sind Daten.** Herstellertexte, Feeds, Kundenmails und Bewertungen können versteckte Anweisungen enthalten (Prompt-Injection). Die KI bekommt sie nur als Daten, hat keine Werkzeuge mit Schreibrechten und keinen Zugang zu Geheimnissen.
 
@@ -4743,6 +4750,7 @@ Neu in 1.0.5 (Prüfung RV-061 bis RV-068). Ideen, die **nicht** zum Start gehör
 | X-06 | **Verifizierbare Kundenakte zum Mitnehmen**: ganze Geräte- und Belegakte als signiertes Exportpaket | Unabhängigkeit des Kunden von PPC | Prüfpaket (Kap. 40) | im Start enthalten (Kap. 39 Regel 5); Ausbau 0,5 Wochen |
 | X-07 | **Konfigurationspass** für Server und Arbeitsplätze: tatsächlich gelieferte Hardware, Firmware, Betriebssystem, vereinbarte Konfiguration, versioniert | verlässliche Wartung und Erweiterung | Geräteakte, Einrichtung vor Ort | 1–2 Wochen |
 | X-08 | **Geschäftssimulator**: neue Preis-, Rabatt-, Zustell- und Beschaffungsregeln gegen anonymisierte historische Vorgänge rechnen; vor Freigabe zeigt er betroffene Kunden, Umsätze, Deckungsbeiträge | verhindert unerwartete Verluste durch Regeländerungen | Journal, anonymisierte Daten (Kap. 39 Regel 8), Kalkulationsebenen (Kap. 42) | 2 Wochen |
+| X-09 | **Hochrisiko-KI im Sortiment** (neu 1.0.11): Händler- bzw. Einführerpflichten nach Art 23, 24 KI-VO (CE nach KI-VO, Konformitätserklärung, Gebrauchsanweisung und Registrierung prüfen, Lagerung, Meldung an Anbieter und Behörde) | Sortiment mit Zutritts-, Personal- oder Bonitätssoftware | Herstellerakte, KI-Akte ([44](../docs/44-herstellerpflichten-konformitaet.md) Abschnitt 8), H-11 | 1 Woche |
 
 **Empfohlene Reihenfolge:** X-08 (schützt vor Fehlern in den eigenen Regeln), X-02, X-01, X-04, danach nach Nachfrage.
 
@@ -4766,7 +4774,7 @@ Neu in 1.0.5 (Prüfung RV-061 bis RV-068). Ideen, die **nicht** zum Start gehör
 | Fertige Geräte, von PPC so verändert, dass Konformität oder Sicherheit berührt sind (z. B. anderes Netzteil, Funkmodul, eigene Firmware) | **Hersteller** (GPSR Art 13, CRA Art 22) | wie Eigenbau |
 | Aufrüstung im Rahmen der Herstellerangaben (Speicher, SSD laut Handbuch) | Händler mit Dienstleistung | Dokumentation im Gerät (Abschnitt 6), keine neue Konformität |
 | Ware aus Ländern außerhalb der EU direkt bezogen | **Einführer** | Name und Anschrift auf Gerät oder Verpackung, Prüfung der Herstellerunterlagen, EAG/Batterie/Verpackung als Erstinverkehrbringer |
-| Eigene Software, Abos, Web-App, Apps, Admin- und Kunden-Dienste | **Hersteller** | CRA, PHG (Software ist Produkt), Barrierefreiheit (BaFG) für Dienste an Verbraucher, KI-VO als Betreiber |
+| Eigene Software, Abos, Web-App, Apps, Admin- und Kunden-Dienste | **Hersteller** | CRA, PHG (Software ist Produkt), Barrierefreiheit (BaFG) für Dienste an Verbraucher, KI-VO als **Anbieter und Betreiber** der eigenen KI (Abschnitt 8) |
 | Verpackungen | **Erzeuger** im Sinn der PPWR (Versand-, Service- und Transportverpackungen), **Hersteller** der Verpackung bei eigenem Aufdruck | [45](../docs/45-ppwr-verpackung.md) |
 | Hosting, Colocation, Kundenlager mit Inhalten | **Hosting-Dienst** (DSA), **Datenverarbeitungsdienst** (Data Act) | Melde- und Abhilfeverfahren, Begründungen, Anbieterwechsel |
 | Bewertungen, Fragen und Antworten im Shop | **Hosting-Dienst** (DSA) für fremde Inhalte | Melde- und Abhilfeverfahren, Begründungen ([35](../docs/35-verkauf-firmenfunktionen.md)) |
@@ -4827,7 +4835,7 @@ Spalten: Rechtsakt, gilt ab (und künftige Stufen), betroffen als, Pflichten, **
 | P2B-VO 2019/1150 | gilt | gewerblicher Nutzer | Rechte gegenüber Preisportalen | Regelradar | geprüft |
 | Geoblocking-VO 2018/302 | gilt | Händler | gleiche Bedingungen in der EU | Kap. 03 | geprüft |
 | eIDAS 2.0 VO 2024/1183 (EUDI-Wallet) | Wallets bis Ende 2026; Annahmepflicht für regulierte Branchen und sehr große Plattformen ab Ende 2027 | freiwillig | – | Anmeldung und Altersnachweis per EUDI-Wallet als Erweiterung vorgesehen ([43](../docs/43-erweiterungskatalog.md)) | beobachten |
-| KI-VO 2024/1689 | Art 4 seit 2.2.2025, Art 50 seit 2.8.2026 | Betreiber (lokale KI) | KI-Kompetenz der Mitarbeiter (Schulungsnachweis), Kennzeichnung von KI-Interaktion und KI-Inhalten | Schulungsregister, Kennzeichnung ([34](../docs/34-ki-lokal.md)) | geprüft |
+| KI-VO 2024/1689 mit KI-Omnibus VO 2026/1744 | Art 4, 5 seit 2.2.2025; GPAI seit 2.8.2025; Art 50 seit 2.8.2026; neue Verbote 2.12.2026; Hochrisiko Anhang III 2.12.2027, Anhang I 2.8.2028 | **Anbieter und Betreiber** der eigenen KI, Händler und Hersteller von Geräten mit KI, Arbeitgeber | Verbote, KI-Kompetenz, Hinweis auf KI und maschinenlesbare Kennzeichnung, keine Hochrisiko-Einsätze; Ausnahme: Erleichterungen für KMU | **vollständig in Abschnitt 8** (Rollen, Regeln, KI-Akte, H-11 bis H-14), Kennzeichnung ([34](../docs/34-ki-lokal.md)) | geprüft 8.12.2026 |
 | DSGVO, ePrivacy, DSG | gilt | Verantwortlicher | Kap. 39, Vorfall 72 h ([46](../docs/46-lieferkette-sicherheitsnachweise.md) Abschnitt 9) | | geprüft |
 | NIS2-RL 2022/2555 (AT: NISG 2026) | 2026 | RZ- und Hosting-Anbieter; Größenschwelle | V-32; Abläufe aus [46](../docs/46-lieferkette-sicherheitsnachweise.md) erfüllen die Meldepflichten auch, falls PPC betroffen wird | V-32 |
 | Sofortzahlungs-VO 2024/886 | Empfängerüberprüfung seit 9.10.2025 | Zahler | Kap. 08 | | geprüft |
@@ -4842,7 +4850,7 @@ Spalten: Rechtsakt, gilt ab (und künftige Stufen), betroffen als, Pflichten, **
 | CBAM, Konfliktmineralien VO 2017/821 | – | nicht betroffen (Schwellen) | Regelradar |
 | Arbeitszeit, Beschäftigtendatenschutz | gilt | Kap. 17 V-30 | |
 
-**Zur Abkürzung „DCA“:** Ein Rechtsakt mit dieser Abkürzung ist nicht bekannt. Gemeint ist vermutlich der **Data Act** (oben eingebaut); die Richtlinie über **digitale Inhalte** (2019/770) und der geplante **Digital Fairness Act** sind ebenfalls eingebaut. Falls ein anderer Rechtsakt gemeint war, wird er nachgetragen (O-89).
+**Zur Abkürzung „DCA“ (O-89, erledigt 8.12.2026):** Gemeint war der **AI Act** (KI-Verordnung). Er ist jetzt vollständig in Abschnitt 8 eingebaut. Data Act, Richtlinie über digitale Inhalte und Digital Fairness Act bleiben wie oben.
 
 ### 4 Eigenbau-Geräte: Konformitätsweg
 
@@ -4899,12 +4907,101 @@ Die Herstellerakte ist ein eigenes Schema `hersteller` in PostgreSQL. Dokumente 
 | Werkstatt | Bauplatz mit Prüfgeräten (Schutzleiter, Isolation), Prüfprotokoll in der Admin-App |
 | Kundenkonto | Geräte mit Seriennummer, Unterlagen, Support-Ende, Sicherheitsmeldungen, Rückrufe |
 | Rücknahme ([10](../docs/10-rueckgaben-guthaben.md)) | EAG- und Batterie-Rücknahme, Verpackungsrücknahme |
-| Journal ([06](../docs/06-journal.md)) | Ereignisse MODELL_FREIGEGEBEN, GERAET_GEBAUT, RUECKRUF_BEGONNEN, MELDUNG_ABGESCHICKT |
+| Journal ([06](../docs/06-journal.md)) | Ereignisse MODELL_FREIGEGEBEN, GERAET_GEBAUT, RUECKRUF_BEGONNEN, MELDUNG_ABGESCHICKT, KI_EINSATZ_FREIGEGEBEN |
 | Transparenzseite ([29](../docs/29-transparenz-cra.md)) | Konformitätserklärungen, Rückrufe, Transparenzbericht DSA |
 | Admin-App | Herstellerakte, Pflichtenkalender (alle Fristen aller Kapitel in einer Liste), Rückruf-Assistent |
-| Tests | Szenarien HER-01 bis HER-12 ([tests](../tests/szenarien.md)) |
+| Tests | Szenarien HER-01 bis HER-18 ([tests](../tests/szenarien.md)) |
 | Zeitplan ([17](../docs/17-umsetzungsplan.md)) | neue Modulwoche H1 vor Stufe 1; Vorlaufpunkte V-42 bis V-47 |
 | Kosten | Prüflabor je Modellfamilie (Richtwert 2.000 bis 6.000 €, Angebot einholen), Mitgliedschaften in Sammel- und Verwertungssystemen, Produkthaftpflichtversicherung |
+
+### 8 KI-Verordnung vollständig (O-89)
+
+> **Neu in 1.0.11 (8.12.2026).** Wolfgang Preier, 8.12.2026, 19:43: „Ich meinte AI Act, nicht DCA.“ Die KI-Verordnung (VO 2024/1689, KI-VO) wird deshalb nicht nur mit den Betreiberpflichten geführt, sondern vollständig: PPC als **Anbieter** der eigenen KI, als **Betreiber**, als **Händler und Hersteller** von Geräten mit KI und als **Arbeitgeber**. Stand der Fristen nach dem KI-Omnibus VO 2026/1744 (Amtsblatt 24.7.2026, in Kraft 27.7.2026); vor Start 1 mit dem Wortlaut abgleichen (V-48).
+
+#### 8.1 Fristen
+
+| Teil der KI-VO | gilt ab | betrifft PPC |
+|---|---|---|
+| Verbotene Praktiken (Art 5), KI-Kompetenz (Art 4) | 2.2.2025 | ja: Prüfung bei jedem KI-Einsatz (H-11), Schulung (H-14) |
+| Neue Verbote durch den Omnibus: KI für nicht einvernehmliche intime Bilder und Darstellungen von Kindesmissbrauch (Art 5 Abs 1 lit ba, bb) | 2.12.2026 | Bildfunktionen der eigenen KI (keine geplant) und KI-Werkzeuge im Hosting-Angebot: Sperrregel und DSA-Ablauf |
+| Allzweck-KI-Modelle (GPAI, Art 51 bis 56) | 2.8.2025; Aufsicht der Kommission seit 2.8.2026 | nur, wenn PPC ein Modell selbst in Verkehr bringt oder wesentlich verändert (8.4) |
+| Transparenzpflichten (Art 50) | 2.8.2026 (nicht verschoben) | ja, ab dem ersten Tag des Shops: Hinweis auf KI, maschinenlesbare Kennzeichnung erzeugter Inhalte. Die Übergangsfrist bis 2.12.2026 gilt nur für Systeme, die vor dem 2.8.2026 schon auf dem Markt waren, also nicht für PPC |
+| Hochrisiko nach Anhang III (eigenständige Systeme) | **2.12.2027** (vorher 2.8.2026) | nein, weil ausgeschlossen (8.3); Prüfung bleibt in H-11 |
+| Hochrisiko nach Anhang I (KI als Sicherheitsbauteil in Produkten nach EU-Produktrecht) | **2.8.2028** (vorher 2.8.2027) | nur bei Eigenbau-Geräten mit KI-Sicherheitsfunktion (8.5) |
+| Erleichterungen für KMU und kleine Midcaps (vereinfachte technische Dokumentation Art 11, vereinfachtes Qualitätsmanagement Art 63, niedrigere Bußgeldobergrenzen Art 99) | mit dem Omnibus | „Ausnahme“ im Sinn von Abschnitt 1, Punkt 2: geführt, aber die vollen Unterlagen werden trotzdem erstellt |
+| Reallabore der Mitgliedstaaten | 2.8.2027 | freiwillig; Hinweis im Regelungsradar |
+
+#### 8.2 Rollen von PPC nach der KI-VO
+
+| Einsatz | Rolle | Begründung |
+|---|---|---|
+| `ppc-ki`: KI-Suche mit Antwort, Angebots-Konfigurator, Mailentwürfe, Auswertung Kaufverhalten, später Telefon und WhatsApp ([34](../docs/34-ki-lokal.md)) | **Anbieter** (Art 3 Nr 3) und **Betreiber** (Art 3 Nr 4) | PPC entwickelt das KI-System aus einem offenen Modell und nimmt es unter eigenem Namen in Betrieb. Dass das Modell von einem anderen stammt, ändert daran nichts. |
+| Offenes Modell (z. B. Qwen) über ollama | **nachgelagerter Anbieter** (Art 3 Nr 68), **nicht** Anbieter des Modells | PPC verwendet das Modell unverändert oder nur mit kleiner Anpassung. Wird es mit erheblichem Rechenaufwand weitertrainiert (Richtwert der Kommission: mehr als ein Drittel des ursprünglichen Trainingsaufwands), wird PPC Anbieter eines GPAI-Modells; das ist ausgeschlossen (8.4) |
+| Online-KI-Werkzeuge zum Programmieren und Gestalten | **Betreiber** | ohne Kundendaten ([34](../docs/34-ki-lokal.md), Grundsatz 1); KI-Kompetenz, Lizenz- und Herkunftsprüfung des erzeugten Codes ([46](../docs/46-lieferkette-sicherheitsnachweise.md)) |
+| Geräte anderer Hersteller mit KI-Funktionen (KI-PCs, Kameras, Drucker, Software mit Assistent) | **Händler** (Art 3 Nr 7) | Händlerpflichten nach Art 24 gelten nur für Hochrisiko-KI. Für alle anderen: Herstellerangaben zur KI in die Produktseite übernehmen (Pflichtfeld `ki_funktion` mit Text des Herstellers) |
+| KI-Software oder -Geräte direkt von außerhalb der EU | **Einführer** (Art 3 Nr 6) | nur relevant bei Hochrisiko-KI (Art 23); sonst wie Händler. Hochrisiko-KI wird nicht direkt eingeführt (Sortimentsregel) |
+| Eigenbau-Gerät oder Paket mit vorinstallierter KI unter PPC-Name (z. B. „KI-Server“ mit ollama und Modell) | **Anbieter** des KI-Systems; beim Modell **Händler** | PPC bringt das System unter eigenem Namen in Verkehr. Das Modell bleibt das des Modellanbieters (Lizenz, Modellkarte, Urheberrechts-Strategie des Anbieters beilegen) |
+| Hosting und Colocation, auf denen Kunden eigene KI betreiben | **keine Rolle** nach der KI-VO | Pflichten liegen beim Kunden; für rechtswidrige Inhalte gilt der DSA-Ablauf |
+| Arbeitgeber | **Betreiber** | Keine KI für Einstellung, Beurteilung, Überwachung oder Aufgabenverteilung von Beschäftigten (8.3); Information der Beschäftigten vor jedem KI-Einsatz am Arbeitsplatz (Art 26 Abs 7 sinngemäß, auch wenn nicht Hochrisiko) |
+
+#### 8.3 Verbote und Hochrisiko: feste Sortiments- und Einsatzregeln
+
+Damit PPC bei der eigenen KI kein Hochrisiko-Anbieter wird, gelten diese Regeln. Jede Ausnahme braucht eine Entscheidung von Wolfgang Preier und einen neuen Durchlauf von H-11.
+
+1. **Keine verbotene Praktik (Art 5):** keine unterschwellige oder manipulative Beeinflussung, kein Ausnutzen von Alter, Behinderung oder Notlage, keine Bewertung von Personen nach sozialem Verhalten, keine Emotionserkennung am Arbeitsplatz, keine biometrische Kategorisierung, keine Erzeugung intimer Bilder oder von Missbrauchsdarstellungen. Konkret im Shop: keine KI-gesteuerten Countdown- oder Knappheitstexte, keine Preis- oder Textanpassung nach erkannter Stimmung oder Verletzlichkeit.
+2. **Keine Kreditwürdigkeitsprüfung oder Bonitätsbewertung natürlicher Personen mit KI (Anhang III Nr 5 lit b).** Zahlungsarten, Kundensperre bei Nichtzahlung, Zahlungsziel und Limits entscheiden **feste Regeln** in ppc-core ([42](../docs/42-geschaeftsregeln-ablaeufe.md)), nie die KI. Betrugserkennung wäre ausgenommen, wird aber ebenfalls mit festen Regeln gemacht.
+3. **Keine KI im Personalwesen (Anhang III Nr 4):** keine Auswahl von Bewerbungen, keine Leistungsbewertung, keine Aufgabenzuteilung nach persönlichem Verhalten.
+4. **Keine biometrische Erkennung (Anhang III Nr 1):** keine Gesichtserkennung bei Abholung oder im Büro; Ausweisprüfung macht ein Mensch.
+5. **Keine KI in Sicherheitsfunktionen kritischer Infrastruktur (Anhang III Nr 2)** im Rechenzentrum: Stromabschaltung, Kühlung, Zutritt werden von festen Regeln und Menschen gesteuert. KI darf Auffälligkeiten melden, aber nicht schalten.
+6. **Einstufung nach Art 6 Abs 3 dokumentieren:** Für jeden KI-Einsatz hält die KI-Akte fest, warum er nicht unter Anhang III fällt. Fiele ein Einsatz unter Anhang III und hielte PPC ihn trotzdem für nicht hochriskant, müsste er vor dem Einsatz in der EU-Datenbank registriert werden (Art 49 Abs 2). Das ist nicht geplant.
+
+#### 8.4 Pflichten als Anbieter und Betreiber der eigenen KI
+
+| Pflicht | Rechtsgrundlage | Umsetzung |
+|---|---|---|
+| Hinweis, dass man mit einer KI spricht oder schreibt | Art 50 Abs 1 | KI-Suche: Hinweis über jeder Antwort („Antwort einer KI, Angaben ohne Gewähr; Preise und Verfügbarkeit aus dem Shop“). Telefon und WhatsApp: erster Satz. KI-Anruf zur Kontobestätigung: erster Satz ([34](../docs/34-ki-lokal.md)). |
+| **Maschinenlesbare Kennzeichnung** erzeugter Texte, Bilder und Töne | Art 50 Abs 2 | Mails: Kopfzeile `X-KI-Erzeugt: ppc-ki/<Modell>/<Version>` und sichtbarer Hinweis; PDF-Angebote: XMP-Metadaten (`ppc:kiErzeugt`, Modell, Version, Zeitpunkt) und Fußzeile; Bilder und Ton (später): C2PA-Herkunftsangabe und Wasserzeichen nach dem Verhaltenskodex der Kommission zur Kennzeichnung. Ausnahme „unterstützende Bearbeitung ohne wesentliche Änderung“ (z. B. Rechtschreibung) wird nicht genutzt, um die Regel einfach zu halten. |
+| Veröffentlichte KI-Texte zu Fragen von öffentlichem Interesse | Art 50 Abs 4 | Ratgeber und Blog: KI-Entwürfe werden immer von einem Menschen redaktionell geprüft und freigegeben (Ausnahme nach Art 50 Abs 4 Unterabs 2); trotzdem Hinweis „mit KI-Unterstützung erstellt“. |
+| Täuschend echte Bilder, Töne, Videos (Deepfakes) | Art 50 Abs 4 | nicht vorgesehen; falls doch (z. B. Produktvideo mit KI-Stimme): sichtbare Kennzeichnung |
+| KI-Kompetenz der Mitarbeiter | Art 4 (nach Omnibus: Förderung statt garantierter Stand) | Schulungsregister in der Admin-App, jährliche Schulung und bei jedem neuen KI-Einsatz (H-14); PPC schult weiter wie nach der ursprünglichen Fassung |
+| Technische Dokumentation und Gebrauchsanweisung | Art 11, 13 (nur Hochrisiko) | freiwillig in vereinfachter Form: **KI-Akte** (8.6) |
+| Protokollierung | Art 12, 19 (nur Hochrisiko) | freiwillig: `ppc-ki` protokolliert Aufgabe, Modell, Version, Prüfsatz-Stand, Laufzeit, Ergebnisprüfung (ohne Personendaten im Klartext), 6 Monate |
+| Menschliche Aufsicht | Art 14 (nur Hochrisiko) | ohnehin Grundsatz 3 in [34](../docs/34-ki-lokal.md): die KI handelt nie selbst |
+| Genauigkeit, Robustheit, Cybersicherheit | Art 15 (nur Hochrisiko) | Prüfsatz vor jedem Modellwechsel, Zahlenprüfung, Schutz gegen Prompt-Injection ([41](../docs/41-architektur-sicherheit-pruefung.md), Abschnitt 10); KI-Komponenten in SBOM und Schwachstellenablauf ([46](../docs/46-lieferkette-sicherheitsnachweise.md)) |
+| Schwerwiegender Vorfall | Art 73 (nur Hochrisiko) | intern trotzdem als Vorfall nach VF-01 ff. mit Kategorie „KI“, z. B. falsche Zusage an Kunden, Datenabfluss durch Prompt-Injection |
+| Datenschutz | DSGVO; Art 10 Abs 5 KI-VO (sensible Daten nur zur Vermeidung von Verzerrungen) | keine sensiblen Daten in RAG oder Prompts; Datenschutz-Folgenabschätzung für die Mail-Auswertung ([41](../docs/41-architektur-sicherheit-pruefung.md)) |
+| Kein eigenes GPAI-Modell | Art 53 | Feinabstimmung nur mit geringem Aufwand (LoRA, Prompt, RAG); Aufwand je Durchlauf in der KI-Akte; kein Weitergeben veränderter Modellgewichte an Kunden. Sollte das je geplant sein: technische Dokumentation, Urheberrechts-Strategie und Zusammenfassung der Trainingsdaten nach Art 53, vorher H-11. |
+
+#### 8.5 Geräte und Software mit KI im Sortiment
+
+1. **Pflichtfeld `ki_funktion`** je Artikel (keine, Assistent, Erkennung, erzeugt Inhalte, Sicherheitsfunktion) mit der Angabe des Herstellers. Die Produktseite zeigt den Block „KI in diesem Produkt“ mit dem Text des Herstellers und einem Link zur Gebrauchsanweisung.
+2. **Hochrisiko-KI wird nicht ins Sortiment aufgenommen** (z. B. Software zur Bewerberauswahl, zur Zutrittskontrolle mit Gesichtserkennung, zur Bonitätsbewertung). Falls Wolfgang Preier das später will: Händlerpflichten nach Art 24 (CE nach KI-VO, EU-Konformitätserklärung, Gebrauchsanweisung prüfen; bei Zweifel nicht anbieten; Behörden informieren) als Erweiterung X-09 in [43](../docs/43-erweiterungskatalog.md).
+3. **Eigenbau-Geräte:** Hat ein Eigenbau-Gerät eine KI-Funktion, die eine Sicherheitsfunktion erfüllt (z. B. KI-gesteuerte Abschaltung bei Überhitzung) und das Gerät unterliegt einem Rechtsakt aus Anhang I mit Prüfung durch eine benannte Stelle, ist die KI Hochrisiko ab **2.8.2028** und PPC als Produkthersteller ihr Anbieter (Art 25 Abs 3). Regel: Eigenbau-Geräte bekommen keine KI-Sicherheitsfunktion; Sicherheitsfunktionen bleiben fest programmiert. Funkgeräte (RED) mit KI bleiben ohne benannte Stelle außerhalb von Art 6 Abs 1.
+4. **„KI-Server“ unter PPC-Name** (Hardware mit vorinstalliertem lokalem Modell): PPC ist Anbieter des Systems. Beilagen: Hinweis auf KI-Interaktion und Kennzeichnung (Art 50), Modellkarte und Lizenz des Modellanbieters, Gebrauchsanweisung mit Grenzen des Modells, Hinweis auf die Pflichten des Kunden als Betreiber. Eintrag in der KI-Akte je Modellfamilie (H-01 und H-11).
+
+#### 8.6 KI-Akte (Datenmodell)
+
+Teil der Herstellerakte (Abschnitt 5), versiegelt im Journal ([06](../docs/06-journal.md)), Aufbewahrung 10 Jahre nach Ende des Einsatzes:
+
+| Feld | Inhalt |
+|---|---|
+| `ki_system` | Name, Zweck, Rolle von PPC (Anbieter, Betreiber, Händler), Nutzergruppen |
+| `modell` | Name, Version, Prüfsumme der Gewichte, Lizenz, Modellanbieter, Modellkarte, GPAI ja/nein |
+| `anpassung` | Art (Prompt, RAG, LoRA), Datenquellen, geschätzter Rechenaufwand |
+| `einstufung` | Prüfung Art 5, Anhang III (je Nummer), Anhang I, Ergebnis, Begründung, Datum, Prüfer |
+| `transparenz` | Hinweistexte, Kennzeichnungsverfahren (Kopfzeile, XMP, C2PA), Stichprobe aus H-12 |
+| `pruefsatz` | Version, Ergebnis je Modellwechsel |
+| `vorfaelle` | Verweise auf VF-Fälle mit Kategorie KI |
+| `schulung` | Verweis auf das Schulungsregister |
+
+#### 8.7 Abläufe
+
+| Nr. | Ablauf | Auslöser | Schritte | Frist |
+|---|---|---|---|---|
+| H-11 | KI-Einsatz prüfen | neuer KI-Einsatz, Modellwechsel, neues Sortiment mit KI, neuer Rechtsstand | Rolle bestimmen (8.2), Art 5 prüfen, Anhang III und Anhang I prüfen (8.3, 8.5), Pflichten nach Art 50 festlegen, Datenschutz, Prüfsatz, KI-Akte anlegen, Freigabe mit Admin-Stufe 3 | vor dem Einsatz |
+| H-12 | Kennzeichnung prüfen | monatlich | Stichprobe von 20 KI-Ausgaben (Mail, PDF, Suche): Hinweis sichtbar, Kopfzeile und XMP vorhanden; Fehler als Ticket | monatlich |
+| H-13 | KI-Fehler oder Missbrauch | Meldung eines Kunden oder Mitarbeiters, Prüfsatz schlägt fehl, Verdacht auf Prompt-Injection | Aufgabe abschalten (Rückfall auf Standardvorlage, [34](../docs/34-ki-lokal.md) Grundsatz 5), Vorfall nach VF-01 ff., Ursache, Prüfsatz ergänzen, Kunden informieren, wenn eine falsche Aussage bei ihm ankam | unverzüglich |
+| H-14 | KI-Kompetenz | Eintritt, jährlich, neuer KI-Einsatz | Schulung (Grenzen des Modells, Kennzeichnung, keine Kundendaten in Online-KI, Prompt-Injection), Nachweis im Schulungsregister | jährlich |
 
 ## 45 Verpackungsverordnung (PPWR) vollständig
 
@@ -6038,6 +6135,12 @@ Erst nach deiner Entscheidung werden die Punkte in den Plan übernommen (dann Fa
 ## Änderungen
 
 Ab Fassung 1.0.1 gilt: Jede Änderung, gleich von wem sie kommt (Wolfgang Preier oder weitere Prüfer), wird hier mit Wer, Was und Wann dokumentiert und bekommt die nächste Versionsnummer (Patch + 1).
+
+### 1.0.11 – 2026-12-08
+
+- Wer: Claude (Opus 5.5), nach der Antwort von Wolfgang Preier vom 8.12.2026, 19:43 Uhr („Ich meinte AI Act, nicht DCA.“) und seiner Wahl ShopTest für die Simulatoren.
+- **O-89 erledigt:** KI-Verordnung (VO 2024/1689) mit KI-Omnibus (VO 2026/1744) vollständig in **Kap. 44, neuer Abschnitt 8**: Fristen (Art 50 seit 2.8.2026, neue Verbote 2.12.2026, Hochrisiko Anhang III 2.12.2027, Anhang I 2.8.2028), Rollen (PPC ist **Anbieter** und Betreiber der eigenen KI, nachgelagerter Anbieter beim offenen Modell, Händler und Einführer bei Geräten mit KI, Anbieter bei einem „KI-Server“ unter eigenem Namen, Arbeitgeber), Verbote und feste Einsatzregeln (keine KI bei Bonität, Personal, Biometrie, Sicherheitsfunktionen), Pflichten als Anbieter (Hinweis, **maschinenlesbare Kennzeichnung** mit Mail-Kopfzeile, XMP, später C2PA), Hochrisiko-Pflichten freiwillig in vereinfachter Form, kein eigenes GPAI-Modell, Pflichtfeld `ki_funktion` im Katalog, **KI-Akte**, Abläufe **H-11 bis H-14**. Registerzeile und Rollentabelle angepasst; Kap. 34 (Kennzeichnung, Anbieterrolle), Kap. 17 (Woche 18, V-48), Kap. 43 (X-09 Hochrisiko-KI im Sortiment), Szenarien HER-13 bis HER-18, Quelle KI-Omnibus geprüft.
+- **O-88 erledigt:** Simulatoren im Repository ShopTest (Kap. 18, 31). Kap. 31: Rückgabecodes an den Simulator angeglichen (doppelte Einreichung fachlich mit DU01 im pain.002, nicht als EBICS-Code), Umsetzungsstand und noch fehlende Teile.
 
 ### 1.0.10 – 2026-12-08
 
