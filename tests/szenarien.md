@@ -344,13 +344,13 @@ Die Handy-Apps sind auf später verschoben (1.0.2); diese Szenarien gelten erst 
 | VK-18 | A | Toner in den Warenkorb | Zusatzleistungen Einbau, Entsorgung, Druckerreinigung angeboten |
 | VK-19 | B | Artikel nur beim Distributor verfügbar | externer Lagerort, Lieferprognose aus dessen Lieferzeit |
 | VK-20 | B | Packstation als Adresse für einen PC | nicht wählbar; für Zubehör im Paketversand wählbar |
-| VK-21 | A | Bestellung über Budget, Kunden-Admin gibt frei (neu 1.0.12) | Freigabe gilt; Journal FIRMENFREIGABE_ERTEILT mit Art Kunden-Admin und Benutzer; Entscheider sehen die Entscheidung |
-| VK-22 | A | Entscheider und Kunden-Admin entscheiden fast gleichzeitig | erste Entscheidung gilt, zweite bekommt „bereits entschieden“ |
-| VK-23 | A | Kunden-Admin bestellt selbst über Budget, Firma hat auch einen Entscheider | eigene Freigabe nicht möglich, Mail an den Entscheider |
-| VK-24 | A | Toner: Zubehör und Zusatzleistungen | beide im Block „passt dazu“; KI-Vorschlag erscheint erst nach Übernahme durch den Admin |
-| VK-25 | A | PPC-Admin gibt eine offene Firmenfreigabe in der Admin-App frei (neu 1.0.13) | nur mit Admin-Stufe 2; Journal mit Art PPC-Admin; Mail an Besteller und Entscheider „freigegeben von PPC im Auftrag“ |
-| VK-26 | A | Inhaber gibt einem Buchhaltungs-Account das Freigaberecht | FREIGABERECHT_GEAENDERT, Mail an den Inhaber; Seite „Freigaben“ zeigt den Account für alle Benutzer der Firma |
-| VK-27 | A | Leser-Account soll Freigaberecht bekommen | abgelehnt |
+| VK-22 | A | Bestellung über Budget, Kunden-Admin gibt frei (neu 1.0.12) | Freigabe gilt; Journal FIRMENFREIGABE_ERTEILT mit Art Kunden-Admin und Benutzer; Entscheider sehen die Entscheidung |
+| VK-23 | A | Entscheider und Kunden-Admin entscheiden fast gleichzeitig | erste Entscheidung gilt, zweite bekommt „bereits entschieden“ |
+| VK-24 | A | Kunden-Admin bestellt selbst über Budget, Firma hat auch einen Entscheider | eigene Freigabe nicht möglich, Mail an den Entscheider |
+| VK-25 | A | Toner: Zubehör und Zusatzleistungen | beide im Block „passt dazu“; KI-Vorschlag erscheint erst nach Übernahme durch den Admin |
+| VK-26 | A | PPC-Admin gibt eine offene Firmenfreigabe in der Admin-App frei (neu 1.0.13) | nur mit Admin-Stufe 2; Journal mit Art PPC-Admin; Mail an Besteller und Entscheider „freigegeben von PPC im Auftrag“ |
+| VK-27 | A | Inhaber gibt einem Buchhaltungs-Account das Freigaberecht | FREIGABERECHT_GEAENDERT, Mail an den Inhaber; Seite „Freigaben“ zeigt den Account für alle Benutzer der Firma |
+| VK-28 | A | Leser-Account soll Freigaberecht bekommen | abgelehnt |
 
 ## Neu in 1.0.1: Zustellregeln und Mail-Bestellung
 
