@@ -2,7 +2,7 @@
 
 > **Korrektur 1.0.5:** CSV: der angemeldete Kunde lädt sie selbst in seinen Warenkorb (O-84 entschieden). Jeder Auftrag hat eine Auftragsakte mit parallelen Teilzuständen; Startseite der Admin-App ist die zentrale Aufgabenliste ([42](42-geschaeftsregeln-ablaeufe.md), Abschnitt 6, 7, 9).
 
-Grundlage ist der Vergleich mit den europäischen Shopsystemen im Review 0.0.4, Abschnitt 11. Wolfgang Preier hat am 6.12.2026 (23:33 Uhr) zu jedem Punkt entschieden und am **8.12.2026 (22:31 Uhr) alle Punkte noch einmal bestätigt** (Fassung 1.0.12). Dabei kamen vier Präzisierungen: SV-07 wird **später** umgesetzt, SV-11 **nicht in der ersten Fassung, aber vorbereitet**, SV-16 **derzeit ein Lager plus Distributoren**, SV-17 **folgt demselben Ablauf wie SV-10**; dazu: **Freigaben im Firmenkonto darf auch der Firmen-Admin erteilen**, nicht nur der Chef. Dieses Kapitel beschreibt die Umsetzung.
+Grundlage ist der Vergleich mit den europäischen Shopsystemen im Review 0.0.4, Abschnitt 11. Wolfgang Preier hat am 6.12.2026 (23:33 Uhr) zu jedem Punkt entschieden und am **8.12.2026 (22:31 Uhr) alle Punkte noch einmal bestätigt** (Fassung 1.0.12). Dabei kamen vier Präzisierungen: SV-07 wird **später** umgesetzt, SV-11 **nicht in der ersten Fassung, aber vorbereitet**, SV-16 **derzeit ein Lager plus Distributoren**, SV-17 **folgt demselben Ablauf wie SV-10**; dazu: **Freigaben im Firmenkonto darf auch der Firmen-Admin erteilen**, nicht nur der Chef. Präzisiert am 8.12.2026, 22:48 (Fassung 1.0.13): **Kunden-Admin und PPC-Admin sind bei Freigaben dem Entscheider des Kunden gleichgestellt**; welche Accounts entscheiden, wird beim Kunden hinterlegt und im Kundenkonto angezeigt. Dieses Kapitel beschreibt die Umsetzung.
 
 ## Übersicht der Entscheidungen
 
@@ -12,7 +12,7 @@ Grundlage ist der Vergleich mit den europäischen Shopsystemen im Review 0.0.4, 
 | SV-02 | Angebotsanfrage aus dem Warenkorb | **ja, auch ohne Anmeldung**; lokaler KI-Agent erstellt PDF und freundliche Mail | unten, [34](34-ki-lokal.md) |
 | SV-03 | Schnellbestellung | **per API und Mail** (KI liest), später Telefon und WhatsApp mit KI; **CSV-Upload in den eigenen Warenkorb auf der Webseite** (O-84, 8.12.2026) | unten |
 | SV-04 | Merk- und Bestelllisten | **ja**, beliebig viele je Kunde; jede Liste hat eine virtuelle Artikelnummer **`<Kundennummer>-L-<laufende Nummer>`** | unten |
-| SV-05 | Budgets und Freigaben im Firmenkonto | **ja**: Budget 0 (jede Bestellung braucht Freigabe), Budget je Mitarbeiter und Monat (z. B. 1.000 €) oder je Firma und Monat; Freigabe per Mail an die Freigabeberechtigten (**Inhaber, Firmen-Admin** oder benannter Freigeber, 8.12.2026) mit PDF und KI-Mail | unten |
+| SV-05 | Budgets und Freigaben im Firmenkonto | **ja**: Budget 0 (jede Bestellung braucht Freigabe), Budget je Mitarbeiter und Monat (z. B. 1.000 €) oder je Firma und Monat; Freigabe durch **Entscheider** (Accounts mit hinterlegtem Freigaberecht), **Kunden-Admin** oder **PPC-Admin**, alle gleichgestellt (8.12.2026); Mail mit PDF und KI-Text an die Entscheider | unten |
 | SV-06 | Kundenpreise, eigenes Sortiment | Kundenpreise **ja**; kundenindividuelles Sortiment **nein** | vorhanden ([07](07-import-preis.md)) |
 | SV-07 | OCI-Punchout, cXML | **später** (8.12.2026): nicht im Start, für eine spätere Fassung vorgesehen; bräuchte kundenindividuelle Anbindung | Erweiterung X-10 ([43](43-erweiterungskatalog.md)) |
 | SV-08 | Gutscheine und Aktionscodes | **ja**: jeder Gutschein ist eine **virtuelle Artikelnummer** (Gutschrift absolut oder in Prozent); **Aktionscodes** legt nur der Admin zentral an, sie gelten für alle (z. B. `BlackFriday27`, `Muttertag28`: −10 % auf alles für einen Tag) | unten |
@@ -84,7 +84,21 @@ Journal: ANGEBOT_ANGEFRAGT, ANGEBOT_ERSTELLT, ANGEBOT_ANGENOMMEN, ANGEBOT_ABGELA
 | **je Firma und Monat** | gemeinsamer Topf aller Besteller |
 | Bestellgrenze 1.000 € je Warenkorb ([08](08-zahlung.md)) | gilt zusätzlich, ist die Grenze von **PPC** und braucht die Freigabe durch PPC |
 
-**Freigabe:** Freigeben dürfen der **Inhaber (Chef)**, jeder **Firmen-Admin** und benannte **Freigeber** (Rollen in [20](20-kundenkonto.md); Vorgabe 8.12.2026). Alle Freigabeberechtigten bekommen eine Mail mit PDF der Bestellung und einem freundlichen, von der KI geschriebenen Text; die erste Entscheidung gilt, die anderen sehen sie sofort. Freigegeben wird über den Link nach Anmeldung mit Passkey oder abgelehnt mit Begründung; das Journal hält fest, **wer** entschieden hat (Rolle und Benutzer). Wer selbst bestellt, kann die eigene Bestellung nicht freigeben, außer er ist der einzige Freigabeberechtigte der Firma. Erinnerung nach 2 Werktagen; nach 14 Tagen verfällt die Anfrage. Journal: FIRMENFREIGABE_ANGEFORDERT, FIRMENFREIGABE_ERTEILT, FIRMENFREIGABE_ABGELEHNT (getrennt von BESTELLFREIGABE_* der PPC-Bestellgrenze).
+**Freigabe (Vorgabe 8.12.2026, 22:48, Fassung 1.0.13):**
+
+| Wer | darf freigeben | Grundlage |
+|---|---|---|
+| **Entscheider** des Kunden | ja | Account mit dem Merkmal **Freigaberecht**, beim Kunden hinterlegt; der Inhaber hat es bei der Anlage, weitere Accounts bekommen es vom Inhaber oder vom PPC-Admin |
+| **Kunden-Admin** | ja, dem Entscheider gleichgestellt | Rolle Admin im Firmenkonto ([20](20-kundenkonto.md)); Kunden-Admins sind selten die Entscheider, dürfen aber freigeben |
+| **PPC-Admin** | ja, dem Entscheider gleichgestellt | persönliche Vereinbarung mit dem Chef des Kunden; Klausel in den AGB für Unternehmer (R-03, [24](24-rechtstexte.md)); Freigabe in der Admin-App mit Admin-Stufe 2, Audit-Eintrag |
+| Besteller, Buchhaltung, Leser | nein | – |
+
+1. **Sichtbar im Kundenkonto:** Die Seite „Freigaben“ im Firmenkonto zeigt, **welche Accounts das Freigaberecht haben** (Name, Rolle, seit wann, eingetragen von), und den festen Hinweis: „Freigaben können außerdem alle Kunden-Admins und PPC im Auftrag erteilen.“ So entsteht keine Verwirrung, wer entscheidet. Jede Änderung am Freigaberecht ist ein Journal-Ereignis (FREIGABERECHT_GEAENDERT) und geht als Mail an den Inhaber.
+2. **Benachrichtigung:** Die Mail mit PDF der Bestellung und freundlichem KI-Text geht an die **Entscheider**; Kunden-Admins bekommen sie nur, wenn sie das im Konto einstellen. PPC-Admins sehen offene Freigaben ihrer Kunden in der Aufgabenliste der Admin-App.
+3. **Entscheidung:** Freigegeben wird über den Link nach Anmeldung mit Passkey (Kunde) bzw. in der Admin-App (PPC), abgelehnt mit Begründung. Die erste Entscheidung gilt, die anderen sehen sie sofort.
+4. **Nachvollziehbar:** Das Journal hält fest, **wer** entschieden hat (Benutzer und Art: Entscheider, Kunden-Admin, PPC-Admin). Die Bestellung und die Mail an Besteller und Entscheider zeigen es im Klartext, z. B. „freigegeben von PPC (Wolfgang Preier) im Auftrag“.
+5. **Eigene Bestellung:** Wer selbst bestellt, kann die eigene Bestellung nicht freigeben, außer er ist der einzige Freigabeberechtigte der Firma. Bestellt ein PPC-Admin im Auftrag des Kunden, gibt ein anderer Berechtigter frei.
+6. **Fristen:** Erinnerung nach 2 Werktagen; nach 14 Tagen verfällt die Anfrage. Journal: FIRMENFREIGABE_ANGEFORDERT, FIRMENFREIGABE_ERTEILT, FIRMENFREIGABE_ABGELEHNT, FREIGABERECHT_GEAENDERT (getrennt von BESTELLFREIGABE_* der PPC-Bestellgrenze, die nur PPC erteilt).
 
 ## Gutscheine und Aktionscodes (SV-08)
 

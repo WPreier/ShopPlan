@@ -16,10 +16,10 @@ Der Shop zeigt beiden dieselbe Oberfläche. Unterschiede entstehen nur durch die
 
 | Rolle | Darf |
 |---|---|
-| Inhaber | alles, Benutzer verwalten, Zahlarten, Mandate, Bestellungen freigeben |
-| Admin (Firmen-Admin) | Benutzer und Budgets verwalten, **Bestellungen freigeben** (8.12.2026), Lieferadressen; keine Zahlarten und Mandate |
+| Inhaber | alles, Benutzer verwalten, Zahlarten, Mandate, Freigaberecht vergeben; hat selbst das Freigaberecht |
+| Admin (Kunden-Admin) | Benutzer und Budgets verwalten, Lieferadressen; **darf Bestellungen freigeben, dem Entscheider gleichgestellt** (8.12.2026); keine Zahlarten und Mandate |
 | Besteller | Warenkorb, Bestellung bis zu einem Limit; darüber Freigabe nötig |
-| Freigeber | Bestellungen anderer freigeben |
+| Entscheider | keine eigene Rolle, sondern das Merkmal **Freigaberecht** an einem Account (jede Rolle außer Leser); beim Kunden hinterlegt und auf der Seite „Freigaben“ im Konto für alle Benutzer der Firma sichtbar |
 | Buchhaltung | Rechnungen, Belege, offene Posten, Mandate ansehen |
 | Leser | alles ansehen, nichts ändern |
 
@@ -29,7 +29,7 @@ Weitere Firmenfunktionen:
 - Rahmenkonditionen und Zahlart-Rabatte je Firma
 - Wiederbestellung früherer Bestellungen und Pakete
 - **Merk- und Bestelllisten** mit eigener Nummer `<Kundennummer>-L-<n>` (SV-04)
-- **Budgets** (0, je Mitarbeiter und Monat, je Firma und Monat) mit Freigabe per Mail an Inhaber, Firmen-Admin oder Freigeber (SV-05)
+- **Budgets** (0, je Mitarbeiter und Monat, je Firma und Monat) mit Freigabe durch Entscheider, Kunden-Admin oder PPC-Admin (gleichgestellt, SV-05, [35](35-verkauf-firmenfunktionen.md))
 - Packstationen als Lieferadresse für Paketversand (SV-23)
 - später: signierte MCP-Bestellschnittstelle (O-31)
 

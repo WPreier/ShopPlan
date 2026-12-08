@@ -2,6 +2,13 @@
 
 Ab Fassung 1.0.1 gilt: Jede Änderung, gleich von wem sie kommt (Wolfgang Preier oder weitere Prüfer), wird hier mit Wer, Was und Wann dokumentiert und bekommt die nächste Versionsnummer (Patch + 1).
 
+## 1.0.13 – 2026-12-08
+
+- Wer: Claude (Opus 5.5), nach der Vorgabe von Wolfgang Preier vom 8.12.2026, 22:48 Uhr.
+- **Freigaberecht je Account:** beim Kunden hinterlegt (Merkmal an einem Account, Inhaber hat es bei der Anlage); Seite „Freigaben“ im Firmenkonto zeigt allen Benutzern, wer entscheidet; Änderungen als FREIGABERECHT_GEAENDERT mit Mail an den Inhaber.
+- **Kunden-Admin und PPC-Admin sind dem Entscheider gleichgestellt** (PPC-Admin nach persönlicher Vereinbarung mit dem Chef; in der Admin-App mit Admin-Stufe 2; Klausel in R-03). Journal und Mails nennen, wer freigegeben hat.
+- Kap. 20 (Rollen: Kunden-Admin, Entscheider als Merkmal statt Rolle „Freigeber“), Kap. 35 (Freigabe-Tabelle und Regeln), Kap. 24 (R-03), Kap. 17 (Woche 19), Szenarien VK-21 bis VK-23 angepasst, neu VK-25 bis VK-27.
+
 ## 1.0.12 – 2026-12-08
 
 - Wer: Claude (Opus 5.5), nach den Antworten von Wolfgang Preier vom 8.12.2026, 22:31 Uhr, zu SV-01 bis SV-24.

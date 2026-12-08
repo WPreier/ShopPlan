@@ -1,4 +1,4 @@
-# ShopPlan 1.0.12 – Gesamtdokument
+# ShopPlan 1.0.13 – Gesamtdokument
 
 Automatisch erzeugt mit `gesamt/erzeugen.sh` aus den Einzeldateien dieses Repositorys. Maßgeblich sind die Einzeldateien; bei Abweichung gilt die Einzeldatei. Links zeigen auf die Einzeldateien im Repository.
 
@@ -6,7 +6,7 @@ Automatisch erzeugt mit `gesamt/erzeugen.sh` aus den Einzeldateien dieses Reposi
 
 Planung, Spezifikation und Dokumentation von **PPCShop**, dem selbst gebauten Webshop von PPC (Pilgersdorf) für IT-Komplettsysteme, Peripherie, Hosting und eigene Software-Abos.
 
-**Aktuelle Fassung: 1.0.12 vom 8. Dezember 2026** (in Prüfung; jede Änderung bekommt eine neue Versionsnummer und einen Eintrag im [CHANGELOG](../CHANGELOG.md))
+**Aktuelle Fassung: 1.0.13 vom 8. Dezember 2026** (in Prüfung; jede Änderung bekommt eine neue Versionsnummer und einen Eintrag im [CHANGELOG](../CHANGELOG.md))
 
 ### Kurz gesagt
 
@@ -82,7 +82,9 @@ Die rechtlichen Abschnitte ordnen Pflichten der technischen Umsetzung zu und ers
 
 ## 00 Übersicht
 
-Fassung 1.0.12 · Stand 8. Dezember 2026 · in Prüfung durch Wolfgang Preier und weitere Prüfer · ersetzt 1.0.11
+Fassung 1.0.13 · Stand 8. Dezember 2026 · in Prüfung durch Wolfgang Preier und weitere Prüfer · ersetzt 1.0.12
+
+> **Fassung 1.0.13 (8.12.2026), Freigaberecht:** Welche Accounts eines Kunden entscheiden, wird beim Kunden hinterlegt und im Kundenkonto angezeigt; Kunden-Admin und PPC-Admin sind bei Freigaben dem Entscheider gleichgestellt ([35](../docs/35-verkauf-firmenfunktionen.md), [20](../docs/20-kundenkonto.md)).
 
 > **Fassung 1.0.12 (8.12.2026), Verkaufsfunktionen bestätigt:** Wolfgang Preier hat SV-01 bis SV-24 bestätigt ([35](../docs/35-verkauf-firmenfunktionen.md)). Neu: Freigaben im Firmenkonto auch durch den Firmen-Admin; OCI-Punchout und cXML (SV-07) später als X-10; Vergleichslisten (SV-11) in der nächsten Version, Daten ab Start; derzeit ein Lager plus Distributoren (SV-16); Zusatzleistungen im selben Ablauf wie Zubehör (SV-17 = SV-10).
 
@@ -2229,8 +2231,8 @@ Die alten Startnummern 0 bis 5 entsprechen diesen Stufen. Die Wochenangaben „n
 | 16 | Paket, MCP, Gesamtprüfung | erster vollständiger Angriffstag je Angreifer und Wiederanlauf-Übung mit Stoppuhr ([32](../docs/32-selbstangriff-sicherheit.md)); Lasttest mit je zwei Edge- und App-Knoten (SKA-01 bis SKA-06), Paketdienst, ppc-mcp (anonym, Warenkorb vorbereiten, Ticket-Stub), OSS-Meldedaten, Inventur, Lasttest, KI-Gesamtprüfung, eigene Sicherheitsprüfung | LIE-06, MCP-01 bis MCP-03, OSS-01 bis OSS-03, alle A-Szenarien grün |
 | 17 | Zustellung im Browser | Zusteller-ID mit Passkey, Standort alle 5 Minuten bei geöffneter Seite (Wake Lock), Live-Verfolgung mit Alarmen, Routendienst Valhalla mit OSM-Daten Mitteleuropa (Routing-VM), Passwortsafe mit Passkey-PRF, Zeiterfassung mit GPS und Übernahme in Rechnungen | LIE-11 bis LIE-18 → **Start 3: Zustellung und Live-Verfolgung** |
 | 18 | Lokale KI | KI-VM (mit oder ohne GPU), ollama, Modellauswahl mit Prüfsatz, `ppc-ki`, pgvector, tägliche RAG, **KI-Suche** neben der klassischen Suche, Mailvorlagen per KI (SV-13, SV-20); **KI-VO (1.0.11): KI-Akte und Einstufung H-11, Hinweis und maschinenlesbare Kennzeichnung (Mail-Kopfzeile, XMP), Stichprobe H-12, Abschalten bei Fehler H-13** | KI-01 bis KI-05, HER-13 bis HER-18 |
-| 19 | Firmen und Angebote | **Angebotsanfrage aus dem Warenkorb ohne Anmeldung** mit PDF und KI-Mail, **KI-Angebots-Konfigurator** ([37](../docs/37-servicedienste-ideen.md)), **Merk- und Bestelllisten** mit Nummer, **Budgets und Freigaben** mit Mail an Inhaber, Firmen-Admin oder Freigeber, **Mail-Bestellung** per KI als Warenkorb-Entwurf (SV-02 bis SV-05); Vergleichslisten (SV-11) nur Daten, Anzeige in der nächsten Version | VK-01 bis VK-10, KI-06 bis KI-10 |
-| 20 | Verkaufshilfen | **Gutscheine und Aktionscodes**, **Bewertungen mit 1 bis 5 Pinguinen**, **Zubehör und Zusatzleistungen im gemeinsamen Block „passt dazu“** (Admin und KI, SV-10 = SV-17), Lagerbericht und Abwertung für das eine Lager; Umlagerung, Lagerwahl und Inventur je Lager erst mit dem zweiten Lager ([38](../docs/38-mehrere-laeger-aufwand.md)) (SV-08, SV-10, SV-12, SV-16, SV-17) | VK-11 bis VK-24, LAG-03 bis LAG-05 (LAG-01, LAG-02, LAG-06 erst mit dem zweiten Lager) → **Start 4: Verkaufs- und Firmenfunktionen** |
+| 19 | Firmen und Angebote | **Angebotsanfrage aus dem Warenkorb ohne Anmeldung** mit PDF und KI-Mail, **KI-Angebots-Konfigurator** ([37](../docs/37-servicedienste-ideen.md)), **Merk- und Bestelllisten** mit Nummer, **Budgets und Freigaben** (Freigaberecht je Account hinterlegt und im Konto angezeigt; Entscheider, Kunden-Admin und PPC-Admin gleichgestellt), **Mail-Bestellung** per KI als Warenkorb-Entwurf (SV-02 bis SV-05); Vergleichslisten (SV-11) nur Daten, Anzeige in der nächsten Version | VK-01 bis VK-10, KI-06 bis KI-10 |
+| 20 | Verkaufshilfen | **Gutscheine und Aktionscodes**, **Bewertungen mit 1 bis 5 Pinguinen**, **Zubehör und Zusatzleistungen im gemeinsamen Block „passt dazu“** (Admin und KI, SV-10 = SV-17), Lagerbericht und Abwertung für das eine Lager; Umlagerung, Lagerwahl und Inventur je Lager erst mit dem zweiten Lager ([38](../docs/38-mehrere-laeger-aufwand.md)) (SV-08, SV-10, SV-12, SV-16, SV-17) | VK-11 bis VK-27, LAG-03 bis LAG-05 (LAG-01, LAG-02, LAG-06 erst mit dem zweiten Lager) → **Start 4: Verkaufs- und Firmenfunktionen** |
 | 21 | Servicedienste | **Anlagenverzeichnis** (Geräte-Erfassung durch den Kunden, Unterstützungsende mit Quelle, Quartalsbericht PDF/A mit Siegel und Prüfseite, Angebotsentwürfe), **Zero-Touch-Nachbestellung** (Codes, mobile Bestellseite, Etikett) ([37](../docs/37-servicedienste-ideen.md)) | DZ-01 bis DZ-06, ZT-01 bis ZT-05 → **Start 5: Servicedienste** |
 | später | Handy-Apps | iPhone- und Android-App nach [25](../docs/25-kunden-app.md), rund 4 Wochen, nur bei Bedarf; mPAY24-Plugin nur bei Bedarf | APP-01 bis APP-09 |
 
@@ -2438,10 +2440,10 @@ Der Shop zeigt beiden dieselbe Oberfläche. Unterschiede entstehen nur durch die
 
 | Rolle | Darf |
 |---|---|
-| Inhaber | alles, Benutzer verwalten, Zahlarten, Mandate, Bestellungen freigeben |
-| Admin (Firmen-Admin) | Benutzer und Budgets verwalten, **Bestellungen freigeben** (8.12.2026), Lieferadressen; keine Zahlarten und Mandate |
+| Inhaber | alles, Benutzer verwalten, Zahlarten, Mandate, Freigaberecht vergeben; hat selbst das Freigaberecht |
+| Admin (Kunden-Admin) | Benutzer und Budgets verwalten, Lieferadressen; **darf Bestellungen freigeben, dem Entscheider gleichgestellt** (8.12.2026); keine Zahlarten und Mandate |
 | Besteller | Warenkorb, Bestellung bis zu einem Limit; darüber Freigabe nötig |
-| Freigeber | Bestellungen anderer freigeben |
+| Entscheider | keine eigene Rolle, sondern das Merkmal **Freigaberecht** an einem Account (jede Rolle außer Leser); beim Kunden hinterlegt und auf der Seite „Freigaben“ im Konto für alle Benutzer der Firma sichtbar |
 | Buchhaltung | Rechnungen, Belege, offene Posten, Mandate ansehen |
 | Leser | alles ansehen, nichts ändern |
 
@@ -2451,7 +2453,7 @@ Weitere Firmenfunktionen:
 - Rahmenkonditionen und Zahlart-Rabatte je Firma
 - Wiederbestellung früherer Bestellungen und Pakete
 - **Merk- und Bestelllisten** mit eigener Nummer `<Kundennummer>-L-<n>` (SV-04)
-- **Budgets** (0, je Mitarbeiter und Monat, je Firma und Monat) mit Freigabe per Mail an Inhaber, Firmen-Admin oder Freigeber (SV-05)
+- **Budgets** (0, je Mitarbeiter und Monat, je Firma und Monat) mit Freigabe durch Entscheider, Kunden-Admin oder PPC-Admin (gleichgestellt, SV-05, [35](../docs/35-verkauf-firmenfunktionen.md))
 - Packstationen als Lieferadresse für Paketversand (SV-23)
 - später: signierte MCP-Bestellschnittstelle (O-31)
 
@@ -2675,7 +2677,7 @@ Entwürfe entstehen im nächsten Schritt (V-12) und werden vor Start 1 von einer
 |---|---|---|---|
 | R-01 | **Impressum und Offenlegung** | Name, Anschrift, Kontakt, UID, Unternehmensgegenstand, Gewerbebehörde, Kammer, anwendbare Vorschriften, Medieninhaber, Grundlegende Richtung | § 5 ECG, § 25 MedienG, § 14 UGB, § 63 GewO |
 | R-02 | **AGB für Verbraucher** | Vertragsschluss, Preise, Lieferung, Zahlung, Eigentumsvorbehalt, Rücktritt, Gewährleistung, Haftung im zulässigen Rahmen, Datenlöschung/Entsorgung | ABGB, KSchG, FAGG, VGG |
-| R-03 | **AGB für Unternehmer** | wie R-02, dazu Rechnungskauf, Skonto, Verzugszinsen, Mahnspesen, Gewährleistungsbeschränkung, Rügepflicht, Eigentumsvorbehalt, Gerichtsstand | UGB, ABGB |
+| R-03 | **AGB für Unternehmer** | wie R-02, dazu **Freigaben im Firmenkonto** (Entscheider, Kunden-Admins und PPC im Auftrag des Kunden dürfen Bestellungen freigeben, 1.0.13), Rechnungskauf, Skonto, Verzugszinsen, Mahnspesen, Gewährleistungsbeschränkung, Rügepflicht, Eigentumsvorbehalt, Gerichtsstand | UGB, ABGB |
 | R-04 | **Widerrufsbelehrung** (Rücktrittsbelehrung) nach Muster, getrennt für Waren, Dienstleistungen und digitale Inhalte | Frist, Ausübung, **Widerrufsbutton**, Folgen, Wertersatz | FAGG Anhang I, § 13a |
 | R-05 | **Muster-Widerrufsformular** | | FAGG Anhang I Teil B |
 | R-06 | **Datenschutzerklärung** | Verantwortlicher, Zwecke, Rechtsgrundlagen, Empfänger, Fristen, Rechte, Beschwerde, keine Cookies außer Sitzung, Logs | Art 13 DSGVO, § 165 TKG |
@@ -3699,7 +3701,7 @@ Szenarien: KI-01 bis KI-08 in [tests/szenarien.md](../tests/szenarien.md).
 
 > **Korrektur 1.0.5:** CSV: der angemeldete Kunde lädt sie selbst in seinen Warenkorb (O-84 entschieden). Jeder Auftrag hat eine Auftragsakte mit parallelen Teilzuständen; Startseite der Admin-App ist die zentrale Aufgabenliste ([42](../docs/42-geschaeftsregeln-ablaeufe.md), Abschnitt 6, 7, 9).
 
-Grundlage ist der Vergleich mit den europäischen Shopsystemen im Review 0.0.4, Abschnitt 11. Wolfgang Preier hat am 6.12.2026 (23:33 Uhr) zu jedem Punkt entschieden und am **8.12.2026 (22:31 Uhr) alle Punkte noch einmal bestätigt** (Fassung 1.0.12). Dabei kamen vier Präzisierungen: SV-07 wird **später** umgesetzt, SV-11 **nicht in der ersten Fassung, aber vorbereitet**, SV-16 **derzeit ein Lager plus Distributoren**, SV-17 **folgt demselben Ablauf wie SV-10**; dazu: **Freigaben im Firmenkonto darf auch der Firmen-Admin erteilen**, nicht nur der Chef. Dieses Kapitel beschreibt die Umsetzung.
+Grundlage ist der Vergleich mit den europäischen Shopsystemen im Review 0.0.4, Abschnitt 11. Wolfgang Preier hat am 6.12.2026 (23:33 Uhr) zu jedem Punkt entschieden und am **8.12.2026 (22:31 Uhr) alle Punkte noch einmal bestätigt** (Fassung 1.0.12). Dabei kamen vier Präzisierungen: SV-07 wird **später** umgesetzt, SV-11 **nicht in der ersten Fassung, aber vorbereitet**, SV-16 **derzeit ein Lager plus Distributoren**, SV-17 **folgt demselben Ablauf wie SV-10**; dazu: **Freigaben im Firmenkonto darf auch der Firmen-Admin erteilen**, nicht nur der Chef. Präzisiert am 8.12.2026, 22:48 (Fassung 1.0.13): **Kunden-Admin und PPC-Admin sind bei Freigaben dem Entscheider des Kunden gleichgestellt**; welche Accounts entscheiden, wird beim Kunden hinterlegt und im Kundenkonto angezeigt. Dieses Kapitel beschreibt die Umsetzung.
 
 ### Übersicht der Entscheidungen
 
@@ -3709,7 +3711,7 @@ Grundlage ist der Vergleich mit den europäischen Shopsystemen im Review 0.0.4, 
 | SV-02 | Angebotsanfrage aus dem Warenkorb | **ja, auch ohne Anmeldung**; lokaler KI-Agent erstellt PDF und freundliche Mail | unten, [34](../docs/34-ki-lokal.md) |
 | SV-03 | Schnellbestellung | **per API und Mail** (KI liest), später Telefon und WhatsApp mit KI; **CSV-Upload in den eigenen Warenkorb auf der Webseite** (O-84, 8.12.2026) | unten |
 | SV-04 | Merk- und Bestelllisten | **ja**, beliebig viele je Kunde; jede Liste hat eine virtuelle Artikelnummer **`<Kundennummer>-L-<laufende Nummer>`** | unten |
-| SV-05 | Budgets und Freigaben im Firmenkonto | **ja**: Budget 0 (jede Bestellung braucht Freigabe), Budget je Mitarbeiter und Monat (z. B. 1.000 €) oder je Firma und Monat; Freigabe per Mail an die Freigabeberechtigten (**Inhaber, Firmen-Admin** oder benannter Freigeber, 8.12.2026) mit PDF und KI-Mail | unten |
+| SV-05 | Budgets und Freigaben im Firmenkonto | **ja**: Budget 0 (jede Bestellung braucht Freigabe), Budget je Mitarbeiter und Monat (z. B. 1.000 €) oder je Firma und Monat; Freigabe durch **Entscheider** (Accounts mit hinterlegtem Freigaberecht), **Kunden-Admin** oder **PPC-Admin**, alle gleichgestellt (8.12.2026); Mail mit PDF und KI-Text an die Entscheider | unten |
 | SV-06 | Kundenpreise, eigenes Sortiment | Kundenpreise **ja**; kundenindividuelles Sortiment **nein** | vorhanden ([07](../docs/07-import-preis.md)) |
 | SV-07 | OCI-Punchout, cXML | **später** (8.12.2026): nicht im Start, für eine spätere Fassung vorgesehen; bräuchte kundenindividuelle Anbindung | Erweiterung X-10 ([43](../docs/43-erweiterungskatalog.md)) |
 | SV-08 | Gutscheine und Aktionscodes | **ja**: jeder Gutschein ist eine **virtuelle Artikelnummer** (Gutschrift absolut oder in Prozent); **Aktionscodes** legt nur der Admin zentral an, sie gelten für alle (z. B. `BlackFriday27`, `Muttertag28`: −10 % auf alles für einen Tag) | unten |
@@ -3781,7 +3783,21 @@ Journal: ANGEBOT_ANGEFRAGT, ANGEBOT_ERSTELLT, ANGEBOT_ANGENOMMEN, ANGEBOT_ABGELA
 | **je Firma und Monat** | gemeinsamer Topf aller Besteller |
 | Bestellgrenze 1.000 € je Warenkorb ([08](../docs/08-zahlung.md)) | gilt zusätzlich, ist die Grenze von **PPC** und braucht die Freigabe durch PPC |
 
-**Freigabe:** Freigeben dürfen der **Inhaber (Chef)**, jeder **Firmen-Admin** und benannte **Freigeber** (Rollen in [20](../docs/20-kundenkonto.md); Vorgabe 8.12.2026). Alle Freigabeberechtigten bekommen eine Mail mit PDF der Bestellung und einem freundlichen, von der KI geschriebenen Text; die erste Entscheidung gilt, die anderen sehen sie sofort. Freigegeben wird über den Link nach Anmeldung mit Passkey oder abgelehnt mit Begründung; das Journal hält fest, **wer** entschieden hat (Rolle und Benutzer). Wer selbst bestellt, kann die eigene Bestellung nicht freigeben, außer er ist der einzige Freigabeberechtigte der Firma. Erinnerung nach 2 Werktagen; nach 14 Tagen verfällt die Anfrage. Journal: FIRMENFREIGABE_ANGEFORDERT, FIRMENFREIGABE_ERTEILT, FIRMENFREIGABE_ABGELEHNT (getrennt von BESTELLFREIGABE_* der PPC-Bestellgrenze).
+**Freigabe (Vorgabe 8.12.2026, 22:48, Fassung 1.0.13):**
+
+| Wer | darf freigeben | Grundlage |
+|---|---|---|
+| **Entscheider** des Kunden | ja | Account mit dem Merkmal **Freigaberecht**, beim Kunden hinterlegt; der Inhaber hat es bei der Anlage, weitere Accounts bekommen es vom Inhaber oder vom PPC-Admin |
+| **Kunden-Admin** | ja, dem Entscheider gleichgestellt | Rolle Admin im Firmenkonto ([20](../docs/20-kundenkonto.md)); Kunden-Admins sind selten die Entscheider, dürfen aber freigeben |
+| **PPC-Admin** | ja, dem Entscheider gleichgestellt | persönliche Vereinbarung mit dem Chef des Kunden; Klausel in den AGB für Unternehmer (R-03, [24](../docs/24-rechtstexte.md)); Freigabe in der Admin-App mit Admin-Stufe 2, Audit-Eintrag |
+| Besteller, Buchhaltung, Leser | nein | – |
+
+1. **Sichtbar im Kundenkonto:** Die Seite „Freigaben“ im Firmenkonto zeigt, **welche Accounts das Freigaberecht haben** (Name, Rolle, seit wann, eingetragen von), und den festen Hinweis: „Freigaben können außerdem alle Kunden-Admins und PPC im Auftrag erteilen.“ So entsteht keine Verwirrung, wer entscheidet. Jede Änderung am Freigaberecht ist ein Journal-Ereignis (FREIGABERECHT_GEAENDERT) und geht als Mail an den Inhaber.
+2. **Benachrichtigung:** Die Mail mit PDF der Bestellung und freundlichem KI-Text geht an die **Entscheider**; Kunden-Admins bekommen sie nur, wenn sie das im Konto einstellen. PPC-Admins sehen offene Freigaben ihrer Kunden in der Aufgabenliste der Admin-App.
+3. **Entscheidung:** Freigegeben wird über den Link nach Anmeldung mit Passkey (Kunde) bzw. in der Admin-App (PPC), abgelehnt mit Begründung. Die erste Entscheidung gilt, die anderen sehen sie sofort.
+4. **Nachvollziehbar:** Das Journal hält fest, **wer** entschieden hat (Benutzer und Art: Entscheider, Kunden-Admin, PPC-Admin). Die Bestellung und die Mail an Besteller und Entscheider zeigen es im Klartext, z. B. „freigegeben von PPC (Wolfgang Preier) im Auftrag“.
+5. **Eigene Bestellung:** Wer selbst bestellt, kann die eigene Bestellung nicht freigeben, außer er ist der einzige Freigabeberechtigte der Firma. Bestellt ein PPC-Admin im Auftrag des Kunden, gibt ein anderer Berechtigter frei.
+6. **Fristen:** Erinnerung nach 2 Werktagen; nach 14 Tagen verfällt die Anfrage. Journal: FIRMENFREIGABE_ANGEFORDERT, FIRMENFREIGABE_ERTEILT, FIRMENFREIGABE_ABGELEHNT, FREIGABERECHT_GEAENDERT (getrennt von BESTELLFREIGABE_* der PPC-Bestellgrenze, die nur PPC erteilt).
 
 ### Gutscheine und Aktionscodes (SV-08)
 
@@ -6142,6 +6158,13 @@ Erst nach deiner Entscheidung werden die Punkte in den Plan übernommen (dann Fa
 ## Änderungen
 
 Ab Fassung 1.0.1 gilt: Jede Änderung, gleich von wem sie kommt (Wolfgang Preier oder weitere Prüfer), wird hier mit Wer, Was und Wann dokumentiert und bekommt die nächste Versionsnummer (Patch + 1).
+
+### 1.0.13 – 2026-12-08
+
+- Wer: Claude (Opus 5.5), nach der Vorgabe von Wolfgang Preier vom 8.12.2026, 22:48 Uhr.
+- **Freigaberecht je Account:** beim Kunden hinterlegt (Merkmal an einem Account, Inhaber hat es bei der Anlage); Seite „Freigaben“ im Firmenkonto zeigt allen Benutzern, wer entscheidet; Änderungen als FREIGABERECHT_GEAENDERT mit Mail an den Inhaber.
+- **Kunden-Admin und PPC-Admin sind dem Entscheider gleichgestellt** (PPC-Admin nach persönlicher Vereinbarung mit dem Chef; in der Admin-App mit Admin-Stufe 2; Klausel in R-03). Journal und Mails nennen, wer freigegeben hat.
+- Kap. 20 (Rollen: Kunden-Admin, Entscheider als Merkmal statt Rolle „Freigeber“), Kap. 35 (Freigabe-Tabelle und Regeln), Kap. 24 (R-03), Kap. 17 (Woche 19), Szenarien VK-21 bis VK-23 angepasst, neu VK-25 bis VK-27.
 
 ### 1.0.12 – 2026-12-08
 
