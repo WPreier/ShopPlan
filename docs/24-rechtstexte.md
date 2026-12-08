@@ -10,7 +10,7 @@ Entwürfe entstehen im nächsten Schritt (V-12) und werden vor Start 1 von einer
 |---|---|---|---|
 | R-01 | **Impressum und Offenlegung** | Name, Anschrift, Kontakt, UID, Unternehmensgegenstand, Gewerbebehörde, Kammer, anwendbare Vorschriften, Medieninhaber, Grundlegende Richtung | § 5 ECG, § 25 MedienG, § 14 UGB, § 63 GewO |
 | R-02 | **AGB für Verbraucher** | Vertragsschluss, Preise, Lieferung, Zahlung, Eigentumsvorbehalt, Rücktritt, Gewährleistung, Haftung im zulässigen Rahmen, Datenlöschung/Entsorgung | ABGB, KSchG, FAGG, VGG |
-| R-03 | **AGB für Unternehmer** | wie R-02, dazu Rechnungskauf, Skonto, Verzugszinsen, Mahnspesen, Gewährleistungsbeschränkung, Rügepflicht, Eigentumsvorbehalt, Gerichtsstand | UGB, ABGB |
+| R-03 | **AGB für Unternehmer** | wie R-02, dazu **Freigaben im Firmenkonto** (Entscheider, Kunden-Admins und PPC im Auftrag des Kunden dürfen Bestellungen freigeben, 1.0.13), Rechnungskauf, Skonto, Verzugszinsen, Mahnspesen, Gewährleistungsbeschränkung, Rügepflicht, Eigentumsvorbehalt, Gerichtsstand | UGB, ABGB |
 | R-04 | **Widerrufsbelehrung** (Rücktrittsbelehrung) nach Muster, getrennt für Waren, Dienstleistungen und digitale Inhalte | Frist, Ausübung, **Widerrufsbutton**, Folgen, Wertersatz | FAGG Anhang I, § 13a |
 | R-05 | **Muster-Widerrufsformular** | | FAGG Anhang I Teil B |
 | R-06 | **Datenschutzerklärung** | Verantwortlicher, Zwecke, Rechtsgrundlagen, Empfänger, Fristen, Rechte, Beschwerde, keine Cookies außer Sitzung, Logs | Art 13 DSGVO, § 165 TKG |

@@ -1,6 +1,10 @@
 # 00 Übersicht
 
-Fassung 1.0.11 · Stand 8. Dezember 2026 · in Prüfung durch Wolfgang Preier und weitere Prüfer · ersetzt 1.0.10
+Fassung 1.0.13 · Stand 8. Dezember 2026 · in Prüfung durch Wolfgang Preier und weitere Prüfer · ersetzt 1.0.12
+
+> **Fassung 1.0.13 (8.12.2026), Freigaberecht:** Welche Accounts eines Kunden entscheiden, wird beim Kunden hinterlegt und im Kundenkonto angezeigt; Kunden-Admin und PPC-Admin sind bei Freigaben dem Entscheider gleichgestellt ([35](35-verkauf-firmenfunktionen.md), [20](20-kundenkonto.md)).
+
+> **Fassung 1.0.12 (8.12.2026), Verkaufsfunktionen bestätigt:** Wolfgang Preier hat SV-01 bis SV-24 bestätigt ([35](35-verkauf-firmenfunktionen.md)). Neu: Freigaben im Firmenkonto auch durch den Firmen-Admin; OCI-Punchout und cXML (SV-07) später als X-10; Vergleichslisten (SV-11) in der nächsten Version, Daten ab Start; derzeit ein Lager plus Distributoren (SV-16); Zusatzleistungen im selben Ablauf wie Zubehör (SV-17 = SV-10).
 
 > **Fassung 1.0.11 (8.12.2026), KI-Verordnung vollständig:** O-89 geklärt (gemeint war der AI Act). PPC ist **Anbieter und Betreiber** der eigenen KI; Rollen, Verbote, feste Einsatzregeln (keine KI bei Bonität, Personal, Biometrie, Sicherheitsfunktionen), maschinenlesbare Kennzeichnung, KI-Akte und Abläufe H-11 bis H-14 in [44](44-herstellerpflichten-konformitaet.md), Abschnitt 8. O-88 entschieden: Simulatoren im Repository ShopTest ([31](31-schnittstellentests-risiko.md), Umsetzungsstand und Rückgabecodes angeglichen).
 

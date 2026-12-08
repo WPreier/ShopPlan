@@ -2,6 +2,24 @@
 
 Ab Fassung 1.0.1 gilt: Jede Änderung, gleich von wem sie kommt (Wolfgang Preier oder weitere Prüfer), wird hier mit Wer, Was und Wann dokumentiert und bekommt die nächste Versionsnummer (Patch + 1).
 
+## 1.0.13 – 2026-12-08
+
+- Wer: Claude (Opus 5.5), nach der Vorgabe von Wolfgang Preier vom 8.12.2026, 22:48 Uhr.
+- **Freigaberecht je Account:** beim Kunden hinterlegt (Merkmal an einem Account, Inhaber hat es bei der Anlage); Seite „Freigaben“ im Firmenkonto zeigt allen Benutzern, wer entscheidet; Änderungen als FREIGABERECHT_GEAENDERT mit Mail an den Inhaber.
+- **Kunden-Admin und PPC-Admin sind dem Entscheider gleichgestellt** (PPC-Admin nach persönlicher Vereinbarung mit dem Chef; in der Admin-App mit Admin-Stufe 2; Klausel in R-03). Journal und Mails nennen, wer freigegeben hat.
+- Kap. 20 (Rollen: Kunden-Admin, Entscheider als Merkmal statt Rolle „Freigeber“), Kap. 35 (Freigabe-Tabelle und Regeln), Kap. 24 (R-03), Kap. 17 (Woche 19), Szenarien VK-22 bis VK-24 angepasst, neu VK-26 bis VK-28; doppelte Nummer VK-21 aus 1.0.12 behoben.
+
+## 1.0.12 – 2026-12-08
+
+- Wer: Claude (Opus 5.5), nach den Antworten von Wolfgang Preier vom 8.12.2026, 22:31 Uhr, zu SV-01 bis SV-24.
+- **SV-01 bis SV-24 bestätigt** (Kap. 35). Präzisierungen:
+  - SV-01: keine Gastbestellung, Laufkundschaft wird bewusst in Kauf genommen.
+  - SV-07 (OCI-Punchout, cXML): **später**, als Erweiterung X-10 in Kap. 43.
+  - SV-11 (Vergleichslisten): nicht in der ersten Fassung; Merkmalsvorlagen und Werte ab Start im Katalog, Anzeige in der nächsten Version (O-66, Kap. 17 Woche 19).
+  - SV-16: derzeit ein Lager (Pilgersdorf) und die Distributoren; Umlagerung, Lagerwahl und Inventur je Lager erst mit dem zweiten Lager (Kap. 17 Woche 20, LAG-01, LAG-02, LAG-06 auf C).
+  - SV-17 gleich SV-10: Zubehör und Zusatzleistungen im gemeinsamen Block „passt dazu“, vom Admin gepflegt, von der KI vorgeschlagen (Kap. 34, 35).
+- **Freigaben im Firmenkonto** dürfen Inhaber, **Firmen-Admin** und benannte Freigeber erteilen; erste Entscheidung gilt, Journal mit Rolle und Benutzer, keine Freigabe der eigenen Bestellung, außer bei nur einem Freigabeberechtigten (Kap. 20 neue Rolle Admin, Kap. 35). Szenarien VK-22 bis VK-25 (in 1.0.13 umnummeriert, VK-21 war schon vergeben).
+
 ## 1.0.11 – 2026-12-08
 
 - Wer: Claude (Opus 5.5), nach der Antwort von Wolfgang Preier vom 8.12.2026, 19:43 Uhr („Ich meinte AI Act, nicht DCA.“) und seiner Wahl ShopTest für die Simulatoren.
