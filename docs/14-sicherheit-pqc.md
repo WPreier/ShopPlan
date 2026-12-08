@@ -25,8 +25,8 @@ Siegel, Manifeste, Releases und BuErf-Pakete signiert `ppc-signer` mit eigenen S
 | ppc-edge, ppc-payhook, ppc-mcp → ppc-core | TLS 1.3, X25519MLKEM768 | Let's-Encrypt-Zertifikat von ppc-core; HMAC-Signatur je Anfrage |
 | ppc-core → PostgreSQL, Redis | TLS 1.3, X25519MLKEM768 (OpenSSL 3.5) | Let's-Encrypt-Zertifikat; scram-sha-256 bzw. ACL-Passwort |
 | ppc-core, ppc-ledger → ppc-signer | TLS 1.3, X25519MLKEM768 | HMAC je Client und Zweck |
-| Admin-PC → admin.<shop> | TLS 1.3 über die Windows-TLS-Bibliothek; hybrid bevorzugt, X25519 als Rückfall (O-13 entschieden) | Passkey; jede Änderung mit Passkey bestätigt |
-| Zustellseite im Browser → konto.<shop> | TLS 1.3 | Passkey mit Zusteller-ID; Passwortsafe mit aus dem Passkey abgeleitetem Schlüssel (PRF) verschlüsselt |
+| Admin-PC → admin.ppcshop.online | TLS 1.3 über die Windows-TLS-Bibliothek; hybrid bevorzugt, X25519 als Rückfall (O-13 entschieden) | Passkey; jede Änderung mit Passkey bestätigt |
+| Zustellseite im Browser → konto.ppcshop.online | TLS 1.3 | Passkey mit Zusteller-ID; Passwortsafe mit aus dem Passkey abgeleitetem Schlüssel (PRF) verschlüsselt |
 | ppc-bank → Bank | EBICS 3.0 über TLS | EBICS-Schlüssel der Bank |
 | Siegel, Manifeste, Releases, BuErf-Pakete | – | Ed25519 **und** ML-DSA-65, beide Pflicht |
 | Sicherungen | Sache des Rechenzentrums; Datenbanksicherungen zusätzlich mit AES-256-GCM, Schlüssel gekapselt mit ML-KEM-768 + X25519 | – |

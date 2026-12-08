@@ -24,7 +24,7 @@ Grundlage: § 174 TKG 2021 und DSGVO (Prüfung V-09). Alarme sind auf 50 je Kont
 - idealo (CSV)
 - Google Merchant Center (XML)
 
-Inhalt: Artikel, EAN, Herstellernummer, Bruttopreis, Versandkosten, Lieferprognose, Link, Bild. Die Feeds liegen unter `www.<shop>/feeds/`; die Portale holen sie ab. Händlerkonten: V-15.
+Inhalt: Artikel, EAN, Herstellernummer, Bruttopreis, Versandkosten, Lieferprognose, Link, Bild. Die Feeds liegen unter `www.ppcshop.online/feeds/`; die Portale holen sie ab. Händlerkonten: V-15.
 
 ## Marktpreise
 

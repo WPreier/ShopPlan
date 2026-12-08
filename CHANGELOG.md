@@ -2,6 +2,18 @@
 
 Ab Fassung 1.0.1 gilt: Jede Änderung, gleich von wem sie kommt (Wolfgang Preier oder weitere Prüfer), wird hier mit Wer, Was und Wann dokumentiert und bekommt die nächste Versionsnummer (Patch + 1).
 
+## 1.0.7 – 2026-12-08
+
+- Wer: Claude (Opus 5.5), nach den Antworten von Wolfgang Preier vom 8.12.2026, 01:50 Uhr.
+- **Domain** `ppcshop.online` (O-29): Platzhalter `<shop>` in allen Kapiteln, Tests und im Rechtsregister ersetzt.
+- **Entschieden:** O-02 (Gewicht exakt mit Waage), O-21 (qualifizierter eIDAS-Zeitstempel für das Tagessiegel, V-39), O-28 (GISA: Handelsgewerbe 10457535, IT-Dienstleistungen 10457719), O-30 (Admin nur aus dem Büronetz, Fernzugriff über das VPN des Büros, externes Transportnetz ohne Verbindung zum Admin-Netz), O-63 (eigene externe Server), O-77 (erster Dienstag 20:00), O-81 (D2 anderer Proxmox-Cluster in anderem Raum, doppelte 100-Gbit/s-LWL; D3 außerhalb), O-83 (75 €/h, 0,35 €/km), O-84 (CSV-Upload durch den Kunden in den eigenen Warenkorb).
+- **Später:** O-09 (WORM; Zwischenlösung eigener Objektspeicher mit Objektsperre), O-14 und O-15 (2027), O-18, O-33, O-62, O-65, O-66, O-69, O-70, O-71. O-31, O-48, O-52, O-57 gehören zum späteren App-Paket (Kap. 25).
+- **O-54:** PPC hat bereits Mitarbeiter; Betriebsvereinbarung bzw. Zustimmung vor der Nutzung der Zustellseite mit Standort (Kap. 09).
+- **Vorschläge:** Ticketschnittstelle in beide Richtungen (O-24, Kap. 11); Entsperren des Signierdienstes über Clevis/Tang statt virtuellem TPM, mit Erklärung (O-32, Kap. 06).
+- **sedat geprüft (O-61, Kap. 28):** im öffentlichen Stand 0.2.6 vorhanden sind Mehrfachinstanzen, Angriffssperren und geteilte Sperrliste; Upstream-Pools, Gesundheitsprüfung, Limits und Netzfilter je Route sowie Austausch zwischen Rechnern wurden nicht gefunden. Bestätigung durch Wolfgang offen.
+- **Rechtsquellen:** Kennungen NISG 2026 (20013065) und GütbefG 1995 (10007643) in `recht/quellen.tsv` korrigiert (O-64, O-73).
+- **O-46 entfernt** (betrifft nicht den Shop); Hinweis auf die Website in Kap. 23 entfernt.
+
 ## 1.0.6 – 2026-12-07
 
 - Wer: Claude (Opus 5.5), nach den Entscheidungen von Wolfgang Preier vom 7.12.2026, 23:31 Uhr (Entscheidungskarten).

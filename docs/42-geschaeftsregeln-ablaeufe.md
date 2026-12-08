@@ -21,7 +21,7 @@ O-49 ist damit beantwortet; die Vereinbarung R-41 bleibt für den Wunschweg Bank
 
 Die Zustellstaffel und die kostenlose Zustellung für Kunden mit Abnahmevertrag **bleiben**. Neu ist, dass jede kostenlose Leistung **intern gerechnet** wird.
 
-Beispiel: Ware 500 € netto mit 20 % Aufschlag ergibt rund 83 € Rohertrag. Eine Zustellung mit 2,5 h einfacher Fahrzeit kostet hin und zurück 5 h; bei einem kalkulatorischen Wert von 105 €/h sind das 525 €. Der Deckungsbeitrag dieser Lieferung wäre −442 € (ohne Fahrzeug, Einrichtung, Zahlungsgebühren). Der Zeitwert ist keine Barausgabe, zeigt aber den Verzicht.
+Beispiel: Ware 500 € netto mit 20 % Aufschlag ergibt rund 83 € Rohertrag. Eine Zustellung mit 2,5 h einfacher Fahrzeit kostet hin und zurück 5 h; mit dem internen Satz von 75 €/h sind das 375 €, dazu bei rund 400 km × 0,35 € = 140 €. Der Deckungsbeitrag dieser Lieferung wäre rund −432 € (ohne Einrichtung und Zahlungsgebühren). Der Zeitwert ist keine Barausgabe, zeigt aber den Verzicht.
 
 **Drei Kalkulationsebenen:**
 
@@ -31,7 +31,7 @@ Beispiel: Ware 500 € netto mit 20 % Aufschlag ergibt rund 83 € Rohertrag. Ei
 | **Deckungsbeitrag** | Gestehungspreis + Zahlungsgebühren + Rabatte + erwartete Rückgaben + **Zustellkosten** (Fahrzeit hin und zurück × interner Stundensatz + km × km-Satz) |
 | Betriebliche Wirtschaftlichkeit | zusätzlich Arbeitszeit, Infrastruktur, Lager, sonstige Kosten |
 
-Die Admin-App zeigt je **Bestellung**, je **Kunde** und je **Quartal** den Deckungsbeitrag. Liegt er bei einem Kunden über zwei Quartale unter null, entsteht eine Aufgabe „Kundenbeziehung prüfen“. Eine Regel wird dadurch **nicht** automatisch geändert. Interner Stundensatz und km-Satz stellt Wolfgang ein (Vorschlag 105 €/h, 0,50 €/km; O-83).
+Die Admin-App zeigt je **Bestellung**, je **Kunde** und je **Quartal** den Deckungsbeitrag. Liegt er bei einem Kunden über zwei Quartale unter null, entsteht eine Aufgabe „Kundenbeziehung prüfen“. Eine Regel wird dadurch **nicht** automatisch geändert. Interner Stundensatz **75 €/h** und km-Satz **0,35 €/km** (entschieden 8.12.2026, O-83; Elektrofahrzeuge; in der Admin-App änderbar).
 
 ## 3. Preise
 
@@ -120,9 +120,9 @@ Das Journal-Ereignis heißt ab 1.0.5 `MAIL_ANGENOMMEN` (bisher MAIL_ZUGESTELLT) 
 ## 9. Web: Formulare, Sitzung, Skripte
 
 1. **GET nur zum Anzeigen, POST zum Ändern.** Links aus Mails (Double-Opt-in, Abmeldung, Alarm löschen) öffnen eine Seite mit einer Schaltfläche; erst der POST wirkt. So lösen Mail-Scanner, die Links vorab öffnen, nichts aus.
-2. **Rücksprung von Zahlungsseiten:** Das Sitzungscookie bleibt `SameSite=Strict`. Die Rücksprungseite `konto.<shop>/kasse/zurueck` braucht keine Sitzung: Sie zeigt den Status anhand eines signierten, kurzlebigen Rücksprung-Tokens und lädt sich dann selbst neu (gleiche Site, das Cookie wird mitgesendet). Szenario ZAH-20 testet das mit Stripe in Chrome, Safari und Firefox.
+2. **Rücksprung von Zahlungsseiten:** Das Sitzungscookie bleibt `SameSite=Strict`. Die Rücksprungseite `konto.ppcshop.online/kasse/zurueck` braucht keine Sitzung: Sie zeigt den Status anhand eines signierten, kurzlebigen Rücksprung-Tokens und lädt sich dann selbst neu (gleiche Site, das Cookie wird mitgesendet). Szenario ZAH-20 testet das mit Stripe in Chrome, Safari und Firefox.
 3. **Progressive Enhancement statt „alles ohne JavaScript“:** Katalog, Suche, Warenkorb, Widerruf und Konto-Lesen gehen ohne JavaScript. Passkeys, Zahlungsseiten der Anbieter, Zustellseite und Live-Verfolgung brauchen JavaScript; das steht so in Kap. 03 und 23.
-4. **CSV:** Ein sicherer CSV-Import (Artikelnummer, Menge; Größe und Zeilen begrenzt, keine Formeln) erzeugt **nur einen Warenkorb-Entwurf**, wie bei Mail-Bestellungen. Damit ist SV-03 „keine CSV“ gelockert, aber nicht verbindlich (O-84).
+4. **CSV (entschieden 8.12.2026, O-84):** Eine CSV-Datei wird nicht als geprüft angesehen. Der **angemeldete Kunde lädt sie selbst auf der Webseite in seinen Warenkorb** hoch (Artikelnummer, Menge; Größe und Zeilen begrenzt, keine Formeln). Er sieht das Ergebnis im Warenkorb und bestellt wie sonst. CSV per Mail gibt es nicht.
 
 ## 10. Anlagenverzeichnis statt „Digitaler Zwilling“ (RV-029)
 

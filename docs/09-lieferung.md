@@ -37,7 +37,7 @@ Gilt für **Laufkundschaft**, also alle Kunden **ohne Abnahmevertrag** (Entschei
 
 ## Zustellseite im Browser
 
-**Vorgabe (7.12.2026):** Alle Handy-Apps werden auf später verschoben ([25](25-kunden-app.md)). Die Zustellung bekommt **keine App**, sondern eine **einfache Webseite im Browser** (`konto.<shop>/zustellung`), ebenso die Seiten hinter dem QR-Code. Die Entscheidung O-53 (native App mit Rolle Zusteller) ist damit aufgehoben.
+**Vorgabe (7.12.2026):** Alle Handy-Apps werden auf später verschoben ([25](25-kunden-app.md)). Die Zustellung bekommt **keine App**, sondern eine **einfache Webseite im Browser** (`konto.ppcshop.online/zustellung`), ebenso die Seiten hinter dem QR-Code. Die Entscheidung O-53 (native App mit Rolle Zusteller) ist damit aufgehoben.
 
 Was ein Browser kann und was nicht, bestimmt den Umfang:
 
@@ -57,13 +57,13 @@ Was ein Browser kann und was nicht, bestimmt den Umfang:
 
 Abweichende Seriennummern blockieren die Übergabe.
 
-**Arbeitsrecht und Datenschutz:** Heute ist Wolfgang Preier der einzige Zusteller. Sobald Mitarbeiter die Zustellseite nutzen, brauchen GPS-Erfassung und Zeiterfassung eine Betriebsvereinbarung bzw. ohne Betriebsrat die Zustimmung jedes Mitarbeiters (§ 96 und § 96a ArbVG, § 10 AVRAG) und eine Information nach Art 13 DSGVO ([22](22-datenschutz.md), O-54).
+**Arbeitsrecht und Datenschutz (8.12.2026: PPC hat bereits Mitarbeiter, O-54):** Bevor Mitarbeiter die Zustellseite mit Standort nutzen, brauchen GPS-Erfassung und Zeiterfassung eine Betriebsvereinbarung bzw. ohne Betriebsrat die Zustimmung jedes Mitarbeiters (§ 96 und § 96a ArbVG, § 10 AVRAG) und eine Information nach Art 13 DSGVO ([22](22-datenschutz.md), O-54).
 
 ## Übergabe und Unterschrift
 
 ### Das Paket-Etikett
 
-Jedes Paket bekommt beim Packen **ein festes QR-Etikett** (siehe „Etiketten“ unten). Der QR-Code enthält nur die Adresse der Paketseite mit einer nicht erratbaren Paket-ID, z. B. `konto.<shop>/p/7Q4M-K2XD-9RTA`.
+Jedes Paket bekommt beim Packen **ein festes QR-Etikett** (siehe „Etiketten“ unten). Der QR-Code enthält nur die Adresse der Paketseite mit einer nicht erratbaren Paket-ID, z. B. `konto.ppcshop.online/p/7Q4M-K2XD-9RTA`.
 
 | Wer scannt | Was er sieht und tun kann |
 |---|---|
@@ -115,7 +115,7 @@ ppc-core bildet aus offenen Lieferungen Touren je Tag, nach PLZ-Gebiet und Zeitf
 
 ## Paket Österreich
 
-1. **Gewicht** inklusive Verpackung je Packstück; Rundung nach O-02.
+1. **Gewicht** inklusive Verpackung je Packstück, **exakt** mit der eigenen Waage gewogen (O-02 entschieden).
 2. **Etikett und Sendungsnummer** über die Schnittstelle des Paketdienstes (O-15).
 3. **PAKET_VERSANDT** ins Journal mit Packstück-ID, Inhalt mit Seriennummern, Verpackungsmaterialien und Gewicht, Paketdienst und Sendungsnummer.
 4. **Versandverpackungen** werden lizenziert (O-04).
@@ -137,7 +137,7 @@ ppc-core bildet aus offenen Lieferungen Touren je Tag, nach PLZ-Gebiet und Zeitf
 
 | Verwendung | Der QR-Code führt zu |
 |---|---|
-| Einheit (beim Wareneingang auf Gerät oder Verpackung) | der **Artikelseite** dieser Einheit (`www.<shop>/a/…` mit Einheiten-ID); der Besitzer sieht angemeldet zusätzlich Seriennummer, Gewährleistung, Tickets |
+| Einheit (beim Wareneingang auf Gerät oder Verpackung) | der **Artikelseite** dieser Einheit (`www.ppcshop.online/a/…` mit Einheiten-ID); der Besitzer sieht angemeldet zusätzlich Seriennummer, Gewährleistung, Tickets |
 | Paket (beim Packen) | der **Paketseite** (siehe oben) |
 
 | Eigenschaft | Festlegung |

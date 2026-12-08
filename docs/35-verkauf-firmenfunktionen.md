@@ -1,6 +1,6 @@
 # 35 Verkaufs- und Firmenfunktionen (Entscheidungen zu SV-01 bis SV-24)
 
-> **Korrektur 1.0.5:** CSV-Import ist als **nicht verbindlicher Warenkorb-Entwurf** möglich (O-84). Jeder Auftrag hat eine Auftragsakte mit parallelen Teilzuständen; Startseite der Admin-App ist die zentrale Aufgabenliste ([42](42-geschaeftsregeln-ablaeufe.md), Abschnitt 6, 7, 9).
+> **Korrektur 1.0.5:** CSV: der angemeldete Kunde lädt sie selbst in seinen Warenkorb (O-84 entschieden). Jeder Auftrag hat eine Auftragsakte mit parallelen Teilzuständen; Startseite der Admin-App ist die zentrale Aufgabenliste ([42](42-geschaeftsregeln-ablaeufe.md), Abschnitt 6, 7, 9).
 
 Grundlage ist der Vergleich mit den europäischen Shopsystemen im Review 0.0.4, Abschnitt 11. Wolfgang Preier hat am 6.12.2026 (23:33 Uhr) zu jedem Punkt entschieden. Dieses Kapitel beschreibt die Umsetzung.
 
@@ -10,7 +10,7 @@ Grundlage ist der Vergleich mit den europäischen Shopsystemen im Review 0.0.4, 
 |---|---|---|---|
 | SV-01 | Gastbestellung | **nein**: Kauf nur mit Kundenkonto; jedes Konto wird vor der ersten Bestellung **bestätigt** | unten „Kontobestätigung“ |
 | SV-02 | Angebotsanfrage aus dem Warenkorb | **ja, auch ohne Anmeldung**; lokaler KI-Agent erstellt PDF und freundliche Mail | unten, [34](34-ki-lokal.md) |
-| SV-03 | Schnellbestellung | **per API und Mail** (KI liest), später Telefon und WhatsApp mit KI; **keine CSV-Datei** (nicht absicherbar) | unten |
+| SV-03 | Schnellbestellung | **per API und Mail** (KI liest), später Telefon und WhatsApp mit KI; **CSV-Upload in den eigenen Warenkorb auf der Webseite** (O-84, 8.12.2026) | unten |
 | SV-04 | Merk- und Bestelllisten | **ja**, beliebig viele je Kunde; jede Liste hat eine virtuelle Artikelnummer **`<Kundennummer>-L-<laufende Nummer>`** | unten |
 | SV-05 | Budgets und Freigaben im Firmenkonto | **ja**: Budget 0 (jede Bestellung braucht Freigabe), Budget je Mitarbeiter und Monat (z. B. 1.000 €) oder je Firma und Monat; Freigabe per Mail an den Chef mit PDF und KI-Mail | unten |
 | SV-06 | Kundenpreise, eigenes Sortiment | Kundenpreise **ja**; kundenindividuelles Sortiment **nein** | vorhanden ([07](07-import-preis.md)) |
@@ -61,9 +61,9 @@ Journal: ANGEBOT_ANGEFRAGT, ANGEBOT_ERSTELLT, ANGEBOT_ANGENOMMEN, ANGEBOT_ABGELA
 | Weg | Ablauf | Sicherheit |
 |---|---|---|
 | **API** | signierte Bestellschnittstelle für Firmen (O-31), über MCP oder REST | Schlüssel je Firma, Freigaben wie im Konto |
-| **Mail** | Kunde schickt Artikelnummern und Mengen an `bestellung@<shop>`; ppc-ki liest, ppc-core legt **nur einen Warenkorb-Entwurf** im Konto an; der Kunde bekommt einen Link und bestellt nach Anmeldung mit Passkey; **der Admin wird über jede Mail-Bestellung informiert** | Mail allein löst nie eine Bestellung aus (Absender sind fälschbar); unbekannte Absender bekommen nur einen Hinweis |
+| **Mail** | Kunde schickt Artikelnummern und Mengen an `bestellung@ppcshop.online`; ppc-ki liest, ppc-core legt **nur einen Warenkorb-Entwurf** im Konto an; der Kunde bekommt einen Link und bestellt nach Anmeldung mit Passkey; **der Admin wird über jede Mail-Bestellung informiert** | Mail allein löst nie eine Bestellung aus (Absender sind fälschbar); unbekannte Absender bekommen nur einen Hinweis |
 | Telefon, WhatsApp | später mit KI-Agent, gleiche Regel: nur Entwurf, Bestellung im Konto | – |
-| ~~CSV~~ | **nicht angeboten** | Vorgabe |
+| **CSV (8.12.2026, O-84)** | der angemeldete Kunde lädt eine CSV-Datei (Artikelnummer, Menge) **selbst auf der Webseite in seinen Warenkorb** hoch; keine CSV per Mail; der Kunde sieht den Warenkorb und bestellt wie sonst | die Datei wird nicht als geprüft angesehen; nur Artikelnummer und Menge werden gelesen, Größe und Zeilenzahl begrenzt, keine Formeln |
 
 ## Merk- und Bestelllisten (SV-04)
 

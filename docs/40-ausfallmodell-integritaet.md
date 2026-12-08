@@ -24,7 +24,7 @@ Neu in 1.0.5 (Prüfung RV-002, RV-003, RV-004, RV-013 bis RV-017). Dieses Kapite
 | D3 | WAL- und Sicherungsarchiv (`pgBackRest`-Repository) **außerhalb des Rechenzentrums**, mit Objektsperre, in einer **eigenen Administrationsdomäne** (eigene Zugangsdaten, nicht mit dem RZ-Admin-Konto löschbar) |
 | D4 | WORM-Speicher für Belege, Siegel und Löschregister |
 
-Ob D2 in einem zweiten Raum oder Standort stehen kann, entscheidet Wolfgang Preier (O-81). Der Plan geht vom anderen Host im selben RZ aus.
+**Entschieden 8.12.2026 (O-81):** D2 steht auf einem **anderen Proxmox-Cluster in einem anderen Raum**, verbunden über eine **doppelte, ausfallsichere 100-Gbit/s-LWL-Leitung**; die synchrone Replikation kostet damit kaum Antwortzeit. D3 liegt in einer **Administrationsdomäne außerhalb**. D4 (WORM): derzeit kein Anbieter (O-09, kommt später); bis dahin übernimmt ein eigener Objektspeicher mit Objektsperre im Compliance-Modus auf den externen Servern von PPC (O-63) diese Rolle, damit Stufe 0 abgenommen werden kann.
 
 ## Ausfallmodell
 
@@ -130,7 +130,7 @@ Zu jeder Rechnung, jeder Gutschrift und jedem Bericht des Anlagenverzeichnisses 
 | Original | PDF/A (und XML bei E-Rechnungen), unverändert |
 | **Manifest** (getrennte Datei) | Dateiname, SHA-256, Belegnummer, Zeitpunkt, Merkle-Beweis, Siegel-Datum; signiert mit Ed25519 und ML-DSA-65. Der Bericht enthält **keinen eigenen Hash** mehr (keine Selbstreferenz). |
 | Schlüssel | öffentliche Schlüssel mit **Schlüsselhistorie** (gültig von–bis, Nachfolger, Widerruf) |
-| Prüfprogramm | `ppc-pruefen`: ein statisches Programm (Windows, macOS, Linux) und eine Browser-Version, die **lokal** rechnet; die Seite `offen.<shop>/pruefen` lädt nichts hoch |
+| Prüfprogramm | `ppc-pruefen`: ein statisches Programm (Windows, macOS, Linux) und eine Browser-Version, die **lokal** rechnet; die Seite `offen.ppcshop.online/pruefen` lädt nichts hoch |
 
 Der Kunde kann seine ganze Akte als **ein signiertes Exportpaket** herunterladen und auch ohne PPC prüfen. Schlüsselwechsel und Prüfung alter Pakete mit neuen Programmversionen werden jährlich getestet.
 
@@ -150,4 +150,3 @@ Ein PDF/A-Validator allein sagt nichts über richtige Beträge oder Steuer.
 
 ## Offen
 
-- O-81 Standort von D2 und D3.

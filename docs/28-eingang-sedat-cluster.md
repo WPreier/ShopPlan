@@ -45,6 +45,24 @@
 
 ![Eingang Variante C](../diagramme/11_eingang.png)
 
+## Stand sedat am 8.12.2026 (O-61)
+
+Wolfgang Preier meldet den Ausbau als erledigt. Geprüft wurde der öffentliche Stand `main` von sedat (Version **0.2.6** vom 8.12.2026, Commit 6727e6f):
+
+| Nr. | Funktion | Im öffentlichen Stand 0.2.6 |
+|---|---|---|
+| – | mehrere Instanzen (`sedat@…`), Angriffssperren (fail2ban-ähnlich), geteilte Sperrliste über Datei mit HMAC | **vorhanden** (0.2.5, 0.2.6) |
+| S-01 | Limits je Route | nicht gefunden (`max_body_bytes`, `request_timeout_secs` nur in `[limits]`) |
+| S-02 | lange Antworten je Route | nicht gefunden |
+| S-03 | Upstream-Pools | nicht gefunden (eine `upstream`-Adresse je Route) |
+| S-04 | Gesundheitsprüfung der Upstreams | nicht gefunden |
+| S-05 | Wiederholung | nicht gefunden |
+| S-06 | Netzfilter je Route | nicht gefunden |
+| S-07 | Austausch zwischen Rechnern | teilweise: geteilte Sperrdatei; Zähler und Meldungen über Netz nicht gefunden |
+| S-08 | Kennzahlen je Upstream | teilweise (Prometheus-Zähler für Ablehnungen und Sperren) |
+
+**Bitte bestätigen (O-61):** Liegen S-01 bis S-07 in einem noch nicht veröffentlichten Stand? Sonst gilt bis dahin: je Dienst eine eigene sedat-Instanz (`sedat@…`) mit eigenen Limits, Netzfilter über nftables je Listener.
+
 ## sedat 0.3: Ausbau zum n:m-Cluster
 
 | Nr. | Funktion | Inhalt | Aufwand (Schätzung) |

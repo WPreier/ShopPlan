@@ -207,7 +207,7 @@ Jedes Szenario hat eine ID, eine Priorität (A = muss vor Start grün sein, B = 
 | JOU-02 | A | Zeile direkt als Superuser verändert | ppc-verify meldet Bruch ab dieser Stelle |
 | JOU-03 | A | Tagessiegel | beide Signaturen gültig, im WORM-Speicher |
 | JOU-04 | A | Storno einer Rechnung | STORNO mit Verweis, Original bleibt sichtbar |
-| JOU-05 | A | öffentliches Siegel | Siegel unter `www.<shop>/siegel/` und im Git-Repository, ppc-verify prüft es ohne Zugang zum Shop |
+| JOU-05 | A | öffentliches Siegel | Siegel unter `www.ppcshop.online/siegel/` und im Git-Repository, ppc-verify prüft es ohne Zugang zum Shop |
 | JOU-06 | A | ppc-ledger nicht erreichbar | Bestellung wird nicht bestätigt, Postausgang hält den Antrag, keine Lücke |
 | BUE-01 | A | Monatsexport | Paket nach Spezifikation, Brücke nimmt an, Kontrollliste stimmt |
 | BUE-02 | A | Paket mit fehlendem PDF bzw. unbekanntem Konto | Brücke lehnt mit Prüfbericht ab |
@@ -299,7 +299,7 @@ Die Handy-Apps sind auf später verschoben (1.0.2); diese Szenarien gelten erst 
 | ANG-08 | B | gestohlenes Zusteller-Gerät | nach Sperre in der Admin-App keine Anfrage mehr gültig |
 | ANG-09 | B | Notbetrieb „Shop geschlossen“ | binnen Minuten aktiv, Statusseite zeigt Rot mit Hinweis |
 | ANG-10 | B | Wiederanlauf aus Sicherungen auf leeren VMs | unter 8 Stunden, ppc-verify grün, kein Datenverlust |
-| MON-01 | A | `status.<shop>` ohne Anmeldung | Gesamtzustand und alle Funktionen in Grün/Orange/Rot, 90-Tage-Verlauf, JSON und Atom |
+| MON-01 | A | `status.ppcshop.online` ohne Anmeldung | Gesamtzustand und alle Funktionen in Grün/Orange/Rot, 90-Tage-Verlauf, JSON und Atom |
 | MON-02 | A | ein Probenstandort meldet Fehler, der zweite nicht | öffentlich kein Rot, intern Hinweis |
 | MON-03 | A | Rechenzentrum nicht erreichbar | externe Statusseite zeigt Rot, Alarm kommt über den externen Mailweg |
 | MON-04 | A | Zertifikat läuft in 20 Tagen ab | interner Alarm |
