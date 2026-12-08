@@ -123,7 +123,7 @@ Die Abläufe A-34 und A-35 sind in ihren Kapiteln bereits mit Fristen und Rückf
 | ZU | Bestätigungslink gilt 24 h (Vorschlag). Danach wird der Entwurf nach 7 Tagen gelöscht (Datenklasse „Entwurf“, [39](39-datenklassen-loeschung.md)); die Mail-Adresse ist wieder frei. |
 | FE fachlich | Mail-Adresse schon vorhanden: Hinweis „Für diese Adresse gibt es schon ein Konto“ **erst in der Mail**, nicht im Formular (sonst lässt sich prüfen, wer Kunde ist). UID ungültig: Konto wird trotzdem angelegt, UID-Bestätigung (A-02 Weg 3) ist dann nicht möglich. |
 | FE technisch | Mail nicht angenommen (A-28): Hinweis auf der Seite mit „Erneut senden“ (höchstens 3-mal je Stunde). |
-| OK | KONTO_ANGELEGT; Willkommensmail mit den Wegen der Bestätigung. |
+| OK | KUNDE_ANGELEGT; Willkommensmail mit den Wegen der Bestätigung. |
 
 ### A-02 Kontobestätigung (SV-01)
 
@@ -369,7 +369,7 @@ Beide Freigaben sind **getrennt**: Die Firmenfreigabe schützt den Kunden vor ei
 | FE: Webhook mit falscher Signatur | verworfen, Sicherheitsprotokoll, Zählwert in der Überwachung ([33](33-ueberwachung-statusseite.md)). | – |
 | FE: Betrag bei Stripe ≠ Betrag der Bestellung | Annahme gesperrt, Aufgabe „Zahlungsabweichung prüfen“. | ZAHLUNG_ABWEICHUNG |
 | FE: Kunde zahlt, Browser stürzt vor dem Rücksprung ab | ohne Bedeutung: der Webhook bzw. der Abgleich setzt den Status; der Kunde sieht ihn in „Meine Bestellungen“ und bekommt die Mail. | – |
-| FE: Rückbuchung (Chargeback) später | A-21-Zweig „Rückbuchung“ ([08](08-zahlung.md)): Zahlungsstatus `zurückgebucht`, Lieferung gestoppt, falls noch nicht versandt, sonst Forderung und Aufgabe. | ZAHLUNG_ZURUECKGEBUCHT |
+| FE: Rückbuchung (Chargeback) später | A-21-Zweig „Rückbuchung“ ([08](08-zahlung.md)): Zahlungsstatus `zurückgebucht`, Lieferung gestoppt, falls noch nicht versandt, sonst Forderung und Aufgabe. | RUECKBUCHUNG_KARTE |
 | OK | `eingegangen` → Annahme; Versand erlaubt; `gutgeschrieben` nach der Auszahlung. | ZAHLUNG_EINGEGANGEN |
 
 ### A-10 Überweisung, Vorkasse und Rechnung
@@ -473,7 +473,7 @@ Beide Freigaben sind **getrennt**: Die Firmenfreigabe schützt den Kunden vor ei
 | FE: Paketdienst nicht erreichbar beim Anlegen | `unklar` → Abgleich über den Idempotency-Key (der Simulator in ShopTest prüft genau das, [31](31-schnittstellentests-risiko.md)); nie ein zweites Etikett ohne Abgleich. |
 | FE: unzustellbar, Rücklauf | Ware zurück an PPC; Kunde wird gefragt: neu senden (Kosten laut AGB) oder Storno mit Erstattung. |
 | FE: verloren, beschädigt | Ersatz an den Kunden sofort (Gefahr trägt bei Privat PPC bis zur Übergabe), Schadensmeldung beim Paketdienst parallel. |
-| OK | ZUGESTELLT laut Paketdienst; bei Privat startet die Rücktrittsfrist. |
+| OK | PAKET_ZUGESTELLT laut Paketdienst; bei Privat startet die Rücktrittsfrist. |
 
 ## 12. A-17 Rechnung und E-Rechnung
 
@@ -521,7 +521,7 @@ Beide Freigaben sind **getrennt**: Die Firmenfreigabe schützt den Kunden vor ei
 | ZU | Aufgabe 3 Tage vor Ablauf der 14-Tage-Frist; Überwachung zählt Erstattungen nahe der Frist. |
 | FE: Stripe-Erstattung `unklar` | Abgleich, nie zweite Erstattung ohne Abgleich (G-03). |
 | FE: Karte abgelaufen | Stripe leitet die Erstattung in der Regel an das neue Konto weiter; scheitert sie, Überweisung nach Rückfrage. |
-| OK | GUTHABEN_AUSZAHLUNG bzw. ERSTATTUNG; Mail. |
+| OK | GUTHABEN_AUSZAHLUNG bzw. ERSTATTUNG_AUSGEFUEHRT; Mail. |
 
 ### A-31 Reklamation beim Lieferanten (RMA)
 
@@ -539,7 +539,7 @@ Beide Freigaben sind **getrennt**: Die Firmenfreigabe schützt den Kunden vor ei
 
 | Rückfall | Was passiert |
 |---|---|
-| AB: Zahlung kommt | jede Stufe endet sofort; Sperre automatisch aufgehoben (KUNDENSPERRE_AUFGEHOBEN). |
+| AB: Zahlung kommt | jede Stufe endet sofort; Sperre automatisch aufgehoben (KUNDE_ENTSPERRT). |
 | AB: Kunde widerspricht der Forderung | Mahnlauf für diese Forderung angehalten, Aufgabe (Reklamation prüfen). |
 | ZU | jede Stufe ist eine Frist im Fristenlauf. |
 | FE: Mahnmail abgewiesen | A-28; die Mahnung liegt im Konto; ab der 2. Mahnung zusätzlich Brief (Vorschlag). |
@@ -602,7 +602,7 @@ Alle drei Wege erzeugen **nur einen Warenkorb-Entwurf**; bestellt wird immer in 
 | FE: Datei kaputt oder halb | ganzer Import verworfen (eine Transaktion), alter Stand bleibt, Aufgabe. |
 | FE: unplausibler Sprung (z. B. Preis 0 oder ×10) | nie automatisch veröffentlicht, A-26. |
 | FE: seda-Seiten nicht neu erzeugt | Kasse rechnet ohnehin neu (K-03); Überwachung meldet veraltete Preisversionen. |
-| OK | PREIS_GEAENDERT mit Preisversion; laufende Kassen sehen die Änderung bei der nächsten Prüfung. |
+| OK | PREIS_VEROEFFENTLICHT mit Preisversion; laufende Kassen sehen die Änderung bei der nächsten Prüfung. |
 
 **A-26 Manuelle Preisfreigabe:** Admin-Stufe 3 (Passkey oder Freigabesitzung bis 15 min, [41](41-architektur-sicherheit-pruefung.md)). Nicht freigegeben nach 24 h → der alte Preis bleibt; ist der Einkaufspreis gestiegen und der Mindestaufschlag unterschritten, wird der Artikel bis zur Entscheidung auf „vorübergehend nicht bestellbar“ gesetzt (Vorschlag, O-93), damit nicht mit Verlust verkauft wird.
 
