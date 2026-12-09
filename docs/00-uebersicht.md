@@ -1,7 +1,9 @@
 # 00 Übersicht
 
-Fassung 1.0.21 · Stand 9. Dezember 2026 · in Prüfung durch Wolfgang Preier und weitere Prüfer · ersetzt 1.0.20
+Fassung 1.0.22 · Stand 9. Dezember 2026 · in Prüfung durch Wolfgang Preier und weitere Prüfer · ersetzt 1.0.21
 
+> **Fassung 1.0.22 (9.12.2026), PPC-Siegel:** O-102 entschieden: Kein freier Dienst leistet Bündelung, hybride PQC-Siegel, qualifizierten Zeitstempel und WORM zusammen, also baut PPC den Dienst „PPC-Siegel“ selbst ([49](49-siegeldienste-vertraege.md) Abschnitt 6: Prüfung, Bauplan D1 bis D5, Beiträge W-1 bis W-6). Freie Dienste (Sigstore Rekor, OpenTimestamps) dienen als zusätzliche Anker.
+>
 > **Fassung 1.0.21 (9.12.2026), Siegeldienste und Zahlungsreferenz:** Neues Kapitel [49](49-siegeldienste-vertraege.md): Verträge SD-01 Signierdienst, SD-02 qualifizierter Zeitstempel, SD-03 WORM, provisorisch akzeptiert von den ShopTest-Simulatoren; Vorschläge, solche Dienste selbst anzubieten (O-102). Kap. 08: Belegnummern 6-stellig und numerische Zahlungsreferenz mit MOD-97-Prüfziffern. Kap. 28: sedat 0.2.15.
 >
 > **Fassung 1.0.20 (9.12.2026), Ticketschnittstelle gebaut:** Die Gegenseite im IT-Ticketsystem ist umgesetzt; Kap. 11 beschreibt jetzt die tatsächlichen Aufrufe, Signatur, Statuswerte und Webhooks. Kontaktdaten der Kunden gehen nicht ins Ticketsystem.
