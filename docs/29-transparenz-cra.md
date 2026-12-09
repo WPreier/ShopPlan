@@ -34,6 +34,18 @@
 
 **Nie öffentlich:** Geheimnisse, Zugangsdaten, interne Adressen und Rechnernamen, Personendaten, Inhalte offener (noch nicht behobener) Schwachstellen bis zur koordinierten Veröffentlichung.
 
+## Sicherheitsbericht und Sicherheitsaudit (seit 1.0.23)
+
+**Vorgabe Wolfgang Preier, 9.12.2026, 23:42:** Für alle Systeme und Repositories muss ein Sicherheitsaudit und ein regelmäßiger Sicherheitsbericht, wie ihn der CRA verlangt, erstellt werden können und online gespeichert sein. Dazu gehören immer Dokumentation und Versionierung.
+
+| Punkt | Umsetzung |
+|---|---|
+| Sicherheitsbericht | `ci/sicherheitsbericht.sh` in PPCShop und ppc-sealservice: Komponenten, Schwachstellen (RustSec), nicht gepflegte und zurückgezogene Pakete, Lizenzen, Geheimnissuche, eigene Bewertungen (`sicherheit/bewertungen.toml`, wie VEX); Ampel GRÜN/ORANGE/ROT mit Fristen |
+| Rhythmus | wöchentlich (montags), nach jedem Merge in `main`, von Hand |
+| Online | Zweig `sicherheitsberichte` im jeweiligen Repository (`aktuell.md`, Verlauf `berichte/JJJJ/`, Markdown + JSON); später zusätzlich auf `/offen/` |
+| Audit | Verfahren und Prüfliste nach CRA Anhang I in `docs/sicherheitsaudit.md`; Ergebnisse in `sicherheit/audits/`; vor jeder Stufe, vor Releases mit Sicherheitsbezug, mindestens jährlich |
+| Weitere Repositories | ShopTest und sedat bekommen denselben Bericht (sedat: Entscheidung bei Wolfgang, weil er sedat selbst baut) |
+
 ## Ablauf bei einer Schwachstelle (CRA)
 
 | Schritt | Frist | Umsetzung |

@@ -1,6 +1,6 @@
 # 49 Siegeldienste: Verträge, Vereinbarungen und eigenes Angebot
 
-Fassung 1.0.22 · neu am 9.12.2026 (1.0.21), O-102 entschieden 9.12.2026 (1.0.22) nach Vorgabe von Wolfgang Preier (9.12.2026, 22:08 Uhr)
+Fassung 1.0.23 · neu am 9.12.2026 (1.0.21), O-102 entschieden (1.0.22), Repository und Adresse festgelegt (1.0.23) nach Vorgabe von Wolfgang Preier (9.12.2026, 22:08 Uhr)
 
 Das Tagessiegel des Journals (Kap. 06) braucht drei Dienste: den **Signierdienst** auf der Signier-VM, einen **qualifizierten Zeitstempel** (O-21, V-39) und eine **WORM-Ablage** (O-09, V-08). Dieses Kapitel legt fest, was PPC von jedem dieser Dienste verlangt. Die Festlegung erfolgt aus Sicht von PPC. Die Gegenseite ist vorerst je ein Simulator in ShopTest, der den Vertrag **provisorisch akzeptiert**: Er setzt ihn genau um, und Tests halten das Verhalten fest. Damit kann die Umsetzung weiterlaufen, bevor ein Anbieter gewählt ist. Ein echter Anbieter muss später dieselben Punkte erfüllen, oder der Adapter in PPCShop wird angepasst (neue Fassung des Vertrags).
 
@@ -78,7 +78,7 @@ Die Änderung der eIDAS-Verordnung durch die Verordnung (EU) 2024/1183 [EU-2024-
 |---|---|---|
 | `PPCShop` | bleibt der Shop; die Krates `ppc-siegel`, `ppc-zeitstempel`, `ppc-worm`, `ppc-signer` und `ppc-verify` bleiben vorerst hier | jetzt |
 | `ppcshop-siegel` (öffentlich) | Siegel des Shops | angelegt 9.12.2026 |
-| `ppc-siegeldienst` (neu, Vorschlag) | Dienst für Stufe A: Mandanten, Schnittstelle, Nachweise; bindet die Krates aus PPCShop als Git-Abhängigkeit mit fester Version ein | wenn Stufe A beschlossen ist |
+| `ppc-sealservice` (neu, Vorschlag) | Dienst für Stufe A: Mandanten, Schnittstelle, Nachweise; bindet die Krates aus PPCShop als Git-Abhängigkeit mit fester Version ein | wenn Stufe A beschlossen ist |
 | `ppc-pruefen` (neu, Vorschlag, öffentlich) | nur `ppc-verify` mit Testvektoren, damit Kunden und Prüfer ohne den Shop-Code prüfen können | mit Stufe A |
 | `ShopTest` | bleibt die Gegenseite für Tests, auch für den neuen Dienst | jetzt |
 
@@ -110,7 +110,7 @@ Die Änderung der eIDAS-Verordnung durch die Verordnung (EU) 2024/1183 [EU-2024-
 
 | Teil | Inhalt | Aufwand (Modulwochen) |
 |---|---|---|
-| D1 Kern | Repository `ppc-siegeldienst` (öffentlich, Apache-2.0); Log im tlog-tiles-Format auf PostgreSQL + Kachel-Dateien; API `POST /v1/hashes` (bis 1000 je Anfrage), `GET /v1/nachweis/{hash}`; Mandanten mit HMAC-Anmeldung wie SD-01; nutzt `ppc-siegel`, `ppc-zeitstempel`, `ppc-worm`, `ppc-signer` aus PPCShop über Git mit fester Version | 3 |
+| D1 Kern | Repository `ppc-sealservice` (öffentlich, Apache-2.0); Log im tlog-tiles-Format auf PostgreSQL + Kachel-Dateien; API `POST /v1/hashes` (bis 1000 je Anfrage), `GET /v1/nachweis/{hash}`; Mandanten mit HMAC-Anmeldung wie SD-01; nutzt `ppc-siegel`, `ppc-zeitstempel`, `ppc-worm`, `ppc-signer` aus PPCShop über Git mit fester Version | 3 |
 | D2 Prüfen | `ppc-verify nachweis` und Testvektoren; eigene Simulatoren in ShopTest bleiben die Gegenseite | 1 |
 | D3 Freie Anker | Eintrag des Siegel-Hashes in Sigstore Rekor; OpenTimestamps; beides nur zusätzlich, Ausfall stört nichts | 1 |
 | D4 Betrieb | VM, Überwachung, Statusseite, Sicherung, Zeugen-Signaturen (Witness) anderer Logs | 1 |
@@ -123,7 +123,7 @@ Reihenfolge: D1 und D2 beginnen sofort, im Wechsel mit Stufe 0 des Shops, weil s
 | Nr. | Beitrag | Wofür |
 |---|---|---|
 | W-1 | öffentliches Repository `WPreier/ppc-siegeldienst` anlegen (diese Sitzung darf nur private anlegen) | D1 |
-| W-2 | Name und Adresse festlegen, Vorschlag `siegel.ppc.at` (Dienst) und `siegel.ppcshop.online` (Shop-Siegel) | D1, D4 |
+| W-2 | ~~Adresse festlegen~~ **erledigt 9.12.2026, 23:42:** `seals.ppc.at` | D1, D4 |
 | W-3 | Vertrauensdiensteanbieter für den qualifizierten Zeitstempel wählen und Vertrag schließen (V-39); Bedarf: ein Stempel je Tag für Shop und Dienst zusammen | D1 |
 | W-4 | VM für den Dienst und Platz im Objektspeicher mit Object Lock (O-09) bereitstellen | D4 |
 | W-5 | rechtliche Seite mit Rechtsberatung klären: Leistungsbeschreibung und AGB, Haftung, Werbeaussagen (kein „qualifizierter Vertrauensdienst“), Auftragsverarbeitung entfällt, weil nur Hashes ankommen | D5 |
@@ -133,6 +133,7 @@ Reihenfolge: D1 und D2 beginnen sofort, im Wechsel mit Stufe 0 des Shops, weil s
 
 * 1.0.21: Verträge SD-01 bis SD-03, Vorschläge.
 * 1.0.22: O-102 entschieden, Prüfung vorhandener Dienste, Bauplan PPC-Siegel, Beiträge W-1 bis W-6.
+* 1.0.23: Repository `ppc-sealservice` (0.1.0 mit Log-Kern `seal-log`) und Adresse `seals.ppc.at`; englischer Name „PPC-Seals“ im NLnet-Antrag A (Fassung 2); jedes Repository bekommt Doku, Versionierung, CHANGELOG und einen wöchentlichen Sicherheitsbericht nach CRA (Kap. 29).
 
 ## Quellen
 

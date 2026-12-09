@@ -2,6 +2,13 @@
 
 Ab Fassung 1.0.1 gilt: Jede Änderung, gleich von wem sie kommt (Wolfgang Preier oder weitere Prüfer), wird hier mit Wer, Was und Wann dokumentiert und bekommt die nächste Versionsnummer (Patch + 1).
 
+## 1.0.23 – 2026-12-09
+
+- Wer: Claude (Opus 5.5), nach Vorgabe von Wolfgang Preier vom 9.12.2026, 23:42 Uhr.
+- Kap. 49: Repository `ppc-sealservice` (statt Vorschlag `ppc-siegeldienst`) und Adresse `seals.ppc.at`; W-1 und W-2 erledigt.
+- **NLnet-Antrag A Fassung 2** (`foerderung/nlnet/A-restack-pqc-journal.md`): PQ-Journal und PPC-Seals, schon selbst finanzierter Code ausgewiesen, 10 Arbeitspakete, 600 h, 45.000 €; neue **Lesefassung auf Deutsch** (`foerderung/nlnet/A-lesefassung.md`).
+- Kap. 29: Sicherheitsbericht nach CRA (wöchentlich, nach jedem Merge, online auf dem Zweig `sicherheitsberichte`) und Audit-Verfahren für alle Repositories.
+
 ## 1.0.22 – 2026-12-09
 
 - Wer: Claude (Opus 5.5), nach Entscheidung von Wolfgang Preier vom 9.12.2026, 23:31 Uhr (O-102).
