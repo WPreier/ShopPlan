@@ -10,34 +10,51 @@ Tickets werden im **externen Ticketsystem** bearbeitet. Der Shop führt keine ei
 | Kundenkonto | „Frage zu dieser Bestellung / diesem Gerät“: ppc-core übergibt an das Ticketsystem mit Kundennummer, Bestellung, Seriennummer |
 | Mail, Telefon | direkt im Ticketsystem |
 | MCP | Werkzeug `ticket_uebergeben` (Stub, siehe unten) |
-| Admin-Entscheidungen (seit 1.0.18) | jeder offene Punkt der Admin-Seite erzeugt ein Ticket der Kategorie „Admin-Entscheidung“; die IT-Ticket-ID wird bei jeder zugehörigen Admin-Aktion gespeichert und als Link „IT-Ticket <ID>“ angezeigt; entschieden wird im Shop, danach schließt der Shop das Ticket automatisch als erledigt (dafür braucht die Schnittstelle `PATCH /tickets/{ticket_id}` mit Status „erledigt“ und Abschlusskommentar) ([48](48-admin-aufgaben-lager-lieferanten.md) Abschnitt 2.3) |
+| Admin-Entscheidungen (seit 1.0.18) | jeder offene Punkt der Admin-Seite erzeugt ein Ticket der Kategorie „Admin-Entscheidung“; die IT-Ticket-ID wird bei jeder zugehörigen Admin-Aktion gespeichert und als Link „IT-Ticket <ID>“ angezeigt; entschieden wird im Shop, danach schließt der Shop das Ticket automatisch als erledigt (über `PATCH /tickets/{ticket_id}` mit Status `erledigt` und Kommentar, umgesetzt in 1.0.20) ([48](48-admin-aufgaben-lager-lieferanten.md) Abschnitt 2.3) |
 
-### Ticketschnittstelle (Vorschlag O-24, 8.12.2026)
+### Ticketschnittstelle (O-24, umgesetzt in 1.0.20)
 
-Wolfgang Preier setzt die Gegenseite im externen Ticketsystem selbst um. Der Shop braucht dafür eine kleine, versionierte HTTP-Schnittstelle in **beide Richtungen**:
+Die Gegenseite im IT-Ticketsystem ist seit 9.12.2026 gebaut (Fassung 1.0.20 dieses Plans). Der Shop spricht eine kleine, versionierte HTTP-Schnittstelle in **beide Richtungen**. Die Schlüssel trägt Wolfgang Preier auf beiden Servern ein; sie stehen nie im Git.
 
-**Shop → Ticketsystem** (Basis `/api/v1/partner/shop`, Dienstkonto mit eigener Rolle, nur diese Routen):
+**Shop → Ticketsystem** (Basis `/api/v1/partner/shop`, nur diese Routen, alle signiert):
 
 | Aufruf | Inhalt | Antwort |
 |---|---|---|
-| `POST /tickets` | `shop_ref` (eindeutig, Idempotenz), Kunde (Kundennummer, Name, Mail, Telefon; nur so viel wie nötig), Kategorie, Priorität, Betreff, Text, Bezug (Bestellnummer, Vertrag, Seriennummer, Gerät), Anhänge (max. 10 MB, Typen begrenzt), Fristhinweis (z. B. „Rücktritt“, „Gewährleistung“) | `ticket_id`, Ticketnummer, Status, Link für den Kunden |
-| `GET /tickets/{ticket_id}` | – | Status, letzte Änderung, öffentliche Antworten |
-| `GET /tickets?kunde={kundennummer}` | – | Liste für das Kundenkonto (ID, Betreff, Status, Link) |
-| `POST /tickets/{ticket_id}/kommentare` | Nachricht des Kunden aus dem Konto | Kommentar-ID |
-| `PATCH /tickets/{ticket_id}` (neu 1.0.19) | Status (`erledigt`, `hinfällig`, `offen` zum Wiederöffnen), Abschlusskommentar mit Entscheidung, Admin, Zeitpunkt | neuer Status |
-| `DELETE /kunden/{kundennummer}` | Löschantrag nach Kap. 39 | Liste: gelöscht bzw. gesperrt bis |
+| `GET /health` | – | `status: ok` (prüft Erreichbarkeit und Signatur) |
+| `POST /tickets` | `shop_ref` (1–64 Zeichen, eindeutig, Idempotenz), `kunde` mit `nummer` und optional `name`, `kategorie` (`admin_entscheidung`, `bestellung`, `kunde`), `prioritaet` (`P1`–`P4`), `betreff`, `text`, optional `bezug` (`art`, `id`, `url`, z. B. Bestellung B-77) und `fristhinweis` (Datum). Unbekannte Felder werden abgelehnt. | 201 mit Ticket; gleiche `shop_ref` noch einmal: 200 mit demselben Ticket und `neu: false` |
+| `GET /tickets/{ticket_id}` | – | Ticket (siehe unten) |
+| `GET /tickets?kunde={kundennummer}` | – | Liste der Tickets dieses Kunden |
+| `POST /tickets/{ticket_id}/kommentare` | `text`, optional `autor` | 201; geschlossenes Ticket: 409 |
+| `PATCH /tickets/{ticket_id}` | `status` (`erledigt`, `hinfaellig`, `offen` zum Wiederöffnen), optional `kommentar` (Entscheidung, Admin, Zeitpunkt) | Ticket mit neuem Status; zweiter gleicher Aufruf ändert nichts; geschlossenes Ticket wieder öffnen: 409 („geschlossen bleibt geschlossen“, neues Ticket anlegen) |
+| `DELETE /kunden/{kundennummer}` | Löschantrag nach Kap. 39 | Anzahl der Tickets, deren Kundenbezug entfernt wurde |
 
-**Ticketsystem → Shop** (Webhook an `konto.ppcshop.online/hooks/tickets`, hinter sedat): `ticket.status_geaendert`, `ticket.antwort`, `ticket.geschlossen`, `ticket.frist` (Rücktritt oder Gewährleistung erkannt → Aufgabe in der Admin-App, Kap. 42).
+Ein Ticket kommt immer in derselben Form zurück: `ticket_id` (Form `JJ-NNNN`, z. B. `26-0091`), `nummer`, `shop_ref`, `status` (`offen`, `in_arbeit`, `inaktiv`, `abgelaufen`, `erledigt`, `geschlossen`), `prioritaet`, `kategorie`, `betreff`, `link`, `erstellt`, `geaendert`, `geschlossen`, `neu`. Der Shop speichert `ticket_id` und `link` an der Admin-Aktion und zeigt den Link „IT-Ticket <ticket_id>“ (Kap. 48 Abschnitt 2.3). Der Link führt auf die Ticketseite für Mitarbeiter, nicht für Kunden.
+
+`erledigt` und `hinfaellig` merken den Abschluss vor; das Ticketsystem schließt und archiviert vorgemerkte Tickets am nächsten Werktag um 23:00 Uhr. Für den Shop gilt das Ticket ab der Vormerkung als erledigt.
+
+**Ticketsystem → Shop** (Webhook an `https://konto.ppcshop.online/hooks/tickets`, hinter sedat, signiert mit dem zweiten Schlüssel). Körper `{ id, event, zeit, daten }`; `daten` enthält `ticket_id`, `shop_ref` und je nach Ereignis `status`, `vorher`, `fazit` oder `text`:
+
+| Ereignis | Wann |
+|---|---|
+| `ticket.status_geaendert` | neuer Status im Ticketsystem (nicht, wenn der Shop ihn selbst gesetzt hat) |
+| `ticket.antwort` | Rückfrage eines Mitarbeiters, mit Text → offener Punkt bzw. Aufgabe in der Admin-App |
+| `ticket.geschlossen` | Ticket geschlossen, mit Fazit |
+| `ticket.frist` | Frist des Tickets abgelaufen → Aufgabe in der Admin-App (Kap. 42) |
+
+Antwortet der Shop nicht mit 2xx, wiederholt das Ticketsystem nach 1, 2, 4 … Minuten, höchstens alle 6 Stunden; die `id` bleibt gleich, der Shop verwirft Doppelte (Kap. 40).
 
 | Regel | Festlegung |
 |---|---|
-| Sicherheit | TLS 1.3 (hybrid), jede Anfrage **HMAC-SHA-256** über Methode, Pfad, Zeitstempel, Nonce und Inhalt; Zeitfenster 5 min; Nonce 24 h gespeichert; je Richtung eigener Schlüssel; nur erlaubte Quell-Adressen |
-| Idempotenz | `shop_ref` bzw. `ereignis_id` dauerhaft eindeutig (Kap. 40) |
-| Datenschutz | nur nötige Daten; Löschung nach Kap. 39 über `DELETE /kunden/…`; AV-Vertrag nötig, wenn das Ticketsystem für PPC von Dritten betrieben wird |
+| Signatur | Kopfzeilen `X-PPC-Zeit` (Unix-Sekunden), `X-PPC-Nonce` (16–128 Zeichen `A-Z a-z 0-9 _ -`), `X-PPC-Signatur` = HMAC-SHA-256 (Hex) über `METHODE\nPFAD_MIT_ABFRAGE\nZEIT\nNONCE\nSHA256_HEX(KÖRPER)`; Zeitfenster 300 s; Nonce 24 h gespeichert |
+| Schlüssel | je Richtung ein eigener Schlüssel, mindestens 32 Zeichen; ohne Schlüssel ist die Schnittstelle aus |
+| Netz | TLS 1.3; nur erlaubte Quell-Adressen (leere Liste sperrt); 120 Anfragen pro Minute |
+| Idempotenz | `shop_ref` bzw. Webhook-`id` dauerhaft eindeutig (Kap. 40) |
+| Datenschutz | E-Mail und Telefon des Kunden gehen **nicht** ins Ticketsystem, der Kontakt läuft über den Shop; der Text enthält nur, was der Admin zur Entscheidung braucht; Löschung nach Kap. 39 über `DELETE /kunden/…`; AV-Vertrag nötig, wenn das Ticketsystem für PPC von Dritten betrieben wird |
+| Anhänge | noch nicht; Belege bleiben im Shop und werden über den Bezug verlinkt |
 | Ausfall | ist das Ticketsystem nicht erreichbar, legt der Shop das Ticket in eine Warteschlange und schickt zusätzlich eine Mail an das Support-Postfach; die Statusseite zeigt Orange |
-| Version | `/api/v1/…`, OpenAPI-Beschreibung von beiden Seiten; Testsimulator `ticket-sim` im Shop (Kap. 31) |
+| Version | `/api/v1/…`; Testsimulator `ticket-sim` im Shop (Kap. 31) bildet genau diese Aufrufe nach |
 
-Im öffentlichen MCP gibt es `ticket_uebergeben` als Stub: ohne Anmeldung keine Personendaten; das Werkzeug antwortet mit dem Kontaktweg und einem Link zum Kontaktformular. Sobald Ticketsystem eine API hat, wird nur der Adapter getauscht.
+Im öffentlichen MCP gibt es `ticket_uebergeben` als Stub: ohne Anmeldung keine Personendaten; das Werkzeug antwortet mit dem Kontaktweg und einem Link zum Kontaktformular. Die Schnittstelle oben ist dafür der Adapter.
 
 **Rechtliches:** Rücktrittserklärungen und Gewährleistungsfälle, die über das Ticketsystem eingehen, müssen im Shop erfasst werden (Fristen, Journal). Das geschieht zum Start manuell in der Admin-App, später über die Schnittstelle.
 
