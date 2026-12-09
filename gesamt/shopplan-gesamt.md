@@ -1,4 +1,4 @@
-# ShopPlan 1.0.20 – Gesamtdokument
+# ShopPlan 1.0.21 – Gesamtdokument
 
 Automatisch erzeugt mit `gesamt/erzeugen.sh` aus den Einzeldateien dieses Repositorys. Maßgeblich sind die Einzeldateien; bei Abweichung gilt die Einzeldatei. Links zeigen auf die Einzeldateien im Repository.
 
@@ -6,7 +6,7 @@ Automatisch erzeugt mit `gesamt/erzeugen.sh` aus den Einzeldateien dieses Reposi
 
 Planung, Spezifikation und Dokumentation von **PPCShop**, dem selbst gebauten Webshop von PPC (Pilgersdorf) für IT-Komplettsysteme, Peripherie, Hosting und eigene Software-Abos.
 
-**Aktuelle Fassung: 1.0.20 vom 9. Dezember 2026** (in Prüfung; jede Änderung bekommt eine neue Versionsnummer und einen Eintrag im [CHANGELOG](../CHANGELOG.md))
+**Aktuelle Fassung: 1.0.21 vom 9. Dezember 2026** (in Prüfung; jede Änderung bekommt eine neue Versionsnummer und einen Eintrag im [CHANGELOG](../CHANGELOG.md))
 
 ### Kurz gesagt
 
@@ -23,7 +23,7 @@ Planung, Spezifikation und Dokumentation von **PPCShop**, dem selbst gebauten We
 - **Gesamttest:** vollautomatisch mit virtuellem Kunden, Admin, Produkt, Paket und Zahlung ([26](../docs/26-gesamttest.md)); Pflicht beim Monats-Release und bei Umbauten, bei Fehlerbehebungen nur bei Hinweis auf andere Teile.
 - **Release-Zyklus:** Betriebsfehler sofort, Kleinigkeiten und Erweiterungen höchstens monatlich, Wünsche nach Bedarf; jedes Update mit Rückfall auf die Vorversion ([36](../docs/36-release-zyklus-rueckfall.md)).
 - **Servicedienste:** Anlagenverzeichnis (bisher „Digitaler Zwilling“), Zero-Touch-Nachbestellung per QR, KI-Angebots-Konfigurator ([37](../docs/37-servicedienste-ideen.md)); Aufwand mehrerer Läger ([38](../docs/38-mehrere-laeger-aufwand.md)); weitere Ideen im [Erweiterungskatalog](../docs/43-erweiterungskatalog.md).
-- **Abläufe mit Rückfällen (seit 1.0.14):** Katalog aller 36 Abläufe mit Abbruch, Zeitüberschreitung, Fehler und ordnungsgemäßem Abschluss; Kasse mit Kassenstand und Prüfkette K-01 bis K-20 ([47](../docs/47-ablaeufe-rueckfaelle.md)). Dazu [Neuheiten für Förderanträge](../neuheiten/README.md), die Buchfassung [„einfach erklärt“](../buch/README.md) und ein [Quellenverzeichnis](../quellen/README.md). Seit 1.0.15 [Förderunterlagen für NLnet und FFG](../foerderung/README.md). Seit 1.0.18 [Admin-Aufgaben, Mindestlager und Lieferantenwahl](../docs/48-admin-aufgaben-lager-lieferanten.md).
+- **Abläufe mit Rückfällen (seit 1.0.14):** Katalog aller 36 Abläufe mit Abbruch, Zeitüberschreitung, Fehler und ordnungsgemäßem Abschluss; Kasse mit Kassenstand und Prüfkette K-01 bis K-20 ([47](../docs/47-ablaeufe-rueckfaelle.md)). Dazu [Neuheiten für Förderanträge](../neuheiten/README.md), die Buchfassung [„einfach erklärt“](../buch/README.md) und ein [Quellenverzeichnis](../quellen/README.md). Seit 1.0.15 [Förderunterlagen für NLnet und FFG](../foerderung/README.md). Seit 1.0.18 [Admin-Aufgaben, Mindestlager und Lieferantenwahl](../docs/48-admin-aufgaben-lager-lieferanten.md). Seit 1.0.21 [Siegeldienste: Verträge und eigenes Angebot](../docs/49-siegeldienste-vertraege.md).
 - **PPC als Hersteller (seit 1.0.10):** alle EU-Regelungen mit Abläufen ([44](../docs/44-herstellerpflichten-konformitaet.md)), seit 1.0.11 mit vollständiger KI-Verordnung, Verpackungsverordnung vollständig ([45](../docs/45-ppwr-verpackung.md)), Lieferkette und Sicherheitsnachweise mit SBOM, VEX, SLSA, reproduzierbaren Builds, Schwachstellen- und Vorfallablauf ([46](../docs/46-lieferkette-sicherheitsnachweise.md)).
 - **Zustellung:** für Laufkundschaft Staffel nach Fahrzeit ab Kunden-PLZ (ab 100 € bis 30 min, ab 200 € bis 60 min, ab 500 € bis 2,5 h frei, sonst 50 €/h), Kunden mit Abnahmevertrag ohne Zustellkosten; Regel im Kundenkonto sichtbar ([09](../docs/09-lieferung.md)).
 - **Skalierung:** 1 bis m Eingänge mit 1 bis n Datenspeichern, zustandslose Dienste, Leiterwahl über PostgreSQL ([27](../docs/27-skalierung-nm.md)).
@@ -87,8 +87,10 @@ Die rechtlichen Abschnitte ordnen Pflichten der technischen Umsetzung zu und ers
 
 ## 00 Übersicht
 
-Fassung 1.0.20 · Stand 9. Dezember 2026 · in Prüfung durch Wolfgang Preier und weitere Prüfer · ersetzt 1.0.19
+Fassung 1.0.21 · Stand 9. Dezember 2026 · in Prüfung durch Wolfgang Preier und weitere Prüfer · ersetzt 1.0.20
 
+> **Fassung 1.0.21 (9.12.2026), Siegeldienste und Zahlungsreferenz:** Neues Kapitel [49](../docs/49-siegeldienste-vertraege.md): Verträge SD-01 Signierdienst, SD-02 qualifizierter Zeitstempel, SD-03 WORM, provisorisch akzeptiert von den ShopTest-Simulatoren; Vorschläge, solche Dienste selbst anzubieten (O-102). Kap. 08: Belegnummern 6-stellig und numerische Zahlungsreferenz mit MOD-97-Prüfziffern. Kap. 28: sedat 0.2.15.
+>
 > **Fassung 1.0.20 (9.12.2026), Ticketschnittstelle gebaut:** Die Gegenseite im IT-Ticketsystem ist umgesetzt; Kap. 11 beschreibt jetzt die tatsächlichen Aufrufe, Signatur, Statuswerte und Webhooks. Kontaktdaten der Kunden gehen nicht ins Ticketsystem.
 >
 > **Fassung 1.0.19 (9.12.2026), Admin entscheidet bei Lieferantenproblemen:** O-99 bis O-101 akzeptiert. IT-Ticket-ID bei jeder Admin-Aktion mit Link, Ticket wird nach Erledigung im Shop automatisch geschlossen. Ablehnung durch einen Lieferanten, keine Antwort binnen 24 Stunden und „kein Lieferant mehr“ werden dem Admin vorgelegt; bei „kein Lieferant mehr“ entscheidet der Admin (woanders bestellen, Alternative, Kunden fragen, stornieren, warten).
@@ -243,6 +245,7 @@ Grundlage sind das [Review 0.0.1](../review/shopplan-review.md) und die Entschei
 | [46 Lieferkette, Sicherheitsnachweise, Meldewege](../docs/46-lieferkette-sicherheitsnachweise.md) | eingebettete SBOM, CycloneDX, OpenVEX, Feeds, `ppc-vuln`, reproduzierbare Builds, SLSA, signierte Releases, Sicherheitsakte, Update-Nachweise, Schwachstellen- und Vorfallablauf, Pflichtenkalender (neu 1.0.10) |
 | [47 Abläufe und Rückfälle](../docs/47-ablaeufe-rueckfaelle.md) | Katalog aller 36 Abläufe A-01 bis A-36 mit Abbruch, Zeitüberschreitung, Fehler und ordnungsgemäßem Abschluss; Kasse mit Kassenstand und Prüfkette K-01 bis K-20; Preisänderung in der Kasse; Grafiken 12 bis 22 (neu 1.0.14) |
 | [48 Admin-Aufgaben, Mindestlager, Lieferantenwahl](../docs/48-admin-aufgaben-lager-lieferanten.md) | Seite „Offene Punkte“ mit Ticket für jede Admin-Entscheidung; Lagerregel je Artikel und Lager (Mindestlager oder „extern genügt“); Lieferantenkategorien bevorzugt, nur wenn nötig, vermeiden; automatischer Lieferantenwechsel; „kein Lieferant mehr“ mit Kundenmitteilung; Tests RF-22 bis RF-31 (neu 1.0.18) |
+| [49 Siegeldienste: Verträge und eigenes Angebot](../docs/49-siegeldienste-vertraege.md) | Verträge SD-01 Signierdienst, SD-02 qualifizierter Zeitstempel (V-39), SD-03 WORM (V-08), provisorisch akzeptiert von den ShopTest-Simulatoren; Vorschläge für eigene Siegeldienste und Repositories (O-102) (neu 1.0.21) |
 | [Recht](../recht/README.md) | Rechtsregister |
 | [BMD](../bmd/buerf-spezifikation.md) | BuErf-Spezifikation und [Brücke](../bmd/bruecke/README.md) |
 
@@ -1365,7 +1368,7 @@ Ablauf und Webhooks bleiben wie unten beschrieben; „Stripe“ steht dort für 
 
 ### Ablauf Überweisung
 
-1. Rechnung und Kasse zeigen einen EPC-QR-Code mit IBAN, Betrag und Verwendungszweck (Rechnungsnummer mit Prüfziffer).
+1. Rechnung und Kasse zeigen einen EPC-QR-Code mit IBAN, Betrag und Verwendungszweck (Rechnungsnummer mit Prüfziffer). **Festgelegt 9.12.2026 (Wolfgang Preier):** Belegnummern haben 6 Stellen (`RE-2027-000001`). Die **Zahlungsreferenz** besteht nur aus Ziffern: Kreisbuchstaben als dezimale ASCII-Codes (R = 82, E = 69), Jahr, 6-stellige Nummer, davor 2 Prüfziffern nach ISO 7064 MOD 97-10 wie bei der IBAN (Prüfziffer = 98 − (Zahl · 100 mod 97)). Beispiel `RE-2027-000001` → `9382692027000001`; Prüfung: die ersten zwei Ziffern ans Ende, Rest mod 97 muss 1 sein. Sie gilt gleich für Überweisung, Kartenzahlung (Beschreibung) und SEPA-Lastschrift (Verwendungszweck) und ist in den Shop-FAQ erklärt (PPCShop `docs/zahlungsreferenz.md`, `oeffentlich/faq/zahlung-referenz.md`).
 2. ppc-core gleicht camt-Eingänge über die Referenz ab, sonst über Betrag und Name als Vorschlag.
 3. Skonto wird akzeptiert, wenn die Frist eingehalten ist, sonst bleibt eine Restforderung.
 4. Bei Vorkasse gibt der Zahlungseingang die Lieferung frei.
@@ -2193,7 +2196,7 @@ Was keine KI verkürzt, sind Antworten und Freigaben von Partnern. Die Vorlaufpu
 | V-05 | WKO | PPWR, Werkverkehr, ARGE Versandhandel, Verpackungslizenz, § 18 FAGG (O-03, O-04, O-08, O-19, O-23) | Start 1 und 2 |
 | V-06 | Paketdienst | Vertrag und Schnittstelle (O-15); **Schnittstelle erst 2027**, bis dahin Geschäftskundenportal (O-87); Vertrag vor Stufe 2 | Vertrag vor Stufe 2, Schnittstelle 2027 |
 | V-07 | FinanzOnline | Webservice-Benutzer für UID-Abfrage; OSS-Registrierung vorbereiten | Woche 9 |
-| V-08 | Objektspeicher | WORM mit Object Lock (O-09): Zwischenlösung als eigener Objektspeicher mit Objektsperre auf den externen Servern (Kap. 40), endgültiger Anbieter später | Woche 2 (Zwischenlösung) |
+| V-08 | Objektspeicher | WORM mit Object Lock (O-09): Zwischenlösung als eigener Objektspeicher mit Objektsperre auf den externen Servern (Kap. 40), endgültiger Anbieter später; Anforderungen als Vertrag SD-03 ([49](../docs/49-siegeldienste-vertraege.md)), provisorisch akzeptiert vom Simulator `worm-sim` | Woche 2 (Zwischenlösung) |
 | V-09 | Rechtsprüfung | Entwürfe aus [24](../docs/24-rechtstexte.md) prüfen lassen; Abgleich des Rechtsregisters mit den Originaltexten | Start 1 |
 | V-10 | Distributoren | Zugänge und Formate (PPC selbst) | Woche 4 |
 | V-11 | Steuerberatung | OSS, Inventurbewertung, Übernahme bestehender Kunden (O-39, O-40) | Woche 6, Woche 11 |
@@ -2249,7 +2252,7 @@ Die alten Startnummern 0 bis 5 entsprechen diesen Stufen. Die Wochenangaben „n
 | V-36 | freiwillige Gutschriften gegen Gewährleistung | Stufe 2 |
 | V-37 | Lizenzen: CC0 nur für eigene Texte | sofort |
 | V-38 | Gutscheine und Guthaben umsatzsteuerlich | Stufe 4 |
-| V-39 | qualifizierter eIDAS-Zeitstempel für das Tagessiegel: Vertrauensdiensteanbieter wählen, Vertrag (O-21) | Stufe 0 |
+| V-39 | qualifizierter eIDAS-Zeitstempel für das Tagessiegel: Vertrauensdiensteanbieter wählen, Vertrag (O-21); Anforderungen als Vertrag SD-02 ([49](../docs/49-siegeldienste-vertraege.md)), provisorisch akzeptiert vom Simulator `tsa-sim` | Stufe 0 |
 | V-40 | Produkthaftung neu (PHG 2026 nach RL 2024/2853; Begutachtung bis 12.11.2026, geplant ab 9.12.2026; Stand im RIS prüfen): eigene Software und Abos gelten als Produkt, PPC ist dafür Hersteller; Eigenbau-Geräte (O-85); Versicherung prüfen | Stufe 1 |
 | V-41 | Recht auf Reparatur (BGBl I 60/2026, ab 1.10.2026): Verlängerung der Gewährleistung um ein Jahr bei Verbesserung (Kap. 10), Pflichten als Händler, wenn der Hersteller außerhalb der EU sitzt und kein Einführer da ist (Reparaturpreise veröffentlichen) | Stufe 2 |
 | V-42 | Prüflabor: EMV- und Sicherheitsprüfung je Modellfamilie der Eigenbau-Geräte, Normenliste, Angebot ([44](../docs/44-herstellerpflichten-konformitaet.md)) | vor dem ersten Eigenbau-Verkauf |
@@ -2349,7 +2352,7 @@ Verzögern sich Vorlaufpunkte, verschieben sich nur die Starttermine.
 | O-37 | ~~Peppol-Zugangspunkt~~ **entschieden 6.12.2026: ecosio** mit API-Anbindung; offen nur Angebot, API-Beschreibung, Testzugang | ecosio | V-14 |
 | O-38 | ~~Mietgeräte und Leasing~~ **entschieden 6.12.2026:** Miete und Leasing werden nicht angeboten | – | erledigt |
 | O-39 | OSS: Registrierung, Meldeweg, Quelle der Steuersätze | Steuerberatung | V-11 |
-| O-40 | Übernahme bestehender Kunden, Nummernkreise, offene Posten, laufende Verträge | Steuerberatung, intern | V-11 |
+| O-40 | Übernahme bestehender Kunden, Nummernkreise, offene Posten, laufende Verträge. **9.12.2026:** Belegnummern 6-stellig und numerische Zahlungsreferenz festgelegt (Kap. 08); Bestätigung durch die Steuerberatung offen | Steuerberatung, intern | V-11 |
 | O-41 | ~~Code-Signing~~ **entschieden 6.12.2026: DigiCert oder GlobalSign** (OV-Zertifikat, Schlüssel auf Token bzw. Cloud-HSM); Anbieter nach Angebot | intern | V-16 |
 | O-42 | entfällt (kein VPN, Vorgabe 6.12.2026) | – | – |
 | O-43 | CRA: Hersteller trotz Open Source, Pflichten für die eigene Software | intern, WKO | – |
@@ -2410,6 +2413,7 @@ Verzögern sich Vorlaufpunkte, verschieben sich nur die Starttermine.
 | O-99 | ~~Kalkulation mit dem Lieferanten, den die Auswahlregel mit Kategorien wählen würde~~ **entschieden 9.12.2026, 14:04: akzeptiert** ([48](../docs/48-admin-aufgaben-lager-lieferanten.md)) | – | erledigt |
 | O-100 | ~~Kunde wählt binnen 14 Tagen nicht: Zeile bleibt storniert, Rückzahlung (Firmen auf Wunsch Guthaben)~~ **entschieden 9.12.2026, 14:04: akzeptiert** ([48](../docs/48-admin-aufgaben-lager-lieferanten.md)) | – | erledigt |
 | O-101 | ~~keine automatische Nachbestellung beim Mindestlager zum Start, später je Artikel einschaltbar~~ **entschieden 9.12.2026, 14:04: akzeptiert** ([48](../docs/48-admin-aufgaben-lager-lieferanten.md)) | – | erledigt |
+| O-102 | Siegeldienste selbst anbieten (Stufe A „PPC-Siegel“, Stufe B WORM-Archiv; qualifizierter Dienst nur prüfen), neue Repositories `ppc-siegeldienst` und `ppc-pruefen` ([49](../docs/49-siegeldienste-vertraege.md) Abschnitt 5). Vorschlag: ja, nach Stufe 2 | Wolfgang Preier | nach Stufe 2 |
 
 Entfallen gegenüber 0.4.1: O-10 (Hosting bei Malama, das Rechenzentrum stellt PPC selbst), O-11, O-16, O-17 (Barcode-Erkennung, jetzt eingebundene Bibliothek).
 
@@ -3161,6 +3165,8 @@ Szenarien: SKA-01 bis SKA-06 in [tests/szenarien.md](../tests/szenarien.md).
 ### Stand sedat am 8.12.2026 (O-61)
 
 Wolfgang Preier hat die gewünschten Änderungen selbst eingebaut (Meldung 8.12.2026, 03:38). Geprüft wurde der öffentliche Stand `main` von sedat **0.2.10** (Commit 9fda529, 8.12.2026), davor 0.2.6 und 0.2.8. **Alle 220 Tests** (Bibliothek und Integration) laufen grün, darunter neue Tests am echten Proxy für 403 durch den Netzfilter und 504 bei hängendem Upstream.
+
+**Nachtrag 9.12.2026:** Aktueller Stand ist sedat **0.2.15** (`main` a0dd8e9). 0.2.11 bis 0.2.14 hat Wolfgang Preier gebaut (u. a. Hersteller- und Autorenangaben). 0.2.15 (Claude, PR 43): Sicherheitsupdates `serde_json` 1.0.157 und `url` 2.5.9 (RustSec-Meldungen), dazu wieder grüne CI (Formatierung und neue Clippy-Prüfungen). Offen, an Wolfgang gemeldet: `chrono` und `rustls-pemfile` werden nicht mehr gepflegt (RUSTSEC-2026-0543, RUSTSEC-2025-0134) und sollten ersetzt werden.
 
 | Nr. | Funktion | Stand 0.2.10 |
 |---|---|---|
@@ -6325,6 +6331,101 @@ Die Simulatoren in ShopTest bekommen dafür einen **virtuellen Distributor** (Be
 ### 9. Umsetzung
 
 Modulwoche 4 (Katalog, Import, Preis) für Kategorien, Lagerregel, Auswahlregel und virtuellen Distributor; Woche 5 (Admin-App) für die Seite „Offene Punkte“ mit Ticket als Rahmen, der mit jedem Ablauf wächst; Woche 9 (Kasse) für K-07 sowie Ablehnung, Wechsel und Kundenmitteilung ([17](../docs/17-umsetzungsplan.md)).
+
+## 49 Siegeldienste: Verträge, Vereinbarungen und eigenes Angebot
+
+Fassung 1.0.21 · neu am 9.12.2026 nach Vorgabe von Wolfgang Preier (9.12.2026, 22:08 Uhr)
+
+Das Tagessiegel des Journals (Kap. 06) braucht drei Dienste: den **Signierdienst** auf der Signier-VM, einen **qualifizierten Zeitstempel** (O-21, V-39) und eine **WORM-Ablage** (O-09, V-08). Dieses Kapitel legt fest, was PPC von jedem dieser Dienste verlangt. Die Festlegung erfolgt aus Sicht von PPC. Die Gegenseite ist vorerst je ein Simulator in ShopTest, der den Vertrag **provisorisch akzeptiert**: Er setzt ihn genau um, und Tests halten das Verhalten fest. Damit kann die Umsetzung weiterlaufen, bevor ein Anbieter gewählt ist. Ein echter Anbieter muss später dieselben Punkte erfüllen, oder der Adapter in PPCShop wird angepasst (neue Fassung des Vertrags).
+
+### 1 Übersicht
+
+| Nr. | Vertrag | Gegenseite (endgültig) | Gegenseite (provisorisch, akzeptiert 9.12.2026) | Technische Fassung |
+|---|---|---|---|---|
+| SD-01 | Signierdienst Protokoll v1 | `ppc-signer dienst` auf der Signier-VM (eigener Betrieb) | `signier-sim` (ShopTest 0.2.0) | PPCShop `docs/schnittstellen/signierdienst.md` |
+| SD-02 | Zeitstempel RFC 3161 | qualifizierter Vertrauensdiensteanbieter (V-39) | `tsa-sim` (ShopTest 0.2.0) | PPCShop `docs/schnittstellen/zeitstempel.md` |
+| SD-03 | WORM-Ablage S3 Object Lock | Objektspeicher mit Object Lock (V-08, O-09) | `worm-sim` (ShopTest 0.2.0) | PPCShop `docs/schnittstellen/worm.md` |
+
+Nachweis beider Seiten: PPCShop `ci/sim-test.sh` (läuft in der CI). Der Test siegelt über den Simulator, holt den Zeitstempel, legt im WORM ab und prüft alles mit `ppc-verify`, einem getrennt geschriebenen Prüfprogramm mit anderer Krypto-Bibliothek. Danach spielt er drei Störungen durch: falsche Signatur, Zeitstempel mit fremdem Schlüssel, vergessene Sperre. Jede muss erkannt werden, und es darf nichts gespeichert werden, was nicht stimmt.
+
+### 2 SD-01 Signierdienst (interne Vereinbarung)
+
+Der Signierdienst ist ein eigener Dienst von PPC. Die Vereinbarung gilt zwischen dem Shop (`ppc-ledger`) und der Signier-VM.
+
+| Punkt | Festlegung |
+|---|---|
+| Aufgabe | signiert nur Siegel, die lückenlos an das letzte anschließen (Nummer, Folgenummer, Hash des Vorgängers), mit Ed25519 und ML-DSA-65 |
+| Anmeldung | HMAC-SHA256 je Anfrage, Geheimnis je Client ≥ 32 Bytes, Zeitfenster ±120 s, Nonce einmalig; Zweck je Client (`journal`, später `beleg`) |
+| Wiederholung | derselbe Körper liefert dasselbe Siegel (idempotent); Zustand wird vor der Antwort dauerhaft geschrieben |
+| Prüfpflicht des Shops | jedes Siegel mit dem hinterlegten öffentlichen Schlüssel prüfen und gleichen Körper verlangen, sonst verwerfen |
+| Schlüssel | nur verschlüsselt auf der Platte; Entsperren beim Start mit Clevis und zwei Tang-Servern, Passphrase als Rückfall (O-32) |
+| Verfügbarkeit | einmal täglich nötig (02:15); fällt der Dienst aus, holt der nächste Lauf nach. Ziel: Siegel spätestens 24 Stunden nach Tagesende |
+| Schlüsselwechsel | neuer Schlüssel je Jahr oder bei Verdacht; alter öffentlicher Schlüssel bleibt in `ppcshop-siegel/schluessel/` |
+| Protokoll | jede signierte Anfrage in `protokoll.jsonl` auf der VM |
+
+### 3 SD-02 Qualifizierter Zeitstempel (Anforderungen an den Anbieter, V-39)
+
+| Punkt | Festlegung |
+|---|---|
+| Rechtsgrundlage | qualifizierter elektronischer Zeitstempel nach eIDAS (Verordnung (EU) Nr. 910/2014, Art. 41 und 42) [EU-910]; Anbieter auf der EU-Vertrauensliste |
+| Protokoll | RFC 3161 über HTTPS, `application/timestamp-query`/`-reply`; SHA-256; Nonce; `certReq` |
+| Prüfung durch PPC | Hash, Nonce, Signatur über die signierten Attribute, Zertifikat mit kritischer Verwendung nur „timeStamping“, gültig zum Zeitpunkt, Kette zum hinterlegten Anker |
+| Mengen | ein Stempel je Tag (rund 365 im Jahr), Spitzen beim Nachholen nach Ausfall |
+| Antwortzeit | unter 30 Sekunden; bei Ausfall holt PPC nach, das Siegel selbst bleibt gültig |
+| Aufbewahrung | Token als `siegel-NNNNNN.tsr` in Datenbank, WORM und `ppcshop-siegel` |
+| Noch zu klären mit dem Anbieter | Anmeldung (Benutzer/Passwort oder Client-Zertifikat), Preis je Stempel oder Paket, Vertrauensanker, Kündigung |
+
+### 4 SD-03 WORM-Ablage (Anforderungen an den Speicher, V-08)
+
+| Punkt | Festlegung |
+|---|---|
+| Schnittstelle | S3-kompatibel, Signature Version 4, Pfadstil |
+| Sperre | Object Lock im Modus **COMPLIANCE** (auch der Kontoinhaber kann nicht löschen), Versionierung an |
+| Frist | bis zum Beginn des 8. Kalenderjahres nach dem Siegeljahr (7 volle Folgejahre, § 132 BAO) |
+| Rechte des Shops | schreiben und lesen, **nicht** löschen, keine Umgehung der Sperre |
+| Prüfung durch PPC | vorher HEAD (nie überschreiben), nachher HEAD (Sperre und Frist kontrolliert); Prüfsumme SHA-256 |
+| Ort | EU; Zwischenlösung auf den eigenen externen Servern (Kap. 40) |
+
+### 5 Vorschläge: Siegeldienste selbst anbieten
+
+Die drei Dienste sind fast fertig gebaut. Viele kleine Firmen haben dasselbe Problem: Sie müssen Aufzeichnungen unveränderbar und nachprüfbar aufbewahren, haben aber keine eigene Lösung dafür. Daraus kann ein Angebot von PPC werden, passend zu Hosting und Servicediensten (Kap. 19, Kap. 37). Vorgeschlagen wird eine Reihenfolge in drei Stufen.
+
+#### 5.1 Stufe A: „PPC-Siegel“ als Dienst (Vorschlag, ab Stufe 2 des Shops)
+
+* **Was:** Kunden schicken Hashes ihrer Aufzeichnungen (Kassenjournal, Rechnungen, Protokolle) über eine einfache Schnittstelle. PPC bildet täglich ein Siegel wie für den eigenen Shop (Merkle-Wurzel, Ed25519 + ML-DSA-65), holt einen qualifizierten Zeitstempel eines Anbieters dazu und legt alles im WORM ab. Der Kunde bekommt je Hash einen Nachweis (Merkle-Pfad) und kann ihn mit dem offenen Prüfprogramm `ppc-verify` ohne PPC prüfen.
+* **Warum es passt:** Die Daten selbst verlassen den Kunden nicht, nur Hashes. Ein Zeitstempel pro Tag deckt beliebig viele Kunden ab, das hält die Kosten niedrig.
+* **Rechtlicher Rahmen:** PPC wäre damit **kein** qualifizierter Vertrauensdiensteanbieter. Der qualifizierte Teil kommt vom eingekauften Zeitstempel. Das so zu beschreiben, ist ehrlich und ohne Konformitätsbewertung möglich.
+* **Aufwand (Schätzung):** etwa 4 Modulwochen (Mandanten, Schnittstelle, Nachweis je Hash, Abrechnung).
+
+#### 5.2 Stufe B: WORM-Archiv auf eigenen Servern
+
+* **Was:** Object-Lock-Speicher auf den PPC-Servern als Hosting-Leistung (Kap. 19), mit der Prüfung nach SD-03 und monatlichem Prüfbericht.
+* **Aufwand:** etwa 3 Modulwochen nach der Zwischenlösung O-09 (Betrieb, Überwachung, zweiter Standort).
+
+#### 5.3 Stufe C: qualifizierter Vertrauensdienst (nur zur Prüfung)
+
+Die Änderung der eIDAS-Verordnung durch die Verordnung (EU) 2024/1183 [EU-2024-1183] führte neue qualifizierte Dienste ein, darunter **qualifizierte elektronische Archivierung** und **qualifizierte elektronische Vorgangsregister** (electronic ledgers). Dazu sind Durchführungsverordnungen erschienen, darunter (EU) 2025/2531 und 2025/2532 [EU-2025-2531] [EU-2025-2532]. Ein Siegel-Journal wie das von PPC kommt einem solchen Vorgangsregister sehr nahe. Qualifiziert zu werden, verlangt aber eine Konformitätsbewertung durch eine akkreditierte Stelle, Aufsicht (in Österreich die RTR), Haftungsvorsorge und laufende Audits. Das lohnt sich nur mit vielen Kunden. **Vorschlag:** jetzt nicht anstreben, aber die Technik so bauen, dass ein späterer Antrag möglich bleibt, und die Frage in einem Förderantrag (Forschung, Kap. 47 Neuheiten) mitnehmen. Welche Durchführungsverordnung welchen Dienst regelt, ist vor einem Antrag am Text zu prüfen.
+
+#### 5.4 Repositories
+
+| Repository | Inhalt | Wann |
+|---|---|---|
+| `PPCShop` | bleibt der Shop; die Krates `ppc-siegel`, `ppc-zeitstempel`, `ppc-worm`, `ppc-signer` und `ppc-verify` bleiben vorerst hier | jetzt |
+| `ppcshop-siegel` (öffentlich) | Siegel des Shops | angelegt 9.12.2026 |
+| `ppc-siegeldienst` (neu, Vorschlag) | Dienst für Stufe A: Mandanten, Schnittstelle, Nachweise; bindet die Krates aus PPCShop als Git-Abhängigkeit mit fester Version ein | wenn Stufe A beschlossen ist |
+| `ppc-pruefen` (neu, Vorschlag, öffentlich) | nur `ppc-verify` mit Testvektoren, damit Kunden und Prüfer ohne den Shop-Code prüfen können | mit Stufe A |
+| `ShopTest` | bleibt die Gegenseite für Tests, auch für den neuen Dienst | jetzt |
+
+Neuer offener Punkt **O-102**: Soll PPC Stufe A (und später B) anbieten? Vorschlag: ja, nach Stufe 2 des Shops, zuerst für die eigenen Hosting-Kunden.
+
+### Quellen
+
+* [EU-910] Verordnung (EU) Nr. 910/2014 (eIDAS), konsolidierte Fassung: https://eur-lex.europa.eu/eli/reg/2014/910
+* [EU-2024-1183] Verordnung (EU) 2024/1183 zur Änderung der eIDAS-Verordnung, konsolidiert im Text oben (Fassung vom 20.5.2024): https://eur-lex.europa.eu/eli/reg/2014/910/2024-05-20/eng
+* [EU-2025-2531] Durchführungsverordnung (EU) 2025/2531: https://eur-lex.europa.eu/eli/reg_impl/2025/2531/oj
+* [EU-2025-2532] Durchführungsverordnung (EU) 2025/2532: https://eur-lex.europa.eu/eli/reg_impl/2025/2532/oj
+* RFC 3161 Time-Stamp Protocol: https://www.rfc-editor.org/rfc/rfc3161
+* ISO 7064 MOD 97-10 wie bei der IBAN (Zahlungsreferenz): PPCShop `docs/zahlungsreferenz.md`
 
 ## Neuheiten: Verfahren für Förderanträge (Förder-Baukasten)
 
@@ -9822,6 +9923,13 @@ Erst nach deiner Entscheidung werden die Punkte in den Plan übernommen (dann Fa
 ## Änderungen
 
 Ab Fassung 1.0.1 gilt: Jede Änderung, gleich von wem sie kommt (Wolfgang Preier oder weitere Prüfer), wird hier mit Wer, Was und Wann dokumentiert und bekommt die nächste Versionsnummer (Patch + 1).
+
+### 1.0.21 – 2026-12-09
+
+- Wer: Claude (Opus 5.5), nach Vorgabe von Wolfgang Preier vom 9.12.2026, 22:08 Uhr.
+- **Neues Kapitel 49 Siegeldienste:** Verträge SD-01 (Signierdienst, interne Vereinbarung), SD-02 (qualifizierter Zeitstempel, Anforderungen an den Anbieter V-39), SD-03 (WORM, Anforderungen V-08); Gegenseite provisorisch die ShopTest-Simulatoren `signier-sim`, `tsa-sim`, `worm-sim` (ShopTest 0.2.0), geprüft mit PPCShop `ci/sim-test.sh`. Vorschläge, Siegeldienste selbst anzubieten (Stufe A „PPC-Siegel“, Stufe B WORM-Archiv, Stufe C qualifizierter Dienst nur prüfen) mit neuen Repositories; neuer offener Punkt O-102.
+- **Kap. 08:** Belegnummern 6-stellig, numerische Zahlungsreferenz mit Prüfziffern nach ISO 7064 MOD 97-10 (Beispiel `9382692027000001`), auch in den Shop-FAQ. O-40 ergänzt.
+- Kap. 17: V-08 und V-39 verweisen auf die Verträge. Kap. 28: sedat 0.2.15 (Sicherheitsupdates, CI).
 
 ### 1.0.20 – 2026-12-09
 

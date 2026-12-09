@@ -99,7 +99,7 @@ Ablauf und Webhooks bleiben wie unten beschrieben; „Stripe“ steht dort für 
 
 ## Ablauf Überweisung
 
-1. Rechnung und Kasse zeigen einen EPC-QR-Code mit IBAN, Betrag und Verwendungszweck (Rechnungsnummer mit Prüfziffer).
+1. Rechnung und Kasse zeigen einen EPC-QR-Code mit IBAN, Betrag und Verwendungszweck (Rechnungsnummer mit Prüfziffer). **Festgelegt 9.12.2026 (Wolfgang Preier):** Belegnummern haben 6 Stellen (`RE-2027-000001`). Die **Zahlungsreferenz** besteht nur aus Ziffern: Kreisbuchstaben als dezimale ASCII-Codes (R = 82, E = 69), Jahr, 6-stellige Nummer, davor 2 Prüfziffern nach ISO 7064 MOD 97-10 wie bei der IBAN (Prüfziffer = 98 − (Zahl · 100 mod 97)). Beispiel `RE-2027-000001` → `9382692027000001`; Prüfung: die ersten zwei Ziffern ans Ende, Rest mod 97 muss 1 sein. Sie gilt gleich für Überweisung, Kartenzahlung (Beschreibung) und SEPA-Lastschrift (Verwendungszweck) und ist in den Shop-FAQ erklärt (PPCShop `docs/zahlungsreferenz.md`, `oeffentlich/faq/zahlung-referenz.md`).
 2. ppc-core gleicht camt-Eingänge über die Referenz ab, sonst über Betrag und Name als Vorschlag.
 3. Skonto wird akzeptiert, wenn die Frist eingehalten ist, sonst bleibt eine Restforderung.
 4. Bei Vorkasse gibt der Zahlungseingang die Lieferung frei.
