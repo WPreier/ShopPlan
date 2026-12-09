@@ -4,7 +4,7 @@
 
 ## Der Warenkorb ist noch kein Kauf
 
-Was im Warenkorb liegt, ist nur gemerkt. Der Warenkorb gehört zum Konto und ist auf Handy und Computer gleich. Er verfällt nicht. Bei jedem Öffnen rechnet der Shop die Preise neu, denn Preise ändern sich: PPC bekommt die Preise von Großhändlern, bis zu zehnmal am Tag je Artikel.
+Was im Warenkorb liegt, ist nur gemerkt. Der Warenkorb gehört zur **Sitzung**: Er lebt, solange man angemeldet und der Browser offen ist, höchstens 12 Stunden, und wird danach gelöscht. Was man länger aufheben oder auf einem anderen Gerät weiterverwenden will, kommt in eine **Bestellliste** im Konto. Bei jedem Öffnen rechnet der Shop die Preise neu, denn Preise ändern sich: PPC bekommt die Preise von Großhändlern, bis zu zehnmal am Tag je Artikel.
 
 Man kann in den Warenkorb legen: Artikel, fertige **Pakete** (z. B. „Arbeitsplatz komplett“, nur für Firmen), ganze **Bestelllisten**, **Gutscheine** und **Aktionscodes**. Firmen können sogar eine Liste als Datei (CSV) hochladen.
 

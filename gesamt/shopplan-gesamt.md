@@ -1,4 +1,4 @@
-# ShopPlan 1.0.15 – Gesamtdokument
+# ShopPlan 1.0.16 – Gesamtdokument
 
 Automatisch erzeugt mit `gesamt/erzeugen.sh` aus den Einzeldateien dieses Repositorys. Maßgeblich sind die Einzeldateien; bei Abweichung gilt die Einzeldatei. Links zeigen auf die Einzeldateien im Repository.
 
@@ -6,7 +6,7 @@ Automatisch erzeugt mit `gesamt/erzeugen.sh` aus den Einzeldateien dieses Reposi
 
 Planung, Spezifikation und Dokumentation von **PPCShop**, dem selbst gebauten Webshop von PPC (Pilgersdorf) für IT-Komplettsysteme, Peripherie, Hosting und eigene Software-Abos.
 
-**Aktuelle Fassung: 1.0.15 vom 9. Dezember 2026** (in Prüfung; jede Änderung bekommt eine neue Versionsnummer und einen Eintrag im [CHANGELOG](../CHANGELOG.md))
+**Aktuelle Fassung: 1.0.16 vom 9. Dezember 2026** (in Prüfung; jede Änderung bekommt eine neue Versionsnummer und einen Eintrag im [CHANGELOG](../CHANGELOG.md))
 
 ### Kurz gesagt
 
@@ -87,8 +87,10 @@ Die rechtlichen Abschnitte ordnen Pflichten der technischen Umsetzung zu und ers
 
 ## 00 Übersicht
 
-Fassung 1.0.15 · Stand 9. Dezember 2026 · in Prüfung durch Wolfgang Preier und weitere Prüfer · ersetzt 1.0.14
+Fassung 1.0.16 · Stand 9. Dezember 2026 · in Prüfung durch Wolfgang Preier und weitere Prüfer · ersetzt 1.0.15
 
+> **Fassung 1.0.16 (9.12.2026), Sitzung und Warenkorb, Förderentscheidungen:** Der Warenkorb gehört zur Sitzung und wird mit ihr gelöscht (Abmelden, kein Lebenszeichen für 15 min, höchstens 12 h); Bestelllisten bleiben im Konto. ARA-Hinweis = Verpackungsentsorgung bestätigt. O-95 (75 €/h), O-96 (Antragsteller frei wählbar), O-97 (NLnet vor FFG) entschieden; neu O-98 (Lebenszeichen-Grenze).
+>
 > **Fassung 1.0.15 (9.12.2026), Entscheidungen und Förderunterlagen:** Zeitgrenzen O-91 festgelegt (Sitzung solange aktiv, höchstens 12 h; Kassenstand und Stripe 30 min; Online-Bestellung 24 h; Vorkasse 3 Werktage; PPC-Freigabe 2 Werktage; Rückgabe 30 Werktage, höchstens 7 Wochen; Zustellung 2 Versuche). O-92: Annahme erst nach Zahlung oder Freigabe, dazu Kunden mit **Sofortannahme** auf Rechnung oder SEPA. O-93: Preis ab dem Bestellbutton festgeschrieben. Neuer Ordner [Förderunterlagen](../foerderung/README.md) mit technischer Gesamtbeschreibung, drei NLnet-Anträgen und FFG-Projektbeschreibung; Grafik 23; offene Punkte O-94 bis O-97.
 >
 > **Fassung 1.0.14 (9.12.2026), Durchsicht, Abläufe, Neuheiten, Buch:** Alle Kapitel und Grafiken durchgesehen (Grafiken auf aktuellen Stand, keine Redis-, Postausgang- oder S-07-Reste mehr; Korrektur-Hinweise als verbindliche Regeln eingearbeitet). Neues Kapitel [47 Abläufe und Rückfälle](../docs/47-ablaeufe-rueckfaelle.md): Katalog aller 36 Abläufe mit Abbruch, Zeitüberschreitung, Fehler und ordnungsgemäßem Abschluss, Kasse mit Kassenstand und Prüfkette K-01 bis K-20, Preisänderung in der Kasse mit allen Möglichkeiten des Kunden, Grafiken 12 bis 22, Testszenarien RF-01 bis RF-20, neue offene Punkte O-91 bis O-93. Neue Dokumentkategorien: [Neuheiten (Förder-Baukasten)](../neuheiten/README.md), [Buchfassung „einfach erklärt“](../buch/README.md), [Quellenverzeichnis](../quellen/README.md).
@@ -2370,9 +2372,10 @@ Verzögern sich Vorlaufpunkte, verschieben sich nur die Starttermine.
 | O-92 | ~~Annahme erst nach Zahlung bzw. Freigabe~~ **entschieden 9.12.2026:** ja; dazu Kunden mit **Sofortannahme** (sofortige automatische Annahme auf Rechnung oder SEPA-Einzug nach Bestätigung von AGB, ARA-Hinweis, elektronischer Zustellung) ([47](../docs/47-ablaeufe-rueckfaelle.md), A-06) | – | erledigt |
 | O-93 | ~~Preisschutz während Freigaben~~ **entschieden 9.12.2026:** Preis wird mit dem Bestellbutton festgeschrieben und ändert sich bis zur Freigabe nicht mehr ([47](../docs/47-ablaeufe-rueckfaelle.md), A-07) | – | erledigt |
 | O-94 | **Neu 1.0.15:** Artikel „vorübergehend nicht bestellbar“, wenn der Mindestaufschlag unterschritten ist und die manuelle Preisfreigabe aussteht ([47](../docs/47-ablaeufe-rueckfaelle.md), A-26) | Wolfgang Preier | Stufe 2 |
-| O-95 | **Neu 1.0.15:** Stundensatz in den NLnet-Anträgen; Vorschlag 75 €/h wie O-83 ([foerderung/](../foerderung/README.md)) | Wolfgang Preier | vor 3.1.2027 |
-| O-96 | **Neu 1.0.15:** Antragsteller je Förderprogramm (Einzelunternehmen oder GmbH); Förderfähigkeit des Einzelunternehmens bei der FFG klären ([foerderung/](../foerderung/checkliste-einreichung.md)) | Wolfgang Preier | vor Einreichung |
-| O-97 | **Neu 1.0.15:** Reihenfolge der Anträge; Vorschlag NLnet A, B, C bis 3.1.2027, danach FFG | Wolfgang Preier | vor 3.1.2027 |
+| O-95 | ~~Stundensatz in den NLnet-Anträgen~~ **entschieden 9.12.2026: 75 €/h** ([foerderung/](../foerderung/README.md)) | – | erledigt |
+| O-96 | ~~Antragsteller je Förderprogramm~~ **entschieden 9.12.2026:** frei wählbar, beide Firmen gehören Wolfgang Preier. Vorschlag: NLnet über das Einzelunternehmen (dort entsteht und läuft PPCShop); FFG über die Firma, die laut FFG-Erstgespräch förderfähig ist und Entwicklung und Kosten trägt ([Checkliste](../foerderung/checkliste-einreichung.md)) | – | erledigt |
+| O-97 | ~~Reihenfolge der Anträge~~ **entschieden 9.12.2026:** NLnet A, B, C bis 3.1.2027, danach FFG | – | erledigt |
+| O-98 | **Neu 1.0.16:** Wie lange ohne Lebenszeichen, bis der Server eine Sitzung als beendet ansieht; Vorschlag **15 min** (Handy-Browser stoppen Hintergrund-Tabs, zu kurz löscht Warenkörbe beim Wechsel in eine andere App) ([47](../docs/47-ablaeufe-rueckfaelle.md), A-03) | Wolfgang Preier | Woche 9 |
 
 Entfallen gegenüber 0.4.1: O-10 (Hosting bei Malama, das Rechenzentrum stellt PPC selbst), O-11, O-16, O-17 (Barcode-Erkennung, jetzt eingebundene Bibliothek).
 
@@ -3711,7 +3714,7 @@ Preise und Verfügbarkeit im Index dienen nur dem Finden. Angezeigt wird immer d
 | **Suche (SV-13)** | Eingabe geht gleichzeitig an die klassische Suche (PostgreSQL-Volltext mit `pg_trgm`, Synonymliste) und an die KI-Suche (Einbettung, Index, Modell ordnet und erklärt). Die Trefferliste erscheint sofort aus der klassischen Suche, die KI-Antwort („Für zwei Bildschirme und Homeoffice passen diese drei Laptops …“) folgt darüber, sobald sie fertig ist. Jeder genannte Artikel ist ein echter Treffer mit Link. | nein |
 | **Angebot aus dem Warenkorb (SV-02)** | ppc-core erzeugt das Angebot (Positionen, Preise, Gültigkeit) und über ppc-docgen das PDF; ppc-ki schreibt die Begleitmail; M-Con versendet | nein; Angebote über 1.000 € gehen vorher in die Freigabe der Admin-App |
 | **Freigabe-Mail an Vorgesetzte (SV-05)** | ppc-core erzeugt PDF der Bestellung; ppc-ki schreibt die Mail; Freigabe über Link und Passkey | Freigeber entscheidet |
-| **Bestellung per Mail lesen (SV-03)** | ppc-ki liest die Mail, erkennt Artikel und Mengen, ppc-core legt **nur einen Warenkorb-Entwurf** im Konto des Absenders an (Absender sind fälschbar); der Kunde bekommt eine Mail mit Link und bestellt nach Anmeldung; **der Admin wird über jede Mail-Bestellung informiert** (Eintrag in der Admin-App und Mail) | Kunde bestätigt im Konto, Admin informiert |
+| **Bestellung per Mail lesen (SV-03)** | ppc-ki liest die Mail, erkennt Artikel und Mengen, ppc-core legt **nur einen Entwurf (Bestellliste „Entwurf“)** im Konto des Absenders an (Absender sind fälschbar); der Kunde bekommt eine Mail mit Link und bestellt nach Anmeldung; **der Admin wird über jede Mail-Bestellung informiert** (Eintrag in der Admin-App und Mail) | Kunde bestätigt im Konto, Admin informiert |
 | **Mailvorlagen (SV-20)** | ppc-ki erzeugt zu jedem Anlass drei Vorschläge; Wolfgang wählt in der Admin-App einen aus oder lässt neue erzeugen; gewählte Vorlagen werden versioniert und sind dann fest | Auswahl durch Admin |
 | **Zubehör, Zusatzleistungen und „passt dazu“ (SV-10, SV-17)** | nächtlich: Auswertung der Bestellungen (nur Artikel-Paare, keine Personen), Ergebnis als Vorschlagsliste je Artikel in der Admin-App; zusammen mit den vom Admin festgelegten Verknüpfungen (RAM zum PC, Papier zum Drucker) | Admin bestätigt neue Vorschläge |
 | **Kompatibilität (später)** | Vorschläge aus Merkmalen und Datenblättern, Anzeige mit Hinweis „Vorschlag, bitte prüfen“ | Admin bestätigt |
@@ -3796,7 +3799,7 @@ Journal: ANGEBOT_ANGEFRAGT, ANGEBOT_ERSTELLT, ANGEBOT_ANGENOMMEN, ANGEBOT_ABGELA
 | Weg | Ablauf | Sicherheit |
 |---|---|---|
 | **API** | signierte Bestellschnittstelle für Firmen (O-31), über MCP oder REST | Schlüssel je Firma, Freigaben wie im Konto |
-| **Mail** | Kunde schickt Artikelnummern und Mengen an `bestellung@ppcshop.online`; ppc-ki liest, ppc-core legt **nur einen Warenkorb-Entwurf** im Konto an; der Kunde bekommt einen Link und bestellt nach Anmeldung mit Passkey; **der Admin wird über jede Mail-Bestellung informiert** | Mail allein löst nie eine Bestellung aus (Absender sind fälschbar); unbekannte Absender bekommen nur einen Hinweis |
+| **Mail** | Kunde schickt Artikelnummern und Mengen an `bestellung@ppcshop.online`; ppc-ki liest, ppc-core legt **nur einen Entwurf (Bestellliste „Entwurf“)** im Konto an; der Kunde bekommt einen Link und bestellt nach Anmeldung mit Passkey; **der Admin wird über jede Mail-Bestellung informiert** | Mail allein löst nie eine Bestellung aus (Absender sind fälschbar); unbekannte Absender bekommen nur einen Hinweis |
 | Telefon, WhatsApp | später mit KI-Agent, gleiche Regel: nur Entwurf, Bestellung im Konto | – |
 | **CSV (8.12.2026, O-84)** | der angemeldete Kunde lädt eine CSV-Datei (Artikelnummer, Menge) **selbst auf der Webseite in seinen Warenkorb** hoch; keine CSV per Mail; der Kunde sieht den Warenkorb und bestellt wie sonst | die Datei wird nicht als geprüft angesehen; nur Artikelnummer und Menge werden gelesen, Größe und Zeilenzahl begrenzt, keine Formeln |
 
@@ -5349,9 +5352,9 @@ Diese Regeln gelten immer. Bei den einzelnen Abläufen steht nur noch, was davon
 
 | Zeitgrenze | Wert | Folge bei Ablauf | Ablauf |
 |---|---|---|---|
-| Sitzung | **solange sie aktiv ist** (Browser offen, Kunde nicht abgemeldet), **höchstens 12 h** | erneute Anmeldung mit Passkey; Warenkorb bleibt im Konto | A-03 |
-| Warenkorb im Konto | unbegrenzt, Preise werden bei jedem Öffnen neu berechnet | – | A-04 |
-| Warenkorb-Link aus MCP oder Mail-Bestellung | 7 Tage ([04](../docs/04-dienste-api-mcp.md)) | Link ungültig, Inhalt bleibt als Entwurf im Konto | A-04, A-24 |
+| Sitzung | **solange sie aktiv ist**, **höchstens 12 h** (O-91, präzisiert 9.12.2026 01:59): Sie endet beim Abmelden, wenn der Server das Ende erkennt (Browser geschlossen, kein Lebenszeichen mehr, O-98) oder nach 12 h | **Warenkorb wird mit der Sitzung gelöscht**; erneute Anmeldung mit Passkey; Bestelllisten bleiben im Konto | A-03 |
+| Warenkorb | **gehört zur Sitzung** und endet mit ihr (höchstens 12 h); Preise werden bei jedem Öffnen neu berechnet | gelöscht; wer etwas aufheben will, legt es in eine Bestellliste | A-04 |
+| Warenkorb-Link aus MCP oder Mail-Bestellung | 7 Tage ([04](../docs/04-dienste-api-mcp.md)) | Link ungültig, Inhalt bleibt als Bestellliste „Entwurf“ im Konto | A-04, A-24 |
 | **Kassenstand** (geprüfte Fassung des Warenkorbs) | **30 min** | beim nächsten Klick neue Prüfkette, Unterschiede werden angezeigt | A-05 |
 | Stripe-Zahlungsseite | **30 min** (kürzeste Zeit, die Stripe erlaubt [T-14]) | Sitzung verfällt, Kunde kann neu zahlen oder Zahlart wechseln | A-09 |
 | Bestellung mit Online-Zahlung, nicht bezahlt | **24 h** | Bestellung erlischt, Reservierungen frei | A-06, A-09 |
@@ -5438,26 +5441,35 @@ Die Abläufe A-34 und A-35 sind in ihren Kapiteln bereits mit Fristen und Rückf
 
 #### A-03 Anmeldung und Sitzung
 
-**Schritte:** Passkey (WebAuthn) oder Passwort mit TOTP → Sitzung im Schema `kurz.sitzung` (UNLOGGED, [05](../docs/05-daten-postgresql.md)), Cookie `SameSite=Strict`.
+**Schritte:** Passkey (WebAuthn) oder Passwort mit TOTP → Sitzung im Schema `kurz.sitzung` (UNLOGGED, [05](../docs/05-daten-postgresql.md)), Cookie `SameSite=Strict`, **ohne Ablaufdatum** (Sitzungscookie, der Browser löscht ihn beim Schließen).
+
+**Wie der Server das Ende einer Sitzung erkennt (Vorgabe 9.12.2026, 01:59):**
+
+1. **Abmelden:** sofort.
+2. **Lebenszeichen:** Jede geöffnete Shopseite sendet alle 5 Minuten ein kleines Lebenszeichen (ohne JavaScript zählt jeder Seitenaufruf). Bleibt es länger als **15 Minuten** aus (Browser oder Gerät geschlossen, Netz weg, Absturz), gilt die Sitzung als beendet (Wert O-98).
+3. **Höchstdauer:** 12 Stunden nach der Anmeldung, auch wenn der Browser die ganze Zeit offen ist.
+4. **Technisch:** Datenbankwechsel (A-29) beendet alle Sitzungen.
+
+In allen vier Fällen löscht der Fristenlauf **Sitzung und Warenkorb gemeinsam**. Der Warenkorb enthält nie Reservierungen (die entstehen erst mit dem Bestellbutton), daher wird dabei nichts freigegeben. Eine schon abgeschickte Bestellung ist kein Warenkorb mehr und bleibt.
 
 | Rückfall | Was passiert |
 |---|---|
-| AB | Abmelden löscht die Sitzung sofort; der Warenkorb bleibt im Konto. |
-| ZU | Die Sitzung gilt, solange sie aktiv ist, höchstens 12 h (O-91): danach endet sie. Wer gerade in der Kasse war, landet nach der Anmeldung wieder in der Kasse, die Prüfkette läuft neu (A-05). |
+| AB | Abmelden löscht Sitzung und Warenkorb sofort. Vorher fragt der Shop, wenn der Warenkorb nicht leer ist: „Warenkorb als Bestellliste aufheben?“ |
+| ZU | Kein Lebenszeichen für 15 min oder 12 h erreicht: Sitzung und Warenkorb werden gelöscht. Eine Viertelstunde vor Ablauf der 12 h zeigt eine offene Seite den Hinweis „Ihre Sitzung endet um … Uhr – Warenkorb als Bestellliste aufheben?“. Eine offene Kasse kann nicht mehr bestellt werden (der Kassenstand gehört zur Sitzung). |
 | FE fachlich | Fünf falsche Versuche: 15 min Pause für dieses Konto und diese Adresse (sedat zählt zusätzlich je IP, [28](../docs/28-eingang-sedat-cluster.md)). Passkey verloren: Wiederherstellung nur über Admin nach Rückruf ([20](../docs/20-kundenkonto.md)). |
-| FE technisch | Datenbank-Wechsel (A-29): UNLOGGED-Tabellen sind nach einem Wechsel leer, alle Kunden müssen sich neu anmelden. Das ist gewollt und wird auf der Statusseite erklärt; Warenkörbe liegen **nicht** in UNLOGGED-Tabellen und bleiben. |
+| FE technisch | Datenbank-Wechsel (A-29): UNLOGGED-Tabellen sind nach einem Wechsel leer, alle Kunden müssen sich neu anmelden; damit enden auch alle Warenkörbe. Das ist gewollt und wird auf der Statusseite erklärt; Bestelllisten bleiben. |
 | OK | Anmeldung; keine Journal-Ereignisse (Sitzungen sind keine Geschäftsvorfälle), aber Sicherheitsprotokoll ([14](../docs/14-sicherheit-pqc.md)). |
 
 ### 5. A-04 Warenkorb
 
-Der Warenkorb ist **noch kein Geschäftsvorfall**. Er gehört zum Konto (Tabelle `kurz.warenkorb`, geloggt, nicht UNLOGGED), ist auf allen Geräten gleich und steht nicht im Journal.
+Der Warenkorb ist **noch kein Geschäftsvorfall**. Er gehört **zur Sitzung** (Tabelle `kurz.warenkorb` mit Verweis auf `kurz.sitzung`, gelöscht mit ihr, Vorgabe 9.12.2026) und steht nicht im Journal. Wer Artikel über das Ende der Sitzung hinaus oder auf einem anderen Gerät braucht, nutzt eine **Bestellliste** im Konto (SV-04); sie lässt sich mit einem Klick in den Warenkorb übernehmen.
 
 **Schritte:** Artikel, Paket, Liste (`<Kundennummer>-L-n`), Gutschein, Aktionscode oder CSV hinzufügen. Bei jedem Hinzufügen berechnet ppc-core den **verbindlichen Preis** ([42](../docs/42-geschaeftsregeln-ablaeufe.md), Abschnitt 3) und merkt sich Preis und Preisversion je Position („Preis beim Hinzufügen“). Jedes spätere Öffnen rechnet neu und zeigt Unterschiede an.
 
 | Rückfall | Was passiert |
 |---|---|
 | AB | Position entfernen, Menge ändern, Warenkorb leeren (mit Rückfrage), in eine Liste verschieben. Keine Spuren im Journal. |
-| ZU | Der Warenkorb verfällt nicht. Positionen, die seit mehr als 30 Tagen unverändert sind, bekommen beim Öffnen den Hinweis „Preis und Verfügbarkeit neu geprüft“. Gutscheine und Aktionscodes sind im Warenkorb **nicht reserviert**; reserviert wird erst mit dem Bestellbutton. |
+| ZU | Der Warenkorb endet mit der Sitzung (A-03). Gutscheine und Aktionscodes sind im Warenkorb **nicht reserviert**; reserviert wird erst mit dem Bestellbutton. |
 | FE fachlich | Artikel nicht mehr erhältlich, gesperrt (Rückruf, [44](../docs/44-herstellerpflichten-konformitaet.md)) oder für die Kontoart nicht bestellbar (Pakete nur für Firmen): Position bleibt sichtbar, ausgegraut, mit Grund und Vorschlag (Nachfolger, ähnliche Artikel, auf Liste setzen). |
 | FE technisch | ppc-core nicht erreichbar: die statische Seite zeigt den zuletzt veröffentlichten Preis mit Preisversion und dem Hinweis, dass in der Kasse neu gerechnet wird. |
 | OK | Weiter zur Kasse (A-05). |
@@ -5556,7 +5568,7 @@ Der Kunde hat **je Position** und **für den ganzen Warenkorb** diese Möglichke
 | Position gelöscht oder verschoben | Warenwert sinkt → Zustellstaffel (K-12), Lieferkosten (K-14), Mindestwert des Aktionscodes (K-09), Staffelpreis anderer Positionen derselben Gruppe (K-06), Pflicht-Zusatzleistung ohne Hauptartikel (K-08: Einrichtung ohne Drucker wird mit entfernt, nach Rückfrage) |
 | Neuen (höheren) Preis angenommen | Warenwert steigt → Budget (K-18), Bestellgrenze (K-19), Zahlart-Grenzen (K-17) |
 | Menge geändert | Höchstmenge (K-05), Staffel (K-06), Verfügbarkeit (K-07), Gewicht und damit Paketkosten (K-14) |
-| Alles in eine Liste verschoben | Warenkorb leer; Gutscheine und Aktionscode bleiben im (leeren) Warenkorb gemerkt, damit sie beim nächsten Mal wieder gelten, soweit noch gültig |
+| Alles in eine Liste verschoben | Warenkorb leer; Gutscheine und Aktionscode bleiben bis zum Ende der Sitzung im (leeren) Warenkorb gemerkt |
 
 Erst wenn kein Schritt mehr „Bestätigung nötig“ oder „Hindernis“ meldet, wird der Bestellbutton aktiv. Ein Kreislauf ist ausgeschlossen, weil die Prüfkette nur vorwärts rechnet und Kundenentscheidungen die Zahl der offenen Punkte nur verkleinern.
 
@@ -5564,9 +5576,10 @@ Erst wenn kein Schritt mehr „Bestätigung nötig“ oder „Hindernis“ melde
 
 | Fall | Art | Was passiert | Journal |
 |---|---|---|---|
-| Kunde verlässt die Kasse (Zurück, anderer Link, Fenster zu) | AB | Nichts. Warenkorb bleibt, Kassenstand verfällt. | – |
+| Kunde verlässt die Kasse (Zurück, anderer Link) | AB | Nichts. Warenkorb bleibt in der Sitzung, Kassenstand verfällt. | – |
+| Kunde schließt den Browser | AB | Sitzung endet nach 15 min ohne Lebenszeichen; Warenkorb und Kassenstand werden gelöscht. | – |
 | Kunde klickt „Warenkorb leeren“ | AB | Rückfrage, dann leer. | – |
-| Sitzung läuft ab (30 min) | ZU | Nach erneuter Anmeldung zurück in die Kasse, neue Prüfkette, Unterschiede markiert. | – |
+| Sitzung endet (15 min ohne Lebenszeichen oder 12 h) | ZU | Warenkorb gelöscht; nach erneuter Anmeldung leerer Warenkorb, Hinweis auf die Bestelllisten. | – |
 | Kassenstand älter als 30 min | ZU | Klick auf den Bestellbutton rechnet neu; bei Unterschieden 6.3, sonst Bestellung. | – |
 | Doppelklick oder zweimal abgeschickt | FE | Der Schlüssel des Kassenstands ist eindeutig (G-01): der zweite Klick zeigt dieselbe Bestellung. | einmal BESTELLUNG_EINGEGANGEN |
 | Kasse in zwei Fenstern | FE | Beide Fenster haben denselben Warenkorb. Wer zuerst bestellt, gewinnt; das andere Fenster zeigt beim Klick „Dieser Warenkorb wurde soeben bestellt (Bestellung …)“. | einmal |
@@ -5992,7 +6005,7 @@ Jeder Rückfall in diesem Kapitel bekommt mindestens ein Testszenario in [tests/
 
 | Nr. | Frage | Stand |
 |---|---|---|
-| O-91 | Zeitgrenzen | **entschieden 9.12.2026:** Sitzung solange aktiv, höchstens 12 h; Kassenstand 30 min; Stripe 30 min; Online-Bestellung 24 h; Vorkasse 3 Werktage; PPC-Freigabe 2 Werktage; Rückgabe 30 Werktage (höchstens 7 Wochen); Zustellung 2 Versuche |
+| O-91 | Zeitgrenzen | **entschieden 9.12.2026:** Sitzung solange aktiv, höchstens 12 h, Warenkorb endet mit der Sitzung (präzisiert 01:59); Kassenstand 30 min; Stripe 30 min; Online-Bestellung 24 h; Vorkasse 3 Werktage; PPC-Freigabe 2 Werktage; Rückgabe 30 Werktage (höchstens 7 Wochen); Zustellung 2 Versuche |
 | O-92 | Annahme erst nach Zahlung bzw. Freigabe | **entschieden 9.12.2026:** ja; zusätzlich Kunden mit **Sofortannahme** (normale Kasse mit AGB, ARA-Hinweis, elektronischer Zustellung, dann sofortige automatische Annahme auf Rechnung oder SEPA-Einzug) |
 | O-93 | Preis während der Freigabe | **entschieden 9.12.2026:** Preis wird mit dem Bestellbutton festgeschrieben und ändert sich bis zur Freigabe nicht mehr |
 | O-94 | „Vorübergehend nicht bestellbar“, wenn der Mindestaufschlag unterschritten ist und die Preisfreigabe aussteht (A-26) | Vorschlag, offen |
@@ -6535,7 +6548,7 @@ Kapitel [34](../docs/34-ki-lokal.md), [04](../docs/04-dienste-api-mcp.md), [44](
 
 ## Förderunterlagen: NLnet und FFG
 
-Stand: Plan 1.0.15, 9. Dezember 2026. Antragsteller: Ing. Wolfgang Preier (Einzelunternehmen PPC bzw. GmbH, je Antrag festzulegen, **O-96**).
+Stand: Plan 1.0.16, 9. Dezember 2026. Antragsteller: Ing. Wolfgang Preier (NLnet: Einzelunternehmen PPC; FFG: Einzelunternehmen oder GmbH nach FFG-Erstgespräch; entschieden O-96).
 
 Dieser Ordner enthält die **antragsfertigen Texte** für zwei Förderwege. Er baut auf dem [Förder-Baukasten](../neuheiten/README.md) (N-01 bis N-08) auf und ergänzt, was Gutachter zusätzlich verlangen: **technische Beschreibung, Zusammenhänge der Teile, Arbeitspakete, Abgrenzung zwischen den Anträgen**.
 
@@ -6579,17 +6592,17 @@ Dieser Ordner enthält die **antragsfertigen Texte** für zwei Förderwege. Er b
 
 Grafik der Zusammenhänge: [23_zusammenhaenge_foerderung](../diagramme/23_zusammenhaenge_foerderung.png).
 
-### Offene Punkte für die Anträge
+### Entscheidungen für die Anträge (9.12.2026)
 
-| Nr. | Frage | Vorschlag |
+| Nr. | Frage | Entscheidung |
 |---|---|---|
-| O-95 | Stundensatz in den Anträgen | 75 €/h (interner Satz aus O-83); NLnet verlangt den Satz im Budgetfeld und fragt in Runde 2 nach der Begründung |
-| O-96 | Antragsteller je Programm | NLnet: Einzelunternehmen oder GmbH als „SME“; FFG: die Gesellschaft, die die Entwicklung durchführt und die Kosten trägt; Förderfähigkeit des Einzelunternehmens vorab mit der FFG klären |
-| O-97 | Reihenfolge | NLnet A bis C bis 3.1.2027 einreichen; FFG danach, Abgrenzung mit dem Ergebnis von NLnet abstimmen |
+| O-95 | Stundensatz | **75 €/h** in allen NLnet-Budgets (bei der FFG zählen die tatsächlichen Personalkosten) |
+| O-96 | Antragsteller | **frei wählbar**, beide Firmen gehören Wolfgang Preier; NLnet über das Einzelunternehmen, FFG nach Erstgespräch |
+| O-97 | Reihenfolge | **NLnet A, B, C bis 3.1.2027, 12:00 MEZ, danach FFG** |
 
 ## Technische Gesamtbeschreibung PPCShop: Teile, Schnittstellen und Zusammenhänge
 
-Anlage zu allen Förderanträgen ([Übersicht](../foerderung/README.md)). Plan 1.0.15, 9. Dezember 2026. Verfasser: Ing. Wolfgang Preier, Penguin Power Communication (PPC), mit Claude (KI-Assistent, siehe [Checkliste](../foerderung/checkliste-einreichung.md) zur KI-Offenlegung).
+Anlage zu allen Förderanträgen ([Übersicht](../foerderung/README.md)). Plan 1.0.16, 9. Dezember 2026. Verfasser: Ing. Wolfgang Preier, Penguin Power Communication (PPC), mit Claude (KI-Assistent, siehe [Checkliste](../foerderung/checkliste-einreichung.md) zur KI-Offenlegung).
 
 Dieses Dokument beschreibt das **ganze System** so, dass ein Gutachter ohne die übrigen 47 Kapitel versteht, **was gebaut wird, wie die Teile zusammenhängen und welcher Teil in welchem Antrag gefördert werden soll.** Für Einzelheiten verweist jeder Abschnitt auf das zuständige Kapitel des Plans.
 
@@ -6857,7 +6870,7 @@ The full design of the system this journal belongs to is public: ShopPlan, a 47-
 ### Explain what the requested budget will be used for (max. 4000 characters)
 
 
-All work is done by the applicant at an hourly rate of €75 («O-95: Satz bestätigen»). No hardware is requested; existing test servers are used.
+All work is done by the applicant at an hourly rate of €75. No hardware is requested; existing test servers are used.
 
 | Task | Effort | Cost |
 |---|---|---|
@@ -6935,7 +6948,7 @@ Users: small companies and their tax advisers, auditors, developers of open-sour
 
 ### Contact and organisation
 
-«Name, E-Mail, Telefon, Land: Austria. Organisation: Einzelunternehmen oder GmbH (O-96). Art: SME/Micro-enterprise.»
+«Name, E-Mail, Telefon, Land: Austria. Organisation: Einzelunternehmen Ing. Wolfgang Preier, Penguin Power Communication (O-96). Art: SME/Micro-enterprise.»
 
 ## NLnet proposal B – CodeSupply: supply-chain evidence for micro-manufacturers (embedded SBOM, VEX, update proofs)
 
@@ -6978,7 +6991,7 @@ I run Penguin Power Communication, a small Austrian IT company that assembles se
 ### Explain what the requested budget will be used for (max. 4000 characters)
 
 
-Work by the applicant at €75/h («O-95»). A second build machine exists; no hardware requested.
+Work by the applicant at €75/h. A second build machine exists; no hardware requested.
 
 | Task | Effort | Cost |
 |---|---|---|
@@ -7092,7 +7105,7 @@ I run Penguin Power Communication, an Austrian IT company, and develop its open 
 ### Explain what the requested budget will be used for (max. 4000 characters)
 
 
-Work by the applicant at €75/h («O-95»).
+Work by the applicant at €75/h.
 
 | Task | Effort | Cost |
 |---|---|---|
@@ -7164,9 +7177,9 @@ Users: developers of open-source shops, ERP and accounting tools (e.g. projects 
 ## FFG Basisprogramm Kleinprojekt: Projektbeschreibung (Entwurf)
 
 **Projekttitel:** Rückfallsichere Geschäftsabläufe für den B2B-Onlinehandel von Kleinstunternehmen (Arbeitstitel „PPCShop-Abläufe“)
-**Antragsteller:** «Einzelunternehmen Ing. Wolfgang Preier, Penguin Power Communication, oder GmbH (O-96)»
+**Antragsteller:** Einzelunternehmen Ing. Wolfgang Preier, Penguin Power Communication, oder die GmbH, je nach Ergebnis des FFG-Erstgesprächs (O-96: frei wählbar)
 **Laufzeit:** 12 Monate, Beginn «Monat 2027»
-**Stand:** Plan 1.0.15, 9. Dezember 2026. Gliederung nach der FFG-Vorlage „Projektbeschreibung Basisprogramm“ [T-45]; Programmregeln [T-44]. Platzhalter in «…» ergänzt Wolfgang ([Checkliste](../foerderung/checkliste-einreichung.md)).
+**Stand:** Plan 1.0.16, 9. Dezember 2026. Gliederung nach der FFG-Vorlage „Projektbeschreibung Basisprogramm“ [T-45]; Programmregeln [T-44]. Platzhalter in «…» ergänzt Wolfgang ([Checkliste](../foerderung/checkliste-einreichung.md)).
 
 Technischer Hintergrund und Zusammenhänge: [Technische Gesamtbeschreibung](../foerderung/technische-gesamtbeschreibung.md). Fachliche Grundlage: [Kap. 47 Abläufe und Rückfälle](../docs/47-ablaeufe-rueckfaelle.md) und die Neuheiten [N-01](../neuheiten/N-01-gebundene-kasse.md), [N-03](../neuheiten/N-03-uebergabe-qr-passkey.md), [N-04](../neuheiten/N-04-b2b-freigaben.md), [N-07](../neuheiten/N-07-rueckfall-vertrag.md), optional [N-08](../neuheiten/N-08-lokale-ki-gepruefte-werkzeuge.md).
 
@@ -7330,15 +7343,15 @@ Hinweis: Bei der FFG zählen **tatsächliche** Personalkosten nach Kostenleitfad
 
 ## Checkliste vor dem Einreichen
 
-Stand Plan 1.0.15, 9. Dezember 2026. Was Wolfgang vor dem Absenden der Anträge noch **selbst** entscheiden, eintragen oder erledigen muss. Übersicht: [README](../foerderung/README.md).
+Stand Plan 1.0.16, 9. Dezember 2026. Was Wolfgang vor dem Absenden der Anträge noch **selbst** entscheiden, eintragen oder erledigen muss. Übersicht: [README](../foerderung/README.md).
 
 ### 1. Entscheidungen
 
 | Nr. | Frage | Vorschlag | erledigt |
 |---|---|---|---|
-| O-95 | Stundensatz in den NLnet-Anträgen | 75 €/h (interner Satz O-83); NLnet fragt in Runde 2 nach der Begründung | ☐ |
-| O-96 | Antragsteller: Einzelunternehmen oder GmbH | NLnet: beides möglich („SME“); FFG: vorher telefonisch klären, ob das Einzelunternehmen förderfähig ist und wie der Unternehmerlohn angesetzt wird | ☐ |
-| O-97 | Reihenfolge | NLnet A, B, C bis **3.1.2027, 12:00 MEZ**; FFG danach | ☐ |
+| O-95 | Stundensatz in den NLnet-Anträgen | 75 €/h (interner Satz O-83); NLnet fragt in Runde 2 nach der Begründung | ☑ entschieden 9.12.2026 |
+| O-96 | Antragsteller: Einzelunternehmen oder GmbH | frei wählbar. NLnet: Einzelunternehmen („SME“); FFG: vorher telefonisch klären, ob das Einzelunternehmen förderfähig ist und wie der Unternehmerlohn angesetzt wird | ☑ entschieden 9.12.2026 |
+| O-97 | Reihenfolge | NLnet A, B, C bis **3.1.2027, 12:00 MEZ**; FFG danach | ☑ entschieden 9.12.2026 |
 | – | Alle drei NLnet-Anträge einreichen oder nur einen? | alle drei, weil getrennt bewertet; jeder steht für sich | ☐ |
 | – | Arbeitstitel der neuen Repositories (`pq-journal`, `evidence-kit`, OpenSim-Commerce) | übernehmen oder eigene Namen | ☐ |
 
@@ -7513,7 +7526,7 @@ Das Besondere am Plan ist, dass für jede Station vorher aufgeschrieben ist, was
 
 | Fall | Beispiel bei Frau Berger | Was der Shop tut |
 |---|---|---|
-| **Abbruch** | Sie schließt die Kasse, weil sie doch erst den Chef fragen will | Nichts geht verloren, der Warenkorb bleibt. |
+| **Abbruch** | Sie schließt die Kasse, weil sie doch erst den Chef fragen will | Nichts geht verloren: Der Warenkorb bleibt, solange ihre Sitzung läuft, und sie kann ihn als Bestellliste aufheben. |
 | **Zeitüberschreitung** | Herr Berger ist zwei Wochen auf Urlaub und gibt nicht frei | Erinnerung nach 2 Werktagen, nach 14 Tagen verfällt die Anfrage; alles Reservierte wird frei. |
 | **Fehler** | Der Preis ändert sich, der Großhändler kann nicht liefern, der Server fällt aus | Klare Meldung, Entscheidung durch den Menschen, kein doppeltes Geld, keine verlorene Bestellung. |
 | **Ordnungsgemäßer Abschluss** | Drucker übergeben, Rechnung bezahlt | Alles aufgeräumt, alles nachweisbar. |
@@ -7579,7 +7592,7 @@ Eine Firma kann mehrere Benutzer haben, jeder mit eigenen Zugangsdaten (geteilte
 - **… der Bestätigungslink abläuft?** Nach 24 Stunden ist er ungültig; man kann einen neuen anfordern.
 - **… man das Handy mit dem Passkey verliert?** Ein Admin von PPC stellt den Zugang nach einem Rückruf wieder her.
 - **… man fünfmal falsch eingibt?** 15 Minuten Pause, damit niemand durch Raten hineinkommt.
-- **… man lange angemeldet bleibt?** Die Sitzung gilt, solange sie aktiv ist, höchstens 12 Stunden; dann meldet man sich neu an. Der Warenkorb bleibt trotzdem erhalten.
+- **… man lange angemeldet bleibt?** Die Sitzung gilt, solange sie aktiv ist, höchstens 12 Stunden. Schließt man den Browser, merkt der Shop das nach einer Viertelstunde ohne Lebenszeichen. Mit der Sitzung wird auch der Warenkorb gelöscht. Wer etwas aufheben will, legt es in eine **Bestellliste**; die bleibt im Konto.
 
 ### Merke
 
@@ -7599,7 +7612,7 @@ Eine Firma kann mehrere Benutzer haben, jeder mit eigenen Zugangsdaten (geteilte
 
 ### Der Warenkorb ist noch kein Kauf
 
-Was im Warenkorb liegt, ist nur gemerkt. Der Warenkorb gehört zum Konto und ist auf Handy und Computer gleich. Er verfällt nicht. Bei jedem Öffnen rechnet der Shop die Preise neu, denn Preise ändern sich: PPC bekommt die Preise von Großhändlern, bis zu zehnmal am Tag je Artikel.
+Was im Warenkorb liegt, ist nur gemerkt. Der Warenkorb gehört zur **Sitzung**: Er lebt, solange man angemeldet und der Browser offen ist, höchstens 12 Stunden, und wird danach gelöscht. Was man länger aufheben oder auf einem anderen Gerät weiterverwenden will, kommt in eine **Bestellliste** im Konto. Bei jedem Öffnen rechnet der Shop die Preise neu, denn Preise ändern sich: PPC bekommt die Preise von Großhändlern, bis zu zehnmal am Tag je Artikel.
 
 Man kann in den Warenkorb legen: Artikel, fertige **Pakete** (z. B. „Arbeitsplatz komplett“, nur für Firmen), ganze **Bestelllisten**, **Gutscheine** und **Aktionscodes**. Firmen können sogar eine Liste als Datei (CSV) hochladen.
 
@@ -9476,6 +9489,14 @@ Erst nach deiner Entscheidung werden die Punkte in den Plan übernommen (dann Fa
 ## Änderungen
 
 Ab Fassung 1.0.1 gilt: Jede Änderung, gleich von wem sie kommt (Wolfgang Preier oder weitere Prüfer), wird hier mit Wer, Was und Wann dokumentiert und bekommt die nächste Versionsnummer (Patch + 1).
+
+### 1.0.16 – 2026-12-09
+
+- Wer: Claude (Opus 5.5), nach den Antworten von Wolfgang Preier vom 9.12.2026, 01:59 Uhr.
+- **Sitzung und Warenkorb (O-91 präzisiert):** Der Warenkorb gehört zur Sitzung und wird mit ihr gelöscht. Die Sitzung endet beim Abmelden, wenn der Server ihr Ende erkennt (Sitzungscookie ohne Ablaufdatum, Lebenszeichen alle 5 min, Ende nach 15 min ohne Lebenszeichen, Vorschlag O-98) oder spätestens nach 12 h. Hinweis vor Ablauf und beim Abmelden: „Warenkorb als Bestellliste aufheben?“. Mail- und MCP-Entwürfe landen als Bestellliste „Entwurf“ im Konto. Geändert: Kap. 47 (Zeitgrenzen, A-03, A-04, Kasse), Kap. 34, 35, Buch Kap. 02, 03, 04.
+- ARA-Hinweis als Hinweis zur Verpackungsentsorgung bestätigt.
+- **Förderung:** O-95 entschieden (75 €/h), O-96 entschieden (Antragsteller frei wählbar; NLnet über das Einzelunternehmen, FFG nach Erstgespräch), O-97 entschieden (NLnet A, B, C bis 3.1.2027, danach FFG). Platzhalter in den Anträgen und in der Checkliste angepasst.
+- Neuer offener Punkt O-98 (Lebenszeichen-Grenze 15 min).
 
 ### 1.0.15 – 2026-12-09
 

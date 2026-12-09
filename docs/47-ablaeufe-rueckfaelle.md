@@ -50,9 +50,9 @@ Diese Regeln gelten immer. Bei den einzelnen Abläufen steht nur noch, was davon
 
 | Zeitgrenze | Wert | Folge bei Ablauf | Ablauf |
 |---|---|---|---|
-| Sitzung | **solange sie aktiv ist** (Browser offen, Kunde nicht abgemeldet), **höchstens 12 h** | erneute Anmeldung mit Passkey; Warenkorb bleibt im Konto | A-03 |
-| Warenkorb im Konto | unbegrenzt, Preise werden bei jedem Öffnen neu berechnet | – | A-04 |
-| Warenkorb-Link aus MCP oder Mail-Bestellung | 7 Tage ([04](04-dienste-api-mcp.md)) | Link ungültig, Inhalt bleibt als Entwurf im Konto | A-04, A-24 |
+| Sitzung | **solange sie aktiv ist**, **höchstens 12 h** (O-91, präzisiert 9.12.2026 01:59): Sie endet beim Abmelden, wenn der Server das Ende erkennt (Browser geschlossen, kein Lebenszeichen mehr, O-98) oder nach 12 h | **Warenkorb wird mit der Sitzung gelöscht**; erneute Anmeldung mit Passkey; Bestelllisten bleiben im Konto | A-03 |
+| Warenkorb | **gehört zur Sitzung** und endet mit ihr (höchstens 12 h); Preise werden bei jedem Öffnen neu berechnet | gelöscht; wer etwas aufheben will, legt es in eine Bestellliste | A-04 |
+| Warenkorb-Link aus MCP oder Mail-Bestellung | 7 Tage ([04](04-dienste-api-mcp.md)) | Link ungültig, Inhalt bleibt als Bestellliste „Entwurf“ im Konto | A-04, A-24 |
 | **Kassenstand** (geprüfte Fassung des Warenkorbs) | **30 min** | beim nächsten Klick neue Prüfkette, Unterschiede werden angezeigt | A-05 |
 | Stripe-Zahlungsseite | **30 min** (kürzeste Zeit, die Stripe erlaubt [T-14]) | Sitzung verfällt, Kunde kann neu zahlen oder Zahlart wechseln | A-09 |
 | Bestellung mit Online-Zahlung, nicht bezahlt | **24 h** | Bestellung erlischt, Reservierungen frei | A-06, A-09 |
@@ -139,26 +139,35 @@ Die Abläufe A-34 und A-35 sind in ihren Kapiteln bereits mit Fristen und Rückf
 
 ### A-03 Anmeldung und Sitzung
 
-**Schritte:** Passkey (WebAuthn) oder Passwort mit TOTP → Sitzung im Schema `kurz.sitzung` (UNLOGGED, [05](05-daten-postgresql.md)), Cookie `SameSite=Strict`.
+**Schritte:** Passkey (WebAuthn) oder Passwort mit TOTP → Sitzung im Schema `kurz.sitzung` (UNLOGGED, [05](05-daten-postgresql.md)), Cookie `SameSite=Strict`, **ohne Ablaufdatum** (Sitzungscookie, der Browser löscht ihn beim Schließen).
+
+**Wie der Server das Ende einer Sitzung erkennt (Vorgabe 9.12.2026, 01:59):**
+
+1. **Abmelden:** sofort.
+2. **Lebenszeichen:** Jede geöffnete Shopseite sendet alle 5 Minuten ein kleines Lebenszeichen (ohne JavaScript zählt jeder Seitenaufruf). Bleibt es länger als **15 Minuten** aus (Browser oder Gerät geschlossen, Netz weg, Absturz), gilt die Sitzung als beendet (Wert O-98).
+3. **Höchstdauer:** 12 Stunden nach der Anmeldung, auch wenn der Browser die ganze Zeit offen ist.
+4. **Technisch:** Datenbankwechsel (A-29) beendet alle Sitzungen.
+
+In allen vier Fällen löscht der Fristenlauf **Sitzung und Warenkorb gemeinsam**. Der Warenkorb enthält nie Reservierungen (die entstehen erst mit dem Bestellbutton), daher wird dabei nichts freigegeben. Eine schon abgeschickte Bestellung ist kein Warenkorb mehr und bleibt.
 
 | Rückfall | Was passiert |
 |---|---|
-| AB | Abmelden löscht die Sitzung sofort; der Warenkorb bleibt im Konto. |
-| ZU | Die Sitzung gilt, solange sie aktiv ist, höchstens 12 h (O-91): danach endet sie. Wer gerade in der Kasse war, landet nach der Anmeldung wieder in der Kasse, die Prüfkette läuft neu (A-05). |
+| AB | Abmelden löscht Sitzung und Warenkorb sofort. Vorher fragt der Shop, wenn der Warenkorb nicht leer ist: „Warenkorb als Bestellliste aufheben?“ |
+| ZU | Kein Lebenszeichen für 15 min oder 12 h erreicht: Sitzung und Warenkorb werden gelöscht. Eine Viertelstunde vor Ablauf der 12 h zeigt eine offene Seite den Hinweis „Ihre Sitzung endet um … Uhr – Warenkorb als Bestellliste aufheben?“. Eine offene Kasse kann nicht mehr bestellt werden (der Kassenstand gehört zur Sitzung). |
 | FE fachlich | Fünf falsche Versuche: 15 min Pause für dieses Konto und diese Adresse (sedat zählt zusätzlich je IP, [28](28-eingang-sedat-cluster.md)). Passkey verloren: Wiederherstellung nur über Admin nach Rückruf ([20](20-kundenkonto.md)). |
-| FE technisch | Datenbank-Wechsel (A-29): UNLOGGED-Tabellen sind nach einem Wechsel leer, alle Kunden müssen sich neu anmelden. Das ist gewollt und wird auf der Statusseite erklärt; Warenkörbe liegen **nicht** in UNLOGGED-Tabellen und bleiben. |
+| FE technisch | Datenbank-Wechsel (A-29): UNLOGGED-Tabellen sind nach einem Wechsel leer, alle Kunden müssen sich neu anmelden; damit enden auch alle Warenkörbe. Das ist gewollt und wird auf der Statusseite erklärt; Bestelllisten bleiben. |
 | OK | Anmeldung; keine Journal-Ereignisse (Sitzungen sind keine Geschäftsvorfälle), aber Sicherheitsprotokoll ([14](14-sicherheit-pqc.md)). |
 
 ## 5. A-04 Warenkorb
 
-Der Warenkorb ist **noch kein Geschäftsvorfall**. Er gehört zum Konto (Tabelle `kurz.warenkorb`, geloggt, nicht UNLOGGED), ist auf allen Geräten gleich und steht nicht im Journal.
+Der Warenkorb ist **noch kein Geschäftsvorfall**. Er gehört **zur Sitzung** (Tabelle `kurz.warenkorb` mit Verweis auf `kurz.sitzung`, gelöscht mit ihr, Vorgabe 9.12.2026) und steht nicht im Journal. Wer Artikel über das Ende der Sitzung hinaus oder auf einem anderen Gerät braucht, nutzt eine **Bestellliste** im Konto (SV-04); sie lässt sich mit einem Klick in den Warenkorb übernehmen.
 
 **Schritte:** Artikel, Paket, Liste (`<Kundennummer>-L-n`), Gutschein, Aktionscode oder CSV hinzufügen. Bei jedem Hinzufügen berechnet ppc-core den **verbindlichen Preis** ([42](42-geschaeftsregeln-ablaeufe.md), Abschnitt 3) und merkt sich Preis und Preisversion je Position („Preis beim Hinzufügen“). Jedes spätere Öffnen rechnet neu und zeigt Unterschiede an.
 
 | Rückfall | Was passiert |
 |---|---|
 | AB | Position entfernen, Menge ändern, Warenkorb leeren (mit Rückfrage), in eine Liste verschieben. Keine Spuren im Journal. |
-| ZU | Der Warenkorb verfällt nicht. Positionen, die seit mehr als 30 Tagen unverändert sind, bekommen beim Öffnen den Hinweis „Preis und Verfügbarkeit neu geprüft“. Gutscheine und Aktionscodes sind im Warenkorb **nicht reserviert**; reserviert wird erst mit dem Bestellbutton. |
+| ZU | Der Warenkorb endet mit der Sitzung (A-03). Gutscheine und Aktionscodes sind im Warenkorb **nicht reserviert**; reserviert wird erst mit dem Bestellbutton. |
 | FE fachlich | Artikel nicht mehr erhältlich, gesperrt (Rückruf, [44](44-herstellerpflichten-konformitaet.md)) oder für die Kontoart nicht bestellbar (Pakete nur für Firmen): Position bleibt sichtbar, ausgegraut, mit Grund und Vorschlag (Nachfolger, ähnliche Artikel, auf Liste setzen). |
 | FE technisch | ppc-core nicht erreichbar: die statische Seite zeigt den zuletzt veröffentlichten Preis mit Preisversion und dem Hinweis, dass in der Kasse neu gerechnet wird. |
 | OK | Weiter zur Kasse (A-05). |
@@ -257,7 +266,7 @@ Der Kunde hat **je Position** und **für den ganzen Warenkorb** diese Möglichke
 | Position gelöscht oder verschoben | Warenwert sinkt → Zustellstaffel (K-12), Lieferkosten (K-14), Mindestwert des Aktionscodes (K-09), Staffelpreis anderer Positionen derselben Gruppe (K-06), Pflicht-Zusatzleistung ohne Hauptartikel (K-08: Einrichtung ohne Drucker wird mit entfernt, nach Rückfrage) |
 | Neuen (höheren) Preis angenommen | Warenwert steigt → Budget (K-18), Bestellgrenze (K-19), Zahlart-Grenzen (K-17) |
 | Menge geändert | Höchstmenge (K-05), Staffel (K-06), Verfügbarkeit (K-07), Gewicht und damit Paketkosten (K-14) |
-| Alles in eine Liste verschoben | Warenkorb leer; Gutscheine und Aktionscode bleiben im (leeren) Warenkorb gemerkt, damit sie beim nächsten Mal wieder gelten, soweit noch gültig |
+| Alles in eine Liste verschoben | Warenkorb leer; Gutscheine und Aktionscode bleiben bis zum Ende der Sitzung im (leeren) Warenkorb gemerkt |
 
 Erst wenn kein Schritt mehr „Bestätigung nötig“ oder „Hindernis“ meldet, wird der Bestellbutton aktiv. Ein Kreislauf ist ausgeschlossen, weil die Prüfkette nur vorwärts rechnet und Kundenentscheidungen die Zahl der offenen Punkte nur verkleinern.
 
@@ -265,9 +274,10 @@ Erst wenn kein Schritt mehr „Bestätigung nötig“ oder „Hindernis“ melde
 
 | Fall | Art | Was passiert | Journal |
 |---|---|---|---|
-| Kunde verlässt die Kasse (Zurück, anderer Link, Fenster zu) | AB | Nichts. Warenkorb bleibt, Kassenstand verfällt. | – |
+| Kunde verlässt die Kasse (Zurück, anderer Link) | AB | Nichts. Warenkorb bleibt in der Sitzung, Kassenstand verfällt. | – |
+| Kunde schließt den Browser | AB | Sitzung endet nach 15 min ohne Lebenszeichen; Warenkorb und Kassenstand werden gelöscht. | – |
 | Kunde klickt „Warenkorb leeren“ | AB | Rückfrage, dann leer. | – |
-| Sitzung läuft ab (30 min) | ZU | Nach erneuter Anmeldung zurück in die Kasse, neue Prüfkette, Unterschiede markiert. | – |
+| Sitzung endet (15 min ohne Lebenszeichen oder 12 h) | ZU | Warenkorb gelöscht; nach erneuter Anmeldung leerer Warenkorb, Hinweis auf die Bestelllisten. | – |
 | Kassenstand älter als 30 min | ZU | Klick auf den Bestellbutton rechnet neu; bei Unterschieden 6.3, sonst Bestellung. | – |
 | Doppelklick oder zweimal abgeschickt | FE | Der Schlüssel des Kassenstands ist eindeutig (G-01): der zweite Klick zeigt dieselbe Bestellung. | einmal BESTELLUNG_EINGEGANGEN |
 | Kasse in zwei Fenstern | FE | Beide Fenster haben denselben Warenkorb. Wer zuerst bestellt, gewinnt; das andere Fenster zeigt beim Klick „Dieser Warenkorb wurde soeben bestellt (Bestellung …)“. | einmal |
@@ -693,7 +703,7 @@ Jeder Rückfall in diesem Kapitel bekommt mindestens ein Testszenario in [tests/
 
 | Nr. | Frage | Stand |
 |---|---|---|
-| O-91 | Zeitgrenzen | **entschieden 9.12.2026:** Sitzung solange aktiv, höchstens 12 h; Kassenstand 30 min; Stripe 30 min; Online-Bestellung 24 h; Vorkasse 3 Werktage; PPC-Freigabe 2 Werktage; Rückgabe 30 Werktage (höchstens 7 Wochen); Zustellung 2 Versuche |
+| O-91 | Zeitgrenzen | **entschieden 9.12.2026:** Sitzung solange aktiv, höchstens 12 h, Warenkorb endet mit der Sitzung (präzisiert 01:59); Kassenstand 30 min; Stripe 30 min; Online-Bestellung 24 h; Vorkasse 3 Werktage; PPC-Freigabe 2 Werktage; Rückgabe 30 Werktage (höchstens 7 Wochen); Zustellung 2 Versuche |
 | O-92 | Annahme erst nach Zahlung bzw. Freigabe | **entschieden 9.12.2026:** ja; zusätzlich Kunden mit **Sofortannahme** (normale Kasse mit AGB, ARA-Hinweis, elektronischer Zustellung, dann sofortige automatische Annahme auf Rechnung oder SEPA-Einzug) |
 | O-93 | Preis während der Freigabe | **entschieden 9.12.2026:** Preis wird mit dem Bestellbutton festgeschrieben und ändert sich bis zur Freigabe nicht mehr |
 | O-94 | „Vorübergehend nicht bestellbar“, wenn der Mindestaufschlag unterschritten ist und die Preisfreigabe aussteht (A-26) | Vorschlag, offen |

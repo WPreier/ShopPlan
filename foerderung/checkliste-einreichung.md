@@ -1,14 +1,14 @@
 # Checkliste vor dem Einreichen
 
-Stand Plan 1.0.15, 9. Dezember 2026. Was Wolfgang vor dem Absenden der Anträge noch **selbst** entscheiden, eintragen oder erledigen muss. Übersicht: [README](README.md).
+Stand Plan 1.0.16, 9. Dezember 2026. Was Wolfgang vor dem Absenden der Anträge noch **selbst** entscheiden, eintragen oder erledigen muss. Übersicht: [README](README.md).
 
 ## 1. Entscheidungen
 
 | Nr. | Frage | Vorschlag | erledigt |
 |---|---|---|---|
-| O-95 | Stundensatz in den NLnet-Anträgen | 75 €/h (interner Satz O-83); NLnet fragt in Runde 2 nach der Begründung | ☐ |
-| O-96 | Antragsteller: Einzelunternehmen oder GmbH | NLnet: beides möglich („SME“); FFG: vorher telefonisch klären, ob das Einzelunternehmen förderfähig ist und wie der Unternehmerlohn angesetzt wird | ☐ |
-| O-97 | Reihenfolge | NLnet A, B, C bis **3.1.2027, 12:00 MEZ**; FFG danach | ☐ |
+| O-95 | Stundensatz in den NLnet-Anträgen | 75 €/h (interner Satz O-83); NLnet fragt in Runde 2 nach der Begründung | ☑ entschieden 9.12.2026 |
+| O-96 | Antragsteller: Einzelunternehmen oder GmbH | frei wählbar. NLnet: Einzelunternehmen („SME“); FFG: vorher telefonisch klären, ob das Einzelunternehmen förderfähig ist und wie der Unternehmerlohn angesetzt wird | ☑ entschieden 9.12.2026 |
+| O-97 | Reihenfolge | NLnet A, B, C bis **3.1.2027, 12:00 MEZ**; FFG danach | ☑ entschieden 9.12.2026 |
 | – | Alle drei NLnet-Anträge einreichen oder nur einen? | alle drei, weil getrennt bewertet; jeder steht für sich | ☐ |
 | – | Arbeitstitel der neuen Repositories (`pq-journal`, `evidence-kit`, OpenSim-Commerce) | übernehmen oder eigene Namen | ☐ |
 

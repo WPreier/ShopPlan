@@ -43,7 +43,7 @@ Eine Firma kann mehrere Benutzer haben, jeder mit eigenen Zugangsdaten (geteilte
 - **… der Bestätigungslink abläuft?** Nach 24 Stunden ist er ungültig; man kann einen neuen anfordern.
 - **… man das Handy mit dem Passkey verliert?** Ein Admin von PPC stellt den Zugang nach einem Rückruf wieder her.
 - **… man fünfmal falsch eingibt?** 15 Minuten Pause, damit niemand durch Raten hineinkommt.
-- **… man lange angemeldet bleibt?** Die Sitzung gilt, solange sie aktiv ist, höchstens 12 Stunden; dann meldet man sich neu an. Der Warenkorb bleibt trotzdem erhalten.
+- **… man lange angemeldet bleibt?** Die Sitzung gilt, solange sie aktiv ist, höchstens 12 Stunden. Schließt man den Browser, merkt der Shop das nach einer Viertelstunde ohne Lebenszeichen. Mit der Sitzung wird auch der Warenkorb gelöscht. Wer etwas aufheben will, legt es in eine **Bestellliste**; die bleibt im Konto.
 
 ## Merke
 

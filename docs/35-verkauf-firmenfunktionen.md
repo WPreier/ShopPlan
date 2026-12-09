@@ -63,7 +63,7 @@ Journal: ANGEBOT_ANGEFRAGT, ANGEBOT_ERSTELLT, ANGEBOT_ANGENOMMEN, ANGEBOT_ABGELA
 | Weg | Ablauf | Sicherheit |
 |---|---|---|
 | **API** | signierte Bestellschnittstelle für Firmen (O-31), über MCP oder REST | Schlüssel je Firma, Freigaben wie im Konto |
-| **Mail** | Kunde schickt Artikelnummern und Mengen an `bestellung@ppcshop.online`; ppc-ki liest, ppc-core legt **nur einen Warenkorb-Entwurf** im Konto an; der Kunde bekommt einen Link und bestellt nach Anmeldung mit Passkey; **der Admin wird über jede Mail-Bestellung informiert** | Mail allein löst nie eine Bestellung aus (Absender sind fälschbar); unbekannte Absender bekommen nur einen Hinweis |
+| **Mail** | Kunde schickt Artikelnummern und Mengen an `bestellung@ppcshop.online`; ppc-ki liest, ppc-core legt **nur einen Entwurf (Bestellliste „Entwurf“)** im Konto an; der Kunde bekommt einen Link und bestellt nach Anmeldung mit Passkey; **der Admin wird über jede Mail-Bestellung informiert** | Mail allein löst nie eine Bestellung aus (Absender sind fälschbar); unbekannte Absender bekommen nur einen Hinweis |
 | Telefon, WhatsApp | später mit KI-Agent, gleiche Regel: nur Entwurf, Bestellung im Konto | – |
 | **CSV (8.12.2026, O-84)** | der angemeldete Kunde lädt eine CSV-Datei (Artikelnummer, Menge) **selbst auf der Webseite in seinen Warenkorb** hoch; keine CSV per Mail; der Kunde sieht den Warenkorb und bestellt wie sonst | die Datei wird nicht als geprüft angesehen; nur Artikelnummer und Menge werden gelesen, Größe und Zeilenzahl begrenzt, keine Formeln |
 

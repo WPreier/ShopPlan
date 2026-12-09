@@ -47,7 +47,7 @@ The full design of the system this journal belongs to is public: ShopPlan, a 47-
 ## Explain what the requested budget will be used for (max. 4000 characters)
 
 
-All work is done by the applicant at an hourly rate of €75 («O-95: Satz bestätigen»). No hardware is requested; existing test servers are used.
+All work is done by the applicant at an hourly rate of €75. No hardware is requested; existing test servers are used.
 
 | Task | Effort | Cost |
 |---|---|---|
@@ -125,4 +125,4 @@ Users: small companies and their tax advisers, auditors, developers of open-sour
 
 ## Contact and organisation
 
-«Name, E-Mail, Telefon, Land: Austria. Organisation: Einzelunternehmen oder GmbH (O-96). Art: SME/Micro-enterprise.»
+«Name, E-Mail, Telefon, Land: Austria. Organisation: Einzelunternehmen Ing. Wolfgang Preier, Penguin Power Communication (O-96). Art: SME/Micro-enterprise.»

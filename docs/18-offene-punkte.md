@@ -91,8 +91,9 @@
 | O-92 | ~~Annahme erst nach Zahlung bzw. Freigabe~~ **entschieden 9.12.2026:** ja; dazu Kunden mit **Sofortannahme** (sofortige automatische Annahme auf Rechnung oder SEPA-Einzug nach Bestätigung von AGB, ARA-Hinweis, elektronischer Zustellung) ([47](47-ablaeufe-rueckfaelle.md), A-06) | – | erledigt |
 | O-93 | ~~Preisschutz während Freigaben~~ **entschieden 9.12.2026:** Preis wird mit dem Bestellbutton festgeschrieben und ändert sich bis zur Freigabe nicht mehr ([47](47-ablaeufe-rueckfaelle.md), A-07) | – | erledigt |
 | O-94 | **Neu 1.0.15:** Artikel „vorübergehend nicht bestellbar“, wenn der Mindestaufschlag unterschritten ist und die manuelle Preisfreigabe aussteht ([47](47-ablaeufe-rueckfaelle.md), A-26) | Wolfgang Preier | Stufe 2 |
-| O-95 | **Neu 1.0.15:** Stundensatz in den NLnet-Anträgen; Vorschlag 75 €/h wie O-83 ([foerderung/](../foerderung/README.md)) | Wolfgang Preier | vor 3.1.2027 |
-| O-96 | **Neu 1.0.15:** Antragsteller je Förderprogramm (Einzelunternehmen oder GmbH); Förderfähigkeit des Einzelunternehmens bei der FFG klären ([foerderung/](../foerderung/checkliste-einreichung.md)) | Wolfgang Preier | vor Einreichung |
-| O-97 | **Neu 1.0.15:** Reihenfolge der Anträge; Vorschlag NLnet A, B, C bis 3.1.2027, danach FFG | Wolfgang Preier | vor 3.1.2027 |
+| O-95 | ~~Stundensatz in den NLnet-Anträgen~~ **entschieden 9.12.2026: 75 €/h** ([foerderung/](../foerderung/README.md)) | – | erledigt |
+| O-96 | ~~Antragsteller je Förderprogramm~~ **entschieden 9.12.2026:** frei wählbar, beide Firmen gehören Wolfgang Preier. Vorschlag: NLnet über das Einzelunternehmen (dort entsteht und läuft PPCShop); FFG über die Firma, die laut FFG-Erstgespräch förderfähig ist und Entwicklung und Kosten trägt ([Checkliste](../foerderung/checkliste-einreichung.md)) | – | erledigt |
+| O-97 | ~~Reihenfolge der Anträge~~ **entschieden 9.12.2026:** NLnet A, B, C bis 3.1.2027, danach FFG | – | erledigt |
+| O-98 | **Neu 1.0.16:** Wie lange ohne Lebenszeichen, bis der Server eine Sitzung als beendet ansieht; Vorschlag **15 min** (Handy-Browser stoppen Hintergrund-Tabs, zu kurz löscht Warenkörbe beim Wechsel in eine andere App) ([47](47-ablaeufe-rueckfaelle.md), A-03) | Wolfgang Preier | Woche 9 |
 
 Entfallen gegenüber 0.4.1: O-10 (Hosting bei Malama, das Rechenzentrum stellt PPC selbst), O-11, O-16, O-17 (Barcode-Erkennung, jetzt eingebundene Bibliothek).

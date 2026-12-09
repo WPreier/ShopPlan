@@ -2,6 +2,14 @@
 
 Ab Fassung 1.0.1 gilt: Jede Änderung, gleich von wem sie kommt (Wolfgang Preier oder weitere Prüfer), wird hier mit Wer, Was und Wann dokumentiert und bekommt die nächste Versionsnummer (Patch + 1).
 
+## 1.0.16 – 2026-12-09
+
+- Wer: Claude (Opus 5.5), nach den Antworten von Wolfgang Preier vom 9.12.2026, 01:59 Uhr.
+- **Sitzung und Warenkorb (O-91 präzisiert):** Der Warenkorb gehört zur Sitzung und wird mit ihr gelöscht. Die Sitzung endet beim Abmelden, wenn der Server ihr Ende erkennt (Sitzungscookie ohne Ablaufdatum, Lebenszeichen alle 5 min, Ende nach 15 min ohne Lebenszeichen, Vorschlag O-98) oder spätestens nach 12 h. Hinweis vor Ablauf und beim Abmelden: „Warenkorb als Bestellliste aufheben?“. Mail- und MCP-Entwürfe landen als Bestellliste „Entwurf“ im Konto. Geändert: Kap. 47 (Zeitgrenzen, A-03, A-04, Kasse), Kap. 34, 35, Buch Kap. 02, 03, 04.
+- ARA-Hinweis als Hinweis zur Verpackungsentsorgung bestätigt.
+- **Förderung:** O-95 entschieden (75 €/h), O-96 entschieden (Antragsteller frei wählbar; NLnet über das Einzelunternehmen, FFG nach Erstgespräch), O-97 entschieden (NLnet A, B, C bis 3.1.2027, danach FFG). Platzhalter in den Anträgen und in der Checkliste angepasst.
+- Neuer offener Punkt O-98 (Lebenszeichen-Grenze 15 min).
+
 ## 1.0.15 – 2026-12-09
 
 - Wer: Claude (Opus 5.5), nach den Vorgaben von Wolfgang Preier vom 9.12.2026, 01:04 Uhr (Zeitgrenzen, Annahme, Preisfestschreibung, Förderunterlagen für NLnet und FFG).

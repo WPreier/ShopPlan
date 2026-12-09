@@ -39,7 +39,7 @@ I run Penguin Power Communication, a small Austrian IT company that assembles se
 ## Explain what the requested budget will be used for (max. 4000 characters)
 
 
-Work by the applicant at €75/h («O-95»). A second build machine exists; no hardware requested.
+Work by the applicant at €75/h. A second build machine exists; no hardware requested.
 
 | Task | Effort | Cost |
 |---|---|---|

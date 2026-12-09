@@ -1,6 +1,6 @@
 # Technische Gesamtbeschreibung PPCShop: Teile, Schnittstellen und Zusammenhänge
 
-Anlage zu allen Förderanträgen ([Übersicht](README.md)). Plan 1.0.15, 9. Dezember 2026. Verfasser: Ing. Wolfgang Preier, Penguin Power Communication (PPC), mit Claude (KI-Assistent, siehe [Checkliste](checkliste-einreichung.md) zur KI-Offenlegung).
+Anlage zu allen Förderanträgen ([Übersicht](README.md)). Plan 1.0.16, 9. Dezember 2026. Verfasser: Ing. Wolfgang Preier, Penguin Power Communication (PPC), mit Claude (KI-Assistent, siehe [Checkliste](checkliste-einreichung.md) zur KI-Offenlegung).
 
 Dieses Dokument beschreibt das **ganze System** so, dass ein Gutachter ohne die übrigen 47 Kapitel versteht, **was gebaut wird, wie die Teile zusammenhängen und welcher Teil in welchem Antrag gefördert werden soll.** Für Einzelheiten verweist jeder Abschnitt auf das zuständige Kapitel des Plans.
 

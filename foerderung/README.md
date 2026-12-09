@@ -1,6 +1,6 @@
 # Förderunterlagen: NLnet und FFG
 
-Stand: Plan 1.0.15, 9. Dezember 2026. Antragsteller: Ing. Wolfgang Preier (Einzelunternehmen PPC bzw. GmbH, je Antrag festzulegen, **O-96**).
+Stand: Plan 1.0.16, 9. Dezember 2026. Antragsteller: Ing. Wolfgang Preier (NLnet: Einzelunternehmen PPC; FFG: Einzelunternehmen oder GmbH nach FFG-Erstgespräch; entschieden O-96).
 
 Dieser Ordner enthält die **antragsfertigen Texte** für zwei Förderwege. Er baut auf dem [Förder-Baukasten](../neuheiten/README.md) (N-01 bis N-08) auf und ergänzt, was Gutachter zusätzlich verlangen: **technische Beschreibung, Zusammenhänge der Teile, Arbeitspakete, Abgrenzung zwischen den Anträgen**.
 
@@ -44,10 +44,10 @@ Dieser Ordner enthält die **antragsfertigen Texte** für zwei Förderwege. Er b
 
 Grafik der Zusammenhänge: [23_zusammenhaenge_foerderung](../diagramme/23_zusammenhaenge_foerderung.png).
 
-## Offene Punkte für die Anträge
+## Entscheidungen für die Anträge (9.12.2026)
 
-| Nr. | Frage | Vorschlag |
+| Nr. | Frage | Entscheidung |
 |---|---|---|
-| O-95 | Stundensatz in den Anträgen | 75 €/h (interner Satz aus O-83); NLnet verlangt den Satz im Budgetfeld und fragt in Runde 2 nach der Begründung |
-| O-96 | Antragsteller je Programm | NLnet: Einzelunternehmen oder GmbH als „SME“; FFG: die Gesellschaft, die die Entwicklung durchführt und die Kosten trägt; Förderfähigkeit des Einzelunternehmens vorab mit der FFG klären |
-| O-97 | Reihenfolge | NLnet A bis C bis 3.1.2027 einreichen; FFG danach, Abgrenzung mit dem Ergebnis von NLnet abstimmen |
+| O-95 | Stundensatz | **75 €/h** in allen NLnet-Budgets (bei der FFG zählen die tatsächlichen Personalkosten) |
+| O-96 | Antragsteller | **frei wählbar**, beide Firmen gehören Wolfgang Preier; NLnet über das Einzelunternehmen, FFG nach Erstgespräch |
+| O-97 | Reihenfolge | **NLnet A, B, C bis 3.1.2027, 12:00 MEZ, danach FFG** |

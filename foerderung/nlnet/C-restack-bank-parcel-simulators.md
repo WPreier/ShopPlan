@@ -39,7 +39,7 @@ I run Penguin Power Communication, an Austrian IT company, and develop its open 
 ## Explain what the requested budget will be used for (max. 4000 characters)
 
 
-Work by the applicant at €75/h («O-95»).
+Work by the applicant at €75/h.
 
 | Task | Effort | Cost |
 |---|---|---|

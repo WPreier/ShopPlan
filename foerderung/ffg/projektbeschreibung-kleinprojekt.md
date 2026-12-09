@@ -1,9 +1,9 @@
 # FFG Basisprogramm Kleinprojekt: Projektbeschreibung (Entwurf)
 
 **Projekttitel:** Rückfallsichere Geschäftsabläufe für den B2B-Onlinehandel von Kleinstunternehmen (Arbeitstitel „PPCShop-Abläufe“)
-**Antragsteller:** «Einzelunternehmen Ing. Wolfgang Preier, Penguin Power Communication, oder GmbH (O-96)»
+**Antragsteller:** Einzelunternehmen Ing. Wolfgang Preier, Penguin Power Communication, oder die GmbH, je nach Ergebnis des FFG-Erstgesprächs (O-96: frei wählbar)
 **Laufzeit:** 12 Monate, Beginn «Monat 2027»
-**Stand:** Plan 1.0.15, 9. Dezember 2026. Gliederung nach der FFG-Vorlage „Projektbeschreibung Basisprogramm“ [T-45]; Programmregeln [T-44]. Platzhalter in «…» ergänzt Wolfgang ([Checkliste](../checkliste-einreichung.md)).
+**Stand:** Plan 1.0.16, 9. Dezember 2026. Gliederung nach der FFG-Vorlage „Projektbeschreibung Basisprogramm“ [T-45]; Programmregeln [T-44]. Platzhalter in «…» ergänzt Wolfgang ([Checkliste](../checkliste-einreichung.md)).
 
 Technischer Hintergrund und Zusammenhänge: [Technische Gesamtbeschreibung](../technische-gesamtbeschreibung.md). Fachliche Grundlage: [Kap. 47 Abläufe und Rückfälle](../../docs/47-ablaeufe-rueckfaelle.md) und die Neuheiten [N-01](../../neuheiten/N-01-gebundene-kasse.md), [N-03](../../neuheiten/N-03-uebergabe-qr-passkey.md), [N-04](../../neuheiten/N-04-b2b-freigaben.md), [N-07](../../neuheiten/N-07-rueckfall-vertrag.md), optional [N-08](../../neuheiten/N-08-lokale-ki-gepruefte-werkzeuge.md).
 

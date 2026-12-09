@@ -28,7 +28,7 @@ Das Besondere am Plan ist, dass für jede Station vorher aufgeschrieben ist, was
 
 | Fall | Beispiel bei Frau Berger | Was der Shop tut |
 |---|---|---|
-| **Abbruch** | Sie schließt die Kasse, weil sie doch erst den Chef fragen will | Nichts geht verloren, der Warenkorb bleibt. |
+| **Abbruch** | Sie schließt die Kasse, weil sie doch erst den Chef fragen will | Nichts geht verloren: Der Warenkorb bleibt, solange ihre Sitzung läuft, und sie kann ihn als Bestellliste aufheben. |
 | **Zeitüberschreitung** | Herr Berger ist zwei Wochen auf Urlaub und gibt nicht frei | Erinnerung nach 2 Werktagen, nach 14 Tagen verfällt die Anfrage; alles Reservierte wird frei. |
 | **Fehler** | Der Preis ändert sich, der Großhändler kann nicht liefern, der Server fällt aus | Klare Meldung, Entscheidung durch den Menschen, kein doppeltes Geld, keine verlorene Bestellung. |
 | **Ordnungsgemäßer Abschluss** | Drucker übergeben, Rechnung bezahlt | Alles aufgeräumt, alles nachweisbar. |
