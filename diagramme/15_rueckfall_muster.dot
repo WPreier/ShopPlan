@@ -1,0 +1,12 @@
+digraph G {
+  graph [rankdir=LR, fontname="DejaVu Sans", fontsize=20, labelloc=t, label="PPCShop 1.0.14: Rückfall-Muster für jeden Ablauf (Kap. 47, Abschnitt 1 und 2)\n ", nodesep=0.3, ranksep=0.45, pad=0.3];
+  node  [fontname="DejaVu Sans", fontsize=11, shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#A1A1AA", penwidth=1.2, margin="0.14,0.07"];
+  edge  [fontname="DejaVu Sans", fontsize=9.5, color="#52525B", arrowsize=0.7];
+  s [label="Zustand X\n(in PostgreSQL)", color="#0F766E", penwidth=2];
+  ok [label="OK: nächster Zustand\nJournal-Ereignis in derselben Transaktion\nReservierungen aufgeräumt", color="#0F766E"];
+  ab [label="AB: Abbruch\nnicht verbindlich → verschwindet\nverbindlich → Ausgleich (Storno, Gutschrift)", fillcolor="#F4F4F5"];
+  zu [label="ZU: Frist abgelaufen\nFristenlauf jede Minute\nfestgelegte Folge, nie ewiges Warten", fillcolor="#FFFBEB", color="#D97706"];
+  fe [label="FE: Fehler\nfachlich → Kunde entscheidet\nPartner → beabsichtigt / unklar / Abgleich\ntechnisch → Zustand bleibt, Hinweis", fillcolor="#FEF2F2", color="#DC2626"];
+  au [label="Aufgabe in der Admin-App\n(Mensch entscheidet)", color="#4F46E5"];
+  s -> ok; s -> ab; s -> zu; s -> fe; fe -> au [label="nach 24 h unklar"]; zu -> au [style=dashed]; ab -> ok [style=dashed, label="Ausgleich abgeschlossen"];
+}

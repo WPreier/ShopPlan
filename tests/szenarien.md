@@ -528,3 +528,30 @@ Die Handy-Apps sind auf später verschoben (1.0.2); diese Szenarien gelten erst 
 | SIM-14 | A | Sendung „verloren“ | Aufgabe, Nachforschung, Ersatzlieferung |
 | SIM-15 | A | Retourenetikett für Rücktritt | Etikett als PDF und QR, Status der Retoure sichtbar |
 | SIM-16 | A | Monatsabrechnung mit Zuschlag Adresskorrektur | Abgleich zeigt Abweichung gegen eigene Daten |
+
+## Rückfälle (RF), neu 1.0.14
+
+Alle Szenarien laufen mit gesteuerter Uhr und den Simulatoren aus ShopTest ([47](../docs/47-ablaeufe-rueckfaelle.md), Abschnitt 20).
+
+| Nr. | Prio | Szenario | Erwartet |
+|---|---|---|---|
+| RF-01 | A | Preis steigt zwischen Kasse-Öffnen und Klick; Kunde nimmt an (A-05) | neuer Preis im Kassenstand, Bestellung mit neuer Prüfsumme |
+| RF-02 | A | Preis steigt; Kunde verschiebt die Position in eine neue Bestellliste; Warenwert fällt unter 100 €; Lieferart wechselt auf Paket; Kunde muss erneut bestätigen (A-05) | Liste K…-L-n angelegt, Lieferart Paket, Bestellbutton erst nach Bestätigung |
+| RF-03 | A | Preis sinkt, Warenwert fällt unter 100 €, Gesamtbetrag steigt wegen Paketkosten: Bestätigung nötig, kein Hinweis allein (A-05) | Bestätigung nötig, Gesamtbetrag und Lieferkosten markiert |
+| RF-04 | A | Aktionscode läuft um Mitternacht ab, während die Kasse offen ist (A-05) | K-09 meldet abgelaufen, keine Bestellung zum alten Preis |
+| RF-05 | A | Zwei Kollegen bestellen gleichzeitig gegen dasselbe Firmenbudget (A-05, A-07) | genau ein Kollege ohne Freigabe, der zweite mit Firmenfreigabe |
+| RF-06 | A | Doppelklick auf den Bestellbutton, auch mit 2 Browserfenstern (A-05) | genau eine Bestellung, zweites Fenster zeigt Hinweis |
+| RF-07 | A | Stripe-Seite geschlossen; nach 30 min verfällt sie; nach 24 h erlischt die Bestellung; Reservierungen sind frei (A-09, A-06) | ZAHLUNG_ABGELAUFEN, BESTELLUNG_ERLOSCHEN, Reservierungen frei |
+| RF-08 | A | Webhook kommt nie; Abgleichlauf findet die Zahlung (A-09) | ZAHLUNG_EINGEGANGEN durch Abgleich, keine doppelte Annahme |
+| RF-09 | A | Vorkasse wird am Tag 8 bezahlt: Guthaben und Mail mit zwei Möglichkeiten (A-10, A-12) | GUTHABEN_ZUGANG, Mail mit zwei Schaltflächen |
+| RF-10 | A | Firmenfreigabe nach 14 Tagen verfallen (A-07) | Erinnerung nach 2 Werktagen, BESTELLUNG_ERLOSCHEN nach 14 Tagen |
+| RF-11 | A | Firmenfreigabe nötig und danach PPC-Freigabe: Reihenfolge, Mails (A-07, A-08) | Firmenfreigabe zuerst, PPC-Aufgabe erst danach |
+| RF-12 | A | Einkaufspreis steigt während der Firmenfreigabe um 8 %: Entscheider sieht den Änderungskasten (A-07) | Änderungskasten beim Entscheider, Besteller informiert |
+| RF-13 | A | Paketdienst antwortet beim Anlegen nicht: kein zweites Etikett (A-16) | Zustand unklar, Abgleich über Idempotency-Key, ein Etikett |
+| RF-14 | A | Widerruf mit falscher Bestellnummer: trotzdem bestätigt, Aufgabe (A-18) | Eingangsbestätigung sofort, Aufgabe Zuordnen |
+| RF-15 | A | Erstattung bei abgelaufener Karte (A-20) | Erstattung binnen 14 Tagen, Überweisung nach Rückfrage |
+| RF-16 | A | Zahlung während der 2. Mahnung: Sperre wird nicht gesetzt (A-21) | keine Sperre, Mahnstufe beendet |
+| RF-17 | A | Schreibstopp während der Kasse: Warenkorb bleibt, nichts belastet (A-29, A-05) | freundlicher Hinweis, Warenkorb unverändert, keine Zahlung |
+| RF-18 | A | Kundensperre während einer offenen Kasse (A-21, A-05) | K-01 Hindernis, Bestellung nicht möglich |
+| RF-19 | A | Rückruf eines Artikels mit offenen Kassen und Bestellungen (A-35, A-05) | K-02 Hindernis, Aufgaben für offene Bestellungen, betroffene Kunden gefunden |
+| RF-20 | A | Release mit Rückfall während offener Kassen (A-30) | Kassenstand neu gerechnet, keine verlorene Bestellung |

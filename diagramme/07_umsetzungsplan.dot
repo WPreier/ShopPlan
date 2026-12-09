@@ -1,24 +1,26 @@
 digraph G {
-  graph [rankdir=LR, fontname="Fira Sans", fontsize=22, labelloc=t, label="PPCShop 1.0.3: Umsetzungsplan (Woche 0 bis 21, sechs Startstufen; Handy-Apps später)\n ", nodesep=0.25, ranksep=0.3, pad=0.3, newrank=true];
-  node  [fontname="Fira Sans", fontsize=10.5, shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#A1A1AA", penwidth=1.2, margin="0.10,0.06", width=1.6];
+  graph [rankdir=LR, fontname="DejaVu Sans", fontsize=22, labelloc=t, label="PPCShop 1.0.14: Umsetzungsplan (Modulwochen 0 bis 21 plus H1, H2; Planwert rund 48 Wochen; Handy-Apps später)\n ", nodesep=0.25, ranksep=0.3, pad=0.3, newrank=true];
+  node  [fontname="DejaVu Sans", fontsize=10.5, shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#A1A1AA", penwidth=1.2, margin="0.10,0.06", width=1.6];
   edge  [color="#52525B", arrowsize=0.6];
   w0 [label="W0\nAbstimmung", color="#71717A"];
-  w1 [label="W1\nFundament", color="#0F766E"]; w2 [label="W2\nJournal", color="#0F766E"]; w3 [label="W3\nBelege", color="#0F766E"];
+  w1 [label="W1\nFundament\nrepro. Build, SBOM, SLSA", color="#0F766E"]; w2 [label="W2\nJournal\njournal.buchen()", color="#0F766E"]; w3 [label="W3\nBelege", color="#0F766E"];
   w4 [label="W4\nKatalog, Preis", color="#0F766E"]; w5 [label="W5\nAdmin-App", color="#0F766E"]; w6 [label="W6\nBuchführung, Bank", color="#0F766E"];
   s0 [label="Start 0\ninterne Abwicklung", shape=octagon, fillcolor="#ECFDF5", color="#0F766E", penwidth=2];
-  w7 [label="W7\nSeiten", color="#DC2626"]; w8 [label="W8\nKonto", color="#DC2626"]; w9 [label="W9\nKasse", color="#DC2626"]; w10 [label="W10\nLieferung", color="#DC2626"];
+  w7 [label="W7\nSeiten", color="#DC2626"]; w8 [label="W8\nKonto", color="#DC2626"]; w9 [label="W9\nKasse", color="#DC2626"];
+  h1 [label="H1\nHerstellerpflichten,\nNachweise", color="#B45309"]; h2 [label="H2\nVerpackung (PPWR)", color="#B45309"];
+  w10 [label="W10\nLieferung", color="#DC2626"];
   s1 [label="Start 1\nFirmen auf Rechnung", shape=octagon, fillcolor="#FEF2F2", color="#DC2626", penwidth=2];
   w11 [label="W11\nVerträge, SEPA", color="#4F46E5"]; w12 [label="W12\nOnline-Zahlung", color="#4F46E5"]; w13 [label="W13\nRückgaben, Support", color="#4F46E5"];
   s2 [label="Start 2\nPrivatkunden online", shape=octagon, fillcolor="#EEF2FF", color="#4F46E5", penwidth=2];
-  w14 [label="W14\nMarketing", color="#D97706"]; w15 [label="W15\nPakete, Marktpreise", color="#D97706"]; w16 [label="W16\nPaket, MCP,\nGesamtprüfung", color="#D97706"];
+  w14 [label="W14\nMarketing", color="#D97706"]; w15 [label="W15\nPakete, Marktpreise", color="#D97706"]; w16 [label="W16\nMCP, Gesamtprüfung,\nAngriffstag", color="#D97706"];
   w17 [label="W17\nZustellung im Browser", color="#0369A1"];
   s3 [label="Start 3\nZustellung, Live-Verfolgung", shape=octagon, fillcolor="#F0F9FF", color="#0369A1", penwidth=2];
-  w18 [label="W18\nLokale KI", color="#7C3AED"]; w19 [label="W19\nFirmen, Angebote,\nKI-Konfigurator", color="#7C3AED"]; w20 [label="W20\nVerkaufshilfen,\nMehrlager", color="#7C3AED"];
+  w18 [label="W18\nLokale KI\n+ KI-Akte", color="#7C3AED"]; w19 [label="W19\nFirmen, Angebote,\nFreigaben", color="#7C3AED"]; w20 [label="W20\nVerkaufshilfen\n„passt dazu“", color="#7C3AED"];
   s4 [label="Start 4\nVerkauf und Firmen", shape=octagon, fillcolor="#F5F3FF", color="#7C3AED", penwidth=2];
-  w21 [label="W21\nDigitaler Zwilling,\nZero-Touch", color="#BE185D"];
+  w21 [label="W21\nAnlagenverzeichnis,\nZero-Touch", color="#BE185D"];
   s5 [label="Start 5\nServicedienste", shape=octagon, fillcolor="#FDF2F8", color="#BE185D", penwidth=2];
-  spaeter [label="später, bei Bedarf\nHandy-Apps, mPAY24-Plugin", shape=note, fillcolor="#F4F4F5", color="#71717A"];
-  w0 -> w1 -> w2 -> w3 -> w4 -> w5 -> w6 -> s0 -> w7 -> w8 -> w9 -> w10 -> s1 -> w11 -> w12 -> w13 -> s2 -> w14 -> w15 -> w16 -> w17 -> s3 -> w18 -> w19 -> w20 -> s4 -> w21 -> s5;
+  spaeter [label="später, bei Bedarf\nHandy-Apps · mPAY24 · OCI/cXML (X-10)\nVergleichslisten-Anzeige · zweites Lager", shape=note, fillcolor="#F4F4F5", color="#71717A"];
+  w0 -> w1 -> w2 -> w3 -> w4 -> w5 -> w6 -> s0 -> w7 -> w8 -> w9 -> h1 -> h2 -> w10 -> s1 -> w11 -> w12 -> w13 -> s2 -> w14 -> w15 -> w16 -> w17 -> s3 -> w18 -> w19 -> w20 -> s4 -> w21 -> s5;
   s5 -> spaeter [style=dashed];
-  v [label="parallel: Vorlaufpunkte V-01 bis V-24\n(Steuerberatung, Sparkasse/EBICS, Stripe, WKO, OeNB, E-Rechnung, Rechtstexte …)", shape=note, fillcolor="#FFFBEB", color="#D97706"];
+  v [label="parallel: Vorlaufpunkte V-01 bis V-48\n(Steuerberatung, Bank, Stripe, Rechtstexte, Prüflabor, Registrierungen, CRA, KI-VO …)", shape=note, fillcolor="#FFFBEB", color="#D97706"];
 }

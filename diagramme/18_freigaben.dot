@@ -1,0 +1,15 @@
+digraph G {
+  graph [rankdir=TB, fontname="DejaVu Sans", fontsize=20, labelloc=t, label="PPCShop 1.0.15: Firmenfreigabe (A-07) vor PPC-Bestellfreigabe (A-08)\n ", nodesep=0.3, ranksep=0.45, pad=0.3];
+  node  [fontname="DejaVu Sans", fontsize=11, shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#A1A1AA", penwidth=1.2, margin="0.14,0.07"];
+  edge  [fontname="DejaVu Sans", fontsize=9.5, color="#52525B", arrowsize=0.7];
+  k [label="Kasse: K-18 Budget überschritten\nund/oder K-19 Bestellgrenze überschritten"];
+  f [label="A-07 Firmenfreigabe angefordert\nMail an Accounts mit Freigaberecht\nKunden-Admin · PPC-Admin gleichgestellt", color="#DC2626", penwidth=2];
+  fe [label="erste Entscheidung gilt\nkeine Selbstfreigabe\nRecht beim Klick neu geprüft"];
+  pr [label="Preis mit dem Bestellbutton festgeschrieben\nändert sich bis zur Freigabe nicht (O-93)", shape=note, fillcolor="#FFFBEB", color="#D97706"];
+  p [label="A-08 PPC-Bestellfreigabe\nGrenze beim Öffnen neu gerechnet\n(darunter → automatisch frei)", color="#4F46E5", penwidth=2];
+  a [label="weiter mit A-06 (Annahme / Zahlung)", color="#0F766E", penwidth=2];
+  x [label="abgelehnt oder Frist (14 Tage / 2 Werktage)\n→ Bestellung erloschen, Reservierungen frei", fillcolor="#F4F4F5"];
+  r [label="Erinnerung nach 2 Werktagen\nPPC: dringend nach 1 Werktag", fillcolor="#FFFBEB", color="#D97706"];
+  k -> f -> fe; fe -> p [label="frei + Grenze überschritten"]; fe -> a [label="frei"]; k -> p [label="nur Grenze"]; p -> a [label="frei"];
+  fe -> x [style=dashed]; p -> x [style=dashed]; f -> r [style=dotted]; f -> pr [style=dotted, arrowhead=none];
+}

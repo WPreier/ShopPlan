@@ -1,6 +1,6 @@
 # 22 Datenschutz
 
-> **Korrektur 1.0.5:** Verbindliche Datenklassen und Fristen: [39](39-datenklassen-loeschung.md).
+> **Verbindlich (seit 1.0.5):** Verbindliche Datenklassen und Fristen: [39](39-datenklassen-loeschung.md).
 
 ## Grundsätze
 

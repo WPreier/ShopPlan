@@ -1,5 +1,7 @@
 # 42 Geschäftsregeln und Abläufe (Korrekturen 1.0.5)
 
+> **Abläufe mit Rückfällen (1.0.14):** Abbruch, Zeitüberschreitung, Fehler und ordnungsgemäßer Abschluss stehen in [47](47-ablaeufe-rueckfaelle.md) (alle, besonders A-05 und A-06).
+
 Neu in 1.0.5 (Prüfung RV-001, RV-008, RV-031 bis RV-060). Wo frühere Kapitel etwas anderes sagen, gilt dieses Kapitel.
 
 ## 1. Erstattungen (RV-001)

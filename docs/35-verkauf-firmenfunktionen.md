@@ -1,6 +1,8 @@
 # 35 Verkaufs- und Firmenfunktionen (Entscheidungen zu SV-01 bis SV-24)
 
-> **Korrektur 1.0.5:** CSV: der angemeldete Kunde lädt sie selbst in seinen Warenkorb (O-84 entschieden). Jeder Auftrag hat eine Auftragsakte mit parallelen Teilzuständen; Startseite der Admin-App ist die zentrale Aufgabenliste ([42](42-geschaeftsregeln-ablaeufe.md), Abschnitt 6, 7, 9).
+> **Abläufe mit Rückfällen (1.0.14):** Abbruch, Zeitüberschreitung, Fehler und ordnungsgemäßer Abschluss stehen in [47](47-ablaeufe-rueckfaelle.md) (A-04 bis A-08, A-23, A-24).
+
+> **Verbindlich (seit 1.0.5):** CSV: der angemeldete Kunde lädt sie selbst in seinen Warenkorb (O-84 entschieden). Jeder Auftrag hat eine Auftragsakte mit parallelen Teilzuständen; Startseite der Admin-App ist die zentrale Aufgabenliste ([42](42-geschaeftsregeln-ablaeufe.md), Abschnitt 6, 7, 9).
 
 Grundlage ist der Vergleich mit den europäischen Shopsystemen im Review 0.0.4, Abschnitt 11. Wolfgang Preier hat am 6.12.2026 (23:33 Uhr) zu jedem Punkt entschieden und am **8.12.2026 (22:31 Uhr) alle Punkte noch einmal bestätigt** (Fassung 1.0.12). Dabei kamen vier Präzisierungen: SV-07 wird **später** umgesetzt, SV-11 **nicht in der ersten Fassung, aber vorbereitet**, SV-16 **derzeit ein Lager plus Distributoren**, SV-17 **folgt demselben Ablauf wie SV-10**; dazu: **Freigaben im Firmenkonto darf auch der Firmen-Admin erteilen**, nicht nur der Chef. Präzisiert am 8.12.2026, 22:48 (Fassung 1.0.13): **Kunden-Admin und PPC-Admin sind bei Freigaben dem Entscheider des Kunden gleichgestellt**; welche Accounts entscheiden, wird beim Kunden hinterlegt und im Kundenkonto angezeigt. Dieses Kapitel beschreibt die Umsetzung.
 
@@ -61,7 +63,7 @@ Journal: ANGEBOT_ANGEFRAGT, ANGEBOT_ERSTELLT, ANGEBOT_ANGENOMMEN, ANGEBOT_ABGELA
 | Weg | Ablauf | Sicherheit |
 |---|---|---|
 | **API** | signierte Bestellschnittstelle für Firmen (O-31), über MCP oder REST | Schlüssel je Firma, Freigaben wie im Konto |
-| **Mail** | Kunde schickt Artikelnummern und Mengen an `bestellung@ppcshop.online`; ppc-ki liest, ppc-core legt **nur einen Warenkorb-Entwurf** im Konto an; der Kunde bekommt einen Link und bestellt nach Anmeldung mit Passkey; **der Admin wird über jede Mail-Bestellung informiert** | Mail allein löst nie eine Bestellung aus (Absender sind fälschbar); unbekannte Absender bekommen nur einen Hinweis |
+| **Mail** | Kunde schickt Artikelnummern und Mengen an `bestellung@ppcshop.online`; ppc-ki liest, ppc-core legt **nur einen Entwurf (Bestellliste „Entwurf“)** im Konto an; der Kunde bekommt einen Link und bestellt nach Anmeldung mit Passkey; **der Admin wird über jede Mail-Bestellung informiert** | Mail allein löst nie eine Bestellung aus (Absender sind fälschbar); unbekannte Absender bekommen nur einen Hinweis |
 | Telefon, WhatsApp | später mit KI-Agent, gleiche Regel: nur Entwurf, Bestellung im Konto | – |
 | **CSV (8.12.2026, O-84)** | der angemeldete Kunde lädt eine CSV-Datei (Artikelnummer, Menge) **selbst auf der Webseite in seinen Warenkorb** hoch; keine CSV per Mail; der Kunde sieht den Warenkorb und bestellt wie sonst | die Datei wird nicht als geprüft angesehen; nur Artikelnummer und Menge werden gelesen, Größe und Zeilenzahl begrenzt, keine Formeln |
 

@@ -1,0 +1,14 @@
+digraph G {
+  graph [rankdir=LR, fontname="DejaVu Sans", fontsize=20, labelloc=t, label="PPCShop 1.0.14: Widerruf, Rückgabe und Erstattung (A-18, A-19, A-20, A-12)\n ", nodesep=0.3, ranksep=0.45, pad=0.3];
+  node  [fontname="DejaVu Sans", fontsize=11, shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#A1A1AA", penwidth=1.2, margin="0.14,0.07"];
+  edge  [fontname="DejaVu Sans", fontsize=9.5, color="#52525B", arrowsize=0.7];
+  w [label="A-18 Widerruf\nButton ohne Anmeldung · Mail · Brief\nsofortige Eingangsbestätigung", color="#DC2626", penwidth=2];
+  r [label="A-19 Rückgabe angemeldet\nGrund · Zustand · Fotos"];
+  c [label="Abholkosten > Einkaufswert?", shape=diamond, fillcolor="#FFFBEB", color="#D97706"];
+  h [label="Abholung (Tour oder Paket)\nRUECKNAHME mit Fotos"]; e [label="keine Abholung\nEntsorgung"];
+  p [label="Prüfung der Einheit\nWiederverkauf · RMA (A-31) · Entsorgung"];
+  g [label="GUTSCHRIFT_ERSTELLT\nanteilige Rabatte zurück"];
+  gu [label="A-12 Kundenguthaben"]; a [label="A-20 Erstattung\nÜberweisung (Standard) oder\nursprüngliches Zahlungsmittel\nspätestens 14 Tage (§ 14 FAGG)", color="#0F766E", penwidth=2];
+  z [label="Frist läuft ab: Aufgabe 3 Tage vorher\nWare fehlt: Erstattung darf warten (§ 14 Abs 3)", fillcolor="#FFFBEB", color="#D97706"];
+  w -> r -> c; c -> h [label="nein"]; c -> e [label="ja"]; h -> p -> g; e -> g; g -> gu -> a; a -> z [style=dotted, arrowhead=none];
+}

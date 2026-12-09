@@ -1,0 +1,13 @@
+digraph G {
+  graph [rankdir=LR, fontname="DejaVu Sans", fontsize=20, labelloc=t, label="PPCShop 1.0.14: Mahnung und Kundensperre (A-21)\n ", nodesep=0.3, ranksep=0.45, pad=0.3];
+  node  [fontname="DejaVu Sans", fontsize=11, shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#A1A1AA", penwidth=1.2, margin="0.14,0.07"];
+  edge  [fontname="DejaVu Sans", fontsize=9.5, color="#52525B", arrowsize=0.7];
+  f [label="Forderung fällig"]; t3 [label="Tag 3\nfreundliche Erinnerung"]; t14 [label="Tag 14\n1. Mahnung"]; t28 [label="Tag 28\n2. Mahnung\nAnkündigung Sperre\n(+ Brief)"];
+  t35 [label="Tag 35\nKundensperre\nBestellstopp · Leistungssperre\n(Daten bleiben)", color="#DC2626", penwidth=2];
+  i [label="Inkasso oder Abschreibung\n(Admin-Stufe 3)", color="#4F46E5"];
+  z [label="Zahlung kommt\n→ jede Stufe endet, Sperre aufgehoben", color="#0F766E", penwidth=2];
+  wd [label="Widerspruch\n→ Mahnlauf angehalten, Aufgabe", fillcolor="#FFFBEB", color="#D97706"];
+  f -> t3 -> t14 -> t28 -> t35 -> i; t3 -> z [style=dashed]; t14 -> z [style=dashed]; t28 -> z [style=dashed]; t35 -> z [style=dashed];
+  t14 -> wd [style=dotted];
+  k [label="wirkt sofort auf offene Kassen (K-01)\nund Bestellungen vor der Annahme", shape=note, fillcolor="#FFFBEB", color="#D97706"]; t35 -> k [style=dotted, arrowhead=none];
+}

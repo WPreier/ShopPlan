@@ -2,6 +2,54 @@
 
 Ab Fassung 1.0.1 gilt: Jede Änderung, gleich von wem sie kommt (Wolfgang Preier oder weitere Prüfer), wird hier mit Wer, Was und Wann dokumentiert und bekommt die nächste Versionsnummer (Patch + 1).
 
+## 1.0.16 – 2026-12-09
+
+- Wer: Claude (Opus 5.5), nach den Antworten von Wolfgang Preier vom 9.12.2026, 01:59 Uhr.
+- **Sitzung und Warenkorb (O-91 präzisiert):** Der Warenkorb gehört zur Sitzung und wird mit ihr gelöscht. Die Sitzung endet beim Abmelden, wenn der Server ihr Ende erkennt (Sitzungscookie ohne Ablaufdatum, Lebenszeichen alle 5 min, Ende nach 15 min ohne Lebenszeichen, Vorschlag O-98) oder spätestens nach 12 h. Hinweis vor Ablauf und beim Abmelden: „Warenkorb als Bestellliste aufheben?“. Mail- und MCP-Entwürfe landen als Bestellliste „Entwurf“ im Konto. Geändert: Kap. 47 (Zeitgrenzen, A-03, A-04, Kasse), Kap. 34, 35, Buch Kap. 02, 03, 04.
+- ARA-Hinweis als Hinweis zur Verpackungsentsorgung bestätigt.
+- **Förderung:** O-95 entschieden (75 €/h), O-96 entschieden (Antragsteller frei wählbar; NLnet über das Einzelunternehmen, FFG nach Erstgespräch), O-97 entschieden (NLnet A, B, C bis 3.1.2027, danach FFG). Platzhalter in den Anträgen und in der Checkliste angepasst.
+- Neuer offener Punkt O-98 (Lebenszeichen-Grenze 15 min).
+
+## 1.0.15 – 2026-12-09
+
+- Wer: Claude (Opus 5.5), nach den Vorgaben von Wolfgang Preier vom 9.12.2026, 01:04 Uhr (Zeitgrenzen, Annahme, Preisfestschreibung, Förderunterlagen für NLnet und FFG).
+- **O-91 entschieden (Zeitgrenzen):** Sitzung solange sie aktiv ist, höchstens 12 h; Kassenstand 30 min; Stripe 30 min; Online-Bestellung 24 h; Vorkasse 3 Werktage (Erinnerung nach 2); PPC-Freigabe 2 Werktage („dringend“ nach 1); Rückgabe 30 Werktage, höchstens 7 Wochen; Zustellung 2 Versuche. Eingearbeitet in Kap. 47 (Zeitgrenzen, A-06, A-07, Tests RF-09), Grafiken 16 und 18, N-04, N-06, Buch Kap. 03, 05, 06, 17.
+- **O-92 entschieden:** Annahme erst nach Zahlung oder Freigabe. Neu: **Sofortannahme** je Kunde (gesetzt von PPC-Admin Stufe 3, Ereignis KUNDENREGEL_GEAENDERT): normaler Bestellvorgang mit Bestätigung von AGB, ARA-Hinweis und elektronischer Zustellung, danach sofortige automatische Annahme auf Rechnung oder SEPA-Einzug; K-19 entfällt für diese Kunden. Neuer Test RF-21, neuer Knoten in Grafik 16.
+- **O-93 entschieden:** Preis wird mit dem Bestellbutton festgeschrieben und ändert sich bis zur Freigabe nicht mehr (Kap. 47 A-07, RF-12, Grafik 18, N-04, Buch Kap. 05).
+- **Neuer Ordner [foerderung/](foerderung/README.md):**
+  - [Technische Gesamtbeschreibung](foerderung/technische-gesamtbeschreibung.md): Schichten, Komponenten mit Grenzen, interne und externe Schnittstellen mit Standards, Datenflüsse (Bestellung, Partneraufruf, Journal und Siegel, Release und Lieferkette, Simulatortest), Abhängigkeitsmatrix N-01 bis N-08, Netz, Sicherheitsmodell, Technik und Lizenzen, TRL, Abgrenzung der Finanzierung.
+  - Drei NLnet-Anträge auf Englisch, Feld für Feld mit geprüften Zeichengrenzen: [A Restack, Journal mit PQC-Siegeln](foerderung/nlnet/A-restack-pqc-journal.md) (30.000 €), [B CodeSupply, SBOM/VEX/Nachweise](foerderung/nlnet/B-codesupply-embedded-sbom-vex.md) (36.000 €), [C Restack, Bank- und Paketsimulatoren](foerderung/nlnet/C-restack-bank-parcel-simulators.md) (24.000 €).
+  - [FFG-Projektbeschreibung Kleinprojekt](foerderung/ffg/projektbeschreibung-kleinprojekt.md) nach Vorlage Kapitel 1 bis 7 mit Zielen, Stand der Technik, Risiken, Balkenplan, Arbeitspaketen AP1 bis AP7.
+  - [Checkliste zur Einreichung](foerderung/checkliste-einreichung.md); Grafik [23 Zusammenhänge](diagramme/23_zusammenhaenge_foerderung.png).
+- Quellen T-40 bis T-45 (NLnet Restack, CodeSupply, Formular, Leitfaden; FFG Kleinprojekt, Vorlage).
+- Neue offene Punkte: O-94 (Artikel vorübergehend nicht bestellbar, A-26), O-95 (Stundensatz Anträge), O-96 (Antragsteller), O-97 (Reihenfolge).
+- `gesamt/erzeugen.sh` nimmt `foerderung/` ins Gesamtdokument auf.
+
+## 1.0.14 – 2026-12-09
+
+- Wer: Claude (Opus 5.5), nach dem Auftrag von Wolfgang Preier vom 9.12.2026, 00:10 Uhr (Durchsicht aller Dokumente und Grafiken, Rückfälle für jeden Ablauf, Workflow-Katalog mit Grafiken, Erklärung „wie für eine Schulklasse“, Teile für EU-Förderanträge, Neuheiten als eigene Kategorie, E-Book, Quellen).
+- **Durchsicht und Bereinigung:**
+  - Alle Grafiken 01 bis 11 neu gezeichnet (Stand 1.0.3 entfernt: Redis, Postausgang, TLS je Dienst, Passkey je Änderung, „Digitaler Zwilling“, S-07).
+  - Kap. 05 heißt jetzt „Daten: PostgreSQL“ (Datei `05-daten-postgresql.md`, Links angepasst).
+  - Kap. 04: Abschnitt „Eingang über sedat, Bausteine aus `sedat-kern`“ und „Muster jedes Dienstes hinter sedat“.
+  - Die Hinweise „Korrektur 1.0.5“ und „Stand 1.0.9“ in 18 Kapiteln heißen jetzt „Verbindlich (seit …)“; Bodies geprüft, keine Widersprüche gefunden. Kap. 19 und 30 sprachlich bereinigt.
+  - Redis wird nur noch als entschiedener Verzicht (O-80) und im historischen Review erwähnt.
+- **Neues Kapitel [47 Abläufe und Rückfälle](docs/47-ablaeufe-rueckfaelle.md):**
+  - Begriffe, vier Rückfallarten (Abbruch, Zeitüberschreitung, Fehler, ordnungsgemäßer Abschluss), Grundregeln G-01 bis G-10, Tabelle aller Zeitgrenzen.
+  - Katalog A-01 bis A-36 mit Rückfall-Tabelle je Ablauf.
+  - **Kasse (A-05) im Detail:** Kassenstand mit Version und Prüfsumme, Prüfkette K-01 bis K-20 (Konto, Artikel, Preis, Angebot, Menge, Staffel, Verfügbarkeit, Pflicht-Zusatzleistung, Aktionscode, Gutschein, Mindest-DB, Zustellstaffel, Zustellgebiet, Lieferkosten, Termin, Steuer, Zahlart, Firmenbudget, PPC-Bestellgrenze, Pflichtinformationen).
+  - Preisänderung in der Kasse: Änderungskasten mit Folgen; Kunde kann annehmen, Position löschen, in Bestellliste verschieben, Menge ändern, alles löschen oder Angebot anfordern; danach ganze Prüfkette neu. Regel „jede Zeile zählt“ (Preissenkung kann über die Zustellstaffel den Gesamtbetrag erhöhen).
+  - Bestellung angenommen erst nach Zahlung bzw. Freigabe (Vorschlag O-92); Freigaben: Firmenfreigabe vor PPC-Freigabe, Preisschutz bis +5 % EK (Vorschlag O-93).
+  - Grafiken 12 bis 22 (Übersicht, Kasse, Preisänderung, Rückfall-Muster, Bestellzustände, Zahlung, Freigaben, Rückgabe und Erstattung, Mahnung und Sperre, Abo, Schreibstopp).
+  - Testszenarien RF-01 bis RF-20 in [tests/szenarien.md](tests/szenarien.md).
+  - Verweise auf Kap. 47 in Kap. 07, 08, 09, 10, 12, 19, 20, 35, 40, 42; Kap. 17 Woche 9 ergänzt.
+- **Neue offene Punkte** O-91 (Zeitgrenzen), O-92 (Annahme erst nach Zahlung bzw. Freigabe), O-93 (Preisschutz während Freigaben) in Kap. 18.
+- **Neue Dokumentkategorie [Neuheiten](neuheiten/README.md) (Förder-Baukasten):** N-01 gebundene Kasse, N-02 Journal mit hybriden Post-Quanten-Siegeln, N-03 Übergabe mit datenfreiem QR und Passkey, N-04 zweistufige B2B-Freigabe, N-05 Herstellerpflichten-Werkbank, N-06 Simulatoren Bank und Paketdienst, N-07 Rückfall-Vertrag, N-08 lokale KI mit geprüften Werkzeugen. Jedes Dokument einzeln vorlegbar, mit Stand der Technik (Recherche 9.12.2026), TRL, Arbeitspaketen, Risiken und Lizenz.
+- **Neue Buchfassung [„PPCShop einfach erklärt“](buch/README.md):** 20 Kapitel und Glossar, jede Funktion für eine Schulklasse erklärt, mit „Merke“ und Fragen; Anleitung für das E-Book mit Pandoc.
+- **Neues [Quellenverzeichnis](quellen/README.md):** alle Rechtsquellen aus `recht/quellen.tsv` mit Links zu EUR-Lex und RIS, 39 technische Quellen (NIST FIPS 203/204, IETF-RFCs, W3C WebAuthn, PostgreSQL, Stripe, EBICS, ISO 20022, EPC-QR, Peppol, CycloneDX, OpenVEX, SLSA, Reproducible Builds, MCP, TRL u. a.), Regeln für neue Quellen.
+- Kap. 06: neue Ereignistypen aus Kap. 47 in die Typenliste aufgenommen (u. a. BESTELLUNG_ZURUECKGEZOGEN, BESTELLUNG_ERLOSCHEN, ZAHLUNG_ABGELAUFEN, ERSTATTUNG_AUSGEFUEHRT); vorhandene Namen wiederverwendet (KUNDE_ENTSPERRT, RUECKBUCHUNG_KARTE, PREIS_VEROEFFENTLICHT).
+- `gesamt/erzeugen.sh` nimmt Neuheiten, Buch und Quellenverzeichnis ins Gesamtdokument auf.
+
 ## 1.0.13 – 2026-12-08
 
 - Wer: Claude (Opus 5.5), nach der Vorgabe von Wolfgang Preier vom 8.12.2026, 22:48 Uhr.

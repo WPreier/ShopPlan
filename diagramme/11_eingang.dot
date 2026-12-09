@@ -1,15 +1,15 @@
 digraph G {
-  graph [rankdir=LR, fontname="Fira Sans", fontsize=22, labelloc=t, label="PPCShop 1.0.3: Eingang Variante C (Vorschlag, O-60)\n ", nodesep=0.35, ranksep=0.8, pad=0.3];
-  node [fontname="Fira Sans", fontsize=12, shape=box, style="rounded,filled", fillcolor=white];
-  edge [fontname="Fira Sans", fontsize=10, color="#52525B"];
-  inet [label="Internet\nDNS mehrere Adressen · VRRP je Standort", shape=ellipse];
-  subgraph cluster_n1 { label="Edge-Knoten 1 … m"; style="rounded,filled"; fillcolor="#FEF2F2"; color="#DC2626"; fontsize=13;
+  graph [rankdir=LR, fontname="DejaVu Sans", fontsize=22, labelloc=t, label="PPCShop 1.0.14: Eingang über sedat (O-60 Variante C, O-86: ein aktiver Knoten plus Failover)\n ", nodesep=0.35, ranksep=0.8, pad=0.3];
+  node [fontname="DejaVu Sans", fontsize=12, shape=box, style="rounded,filled", fillcolor=white];
+  edge [fontname="DejaVu Sans", fontsize=10, color="#52525B"];
+  inet [label="Internet\nDNS → gemeinsame Adresse (VRRP)", shape=ellipse];
+  subgraph cluster_n1 { label="aktiver sedat-Knoten (Bereitschaftsknoten gleich aufgebaut)"; style="rounded,filled"; fillcolor="#FEF2F2"; color="#DC2626"; fontsize=13;
     sw [label="sedat-web\nwww · medien", color="#DC2626", penwidth=2];
-    sd [label="sedat-dienste\nkonto · pay · mcp · kontakt\nLimits je Route", color="#DC2626", penwidth=2];
-    sa [label="sedat-admin\nadmin · nur freigegebene Netze", color="#DC2626", penwidth=2];
+    sd [label="sedat-dienste\nkonto · pay · mcp · kontakt\nLimits und Zeitgrenzen je Route", color="#DC2626", penwidth=2];
+    sa [label="sedat-admin\nadmin · nur Büronetz und Büro-VPN", color="#DC2626", penwidth=2];
     seda [label="seda 0.2.4\nSeiten · Medien", color="#DC2626"];
   }
-  peers [label="Sperren und Zähler\nzwischen allen Knoten (S-07)", shape=note, fillcolor="#FFFBEB", color="#D97706"];
+  ban [label="Sperrliste je Rechner\n(S-07 Austausch zwischen Rechnern derzeit nicht)", shape=note, fillcolor="#FFFBEB", color="#D97706"];
   subgraph cluster_svc { label="Dienste 1 … k (nur intern)"; style="rounded,filled"; fillcolor="#ECFDF5"; color="#0F766E"; fontsize=13;
     edge1 [label="ppc-edge", color="#0F766E"];
     pay [label="ppc-payhook", color="#0F766E"];
@@ -21,5 +21,5 @@ digraph G {
   sw -> seda;
   sd -> edge1 [label=" Pool + /ready"]; sd -> pay; sd -> mcp; sd -> tann;
   sa -> core;
-  sd -> peers [style=dashed, dir=both]; sw -> peers [style=dashed, dir=both];
+  sd -> ban [style=dashed]; sw -> ban [style=dashed];
 }

@@ -1,19 +1,20 @@
 digraph G {
-  graph [rankdir=TB, fontname="Fira Sans", fontsize=22, labelloc=t, label="PPCShop 1.0.3: Weg einer Bestellung durch das System\n ", nodesep=0.3, ranksep=0.45, pad=0.3];
-  node  [fontname="Fira Sans", fontsize=11, shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#A1A1AA", penwidth=1.2, margin="0.14,0.07"];
-  edge  [fontname="Fira Sans", fontsize=9.5, color="#52525B", arrowsize=0.7];
-  a [label="1  Produktseite\nstatisch aus seda\nPreis, Rabatt je Zahlart,\nLieferprognose", color="#DC2626"];
-  b [label="2  In den Warenkorb\nkonto.<shop> · ppc-edge → Redis\nKompatibilitätsprüfung", color="#DC2626"];
-  c [label="3  Anmelden\nPasskey (iPhone/Android/PC)\noder Passwort + TOTP", color="#DC2626"];
-  d [label="4  Kasse prüfen\nPreise, Steuer, OSS, Lieferart,\nPflichtinformationen\nneu berechnet in ppc-core", color="#0F766E"];
-  e [label="5  „Zahlungspflichtig\nbestellen“\nIdempotenz · Postausgang\n→ ppc-ledger quittiert", color="#0F766E", penwidth=2];
-  f [label="6a Überweisung EPC-QR\nmit Rabatt · camt.054", color="#0F766E"];
-  g [label="6b SEPA-Lastschrift\nMandat · pain.008 (EBICS)", color="#0F766E"];
-  k [label="6c Stripe\nKarte · Wallet · eps\nWebhook → Statusabfrage", color="#0F766E"];
-  l [label="6d Firma auf Rechnung\nnach Freigabe", color="#0F766E"];
-  h [label="7  Bestätigung\nPDF/A (Typst) + E-Rechnung\nüber M-Con", color="#0F766E"];
-  i [label="8  Zustellung\nQR-Code → Empfänger signiert\noder Abstellen mit Foto", color="#D97706"];
+  graph [rankdir=TB, fontname="DejaVu Sans", fontsize=22, labelloc=t, label="PPCShop 1.0.14: Weg einer Bestellung durch das System (Einzelheiten und Rückfälle: Kap. 47, A-03 bis A-06)\n ", nodesep=0.3, ranksep=0.45, pad=0.3];
+  node  [fontname="DejaVu Sans", fontsize=11, shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#A1A1AA", penwidth=1.2, margin="0.14,0.07"];
+  edge  [fontname="DejaVu Sans", fontsize=9.5, color="#52525B", arrowsize=0.7];
+  a [label="1  Produktseite\nstatisch aus seda: Preis, Rabatt je Zahlart,\nLieferprognose, Pflichtangaben", color="#DC2626"];
+  b [label="2  In den Warenkorb\nppc-edge → ppc-core → PostgreSQL (Schema kurz)\nKompatibilität, Preis mit Stand-Kennung", color="#DC2626"];
+  c [label="3  Anmelden\nnur bestätigte Kunden (SV-01)\nPasskey", color="#DC2626"];
+  d [label="4  Kasse: alles neu prüfen\nPreis, Steuer, OSS, Lieferart, Zustellkosten,\nBestellgrenze, Budget, Freigaben, Zustellgebiet", color="#0F766E", penwidth=2];
+  x [label="Preis oder Grenze geändert?\nKunde wählt: akzeptieren · Position löschen ·\nalles löschen · in Bestellliste verschieben", shape=note, fillcolor="#FFFBEB", color="#D97706"];
+  e [label="5  „Zahlungspflichtig bestellen“\nIdempotenzschlüssel · eine Transaktion:\nAuftrag + journal.buchen() · synchron auf D2", color="#0F766E", penwidth=2];
+  f [label="6a Überweisung EPC-QR\nmit Rabatt · Abgleich camt.054", color="#0F766E"];
+  g [label="6b SEPA-Lastschrift\nMandat · pain.008", color="#0F766E"];
+  k [label="6c Stripe\nKarte · Wallet · eps\nBenachrichtigung + Statusabfrage", color="#0F766E"];
+  l [label="6d Firma auf Rechnung\n(ggf. nach Firmenfreigabe)", color="#0F766E"];
+  h [label="7  Bestätigung\nPDF/A + E-Rechnung über M-Con\nerst nach dauerhafter Speicherung", color="#0F766E"];
+  i [label="8  Packen und Zustellen\nPackplatz (PPWR) · Etikett-QR ohne Personendaten\nÜbergabecode · Unterschrift oder Foto", color="#D97706"];
   j [label="9  Rechnung, offene Posten,\nMahnwesen, BuErf an die Steuerberatung", color="#4F46E5"];
-  {rank=same; a; b; c; d;} {rank=same; f; g; k; l;} {rank=same; h; i; j;}
-  a -> b -> c -> d; d -> e; e -> f; e -> g; e -> k; e -> l; f -> h; g -> h; k -> h; l -> h; h -> i -> j;
+  {rank=same; a; b; c;} {rank=same; f; g; k; l;} {rank=same; h; i; j;}
+  a -> b -> c -> d; d -> x [dir=both, style=dashed]; d -> e; e -> f; e -> g; e -> k; e -> l; f -> h; g -> h; k -> h; l -> h; h -> i -> j;
 }

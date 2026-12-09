@@ -1,0 +1,18 @@
+digraph G {
+  graph [rankdir=TB, fontname="DejaVu Sans", fontsize=20, labelloc=t, label="PPCShop 1.0.14: Preisänderung in der Kasse und ihre Folgen (A-05, 6.3)\n ", nodesep=0.3, ranksep=0.45, pad=0.3];
+  node  [fontname="DejaVu Sans", fontsize=11, shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#A1A1AA", penwidth=1.2, margin="0.14,0.07"];
+  edge  [fontname="DejaVu Sans", fontsize=9.5, color="#52525B", arrowsize=0.7];
+  a [label="K-03: Preis einer Position geändert", color="#DC2626", penwidth=2];
+  u [label="Preis gestiegen", fillcolor="#FEF2F2"]; d [label="Preis gesunken", fillcolor="#F0FDF4"];
+  f [label="Folgen neu rechnen:\nWarenwert → Zustellstaffel (100/200/500 €) → Lieferart →\nLieferkosten → Steuer → Zahlart-Rabatt → Gesamtbetrag →\nBudget (Firmenfreigabe) → Bestellgrenze (PPC-Freigabe) →\nAktionscode-Mindestwert → Mindest-DB 5 %"];
+  q [label="Steigt der Gesamtbetrag\noder irgendeine Kostenzeile?", shape=diamond, fillcolor="#FFFBEB", color="#D97706"];
+  h [label="nur Hinweis\nBestellbutton bleibt aktiv"];
+  k [label="Bestätigung nötig: Kunde wählt", color="#D97706", penwidth=2];
+  o1 [label="neuen Preis annehmen"]; o2 [label="Position löschen"]; o3 [label="in Bestellliste verschieben\n(K…-L-n)"]; o4 [label="Menge ändern"]; o5 [label="alles löschen"]; o6 [label="Angebot anfordern\n(Preis 14 Tage fest)"];
+  r [label="ganze Prüfkette K-01 … K-20 neu", color="#0F766E", penwidth=2];
+  a -> u; a -> d; u -> f; d -> f; f -> q; q -> h [label="nein"]; q -> k [label="ja"];
+  k -> o1; k -> o2; k -> o3; k -> o4; k -> o5; k -> o6; o1 -> r; o2 -> r; o3 -> r; o4 -> r;
+  {rank=same; o1; o2; o3; o4; o5; o6;}
+  note [label="Beispiel: Preis sinkt, Warenwert fällt unter 100 € →\nPaket statt freier Zustellung → Gesamtbetrag STEIGT → Bestätigung", shape=note, fillcolor="#FFFBEB", color="#D97706"];
+  d -> note [style=dotted, arrowhead=none];
+}

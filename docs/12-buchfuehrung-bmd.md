@@ -1,6 +1,8 @@
 # 12 Buchführung, BMD, Belege, E-Rechnung und OSS
 
-> **Korrektur 1.0.5:** Aufbewahrung je Dokumentart (OSS-Aufzeichnungen 10 Jahre, [39](39-datenklassen-loeschung.md)). PDF/A, XML-Schema und Rechnungsprofile werden getrennt geprüft, aus einem einzigen Rechnungsdatenmodell `beleg/1` ([40](40-ausfallmodell-integritaet.md)).
+> **Abläufe mit Rückfällen (1.0.14):** Abbruch, Zeitüberschreitung, Fehler und ordnungsgemäßer Abschluss stehen in [47](47-ablaeufe-rueckfaelle.md) (A-17, A-27, A-36).
+
+> **Verbindlich (seit 1.0.5):** Aufbewahrung je Dokumentart (OSS-Aufzeichnungen 10 Jahre, [39](39-datenklassen-loeschung.md)). PDF/A, XML-Schema und Rechnungsprofile werden getrennt geprüft, aus einem einzigen Rechnungsdatenmodell `beleg/1` ([40](40-ausfallmodell-integritaet.md)).
 
 ## Aufgabenteilung
 

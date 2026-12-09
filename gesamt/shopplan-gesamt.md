@@ -1,4 +1,4 @@
-# ShopPlan 1.0.13 – Gesamtdokument
+# ShopPlan 1.0.16 – Gesamtdokument
 
 Automatisch erzeugt mit `gesamt/erzeugen.sh` aus den Einzeldateien dieses Repositorys. Maßgeblich sind die Einzeldateien; bei Abweichung gilt die Einzeldatei. Links zeigen auf die Einzeldateien im Repository.
 
@@ -6,7 +6,7 @@ Automatisch erzeugt mit `gesamt/erzeugen.sh` aus den Einzeldateien dieses Reposi
 
 Planung, Spezifikation und Dokumentation von **PPCShop**, dem selbst gebauten Webshop von PPC (Pilgersdorf) für IT-Komplettsysteme, Peripherie, Hosting und eigene Software-Abos.
 
-**Aktuelle Fassung: 1.0.13 vom 8. Dezember 2026** (in Prüfung; jede Änderung bekommt eine neue Versionsnummer und einen Eintrag im [CHANGELOG](../CHANGELOG.md))
+**Aktuelle Fassung: 1.0.16 vom 9. Dezember 2026** (in Prüfung; jede Änderung bekommt eine neue Versionsnummer und einen Eintrag im [CHANGELOG](../CHANGELOG.md))
 
 ### Kurz gesagt
 
@@ -23,6 +23,7 @@ Planung, Spezifikation und Dokumentation von **PPCShop**, dem selbst gebauten We
 - **Gesamttest:** vollautomatisch mit virtuellem Kunden, Admin, Produkt, Paket und Zahlung ([26](../docs/26-gesamttest.md)); Pflicht beim Monats-Release und bei Umbauten, bei Fehlerbehebungen nur bei Hinweis auf andere Teile.
 - **Release-Zyklus:** Betriebsfehler sofort, Kleinigkeiten und Erweiterungen höchstens monatlich, Wünsche nach Bedarf; jedes Update mit Rückfall auf die Vorversion ([36](../docs/36-release-zyklus-rueckfall.md)).
 - **Servicedienste:** Anlagenverzeichnis (bisher „Digitaler Zwilling“), Zero-Touch-Nachbestellung per QR, KI-Angebots-Konfigurator ([37](../docs/37-servicedienste-ideen.md)); Aufwand mehrerer Läger ([38](../docs/38-mehrere-laeger-aufwand.md)); weitere Ideen im [Erweiterungskatalog](../docs/43-erweiterungskatalog.md).
+- **Abläufe mit Rückfällen (seit 1.0.14):** Katalog aller 36 Abläufe mit Abbruch, Zeitüberschreitung, Fehler und ordnungsgemäßem Abschluss; Kasse mit Kassenstand und Prüfkette K-01 bis K-20 ([47](../docs/47-ablaeufe-rueckfaelle.md)). Dazu [Neuheiten für Förderanträge](../neuheiten/README.md), die Buchfassung [„einfach erklärt“](../buch/README.md) und ein [Quellenverzeichnis](../quellen/README.md). Seit 1.0.15 [Förderunterlagen für NLnet und FFG](../foerderung/README.md).
 - **PPC als Hersteller (seit 1.0.10):** alle EU-Regelungen mit Abläufen ([44](../docs/44-herstellerpflichten-konformitaet.md)), seit 1.0.11 mit vollständiger KI-Verordnung, Verpackungsverordnung vollständig ([45](../docs/45-ppwr-verpackung.md)), Lieferkette und Sicherheitsnachweise mit SBOM, VEX, SLSA, reproduzierbaren Builds, Schwachstellen- und Vorfallablauf ([46](../docs/46-lieferkette-sicherheitsnachweise.md)).
 - **Zustellung:** für Laufkundschaft Staffel nach Fahrzeit ab Kunden-PLZ (ab 100 € bis 30 min, ab 200 € bis 60 min, ab 500 € bis 2,5 h frei, sonst 50 €/h), Kunden mit Abnahmevertrag ohne Zustellkosten; Regel im Kundenkonto sichtbar ([09](../docs/09-lieferung.md)).
 - **Skalierung:** 1 bis m Eingänge mit 1 bis n Datenspeichern, zustandslose Dienste, Leiterwahl über PostgreSQL ([27](../docs/27-skalierung-nm.md)).
@@ -46,6 +47,10 @@ Planung, Spezifikation und Dokumentation von **PPCShop**, dem selbst gebauten We
 | [`tests/`](../tests/README.md) | Testkonzept, [Szenarienkatalog](../tests/szenarien.md), [Testclient und Test-MCP](../tests/testclient.md), [KI-Prüfprompt](../tests/ki-pruefprompt.md) |
 | [`gesamt/`](../gesamt/shopplan-gesamt.md) | **Gesamtdokument**: alle Teile in einer Datei, erzeugt mit `gesamt/erzeugen.sh` (nach jeder Änderung neu erzeugen) |
 | [`diagramme/`](../diagramme/) | alle Diagramme als PNG mit Graphviz-Quellen (`.dot`) |
+| [`neuheiten/`](../neuheiten/README.md) | **Förder-Baukasten**: acht eigenständige Dokumente N-01 bis N-08 zu Verfahren, die es nach unserer Recherche so nicht als Open Source gibt; einzeln für Förderanträge vorlegbar |
+| [`foerderung/`](../foerderung/README.md) | **Förderunterlagen** (seit 1.0.15): technische Gesamtbeschreibung mit Zusammenhängen, drei NLnet-Anträge (Englisch, Feld für Feld), FFG-Projektbeschreibung Kleinprojekt, Checkliste zur Einreichung |
+| [`buch/`](../buch/README.md) | **„PPCShop einfach erklärt“**: Buchfassung in 20 Kapiteln mit Glossar, für Schulklassen, Kunden und Gutachter; als E-Book erzeugbar |
+| [`quellen/`](../quellen/README.md) | **Quellenverzeichnis**: Recht (EUR-Lex, RIS), Technik und Normen, Stand der Technik, mit Abrufdatum |
 | [`archiv/`](../archiv/) | frühere Fassungen zur Nachvollziehbarkeit |
 
 ### Lesereihenfolge
@@ -54,7 +59,7 @@ Planung, Spezifikation und Dokumentation von **PPCShop**, dem selbst gebauten We
 2. [17 Umsetzungsplan](../docs/17-umsetzungsplan.md): Modulwochen, sechs Startstufen (0 bis 5) und Vorlaufpunkte bei Partnern
 3. [18 Offene Punkte](../docs/18-offene-punkte.md): was mit der Steuerberatung, WKO, Bank und Anbietern zu klären ist
 4. [24 Rechtstexte](../docs/24-rechtstexte.md) und [Rechtsregister](../recht/README.md): Pflichten, Fristen und die zu schreibenden Texte
-5. [Unabhängige Prüfung 1.0.4](../review/shopplan-review-1.0.4-unabhaengig.md) und die neuen verbindlichen Kapitel [39](../docs/39-datenklassen-loeschung.md) bis [43](../docs/43-erweiterungskatalog.md); seit 1.0.10 zusätzlich [44](../docs/44-herstellerpflichten-konformitaet.md) bis [46](../docs/46-lieferkette-sicherheitsnachweise.md)
+5. [Unabhängige Prüfung 1.0.4](../review/shopplan-review-1.0.4-unabhaengig.md) und die neuen verbindlichen Kapitel [39](../docs/39-datenklassen-loeschung.md) bis [43](../docs/43-erweiterungskatalog.md); seit 1.0.10 zusätzlich [44](../docs/44-herstellerpflichten-konformitaet.md) bis [46](../docs/46-lieferkette-sicherheitsnachweise.md), seit 1.0.14 [47 Abläufe und Rückfälle](../docs/47-ablaeufe-rueckfaelle.md)
 6. [Review 0.4.1 (historisch)](../review/shopplan-review.md): frühere Prüfung; beschreibt teils verworfene Entscheidungen (VPN, Mollie, seda-Ausbau) und ist **keine aktuelle Anforderung**
 
 ### Rechtstexte herunterladen
@@ -82,7 +87,13 @@ Die rechtlichen Abschnitte ordnen Pflichten der technischen Umsetzung zu und ers
 
 ## 00 Übersicht
 
-Fassung 1.0.13 · Stand 8. Dezember 2026 · in Prüfung durch Wolfgang Preier und weitere Prüfer · ersetzt 1.0.12
+Fassung 1.0.16 · Stand 9. Dezember 2026 · in Prüfung durch Wolfgang Preier und weitere Prüfer · ersetzt 1.0.15
+
+> **Fassung 1.0.16 (9.12.2026), Sitzung und Warenkorb, Förderentscheidungen:** Der Warenkorb gehört zur Sitzung und wird mit ihr gelöscht (Abmelden, kein Lebenszeichen für 15 min, höchstens 12 h); Bestelllisten bleiben im Konto. ARA-Hinweis = Verpackungsentsorgung bestätigt. O-95 (75 €/h), O-96 (Antragsteller frei wählbar), O-97 (NLnet vor FFG) entschieden; neu O-98 (Lebenszeichen-Grenze).
+>
+> **Fassung 1.0.15 (9.12.2026), Entscheidungen und Förderunterlagen:** Zeitgrenzen O-91 festgelegt (Sitzung solange aktiv, höchstens 12 h; Kassenstand und Stripe 30 min; Online-Bestellung 24 h; Vorkasse 3 Werktage; PPC-Freigabe 2 Werktage; Rückgabe 30 Werktage, höchstens 7 Wochen; Zustellung 2 Versuche). O-92: Annahme erst nach Zahlung oder Freigabe, dazu Kunden mit **Sofortannahme** auf Rechnung oder SEPA. O-93: Preis ab dem Bestellbutton festgeschrieben. Neuer Ordner [Förderunterlagen](../foerderung/README.md) mit technischer Gesamtbeschreibung, drei NLnet-Anträgen und FFG-Projektbeschreibung; Grafik 23; offene Punkte O-94 bis O-97.
+>
+> **Fassung 1.0.14 (9.12.2026), Durchsicht, Abläufe, Neuheiten, Buch:** Alle Kapitel und Grafiken durchgesehen (Grafiken auf aktuellen Stand, keine Redis-, Postausgang- oder S-07-Reste mehr; Korrektur-Hinweise als verbindliche Regeln eingearbeitet). Neues Kapitel [47 Abläufe und Rückfälle](../docs/47-ablaeufe-rueckfaelle.md): Katalog aller 36 Abläufe mit Abbruch, Zeitüberschreitung, Fehler und ordnungsgemäßem Abschluss, Kasse mit Kassenstand und Prüfkette K-01 bis K-20, Preisänderung in der Kasse mit allen Möglichkeiten des Kunden, Grafiken 12 bis 22, Testszenarien RF-01 bis RF-20, neue offene Punkte O-91 bis O-93. Neue Dokumentkategorien: [Neuheiten (Förder-Baukasten)](../neuheiten/README.md), [Buchfassung „einfach erklärt“](../buch/README.md), [Quellenverzeichnis](../quellen/README.md).
 
 > **Fassung 1.0.13 (8.12.2026), Freigaberecht:** Welche Accounts eines Kunden entscheiden, wird beim Kunden hinterlegt und im Kundenkonto angezeigt; Kunden-Admin und PPC-Admin sind bei Freigaben dem Entscheider gleichgestellt ([35](../docs/35-verkauf-firmenfunktionen.md), [20](../docs/20-kundenkonto.md)).
 
@@ -180,7 +191,7 @@ Grundlage sind das [Review 0.0.1](../review/shopplan-review.md) und die Entschei
 | [02 Architektur](../docs/02-architektur.md) | Komponenten, Adressen, Zonen, Entscheidungen |
 | [03 Webseiten und seda](../docs/03-webseiten-seda.md) | Seitenerzeugung, Layout-Vertrag, Medien, seda 0.2.4 und was fehlt, Pflichtangaben |
 | [04 Dienste, APIs und MCP](../docs/04-dienste-api-mcp.md) | ppc-edge, ppc-payhook, ppc-mcp, Endpunkte, Sitzungen, Kasse |
-| [05 PostgreSQL](../docs/05-daten-postgresql-redis.md) | Schemas, Rollen, kurzlebige Daten ohne Redis |
+| [05 PostgreSQL](../docs/05-daten-postgresql.md) | Schemas, Rollen, kurzlebige Daten ohne Redis |
 | [06 Journal](../docs/06-journal.md) | Schreibweg über geschützte Funktion, Hash-Kette, Signierdienst, öffentliche Siegel |
 | [07 Katalog, Preis, Pakete](../docs/07-import-preis.md) | Import, Kalkulation, Pakete, Kompatibilität, Marktpreise, Lieferprognose |
 | [08 Zahlung und Forderungen](../docs/08-zahlung.md) | Zahlarten, Rabatte, SEPA über EBICS, Mahnwesen, Sperre, Rückbuchungen |
@@ -222,6 +233,7 @@ Grundlage sind das [Review 0.0.1](../review/shopplan-review.md) und die Entschei
 | [44 Herstellerpflichten und Produktkonformität](../docs/44-herstellerpflichten-konformitaet.md) | Rollen je Produktgruppe, Register aller EU-Regelungen mit Umsetzung, Konformitätsweg Eigenbau, Herstellerakte, Abläufe H-01 bis H-10 (neu 1.0.10); KI-Verordnung vollständig mit KI-Akte, H-11 bis H-14 (1.0.11) |
 | [45 Verpackungsverordnung (PPWR) vollständig](../docs/45-ppwr-verpackung.md) | Rollen, Zeitplan bis 2040, Stammdaten, Leerraum, Mehrweg, Registrierung, Mengenmeldung, Abläufe P-01 bis P-10 (neu 1.0.10) |
 | [46 Lieferkette, Sicherheitsnachweise, Meldewege](../docs/46-lieferkette-sicherheitsnachweise.md) | eingebettete SBOM, CycloneDX, OpenVEX, Feeds, `ppc-vuln`, reproduzierbare Builds, SLSA, signierte Releases, Sicherheitsakte, Update-Nachweise, Schwachstellen- und Vorfallablauf, Pflichtenkalender (neu 1.0.10) |
+| [47 Abläufe und Rückfälle](../docs/47-ablaeufe-rueckfaelle.md) | Katalog aller 36 Abläufe A-01 bis A-36 mit Abbruch, Zeitüberschreitung, Fehler und ordnungsgemäßem Abschluss; Kasse mit Kassenstand und Prüfkette K-01 bis K-20; Preisänderung in der Kasse; Grafiken 12 bis 22 (neu 1.0.14) |
 | [Recht](../recht/README.md) | Rechtsregister |
 | [BMD](../bmd/buerf-spezifikation.md) | BuErf-Spezifikation und [Brücke](../bmd/bruecke/README.md) |
 
@@ -540,7 +552,7 @@ Nicht verwendet: Python, PHP.
 
 ## 03 Webseiten und seda
 
-> **Korrektur 1.0.5:** Verbindlich ist der Preis, den ppc-core in Warenkorb und Kasse berechnet; jede Seite trägt Preisversion und Zeitpunkt. „Ohne JavaScript“ gilt für Katalog, Suche, Warenkorb, Widerruf und Konto-Lesen (Progressive Enhancement); Passkeys, Zahlungsseiten und Zustellseite brauchen JavaScript ([42](../docs/42-geschaeftsregeln-ablaeufe.md), Abschnitt 3 und 9).
+> **Verbindlich (seit 1.0.5):** Verbindlich ist der Preis, den ppc-core in Warenkorb und Kasse berechnet; jede Seite trägt Preisversion und Zeitpunkt. „Ohne JavaScript“ gilt für Katalog, Suche, Warenkorb, Widerruf und Konto-Lesen (Progressive Enhancement); Passkeys, Zahlungsseiten und Zustellseite brauchen JavaScript ([42](../docs/42-geschaeftsregeln-ablaeufe.md), Abschnitt 3 und 9).
 
 ### Erzeugung der Seiten
 
@@ -685,31 +697,32 @@ Die Content-Security-Policy erlaubt nur eigene Skripte, kein Inline-Skript.
 
 ## 04 Dienste, APIs und MCP
 
-> **Korrektur 1.0.5:** Sitzungen liegen in PostgreSQL statt Redis (entschieden O-80). Zustandsändernde Aufrufe nur per POST; Links aus Mails öffnen eine Bestätigungsseite. Der Rücksprung von Zahlungsseiten funktioniert ohne Sitzungscookie über ein signiertes Rücksprung-Token ([42](../docs/42-geschaeftsregeln-ablaeufe.md), Abschnitt 9). Idempotenz dauerhaft in PostgreSQL ([40](../docs/40-ausfallmodell-integritaet.md)).
+> **Verbindlich (seit 1.0.5):** Sitzungen liegen in PostgreSQL statt Redis (entschieden O-80). Zustandsändernde Aufrufe nur per POST; Links aus Mails öffnen eine Bestätigungsseite. Der Rücksprung von Zahlungsseiten funktioniert ohne Sitzungscookie über ein signiertes Rücksprung-Token ([42](../docs/42-geschaeftsregeln-ablaeufe.md), Abschnitt 9). Idempotenz dauerhaft in PostgreSQL ([40](../docs/40-ausfallmodell-integritaet.md)).
 
-### Eigene Eingänge statt sedat
+### Eingang über sedat, Bausteine aus `sedat-kern`
 
-APIs und MCP laufen nicht über sedat. Jeder öffentliche Dienst (`ppc-edge`, `ppc-payhook`, `ppc-mcp`) hat seinen **eigenen TLS-Eingang**. Die Bausteine dafür kommen aus sedat und liegen als Crate **`sedat-kern`** im PPCShop-Workspace:
+Alle öffentlichen Namen, auch die APIs und der MCP-Server, laufen über **sedat als einzigen öffentlichen Eingang** (O-60, [28](../docs/28-eingang-sedat-cluster.md)). sedat beendet TLS, prüft Grenzen und Zeitlimits je Route und verteilt auf die Dienste im internen Netz. Die Dienste (`ppc-edge`, `ppc-payhook`, `ppc-mcp`, tannbru) haben **keine aus dem Internet erreichbaren Ports**. Für die interne TLS-Verbindung und gemeinsame Sicherheitsbausteine binden sie das versionierte Crate **`sedat-kern`** aus dem sedat-Repository ein (kein lokaler Klon, [41](../docs/41-architektur-sicherheit-pruefung.md)):
 
-| Baustein | aus sedat übernommen |
+| Baustein | wo er wirkt |
 |---|---|
-| TLS 1.3 mit rustls und aws-lc-rs, X25519MLKEM768 bevorzugt, X25519 als Rückfall | ja |
-| ACME DNS-01 mit ARI, Zertifikat je Adresse | ja |
-| Grenzen: Verbindungen, Header, Körpergröße, Zeitlimits | ja |
-| Rate-Limits und IP-Sperren (gleitend) | ja |
-| Audit-Log als JSONL, Prometheus-Werte | ja |
-| Landlock, seccomp, Rechteabgabe | ja |
-| Selbsttest (`tls_pq_kx` u. a.) | ja |
+| TLS 1.3 mit rustls und aws-lc-rs, X25519MLKEM768 bevorzugt, X25519 als Rückfall | öffentlich in sedat; intern zwischen sedat und Diensten über `sedat-kern` |
+| ACME DNS-01 mit ARI | sedat für alle öffentlichen Namen; interne Namen unter der eigenen Domain ebenfalls über DNS-01 |
+| Grenzen: Verbindungen, Header, Körpergröße, Zeitlimits | je Route in sedat |
+| Rate-Limits und IP-Sperren | je IP in sedat; je Konto in ppc-core (PostgreSQL) |
+| Audit-Log als JSONL, Prometheus-Werte | sedat und jeder Dienst |
+| Landlock, seccomp, Rechteabgabe | jeder Dienst |
+| Selbsttest (`tls_pq_kx` u. a.) | sedat und jeder Dienst beim Start |
 
-Jeder Dienst bindet `sedat-kern` lokal ein und wird unabhängig von sedat aktualisiert. Sicherheitskorrekturen in sedat werden bewusst nachgezogen (Abgleich in jedem Release, Test SEC-06).
+Eine Sicherheitskorrektur in sedat oder `sedat-kern` kommt mit einem Versionssprung in alle Dienste (Abgleich in jedem Release, Test SEC-06).
 
-### Muster jedes öffentlichen Dienstes
+### Muster jedes Dienstes hinter sedat
 
-1. TLS-Eingang aus `sedat-kern`, eigenes Zertifikat, eigene Limits.
-2. Strenge Prüfung von Origin und Referer bei Formularen, Rate-Limit je IP und je Konto, ALTCHA bei Formularen, die Bots anziehen.
+1. Hört nur im internen Netz, TLS über `sedat-kern`, eigene Limits zusätzlich zu denen von sedat.
+2. Strenge Prüfung von Origin und Referer bei Formularen, Rate-Limit je Konto, ALTCHA bei Formularen, die Bots anziehen.
 3. Feste Schemata für alle Felder, unbekannte Felder werden abgelehnt.
 4. Aufruf von ppc-core über TLS 1.3 (PQC) mit **HMAC-signierter Anfrage** (Schlüssel je Dienst, Zeitstempel, Nonce, Idempotenz-Schlüssel), nach dem Muster der M-Con-API. Die Dienste halten keine Geschäftsdaten.
 5. Seiten mit Daten (Konto, Warenkorb, Kasse, Bestätigung) rendert ppc-edge serverseitig mit askama im Rahmenlayout ([03](../docs/03-webseiten-seda.md)).
+6. Jeder Ablauf hat einen definierten Abbruch, eine Zeitgrenze und einen Fehlerfall mit ordnungsgemäßem Abschluss ([47](../docs/47-ablaeufe-rueckfaelle.md)).
 
 ![Weg einer Bestellung](../diagramme/02_anfragefluss.png)
 
@@ -901,6 +914,8 @@ Die Speicherung ist chronologisch und exakt. Die Anwendung hat keine Möglichkei
 | Steuer | OSS_SCHWELLE_ERREICHT, OSS_MELDEDATEN_ERSTELLT |
 | Verkauf (0.5.5) | KONTO_BESTAETIGT (Weg ADMIN, WHATSAPP, KI_ANRUF, UID), ANGEBOT_ANGEFRAGT, ANGEBOT_ANGENOMMEN, ANGEBOT_ABGELAUFEN, FIRMENFREIGABE_ANGEFORDERT, FIRMENFREIGABE_ERTEILT, FIRMENFREIGABE_ABGELEHNT, GUTSCHEIN_AUSGEGEBEN, GUTSCHEIN_EINGELOEST, AKTIONSCODE_ANGELEGT, BEWERTUNG_ABGEGEBEN, BEWERTUNG_ENTFERNT, UMLAGERUNG |
 | Neu in 1.0.2 | ZUSTELLREGEL_GEAENDERT, ZUSTELLAUFPREIS (Fahrzeit, Freigrenze, Betrag), BERICHT_ERSTELLT (Anlagenverzeichnis; Prüfung über getrenntes signiertes Manifest, [42](../docs/42-geschaeftsregeln-ablaeufe.md)), GERAET_ERFASST_DURCH_KUNDE, GERAET_GEAENDERT, GERAET_AUSGEMUSTERT, WARTUNGSVERTRAG_ERFASST, NACHBESTELL_CODE_ERSTELLT, NACHBESTELL_CODE_GESPERRT, UMLAGERUNG_START, UMLAGERUNG_EINGANG, INVENTUR_DIFFERENZ, ABWERTUNG, RELEASE_INSTALLIERT, RELEASE_ZURUECKGENOMMEN (Version, Grund) |
+| Neu in 1.0.14 (Abläufe, [47](../docs/47-ablaeufe-rueckfaelle.md)) | BESTELLUNG_EINGEGANGEN, AUFTRAG_ANGENOMMEN, BESTELLUNG_ZURUECKGEZOGEN, BESTELLUNG_ERLOSCHEN (Grund), BESTELLUNG_ABGELEHNT, STORNO_ANGEFRAGT, BESTELLUNG_STORNIERT, ZAHLUNG_ABGELAUFEN, ZAHLUNG_ABGELEHNT, ZAHLUNG_ABWEICHUNG, ERSTATTUNG_AUSGEFUEHRT, PAKET_ZUGESTELLT, KONTO_BESTAETIGUNG_ENTZOGEN, KUENDIGUNG_ZURUECKGENOMMEN, FORDERUNG_ABGESCHRIEBEN, BESTAND_KORRIGIERT, FREIGABERECHT_GEAENDERT |
+| Neu in 1.0.15 (Sofortannahme, O-92) | KUNDENREGEL_GEAENDERT (Merkmal Sofortannahme gesetzt oder entfernt, Admin-Stufe 3) |
 | Einwilligungen | EINWILLIGUNG_ERTEILT, EINWILLIGUNG_WIDERRUFEN (Newsletter, Alarme, Abstellgenehmigung) |
 | Allgemein | STORNO, KORREKTUR, BELEG_ERFASST, MAIL_ZUGESTELLT (Hash der .eml), ADMIN_AKTION (mit Passkey-Bestätigung), EXPORT_BUERF, BUERF_QUITTUNG, INVENTUR, SIEGEL, SIEGEL_VEROEFFENTLICHT |
 
@@ -1096,6 +1111,8 @@ Folgende Werte sind Sichten, die jederzeit neu aufbaubar sind:
 
 ## 07 Katalog, Import, Preis, Pakete und Marktpreise
 
+> **Abläufe mit Rückfällen (1.0.14):** Abbruch, Zeitüberschreitung, Fehler und ordnungsgemäßer Abschluss stehen in [47](../docs/47-ablaeufe-rueckfaelle.md) (A-13, A-14, A-25, A-26).
+
 ![Import und Preisfindung](../diagramme/06_import_preis.png)
 
 Die Distributoren und ihre Zugänge betreut PPC selbst. Der Plan beschreibt die technische Seite.
@@ -1237,6 +1254,8 @@ Aus Lagerstand und Lieferzeit je Quelle, der gemessenen Lieferzeit-Historie je D
 Die KI läuft lokal im Büro und übernimmt Zuordnung von Händlerartikeln, Erkennung von Anomalien, Kandidatenlisten für Pakete, Konfigurationsvorschläge, Kompatibilitätsvorschläge und Textentwürfe ohne Umweltaussagen ohne Nachweis. Sie entscheidet nie über Preise, Belege oder Rechtstexte, bekommt keine Personendaten und hat keinen Schreibzugriff.
 
 ## 08 Zahlung und Forderungen
+
+> **Abläufe mit Rückfällen (1.0.14):** Abbruch, Zeitüberschreitung, Fehler und ordnungsgemäßer Abschluss stehen in [47](../docs/47-ablaeufe-rueckfaelle.md) (A-09 bis A-12, A-21).
 
 ### Grundsätze
 
@@ -1389,6 +1408,8 @@ Sperren setzt ppc-core automatisch nach Regel oder PPC manuell; jede Sperre und 
 3. Getrennte Testkonten (Stripe-Testmodus, mPAY24-Testsystem, EBICS-Testzugang bzw. Simulator) für Staging.
 
 ## 09 Lieferung
+
+> **Abläufe mit Rückfällen (1.0.14):** Abbruch, Zeitüberschreitung, Fehler und ordnungsgemäßer Abschluss stehen in [47](../docs/47-ablaeufe-rueckfaelle.md) (A-15, A-16).
 
 ### Lieferarten
 
@@ -1554,7 +1575,9 @@ ppc-core bildet aus offenen Lieferungen Touren je Tag, nach PLZ-Gebiet und Zeitf
 
 ## 10 Rückgaben, Gutschriften, Guthaben und Entsorgung
 
-> **Korrektur 1.0.5:** Erstattung bevorzugt per Überweisung, wenn vereinbart; sonst über den ursprünglichen Zahlungsanbieter. Guthaben nie Voraussetzung. Teilrückgaben rechnen Rabatte anteilig zurück ([42](../docs/42-geschaeftsregeln-ablaeufe.md), Abschnitt 1 und 3).
+> **Abläufe mit Rückfällen (1.0.14):** Abbruch, Zeitüberschreitung, Fehler und ordnungsgemäßer Abschluss stehen in [47](../docs/47-ablaeufe-rueckfaelle.md) (A-18 bis A-20, A-31).
+
+> **Verbindlich (seit 1.0.5):** Erstattung bevorzugt per Überweisung, wenn vereinbart; sonst über den ursprünglichen Zahlungsanbieter. Guthaben nie Voraussetzung. Teilrückgaben rechnen Rabatte anteilig zurück ([42](../docs/42-geschaeftsregeln-ablaeufe.md), Abschnitt 1 und 3).
 
 ### Regeln
 
@@ -1714,7 +1737,9 @@ Das Konto zeigt je Bestellung und je Vertrag eine Zeitleiste aus den Journal-Ere
 
 ## 12 Buchführung, BMD, Belege, E-Rechnung und OSS
 
-> **Korrektur 1.0.5:** Aufbewahrung je Dokumentart (OSS-Aufzeichnungen 10 Jahre, [39](../docs/39-datenklassen-loeschung.md)). PDF/A, XML-Schema und Rechnungsprofile werden getrennt geprüft, aus einem einzigen Rechnungsdatenmodell `beleg/1` ([40](../docs/40-ausfallmodell-integritaet.md)).
+> **Abläufe mit Rückfällen (1.0.14):** Abbruch, Zeitüberschreitung, Fehler und ordnungsgemäßer Abschluss stehen in [47](../docs/47-ablaeufe-rueckfaelle.md) (A-17, A-27, A-36).
+
+> **Verbindlich (seit 1.0.5):** Aufbewahrung je Dokumentart (OSS-Aufzeichnungen 10 Jahre, [39](../docs/39-datenklassen-loeschung.md)). PDF/A, XML-Schema und Rechnungsprofile werden getrennt geprüft, aus einem einzigen Rechnungsdatenmodell `beleg/1` ([40](../docs/40-ausfallmodell-integritaet.md)).
 
 ### Aufgabenteilung
 
@@ -1904,7 +1929,7 @@ Die Admin-App wird über FlaUI getestet. Dieselben Abläufe stehen in `ppc-test-
 
 ## 14 Sicherheit und post-quanten-sichere Kryptografie
 
-> **Korrektur 1.0.5:** Welche Verfahren je Schnittstelle wirklich für Schlüsselaustausch, Authentifizierung, Daten und Signatur gelten, steht in [41](../docs/41-architektur-sicherheit-pruefung.md), Abschnitt 3. X25519MLKEM768 schützt den Schlüsselaustausch; die Authentifizierung über Let's-Encrypt-Zertifikate und Passkeys bleibt klassisch. Ein PQC-Zertifikat von Let's Encrypt ist keine Abhängigkeit. Admin-Bestätigungen nach den vier Stufen aus Kapitel 41.
+> **Verbindlich (seit 1.0.5):** Welche Verfahren je Schnittstelle wirklich für Schlüsselaustausch, Authentifizierung, Daten und Signatur gelten, steht in [41](../docs/41-architektur-sicherheit-pruefung.md), Abschnitt 3. X25519MLKEM768 schützt den Schlüsselaustausch; die Authentifizierung über Let's-Encrypt-Zertifikate und Passkeys bleibt klassisch. Ein PQC-Zertifikat von Let's Encrypt ist keine Abhängigkeit. Admin-Bestätigungen nach den vier Stufen aus Kapitel 41.
 
 ![Verbindungen und Kryptografie](../diagramme/04_netz_krypto.png)
 
@@ -2028,7 +2053,7 @@ Neue Szenariogruppen in 0.5.0: Verträge (VER), Mahnwesen (MAH), SEPA (SEP), OSS
 
 ## 16 Betrieb
 
-> **Korrektur 1.0.5:** Datenbank: synchroner Bereitschaftsknoten, WAL-Archiv in eigener Administrationsdomäne, manueller Wechsel nach [40](../docs/40-ausfallmodell-integritaet.md). Redis entfällt zum Start (entschieden O-80). Notfallhandbuch außerhalb des RZ und zweiter Notfallzugang ([41](../docs/41-architektur-sicherheit-pruefung.md), Abschnitt 6).
+> **Verbindlich (seit 1.0.5):** Datenbank: synchroner Bereitschaftsknoten, WAL-Archiv in eigener Administrationsdomäne, manueller Wechsel nach [40](../docs/40-ausfallmodell-integritaet.md). Redis entfällt zum Start (entschieden O-80). Notfallhandbuch außerhalb des RZ und zweiter Notfallzugang ([41](../docs/41-architektur-sicherheit-pruefung.md), Abschnitt 6).
 
 ### Rechenzentrum
 
@@ -2219,7 +2244,7 @@ Die alten Startnummern 0 bis 5 entsprechen diesen Stufen. Die Wochenangaben „n
 | 6 | Buchführung, Bank | ppc-buerf, Testimport bei der Steuerberatung, ppc-bank (camt-Abgleich), offene Posten, Skonto, Steuer-Regeltabelle, OSS-Grundlage | BUE-01 bis BUE-03, ZAH-07 bis ZAH-09 → **Start 0: interne Auftragsabwicklung** (Direktkunden, Rechnung, E-Rechnung, Journal, BuErf) |
 | 7 | Seiten | seda 0.2.4 einrichten (zwei Instanzen), externe Status-VM und `status.ppcshop.online`, ppc-sitegen, ppc-pubd, Layout-Vertrag, Produkt- und Paket-Template mit Pflichtblöcken, Medien (Bilder, 3D), Inhalte aus Markdown | KAT-01 bis KAT-09, SED-01 bis SED-05 |
 | 8 | Konto | ppc-edge mit sedat-kern bzw. hinter sedat-dienste (O-60), Passkeys, Firmen und Firmenbenutzer, Kundenakte, Widerruf ohne Anmeldung, DSGVO, ALTCHA; **Kontobestätigung** (Admin, WhatsApp, UID; KI-Anruf später), mehrere Lieferadressen und Packstationen (SV-01, SV-23) | KON-01 bis KON-12, SEC-02, SEC-03 |
-| 9 | Kasse | Warenkorb, Kasse, Pflichtinformationen, Zahlart-Rabatte, Lieferprognose, Kompatibilitätswarnung, UID Stufe 2, Bestellbutton, Bestätigung; Geräte nur komplett mit Einrichtung und Lieferung vor Ort (SV-17), Servicezeiten und Betriebsurlaub (SV-21) | KAS-01 bis KAS-16, RUE-01 |
+| 9 | Kasse | Warenkorb, Kasse, Pflichtinformationen, Zahlart-Rabatte, Lieferprognose, Kompatibilitätswarnung, UID Stufe 2, Bestellbutton, Bestätigung; Geräte nur komplett mit Einrichtung und Lieferung vor Ort (SV-17), Servicezeiten und Betriebsurlaub (SV-21); **Kassenstand mit Prüfsumme, Prüfkette K-01 bis K-20, Änderungsdialog, Fristenlauf und Reservierungen mit Ablaufzeit** ([47](../docs/47-ablaeufe-rueckfaelle.md)) | KAS-01 bis KAS-16, RUE-01 |
 | 10 | Lieferung | Zustell-API, Paketseite und QR-Etikett mit Pinguin, **Zustellseite im Browser** (Grundfunktionen), Signierseite, **Zustellstaffel mit PLZ-Fahrzeittabelle und Anzeige im Konto**, Abstellen mit Foto, Touren, Lieferstörungen, Wareneingangskontrolle | LIE-01 bis LIE-05, LIE-08 bis LIE-10 → **Start 1: Firmen- und Direktkunden auf Rechnung** |
 | 11 | Verträge | Abos, Hosting, Colocation, Abrechnungslauf, SEPA-Mandate, pain.008, Rücklastschriften, Mahnwesen, Kunden- und Leistungssperre | VER-01 bis VER-08, SEP-01 bis SEP-04, MAH-01 bis MAH-04 |
 | 12 | Online-Zahlung | **Zahlungs-API `ppc-pay` mit Plugin-Protokoll**, Plugin `pay-stripe`, Simulator-Plugin, ppc-payhook, Erstattungen nur per pain.001 mit vereinbartem Erstattungsweg, Rückbuchungen | ZAH-01 bis ZAH-06, ZAH-10, ZAH-11 |
@@ -2343,12 +2368,22 @@ Verzögern sich Vorlaufpunkte, verschieben sich nur die Starttermine.
 | O-88 | ~~Ablage der Simulatoren~~ **entschieden 8.12.2026: Repository ShopTest** (Rust-Workspace `sim/`, [31](../docs/31-schnittstellentests-risiko.md)) | – | erledigt |
 | O-89 | ~~„DCA“~~ **geklärt 8.12.2026, 19:43: gemeint war der AI Act.** KI-Verordnung vollständig in [44](../docs/44-herstellerpflichten-konformitaet.md), Abschnitt 8 (1.0.11) | – | erledigt |
 | O-90 | **Neu 1.0.10: Pfand für Mehrwegkisten** bei Laufkunden (Vorschlag 10 € je Kiste, Firmenkunden mit Vertrag ohne Pfand) ([45](../docs/45-ppwr-verpackung.md), P-03) | Wolfgang Preier | Stufe 3 |
+| O-91 | ~~Zeitgrenzen der Abläufe~~ **entschieden 9.12.2026, 01:04:** Sitzung solange aktiv, höchstens 12 h; Kassenstand 30 min; Stripe 30 min; Online-Bestellung 24 h; Vorkasse 3 Werktage; PPC-Freigabe 2 Werktage; Rückgabe 30 Werktage (höchstens 7 Wochen); Zustellung 2 Versuche ([47](../docs/47-ablaeufe-rueckfaelle.md)) | – | erledigt |
+| O-92 | ~~Annahme erst nach Zahlung bzw. Freigabe~~ **entschieden 9.12.2026:** ja; dazu Kunden mit **Sofortannahme** (sofortige automatische Annahme auf Rechnung oder SEPA-Einzug nach Bestätigung von AGB, ARA-Hinweis, elektronischer Zustellung) ([47](../docs/47-ablaeufe-rueckfaelle.md), A-06) | – | erledigt |
+| O-93 | ~~Preisschutz während Freigaben~~ **entschieden 9.12.2026:** Preis wird mit dem Bestellbutton festgeschrieben und ändert sich bis zur Freigabe nicht mehr ([47](../docs/47-ablaeufe-rueckfaelle.md), A-07) | – | erledigt |
+| O-94 | **Neu 1.0.15:** Artikel „vorübergehend nicht bestellbar“, wenn der Mindestaufschlag unterschritten ist und die manuelle Preisfreigabe aussteht ([47](../docs/47-ablaeufe-rueckfaelle.md), A-26) | Wolfgang Preier | Stufe 2 |
+| O-95 | ~~Stundensatz in den NLnet-Anträgen~~ **entschieden 9.12.2026: 75 €/h** ([foerderung/](../foerderung/README.md)) | – | erledigt |
+| O-96 | ~~Antragsteller je Förderprogramm~~ **entschieden 9.12.2026:** frei wählbar, beide Firmen gehören Wolfgang Preier. Vorschlag: NLnet über das Einzelunternehmen (dort entsteht und läuft PPCShop); FFG über die Firma, die laut FFG-Erstgespräch förderfähig ist und Entwicklung und Kosten trägt ([Checkliste](../foerderung/checkliste-einreichung.md)) | – | erledigt |
+| O-97 | ~~Reihenfolge der Anträge~~ **entschieden 9.12.2026:** NLnet A, B, C bis 3.1.2027, danach FFG | – | erledigt |
+| O-98 | **Neu 1.0.16:** Wie lange ohne Lebenszeichen, bis der Server eine Sitzung als beendet ansieht; Vorschlag **15 min** (Handy-Browser stoppen Hintergrund-Tabs, zu kurz löscht Warenkörbe beim Wechsel in eine andere App) ([47](../docs/47-ablaeufe-rueckfaelle.md), A-03) | Wolfgang Preier | Woche 9 |
 
 Entfallen gegenüber 0.4.1: O-10 (Hosting bei Malama, das Rechenzentrum stellt PPC selbst), O-11, O-16, O-17 (Barcode-Erkennung, jetzt eingebundene Bibliothek).
 
 ## 19 Abos und Hosting
 
-> **Korrektur 1.0.5:** Miete und Leasing sind nicht im Angebot (O-38); wo ältere Texte sie nennen, ist das Geschichte. Für Hosting sind Data Act und DSA getrennt zu prüfen (V-31).
+> **Abläufe mit Rückfällen (1.0.14):** Abbruch, Zeitüberschreitung, Fehler und ordnungsgemäßer Abschluss stehen in [47](../docs/47-ablaeufe-rueckfaelle.md) (A-22).
+
+> **Verbindlich (seit 1.0.5):** Miete und Leasing sind nicht im Angebot (O-38). Für Hosting sind Data Act und DSA getrennt zu prüfen (V-31).
 
 **Vorgabe (6.12.2026, O-38, O-62):** Miete und Leasing von Geräten werden **nicht** angeboten. Es gibt Software-Abos, Hosting als Dienstleistung (bleibt im Shop), Colocation und Managed Service. Die Preise für Hosting werden später auf Basis der Kosten des Rechenzentrums in Wolkersdorf kalkuliert.
 
@@ -2423,6 +2458,8 @@ Ereignisse: VERTRAG_BEGONNEN, VERTRAG_GEAENDERT, VERTRAG_VERLAENGERT, VERTRAG_GE
 | Eigene Software | CRA-Pflichten, Update-Zusage je Produkt ([14](../docs/14-sicherheit-pqc.md)) |
 
 ## 20 Kundenkonto, Firmen und Kundenakte
+
+> **Abläufe mit Rückfällen (1.0.14):** Abbruch, Zeitüberschreitung, Fehler und ordnungsgemäßer Abschluss stehen in [47](../docs/47-ablaeufe-rueckfaelle.md) (A-01 bis A-03).
 
 ### Kontoarten
 
@@ -2544,7 +2581,7 @@ Werden Kundenbewertungen eingeführt, muss der Shop angeben, ob und wie geprüft
 
 ## 22 Datenschutz
 
-> **Korrektur 1.0.5:** Verbindliche Datenklassen und Fristen: [39](../docs/39-datenklassen-loeschung.md).
+> **Verbindlich (seit 1.0.5):** Verbindliche Datenklassen und Fristen: [39](../docs/39-datenklassen-loeschung.md).
 
 ### Grundsätze
 
@@ -2859,7 +2896,7 @@ Die installierbare Web-App für Windows und Mac entsteht in Woche 14.
 
 ## 26 Vollautomatischer Gesamttest mit virtuellen Systemen
 
-> **Korrektur 1.0.5:** Wann der volle Gesamttest nötig ist, richtet sich nach Kapitel 36 und der Prüfung nach Bereich ([41](../docs/41-architektur-sicherheit-pruefung.md), Abschnitt 7); vor jedem Start bleibt er Pflicht. Tests der Handy-Apps ruhen, bis die Apps gebaut werden. Externe Schnittstellen zusätzlich in den Teststufen T2 und T3.
+> **Verbindlich (seit 1.0.5):** Wann der volle Gesamttest nötig ist, richtet sich nach Kapitel 36 und der Prüfung nach Bereich ([41](../docs/41-architektur-sicherheit-pruefung.md), Abschnitt 7); vor jedem Start bleibt er Pflicht. Tests der Handy-Apps ruhen, bis die Apps gebaut werden. Externe Schnittstellen zusätzlich in den Teststufen T2 und T3.
 
 **Vorgabe (6.12.2026):** Alle Programme und Apps müssen **in ihrer Gesamtheit vollautomatisch** getestet werden können: der komplette Ablauf mit einem virtuellen Kunden, Admin, Produkt, Paket und einer virtuellen Zahlung, so als wären sie echt. Auch die Oberflächen, die Android- und die iPhone-App werden auf virtuellen Systemen getestet. Gibt es für einen Teil kein virtuelles Testsystem, wird der Test **ausgesetzt und dokumentiert**, bis es eines gibt, oder PPC programmiert und prüft selbst eines. **Jeder Rollout jeder Änderung muss den Gesamttest mindestens einmal erfolgreich durchlaufen.**
 
@@ -2945,7 +2982,7 @@ Damit läuft der Gesamttest ab Start 0 für alles, was es schon gibt, und wächs
 
 ## 27 Skalierung: 1 bis m Eingänge mit 1 bis n Datenspeichern und Diensten
 
-> **Stand 1.0.9:** ohne Redis (O-80), Idempotenz dauerhaft in PostgreSQL, Ausfallmodell in [40](../docs/40-ausfallmodell-integritaet.md).
+> **Verbindlich (seit 1.0.9):** ohne Redis (O-80), Idempotenz dauerhaft in PostgreSQL, Ausfallmodell in [40](../docs/40-ausfallmodell-integritaet.md).
 
 **Vorgabe (6.12.2026):** Der Shop muss möglichst mehrprozessor- und mehrrechnerfähig sein: **1 bis m Frontends** arbeiten mit **1 bis n Datenspeichern und sonstigen Diensten** zusammen. Dieses Kapitel beschreibt die Architektur für diese n:m-Beziehungen und wie die Teile miteinander sprechen.
 
@@ -2986,7 +3023,7 @@ Das Mengengerüst (bis 100 Bestellungen pro Tag) braucht anfangs keine Skalierun
 
 #### 1. Zustandslose Prozesse
 
-Kein Prozess hält etwas, das ein anderer Knoten braucht. Sitzung, Warenkorb, Übergabecodes und Alarmdaten liegen in PostgreSQL (Schema `kurz`, [05](../docs/05-daten-postgresql-redis.md)), Rate-Limit-Zähler in sedat, alles Geschäftliche in PostgreSQL. Dadurch kann jede Anfrage auf jedem Knoten landen.
+Kein Prozess hält etwas, das ein anderer Knoten braucht. Sitzung, Warenkorb, Übergabecodes und Alarmdaten liegen in PostgreSQL (Schema `kurz`, [05](../docs/05-daten-postgresql.md)), Rate-Limit-Zähler in sedat, alles Geschäftliche in PostgreSQL. Dadurch kann jede Anfrage auf jedem Knoten landen.
 
 #### 2. Idempotenz überall
 
@@ -3007,7 +3044,7 @@ Manche Aufgaben dürfen nur einmal gleichzeitig laufen: das Journal (fortlaufend
 | 1 | Schreibknoten plus **synchroner Bereitschaftsknoten** in anderer Fehlerdomäne (O-81) | Start |
 | 2 | Bereitschaftsknoten zusätzlich für Lesezugriffe von Auswertungen | bei Bedarf |
 | 3 | zusätzlich **Leseknoten** für Katalog, Suche, Auswertungen, Crawler | wenn Lesen den Schreibknoten bremst |
-| 4 | **Aufteilung nach Fachbereich** in eigene Datenbanken: Shop und Journal, Marktpreise und Crawler, Statistik | wenn ein Bereich viel Last erzeugt; die Schemas sind dafür schon getrennt ([05](../docs/05-daten-postgresql-redis.md)) |
+| 4 | **Aufteilung nach Fachbereich** in eigene Datenbanken: Shop und Journal, Marktpreise und Crawler, Statistik | wenn ein Bereich viel Last erzeugt; die Schemas sind dafür schon getrennt ([05](../docs/05-daten-postgresql.md)) |
 
 **Ausfall der Datenbank:** Es gilt das Ausfallmodell aus [40](../docs/40-ausfallmodell-integritaet.md): synchroner Bereitschaftsknoten in einer anderen Fehlerdomäne, definierter Schreibstopp, getesteter manueller Wechsel mit Abschottung des alten Schreibknotens und Generationsnummer, damit nie zwei Knoten schreiben. Gegen Datenverlust durch Angriff oder Bedienfehler bleiben laufende WAL-Archivierung, tägliche Vollsicherung und Wiederherstellung auf jeden Zeitpunkt ([16](../docs/16-betrieb.md), [32](../docs/32-selbstangriff-sicherheit.md)).
 
@@ -3245,7 +3282,7 @@ Szenarien: OFF-01 bis OFF-05 in [tests/szenarien.md](../tests/szenarien.md).
 
 ## 30 Lokale Sicherung unabhängig von GitHub
 
-> **Korrektur 1.0.5:** `git clone --mirror` allein ist keine historische Sicherung (er übernimmt Löschungen). Zusätzlich täglich inkrementelle, deduplizierte Sicherungen mit unveränderbaren Ständen, auch für Git-LFS, Releases, Build-Werkzeuge und Konfigurationen ([41](../docs/41-architektur-sicherheit-pruefung.md), Abschnitt 6).
+> **Verbindlich (seit 1.0.5):** `git clone --mirror` allein ist keine historische Sicherung (er übernimmt Löschungen). Zusätzlich täglich inkrementelle, deduplizierte Sicherungen mit unveränderbaren Ständen, auch für Git-LFS, Releases, Build-Werkzeuge und Konfigurationen ([41](../docs/41-architektur-sicherheit-pruefung.md), Abschnitt 6).
 
 **Vorgabe (6.12.2026):** GitHub kann den Zugriff auf das gesamte System ohne Warnung einseitig beenden und sperren. Deshalb werden der komplette Softwarestand, Planungsunterlagen, Zusatzdokumente, Rechtstexte, Programme, Skripte, Bilder und Videos **lokal auf dem persönlichen PC** von Wolfgang gespeichert und getrennt manuell gesichert.
 
@@ -3253,7 +3290,7 @@ Szenarien: OFF-01 bis OFF-05 in [tests/szenarien.md](../tests/szenarien.md).
 
 | Bestand | Herkunft | Form auf dem PC |
 |---|---|---|
-| alle Repositories (ShopPlan, PPCShop, ShopTest, PPCBuErf, sedat, seda, tannbru, M-Con) | GitHub | `git clone --mirror`: **vollständige Geschichte**, alle Zweige und Tags |
+| alle Repositories (ShopPlan, PPCShop, ShopTest, PPCBuErf, sedat, seda, tannbru, M-Con) | GitHub | `git clone --mirror`: **vollständige Geschichte**, alle Zweige und Tags; zusätzlich tägliche unveränderbare Stände (siehe oben) |
 | Issues, Pull Requests, Releases mit Dateien, Wiki | GitHub-API | JSON-Export und Release-Dateien je Repository |
 | fremde Abhängigkeiten | crates.io, NuGet, Maven/Gradle, Swift-Pakete | `cargo vendor` je Release, NuGet- und Gradle-Cache, Swift-Pakete als Quellarchiv: **der Build gelingt ohne Internet** |
 | Programme | Release-Builds | signierte Binaries, MSIX, App-Pakete (APK/AAB, IPA-Archiv), SBOM, Prüfsummen |
@@ -3300,7 +3337,7 @@ Szenarien: SPI-01 bis SPI-03 in [tests/szenarien.md](../tests/szenarien.md).
 
 ## 31 Schnittstellentests ohne Partner, Rauchtest, Risiko- und Sicherheitsbewertung
 
-> **Korrektur 1.0.5:** Jede Maßnahme wird ab jetzt mit „verhindert / erkennt / begrenzt / Prüfung / nicht umkehrbar / Status“ bewertet; eine Maßnahme senkt das Risiko erst, wenn sie **getestet** ist. Drei Teststufen je Schnittstelle: Simulation, Partner-Testumgebung, kontrollierte Abnahme ([41](../docs/41-architektur-sicherheit-pruefung.md), Abschnitt 5 und 8).
+> **Verbindlich (seit 1.0.5):** Jede Maßnahme wird ab jetzt mit „verhindert / erkennt / begrenzt / Prüfung / nicht umkehrbar / Status“ bewertet; eine Maßnahme senkt das Risiko erst, wenn sie **getestet** ist. Drei Teststufen je Schnittstelle: Simulation, Partner-Testumgebung, kontrollierte Abnahme ([41](../docs/41-architektur-sicherheit-pruefung.md), Abschnitt 5 und 8).
 
 **Vorgabe (6.12.2026):** Alle externen Schnittstellen müssen auch **ohne Partner** getestet werden können. Jede Schnittstelle wird mit einer **Prüfung der Ergebnisse eingehend und ausgehend** getestet. Wo nötig, ist ein manueller Eingriff erlaubt, um den Test abzuschließen. Es darf **nicht** angenommen werden, dass eine Änderung an einer Stelle keine Auswirkung auf andere Stellen hat. Es muss mindestens einen vereinfachten Test geben, ob SEPA, Stripe, Apps, Datenbank, Web usw. funktionieren, oder bei jeder Änderung läuft der komplette Testzyklus.
 
@@ -3554,7 +3591,7 @@ Szenarien: ANG-01 bis ANG-10 in [tests/szenarien.md](../tests/szenarien.md).
 
 ## 33 Funktionsüberwachung mit aktiven Proben und öffentliche Statusseite
 
-> **Korrektur 1.0.5:** Statusfarben zusätzlich **Grau** (unbekannt, Prüfung fehlt oder veraltet) und **Blau** (geplante Wartung). Fehlende Aktivität ist kein Fehler; `ppc-probe` erzeugt eigene Testvorgänge. Jede Probe hat Zeitlimit und Überschneidungsschutz ([41](../docs/41-architektur-sicherheit-pruefung.md), Abschnitt 9).
+> **Verbindlich (seit 1.0.5):** Statusfarben zusätzlich **Grau** (unbekannt, Prüfung fehlt oder veraltet) und **Blau** (geplante Wartung). Fehlende Aktivität ist kein Fehler; `ppc-probe` erzeugt eigene Testvorgänge. Jede Probe hat Zeitlimit und Überschneidungsschutz ([41](../docs/41-architektur-sicherheit-pruefung.md), Abschnitt 9).
 
 **Auftrag (6.12.2026):** Ein Plan für die permanente Funktionsüberwachung mit **aktiven Proben** und Darstellung der Gesamtfunktion aller Systeme mit **Grün / Orange / Rot** auf einem Dashboard, das **jeder** einsehen kann.
 
@@ -3630,7 +3667,7 @@ Szenarien: MON-01 bis MON-06 in [tests/szenarien.md](../tests/szenarien.md).
 
 ## 34 KI im Shop: lokales Modell, Suche, Agenten
 
-> **Korrektur 1.0.5:** Die KI ist **optional** und nie Voraussetzung eines Geschäftsablaufs. Ergebnisse, die zu Bestellungen oder Angeboten führen, sind strukturiert (Artikel-IDs, Mengen) und werden von ppc-core geprüft. RAG nur für geänderte Inhalte (Inhalts-Hash); Preise, Bestände und Kundendaten nur über Werkzeuge. Die KI verarbeitet Personendaten aus Mails; Datenschutzmodell und Schutz gegen Prompt-Injection in [41](../docs/41-architektur-sicherheit-pruefung.md), Abschnitt 10.
+> **Verbindlich (seit 1.0.5):** Die KI ist **optional** und nie Voraussetzung eines Geschäftsablaufs. Ergebnisse, die zu Bestellungen oder Angeboten führen, sind strukturiert (Artikel-IDs, Mengen) und werden von ppc-core geprüft. RAG nur für geänderte Inhalte (Inhalts-Hash); Preise, Bestände und Kundendaten nur über Werkzeuge. Die KI verarbeitet Personendaten aus Mails; Datenschutzmodell und Schutz gegen Prompt-Injection in [41](../docs/41-architektur-sicherheit-pruefung.md), Abschnitt 10.
 
 **Vorgaben (6.12.2026, Entscheidungen zu SV-02, SV-03, SV-05, SV-10, SV-13, SV-20, SV-21):** Die Suche läuft mit KI-Unterstützung über ein **lokales Modell mit ollama** (Beispiel von Wolfgang: ein Qwen-Modell der Größe um 27 B oder ähnlich) mit einer **täglich aktualisierten RAG** über alle Informationen. Ein **lokaler KI-Agent** schreibt Angebote als PDF mit freundlicher Mail, Freigabe-Mails an Vorgesetzte, Mailvorlagen, liest Bestellungen per Mail und wertet das Kaufverhalten für Zubehör-Vorschläge aus. Telefon und WhatsApp mit KI-Agent folgen später.
 
@@ -3677,7 +3714,7 @@ Preise und Verfügbarkeit im Index dienen nur dem Finden. Angezeigt wird immer d
 | **Suche (SV-13)** | Eingabe geht gleichzeitig an die klassische Suche (PostgreSQL-Volltext mit `pg_trgm`, Synonymliste) und an die KI-Suche (Einbettung, Index, Modell ordnet und erklärt). Die Trefferliste erscheint sofort aus der klassischen Suche, die KI-Antwort („Für zwei Bildschirme und Homeoffice passen diese drei Laptops …“) folgt darüber, sobald sie fertig ist. Jeder genannte Artikel ist ein echter Treffer mit Link. | nein |
 | **Angebot aus dem Warenkorb (SV-02)** | ppc-core erzeugt das Angebot (Positionen, Preise, Gültigkeit) und über ppc-docgen das PDF; ppc-ki schreibt die Begleitmail; M-Con versendet | nein; Angebote über 1.000 € gehen vorher in die Freigabe der Admin-App |
 | **Freigabe-Mail an Vorgesetzte (SV-05)** | ppc-core erzeugt PDF der Bestellung; ppc-ki schreibt die Mail; Freigabe über Link und Passkey | Freigeber entscheidet |
-| **Bestellung per Mail lesen (SV-03)** | ppc-ki liest die Mail, erkennt Artikel und Mengen, ppc-core legt **nur einen Warenkorb-Entwurf** im Konto des Absenders an (Absender sind fälschbar); der Kunde bekommt eine Mail mit Link und bestellt nach Anmeldung; **der Admin wird über jede Mail-Bestellung informiert** (Eintrag in der Admin-App und Mail) | Kunde bestätigt im Konto, Admin informiert |
+| **Bestellung per Mail lesen (SV-03)** | ppc-ki liest die Mail, erkennt Artikel und Mengen, ppc-core legt **nur einen Entwurf (Bestellliste „Entwurf“)** im Konto des Absenders an (Absender sind fälschbar); der Kunde bekommt eine Mail mit Link und bestellt nach Anmeldung; **der Admin wird über jede Mail-Bestellung informiert** (Eintrag in der Admin-App und Mail) | Kunde bestätigt im Konto, Admin informiert |
 | **Mailvorlagen (SV-20)** | ppc-ki erzeugt zu jedem Anlass drei Vorschläge; Wolfgang wählt in der Admin-App einen aus oder lässt neue erzeugen; gewählte Vorlagen werden versioniert und sind dann fest | Auswahl durch Admin |
 | **Zubehör, Zusatzleistungen und „passt dazu“ (SV-10, SV-17)** | nächtlich: Auswertung der Bestellungen (nur Artikel-Paare, keine Personen), Ergebnis als Vorschlagsliste je Artikel in der Admin-App; zusammen mit den vom Admin festgelegten Verknüpfungen (RAM zum PC, Papier zum Drucker) | Admin bestätigt neue Vorschläge |
 | **Kompatibilität (später)** | Vorschläge aus Merkmalen und Datenblättern, Anzeige mit Hinweis „Vorschlag, bitte prüfen“ | Admin bestätigt |
@@ -3699,7 +3736,9 @@ Szenarien: KI-01 bis KI-08 in [tests/szenarien.md](../tests/szenarien.md).
 
 ## 35 Verkaufs- und Firmenfunktionen (Entscheidungen zu SV-01 bis SV-24)
 
-> **Korrektur 1.0.5:** CSV: der angemeldete Kunde lädt sie selbst in seinen Warenkorb (O-84 entschieden). Jeder Auftrag hat eine Auftragsakte mit parallelen Teilzuständen; Startseite der Admin-App ist die zentrale Aufgabenliste ([42](../docs/42-geschaeftsregeln-ablaeufe.md), Abschnitt 6, 7, 9).
+> **Abläufe mit Rückfällen (1.0.14):** Abbruch, Zeitüberschreitung, Fehler und ordnungsgemäßer Abschluss stehen in [47](../docs/47-ablaeufe-rueckfaelle.md) (A-04 bis A-08, A-23, A-24).
+
+> **Verbindlich (seit 1.0.5):** CSV: der angemeldete Kunde lädt sie selbst in seinen Warenkorb (O-84 entschieden). Jeder Auftrag hat eine Auftragsakte mit parallelen Teilzuständen; Startseite der Admin-App ist die zentrale Aufgabenliste ([42](../docs/42-geschaeftsregeln-ablaeufe.md), Abschnitt 6, 7, 9).
 
 Grundlage ist der Vergleich mit den europäischen Shopsystemen im Review 0.0.4, Abschnitt 11. Wolfgang Preier hat am 6.12.2026 (23:33 Uhr) zu jedem Punkt entschieden und am **8.12.2026 (22:31 Uhr) alle Punkte noch einmal bestätigt** (Fassung 1.0.12). Dabei kamen vier Präzisierungen: SV-07 wird **später** umgesetzt, SV-11 **nicht in der ersten Fassung, aber vorbereitet**, SV-16 **derzeit ein Lager plus Distributoren**, SV-17 **folgt demselben Ablauf wie SV-10**; dazu: **Freigaben im Firmenkonto darf auch der Firmen-Admin erteilen**, nicht nur der Chef. Präzisiert am 8.12.2026, 22:48 (Fassung 1.0.13): **Kunden-Admin und PPC-Admin sind bei Freigaben dem Entscheider des Kunden gleichgestellt**; welche Accounts entscheiden, wird beim Kunden hinterlegt und im Kundenkonto angezeigt. Dieses Kapitel beschreibt die Umsetzung.
 
@@ -3760,7 +3799,7 @@ Journal: ANGEBOT_ANGEFRAGT, ANGEBOT_ERSTELLT, ANGEBOT_ANGENOMMEN, ANGEBOT_ABGELA
 | Weg | Ablauf | Sicherheit |
 |---|---|---|
 | **API** | signierte Bestellschnittstelle für Firmen (O-31), über MCP oder REST | Schlüssel je Firma, Freigaben wie im Konto |
-| **Mail** | Kunde schickt Artikelnummern und Mengen an `bestellung@ppcshop.online`; ppc-ki liest, ppc-core legt **nur einen Warenkorb-Entwurf** im Konto an; der Kunde bekommt einen Link und bestellt nach Anmeldung mit Passkey; **der Admin wird über jede Mail-Bestellung informiert** | Mail allein löst nie eine Bestellung aus (Absender sind fälschbar); unbekannte Absender bekommen nur einen Hinweis |
+| **Mail** | Kunde schickt Artikelnummern und Mengen an `bestellung@ppcshop.online`; ppc-ki liest, ppc-core legt **nur einen Entwurf (Bestellliste „Entwurf“)** im Konto an; der Kunde bekommt einen Link und bestellt nach Anmeldung mit Passkey; **der Admin wird über jede Mail-Bestellung informiert** | Mail allein löst nie eine Bestellung aus (Absender sind fälschbar); unbekannte Absender bekommen nur einen Hinweis |
 | Telefon, WhatsApp | später mit KI-Agent, gleiche Regel: nur Entwurf, Bestellung im Konto | – |
 | **CSV (8.12.2026, O-84)** | der angemeldete Kunde lädt eine CSV-Datei (Artikelnummer, Menge) **selbst auf der Webseite in seinen Warenkorb** hoch; keine CSV per Mail; der Kunde sieht den Warenkorb und bestellt wie sonst | die Datei wird nicht als geprüft angesehen; nur Artikelnummer und Menge werden gelesen, Größe und Zeilenzahl begrenzt, keine Formeln |
 
@@ -3884,7 +3923,7 @@ Szenarien: VK-01 bis VK-20 in [tests/szenarien.md](../tests/szenarien.md).
 
 ## 36 Release-Zyklus, Fehlerklassen und Rückfall auf die Vorversion
 
-> **Korrektur 1.0.5:** Die Mindestprüfung richtet sich nach dem **berührten Bereich**, nicht nach der Versionsnummer; auch Sofort-Fixes an Preis, Zahlung, Anmeldung, Journal, Schema oder Kryptografie brauchen mehr als Einheitentests. Rückfalltest nach Risiko. Nach einem Software-Rückfall wird **nie** eine ältere Datenbanksicherung eingespielt. Unbekannte Ereignisse darf eine ältere Version nur überspringen, wenn sie als `nur_information` markiert sind. Zu jeder Version werden Konfiguration und Schema-Version aufbewahrt ([41](../docs/41-architektur-sicherheit-pruefung.md), Abschnitt 6 und 7; [40](../docs/40-ausfallmodell-integritaet.md)).
+> **Verbindlich (seit 1.0.5):** Die Mindestprüfung richtet sich nach dem **berührten Bereich**, nicht nach der Versionsnummer; auch Sofort-Fixes an Preis, Zahlung, Anmeldung, Journal, Schema oder Kryptografie brauchen mehr als Einheitentests. Rückfalltest nach Risiko. Nach einem Software-Rückfall wird **nie** eine ältere Datenbanksicherung eingespielt. Unbekannte Ereignisse darf eine ältere Version nur überspringen, wenn sie als `nur_information` markiert sind. Zu jeder Version werden Konfiguration und Schema-Version aufbewahrt ([41](../docs/41-architektur-sicherheit-pruefung.md), Abschnitt 6 und 7; [40](../docs/40-ausfallmodell-integritaet.md)).
 
 **Vorgabe (7.12.2026):** Fehler, die den Betrieb verhindern oder behindern, werden unverzüglich behoben. Unwichtige Fehler (Tippfehler und dergleichen) und Erweiterungen kommen höchstens einmal im Monat. Wünsche und Änderungen nach Bedarf, voraussichtlich selten. Eine Fehlerbehebung muss nur die Einheiten-Basistests bestehen, ohne Gesamttest; erst wenn dabei Probleme auftreten, die auf andere Teile hinweisen, folgt ein Gesamttest. Bei jedem Systemupdate muss ein Rückfall auf die vorherige Version möglich sein. Das wird bei jedem Major-Upgrade und auf Wunsch des Entwicklers einmal getestet.
 
@@ -3962,7 +4001,7 @@ REL-01 bis REL-06 in [tests/szenarien.md](../tests/szenarien.md).
 
 ## 37 Servicedienste: Anlagenverzeichnis, Zero-Touch-Nachbestellung, KI-Angebots-Konfigurator
 
-> **Korrektur 1.0.5:** Der „Digitale Zwilling“ heißt ab jetzt **„PPC Anlagenverzeichnis“** (Lebenszyklus- und Sicherheitsübersicht); Status Grün/Orange/Rot/**Grau** mit Datum und Quelle der letzten Prüfung ([42](../docs/42-geschaeftsregeln-ablaeufe.md), Abschnitt 10). Der Bericht enthält keinen eigenen Hash mehr; geprüft wird über ein getrenntes signiertes Manifest ([40](../docs/40-ausfallmodell-integritaet.md)). Neue Ideen stehen im [Erweiterungskatalog](../docs/43-erweiterungskatalog.md).
+> **Verbindlich (seit 1.0.5):** Der „Digitale Zwilling“ heißt ab jetzt **„PPC Anlagenverzeichnis“** (Lebenszyklus- und Sicherheitsübersicht); Status Grün/Orange/Rot/**Grau** mit Datum und Quelle der letzten Prüfung ([42](../docs/42-geschaeftsregeln-ablaeufe.md), Abschnitt 10). Der Bericht enthält keinen eigenen Hash mehr; geprüft wird über ein getrenntes signiertes Manifest ([40](../docs/40-ausfallmodell-integritaet.md)). Neue Ideen stehen im [Erweiterungskatalog](../docs/43-erweiterungskatalog.md).
 
 **Vorgabe (7.12.2026):** Drei Ideen werden eingeplant. Alle drei bauen auf vorhandenen Teilen auf: Geräteakte mit Seriennummern ([20](../docs/20-kundenkonto.md)), Update-Zeiträume nach VGG und CRA ([24](../docs/24-rechtstexte.md)), DYMO-Etiketten ([09](../docs/09-lieferung.md)), Pakete und Lager ([07](../docs/07-import-preis.md), [35](../docs/35-verkauf-firmenfunktionen.md)), lokale KI ([34](../docs/34-ki-lokal.md)) und Angebotsanfrage (SV-02).
 
@@ -4097,7 +4136,7 @@ Szenarien: DZ-01 bis DZ-06, ZT-01 bis ZT-05, KI-09 und KI-10 in [tests/szenarien
 
 ## 38 Mehrere Läger an verschiedenen Orten: Aufwand
 
-> **Korrektur 1.0.5:** Ein Distributor ist **kein Lager**: seine Verfügbarkeit heißt `lieferbar_extern`, zählt nicht als eigener Bestand und wird nicht inventiert ([42](../docs/42-geschaeftsregeln-ablaeufe.md), Abschnitt 4).
+> **Verbindlich (seit 1.0.5):** Ein Distributor ist **kein Lager**: seine Verfügbarkeit heißt `lieferbar_extern`, zählt nicht als eigener Bestand und wird nicht inventiert ([42](../docs/42-geschaeftsregeln-ablaeufe.md), Abschnitt 4).
 
 **Frage (7.12.2026):** Wie viel Aufwand ist es, mehrere Läger an unterschiedlichen Orten für Teile zu führen und zu verwalten: Eingang, Ausgang, Inventur, Bewertung, Abwertung, Kosten, Versicherung, Transportwege zum Kunden, Qualitätskontrolle?
 
@@ -4232,6 +4271,8 @@ Jede Tabelle und jedes WORM-Objekt bekommt im Schema eine Spalte bzw. ein Merkma
 - Rechtsprüfung der Fristen mit der Steuerberatung (V-25).
 
 ## 40 Ausfallmodell, Idempotenz und Journal-Vertrag
+
+> **Abläufe mit Rückfällen (1.0.14):** Abbruch, Zeitüberschreitung, Fehler und ordnungsgemäßer Abschluss stehen in [47](../docs/47-ablaeufe-rueckfaelle.md) (A-29 und Grundregeln G-01 bis G-10).
 
 Neu in 1.0.5 (Prüfung RV-002, RV-003, RV-004, RV-013 bis RV-017). Dieses Kapitel ersetzt die Aussagen „PostgreSQL fällt nicht aus“ (O-58, Kap. 27) und „kein Datenverlust“ (Kap. 00, 32) durch ein **geprüftes Ausfallmodell**. Wo andere Kapitel etwas anderes sagen, gilt dieses Kapitel.
 
@@ -4586,6 +4627,8 @@ Ein Eintrag im Rechtsregister beweist nicht, dass die Anforderung im Code umgese
 | Lizenzen | **nur eigene** Texte unter CC0; fremde Produktbilder, Herstellerunterlagen und AGB-Vorlagen behalten ihre Lizenz und werden gekennzeichnet |
 
 ## 42 Geschäftsregeln und Abläufe (Korrekturen 1.0.5)
+
+> **Abläufe mit Rückfällen (1.0.14):** Abbruch, Zeitüberschreitung, Fehler und ordnungsgemäßer Abschluss stehen in [47](../docs/47-ablaeufe-rueckfaelle.md) (alle, besonders A-05 und A-06).
 
 Neu in 1.0.5 (Prüfung RV-001, RV-008, RV-031 bis RV-060). Wo frühere Kapitel etwas anderes sagen, gilt dieses Kapitel.
 
@@ -5257,6 +5300,3294 @@ Die Admin-App zeigt **eine** Liste aller Fristen: Meldungen nach Abschnitt 8, Me
 | Zeitplan ([17](../docs/17-umsetzungsplan.md)) | Grundlagen (reproduzierbar, eingebettete SBOM, Signatur, Herkunft) in Woche 1 und 2; `ppc-vuln`, `ppc-nachweis`, Vorfall-Ablauf in Modulwoche H1; volle CRA-Pflichten ab 11.12.2027 |
 | Förderung | genau der Inhalt der NLnet-Ausschreibung **CodeSupply** (Lieferketten-Metadaten); `ppc-vuln` und `ppc-nachweis` als eigenständige Open-Source-Werkzeuge förderfähig (siehe Förderbericht) |
 
+## 47 Abläufe und Rückfälle (Katalog aller Workflows)
+
+> **Neu in 1.0.14 (Vorgabe Wolfgang Preier, 9.12.2026, 00:10):** Jeder Ablauf im Shop wird hier mit seinem **Rückfall** beschrieben: was passiert, wenn der Kunde abbricht, wenn eine Zeit abläuft, wenn ein Fehler auftritt, und wie der Ablauf **ordnungsgemäß abgeschlossen** wird. Die Kasse (A-05) ist das ausführlichste Beispiel, weil sich dort alle Regeln treffen. Die anderen Kapitel beschreiben *was* ein Ablauf tut; dieses Kapitel beschreibt *wie er sauber endet*. Wo sich ein Kapitel und dieses Kapitel widersprechen, gilt dieses Kapitel; der Widerspruch ist ein Fehler und wird in der nächsten Fassung behoben.
+
+![Übersicht der Abläufe](../diagramme/12_ablaeufe_uebersicht.png)
+
+### 1. Begriffe
+
+| Begriff | Bedeutung |
+|---|---|
+| **Ablauf** (Workflow) | eine Folge von Schritten mit einem klaren Anfang (Auslöser) und einem klaren Ende (Abschluss). Jeder Ablauf hat eine Nummer **A-xx**. |
+| **Zustand** | wo ein Ablauf gerade steht, z. B. „Zahlung ausstehend“. Zustände stehen in PostgreSQL, nie nur im Browser oder im Arbeitsspeicher eines Dienstes. |
+| **Übergang** | der Wechsel von einem Zustand in den nächsten. Jeder fachlich wichtige Übergang ist ein Journal-Ereignis ([06](../docs/06-journal.md)). |
+| **Rückfall** (Fallback) | der vorher festgelegte Weg, wenn der normale Weg nicht weitergeht. Es gibt vier Arten (siehe unten). |
+| **Ausgleich** (Kompensation) | ein Schritt, der einen früheren Schritt fachlich aufhebt, ohne ihn zu löschen: eine Stornierung hebt eine Bestellung auf, eine Gutschrift hebt eine Rechnung auf. Das Journal wird nie geändert, nur ergänzt. |
+| **Frist** | eine Zeitgrenze, nach der ein Ablauf von selbst weitergeht (z. B. Reservierung freigeben). Fristen prüft der Fristenlauf in ppc-core jede Minute. |
+| **Aufgabe** | ein Eintrag in „Meine Aufgaben“ der Admin-App ([42](../docs/42-geschaeftsregeln-ablaeufe.md), Abschnitt 7), wenn ein Mensch entscheiden muss. |
+
+#### Die vier Arten von Rückfällen
+
+| Art | Kurzzeichen | Beispiel | Grundsatz |
+|---|---|---|---|
+| **Abbruch** durch Kunden oder Mitarbeiter | **AB** | Kunde schließt die Zahlungsseite, klickt „Bestellung zurückziehen“ | Was noch nicht verbindlich ist, verschwindet ohne Spuren im Journal; was verbindlich ist, wird ausgeglichen (Storno, Gutschrift), nie gelöscht. |
+| **Zeitüberschreitung** | **ZU** | Kunde zahlt nicht binnen 24 h; Partner antwortet nicht binnen 30 s | Jeder wartende Zustand hat eine Frist und eine festgelegte Folge. Kein Zustand wartet ewig. |
+| **Fehler** | **FE** | Preis hat sich geändert, Bank lehnt ab, Server fällt aus | Unterschieden wird **fachlich** (der Kunde kann etwas tun), **Partner** (Bank, Stripe, Paketdienst) und **technisch** (eigener Dienst). Fachliche Fehler sieht der Kunde mit Lösungsweg; technische nie als Rohtext. |
+| **Ordnungsgemäßer Abschluss** | **OK** | Ware übergeben, Rechnung bezahlt, Daten archiviert | Ein Ablauf ist erst fertig, wenn alle Teilzustände der Auftragsakte ([42](../docs/42-geschaeftsregeln-ablaeufe.md), Abschnitt 6) einen Endzustand haben und Reservierungen, Sperren und Fristen aufgeräumt sind. |
+
+![Rückfall-Muster für jeden Ablauf](../diagramme/15_rueckfall_muster.png)
+
+### 2. Grundregeln für jeden Ablauf
+
+Diese Regeln gelten immer. Bei den einzelnen Abläufen steht nur noch, was davon abweicht oder dazukommt.
+
+| Nr. | Regel | Warum |
+|---|---|---|
+| G-01 | **Jeder Schritt ist wiederholbar** (idempotent). Ein Schritt hat einen Schlüssel; wird er doppelt ausgelöst (Doppelklick, doppelter Webhook, Neustart), entsteht nichts doppelt. Die Eindeutigkeit sichern UNIQUE-Regeln in PostgreSQL ([40](../docs/40-ausfallmodell-integritaet.md)). | Netze und Menschen wiederholen Dinge. |
+| G-02 | **Geschäftsdaten und Journal-Ereignis in derselben Transaktion** (`journal.buchen()`, [06](../docs/06-journal.md)). Entweder beides oder nichts. | Kein Zustand ohne Nachweis, kein Nachweis ohne Zustand. |
+| G-03 | **Äußere Wirkungen in drei Schritten:** `beabsichtigt` → Aufruf beim Partner mit Schlüssel → `bestätigt` oder `abgelehnt`. Bleibt die Antwort aus, heißt der Zustand `unklar`. Ein **Abgleichlauf** fragt beim Partner nach; es wird **nie blind wiederholt**. Nach 24 h ohne Klärung entsteht eine Aufgabe ([40](../docs/40-ausfallmodell-integritaet.md)). | Geld und Pakete darf es nicht doppelt geben. |
+| G-04 | **Jede Reservierung hat ein Ablaufdatum** (Ware, Gutschein, Aktionscode, Budget, Lieferfenster). Der Fristenlauf gibt abgelaufene Reservierungen frei und schreibt das Ereignis. | Sonst blockieren verlassene Vorgänge Ware und Geld. |
+| G-05 | **Der Kunde sieht immer, wo er steht und was als Nächstes kommt** (Konto → „Meine Bestellungen“, Auftragsakte). Jede Mail verweist auf diese Seite. | Unklarheit erzeugt Anrufe und Misstrauen. |
+| G-06 | **Abbrechen ist immer möglich, solange nichts unterwegs ist**, und der Knopf heißt klar, was er tut („Bestellung zurückziehen“, „Rücksendung abbrechen“). | Kundenfreundlich und rechtlich sauber. |
+| G-07 | **Bei Schreibstopp** ([40](../docs/40-ausfallmodell-integritaet.md)) bleibt jeder Ablauf in seinem letzten gespeicherten Zustand stehen. Lesen geht weiter, Schreiben wird mit einem freundlichen Hinweis abgelehnt („Wir speichern gerade nichts. Ihr Warenkorb bleibt erhalten.“). Nach dem Ende laufen Fristen weiter; Fristen, die während des Stopps abgelaufen wären, werden um die Dauer des Stopps verlängert. | Kein Kunde verliert etwas, weil PPC einen Fehler hat. |
+| G-08 | **Neu prüfen statt vertrauen:** Bevor ein Schritt etwas Verbindliches tut (bestellen, freigeben, zahlen, versenden), prüft er die Regeln **neu** mit den aktuellen Daten, nicht mit dem, was vorher angezeigt wurde. Ergebnis anders → der Mensch entscheidet neu. | Zwischen Anzeigen und Klicken kann sich alles ändern. |
+| G-09 | **Ein Mensch, wenn die Maschine nicht weiter weiß:** Jeder Ablauf endet im schlimmsten Fall als Aufgabe für einen Admin, nie in einem stillen Hängenbleiben. | Wolfgang will alles an einem Ort sehen. |
+| G-10 | **Mitteilungen sind selbst ein Ablauf (A-28):** „angenommen“ ist nicht „zugestellt“. Rechtlich wichtige Mitteilungen liegen zusätzlich im Konto. | Mails gehen verloren. |
+
+#### Zeitgrenzen auf einen Blick
+
+**Entschieden 9.12.2026, 01:04 (Wolfgang Preier, O-91).** Werte mit „Vorschlag“ warten noch auf eine Bestätigung.
+
+| Zeitgrenze | Wert | Folge bei Ablauf | Ablauf |
+|---|---|---|---|
+| Sitzung | **solange sie aktiv ist**, **höchstens 12 h** (O-91, präzisiert 9.12.2026 01:59): Sie endet beim Abmelden, wenn der Server das Ende erkennt (Browser geschlossen, kein Lebenszeichen mehr, O-98) oder nach 12 h | **Warenkorb wird mit der Sitzung gelöscht**; erneute Anmeldung mit Passkey; Bestelllisten bleiben im Konto | A-03 |
+| Warenkorb | **gehört zur Sitzung** und endet mit ihr (höchstens 12 h); Preise werden bei jedem Öffnen neu berechnet | gelöscht; wer etwas aufheben will, legt es in eine Bestellliste | A-04 |
+| Warenkorb-Link aus MCP oder Mail-Bestellung | 7 Tage ([04](../docs/04-dienste-api-mcp.md)) | Link ungültig, Inhalt bleibt als Bestellliste „Entwurf“ im Konto | A-04, A-24 |
+| **Kassenstand** (geprüfte Fassung des Warenkorbs) | **30 min** | beim nächsten Klick neue Prüfkette, Unterschiede werden angezeigt | A-05 |
+| Stripe-Zahlungsseite | **30 min** (kürzeste Zeit, die Stripe erlaubt [T-14]) | Sitzung verfällt, Kunde kann neu zahlen oder Zahlart wechseln | A-09 |
+| Bestellung mit Online-Zahlung, nicht bezahlt | **24 h** | Bestellung erlischt, Reservierungen frei | A-06, A-09 |
+| Vorkasse per Überweisung | **3 Werktage**, Erinnerung nach 2 Werktagen | Bestellung erlischt, späte Zahlung → Guthaben | A-10 |
+| Firmenfreigabe | Erinnerung nach 2 Werktagen, verfällt nach 14 Tagen ([35](../docs/35-verkauf-firmenfunktionen.md)) | Bestellung erlischt | A-07 |
+| PPC-Bestellfreigabe | **2 Werktage**: nach 1 Werktag Aufgabe „dringend“, nach 2 Werktagen erlischt die Bestellung | Bestellung erlischt, Kunde informiert | A-08 |
+| Partner-Aufruf (Stripe, Bank, Paketdienst) | 30 s je Aufruf, danach `unklar` | Abgleichlauf alle 5 min, nach 24 h Aufgabe | G-03 |
+| Angebot | 14 Tage ([42](../docs/42-geschaeftsregeln-ablaeufe.md)) | ANGEBOT_ABGELAUFEN | A-23 |
+| Rücktrittsfrist Privat | 14 Tage ab Übergabe (§ 11 FAGG) | Rücktritt nur noch als Kulanz | A-18 |
+| Erstattung nach Rücktritt | spätestens 14 Tage (§ 14 FAGG) | Aufgabe „Frist läuft ab“ 3 Tage vorher | A-20 |
+| Mahnstufen | Tag 3, 14, 28, 35 ([08](../docs/08-zahlung.md)) | nächste Stufe, dann Kundensperre | A-21 |
+| Rückgabe angemeldet, Ware nicht abgegeben | **30 Werktage, höchstens 7 Wochen** | Rückgabe erlischt, Kunde informiert | A-19 |
+| Zustellversuch erfolglos | **2 Versuche**, dann Abholung im Büro oder Paket | A-15 Rückfall | A-15 |
+
+### 3. Übersicht aller Abläufe
+
+| Nr. | Ablauf | Auslöser | Ergebnis | Hauptkapitel | Grafik |
+|---|---|---|---|---|---|
+| A-01 | Registrierung | Kunde füllt Formular aus | Konto (unbestätigt) | [20](../docs/20-kundenkonto.md) | [12](../diagramme/12_ablaeufe_uebersicht.png) |
+| A-02 | Kontobestätigung | Kunde wählt Weg (Admin, WhatsApp, UID, KI-Anruf) | Konto bestätigt | [35](../docs/35-verkauf-firmenfunktionen.md) | [12](../diagramme/12_ablaeufe_uebersicht.png) |
+| A-03 | Anmeldung und Sitzung | Kunde meldet sich an | Sitzung | [20](../docs/20-kundenkonto.md), [14](../docs/14-sicherheit-pqc.md) | – |
+| A-04 | Warenkorb | Artikel hinzufügen | geprüfter Warenkorb | [35](../docs/35-verkauf-firmenfunktionen.md), [42](../docs/42-geschaeftsregeln-ablaeufe.md) | [13](../diagramme/13_kasse_ablauf.png) |
+| **A-05** | **Kasse (Checkout)** mit Prüfkette K-01 bis K-20 | „Zur Kasse“ | Bestellung eingegangen | dieses Kapitel | [13](../diagramme/13_kasse_ablauf.png), [14](../diagramme/14_kasse_preisaenderung.png) |
+| A-06 | Bestellung annehmen | Bestellbutton | Auftrag angenommen oder erloschen | [42](../docs/42-geschaeftsregeln-ablaeufe.md) | [16](../diagramme/16_bestellung_zustaende.png) |
+| A-07 | Firmenfreigabe (Budget) | Budget überschritten oder Budget 0 | freigegeben oder abgelehnt | [35](../docs/35-verkauf-firmenfunktionen.md) | [18](../diagramme/18_freigaben.png) |
+| A-08 | PPC-Bestellfreigabe (Bestellgrenze) | kumulierte Grenze überschritten | freigegeben oder abgelehnt | [08](../docs/08-zahlung.md) | [18](../diagramme/18_freigaben.png) |
+| A-09 | Online-Zahlung (Stripe) | Bestellung mit Karte, eps, Wallet | Zahlung eingegangen | [08](../docs/08-zahlung.md) | [17](../diagramme/17_zahlung_online.png) |
+| A-10 | Überweisung, Vorkasse und Rechnung | Bestellung mit Überweisung | Zahlung gutgeschrieben | [08](../docs/08-zahlung.md) | [17](../diagramme/17_zahlung_online.png) |
+| A-11 | SEPA-Lastschrift (Mandat, Einzug, Rücklastschrift) | Mandat, fällige Forderung | Einzug gutgeschrieben | [08](../docs/08-zahlung.md) | – |
+| A-12 | Kundenguthaben | Gutschrift, Überzahlung | ausgezahlt oder verrechnet | [10](../docs/10-rueckgaben-guthaben.md) | [19](../diagramme/19_rueckgabe_erstattung.png) |
+| A-13 | Beschaffung beim Distributor | Auftrag ohne eigenen Bestand | Ware unterwegs | [07](../docs/07-import-preis.md), [42](../docs/42-geschaeftsregeln-ablaeufe.md) | – |
+| A-14 | Wareneingang und Eingangskontrolle | Lieferung kommt an | Bestand gebucht | [07](../docs/07-import-preis.md) | – |
+| A-15 | Zustellung mit eigener Tour | Ware bereit, Lieferart Zustellung | übergeben | [09](../docs/09-lieferung.md) | – |
+| A-16 | Paketversand | Ware bereit, Lieferart Paket | zugestellt | [09](../docs/09-lieferung.md) | – |
+| A-17 | Rechnung und E-Rechnung | Lieferung bzw. Leistung | Rechnung zugestellt | [12](../docs/12-buchfuehrung-bmd.md) | – |
+| A-18 | Widerruf (Rücktritt nach FAGG) | Widerrufsbutton, Mail, Brief | Rücktritt erfasst | [10](../docs/10-rueckgaben-guthaben.md) | [19](../diagramme/19_rueckgabe_erstattung.png) |
+| A-19 | Rückgabe und Reklamation | Kunde meldet Rückgabe | Ware zurück, geprüft | [10](../docs/10-rueckgaben-guthaben.md) | [19](../diagramme/19_rueckgabe_erstattung.png) |
+| A-20 | Erstattung | Rücktritt, Rückgabe, Storno nach Zahlung | Geld beim Kunden | [08](../docs/08-zahlung.md), [42](../docs/42-geschaeftsregeln-ablaeufe.md) | [19](../diagramme/19_rueckgabe_erstattung.png) |
+| A-21 | Mahnung und Kundensperre | Forderung fällig und offen | bezahlt, gesperrt oder abgeschrieben | [08](../docs/08-zahlung.md) | [20](../diagramme/20_mahnung_sperre.png) |
+| A-22 | Abo und Hosting: Abschluss, Abrechnung, Änderung, Kündigung | Vertrag | Vertrag beendet | [19](../docs/19-abos-hosting.md) | [21](../diagramme/21_vertrag_abo.png) |
+| A-23 | Angebot (Anfrage, Erstellung, Annahme) | „Angebot anfordern“ | Angebot angenommen oder abgelaufen | [35](../docs/35-verkauf-firmenfunktionen.md) | – |
+| A-24 | Schnellbestellung (Mail, CSV, API) | Mail, Datei, API-Aufruf | Warenkorb-Entwurf | [35](../docs/35-verkauf-firmenfunktionen.md) | – |
+| A-25 | Import und Preisänderung | Preisliste des Distributors | neuer Preis veröffentlicht | [07](../docs/07-import-preis.md) | [06](../diagramme/06_import_preis.png) |
+| A-26 | Manuelle Preisfreigabe | Preis außerhalb der Schutzregel | freigegeben oder verworfen | [07](../docs/07-import-preis.md), [41](../docs/41-architektur-sicherheit-pruefung.md) | [06](../diagramme/06_import_preis.png) |
+| A-27 | Monatsabschluss und Übergabe an die Steuerberatung | Monatsende | BuErf-Paket übergeben | [12](../docs/12-buchfuehrung-bmd.md) | [08](../diagramme/08_bmd_uebergabe.png) |
+| A-28 | Mitteilungen (Mail, Konto, WhatsApp) | jedes Ereignis mit Mitteilung | zugestellt oder Aufgabe | [11](../docs/11-support-nachverfolgung.md), [42](../docs/42-geschaeftsregeln-ablaeufe.md) | – |
+| A-29 | Schreibstopp und Wechsel des Schreibknotens | D2 nicht synchron, D1 ausgefallen | wieder schreibfähig | [40](../docs/40-ausfallmodell-integritaet.md) | [22](../diagramme/22_schreibstopp.png) |
+| A-30 | Release und Rückfall auf die Vorversion | erster Dienstag im Monat | neue Version läuft | [36](../docs/36-release-zyklus-rueckfall.md) | – |
+| A-31 | Reklamation beim Lieferanten (RMA) | Defekt | Gutschrift, Tausch oder Ablehnung | [10](../docs/10-rueckgaben-guthaben.md) | – |
+| A-32 | Datenlöschung und Aufbewahrung | Frist erreicht, Antrag | gelöscht oder gesperrt | [39](../docs/39-datenklassen-loeschung.md) | – |
+| A-33 | Support-Ticket | Kunde schreibt | gelöst | [11](../docs/11-support-nachverfolgung.md) | – |
+| A-34 | Schwachstelle (SW-xx) und Sicherheitsvorfall (VF-xx) | Meldung, Feed, Erkennung | behoben, gemeldet | [46](../docs/46-lieferkette-sicherheitsnachweise.md), [44](../docs/44-herstellerpflichten-konformitaet.md) | – |
+| A-35 | Herstellerpflichten (H-xx) und Verpackung (P-xx) | Inverkehrbringen, Meldefristen | Nachweis abgelegt | [44](../docs/44-herstellerpflichten-konformitaet.md), [45](../docs/45-ppwr-verpackung.md) | – |
+| A-36 | Inventur und Bestandskorrektur | Stichtag | Bestand bestätigt | [12](../docs/12-buchfuehrung-bmd.md) | – |
+
+Die Abläufe A-34 und A-35 sind in ihren Kapiteln bereits mit Fristen und Rückfällen beschrieben; hier stehen nur die Verbindungen zu den anderen Abläufen.
+
+### 4. Konto: A-01 Registrierung, A-02 Kontobestätigung, A-03 Anmeldung
+
+#### A-01 Registrierung
+
+**Schritte:** (1) Formular mit Kontoart (Privat oder Firma), Name, Mail, Telefon, Anschrift, bei Firmen UID (optional); ALTCHA gegen Missbrauch. (2) Mail mit Bestätigungslink (Double-Opt-in, Link öffnet eine Seite mit Schaltfläche, erst der POST wirkt; [42](../docs/42-geschaeftsregeln-ablaeufe.md), Abschnitt 9). (3) Anlage des ersten Zugangs: Passkey (bevorzugt) oder Passwort mit TOTP. (4) Konto besteht, **unbestätigt** (A-02).
+
+| Rückfall | Was passiert |
+|---|---|
+| AB | Formular verlassen: nichts gespeichert. Mail-Link nicht geklickt: siehe ZU. |
+| ZU | Bestätigungslink gilt 24 h (Vorschlag). Danach wird der Entwurf nach 7 Tagen gelöscht (Datenklasse „Entwurf“, [39](../docs/39-datenklassen-loeschung.md)); die Mail-Adresse ist wieder frei. |
+| FE fachlich | Mail-Adresse schon vorhanden: Hinweis „Für diese Adresse gibt es schon ein Konto“ **erst in der Mail**, nicht im Formular (sonst lässt sich prüfen, wer Kunde ist). UID ungültig: Konto wird trotzdem angelegt, UID-Bestätigung (A-02 Weg 3) ist dann nicht möglich. |
+| FE technisch | Mail nicht angenommen (A-28): Hinweis auf der Seite mit „Erneut senden“ (höchstens 3-mal je Stunde). |
+| OK | KUNDE_ANGELEGT; Willkommensmail mit den Wegen der Bestätigung. |
+
+#### A-02 Kontobestätigung (SV-01)
+
+**Schritte:** Kunde wählt einen Weg ([35](../docs/35-verkauf-firmenfunktionen.md)): Admin, WhatsApp-Code, UID (nur Firma, Stufe 2 mit Name und Anschrift) oder später KI-Anruf. **Ergebnis:** KONTO_BESTAETIGT mit Weg.
+
+| Rückfall | Was passiert |
+|---|---|
+| AB | Kunde bricht den WhatsApp-Weg ab: Code verfällt nach 15 min, kann neu angefordert werden (höchstens 5 je Tag). |
+| ZU | Unbestätigte Konten bleiben bestehen (Ansehen, Listen, Angebote gehen); nach 12 Monaten ohne Anmeldung Erinnerung, nach 24 Monaten Löschung ([39](../docs/39-datenklassen-loeschung.md)). |
+| FE fachlich | WhatsApp-Nummer passt nicht zur Telefonnummer: Hinweis, Weg „Admin“ wird angeboten. UID-Abfrage nennt anderen Namen: keine Bestätigung, Aufgabe für Admin. |
+| FE Partner | VIES nicht erreichbar: Wiederholung nach dem Muster G-03 (stündlich, 24 h), Kunde sieht „UID-Prüfung läuft“. |
+| OK | KONTO_BESTAETIGT; Bestellbutton zeigt jetzt „Zahlungspflichtig bestellen“. |
+| Widerruf der Bestätigung | Admin kann die Bestätigung zurücknehmen (z. B. Betrugsverdacht): KONTO_BESTAETIGUNG_ENTZOGEN. Offene Kassen fallen bei der Prüfkette (K-01) heraus; bereits eingegangene Bestellungen gehen in eine Aufgabe. |
+
+#### A-03 Anmeldung und Sitzung
+
+**Schritte:** Passkey (WebAuthn) oder Passwort mit TOTP → Sitzung im Schema `kurz.sitzung` (UNLOGGED, [05](../docs/05-daten-postgresql.md)), Cookie `SameSite=Strict`, **ohne Ablaufdatum** (Sitzungscookie, der Browser löscht ihn beim Schließen).
+
+**Wie der Server das Ende einer Sitzung erkennt (Vorgabe 9.12.2026, 01:59):**
+
+1. **Abmelden:** sofort.
+2. **Lebenszeichen:** Jede geöffnete Shopseite sendet alle 5 Minuten ein kleines Lebenszeichen (ohne JavaScript zählt jeder Seitenaufruf). Bleibt es länger als **15 Minuten** aus (Browser oder Gerät geschlossen, Netz weg, Absturz), gilt die Sitzung als beendet (Wert O-98).
+3. **Höchstdauer:** 12 Stunden nach der Anmeldung, auch wenn der Browser die ganze Zeit offen ist.
+4. **Technisch:** Datenbankwechsel (A-29) beendet alle Sitzungen.
+
+In allen vier Fällen löscht der Fristenlauf **Sitzung und Warenkorb gemeinsam**. Der Warenkorb enthält nie Reservierungen (die entstehen erst mit dem Bestellbutton), daher wird dabei nichts freigegeben. Eine schon abgeschickte Bestellung ist kein Warenkorb mehr und bleibt.
+
+| Rückfall | Was passiert |
+|---|---|
+| AB | Abmelden löscht Sitzung und Warenkorb sofort. Vorher fragt der Shop, wenn der Warenkorb nicht leer ist: „Warenkorb als Bestellliste aufheben?“ |
+| ZU | Kein Lebenszeichen für 15 min oder 12 h erreicht: Sitzung und Warenkorb werden gelöscht. Eine Viertelstunde vor Ablauf der 12 h zeigt eine offene Seite den Hinweis „Ihre Sitzung endet um … Uhr – Warenkorb als Bestellliste aufheben?“. Eine offene Kasse kann nicht mehr bestellt werden (der Kassenstand gehört zur Sitzung). |
+| FE fachlich | Fünf falsche Versuche: 15 min Pause für dieses Konto und diese Adresse (sedat zählt zusätzlich je IP, [28](../docs/28-eingang-sedat-cluster.md)). Passkey verloren: Wiederherstellung nur über Admin nach Rückruf ([20](../docs/20-kundenkonto.md)). |
+| FE technisch | Datenbank-Wechsel (A-29): UNLOGGED-Tabellen sind nach einem Wechsel leer, alle Kunden müssen sich neu anmelden; damit enden auch alle Warenkörbe. Das ist gewollt und wird auf der Statusseite erklärt; Bestelllisten bleiben. |
+| OK | Anmeldung; keine Journal-Ereignisse (Sitzungen sind keine Geschäftsvorfälle), aber Sicherheitsprotokoll ([14](../docs/14-sicherheit-pqc.md)). |
+
+### 5. A-04 Warenkorb
+
+Der Warenkorb ist **noch kein Geschäftsvorfall**. Er gehört **zur Sitzung** (Tabelle `kurz.warenkorb` mit Verweis auf `kurz.sitzung`, gelöscht mit ihr, Vorgabe 9.12.2026) und steht nicht im Journal. Wer Artikel über das Ende der Sitzung hinaus oder auf einem anderen Gerät braucht, nutzt eine **Bestellliste** im Konto (SV-04); sie lässt sich mit einem Klick in den Warenkorb übernehmen.
+
+**Schritte:** Artikel, Paket, Liste (`<Kundennummer>-L-n`), Gutschein, Aktionscode oder CSV hinzufügen. Bei jedem Hinzufügen berechnet ppc-core den **verbindlichen Preis** ([42](../docs/42-geschaeftsregeln-ablaeufe.md), Abschnitt 3) und merkt sich Preis und Preisversion je Position („Preis beim Hinzufügen“). Jedes spätere Öffnen rechnet neu und zeigt Unterschiede an.
+
+| Rückfall | Was passiert |
+|---|---|
+| AB | Position entfernen, Menge ändern, Warenkorb leeren (mit Rückfrage), in eine Liste verschieben. Keine Spuren im Journal. |
+| ZU | Der Warenkorb endet mit der Sitzung (A-03). Gutscheine und Aktionscodes sind im Warenkorb **nicht reserviert**; reserviert wird erst mit dem Bestellbutton. |
+| FE fachlich | Artikel nicht mehr erhältlich, gesperrt (Rückruf, [44](../docs/44-herstellerpflichten-konformitaet.md)) oder für die Kontoart nicht bestellbar (Pakete nur für Firmen): Position bleibt sichtbar, ausgegraut, mit Grund und Vorschlag (Nachfolger, ähnliche Artikel, auf Liste setzen). |
+| FE technisch | ppc-core nicht erreichbar: die statische Seite zeigt den zuletzt veröffentlichten Preis mit Preisversion und dem Hinweis, dass in der Kasse neu gerechnet wird. |
+| OK | Weiter zur Kasse (A-05). |
+
+### 6. A-05 Kasse (Checkout) im Detail
+
+![Ablauf der Kasse](../diagramme/13_kasse_ablauf.png)
+
+Die Kasse ist der Ort, an dem aus einem unverbindlichen Warenkorb eine verbindliche Bestellung wird. Deshalb gilt hier die Regel G-08 („neu prüfen statt vertrauen“) besonders streng. Zwischen dem Öffnen der Kasse und dem Klick auf „Zahlungspflichtig bestellen“ können Minuten oder Stunden vergehen. In dieser Zeit kann sich ändern:
+
+- der **Preis** eines Artikels (bis zu 10 Preisänderungen je Artikel und Tag aus den Distributor-Daten, [07](../docs/07-import-preis.md));
+- die **Verfügbarkeit** und Lieferzeit (eigener Bestand von einer anderen Bestellung verbraucht, Distributor ausverkauft);
+- die **Gültigkeit** eines Aktionscodes (z. B. `BlackFriday27` gilt bis Mitternacht), eines Gutscheins (in einem zweiten Fenster eingelöst) oder eines Angebots (Ablauf nach 14 Tagen);
+- das **Budget** der Firma (ein Kollege hat inzwischen bestellt) und der Stand der **Bestellgrenze** (eine andere Bestellung ist inzwischen offen);
+- der **Status des Kunden** (gesperrt nach Mahnung, Bestätigung entzogen, Mandat widerrufen);
+- die **Steuer** (UID inzwischen ungültig, Lieferland geändert);
+- die **Betriebszeiten** und freien Lieferfenster.
+
+#### 6.1 Der Kassenstand
+
+Die Kasse arbeitet mit einem **Kassenstand**: einer geprüften, nummerierten Fassung des Warenkorbs mit allen Preisen, Kosten, Rabatten, Steuern, Zahlarten und Prüfergebnissen. Er hat eine **Versionsnummer** und eine **Prüfsumme** über alles, was der Kunde sieht.
+
+1. Beim Öffnen der Kasse und nach jeder Änderung läuft die **Prüfkette** (6.2) und erzeugt einen neuen Kassenstand.
+2. Die Seite zeigt genau diesen Kassenstand. Das Formular des Bestellbuttons trägt Versionsnummer und Prüfsumme.
+3. Beim Klick auf **„Zahlungspflichtig bestellen“** läuft die Prüfkette **noch einmal**, in derselben Datenbank-Transaktion, in der die Bestellung angelegt wird. Budget, Bestellgrenze, Gutschein und Bestand werden dabei mit Zeilensperren (`SELECT … FOR UPDATE`) gelesen, damit zwei gleichzeitige Bestellungen dasselbe Budget nicht doppelt verbrauchen.
+4. **Stimmt die neue Prüfsumme mit der angezeigten überein**, entsteht die Bestellung (A-06).
+5. **Weicht sie ab**, entsteht **keine** Bestellung. Der Kunde sieht den neuen Kassenstand mit allen Unterschieden markiert (6.3) und entscheidet neu. Ein stilles Anpassen gibt es nicht, auch nicht zugunsten des Kunden, wenn sich dadurch an anderer Stelle etwas ändert.
+6. Ein Kassenstand gilt 30 min (O-91). Ein älterer Kassenstand wird beim Klick immer neu berechnet, auch wenn sich nichts geändert hätte; der Kunde merkt davon nur etwas, wenn es Unterschiede gibt.
+
+Rechtlicher Hintergrund: Unmittelbar vor der Bestellung müssen Verbraucher die wesentlichen Merkmale, den **Gesamtpreis** einschließlich Steuern und aller Liefer- und sonstigen Kosten klar sehen, und der Bestellbutton muss eindeutig auf die Zahlungspflicht hinweisen (§ 8 Abs 1 und 2 FAGG, Art. 8 Abs. 2 Verbraucherrechte-Richtlinie 2011/83/EU). Ein Preis, der sich nach dem Klick ändert, wäre nicht der angezeigte Gesamtpreis. Der Kassenstand stellt sicher, dass der Kunde genau das bestellt, was er gesehen hat. Bei Firmen gilt dieselbe Technik, weil sie Streit vermeidet.
+
+#### 6.2 Die Prüfkette K-01 bis K-20
+
+Die Prüfkette läuft **immer vollständig und immer in dieser Reihenfolge**. Spätere Schritte hängen von früheren ab (eine Preisänderung ändert den Warenwert, der Warenwert die Lieferkosten, die Lieferkosten den Gesamtbetrag, der Gesamtbetrag Budget und Bestellgrenze). Deshalb wird nach jeder Entscheidung des Kunden die **ganze** Kette neu gerechnet, nicht nur der betroffene Schritt.
+
+Jeder Schritt liefert eines von fünf Ergebnissen:
+
+| Ergebnis | Bedeutung | Bestellbutton |
+|---|---|---|
+| **in Ordnung** | nichts zu tun | aktiv |
+| **Hinweis** | der Kunde soll es sehen, muss aber nichts tun (z. B. Preis gesunken, Gesamtbetrag dadurch niedriger) | aktiv |
+| **Bestätigung nötig** | der Kunde muss sich entscheiden (z. B. Preis gestiegen) | aus, bis entschieden |
+| **Hindernis** | so geht es nicht (z. B. Konto gesperrt, Artikel nicht lieferbar) | aus, mit Grund und Lösungsweg |
+| **Umleitung** | die Bestellung geht, braucht danach aber eine Freigabe | aktiv, mit Hinweis „Freigabe nötig“ |
+
+| Nr. | Prüfung | Grundlage | Mögliche Ergebnisse |
+|---|---|---|---|
+| K-01 | **Konto:** bestätigt (SV-01), nicht gesperrt (Kundensperre, A-21), Benutzer darf bestellen (Rolle nicht Leser oder Buchhaltung) | [35](../docs/35-verkauf-firmenfunktionen.md), [08](../docs/08-zahlung.md), [20](../docs/20-kundenkonto.md) | Hindernis mit Weg zur Bestätigung bzw. zur offenen Rechnung |
+| K-02 | **Artikel bestellbar:** aktiv, nicht gesperrt (Rückruf, Sicherheitswarnung, [44](../docs/44-herstellerpflichten-konformitaet.md)), für die Kontoart erlaubt (Pakete nur Firma) | [07](../docs/07-import-preis.md), [10](../docs/10-rueckgaben-guthaben.md) | Hindernis je Position |
+| K-03 | **Preis je Position** neu von ppc-core, verglichen mit dem zuletzt angezeigten Preis | [42](../docs/42-geschaeftsregeln-ablaeufe.md) | Hinweis (gesunken) oder Bestätigung nötig (gestiegen), siehe 6.3 |
+| K-04 | **Angebotspreis:** Positionen aus einem Angebot behalten ihren Preis bis zum Ablauf (14 Tage); ist das Angebot inzwischen abgelaufen, gilt der Listenpreis | [42](../docs/42-geschaeftsregeln-ablaeufe.md), A-23 | Bestätigung nötig |
+| K-05 | **Menge:** Höchstmenge je Artikel und Kunde, Verpackungseinheit, Mindestmenge | [08](../docs/08-zahlung.md) | Bestätigung nötig (Menge wird auf das Erlaubte gesetzt) |
+| K-06 | **Staffelpreis** (ab 11 Stück): Menge geändert → Staffel neu | [35](../docs/35-verkauf-firmenfunktionen.md) | Hinweis oder Bestätigung |
+| K-07 | **Verfügbarkeit und Lieferzeit:** eigener Bestand frei, sonst schnellste Quelle laut Beschaffungsregel; zugesagter Termin noch haltbar | [42](../docs/42-geschaeftsregeln-ablaeufe.md), Abschnitt 4 | Hinweis (später lieferbar) oder Bestätigung (Termin nicht mehr haltbar, Teillieferung?) |
+| K-08 | **Pflicht-Zusatzleistungen:** Drucker, PC, Laptop, Server nur mit Einrichtung und Zustellung vor Ort | [09](../docs/09-lieferung.md) | Hindernis, wenn entfernt; Hinweis, wenn automatisch ergänzt |
+| K-09 | **Aktionscode:** gültig (Zeitraum, Mindestwert, ausgenommene Artikel), höchstens einer je Bestellung | [35](../docs/35-verkauf-firmenfunktionen.md) | Bestätigung nötig, wenn abgelaufen oder Mindestwert unterschritten |
+| K-10 | **Gutscheine:** noch nicht eingelöst, Restwert | [35](../docs/35-verkauf-firmenfunktionen.md) | Bestätigung nötig |
+| K-11 | **Mindestdeckungsbeitrag** 5 % nach allen Vergünstigungen | [42](../docs/42-geschaeftsregeln-ablaeufe.md), O-83 | bei Unterschreitung: Aktionscode wirkt nur bis zur Grenze (Hinweis); nie ein Hindernis für den Kunden |
+| K-12 | **Lieferart nach Zustellstaffel:** Warenwert unter 100 € → Paket; ab 100/200/500 € Zustellung frei bis 30/60/150 min Fahrzeit; Abnahmevertrag 0 € | [09](../docs/09-lieferung.md) | Bestätigung nötig, wenn sich Lieferart oder Lieferkosten ändern |
+| K-13 | **Zustellgebiet** (bis 2,5 h Fahrzeit) und **Lieferadresse** (Packstation nur bei Paket) | [09](../docs/09-lieferung.md), [35](../docs/35-verkauf-firmenfunktionen.md) | Hindernis mit Vorschlag (andere Adresse, Paket) |
+| K-14 | **Lieferkosten** neu berechnet (Paket 25 € + 10 €/kg; Fahrzeit über der Freigrenze 50 €/h je angefangene 15 min) | [09](../docs/09-lieferung.md) | Bestätigung nötig, wenn höher |
+| K-15 | **Lieferfenster und Betriebszeiten:** gewählter Termin noch frei | [35](../docs/35-verkauf-firmenfunktionen.md) | Bestätigung (neuer Termin wählen) |
+| K-16 | **Steuer:** Leistungsort, UID gültig (Stufe 2), OSS-Satz des Lieferlands | [12](../docs/12-buchfuehrung-bmd.md) | Bestätigung nötig, wenn sich der Bruttobetrag ändert |
+| K-17 | **Zahlarten:** erlaubt für Kunde und Betrag (Rechnung nur nach Freigabe, Lastschrift nur mit gültigem Mandat), **Zahlart-Rabatt** neu | [08](../docs/08-zahlung.md) | Bestätigung nötig, wenn die gewählte Zahlart wegfällt oder der Rabatt sich ändert |
+| K-18 | **Budget der Firma** (Budget 0, je Mitarbeiter, je Firma und Monat) | [35](../docs/35-verkauf-firmenfunktionen.md), A-07 | Umleitung „Firmenfreigabe nötig“ |
+| K-19 | **Bestellgrenze von PPC** kumuliert (offene Bestellungen + offene Forderungen + dieser Kassenstand, Standard 1.000 €); **entfällt bei Kunden mit Sofortannahme** (O-92) | [08](../docs/08-zahlung.md), [42](../docs/42-geschaeftsregeln-ablaeufe.md), A-08 | Umleitung „Freigabe durch PPC nötig“ |
+| K-20 | **Pflichtinformationen vollständig:** AGB, Rücktrittsbelehrung (Privat), Vertragsunterlagen für Abo und Hosting, Zustimmung zum vorzeitigen Beginn (§ 18 FAGG) wo nötig | [24](../docs/24-rechtstexte.md), [19](../docs/19-abos-hosting.md) | Bestätigung nötig (Häkchen) |
+
+**Wichtig bei Preissenkungen:** Ein niedrigerer Artikelpreis ist nicht immer günstiger für den Kunden. Fällt der Warenwert dadurch unter 100 €, wechselt die Lieferart von „Zustellung frei“ auf „Paket 25 € + 10 €/kg“ (K-12, K-14), und der Gesamtbetrag kann **steigen**. Deshalb entscheidet nicht der einzelne Preis, sondern der **Gesamtbetrag und jede einzelne Kostenzeile**: Steigt irgendeine Zeile oder der Gesamtbetrag, braucht es eine Bestätigung; sinkt alles, genügt ein Hinweis.
+
+![Preisänderung in der Kasse](../diagramme/14_kasse_preisaenderung.png)
+
+#### 6.3 Preisänderung in der Kasse: was der Kunde sieht und tun kann
+
+Ändert sich ein Preis (K-03) oder eine andere Zeile, zeigt die Kasse über der Positionsliste einen deutlichen Kasten:
+
+> **Seit Sie die Kasse geöffnet haben, hat sich etwas geändert.** Bitte prüfen Sie die markierten Zeilen. Es wurde noch nichts bestellt.
+
+Jede geänderte Position zeigt **alten Preis (durchgestrichen), neuen Preis, Unterschied in Euro und Prozent** und den Grund, soweit bekannt („Preis des Lieferanten gestiegen“, „Aktion beendet“). Darunter stehen die **Folgen** in Klartext, z. B. „Durch die Änderung steigen die Lieferkosten von 0,00 € auf 35,00 €, weil der Warenwert unter 100 € fällt“ oder „Die Bestellung braucht jetzt die Freigabe Ihrer Firma, weil Ihr Monatsbudget überschritten wird“.
+
+Der Kunde hat **je Position** und **für den ganzen Warenkorb** diese Möglichkeiten:
+
+| Möglichkeit | Wirkung je Position | Wirkung für alles |
+|---|---|---|
+| **Neuen Preis annehmen** | Position bleibt, neuer Preis gilt | „Alle Änderungen annehmen“ |
+| **Position löschen** | Position verschwindet aus dem Warenkorb | – |
+| **In eine Bestellliste verschieben** | Position wandert in eine Merk- und Bestellliste (SV-04): bestehende Liste wählen oder neue Liste „Aus der Kasse vom <Datum>“; die Liste zeigt immer den aktuellen Preis | „Alles in eine Liste verschieben“ (Warenkorb danach leer) |
+| **Menge ändern** | z. B. auf die Höchstmenge oder in eine günstigere Staffel | – |
+| **Alles löschen** | – | Warenkorb leeren (mit Rückfrage „Wirklich alle Positionen entfernen?“) |
+| **Angebot anfordern** | – | aus dem Kassenstand wird eine Angebotsanfrage (A-23); sinnvoll bei großen Beträgen, weil ein Angebot den Preis 14 Tage hält |
+
+**Nach jeder Entscheidung läuft die ganze Prüfkette K-01 bis K-20 neu.** Das ist nötig, weil jede Entscheidung Folgen hat:
+
+| Entscheidung des Kunden | Mögliche Folge, die neu geprüft wird |
+|---|---|
+| Position gelöscht oder verschoben | Warenwert sinkt → Zustellstaffel (K-12), Lieferkosten (K-14), Mindestwert des Aktionscodes (K-09), Staffelpreis anderer Positionen derselben Gruppe (K-06), Pflicht-Zusatzleistung ohne Hauptartikel (K-08: Einrichtung ohne Drucker wird mit entfernt, nach Rückfrage) |
+| Neuen (höheren) Preis angenommen | Warenwert steigt → Budget (K-18), Bestellgrenze (K-19), Zahlart-Grenzen (K-17) |
+| Menge geändert | Höchstmenge (K-05), Staffel (K-06), Verfügbarkeit (K-07), Gewicht und damit Paketkosten (K-14) |
+| Alles in eine Liste verschoben | Warenkorb leer; Gutscheine und Aktionscode bleiben bis zum Ende der Sitzung im (leeren) Warenkorb gemerkt |
+
+Erst wenn kein Schritt mehr „Bestätigung nötig“ oder „Hindernis“ meldet, wird der Bestellbutton aktiv. Ein Kreislauf ist ausgeschlossen, weil die Prüfkette nur vorwärts rechnet und Kundenentscheidungen die Zahl der offenen Punkte nur verkleinern.
+
+#### 6.4 Abbruch, Zeitüberschreitung und Fehler in der Kasse
+
+| Fall | Art | Was passiert | Journal |
+|---|---|---|---|
+| Kunde verlässt die Kasse (Zurück, anderer Link) | AB | Nichts. Warenkorb bleibt in der Sitzung, Kassenstand verfällt. | – |
+| Kunde schließt den Browser | AB | Sitzung endet nach 15 min ohne Lebenszeichen; Warenkorb und Kassenstand werden gelöscht. | – |
+| Kunde klickt „Warenkorb leeren“ | AB | Rückfrage, dann leer. | – |
+| Sitzung endet (15 min ohne Lebenszeichen oder 12 h) | ZU | Warenkorb gelöscht; nach erneuter Anmeldung leerer Warenkorb, Hinweis auf die Bestelllisten. | – |
+| Kassenstand älter als 30 min | ZU | Klick auf den Bestellbutton rechnet neu; bei Unterschieden 6.3, sonst Bestellung. | – |
+| Doppelklick oder zweimal abgeschickt | FE | Der Schlüssel des Kassenstands ist eindeutig (G-01): der zweite Klick zeigt dieselbe Bestellung. | einmal BESTELLUNG_EINGEGANGEN |
+| Kasse in zwei Fenstern | FE | Beide Fenster haben denselben Warenkorb. Wer zuerst bestellt, gewinnt; das andere Fenster zeigt beim Klick „Dieser Warenkorb wurde soeben bestellt (Bestellung …)“. | einmal |
+| Zwei Kollegen verbrauchen dasselbe Firmenbudget gleichzeitig | FE | Zeilensperre auf das Budget (6.1, Schritt 3): der zweite bekommt die Umleitung „Firmenfreigabe nötig“. | – |
+| Gutschein in einem anderen Fenster eingelöst | FE | K-10 meldet „bereits eingelöst“, Bestätigung nötig. | – |
+| Artikel wird während der Kasse gesperrt (Rückruf) | FE | K-02 Hindernis; Position kann gelöscht oder auf eine Liste verschoben werden. | – |
+| ppc-core oder Datenbank kurz nicht erreichbar | FE technisch | Bestellbutton zeigt „Die Kasse ist gerade nicht verfügbar. Ihr Warenkorb bleibt erhalten.“ Nichts wird belastet, weil die Zahlungsseite erst **nach** der gespeicherten Bestellung entsteht. | – |
+| Schreibstopp (A-29) | FE technisch | wie oben (G-07). | – |
+| Bestellbutton geklickt, Antwort kommt nicht an (Netz weg) | FE | Kunde lädt neu oder öffnet „Meine Bestellungen“: die Bestellung ist da oder nicht; ein erneuter Klick erzeugt dank Schlüssel keine zweite. | höchstens einmal |
+
+#### 6.5 Was beim Klick auf „Zahlungspflichtig bestellen“ in einer Transaktion geschieht
+
+1. Prüfkette K-01 bis K-20 neu, mit Zeilensperren auf Budget, Bestellgrenze, Gutscheine, Bestand.
+2. Prüfsumme vergleichen; bei Abweichung: Abbruch der Transaktion, Anzeige 6.3.
+3. Bestellung anlegen mit allen Positionen, Preisen, Kosten, Rabatten, Steuern und dem Kassenstand als unveränderlichem Anhang.
+4. **Reservierungen** anlegen, jede mit Ablaufzeit (G-04): eigener Bestand, Gutscheinwert, Aktionscode-Nutzung, Budgetanteil, Lieferfenster.
+5. Journal: BESTELLUNG_EINGEGANGEN (mit Prüfsumme des Kassenstands), bei Umleitung zusätzlich FIRMENFREIGABE_ANGEFORDERT bzw. BESTELLFREIGABE_ANGEFORDERT.
+6. Eingangsbestätigung als Mitteilung vormerken (A-28). Bei Online-Zahlung: Zahlungsvorgang `beabsichtigt` vormerken (A-09).
+7. Commit. Erst danach wird die Zahlungsseite bei Stripe angelegt bzw. der EPC-QR-Code angezeigt.
+
+Die Eingangsbestätigung ist **noch keine Annahme** ([42](../docs/42-geschaeftsregeln-ablaeufe.md), Abschnitt 5). Die Annahme (AUFTRAG_ANGENOMMEN) folgt in A-06.
+
+### 7. A-06 Bestellung annehmen
+
+![Zustände einer Bestellung](../diagramme/16_bestellung_zustaende.png)
+
+Nach dem Bestellbutton hat die Bestellung den Vertragszustand **eingegangen**. Ob und wann sie **angenommen** wird, hängt von Freigaben und Zahlart ab (**entschieden 9.12.2026, O-92**):
+
+| Fall | Annahme (AUFTRAG_ANGENOMMEN) |
+|---|---|
+| **Kunde mit Sofortannahme** (Merkmal je Kunde, siehe unten) | **sofort, automatisch**, auf Rechnung oder SEPA-Einzug |
+| Firma auf Rechnung oder Lastschrift, keine Freigabe nötig | sofort |
+| Firmenfreigabe nötig (A-07) | nach FIRMENFREIGABE_ERTEILT |
+| PPC-Bestellfreigabe nötig (A-08) | nach BESTELLFREIGABE_ERTEILT (bei beidem: nach der zweiten Freigabe) |
+| Online-Zahlung (Stripe) | wenn die Zahlung `eingegangen` ist (A-09) |
+| Vorkasse per Überweisung | wenn die Zahlung `eingegangen` ist (A-10) |
+
+**Sofortannahme (Vorgabe 9.12.2026):** Manche Kunden brauchen weder Vorauszahlung noch Freigabe. Für sie gilt der normale Bestellvorgang mit Bestätigung von AGB, ARA-Hinweis (Entsorgung der Verpackung, [45](../docs/45-ppwr-verpackung.md)), Zustimmung zur elektronischen Zustellung von Rechnungen und Mitteilungen und den übrigen Pflichtinformationen (K-20), danach aber **sofortige automatische Annahme** auf Rechnung oder SEPA-Einzug. Das Merkmal „Sofortannahme“ setzt ein PPC-Admin je Kunde (Admin-Stufe 3, Journal KUNDENREGEL_GEAENDERT); für diese Kunden entfällt die PPC-Bestellgrenze (K-19). Firmenbudgets (K-18) gelten nur, wenn der Kunde selbst welche eingerichtet hat. Die Kasse zeigt statt „Freigabe nötig“ gleich „Ihre Bestellung wird sofort ausgeführt“.
+
+Bis zur Annahme ist die Bestellung ein **Angebot des Kunden**. Das macht den Abbruch einfach und rechtlich sauber: Erlischt die Bestellung vor der Annahme, ist nie ein Vertrag entstanden, es braucht keine Stornorechnung und keine Erstattung.
+
+| Rückfall | Was passiert | Journal |
+|---|---|---|
+| AB vor Annahme | Kunde klickt in „Meine Bestellungen“ **„Bestellung zurückziehen“**. Alle Reservierungen werden frei (Bestand, Gutschein, Aktionscode, Budget, Lieferfenster), eine offene Stripe-Sitzung wird beendet. Auf Wunsch kommen die Positionen zurück in den Warenkorb. | BESTELLUNG_ZURUECKGEZOGEN |
+| AB nach Annahme, vor Versand | „Stornierung anfragen“: bei Ware aus eigenem Bestand kostenlos; bei bereits beim Distributor bestellter Ware entscheidet der Admin (Aufgabe), bei Privatkunden ohnehin über das Rücktrittsrecht (A-18). Bereits gezahltes Geld → A-20. | STORNO_ANGEFRAGT, BESTELLUNG_STORNIERT |
+| AB nach Versand | Rücksendung bzw. Rücktritt (A-18, A-19). | – |
+| ZU | Fristen aus der Tabelle in Abschnitt 2 (Online 24 h, Vorkasse 3 Werktage, Firmenfreigabe 14 Tage, PPC-Freigabe 2 Werktage). Danach erlischt die Bestellung wie beim Zurückziehen; Mail an den Kunden mit Link „Erneut in den Warenkorb“. | BESTELLUNG_ERLOSCHEN (Grund) |
+| FE: Freigabe abgelehnt | Bestellung erlischt, Mail mit Begründung an den Besteller. | FIRMENFREIGABE_ABGELEHNT bzw. BESTELLFREIGABE_ABGELEHNT, BESTELLUNG_ERLOSCHEN |
+| FE: Annahme nicht möglich (Ware doch nicht beschaffbar) | Admin-Aufgabe; der Kunde bekommt einen Vorschlag (Ersatzartikel, späterer Termin) oder die Bestellung wird abgelehnt. | BESTELLUNG_ABGELEHNT |
+| OK | Auftragsbestätigung als PDF/A an den Kunden und ins Konto; Reservierungen werden zu festen Zuordnungen (keine Ablaufzeit mehr); Beschaffung (A-13) bzw. Kommissionierung beginnt. | AUFTRAG_ANGENOMMEN |
+
+**Späte Zahlung nach dem Erlöschen:** Kommt eine Überweisung für eine erloschene Bestellung, wird der Betrag dem **Kundenguthaben** gutgeschrieben (A-12). Der Kunde bekommt eine Mail mit zwei Schaltflächen: „Bestellung erneut aufgeben“ (neue Kasse mit aktuellen Preisen, das Guthaben als Zahlart) und „Betrag zurücküberweisen“. Eine Stripe-Zahlung kann nach dem Ablauf der Zahlungsseite nicht mehr ankommen; trifft trotzdem eine ein (Fehler beim Anbieter), wird sie sofort erstattet (A-20) und eine Aufgabe angelegt.
+
+### 8. Freigaben: A-07 Firmenfreigabe und A-08 PPC-Bestellfreigabe
+
+![Freigaben](../diagramme/18_freigaben.png)
+
+Beide Freigaben sind **getrennt**: Die Firmenfreigabe schützt den Kunden vor eigenen Mitarbeitern (Budget), die PPC-Freigabe schützt PPC vor zu großem offenem Risiko (Bestellgrenze). Braucht eine Bestellung beide, wird zuerst die Firmenfreigabe eingeholt; erst danach fragt ppc-core PPC, damit Wolfgang nichts prüft, was die Firma ohnehin ablehnt.
+
+#### A-07 Firmenfreigabe
+
+**Schritte:** FIRMENFREIGABE_ANGEFORDERT → Mail mit PDF an alle Accounts mit Freigaberecht (Kunden-Admins auf Wunsch), Eintrag in der Aufgabenliste der PPC-Admins → erste Entscheidung gilt ([35](../docs/35-verkauf-firmenfunktionen.md)).
+
+| Rückfall | Was passiert |
+|---|---|
+| AB durch Besteller | „Bestellung zurückziehen“ (A-06); die Freigabeanfrage wird geschlossen, Entscheider sehen „zurückgezogen“. |
+| ZU | Erinnerung nach 2 Werktagen an alle Freigabeberechtigten, nach 14 Tagen erlischt die Bestellung. |
+| FE: Freigabe würde die Bestellgrenze von PPC überschreiten | geht nach der Firmenfreigabe automatisch in A-08. |
+| FE: **Preis hat sich während der Wartezeit geändert** | **Der Preis ist mit dem Bestellbutton festgeschrieben** (entschieden 9.12.2026, O-93): Zwischen Bestellung und Freigabe ändert er sich nicht mehr, auch wenn der Einkaufspreis steigt; das Risiko trägt PPC. Wird Distributor-Ware in der Wartezeit knapp, bleibt der Preis trotzdem; ist sie gar nicht mehr lieferbar, gilt A-13 (neuer Termin, Teillieferung oder Storno der Position). |
+| FE: Entscheider verliert das Freigaberecht während der Anfrage | Seine Entscheidung wird nicht mehr angenommen (Prüfung beim Klick, G-08); die anderen Berechtigten bleiben zuständig. |
+| FE: Eigene Bestellung | Selbstfreigabe gesperrt, außer einziger Berechtigter ([35](../docs/35-verkauf-firmenfunktionen.md), Punkt 5). |
+| OK | FIRMENFREIGABE_ERTEILT mit Art der Person (Entscheider, Kunden-Admin, PPC-Admin); Budget wird belastet; weiter mit A-08 oder A-06. |
+
+#### A-08 PPC-Bestellfreigabe
+
+**Schritte:** BESTELLFREIGABE_ANGEFORDERT → Aufgabe in der Admin-App mit Kundenakte (offene Posten, Zahlungsverhalten, Bonität soweit vorhanden) → Freigabe mit Passkey.
+
+| Rückfall | Was passiert |
+|---|---|
+| AB durch Kunden | Zurückziehen wie A-06. |
+| ZU | Aufgabe „dringend“ nach 1 Werktag; nach 2 Werktagen erlischt die Bestellung mit Mail „Wir konnten Ihre Bestellung leider nicht rechtzeitig prüfen“ (O-91). |
+| FE: Zwischenzeit verändert die Lage (Kunde zahlt eine offene Rechnung) | Beim Öffnen der Aufgabe rechnet ppc-core die kumulierte Grenze neu; liegt sie jetzt darunter, wird automatisch freigegeben (BESTELLFREIGABE_ERTEILT, „automatisch, Grenze wieder eingehalten“). |
+| FE: Teilfreigabe gewünscht | Admin kann eine geringere Menge vorschlagen; das wird dem Kunden als geänderte Bestellung zur Bestätigung geschickt (wie 6.3). |
+| OK | BESTELLFREIGABE_ERTEILT; weiter mit A-06. |
+
+### 9. Zahlung: A-09 bis A-12
+
+![Online-Zahlung und Überweisung](../diagramme/17_zahlung_online.png)
+
+#### A-09 Online-Zahlung über Stripe
+
+**Schritte:** (1) Zahlungsvorgang `beabsichtigt` (in der Bestell-Transaktion). (2) `ppc-pay` legt über das Plugin `pay-stripe` eine Checkout Session an, mit dem Schlüssel des Zahlungsvorgangs als Idempotency-Key und einer Ablaufzeit von 30 min. (3) Kunde zahlt bei Stripe. (4) Webhook an `ppc-payhook`, Plugin prüft die Signatur. (5) `ppc-pay` fragt den Status bei Stripe nach. (6) ZAHLUNG_EINGEGANGEN, Zahlungsstatus `eingegangen` → A-06 Annahme. (7) Später Auszahlung auf das Bankkonto → `gutgeschrieben` (A-27-Abgleich).
+
+| Rückfall | Was passiert | Journal |
+|---|---|---|
+| AB: Kunde schließt die Stripe-Seite oder klickt „Zurück“ | Rücksprungseite zeigt „Zahlung nicht abgeschlossen“ mit „Erneut zahlen“, „Andere Zahlart wählen“ (neuer Zahlungsvorgang, gleiche Bestellung, Zahlart-Rabatt neu nach K-17 – ändert sich der Betrag, wird bestätigt) und „Bestellung zurückziehen“. | – |
+| ZU: Stripe-Sitzung verfällt nach 30 min | Ereignis `checkout.session.expired`; Zahlungsvorgang `abgelaufen`. Die Bestellung bleibt bis 24 h „Zahlung ausstehend“; eine Erinnerungsmail nach 2 h mit Link. Danach erlischt sie (A-06). | ZAHLUNG_ABGELAUFEN |
+| ZU: Webhook kommt nicht | Abgleichlauf alle 5 min fragt Stripe nach allen Vorgängen in `beabsichtigt` oder `unklar`; nach 24 h Aufgabe. | – |
+| FE: Karte abgelehnt, 3-D Secure nicht bestanden | Stripe zeigt den Grund; Kunde kann es erneut versuchen oder die Zahlart wechseln. | ZAHLUNG_ABGELEHNT (nur bei endgültigem Ergebnis) |
+| FE: Webhook doppelt | UNIQUE (`anbieter`, `ereignis_id`): zweiter wird ignoriert. | einmal |
+| FE: Webhook mit falscher Signatur | verworfen, Sicherheitsprotokoll, Zählwert in der Überwachung ([33](../docs/33-ueberwachung-statusseite.md)). | – |
+| FE: Betrag bei Stripe ≠ Betrag der Bestellung | Annahme gesperrt, Aufgabe „Zahlungsabweichung prüfen“. | ZAHLUNG_ABWEICHUNG |
+| FE: Kunde zahlt, Browser stürzt vor dem Rücksprung ab | ohne Bedeutung: der Webhook bzw. der Abgleich setzt den Status; der Kunde sieht ihn in „Meine Bestellungen“ und bekommt die Mail. | – |
+| FE: Rückbuchung (Chargeback) später | A-21-Zweig „Rückbuchung“ ([08](../docs/08-zahlung.md)): Zahlungsstatus `zurückgebucht`, Lieferung gestoppt, falls noch nicht versandt, sonst Forderung und Aufgabe. | RUECKBUCHUNG_KARTE |
+| OK | `eingegangen` → Annahme; Versand erlaubt; `gutgeschrieben` nach der Auszahlung. | ZAHLUNG_EINGEGANGEN |
+
+#### A-10 Überweisung, Vorkasse und Rechnung
+
+**Schritte:** EPC-QR-Code mit Referenz (Rechnungs- oder Bestellnummer mit Prüfziffer) → Kontoauszug camt.053 (bis 2027 aus George hochgeladen, danach EBICS) → Abgleich über Referenz, sonst Vorschlag über Betrag und Name → ZAHLUNG_EINGEGANGEN.
+
+| Rückfall | Was passiert |
+|---|---|
+| AB | Bei Vorkasse: „Bestellung zurückziehen“ bis zum Zahlungseingang. |
+| ZU Vorkasse | Erinnerung nach 2 Werktagen, nach 3 Werktagen erlischt die Bestellung (O-91); späte Zahlung → Guthaben (Abschnitt 7). |
+| ZU Rechnung | Fälligkeit, dann A-21. |
+| FE: Teilzahlung | Restforderung bleibt offen; bei Vorkasse wird erst nach vollständiger Zahlung angenommen; Mail mit Restbetrag und QR-Code. |
+| FE: Überzahlung | Überschuss ins Kundenguthaben (A-12), Mail mit „Auszahlen“ oder „stehen lassen“. |
+| FE: Zahlung ohne erkennbare Referenz | Vorschlag in der Aufgabenliste; nie automatisch zugeordnet, wenn Betrag **und** Name nicht eindeutig sind. |
+| FE: Skonto-Frist überschritten | Restforderung (Skonto ist ein Zahlart-Rabatt mit Frist, [08](../docs/08-zahlung.md)). |
+| FE: Kontoauszug doppelt hochgeladen | Nachrichten-ID erkannt, abgelehnt ([08](../docs/08-zahlung.md)). |
+| OK | ZAHLUNG_EINGEGANGEN (auf dem eigenen Konto ist das zugleich `gutgeschrieben`). |
+
+#### A-11 SEPA-Lastschrift
+
+**Schritte:** Mandat im Konto (MANDAT_ERTEILT) → Vorabinformation per Mail → pain.008 → Einzug → Gutschrift auf dem Konto oder Rücklastschrift.
+
+| Rückfall | Was passiert |
+|---|---|
+| AB | Mandat jederzeit im Konto widerrufbar (MANDAT_WIDERRUFEN); offene Forderungen bekommen eine andere Zahlart (Mail mit QR-Code). Laufende Kassen prüfen das in K-17. |
+| ZU | Datei bis 2027 von Wolfgang in George hochzuladen: Aufgabe am Vortag der Fälligkeit; wird sie nicht rechtzeitig eingereicht, verschiebt ppc-bank das Fälligkeitsdatum und schickt eine neue Vorabinformation. |
+| FE: Rücklastschrift (z. B. Deckung, Widerspruch) | Zahlungsstatus `zurückgebucht`, Bankspesen als Forderung laut AGB, Mail an den Kunden, zweiter Einzug nur mit neuer Vorabinformation; nach zweiter Rücklastschrift kein Einzug mehr, Mahnung (A-21). |
+| FE: Datei abgelehnt (pain.002) | Aufgabe mit dem Rückgabecode ([31](../docs/31-schnittstellentests-risiko.md)); keine automatische Wiederholung. |
+| OK | Gutschrift auf dem Konto; Forderung ausgeglichen. |
+
+#### A-12 Kundenguthaben
+
+**Schritte:** GUTHABEN_ZUGANG (aus Gutschrift, Überzahlung, späte Zahlung) → Standard: Rücküberweisung (pain.001, Freigabe in der Admin-App) → GUTHABEN_AUSZAHLUNG; auf Wunsch stehen lassen und beim nächsten Kauf verrechnen.
+
+| Rückfall | Was passiert |
+|---|---|
+| AB | Kunde kann „stehen lassen“ jederzeit in „auszahlen“ ändern (und umgekehrt, solange die Auszahlung nicht eingereicht ist). |
+| ZU | Guthaben verfällt nie ([10](../docs/10-rueckgaben-guthaben.md)). |
+| FE: keine IBAN bekannt | Mail mit Formular für die IBAN (Anmeldung mit Passkey nötig, weil es um Geld geht). |
+| FE: Rücküberweisung kommt zurück (falsche IBAN) | Betrag wieder ins Guthaben, Aufgabe, Mail. |
+| OK | Guthaben 0 oder bewusst stehen gelassen. |
+
+### 10. Ware: A-13 Beschaffung, A-14 Wareneingang, A-36 Inventur
+
+#### A-13 Beschaffung beim Distributor
+
+**Schritte:** Auftrag angenommen, kein freier eigener Bestand → Beschaffungsregel ([42](../docs/42-geschaeftsregeln-ablaeufe.md), Abschnitt 4) wählt die Quelle → Bestellung beim Distributor `beabsichtigt` → Portal, Mail oder Schnittstelle → `bestätigt` mit Liefertermin.
+
+| Rückfall | Was passiert |
+|---|---|
+| AB durch Kunden | siehe A-06 „AB nach Annahme“: noch nicht beim Distributor bestellt → kostenlos; schon bestellt → Admin entscheidet (Storno beim Distributor oder Lagerware). |
+| ZU: Distributor bestätigt nicht binnen 1 Werktag | Aufgabe; Abgleich beim Distributor (G-03), keine zweite Bestellung. |
+| FE: Distributor kann nicht liefern | nächste Quelle nach der Regel; hält keine den zugesagten Termin, Mail an den Kunden mit neuem Termin und den Möglichkeiten „warten“, „Teillieferung“, „Position stornieren“ (bei Privat ohne Kosten; bei Firma ebenso, weil PPC den Termin nicht hält). |
+| FE: Einkaufspreis gestiegen nach der Annahme | **Der Verkaufspreis bleibt**, das Risiko trägt PPC (der Vertrag ist geschlossen). Fällt der Deckungsbeitrag unter 5 %, entsteht nur eine Aufgabe zur Information. |
+| OK | Ware unterwegs, Liefertermin in der Auftragsakte. |
+
+#### A-14 Wareneingang und Eingangskontrolle
+
+**Schritte:** Lieferung kommt → Abgleich mit Bestellung beim Distributor → Sichtprüfung, Seriennummern erfassen, Gewicht (Waage, O-02) → Bestand gebucht (WARENEINGANG), Zuordnung zu Kundenaufträgen.
+
+| Rückfall | Was passiert |
+|---|---|
+| ZU: Lieferung überfällig | Aufgabe am Tag nach dem Liefertermin; Kunde wird informiert, wenn sein Termin gefährdet ist. |
+| FE: Menge falsch, Artikel falsch | Abweichung erfassen, RMA bzw. Reklamation beim Distributor (A-31); nur die richtige Menge wird gebucht. |
+| FE: Transportschaden | Fotos, Vermerk auf dem Lieferschein, Ware gesperrt, A-31. |
+| FE: Seriennummer schon im Journal vorhanden | Sperre, Aufgabe (möglicher Fehler oder Fälschung). |
+| OK | WARENEINGANG; Aufträge mit vollständiger Ware gehen in A-15 oder A-16. |
+
+#### A-36 Inventur und Bestandskorrektur
+
+| Rückfall | Was passiert |
+|---|---|
+| AB | Inventur unterbrochen: Zählstand bleibt gespeichert, Fortsetzung jederzeit; Bewegungen während der Zählung werden mitgeschrieben und eingerechnet. |
+| FE: Differenz | Korrektur nur mit Begründung und Admin-Stufe 3 ([41](../docs/41-architektur-sicherheit-pruefung.md)); BESTAND_KORRIGIERT. |
+| OK | Inventurliste im BuErf-Paket ([12](../docs/12-buchfuehrung-bmd.md)). |
+
+### 11. Lieferung: A-15 Zustellung, A-16 Paket
+
+#### A-15 Zustellung mit eigener Tour
+
+**Schritte:** Tourenplanung → Mail mit Zeitfenster → Fahrt mit Live-Verfolgung → Übergabe mit QR-Code (Variante A) und Unterschrift ([09](../docs/09-lieferung.md)) → UEBERGABE, Gefahrübergang.
+
+| Rückfall | Was passiert |
+|---|---|
+| AB durch Kunden | Termin verschieben bis zum Vortag 12:00 im Konto; danach telefonisch. Storno nur nach A-06. |
+| ZU: Fahrer verspätet sich | Live-Verfolgung zeigt die neue Zeit; über 30 min Verspätung: automatische Nachricht an den Kunden. |
+| FE: Kunde nicht angetroffen | Foto des Orts, Nachricht, neuer Termin. Nach dem zweiten erfolglosen Versuch: Abholung im Büro oder Paketversand auf Kosten laut AGB (O-91). |
+| FE: Übergabe abgelehnt (Schaden, falsche Ware) | Ware fährt zurück, RUECKNAHME mit Fotos; Ersatz oder Storno, Kosten trägt PPC. |
+| FE: QR-Code nicht lesbar | Varianten B, C oder Zifferncode ([09](../docs/09-lieferung.md)). |
+| FE: Einrichtung vor Ort scheitert | Teilübergabe: Ware übergeben, Leistung „Einrichtung“ offen, neuer Termin; Rechnung erst nach Abschluss der Leistung oder als Teilrechnung (Vorschlag). |
+| OK | UEBERGABE; Rechnung (A-17); bei Privat startet die Rücktrittsfrist. |
+
+#### A-16 Paketversand
+
+**Schritte:** Sendung beim Paketdienst `beabsichtigt` → Etikett → Tagesabschluss → Statusmeldungen (Webhook bzw. Abruf) → zugestellt.
+
+| Rückfall | Was passiert |
+|---|---|
+| AB | Sendung löschen, solange sie nicht im Tagesabschluss ist; danach nur Rücksendung. |
+| ZU: keine Statusmeldung 3 Werktage | Nachfrage beim Paketdienst; nach 7 Werktagen Nachforschungsantrag, Aufgabe. |
+| FE: Paketdienst nicht erreichbar beim Anlegen | `unklar` → Abgleich über den Idempotency-Key (der Simulator in ShopTest prüft genau das, [31](../docs/31-schnittstellentests-risiko.md)); nie ein zweites Etikett ohne Abgleich. |
+| FE: unzustellbar, Rücklauf | Ware zurück an PPC; Kunde wird gefragt: neu senden (Kosten laut AGB) oder Storno mit Erstattung. |
+| FE: verloren, beschädigt | Ersatz an den Kunden sofort (Gefahr trägt bei Privat PPC bis zur Übergabe), Schadensmeldung beim Paketdienst parallel. |
+| OK | PAKET_ZUGESTELLT laut Paketdienst; bei Privat startet die Rücktrittsfrist. |
+
+### 12. A-17 Rechnung und E-Rechnung
+
+| Rückfall | Was passiert |
+|---|---|
+| FE: Fehler in einer Rechnung | Eine Rechnung wird nie geändert: Storno-Rechnung (Gutschrift) und neue Rechnung, beide im Journal ([12](../docs/12-buchfuehrung-bmd.md), [40](../docs/40-ausfallmodell-integritaet.md)). |
+| FE: Peppol-Versand scheitert | `unklar` → Abgleich beim Zugangspunkt; Rechnung liegt immer zusätzlich im Konto als PDF/A. |
+| FE: Signatur oder Zeitstempel nicht verfügbar | Rechnung wird erst ausgestellt, wenn ppc-signer verfügbar ist; Warteschlange in PostgreSQL, Aufgabe nach 1 h. |
+| OK | RECHNUNG_ERSTELLT (VERKAUF), Mitteilung (A-28), Fälligkeit beginnt. |
+
+### 13. Rückabwicklung: A-18 Widerruf, A-19 Rückgabe, A-20 Erstattung, A-31 RMA
+
+![Rückgabe und Erstattung](../diagramme/19_rueckgabe_erstattung.png)
+
+#### A-18 Widerruf (Rücktritt nach FAGG)
+
+**Schritte:** Widerrufsbutton „Vertrag widerrufen“ im Fuß jeder Seite, ohne Anmeldung, oder Mail, Telefon, Brief → Formular (Name, Bestell- oder Vertragsnummer, Mail) → „Widerruf bestätigen“ → sofortige Eingangsbestätigung mit PDF (§ 13a FAGG) → RUECKTRITT_ERKLAERT → A-19 Rücknahme und A-20 Erstattung.
+
+| Rückfall | Was passiert |
+|---|---|
+| AB | Kunde nimmt den Widerruf zurück: nur mit Zustimmung von PPC (der Rücktritt ist eine einseitige Erklärung und wirkt sofort); Admin-Aufgabe. |
+| ZU: Frist abgelaufen | Der Button nimmt die Erklärung trotzdem an und bestätigt den Eingang; ppc-core prüft die Frist und schlägt Kulanz oder Ablehnung vor (Aufgabe), weil die Frist bei fehlender Belehrung bis zu 12 Monate länger läuft (§ 12 FAGG). |
+| FE: Bestellnummer unbekannt | Erklärung wird trotzdem gespeichert und bestätigt; Aufgabe „Zuordnen“. Ein Widerruf darf nicht an einem Tippfehler scheitern. |
+| FE: Firma widerruft | Kein gesetzliches Rücktrittsrecht; Antwort mit Hinweis und Angebot der Rückgabe nach den Regeln von PPC (Kap. 10). |
+| OK | Rücktritt erfasst, Frist für die Erstattung (14 Tage) läuft. |
+
+#### A-19 Rückgabe und Reklamation
+
+**Schritte:** Anmeldung im Konto oder über Support → Abholkosten gegen Einkaufswert → Abholung oder Entsorgung → Prüfung der Einheit → Gutschrift ([10](../docs/10-rueckgaben-guthaben.md)).
+
+| Rückfall | Was passiert |
+|---|---|
+| AB | „Rücksendung abbrechen“ bis zur Abholung. |
+| ZU | Ware nicht binnen 30 Werktagen (höchstens 7 Wochen) abgegeben bzw. Abholung zweimal erfolglos: Rückgabe erlischt mit Mail (O-91); beim Widerruf bleibt das Recht unberührt, die Erstattung darf aber bis zum Erhalt der Ware zurückgehalten werden (§ 14 Abs 3 FAGG). |
+| FE: Ware beschädigt oder unvollständig zurück | Wertminderung nur, wenn sie über die Prüfung hinausgeht (§ 15 FAGG); Abzug mit Fotos begründet; Aufgabe vor der Erstattung. |
+| FE: Datenträger mit Kundendaten | nur mit Löschauftrag oder Rückgabe an den Kunden; nie ohne Vermerk weiterverkauft ([10](../docs/10-rueckgaben-guthaben.md)). |
+| OK | GUTSCHRIFT_ERSTELLT; Einheit geprüft: Wiederverkauf, RMA (A-31) oder Entsorgung. |
+
+#### A-20 Erstattung
+
+**Schritte:** Betrag ermitteln (Verkaufspreis, anteilige Rabatte, ursprüngliche Lieferkosten bei Rücktritt) → Kundenguthaben → Auszahlung per Überweisung (Standard, wenn vereinbart) oder über das ursprüngliche Zahlungsmittel ([42](../docs/42-geschaeftsregeln-ablaeufe.md), Abschnitt 1).
+
+| Rückfall | Was passiert |
+|---|---|
+| ZU | Aufgabe 3 Tage vor Ablauf der 14-Tage-Frist; Überwachung zählt Erstattungen nahe der Frist. |
+| FE: Stripe-Erstattung `unklar` | Abgleich, nie zweite Erstattung ohne Abgleich (G-03). |
+| FE: Karte abgelaufen | Stripe leitet die Erstattung in der Regel an das neue Konto weiter; scheitert sie, Überweisung nach Rückfrage. |
+| OK | GUTHABEN_AUSZAHLUNG bzw. ERSTATTUNG_AUSGEFUEHRT; Mail. |
+
+#### A-31 Reklamation beim Lieferanten (RMA)
+
+| Rückfall | Was passiert |
+|---|---|
+| ZU | Erinnerung in der Admin-App, wenn der Lieferant nicht reagiert (Vorschlag: 10 Werktage). |
+| FE: abgelehnt | Einheit zurück; Entscheidung Wiederverkauf als Rückläufer, Ersatzteil oder Entsorgung; Kosten in den Ertrag je Einheit. |
+| OK | LIEFERANTENGUTSCHRIFT oder Tausch (neue Seriennummer verknüpft). |
+
+### 14. A-21 Mahnung und Kundensperre
+
+![Mahnung und Sperre](../diagramme/20_mahnung_sperre.png)
+
+**Schritte:** Fälligkeit → Tag 3 freundliche Erinnerung → Tag 14 1. Mahnung → Tag 28 2. Mahnung mit Ankündigung der Sperre → Tag 35 Kundensperre (Bestellstopp, bei Verträgen Leistungssperre nach [19](../docs/19-abos-hosting.md)) → danach Inkasso oder Abschreibung nach Entscheidung des Admins ([08](../docs/08-zahlung.md)).
+
+| Rückfall | Was passiert |
+|---|---|
+| AB: Zahlung kommt | jede Stufe endet sofort; Sperre automatisch aufgehoben (KUNDE_ENTSPERRT). |
+| AB: Kunde widerspricht der Forderung | Mahnlauf für diese Forderung angehalten, Aufgabe (Reklamation prüfen). |
+| ZU | jede Stufe ist eine Frist im Fristenlauf. |
+| FE: Mahnmail abgewiesen | A-28; die Mahnung liegt im Konto; ab der 2. Mahnung zusätzlich Brief (Vorschlag). |
+| FE: Teilzahlung | Mahnstufe bleibt, Betrag reduziert. |
+| OK | Forderung ausgeglichen oder abgeschrieben (FORDERUNG_ABGESCHRIEBEN, Admin-Stufe 3). |
+
+Eine Kundensperre wirkt sofort auf alle offenen Kassen (K-01) und auf Bestellungen vor der Annahme (Annahme gesperrt, Aufgabe).
+
+### 15. A-22 Abo und Hosting
+
+![Vertrag: Abo und Hosting](../diagramme/21_vertrag_abo.png)
+
+**Schritte:** Abschluss im Shop (Artikel mit Vertragsvorlage) oder per Angebot → bei Privat Zustimmung zum vorzeitigen Beginn → Vertragsbestätigung PDF/A → tägliche Abrechnung → Verlängerung, Änderung, Kündigung → Ende mit Datenrückgabe ([19](../docs/19-abos-hosting.md)).
+
+| Rückfall | Was passiert |
+|---|---|
+| AB beim Abschluss | wie Kasse (A-05); ein Vertrag entsteht erst mit der Annahme (A-06). |
+| AB: Rücktritt Privat | anteilige Zahlung bei vorzeitigem Beginn (§ 16 FAGG); A-18. |
+| AB: Kündigung | „Vertrag kündigen“ im Konto mit einem Klick, sofortige Bestätigung mit Enddatum. Zurücknehmen bis zum Enddatum möglich (KUENDIGUNG_ZURUECKGENOMMEN). |
+| ZU: Verlängerung | Erinnerung vor Ablauf der Kündigungsfrist; ohne Kündigung verlängert sich der Vertrag laut Vertrag. |
+| ZU: Ende | Datenrückgabe-Frist laut Vertrag; danach Löschung mit Protokoll (A-32), Hardware-Rückgabe bei Colocation mit Termin. |
+| FE: Zahlung bleibt aus | A-21, Leistungssperre ab der 2. Mahnung mit Frist; **Daten bleiben**, Strom bei Colocation bleibt. |
+| FE: Indexanpassung | Ankündigung mit Frist; Kunde kann laut Vertrag kündigen. |
+| FE: Upgrade während laufender Abrechnung | anteilig tagesgenau; Downgrade zum Periodenende. |
+| OK | VERTRAG_BEENDET, Daten zurückgegeben oder gelöscht, letzte Rechnung bezahlt. |
+
+### 16. A-23 Angebot und A-24 Schnellbestellung
+
+#### A-23 Angebot
+
+**Schritte:** Anfrage (auch ohne Konto, ALTCHA, höchstens 3 je Mail und Tag) → Angebot mit Gültigkeit 14 Tage → über 1.000 € oder mit Anmerkung zuerst Freigabe in der Admin-App → Versand → Annahme über Link → Warenkorb mit gesicherten Preisen → Kasse (A-05, K-04).
+
+| Rückfall | Was passiert |
+|---|---|
+| AB | Kunde lehnt ab (Link „Kein Interesse“) oder lässt verfallen. |
+| ZU | ANGEBOT_ABGELAUFEN; Annahme danach öffnet einen Warenkorb mit aktuellen Preisen und dem Hinweis auf die Änderung (wie 6.3). |
+| FE: Angebotspreis unter Mindestaufschlag | Angebot geht vor dem Versand in die Freigabe. |
+| FE: Ware nicht mehr verfügbar bei Annahme | K-07 in der Kasse. |
+| OK | ANGEBOT_ANGENOMMEN → Bestellung. |
+
+#### A-24 Schnellbestellung (Mail, CSV, API)
+
+Alle drei Wege erzeugen **nur einen Warenkorb-Entwurf**; bestellt wird immer in der Kasse (A-05). Damit gelten alle Rückfälle der Kasse automatisch.
+
+| Rückfall | Was passiert |
+|---|---|
+| ZU | Entwurf-Link 7 Tage; danach bleibt der Entwurf im Konto, bis der Kunde ihn löscht. |
+| FE: unbekannte Artikelnummer, Menge unlesbar | Zeile im Entwurf als „nicht erkannt“ mit Originaltext; nichts wird erraten. |
+| FE: Mail von unbekanntem Absender | nur Hinweis an den Absender, kein Entwurf; Admin informiert. |
+| FE: CSV zu groß, Formeln | Abweisung mit Grund; nur Artikelnummer und Menge werden gelesen. |
+| OK | Entwurf im Warenkorb; der Admin ist bei Mail-Bestellungen informiert. |
+
+### 17. Katalog und Preis: A-25 Import, A-26 Preisfreigabe
+
+**A-25 Import:** Preisliste des Distributors → Prüfung (Format, Plausibilität) → Kalkulation → Schutzregeln (±5 % gegen den zuletzt manuell freigegebenen Referenzpreis, Mindestaufschlag) → automatische Veröffentlichung oder A-26 → `NOTIFY` leert den Preis-Cache in ppc-core → statische Seiten werden neu erzeugt (seda).
+
+| Rückfall | Was passiert |
+|---|---|
+| ZU: Liste bleibt aus | Artikel des Distributors werden nach 48 h als „Verfügbarkeit wird geprüft“ angezeigt (Vorschlag); Preise bleiben. |
+| FE: Datei kaputt oder halb | ganzer Import verworfen (eine Transaktion), alter Stand bleibt, Aufgabe. |
+| FE: unplausibler Sprung (z. B. Preis 0 oder ×10) | nie automatisch veröffentlicht, A-26. |
+| FE: seda-Seiten nicht neu erzeugt | Kasse rechnet ohnehin neu (K-03); Überwachung meldet veraltete Preisversionen. |
+| OK | PREIS_VEROEFFENTLICHT mit Preisversion; laufende Kassen sehen die Änderung bei der nächsten Prüfung. |
+
+**A-26 Manuelle Preisfreigabe:** Admin-Stufe 3 (Passkey oder Freigabesitzung bis 15 min, [41](../docs/41-architektur-sicherheit-pruefung.md)). Nicht freigegeben nach 24 h → der alte Preis bleibt; ist der Einkaufspreis gestiegen und der Mindestaufschlag unterschritten, wird der Artikel bis zur Entscheidung auf „vorübergehend nicht bestellbar“ gesetzt (Vorschlag, O-94), damit nicht mit Verlust verkauft wird.
+
+### 18. Betrieb: A-27 Monatsabschluss, A-28 Mitteilungen, A-29 Schreibstopp, A-30 Release, A-32 Löschung, A-33 Support
+
+#### A-27 Monatsabschluss und Übergabe an die Steuerberatung
+
+| Rückfall | Was passiert |
+|---|---|
+| ZU: Monatsexport nicht freigegeben | Erinnerung am 5. und 10. des Folgemonats; die UVA-Frist (15. des übernächsten Monats) steht in der Aufgabe. |
+| FE: Abstimmung Stripe, Bank, Journal geht nicht auf | Export gesperrt, Differenzliste als Aufgabe; kein Export mit bekannter Differenz. |
+| FE: Korrektur nach dem Export | nur als Korrekturbuchung im neuen Monat mit Verweis; der alte Export bleibt im WORM unverändert. |
+| OK | BuErf-Paket übergeben und im WORM gesiegelt ([12](../docs/12-buchfuehrung-bmd.md)). |
+
+#### A-28 Mitteilungen
+
+| Rückfall | Was passiert |
+|---|---|
+| ZU: M-Con nimmt nicht an | Wiederholung mit Abstand (1, 5, 15, 60 min), dann Aufgabe. |
+| FE: abgewiesen (Bounce) | Aufgabe; Hinweis im Konto „Ihre Mail-Adresse ist nicht erreichbar“; rechtlich wichtige Mitteilungen liegen immer im Konto. |
+| OK | MAIL_ANGENOMMEN, wenn bekannt MAIL_ZUGESTELLT. |
+
+#### A-29 Schreibstopp und Wechsel des Schreibknotens
+
+![Schreibstopp](../diagramme/22_schreibstopp.png)
+
+Ist der synchrone Standby D2 länger als 60 s nicht synchron, stoppt D1 das Schreiben ([40](../docs/40-ausfallmodell-integritaet.md)). Für Kunden gilt G-07. Der Wechsel auf D2 erfolgt **manuell** mit Abschottung (Fencing) und neuer Generationsnummer.
+
+| Rückfall | Was passiert |
+|---|---|
+| AB | Admin kann den Wechsel abbrechen, solange D1 nicht abgeschottet ist. |
+| ZU | Statusseite zeigt den Stopp nach 2 min; Alarm an Wolfgang sofort. |
+| FE: beide Knoten weg | Wiederherstellung aus D3 (WAL-Archiv), danach Abgleich mit Stripe, Bank, Paketdienst und Mail-Ausgang für alle Vorgänge, die nach dem letzten archivierten Stand liegen. |
+| OK | Schreiben wieder möglich; Fristen um die Dauer des Stopps verlängert; Bericht im Betriebsbuch. |
+
+#### A-30 Release und Rückfall
+
+Erster Dienstag im Monat, 20:00 ([36](../docs/36-release-zyklus-rueckfall.md)). Rückfall auf die Vorversion, wenn die Abnahmeprüfungen nach dem Start scheitern. Datenbankänderungen sind deshalb immer **in zwei Schritten** gebaut (erst erweitern, eine Version später aufräumen), damit die Vorversion mit dem neuen Schema läuft. Laufende Kassen merken davon nur, dass der Kassenstand neu gerechnet wird.
+
+#### A-32 Datenlöschung und Aufbewahrung
+
+Fristen und Klassen in [39](../docs/39-datenklassen-loeschung.md). Rückfall: Daten mit gesetzlicher Aufbewahrung (7 Jahre BAO) werden **gesperrt** statt gelöscht; ein Löschantrag wird dann mit Begründung beantwortet. Ein Löschlauf, der scheitert, wird nicht still wiederholt, sondern als Aufgabe gemeldet.
+
+#### A-33 Support-Ticket
+
+Tickets laufen über das Ticketsystem ([11](../docs/11-support-nachverfolgung.md)). Rückfall: Ticketsystem nicht erreichbar → Mail-Eingang bleibt bestehen und wird nachträglich übernommen; Antwortfristen nach Betriebszeiten (SV-21).
+
+### 19. A-34 und A-35: Verbindungen zu Sicherheit und Herstellerpflichten
+
+| Auslöser in A-34/A-35 | Wirkung auf andere Abläufe |
+|---|---|
+| Rückruf oder Sicherheitswarnung zu einem Produkt ([44](../docs/44-herstellerpflichten-konformitaet.md)) | Artikel sofort gesperrt → K-02 in allen offenen Kassen, Bestellungen vor der Annahme bekommen eine Aufgabe, bereits gelieferte Einheiten werden über Seriennummer und Journal gefunden und die Kunden informiert. |
+| Schwachstelle in eigener Software (SW-xx, [46](../docs/46-lieferkette-sicherheitsnachweise.md)) | Release außer der Reihe möglich (A-30); Meldung an Kunden mit betroffener Version. |
+| Sicherheitsvorfall (VF-xx) | kann einen Schreibstopp auslösen (A-29); Meldepflichten mit Fristen nach NIS-2 bzw. CRA in [44](../docs/44-herstellerpflichten-konformitaet.md). |
+| Verpackungsmeldung, Pfand (P-xx, [45](../docs/45-ppwr-verpackung.md)) | Pfand für Mehrwegkisten wird in der Kasse als eigene Zeile geführt, sobald O-90 entschieden ist. |
+
+### 20. Tests der Rückfälle
+
+Jeder Rückfall in diesem Kapitel bekommt mindestens ein Testszenario in [tests/szenarien.md](../tests/szenarien.md). Die neuen Szenarien heißen **RF-01 ff.** (Rückfall) und werden mit den Simulatoren aus ShopTest (virtuelle Bank, virtueller Paketdienst, [31](../docs/31-schnittstellentests-risiko.md)) und einer gesteuerten Uhr ausgeführt, damit Fristen von Tagen in Sekunden ablaufen.
+
+| Nr. | Szenario | Ablauf |
+|---|---|---|
+| RF-01 | Preis steigt zwischen Kasse-Öffnen und Klick; Kunde nimmt an | A-05 |
+| RF-02 | Preis steigt; Kunde verschiebt die Position in eine neue Bestellliste; Warenwert fällt unter 100 €; Lieferart wechselt auf Paket; Kunde muss erneut bestätigen | A-05 |
+| RF-03 | Preis sinkt, Warenwert fällt unter 100 €, Gesamtbetrag steigt wegen Paketkosten: Bestätigung nötig, kein Hinweis allein | A-05 |
+| RF-04 | Aktionscode läuft um Mitternacht ab, während die Kasse offen ist | A-05 |
+| RF-05 | Zwei Kollegen bestellen gleichzeitig gegen dasselbe Firmenbudget | A-05, A-07 |
+| RF-06 | Doppelklick auf den Bestellbutton, auch mit 2 Browserfenstern | A-05 |
+| RF-07 | Stripe-Seite geschlossen; nach 30 min verfällt sie; nach 24 h erlischt die Bestellung; Reservierungen sind frei | A-09, A-06 |
+| RF-21 | Kunde mit Sofortannahme bestellt 3.000 € auf Rechnung: keine PPC-Freigabe, sofort AUFTRAG_ANGENOMMEN, AGB/ARA/elektronische Zustellung bestätigt | A-05, A-06 |
+| RF-08 | Webhook kommt nie; Abgleichlauf findet die Zahlung | A-09 |
+| RF-09 | Vorkasse wird am 4. Werktag bezahlt: Guthaben und Mail mit zwei Möglichkeiten | A-10, A-12 |
+| RF-10 | Firmenfreigabe nach 14 Tagen verfallen | A-07 |
+| RF-11 | Firmenfreigabe nötig und danach PPC-Freigabe: Reihenfolge, Mails | A-07, A-08 |
+| RF-12 | Einkaufspreis steigt während der Firmenfreigabe um 8 %: Verkaufspreis bleibt festgeschrieben | A-07 |
+| RF-13 | Paketdienst antwortet beim Anlegen nicht: kein zweites Etikett | A-16 |
+| RF-14 | Widerruf mit falscher Bestellnummer: trotzdem bestätigt, Aufgabe | A-18 |
+| RF-15 | Erstattung bei abgelaufener Karte | A-20 |
+| RF-16 | Zahlung während der 2. Mahnung: Sperre wird nicht gesetzt | A-21 |
+| RF-17 | Schreibstopp während der Kasse: Warenkorb bleibt, nichts belastet | A-29, A-05 |
+| RF-18 | Kundensperre während einer offenen Kasse | A-21, A-05 |
+| RF-19 | Rückruf eines Artikels mit offenen Kassen und Bestellungen | A-35, A-05 |
+| RF-20 | Release mit Rückfall während offener Kassen | A-30 |
+
+### 21. Entscheidungen und offene Punkte aus diesem Kapitel
+
+| Nr. | Frage | Stand |
+|---|---|---|
+| O-91 | Zeitgrenzen | **entschieden 9.12.2026:** Sitzung solange aktiv, höchstens 12 h, Warenkorb endet mit der Sitzung (präzisiert 01:59); Kassenstand 30 min; Stripe 30 min; Online-Bestellung 24 h; Vorkasse 3 Werktage; PPC-Freigabe 2 Werktage; Rückgabe 30 Werktage (höchstens 7 Wochen); Zustellung 2 Versuche |
+| O-92 | Annahme erst nach Zahlung bzw. Freigabe | **entschieden 9.12.2026:** ja; zusätzlich Kunden mit **Sofortannahme** (normale Kasse mit AGB, ARA-Hinweis, elektronischer Zustellung, dann sofortige automatische Annahme auf Rechnung oder SEPA-Einzug) |
+| O-93 | Preis während der Freigabe | **entschieden 9.12.2026:** Preis wird mit dem Bestellbutton festgeschrieben und ändert sich bis zur Freigabe nicht mehr |
+| O-94 | „Vorübergehend nicht bestellbar“, wenn der Mindestaufschlag unterschritten ist und die Preisfreigabe aussteht (A-26) | Vorschlag, offen |
+
+## Neuheiten: Verfahren für Förderanträge (Förder-Baukasten)
+
+Stand: Plan 1.0.14, 9. Dezember 2026. Verantwortlich: Ing. Wolfgang Preier, Penguin Power Communication (PPC), Pilgersdorf.
+
+### Wozu dieser Ordner da ist
+
+Der Plan für PPCShop ist groß (47 Kapitel). Ein Förderantrag braucht aber meist nur einen Teil davon, und Gutachter wollen schnell sehen: **Was ist hier neu? Was gibt es noch nicht als Open Source? Was bringt es anderen?**
+
+Deshalb sind die Verfahren, die es nach unserer Recherche **so nicht als Open Source gibt**, hier als **eigene, in sich geschlossene Dokumente** herausgelöst. Jedes Dokument
+
+- lässt sich **allein** vorlegen (es erklärt seine Begriffe selbst und verweist nur zur Vertiefung auf Kapitel des Plans);
+- folgt **demselben Aufbau** (unten), damit Gutachter mehrere Dokumente leicht vergleichen können;
+- nennt den **Stand der Technik mit Quellen** ([Quellenverzeichnis](../quellen/README.md)) und sagt ehrlich, was es schon gibt;
+- schätzt den **Reifegrad (TRL)** nach der Definition der Europäischen Kommission [T-30] und den **Aufwand** in Modulwochen aus [Kap. 17](../docs/17-umsetzungsplan.md);
+- nennt die **Lizenz**: Der Code von PPCShop steht unter Apache-2.0, die Dokumentation unter CC0 (Repository PPCShop), ShopPlan ist öffentlich.
+
+**Wichtig für die Wortwahl:** Aussagen wie „gibt es nicht als Open Source“ sind immer als **„nach unserer Recherche vom <Datum> nicht bekannt“** formuliert und nennen, wonach gesucht wurde. So bleibt der Antrag ehrlich, auch wenn morgen jemand etwas Ähnliches veröffentlicht.
+
+### Die Neuheiten im Überblick
+
+| Nr. | Verfahren | Kurz gesagt | Kapitel im Plan | TRL heute → Ziel |
+|---|---|---|---|---|
+| [N-01](../neuheiten/N-01-gebundene-kasse.md) | **Gebundene Kasse mit Prüfkette und Änderungsdialog** | Der Kunde bestellt genau das, was er gesehen hat; jede Änderung seit dem Anzeigen wird erklärt, mit allen Folgen | 47 (A-05), 42 | 2 → 7 |
+| [N-02](../neuheiten/N-02-journal-pqc-siegel.md) | **Geschäftsjournal in derselben Transaktion mit hybriden Post-Quanten-Siegeln** | Jeder Geschäftsvorfall ist nachträglich unveränderbar und auch gegen künftige Quantenrechner geschützt nachweisbar | 06, 40 | 3 → 7 |
+| [N-03](../neuheiten/N-03-uebergabe-qr-passkey.md) | **Übergabe mit QR-Code ohne Personendaten und Passkey-Bestätigung im Browser** | Lieferung ohne App, ohne Datenleck am Paket, mit fälschungssicherem Nachweis | 09, 41 | 2 → 7 |
+| [N-04](../neuheiten/N-04-b2b-freigaben.md) | **Zweistufige B2B-Freigabe: Freigaberecht je Account und kumulierte Lieferanten-Bestellgrenze** | Firmen steuern, wer was bestellen darf; der Händler begrenzt sein Risiko; beides in einem Ablauf mit Fristen | 35, 08, 47 (A-07, A-08) | 2 → 7 |
+| [N-05](../neuheiten/N-05-herstellerpflichten-kmu.md) | **Herstellerpflichten-Werkbank für Kleinstunternehmen** | CRA, Verpackungsverordnung, KI-Verordnung, Produktsicherheit als laufende Abläufe im Shop statt als Papier | 44, 45, 46 | 2 → 6 |
+| [N-06](../neuheiten/N-06-simulatoren-bank-paket.md) | **Realistische Simulatoren für EBICS-Bank und Paketdienst mit gesteuerter Uhr** | Zahlungs- und Versandfehler gefahrlos testen, Fristen von Wochen in Sekunden | 31, ShopTest | 4 → 7 |
+| [N-07](../neuheiten/N-07-rueckfall-vertrag.md) | **Rückfall-Vertrag für Geschäftsabläufe** | Jeder Ablauf hat Abbruch, Zeitüberschreitung, Fehler und Abschluss vorab festgelegt, prüfbar und getestet | 47, 40 | 2 → 7 |
+| [N-08](../neuheiten/N-08-lokale-ki-gepruefte-werkzeuge.md) | **Lokale, optionale KI mit geprüften Werkzeugen** | KI hilft beim Verkauf, ohne Kundendaten abzugeben, ohne Preise zu erfinden und ohne selbst zu handeln | 34, 04 | 3 → 6 |
+
+### Wie man einen Antrag zusammenstellt
+
+| Förderziel (Beispiele) | passende Dokumente | dazu aus dem Plan |
+|---|---|---|
+| Quelloffene Infrastruktur, Vertrauen, Sicherheit (z. B. NLnet NGI Zero [T-36]) | N-02, N-06, N-07 | Kap. 06, 40, 41, 46 |
+| Digitalisierung von Kleinstunternehmen, E-Commerce | N-01, N-04, N-03 | Kap. 00, 35, 42, 47 |
+| Cybersicherheit und Regelkonformität (CRA, NIS-2) | N-05, N-02 | Kap. 44, 46 |
+| Kreislaufwirtschaft, Verpackung | N-05 | Kap. 45 |
+| Vertrauenswürdige KI | N-08 | Kap. 34, 44 (Abschnitt 8) |
+
+Für jeden Antrag empfohlen: das jeweilige N-Dokument, die [Übersicht (Kap. 00)](../docs/00-uebersicht.md), das [Quellenverzeichnis](../quellen/README.md) und, wenn Gutachter das Ganze sehen wollen, das [Gesamtdokument](../gesamt/shopplan-gesamt.md). Für Leser ohne Fachwissen gibt es die Buchfassung [„Einfach erklärt“](../buch/README.md).
+
+### Aufbau jedes Neuheiten-Dokuments
+
+1. **Kurzfassung** (fünf Sätze, auch für Nicht-Fachleute)
+2. **Problem** (wer hat es, wie oft, was kostet es)
+3. **Stand der Technik** (was es gibt, mit Quellen; was fehlt)
+4. **Lösung** (wie es funktioniert, Schritt für Schritt)
+5. **Was daran neu ist** (in nummerierten Punkten, einzeln prüfbar)
+6. **Nutzen** (für PPC, für andere Kleinstunternehmen, für Kunden, für Europa)
+7. **Reifegrad und Arbeitspakete** (TRL heute und Ziel, Modulwochen, Abnahmekriterien)
+8. **Risiken und Grenzen**
+9. **Offenheit** (Lizenz, Wiederverwendbarkeit, Schnittstellen)
+10. **Verweise** (Kapitel des Plans, Quellen)
+
+## N-01 Gebundene Kasse mit Prüfkette und Änderungsdialog
+
+Teil des Förder-Baukastens ([Übersicht](../neuheiten/README.md)). Plan 1.0.14, 9.12.2026. Vertiefung: [Kap. 47, Abschnitt 6](../docs/47-ablaeufe-rueckfaelle.md).
+
+### 1. Kurzfassung
+
+In einem Online-Shop vergehen zwischen dem Anzeigen der Kasse und dem Klick auf „Zahlungspflichtig bestellen“ oft Minuten, manchmal Stunden. In dieser Zeit ändern sich Preise, Lagerbestände, Aktionen, Budgets und Freigabegrenzen. Die **gebundene Kasse** bindet jede Bestellung an genau die Fassung, die der Kunde gesehen hat (den **Kassenstand** mit Prüfsumme), prüft beim Klick alle Regeln in einer festen **Prüfkette** neu und zeigt jede Abweichung samt allen **Folgen** verständlich an. Der Kunde entscheidet je Position: annehmen, löschen, in eine Bestellliste verschieben, Menge ändern, alles löschen oder ein Angebot anfordern. Danach wird die ganze Kette neu gerechnet, bis nichts mehr offen ist.
+
+### 2. Problem
+
+- **Kleinhändler mit Distributor-Ware** haben viele Preisänderungen: PPC rechnet mit bis zu 10 Preisänderungen je Artikel und Tag ([Kap. 07](../docs/07-import-preis.md)). Bei 1.000 Artikeln sind das bis zu 10.000 Änderungen täglich.
+- **Folgeeffekte sind unsichtbar:** Ein *gesunkener* Preis kann den Warenwert unter eine Versandgrenze drücken und den Gesamtbetrag *erhöhen* (bei PPC: unter 100 € Paket statt freier Zustellung). Ein gestiegener Preis kann ein Firmenbudget sprengen und eine Freigabe auslösen.
+- **Recht:** Verbraucher müssen unmittelbar vor der Bestellung den Gesamtpreis mit allen Kosten sehen, und der Bestellknopf muss auf die Zahlungspflicht hinweisen (Art. 8 Abs. 2 [EU-VRRL], § 8 [AT-FAGG]). Eine Bestellung zu einem anderen als dem angezeigten Preis ist ein Streitfall.
+- **Gleichzeitigkeit:** Zwei Mitarbeiter einer Firma bestellen gleichzeitig gegen dasselbe Monatsbudget; zwei Browserfenster bestellen denselben Warenkorb.
+
+### 3. Stand der Technik
+
+- Verbreitete quelloffene Shopsysteme rechnen den Warenkorb bei jeder Änderung neu. Shopware 6 liefert dabei Probleme als Liste `errors` zusammen mit dem neu berechneten Warenkorb zurück, z. B. für Lagergrenzen oder ungültige Aktionscodes [T-31], [T-32]. Die Hinweise werden einzeln angezeigt; eine Darstellung der **Folgekette** (Preis → Versandart → Kosten → Budget → Freigabe) ist dort nicht beschrieben.
+- Zahlungsanbieter begrenzen nur die Lebensdauer der Zahlungsseite (Stripe: 30 Minuten bis 24 Stunden [T-14]); was der Shop davor anzeigt, bleibt Sache des Shops.
+- Datenbanken bieten Zeilensperren für gleichzeitige Zugriffe [T-12]; das ist Handwerkszeug, keine fertige Kassenlogik.
+- **Nach unserer Recherche vom 9.12.2026** (gesucht: quelloffene Shopsysteme mit an den angezeigten Stand gebundener Bestellung, Prüfsumme, vollständiger Neuprüfung inklusive B2B-Budgets und Lieferanten-Bestellgrenze und Kundendialog je Position mit „in Bestellliste verschieben“) ist uns **keine** quelloffene Umsetzung bekannt, die diese Teile zusammenführt.
+
+### 4. Lösung
+
+1. **Kassenstand:** Jede angezeigte Kasse ist eine nummerierte Fassung mit Prüfsumme über alle Zeilen, Kosten, Steuern, Rabatte und Prüfergebnisse. Sie gilt 30 Minuten.
+2. **Prüfkette K-01 bis K-20** in fester Reihenfolge: Konto, Artikel, Preis, Angebotspreis, Menge, Staffel, Verfügbarkeit, Pflicht-Zusatzleistung, Aktionscode, Gutschein, Mindestdeckungsbeitrag, Zustellstaffel, Zustellgebiet, Lieferkosten, Termin, Steuer, Zahlart, Firmenbudget, Lieferanten-Bestellgrenze, Pflichtinformationen. Jeder Schritt liefert *in Ordnung*, *Hinweis*, *Bestätigung nötig*, *Hindernis* oder *Umleitung (Freigabe)*.
+3. **Regel „jede Zeile zählt“:** Steigt irgendeine Kostenzeile oder der Gesamtbetrag, braucht es eine Bestätigung, auch wenn der Auslöser eine Preissenkung war.
+4. **Änderungsdialog:** alter und neuer Wert, Unterschied, Grund, Folgen in Klartext; Möglichkeiten je Position und für alles.
+5. **Ganze Kette neu** nach jeder Entscheidung; ein Kreislauf ist ausgeschlossen, weil die Kette nur vorwärts rechnet.
+6. **Bestellen in einer Transaktion:** Kette neu mit Zeilensperren auf Budget, Grenze, Gutscheine, Bestand; Prüfsumme vergleichen; nur bei Gleichheit entsteht die Bestellung mit Reservierungen (jede mit Ablaufzeit) und Journal-Ereignis. Die Zahlungsseite entsteht erst danach.
+7. **Abbruch und Zeit:** Abbruch hinterlässt nichts; abgelaufene Kassenstände werden neu berechnet; Doppelklick und zweites Fenster erzeugen keine zweite Bestellung.
+
+Grafiken: [Kasse](../diagramme/13_kasse_ablauf.png), [Preisänderung](../diagramme/14_kasse_preisaenderung.png).
+
+### 5. Was daran neu ist
+
+1. Bindung der Bestellung an eine **Prüfsumme des angezeigten Kassenstands** statt an den Warenkorb.
+2. **Folgekette** als Teil der Anzeige: der Kunde sieht nicht nur „Preis geändert“, sondern was dadurch mit Versand, Steuer, Budget und Freigabe passiert.
+3. Regel **„jede Zeile zählt“** statt „Preis gesunken = gut“.
+4. **„In Bestellliste verschieben“** als gleichwertige Antwort auf eine Preisänderung (Kauf aufschieben, ohne den Bedarf zu verlieren).
+5. **B2B-Budgets und Lieferanten-Bestellgrenze in derselben Prüfkette** wie Verbraucherpflichten, mit Zeilensperren gegen Doppelverbrauch.
+
+### 6. Nutzen
+
+- **Kunden:** keine Überraschungen, weniger Abbrüche aus Misstrauen, klare Entscheidungen.
+- **Händler:** keine Streitfälle über Preise, weniger Stornos, keine Verluste durch veraltete Preise.
+- **Andere Kleinstunternehmen:** die Prüfkette ist als Bibliothek wiederverwendbar; die Regeln sind Daten, nicht fest verdrahtet.
+- **Europa:** praktische Umsetzung der Verbraucherinformation nach [EU-VRRL] und der Preisangaben nach [EU-OMNIBUS] (niedrigster Preis der letzten 30 Tage bei Ermäßigungen, [AT-PRAG] § 9a).
+
+### 7. Reifegrad und Arbeitspakete
+
+TRL heute **2** (Konzept beschrieben), Ziel **7** (im Echtbetrieb bei PPC erprobt) [T-30].
+
+| Arbeitspaket | Aufwand (Schätzung) | Abnahme |
+|---|---|---|
+| Kassenstand, Prüfsumme, Bestellen in einer Transaktion | 1 Woche (in Woche 9 des Plans) | RF-06, RF-17 |
+| Prüfkette K-01 bis K-20 als Regelbibliothek | 1,5 Wochen | Szenarien VK, RF-01 bis RF-05 |
+| Änderungsdialog und Bestellliste | 0,5 Wochen | RF-01 bis RF-04, Barrierefreiheit |
+| Fristenlauf und Reservierungen | 0,5 Wochen | RF-07 |
+
+### 8. Risiken und Grenzen
+
+- Mehr Hinweise können Kunden auch nerven; deshalb unterscheidet die Kette streng zwischen Hinweis und Bestätigung.
+- Die Neuprüfung kostet Rechenzeit; bei 100 Bestellungen am Tag (Mengengerüst, [Kap. 01](../docs/01-anforderungen.md)) ist das unkritisch, für große Shops wäre ein Leistungstest nötig.
+
+### 9. Offenheit
+
+Apache-2.0. Regelbibliothek in Rust ohne Abhängigkeit von PPC-Daten; Schnittstelle: Warenkorb rein, Kassenstand mit Ergebnissen raus.
+
+### 10. Verweise
+
+Kapitel [42](../docs/42-geschaeftsregeln-ablaeufe.md), [47](../docs/47-ablaeufe-rueckfaelle.md), [08](../docs/08-zahlung.md), [09](../docs/09-lieferung.md), [35](../docs/35-verkauf-firmenfunktionen.md). Quellen: [EU-VRRL], [AT-FAGG], [EU-OMNIBUS], [AT-PRAG], [T-12], [T-14], [T-31], [T-32] im [Quellenverzeichnis](../quellen/README.md).
+
+## N-02 Geschäftsjournal in derselben Transaktion mit hybriden Post-Quanten-Siegeln
+
+Teil des Förder-Baukastens ([Übersicht](../neuheiten/README.md)). Plan 1.0.14, 9.12.2026. Vertiefung: [Kap. 06](../docs/06-journal.md), [Kap. 40](../docs/40-ausfallmodell-integritaet.md).
+
+### 1. Kurzfassung
+
+Jeder Geschäftsvorfall eines Kleinunternehmens (Wareneingang, Verkauf, Rechnung, Zahlung, Rückgabe) wird **in derselben Datenbank-Transaktion** wie der Vorgang selbst in ein unveränderliches Journal geschrieben. Die Einträge sind mit SHA-256 verkettet, täglich in einem Merkle-Baum zusammengefasst und mit **zwei Unterschriften** gesiegelt: einer klassischen (Ed25519) und einer, die auch gegen künftige Quantenrechner standhält (ML-DSA-65 nach FIPS 204). Kunden, Steuerprüfer und Gutachter können mit einem quelloffenen Prüfprogramm **lokal** nachprüfen, dass ein Beleg zum veröffentlichten Tagesstand gehört, ohne andere Daten zu sehen.
+
+### 2. Problem
+
+- Buchhaltung und Abgabenordnung verlangen, dass Aufzeichnungen nicht so verändert werden, dass der ursprüngliche Inhalt nicht mehr feststellbar ist (§ 131 [AT-BAO], § 190 [AT-UGB]). Kleinunternehmen erfüllen das meist nur durch das Vertrauen in eine Software eines Anbieters.
+- Zwei Speicherorte (Geschäftsdaten hier, Protokoll dort) erzeugen Zwischenzustände: Vorgang gespeichert, Protokoll fehlt – oder umgekehrt.
+- Signaturen, die heute geleistet werden, müssen Belege **7 bis 10 Jahre** tragen (Aufbewahrung, OSS 10 Jahre, [Kap. 39](../docs/39-datenklassen-loeschung.md)). NIST hat 2024 die ersten Post-Quanten-Standards veröffentlicht [T-01], [T-02], [T-03], weil klassische Verfahren langfristig gefährdet sind.
+
+### 3. Stand der Technik
+
+- **Manipulationsevidente Datenbanken** gibt es quelloffen, z. B. immudb (Apache-2.0) [T-33]. Sie sind ein **eigenes** System neben der Geschäftsdatenbank, also wieder zwei Speicherorte.
+- **Transparenz-Logs** mit Merkle-Bäumen sind seit Certificate Transparency bewährt [T-13], [T-38].
+- **PostgreSQL** bietet geschützte Funktionen mit Rechtetrennung (`SECURITY DEFINER`) [T-11].
+- **Post-Quanten-Signaturen** sind standardisiert (ML-DSA, FIPS 204 [T-02]); ihr Einsatz in Belegen kleiner Unternehmen ist uns nicht bekannt.
+- **Nach unserer Recherche vom 9.12.2026** (gesucht: quelloffene Shop- oder Warenwirtschaftssysteme mit Journal in derselben Transaktion, Hash-Kette, täglichem Merkle-Siegel, hybrider Ed25519/ML-DSA-Signatur und lokalem Prüfprogramm für Kunden) ist uns **keine** Umsetzung bekannt, die diese Teile verbindet.
+
+### 4. Lösung
+
+1. `journal.buchen(antrag)` ist die einzige Schreibstelle, Eigentum der Rolle `ppc_ledger`; die Anwendung darf nur aufrufen, nicht ändern oder löschen.
+2. Gleiche Transaktion: scheitert das Journal, scheitert der Vorgang. Es gibt keinen Postausgang und keine Zwischenzustände.
+3. **Hash-Vertrag** Version 1: genau festgelegte Bytefolge mit Domänentrenner, Nutzdaten kanonisch nach RFC 8785 [T-39], Beträge als ganze Cent, keine Personendaten im Klartext; Testvektoren im Repository.
+4. **Tagessiegel:** Merkle-Wurzel über alle Belege des Tages, signiert mit Ed25519 [T-05] **und** ML-DSA-65 [T-02], abgelegt in einem WORM-Speicher mit Objektsperre und öffentlich gemacht.
+5. **Prüfpaket** zu jedem Beleg: Original, getrenntes signiertes Manifest mit Merkle-Beweis, Schlüsselhistorie, Prüfprogramm `ppc-pruefen` (Programm und Browser-Version, die lokal rechnet).
+6. Vorwärtsverträglichkeit: unbekannte neuere Ereignisse werden mitgeprüft, nie verworfen; Rückfall auf ältere Programmversionen ohne Bruch der Kette.
+
+Grafik: [Schutz des Journals](../diagramme/06_journal_integritaet.png).
+
+### 5. Was daran neu ist
+
+1. Unveränderlichkeit **in** der Geschäftsdatenbank und **in derselben Transaktion**, ohne zweites System.
+2. **Hybride Siegel** (klassisch + Post-Quanten) für kaufmännische Belege eines Kleinstunternehmens.
+3. **Merkle-Beweis je Beleg** für Kunden: Nachprüfbarkeit ohne Offenlegung fremder Daten.
+4. Ein **veröffentlichter Hash-Vertrag** mit Testvektoren, damit Dritte eigene Prüfprogramme schreiben können.
+
+### 6. Nutzen
+
+- **Steuerprüfung und Gericht:** nachprüfbare Unveränderlichkeit statt Vertrauen.
+- **Kunden:** prüfbare Rechnungen und Berichte.
+- **Andere Kleinstunternehmen:** übertragbar auf jede PostgreSQL-Anwendung; das Muster braucht keine Spezialdatenbank.
+- **Europa:** praktische Erprobung von Post-Quanten-Signaturen im Alltag kleiner Firmen.
+
+### 7. Reifegrad und Arbeitspakete
+
+TRL heute **3** (Vertrag, Datenmodell, Testvektoren festgelegt), Ziel **7** [T-30].
+
+| Arbeitspaket | Aufwand | Abnahme |
+|---|---|---|
+| `journal.buchen()`, Rollen, Hash-Vertrag, Testvektoren | Woche 2 des Plans | JOU-Szenarien, Testvektoren in drei Programmen gleich |
+| ppc-signer (Ed25519 + ML-DSA-65), Tagessiegel, WORM | Woche 2 | Siegel prüfbar mit unabhängiger Bibliothek |
+| Merkle-Beweise und `ppc-pruefen` (Programm + Browser) | 1 Woche | Kunde prüft eine Rechnung offline |
+
+### 8. Risiken und Grenzen
+
+- Das Journal beweist **Unverändertheit**, nicht **Richtigkeit** der Eingabe.
+- Bibliotheken für ML-DSA sind jung; Auswahl und Prüfung in Woche 2; Schlüsselwechsel ist im Vertrag vorgesehen (Schlüsselhistorie).
+- Ein qualifizierter Zeitstempel (O-21) ist zusätzlich geplant und kostet laufend.
+
+### 9. Offenheit
+
+Apache-2.0; Hash-Vertrag und Testvektoren CC0. `ppc-pruefen` ist bewusst ohne Abhängigkeit vom Shop nutzbar.
+
+### 10. Verweise
+
+Kapitel [06](../docs/06-journal.md), [40](../docs/40-ausfallmodell-integritaet.md), [14](../docs/14-sicherheit-pqc.md), [41](../docs/41-architektur-sicherheit-pruefung.md). Quellen: [AT-BAO], [AT-UGB], [T-01], [T-02], [T-03], [T-05], [T-11], [T-13], [T-33], [T-38], [T-39].
+
+## N-03 Übergabe mit QR-Code ohne Personendaten und Passkey-Bestätigung im Browser
+
+Teil des Förder-Baukastens ([Übersicht](../neuheiten/README.md)). Plan 1.0.14, 9.12.2026. Vertiefung: [Kap. 09](../docs/09-lieferung.md), [Kap. 41](../docs/41-architektur-sicherheit-pruefung.md).
+
+### 1. Kurzfassung
+
+Kleine Händler mit eigener Zustellung brauchen einen Übergabenachweis, haben aber keine eigene Zusteller-App und keine Scanner. PPC klebt auf jedes Paket einen QR-Code, der **nur eine zufällige, widerrufbare Adresse** enthält, keine Namen, keine Adresse, keinen Inhalt. Wer ihn mit einer normalen Handy-Kamera scannt, sieht ohne Anmeldung nichts Persönliches. Der **Zusteller** sieht nach Anmeldung mit seinem **Passkey** die Übergabe; der **Empfänger** kann denselben Code selbst scannen und den Empfang mit **seinem** Passkey bestätigen. Jede Bestätigung ist eine kryptografische Unterschrift über die angezeigten Daten und landet im unveränderlichen Journal (N-02).
+
+### 2. Problem
+
+- Klassische Zustellnachweise sind Unterschriften auf Papier oder auf dem Gerät eines Paketdienstes; kleine Händler haben beides nicht.
+- QR-Codes und Etiketten mit Personendaten sind ein Datenschutzproblem ([EU-DSGVO] Art. 5 und 25: Datenminimierung, Datenschutz durch Technikgestaltung).
+- Apps für Zusteller kosten Entwicklung für zwei Plattformen und Freigaben in App-Stores.
+
+### 3. Stand der Technik
+
+- **Passkeys** (WebAuthn [T-06]) sind in allen gängigen Browsern verfügbar und erzeugen eine Signatur über eine vom Server vorgegebene Herausforderung.
+- Paketdienste bieten Empfangsnachweise in ihren eigenen Apps und Geräten; diese sind nicht quelloffen und nicht für eigene Zustellung kleiner Händler nutzbar.
+- **Nach unserer Recherche vom 9.12.2026** (gesucht: quelloffene Lösungen für Zustellnachweise ohne App, mit datenfreiem QR-Code, Passkey-Bestätigung durch Zusteller **oder** Empfänger und Eintrag in ein Hash-Journal) ist uns **keine** solche Lösung bekannt.
+
+### 4. Lösung
+
+1. **Etikett:** QR mit `konto.ppcshop.online/p/<zufällige ID>`; Name und Adresse stehen nur gedruckt auf dem Versandetikett.
+2. **Drei Sichten** je nach Berechtigung: unbekannt (nur PPC-Kontakt), Zusteller (Übergabe), Empfänger (Empfang, Rückgabe).
+3. **Bestätigung** über WebAuthn: die Herausforderung enthält den Hash der angezeigten Daten (Positionen, Seriennummern, Zeit); Speicherung mit Zusteller-ID, Standort und Zeitpunkt; Journal-Ereignis UEBERGABE.
+4. **Einmaliger Übergabecode** zusätzlich, ID widerrufbar.
+5. **Ohne lesbaren Code:** derselbe Ablauf im Kundenkonto.
+6. **Rückgabe** mit demselben Code (Empfänger scannt das Etikett am zurückgehenden Paket).
+
+### 5. Was daran neu ist
+
+1. **Datenfreier** Code am Paket, dessen Bedeutung erst durch die Anmeldung entsteht.
+2. **Wahlweise Zusteller oder Empfänger** bestätigen mit eigenem Passkey; kein Gerät des Zustellers nötig.
+3. Übergabe-Signatur **über den Hash der angezeigten Daten** und Eintrag ins Hash-Journal.
+4. Alles im **Browser**, keine App, keine eigene Zertifizierungsstelle.
+
+### 6. Nutzen
+
+Weniger Streit über Zustellungen, kein Datenleck am Paket, keine App-Kosten. Übertragbar auf Handwerker, Apotheken-Botendienste, Vereine und jede Organisation, die Ware übergibt.
+
+### 7. Reifegrad und Arbeitspakete
+
+TRL heute **2**, Ziel **7** [T-30].
+
+| Arbeitspaket | Aufwand | Abnahme |
+|---|---|---|
+| Paketseite, QR-Etikett, Signierseite | Woche 10 des Plans | ZUS-Szenarien |
+| Zustellseite mit Passkey, Standort, Wake Lock | Woche 17 | Zustellung in echter Tour |
+
+### 8. Risiken und Grenzen
+
+Passkeys auf fremden Handys (Empfänger ohne Konto) sind nicht möglich; dann Unterschrift am Gerät des Zustellers. Standortdaten von Mitarbeitern brauchen Betriebsvereinbarung bzw. Zustimmung ([AT-ARBVG] §§ 96, 96a; [AT-AVRAG] § 10).
+
+### 9. Offenheit
+
+Apache-2.0; die Seiten nutzen nur offene Webstandards.
+
+### 10. Verweise
+
+Kapitel [09](../docs/09-lieferung.md), [41](../docs/41-architektur-sicherheit-pruefung.md), [47](../docs/47-ablaeufe-rueckfaelle.md) (A-15, A-16). Quellen: [EU-DSGVO], [AT-ARBVG], [AT-AVRAG], [T-06].
+
+## N-04 Zweistufige B2B-Freigabe: Freigaberecht je Account und kumulierte Lieferanten-Bestellgrenze
+
+Teil des Förder-Baukastens ([Übersicht](../neuheiten/README.md)). Plan 1.0.14, 9.12.2026. Vertiefung: [Kap. 35](../docs/35-verkauf-firmenfunktionen.md), [Kap. 47](../docs/47-ablaeufe-rueckfaelle.md) (A-07, A-08).
+
+### 1. Kurzfassung
+
+90 % der Kunden von PPC sind Firmen. In Firmen bestellt oft jemand anderer als der, der entscheidet. PPCShop verbindet **zwei unabhängige Freigaben** in einem Ablauf: Die **Firma** legt fest, welche Accounts Bestellungen über einem Budget freigeben dürfen (Freigaberecht je Account, für alle sichtbar), und der **Händler** begrenzt sein eigenes Risiko mit einer **kumulierten Bestellgrenze** über offene Bestellungen, offene Rechnungen und den neuen Warenkorb. Zuerst entscheidet die Firma, dann der Händler. Preise und Bestände während der Wartezeit sind geregelt, Fristen ebenso.
+
+### 2. Problem
+
+- Budgets und Freigaben sind in Kleinbetrieben ohne Einkaufsabteilung meist informell (Zuruf, Mail) und nicht nachvollziehbar.
+- Kleine Händler liefern auf Rechnung und tragen ein Ausfallrisiko, ohne Kreditversicherung.
+- Wer freigeben darf, ist oft unklar („Darf der Admin das?“).
+
+### 3. Stand der Technik
+
+Große B2B-Plattformen und Einkaufssysteme kennen Freigabe-Workflows, oft über Punchout-Kataloge (OCI, cXML; bei PPC als spätere Erweiterung X-10 vorgesehen). Quelloffene Shops bieten B2B-Funktionen meist als kostenpflichtige Erweiterungen. **Nach unserer Recherche vom 9.12.2026** (gesucht: quelloffene Shops mit Freigaberecht als sichtbarem Merkmal je Account, Gleichstellung von Kunden-Admin und Händler-Admin bei der Freigabe, Reihenfolge Firmenfreigabe vor Händlerfreigabe und kumulierter Grenze über Bestellungen und offene Posten) ist uns **keine** Umsetzung bekannt, die das in einem Ablauf mit Fristen und Preisschutz verbindet.
+
+### 4. Lösung
+
+1. **Budgets:** 0, je Mitarbeiter und Monat, je Firma und Monat.
+2. **Freigaberecht** als Merkmal am Account, beim Kunden hinterlegt und auf der Seite „Freigaben“ für alle Benutzer der Firma sichtbar; Änderungen sind Journal-Ereignisse mit Mail an den Inhaber.
+3. **Gleichgestellt:** Entscheider, Kunden-Admin und PPC-Admin (nach persönlicher Vereinbarung, mit AGB-Klausel). Erste Entscheidung gilt; Selbstfreigabe gesperrt.
+4. **Kumulierte Lieferanten-Grenze** (Standard 1.000 €) über offene Bestellungen + offene Forderungen + Warenkorb.
+5. **Reihenfolge:** Firmenfreigabe zuerst, dann Händlerfreigabe; Neuberechnung der Grenze beim Öffnen (automatische Freigabe, wenn inzwischen bezahlt wurde).
+6. **Preis festgeschrieben:** Mit dem Bestellbutton ist der Preis fest und ändert sich bis zur Freigabe nicht mehr; das Einkaufsrisiko trägt der Händler.
+7. **Fristen:** Erinnerung nach 2 Werktagen, Verfall nach 14 Tagen; Händler 2 Werktage.
+8. **Sofortannahme** für vertrauenswürdige Kunden: normale Kasse mit allen Bestätigungen, danach sofortige automatische Annahme auf Rechnung oder SEPA-Einzug, ohne Händlerfreigabe.
+
+Grafik: [Freigaben](../diagramme/18_freigaben.png).
+
+### 5. Was daran neu ist
+
+1. Freigaberecht als **sichtbares Merkmal** statt versteckter Rolle.
+2. **Händler-Admin als gleichgestellter Freigeber** im Auftrag des Kunden, mit Nachweis.
+3. **Zwei Risikosichten in Reihenfolge**, damit der Händler nichts prüft, was die Firma ablehnt.
+4. **Festgeschriebener Preis während der Wartezeit** und **Sofortannahme** als dritter Weg neben den beiden Freigaben.
+
+### 6. Nutzen
+
+Firmenkunden behalten Kontrolle ohne Einkaufssoftware; der Händler senkt Zahlungsausfälle; alles ist nachweisbar. Übertragbar auf jeden B2B-Shop kleiner Händler.
+
+### 7. Reifegrad und Arbeitspakete
+
+TRL heute **2**, Ziel **7** [T-30]. Umsetzung in Woche 8 (Konto), 9 (Kasse) und 19 (Firmen) des Plans; Abnahme VK-22 bis VK-28, RF-05, RF-10 bis RF-12.
+
+### 8. Risiken und Grenzen
+
+Die PPC-Admin-Freigabe braucht eine saubere vertragliche Grundlage (R-03, [Kap. 24](../docs/24-rechtstexte.md)); die kumulierte Grenze ist keine Bonitätsprüfung.
+
+### 9. Offenheit
+
+Apache-2.0; das Freigabemodell ist als Datenmodell und Zustandsautomat beschrieben und übertragbar.
+
+### 10. Verweise
+
+Kapitel [08](../docs/08-zahlung.md), [20](../docs/20-kundenkonto.md), [35](../docs/35-verkauf-firmenfunktionen.md), [42](../docs/42-geschaeftsregeln-ablaeufe.md), [47](../docs/47-ablaeufe-rueckfaelle.md).
+
+## N-05 Herstellerpflichten-Werkbank für Kleinstunternehmen
+
+Teil des Förder-Baukastens ([Übersicht](../neuheiten/README.md)). Plan 1.0.14, 9.12.2026. Vertiefung: [Kap. 44](../docs/44-herstellerpflichten-konformitaet.md), [45](../docs/45-ppwr-verpackung.md), [46](../docs/46-lieferkette-sicherheitsnachweise.md).
+
+### 1. Kurzfassung
+
+Wer in der EU Geräte zusammenbaut, Software ausliefert oder Waren verpackt versendet, ist **Hersteller** mit vielen Pflichten: Cyberresilienz-Verordnung [EU-CRA], Verpackungsverordnung [EU-PPWR], Produktsicherheit [EU-GPSR], Elektro- und Batterierecht [EU-BATTERIEN], KI-Verordnung [EU-KI] und weitere. Große Firmen haben dafür Abteilungen, Kleinstunternehmen haben einen Ordner. PPCShop baut diese Pflichten als **laufende Abläufe** in den Shop ein: Herstellerakte je Modell, Serienprüfung beim Bau, Pflichtangaben im Katalog, Rückruf-Assistent, eingebettete Stücklisten (SBOM), Schwachstellen- und Vorfallablauf mit Meldefristen, Verpackungsdaten am Packplatz und ein gemeinsamer Pflichtenkalender.
+
+### 2. Problem
+
+- PPC hat am 8.12.2026 entschieden, **alle** bekannten und künftigen EU-Regeln einzubauen, auch wo für kleine Firmen Erleichterungen gelten ([Kap. 44](../docs/44-herstellerpflichten-konformitaet.md)).
+- Fristen sind kurz: Eine aktiv ausgenutzte Schwachstelle in einem Produkt mit digitalen Elementen ist binnen **24 Stunden** frühzuwarnen (Art. 14 [EU-CRA], anwendbar ab 11.9.2026; [recht/README.md](../recht/README.md)).
+- Die Pflichten überschneiden sich (Seriennummer, Lieferant, Verpackung, Software-Version) und liegen in verschiedenen Systemen.
+
+### 3. Stand der Technik
+
+- Für Stücklisten und Schwachstellen gibt es offene Standards und Werkzeuge: CycloneDX [T-21], OpenVEX [T-22], SLSA [T-23], Reproducible Builds [T-24].
+- Für Verpackungs- und Elektromeldungen gibt es Behördenportale und kommerzielle Dienstleister.
+- **Nach unserer Recherche vom 9.12.2026** (gesucht: quelloffene Software, die Herstellerpflichten aus CRA, PPWR, GPSR, Batterie- und Elektrorecht und KI-Verordnung als Abläufe eines Shops bzw. einer Warenwirtschaft für Kleinstunternehmen zusammenführt) ist uns **keine** solche Software bekannt; es gibt Einzelwerkzeuge.
+
+### 4. Lösung
+
+| Baustein | Was er tut | Kapitel |
+|---|---|---|
+| Herstellerakte | je Modell: Rolle, Rechtsakte, technische Unterlagen, Konformitätserklärung, Aufbewahrung 10 Jahre | 44 §5 |
+| Abläufe H-01 bis H-14 | Modellfreigabe, Bau mit Serienprüfung, Marktbeobachtung, Rückruf, Lieferantenprüfung, Registrierungen, Mengenmeldungen, Regelungsradar, Support-Ende, KI-Einsatz | 44 §6, §8 |
+| Lieferkette | eingebettete SBOM, CycloneDX, OpenVEX, signierte und reproduzierbare Builds, Sicherheitsakte je Release, Update-Nachweise | 46 |
+| Schwachstellen SW-01 bis SW-08, Vorfälle VF | mit Fristen 24 h / 72 h / Abschluss, koordinierter Offenlegung | 46 §7, §8 |
+| Verpackung P-xx | Packplatz mit Kartonvorschlag und Leerraum, Mehrweg, Mengenmeldung | 45 |
+| Pflichtenkalender | alle Fristen aus allen Kapiteln an einem Ort, als Aufgaben in der Admin-App | 46 §9 |
+| Wirkung auf den Verkauf | Rückruf sperrt Artikel sofort in allen offenen Kassen (K-02) | 47 §19 |
+
+### 5. Was daran neu ist
+
+1. **Ein Datenmodell** für alle Herstellerpflichten, verbunden mit Seriennummern aus dem unveränderlichen Journal (N-02).
+2. Pflichten als **Abläufe mit Fristen und Rückfällen**, nicht als Checklisten.
+3. **Wirkung bis in die Kasse**: Sicherheitsereignisse sperren Verkauf sofort.
+4. Zuschnitt auf **Kleinstunternehmen** (ein bis wenige Personen).
+
+### 6. Nutzen
+
+Senkt die Hürde für kleine europäische Hersteller und Händler, regelkonform zu bleiben; stärkt die Ziele von [EU-CRA] und [EU-PPWR] gerade dort, wo Ressourcen fehlen.
+
+### 7. Reifegrad und Arbeitspakete
+
+TRL heute **2**, Ziel **6** (Pilotbetrieb bei PPC) [T-30]. Modulwochen H1 und H2 des Plans, Abnahme HER-, PPW- und LKS-Szenarien in [tests/szenarien.md](../tests/szenarien.md).
+
+### 8. Risiken und Grenzen
+
+Rechtsänderungen (z. B. Omnibus-Verfahren) verändern Pflichten laufend; deshalb der vierteljährliche Regelungsradar H-08. Die Werkbank ersetzt keine Rechtsberatung.
+
+### 9. Offenheit
+
+Apache-2.0; Pflichtenregister als maschinenlesbare Tabelle ([recht/quellen.tsv](../recht/quellen.tsv)), CC0.
+
+### 10. Verweise
+
+Kapitel [44](../docs/44-herstellerpflichten-konformitaet.md), [45](../docs/45-ppwr-verpackung.md), [46](../docs/46-lieferkette-sicherheitsnachweise.md). Quellen: [EU-CRA], [EU-PPWR], [EU-GPSR], [EU-BATTERIEN], [EU-KI], [T-21] bis [T-24].
+
+## N-06 Realistische Simulatoren für EBICS-Bank und Paketdienst mit gesteuerter Uhr
+
+Teil des Förder-Baukastens ([Übersicht](../neuheiten/README.md)). Plan 1.0.14, 9.12.2026. Vertiefung: [Kap. 31](../docs/31-schnittstellentests-risiko.md); Code im Repository ShopTest [E-02].
+
+### 1. Kurzfassung
+
+Zahlungen und Versand sind die Stellen, an denen ein Shop Geld verliert, wenn etwas schiefgeht. Testen ist schwer: Banken bieten selten Testzugänge, Paketdienste nur eingeschränkte. ShopTest enthält zwei quelloffene Simulatoren in Rust: eine **virtuelle EBICS-Bank** (Kontoauszüge camt, Lastschriften und Überweisungen pain, Rückgabecodes wie im Standard, doppelte Einreichung, Rücklastschriften) und einen **virtuellen Paketdienst** (Anmeldung mit OAuth, Sendungen mit Idempotenzschlüssel, Etiketten, Statusmeldungen per Webhook, Retouren, Abrechnung, Störungen). Beide haben eine **Steuer-Schnittstelle**, mit der Tests Fehler einschalten und die **Uhr vorstellen** – Fristen von Wochen laufen in Sekunden ab.
+
+### 2. Problem
+
+Rückfälle (Kap. 47) wie „Webhook kommt nie“, „Bank lehnt Datei ab“, „Paketdienst antwortet nicht beim Anlegen“ lassen sich gegen echte Partner kaum gezielt erzeugen. Ohne Tests bleiben sie Papier.
+
+### 3. Stand der Technik
+
+- EBICS ist ein Standard für die Datenübertragung zwischen Firmen und Banken, verbreitet unter anderem in Deutschland, Frankreich, der Schweiz und Österreich [T-17], mit Nachrichten nach ISO 20022 [T-18].
+- GNU Taler entwickelt LibEuFin mit `libeufin-bank`, `libeufin-nexus` (EBICS-Client) und `libeufin-ebisync` [T-34], [T-35].
+- Für Paketdienste gibt es Sandboxes der jeweiligen Anbieter, nicht als offene, steuerbare Simulatoren.
+- **Nach unserer Recherche vom 9.12.2026** (gesucht: quelloffene, steuerbare Simulatoren einer EBICS-Bankgegenstelle und eines Paketdienstes mit Fehlereinspielung und gesteuerter Uhr für Shop-Tests) ist uns keine Kombination dieser Art bekannt.
+
+### 4. Lösung
+
+- `sim/kern`: gemeinsame Uhr, Fehlerprofile, Steuer-API.
+- `sim/ebics`: Bank mit Konten, camt.053/054, pain.001/008, pain.002, Rückgabecodes laut Standard, doppelte MsgId technisch angenommen und fachlich abgewiesen (DU01).
+- `sim/paket`: OAuth-Token, Bearer-Prüfung, 503-Störungen, Ratenbegrenzung mit Retry-After, Sendungen mit Idempotency-Key (409 bei anderem Inhalt), Etikett als PDF, Tagesabschluss, Statusfolgen mit doppelten und vertauschten Webhooks, Retouren, Paketshops, Abrechnung.
+- 42 automatische Tests grün (SIM-01 bis SIM-16), Stand 8.12.2026.
+
+### 5. Was daran neu ist
+
+1. **Fehler als Funktion**: jede dokumentierte Störung ist per Steuer-API gezielt auslösbar.
+2. **Gesteuerte Uhr** über beide Simulatoren, damit Fristen (Vorkasse 3 Werktage, Mahnung 35 Tage) im Test ablaufen.
+3. **Gleiche Rückgabecodes wie im Original**, damit der Shop-Code ohne Änderung gegen die echte Bank läuft.
+
+### 6. Nutzen
+
+Jeder kleine Händler, der EBICS oder einen Paketdienst anbindet, kann seine Rückfälle testen, bevor echtes Geld fließt. Grundlage für die Szenarien RF-01 bis RF-20.
+
+### 7. Reifegrad und Arbeitspakete
+
+TRL heute **4** (im Labor validiert, Tests grün), Ziel **7** nach Abgleich mit echter Bank und echtem Paketdienst (2027, O-14, O-15) [T-30].
+
+### 8. Risiken und Grenzen
+
+Ein Simulator ist nur so gut wie seine Vorlage; Abweichungen zum echten Partner werden im Abnahmetest (Teststufe T3) gesucht und nachgezogen. Kryptografie der EBICS-Schlüssel ist vereinfacht (README im Repository).
+
+### 9. Offenheit
+
+Apache-2.0, Repository ShopTest.
+
+### 10. Verweise
+
+Kapitel [31](../docs/31-schnittstellentests-risiko.md), [08](../docs/08-zahlung.md), [09](../docs/09-lieferung.md), [47](../docs/47-ablaeufe-rueckfaelle.md) §20. Quellen: [T-17], [T-18], [T-34], [T-35], [E-02].
+
+## N-07 Rückfall-Vertrag für Geschäftsabläufe
+
+Teil des Förder-Baukastens ([Übersicht](../neuheiten/README.md)). Plan 1.0.14, 9.12.2026. Vertiefung: [Kap. 47](../docs/47-ablaeufe-rueckfaelle.md), [Kap. 40](../docs/40-ausfallmodell-integritaet.md).
+
+### 1. Kurzfassung
+
+Software beschreibt meist den Weg, wenn alles klappt. Der **Rückfall-Vertrag** verlangt für **jeden** Geschäftsablauf vier vorab festgelegte Ausgänge: **Abbruch** durch den Kunden, **Zeitüberschreitung**, **Fehler** (fachlich, Partner, technisch) und **ordnungsgemäßer Abschluss**. Dazu kommen zehn Grundregeln (z. B. jeder Schritt wiederholbar, jede Reservierung mit Ablaufdatum, nie blind wiederholen, sondern beim Partner nachfragen) und je Rückfall ein automatischer Test. PPCShop beschreibt so 36 Abläufe von der Registrierung bis zum Monatsabschluss.
+
+### 2. Problem
+
+Unklare Zwischenzustände sind die häufigste Quelle für doppelte Zahlungen, verlorene Bestellungen und blockierte Ware. In kleinen Firmen fällt das erst auf, wenn ein Kunde anruft.
+
+### 3. Stand der Technik
+
+- Das Muster der **Ausgleichsschritte** („Sagas“) ist seit 1987 beschrieben [T-29].
+- Zahlungsanbieter bieten **Idempotenzschlüssel** [T-16].
+- Workflow-Engines (quelloffen und kommerziell) führen Abläufe aus, schreiben aber nicht vor, welche Rückfälle ein Ablauf haben **muss**.
+- **Nach unserer Recherche vom 9.12.2026** ist uns keine quelloffene Shop-Software bekannt, deren Spezifikation für **jeden** Ablauf die vier Rückfallarten mit Fristen, Journal-Ereignissen und Testszenarien verbindlich festlegt.
+
+### 4. Lösung
+
+1. **Begriffe und vier Rückfallarten** (AB, ZU, FE, OK) für alle Abläufe gleich.
+2. **Grundregeln G-01 bis G-10**: Idempotenz durch Eindeutigkeit in der Datenbank, Geschäftsdaten und Journal in einer Transaktion, äußere Wirkungen in drei Schritten (`beabsichtigt` → `bestätigt`/`abgelehnt`, sonst `unklar` und Abgleich), Ablaufdatum für jede Reservierung, Sichtbarkeit für den Kunden, Abbruch immer möglich, Verhalten bei Schreibstopp, Neuprüfung vor jedem verbindlichen Schritt, Mensch als letzte Instanz, Mitteilungen als eigener Ablauf.
+3. **Zeitgrenzen-Tabelle** an einem Ort.
+4. **Katalog A-01 bis A-36** mit Rückfall-Tabelle je Ablauf.
+5. **Testszenarien RF-xx** gegen Simulatoren mit gesteuerter Uhr (N-06).
+
+Grafiken: [Rückfall-Muster](../diagramme/15_rueckfall_muster.png), [Übersicht](../diagramme/12_ablaeufe_uebersicht.png).
+
+### 5. Was daran neu ist
+
+1. Rückfälle als **Pflichtteil** jeder Ablaufbeschreibung, nicht als Ausnahmebehandlung im Code.
+2. **Einheitliche Sprache** für Kunden, Entwickler, Prüfer und Gutachter.
+3. **Verknüpfung** von Ablauf, Frist, Journal-Ereignis, Kundenmitteilung und Test.
+
+### 6. Nutzen
+
+Weniger Fehler im Betrieb, prüfbare Qualität für Förderer und Prüfer, übertragbar als Vorlage auf jede Geschäftssoftware.
+
+### 7. Reifegrad und Arbeitspakete
+
+TRL heute **2** (Spezifikation vollständig), Ziel **7** [T-30]. Umsetzung verteilt über alle Modulwochen; Fristenlauf und Abgleichlauf in Woche 2 und 9.
+
+### 8. Risiken und Grenzen
+
+Ein Katalog muss gepflegt werden; deshalb gilt: Widerspricht ein Kapitel dem Katalog, ist das ein Fehler, der in der nächsten Fassung behoben wird.
+
+### 9. Offenheit
+
+Die Spezifikation (Kap. 47) steht unter CC0 und kann als Vorlage verwendet werden.
+
+### 10. Verweise
+
+Kapitel [47](../docs/47-ablaeufe-rueckfaelle.md), [40](../docs/40-ausfallmodell-integritaet.md), [42](../docs/42-geschaeftsregeln-ablaeufe.md). Quellen: [T-16], [T-29].
+
+## N-08 Lokale, optionale KI mit geprüften Werkzeugen
+
+Teil des Förder-Baukastens ([Übersicht](../neuheiten/README.md)). Plan 1.0.14, 9.12.2026. Vertiefung: [Kap. 34](../docs/34-ki-lokal.md), [Kap. 44, Abschnitt 8](../docs/44-herstellerpflichten-konformitaet.md).
+
+### 1. Kurzfassung
+
+PPCShop nutzt ein **lokal betriebenes** offenes Sprachmodell für Suche, Angebotstexte und Hilfen. Die KI ist **optional**: Fällt sie aus, läuft alles weiter. Sie **rechnet keine Preise**, **trifft keine Zusagen** und **handelt nicht selbst**: Preise, Bestände und Termine kommen aus der Geschäftslogik; jede Zahl im KI-Text wird nach dem Erzeugen gegen die übergebenen Daten geprüft, sonst gilt die Standardvorlage. Zugriff auf Shop-Daten erfolgt über das Model Context Protocol [T-25] mit Werkzeugen, die nur lesen oder Entwürfe anlegen. Kunden erfahren immer, wenn sie mit einer KI sprechen (Art. 50 [EU-KI]).
+
+### 2. Problem
+
+Kleine Händler wollen KI nutzen, ohne Kundendaten an Dritte zu geben, ohne erfundene Preise zu riskieren und ohne Pflichten aus der KI-Verordnung zu verletzen.
+
+### 3. Stand der Technik
+
+Lokale Modelle und Laufzeiten sind verfügbar (z. B. ollama, MIT-Lizenz); Vektorsuche in PostgreSQL mit pgvector; MCP als offener Standard für Werkzeuge [T-25]. **Nach unserer Recherche vom 9.12.2026** ist uns keine quelloffene Shop-Software bekannt, die KI-Texte systematisch auf **nicht gedeckte Zahlen** prüft und KI-Ergebnisse nur als strukturierte, von der Geschäftslogik geprüfte Entwürfe zulässt.
+
+### 4. Lösung
+
+1. KI-VM im eigenen Rechenzentrum, nur intern erreichbar; Dienst `ppc-ki` als einzige Stelle mit Modellzugang.
+2. **Zahlenprüfung** jedes KI-Textes gegen die übergebenen Daten.
+3. **Strukturierte Ergebnisse** (Artikel-IDs, Mengen) statt freier Texte für alles, was zu Bestellungen oder Angeboten führt; ppc-core prüft.
+4. **Fremde Texte sind Daten** (Schutz gegen Prompt-Injection), keine Schreibwerkzeuge, keine Geheimnisse.
+5. **Prüfsatz** vor jedem Modellwechsel; altes Modell bleibt als Rückfall.
+6. Pflichten nach [EU-KI]: Kennzeichnung, KI-Kompetenz, Abläufe H-11 bis H-14.
+
+### 5. Was daran neu ist
+
+1. **Zahlenprüfung** als feste Schranke für KI-Texte im Handel.
+2. KI ausschließlich als **Entwurfs-Werkzeug** mit Rückfall auf Vorlagen.
+3. Verbindung von KI-Betrieb und **KI-Verordnungs-Abläufen** im selben System.
+
+### 6. Nutzen
+
+Vertrauenswürdige KI im Kleinhandel, datensparsam und rechtskonform; Vorlage für andere KMU.
+
+### 7. Reifegrad und Arbeitspakete
+
+TRL heute **3**, Ziel **6** [T-30]. Woche 18 (lokale KI) und 19 (Angebots-Konfigurator) des Plans.
+
+### 8. Risiken und Grenzen
+
+Ohne GPU ist die KI langsam (Kap. 34); Modellqualität auf Deutsch schwankt; die Zahlenprüfung verhindert falsche Zahlen, nicht ungeschickte Formulierungen.
+
+### 9. Offenheit
+
+Apache-2.0; Prüfsatz und Vorlagen CC0.
+
+### 10. Verweise
+
+Kapitel [34](../docs/34-ki-lokal.md), [04](../docs/04-dienste-api-mcp.md), [44](../docs/44-herstellerpflichten-konformitaet.md). Quellen: [EU-KI], [T-25].
+
+## Förderunterlagen: NLnet und FFG
+
+Stand: Plan 1.0.16, 9. Dezember 2026. Antragsteller: Ing. Wolfgang Preier (NLnet: Einzelunternehmen PPC; FFG: Einzelunternehmen oder GmbH nach FFG-Erstgespräch; entschieden O-96).
+
+Dieser Ordner enthält die **antragsfertigen Texte** für zwei Förderwege. Er baut auf dem [Förder-Baukasten](../neuheiten/README.md) (N-01 bis N-08) auf und ergänzt, was Gutachter zusätzlich verlangen: **technische Beschreibung, Zusammenhänge der Teile, Arbeitspakete, Abgrenzung zwischen den Anträgen**.
+
+### Die Förderwege im Überblick (Recherche 9.12.2026)
+
+| | NLnet (NGI, EU-Mittel) | FFG Basisprogramm Kleinprojekt (Österreich) |
+|---|---|---|
+| Programme | **Restack** (offener Internet-Stack; ausdrücklich auch Lieferketten-Sicherheit, Reproduzierbarkeit, vertrauensbildende Technik) und **CodeSupply** (Software-Metadaten: Herkunft, Lizenz, Schwachstellen) [T-40], [T-41] | Kleinprojekt für KMU, themenoffen [T-44] |
+| Frist | **3. Jänner 2027, 12:00 MEZ** (nächste Runde danach alle zwei Monate üblich) [T-42] | **laufend** einreichbar [T-44] |
+| Höhe | **5.000 bis 50.000 €** für den ersten Antrag; bis 150.000 € je Vorhaben nach erfolgreichen kleineren Projekten [T-43] | bis **60 %** der förderbaren Kosten (Kleinunternehmen 45 %, mit Kooperation bis 60 %), höchstens **90.000 €** Förderung, Laufzeit 1 bis 18 Monate [T-44] |
+| Sprache | **Englisch** | Deutsch |
+| Bewertung | technische Exzellenz und Machbarkeit 30 %, Relevanz, Wirkung, strategisches Potenzial 40 %, Kosteneffizienz 30 %; Schwelle 5,0 von 7 [T-43] | Qualität des Vorhabens, Eignung, Nutzen und Verwertung; häufigster Ablehnungsgrund: unterschätzte Entwicklungsschwierigkeit (Risiko) [T-45] |
+| Pflicht | Ergebnisse unter freier oder Open-Source-Lizenz; **KI-Offenlegung** im Formular (ob und wie generative KI beim Schreiben verwendet wurde) [T-42] | Projektbeschreibung nach FFG-Vorlage (Kapitel 1 bis 7), Kostenplan im eCall [T-45] |
+| Ausschluss | Restack: KI-Projekte ausdrücklich nicht im Umfang [T-40] | Doppelförderung derselben Kosten |
+
+### Welcher Teil wohin
+
+| Neuheit | NLnet | FFG | Begründung |
+|---|---|---|---|
+| N-02 Journal mit hybriden PQC-Siegeln | **Restack** (Antrag A) | – | vertrauensbildende Technik, eigenständig wiederverwendbar |
+| N-05 / Kap. 46 eingebettete SBOM, OpenVEX, Update-Nachweise | **CodeSupply** (Antrag B) | – | Software-Metadaten, Herkunft, Schwachstellen |
+| N-06 Simulatoren Bank und Paketdienst | **Restack** (Antrag C) | – | offene Standards (ISO 20022, EBICS), Testbarkeit, Interoperabilität |
+| N-01 gebundene Kasse | – | **FFG** | Kernentwicklung des Shops, hohes Entwicklungsrisiko |
+| N-03 Übergabe mit QR und Passkey | – | **FFG** | wie oben |
+| N-04 zweistufige B2B-Freigabe | – | **FFG** | wie oben |
+| N-07 Rückfall-Vertrag | – | **FFG** | wie oben |
+| N-08 lokale KI | – | FFG (optionales Arbeitspaket) | bei NLnet Restack nicht im Umfang |
+
+**Keine Doppelförderung:** Jede Arbeitsstunde gehört genau einem Antrag. Die NLnet-Anträge betreffen eigenständige, wiederverwendbare Bibliotheken und Werkzeuge; der FFG-Antrag betrifft die Geschäftsabläufe des Shops, die diese Bibliotheken **nutzen**, aber nicht entwickeln. Die Abgrenzung steht in jedem Antrag ausdrücklich.
+
+### Inhalt
+
+| Datei | Zweck |
+|---|---|
+| [technische-gesamtbeschreibung.md](../foerderung/technische-gesamtbeschreibung.md) | **Technische Beschreibung und Zusammenhänge** des Gesamtsystems: Komponenten, Schnittstellen, Datenflüsse, Abhängigkeiten, Sicherheitsmodell, Standards, Reifegrad. Anlage zu allen Anträgen. |
+| [nlnet/A-restack-pqc-journal.md](../foerderung/nlnet/A-restack-pqc-journal.md) | NLnet-Antrag A (Englisch), Feld für Feld |
+| [nlnet/B-codesupply-embedded-sbom-vex.md](../foerderung/nlnet/B-codesupply-embedded-sbom-vex.md) | NLnet-Antrag B (Englisch) |
+| [nlnet/C-restack-bank-parcel-simulators.md](../foerderung/nlnet/C-restack-bank-parcel-simulators.md) | NLnet-Antrag C (Englisch) |
+| [ffg/projektbeschreibung-kleinprojekt.md](../foerderung/ffg/projektbeschreibung-kleinprojekt.md) | FFG-Projektbeschreibung nach Vorlage, Kapitel 1 bis 7 |
+| [checkliste-einreichung.md](../foerderung/checkliste-einreichung.md) | Was Wolfgang vor dem Einreichen noch eintragen oder entscheiden muss |
+
+Grafik der Zusammenhänge: [23_zusammenhaenge_foerderung](../diagramme/23_zusammenhaenge_foerderung.png).
+
+### Entscheidungen für die Anträge (9.12.2026)
+
+| Nr. | Frage | Entscheidung |
+|---|---|---|
+| O-95 | Stundensatz | **75 €/h** in allen NLnet-Budgets (bei der FFG zählen die tatsächlichen Personalkosten) |
+| O-96 | Antragsteller | **frei wählbar**, beide Firmen gehören Wolfgang Preier; NLnet über das Einzelunternehmen, FFG nach Erstgespräch |
+| O-97 | Reihenfolge | **NLnet A, B, C bis 3.1.2027, 12:00 MEZ, danach FFG** |
+
+## Technische Gesamtbeschreibung PPCShop: Teile, Schnittstellen und Zusammenhänge
+
+Anlage zu allen Förderanträgen ([Übersicht](../foerderung/README.md)). Plan 1.0.16, 9. Dezember 2026. Verfasser: Ing. Wolfgang Preier, Penguin Power Communication (PPC), mit Claude (KI-Assistent, siehe [Checkliste](../foerderung/checkliste-einreichung.md) zur KI-Offenlegung).
+
+Dieses Dokument beschreibt das **ganze System** so, dass ein Gutachter ohne die übrigen 47 Kapitel versteht, **was gebaut wird, wie die Teile zusammenhängen und welcher Teil in welchem Antrag gefördert werden soll.** Für Einzelheiten verweist jeder Abschnitt auf das zuständige Kapitel des Plans.
+
+### 1. Zweck und Rahmen
+
+PPCShop ist ein Webshop mit Warenwirtschaft für ein österreichisches Kleinstunternehmen, das IT-Geräte verkauft, selbst zusammenbaut (Hersteller im Sinn der EU-Regeln, [Kap. 44](../docs/44-herstellerpflichten-konformitaet.md)), Dienstleistungen und Abos anbietet und zu 90 % an Firmen liefert. Mengengerüst: bis 1.000 Artikel, bis 100 Bestellungen am Tag, bis 100.000 € Umsatz im Jahr ([Kap. 01](../docs/01-anforderungen.md)).
+
+Gerade weil der Betrieb klein ist, gelten drei Leitgedanken, die das ganze System prägen:
+
+1. **Nachprüfbar statt vertrauenswürdig behauptet.** Jeder Geschäftsvorfall steht in einem unveränderlichen Journal mit Siegeln, die jeder selbst prüfen kann (N-02).
+2. **Jeder Ablauf hat einen geplanten Rückfall.** Abbruch, Zeitüberschreitung, Fehler und Abschluss sind für alle 36 Abläufe festgelegt und getestet (N-07, [Kap. 47](../docs/47-ablaeufe-rueckfaelle.md)).
+3. **Kleine, getrennte Programme mit klaren Verträgen.** Jedes Programm hat genau eine Aufgabe, einen eigenen Systembenutzer und nur die Rechte, die es braucht ([Kap. 41](../docs/41-architektur-sicherheit-pruefung.md)).
+
+### 2. Systemübersicht in einem Satz je Schicht
+
+| Schicht | Was dort passiert | Hauptteile |
+|---|---|---|
+| Eingang | Ein einziges Programm nimmt alle Verbindungen aus dem Internet an, verschlüsselt mit TLS 1.3 und hybridem Post-Quanten-Schlüsselaustausch, begrenzt und filtert | `sedat` |
+| Auslieferung | Statische Seiten und Medien, vorab erzeugt und signiert | `seda`, `ppc-sitegen`, `ppc-pubd` |
+| Randdienste | Alles, was ein Kunde dynamisch braucht: Konto, Warenkorb, Kasse, Suche, Rückgabe, Zustellseite | `ppc-edge`, `ppc-payhook`, `ppc-mcp`, `tannbru` |
+| Kern | Geschäftslogik: Katalog, Preis, Kunde, Auftrag, Vertrag, Beleg, Zahlung, Mahnung, Lieferung, Steuer | `ppc-core` |
+| Nachweis | Unveränderliches Journal, Siegel, unabhängige Prüfung | `ppc-ledger`, `ppc-signer`, `ppc-verify` |
+| Partner | Zahlungsdienst, Bank, E-Rechnung, Paketdienst, Distributoren | `ppc-pay` mit Plugins, `ppc-bank`, `ppc-peppol`, `ppc-feed-*` |
+| Hersteller | Herstellerakte, Stücklisten, Schwachstellen, Verpackung, Pflichtenkalender | `ppc-vuln`, `ppc-nachweis`, Schemas `hersteller` und `verpackung` |
+| Daten | Ein relationales System of Record mit Bereitschaftskopie, dazu ein Archiv mit Schreibsperre | PostgreSQL D1/D2/D3, WORM-Objektspeicher |
+| Prüfung | Simulatoren für Bank und Paketdienst, Testclient, KI-gestützte Tests | ShopTest (`sim/*`), `ppc-testclient` |
+
+Grafik: [Architektur](../diagramme/01_systemarchitektur.png), [Zusammenhänge für die Förderung](../diagramme/23_zusammenhaenge_foerderung.png).
+
+### 3. Komponenten und ihre Verantwortung
+
+Die vollständige Tabelle steht in [Kap. 02](../docs/02-architektur.md). Hier die Teile, die für die Anträge wichtig sind, mit **Grenze** (was sie ausdrücklich nicht tun).
+
+| Komponente | Verantwortung | Grenze | Sprache | Antrag |
+|---|---|---|---|---|
+| `sedat` | einziger öffentlicher Eingang; TLS 1.3 mit X25519MLKEM768, HTTP/2 und HTTP/3, ACME DNS-01 (Let's Encrypt) mit ARI, Limits und Netzfilter je Route, Upstream-Pools | kennt keine Geschäftsdaten | Rust | vorhanden (Eigenleistung, nicht gefördert) |
+| `seda` | statische Dateien aus dem Speicher | keine Logik | Rust | vorhanden |
+| `ppc-edge` | Kundenseiten und APIs: Konto mit Passkeys, Warenkorb, **gebundene Kasse**, Suche, Rückgabe, Signierseite, Zustellseite | schreibt nie direkt ins Journal; ruft `ppc-core` | Rust | FFG |
+| `ppc-core` | Geschäftsregeln, Prüfkette K-01 bis K-20, Zustände von Auftrag, Zahlung, Lieferung, Vertrag; Fristenlauf jede Minute; Abgleichlauf | keine Kryptografie für Siegel; keine Partner-Protokolle | Rust | FFG |
+| `ppc-ledger` | Eigentümer des Journals: `journal.buchen()`, Hash-Kette, Merkle-Bäume, Tagessiegel, WORM-Ablage | entscheidet nichts Fachliches | Rust + PostgreSQL | NLnet A |
+| `ppc-signer` | Ed25519 und ML-DSA-65; eigene VM, nur von der App-VM erreichbar | kennt keine Inhalte außer Hashwerten | Rust | NLnet A |
+| `ppc-verify` / `ppc-pruefen` | unabhängige Prüfung von Kette, Siegeln und Merkle-Beweisen; als Programm und als Browser-Version (WebAssembly) | eigener Code, teilt keine Bibliothek mit `ppc-ledger` außer dem Hash-Vertrag | Rust | NLnet A |
+| `ppc-vuln` | Bestand aller Stücklisten, Abgleich mit Feeds (OSV, EUVD, NVD, CISA KEV, EPSS, CSAF), VEX-Aussagen | entscheidet nicht über Auslieferung, erzeugt Aufgaben | Rust | NLnet B |
+| `ppc-nachweis` | Sicherheitsakte je Release, Update-Nachweise, Meldeentwürfe nach Art. 14 CRA | sendet nichts selbst an Behörden | Rust | NLnet B |
+| Build-Kette | `cargo auditable`, `cargo cyclonedx`, `syft`, reproduzierbare Builds, in-toto/SLSA-Herkunft, signiertes Release-Manifest | – | Rust, Shell | NLnet B |
+| `ppc-pay` + Plugins | einzige Schnittstelle zu Online-Zahlungen; je Anbieter ein Plugin-Prozess über Unix-Socket und JSON | kein Kartendatum berührt PPC-Server | Rust | FFG (Ablauf), nicht NLnet |
+| `ppc-bank` | camt.053/054 einlesen, pain.001/008 erzeugen; bis 2027 Datei über George, danach EBICS | – | Rust | FFG (Ablauf) |
+| ShopTest `sim/ebics`, `sim/paket`, `sim/kern` | virtuelle EBICS-Bank und virtueller Paketdienst mit Fehlereinspielung und gesteuerter Uhr | ersetzt keine Abnahme mit echtem Partner | Rust | NLnet C |
+| `ppc-ki` | einzige Stelle zur lokalen KI (ollama); nur lesende Werkzeuge und Entwürfe | rechnet keine Preise, handelt nicht | Rust | FFG optional (N-08) |
+
+### 4. Schnittstellen und Formate
+
+#### 4.1 Interne Schnittstellen
+
+| Von → An | Weg | Format | Schutz |
+|---|---|---|---|
+| sedat → Randdienste | HTTP/1.1 oder h2 im internen Netz | – | Netzfilter, nur Edge-VM |
+| `ppc-edge` → `ppc-core` | HTTPS im Transportnetz | JSON, versionierte API (`/v1/...`) | Let's-Encrypt-Zertifikat, privates Geheimnis je Dienst (keine eigene Zertifizierungsstelle), Rechte je Aufruf |
+| `ppc-core` → PostgreSQL | TCP im Datennetz | SQL über geschützte Funktionen | eigene Datenbankrollen, `SECURITY DEFINER` |
+| `ppc-core` → `ppc-ledger` | **innerhalb derselben Transaktion** (`journal.buchen(antrag)`) | Antrag als JSON nach RFC 8785 | Rolle `ppc_ledger` besitzt die Tabellen; Anwendung darf nur aufrufen |
+| `ppc-ledger` → `ppc-signer` | HTTPS, nur App-VM, HMAC-signierte Anfrage je Client | Hashwert mit Zweck hinein, zwei Signaturen heraus; signiert nur Inhalte in erwarteter Form | Signier-VM ohne Internet, jede Signatur protokolliert ([Kap. 06](../docs/06-journal.md)) |
+| `ppc-pay` ↔ Plugin | Unix-Socket | JSON-Zeilen, Idempotenzschlüssel je Absicht | eigener Systembenutzer je Plugin |
+| `ppc-core` → `ppc-ki` | HTTP lokal | MCP-Werkzeuge, nur lesend oder Entwurf | Prüfung jeder Zahl im Ergebnis |
+
+#### 4.2 Externe Schnittstellen und Standards
+
+| Partner | Standard | Wofür | Kapitel |
+|---|---|---|---|
+| Browser | WebAuthn Level 3 / Passkeys, inklusive PRF-Erweiterung | Anmeldung ohne Passwort, Zusteller-Passwortsafe | [20](../docs/20-kundenkonto.md), [09](../docs/09-lieferung.md) |
+| Let's Encrypt | ACME (RFC 8555) mit DNS-01 und ARI | Zertifikate für alle Namen | [28](../docs/28-eingang-sedat-cluster.md) |
+| Bank | ISO 20022 (camt.053/054, pain.001/002/008), EBICS 3.0 ab 2027 | Kontoauszüge, Lastschrift, Erstattung | [08](../docs/08-zahlung.md) |
+| Zahlungsdienst | REST + Webhooks (Stripe zuerst) | Karte, eps, Wallets | [08](../docs/08-zahlung.md) |
+| E-Rechnung | EN 16931: Peppol UBL über ecosio, Factur-X/CII und ebInterface 6.1 eingebettet in PDF/A-3b | Rechnungen an Firmen und Bund | [12](../docs/12-buchfuehrung-bmd.md) |
+| Paketdienst | REST mit OAuth, Idempotency-Key, Webhooks | Sendung, Etikett, Status, Retoure | [09](../docs/09-lieferung.md) |
+| Distributoren | CSV, XML, REST je Lieferant | Preise und Bestände bis 10-mal am Tag | [07](../docs/07-import-preis.md) |
+| Steuerberatung | BuErf-Paket je Monat (signiert) | Übergabe an BMD | [12](../docs/12-buchfuehrung-bmd.md) |
+| Öffentlichkeit | MCP (Streamable HTTP), signierte Sitemaps und Feeds | KI-Agenten, Preisportale | [04](../docs/04-dienste-api-mcp.md) |
+| Sicherheitsdaten | CycloneDX 1.6, OpenVEX, CSAF 2.0, in-toto, SLSA 1.0 | Stücklisten und Schwachstellen | [46](../docs/46-lieferkette-sicherheitsnachweise.md) |
+| Prüfer | Hash-Vertrag v1, RFC 8785, RFC 9162 (Merkle), FIPS 204 (ML-DSA), RFC 8032 (Ed25519) | unabhängige Prüfung des Journals | [06](../docs/06-journal.md), [40](../docs/40-ausfallmodell-integritaet.md) |
+
+### 5. Datenflüsse
+
+#### 5.1 Bestellung (Kasse bis Annahme)
+
+1. Kunde öffnet die Kasse. `ppc-core` berechnet den **Kassenstand** (alle Positionen, Preise, Zustellung, Steuer, Freigaben) und gibt ihn mit Version und Prüfsumme aus. Gültig 30 Minuten (O-91).
+2. Kunde klickt den Bestellbutton. `ppc-edge` sendet die Prüfsumme mit.
+3. `ppc-core` rechnet die **Prüfkette K-01 bis K-20** neu. Weicht etwas ab (Preis, Bestand, Budget, Zustellstaffel, Mindestwert), kommt die Liste der Abweichungen **mit allen Folgen** zurück; der Kunde entscheidet je Zeile ([Kap. 47 §6](../docs/47-ablaeufe-rueckfaelle.md)).
+4. Stimmt alles, legt **eine** Datenbank-Transaktion an: Auftrag, Reservierungen mit Ablaufzeit, Journal-Eintrag `BESTELLUNG_EINGEGANGEN`. Ab jetzt ist der **Preis festgeschrieben** (O-93).
+5. Weiter je nach Kunde: Online-Zahlung (Stripe-Sitzung 30 Minuten), Vorkasse (3 Werktage), Freigabe beim Kunden und bei PPC (2 Werktage), oder **Sofortannahme** auf Rechnung bzw. SEPA (O-92).
+6. Erst nach Zahlung oder Freigabe: `AUFTRAG_ANGENOMMEN`, Bestätigung an den Kunden.
+
+Grafiken: [Kasse](../diagramme/13_kasse_ablauf.png), [Preisänderung](../diagramme/14_kasse_preisaenderung.png), [Zustände](../diagramme/16_bestellung_zustaende.png).
+
+#### 5.2 Zahlung mit Partner (Muster für jeden externen Aufruf)
+
+```
+beabsichtigt ──Aufruf──► bestätigt
+     │                    ▲
+     │ keine Antwort      │ Abgleich findet Vorgang
+     ▼                    │
+   unklar ──Abgleichlauf──┴──► abgelehnt
+```
+
+Ein externer Aufruf wird zuerst als **Absicht** mit Idempotenzschlüssel im Journal vermerkt, dann ausgeführt. Kommt keine Antwort, wird **nicht blind wiederholt**, sondern der Abgleichlauf fragt den Partner nach dem Stand. Dasselbe Muster gilt für Bank, Paketdienst, E-Rechnung und Distributoren ([Kap. 40](../docs/40-ausfallmodell-integritaet.md), [Grafik Rückfallmuster](../diagramme/15_rueckfall_muster.png)). Genau dieses Muster prüfen die Simulatoren (NLnet C).
+
+#### 5.3 Journal und Siegel (NLnet A)
+
+1. Jede fachliche Änderung ruft `journal.buchen(antrag)` in ihrer Transaktion. Der Eintrag enthält Typ, Zeit, Nutzdaten (kanonisch, Beträge in Cent, Personendaten nur als Verweis) und den Hash des Vorgängers.
+2. Täglich (und bei jedem Monatsexport) bildet `ppc-ledger` den Merkle-Baum (RFC 9162) über alle Einträge des Vortags und lässt die Wurzel von `ppc-signer` mit Ed25519 **und** ML-DSA-65 unterschreiben.
+3. Siegel, Wurzel und Schlüsselhistorie gehen in den WORM-Speicher (Objektsperre für die Aufbewahrungsfrist, [Kap. 39](../docs/39-datenklassen-loeschung.md)) und auf die öffentliche Prüfseite.
+4. Zu jedem Beleg kann ein **Prüfpaket** erzeugt werden: Beleg, Merkle-Beweis, Siegel. `ppc-pruefen` prüft es offline.
+
+Grafik: [Journal-Integrität](../diagramme/06_journal_integritaet.png).
+
+#### 5.4 Release und Lieferkette (NLnet B)
+
+1. Quellcode mit gesperrten Abhängigkeiten (`Cargo.lock`) wird auf **zwei getrennten Build-Umgebungen** gebaut; die Binärdateien müssen bitgleich sein.
+2. `cargo auditable` bettet die Abhängigkeitsliste in jede Binärdatei ein (Abschnitt `.dep-v0`); `cargo cyclonedx` und `syft` erzeugen CycloneDX-Stücklisten für Programme und Systemabbilder; dazu eine Hardware-Stückliste für Eigenbau-Geräte.
+3. Die Herkunft (in-toto, SLSA Build L3) und alle Stücklisten gehen in ein **Release-Manifest**, signiert mit Ed25519 und ML-DSA-65; der Hash des Manifests geht ins Journal (Verbindung zu A).
+4. `ppc-vuln` liest täglich die Feeds, gleicht mit allen ausgelieferten Stücklisten ab und schreibt VEX-Aussagen (betroffen, nicht betroffen mit Begründung, behoben).
+5. `ppc-nachweis` erzeugt je Release die Sicherheitsakte (CRA Anhang VII) und für jedes Gerät beim Kunden den Update-Nachweis. Bei aktiv ausgenutzter Schwachstelle beginnt die 24-Stunden-Uhr (Art. 14 CRA) als Aufgabe im Pflichtenkalender.
+
+Einzelheiten: [Kap. 46](../docs/46-lieferkette-sicherheitsnachweise.md).
+
+#### 5.5 Test mit Simulatoren (NLnet C)
+
+1. Test startet Shop, `sim/ebics` und `sim/paket` mit gemeinsamer Uhr aus `sim/kern`.
+2. Test schaltet über die Steuer-API einen Fehler ein (z. B. „Webhook kommt nie“, „Datei doppelt“, „503 beim Anlegen der Sendung“).
+3. Test stellt die Uhr vor (z. B. 3 Werktage für die Vorkasse) und prüft, dass der Shop den geplanten Rückfall nimmt (Szenarien RF-01 bis RF-21, [tests/szenarien.md](../tests/szenarien.md)).
+
+### 6. Abhängigkeiten zwischen Komponenten und Neuheiten
+
+Wie die acht Neuheiten aufeinander aufbauen. **X** = braucht, **(x)** = nutzt, wenn vorhanden.
+
+| braucht → | N-01 Kasse | N-02 Journal | N-03 Übergabe | N-04 Freigaben | N-05 Hersteller | N-06 Simulatoren | N-07 Rückfall | N-08 KI |
+|---|---|---|---|---|---|---|---|---|
+| **N-01 gebundene Kasse** | – | X | | X | (x) Rückrufsperre | X zum Testen | X | |
+| **N-02 Journal** | | – | | | | | X Ereignisse | |
+| **N-03 Übergabe** | | X | – | | | (x) Paketstatus | X | |
+| **N-04 Freigaben** | X | X | | – | | | X | (x) Begleittext |
+| **N-05 Hersteller** | | X Seriennummern | | | – | | X | |
+| **N-06 Simulatoren** | | | | | | – | X Rückfälle als Testziel | |
+| **N-07 Rückfall-Vertrag** | | X | | | | X | – | |
+| **N-08 lokale KI** | | (x) | | | | | X | – |
+
+**Lesart für die Förderung:** N-02 (Journal), N-05/Kap. 46 (Lieferkette) und N-06 (Simulatoren) sind **Fundament-Bausteine**: Sie haben keine Abhängigkeit vom Shop und sind für jede andere Anwendung nützlich. Deshalb gehen sie als eigenständige Open-Source-Bibliotheken an NLnet. N-01, N-03, N-04 und N-07 sind **Anwendungen**, die diese Fundamente nutzen; sie bilden den FFG-Antrag.
+
+### 7. Einsatz und Netz
+
+| Zone | Rechner | Wer darf hinein |
+|---|---|---|
+| Rand | Edge-VM: sedat, seda, Randdienste | Internet nur Port 443 (TCP/UDP) zu sedat |
+| Kern | App-VM: ppc-core, ppc-ledger, Importe, Belege, Bank | nur Edge-VM und Büro |
+| Signatur | Signier-VM: ppc-signer | nur App-VM; kein Internet |
+| Daten | D1 aktiv, D2 Bereitschaft in anderem Raum (doppelte Glasfaser), D3 Sicherung | nur App-VM |
+| Archiv | WORM-Objektspeicher mit Objektsperre auf externen Servern | nur App-VM |
+| KI | KI-VM mit ollama | nur `ppc-ki` |
+| Extern | Status-VM bei anderem EU-Anbieter | Internet |
+| Verwaltung | nur lokales Büronetz oder Büro-VPN | Admins mit Hardware-Schlüssel |
+
+Alle VMs laufen auf Proxmox, die Festplatten sind verschlüsselt und werden beim Start über Clevis/Tang entsperrt, mit manueller Passphrase als Rückfall ([Kap. 06](../docs/06-journal.md), O-32). Grafiken: [Netz und Kryptografie](../diagramme/04_netz_krypto.png), [Eingang](../diagramme/11_eingang.png).
+
+### 8. Sicherheitsmodell
+
+- **Kein Passwort für Menschen:** Kunden, Zusteller und Admins melden sich mit Passkeys an; Admins zusätzlich mit Hardware-Schlüssel und Admin-Stufen 1 bis 3.
+- **Keine eigene PKI:** Personen nutzen Passkeys, Server Zertifikate von Let's Encrypt, Dienste untereinander private Geheimnisse. Signaturschlüssel (keine Zertifikate) liegen nur auf der Signier-VM.
+- **Post-Quanten vorbereitet:** Schlüsselaustausch hybrid (X25519MLKEM768) im Eingang, Signaturen hybrid (Ed25519 + ML-DSA-65) für Siegel und Releases ([Kap. 14](../docs/14-sicherheit-pqc.md)).
+- **Getrennte Rechte:** jedes Programm eigener Systembenutzer und eigene Datenbankrolle; das Journal kann nur über eine Funktion beschrieben und nie geändert werden.
+- **Schreibstopp statt Datenverlust:** fällt das Journal oder das Archiv aus, nimmt der Shop keine Bestellungen mehr an, zeigt das deutlich und bleibt lesbar ([Grafik Schreibstopp](../diagramme/22_schreibstopp.png)).
+- **Selbstangriff:** regelmäßige Angriffstests gegen die Testumgebung ([Kap. 32](../docs/32-selbstangriff-sicherheit.md)).
+
+### 9. Technik und Lizenzen
+
+| Bereich | Wahl | Lizenz der eigenen Ergebnisse |
+|---|---|---|
+| Programmiersprache | Rust für alle neuen Dienste; Go nur in vorhandenen Teilen (tannbru, M-Con); C#/.NET 10 für die Windows-Admin-App | – |
+| Datenbank | PostgreSQL 18 (aktuelle Hauptversion, [Kap. 05](../docs/05-daten-postgresql.md)) | – |
+| Kryptografie | aws-lc-rs (TLS, ML-KEM), Bibliotheken für Ed25519 und ML-DSA nach Auswahl und Prüfung in Modulwoche 2 | – |
+| Belege | Typst als Bibliothek, PDF/A-3b | – |
+| Routing | Valhalla mit OSM-Daten | – |
+| KI | ollama, offenes Modell, lokal | – |
+| **Eigener Code** | | **Apache-2.0** |
+| **Verträge, Testvektoren, Pflichtentabellen, Dokumentation** | | **CC0** bzw. CC BY 4.0 für Texte |
+
+Kein Python und kein PHP im Shop (Vorgabe PPC). Alle Bausteine der NLnet-Anträge werden als **eigene Crates mit eigener Dokumentation** veröffentlicht, nicht nur als Teil von PPCShop.
+
+### 10. Reifegrad (TRL nach [T-30])
+
+| Baustein | heute | Ziel nach Förderung | Beleg heute |
+|---|---|---|---|
+| sedat (Eingang) | 7 | – | 0.2.10, 220 Tests grün, Eigenleistung |
+| N-02 Journal | 3 | 7 | Hash-Vertrag, Datenmodell, Testvektoren festgelegt |
+| N-05 / Kap. 46 Lieferkette | 2 | 7 | Verfahren festgelegt, Werkzeuge ausgewählt |
+| N-06 Simulatoren | 4 | 7 | ShopTest, 42 Tests grün (SIM-01 bis SIM-16) |
+| N-01 Kasse | 2 | 7 | Spezifikation K-01 bis K-20, RF-Szenarien |
+| N-03 Übergabe | 2 | 7 | Spezifikation, Datenschutzkonzept |
+| N-04 Freigaben | 2 | 7 | Spezifikation mit Entscheidungen O-91 bis O-93 |
+| N-07 Rückfall-Vertrag | 2 | 7 | 36 Abläufe vollständig beschrieben |
+| N-08 lokale KI | 3 | 6 | Werkzeugliste, Prüfregeln |
+
+### 11. Wer was liefert (Abgrenzung)
+
+| Leistung | Quelle der Finanzierung |
+|---|---|
+| sedat, seda, tannbru, M-Con | Eigenleistung PPC, bereits erbracht |
+| Journal-Bibliothek, Signer, Prüfprogramm, Hash-Vertrag | NLnet A |
+| Lieferketten-Werkzeuge, `ppc-vuln`, `ppc-nachweis` (Kern) | NLnet B |
+| Simulatoren Bank und Paket, Steuer-API, Uhr | NLnet C |
+| Geschäftsabläufe Kasse, Freigaben, Übergabe, Rückfälle, deren Integration und Pilotbetrieb | FFG |
+| Herstellerakte, Verpackung, Pflichtenkalender (fachlich) | Eigenleistung bzw. späterer Antrag |
+| Betrieb, Hardware, Rechtsberatung, Marketing | Eigenleistung |
+
+Jede Arbeitsstunde wird im Zeiterfassungsbuch genau **einem** Arbeitspaket eines Antrags zugeordnet ([Checkliste](../foerderung/checkliste-einreichung.md)).
+
+### 12. Quellen
+
+Standards und Werkzeuge im [Quellenverzeichnis](../quellen/README.md): [T-01] bis [T-03] (NIST PQC), [T-05] (Ed25519), [T-11] (PostgreSQL), [T-13], [T-38] (Merkle/Transparenz), [T-17], [T-18] (EBICS, ISO 20022), [T-21] bis [T-24] (CycloneDX, OpenVEX, SLSA, Reproducible Builds), [T-25] (MCP), [T-30] (TRL), [T-39] (RFC 8785), [T-40] bis [T-45] (Förderprogramme).
+
+## NLnet proposal A – Restack: tamper-evident business journal with hybrid post-quantum seals
+
+German summary: Antrag A für NLnet **Restack** (Frist 3.1.2027, 12:00 MEZ) zur Neuheit [N-02](../neuheiten/N-02-journal-pqc-siegel.md). Feld für Feld in der Reihenfolge des Formulars <https://nlnet.nl/propose/> [T-42]; Zeichenzahlen sind unter jedem Feld vermerkt und liegen unter den Grenzen. Platzhalter in «…» trägt Wolfgang ein ([Checkliste](../foerderung/checkliste-einreichung.md)). Technischer Hintergrund: [Technische Gesamtbeschreibung](../foerderung/technische-gesamtbeschreibung.md) §5.3.
+
+---
+
+### Thematic call
+
+Restack
+
+### Proposal name
+
+PQ-Journal: same-transaction tamper-evident business journal for PostgreSQL with hybrid Ed25519/ML-DSA seals and offline verification
+
+### Website / wiki
+
+https://github.com/WPreier/ShopPlan (specification, chapters 06 and 40); code repository to be created as `pq-journal` (working title)
+
+### Abstract (max. 1000 characters)
+
+
+Small businesses must keep books that cannot be altered unnoticed, yet they rely on trusting a vendor's software. Existing tamper-evident databases (e.g. immudb) run as a second system beside the business database, creating gaps between "business data written" and "log written". PQ-Journal makes PostgreSQL itself the tamper-evident store: every business event is appended by a single privileged function in the same transaction as the change, hash-chained, rolled into a daily Merkle tree (RFC 9162) and sealed with two signatures, Ed25519 and ML-DSA-65 (FIPS 204), so seals stay verifiable for the 7–10 years records must be kept. A published byte-exact hash contract (RFC 8785 canonical JSON, test vectors) lets anyone write a verifier. Customers, auditors and courts get per-document Merkle proofs and a free offline verifier (CLI and WebAssembly) that checks one invoice without revealing other data. All results are Apache-2.0, contract and vectors CC0.
+
+<!-- 960 von höchstens 1000 Zeichen -->
+
+### Have you been involved with projects or organisations relevant to this project before? (max. 2000 characters)
+
+
+I am an Austrian engineer (Ing.) running a small IT company, Penguin Power Communication, since «Jahr». I build and operate servers, networks and hardware for business customers and am the sole developer of the infrastructure this proposal builds on:
+
+- sedat (Rust): a reverse proxy and single public entry point with TLS 1.3 and hybrid post-quantum key exchange X25519MLKEM768, HTTP/2 and HTTP/3, ACME DNS-01 with ARI, per-route limits and upstream pools; version 0.2.10 with 220 passing tests.
+- seda (Rust): an in-memory static file server.
+- tannbru (Go): contact form with ALTCHA proof-of-work instead of tracking CAPTCHAs.
+- M-Con (Go): mail queue with archive.
+- ShopTest (Rust): open simulators for an EBICS bank and a parcel service (separate proposal C).
+
+The full design of the system this journal belongs to is public: ShopPlan, a 47-chapter specification with an independent review, covering legal requirements (Austrian Federal Fiscal Code § 131 BAO, Commercial Code § 190 UGB, EU Cyber Resilience Act) and failure handling for 36 business workflows.
+
+«Optional: frühere Projekte, Kunden, Referenzen, GitHub-Profil»
+
+<!-- 1130 von höchstens 2000 Zeichen -->
+
+### Requested amount
+
+€ 30,000
+
+### Explain what the requested budget will be used for (max. 4000 characters)
+
+
+All work is done by the applicant at an hourly rate of €75. No hardware is requested; existing test servers are used.
+
+| Task | Effort | Cost |
+|---|---|---|
+| T1 Hash contract v1: byte-exact entry format, domain separators, canonical JSON (RFC 8785), amounts as integer cents, references instead of personal data; test vectors; written spec (CC0) | 40 h | €3,000 |
+| T2 PostgreSQL module: owner role, single `SECURITY DEFINER` append function, revoke UPDATE/DELETE, chain checks, tests on PostgreSQL 16–18 | 64 h | €4,800 |
+| T3 Daily Merkle tree per RFC 9162, consistency and inclusion proofs, monthly roll-up | 48 h | €3,600 |
+| T4 Signer service: separate host, HMAC-authenticated requests, Ed25519 + ML-DSA-65 dual signatures, purpose binding, signing log that is itself sealed, key history and rotation | 72 h | €5,400 |
+| T5 WORM export: seals and roots to S3-compatible object storage with Object Lock; public seal page (static) | 32 h | €2,400 |
+| T6 Verifier `pq-verify`: independent code base (no shared library except the contract), CLI and WebAssembly build that runs fully in the browser; verifies chain, seals, inclusion proof of a single document | 80 h | €6,000 |
+| T7 Interoperability: second verifier implementation of the test vectors in another language «z. B. Go», cross-check in CI | 24 h | €1,800 |
+| T8 Documentation, packaging as crates, examples for non-shop use (generic PostgreSQL application), security self-review and fixes after the NGI security audit | 40 h | €3,000 |
+| **Total** | **400 h** | **€30,000** |
+
+Milestones (each paid on completion):
+1. T1+T2: contract, vectors, PostgreSQL module with tests (€7,800)
+2. T3+T4: Merkle proofs and dual-signature signer (€9,000)
+3. T5+T6: WORM export and verifier CLI/WASM (€8,400)
+4. T7+T8: second implementation, docs, release (€4,800)
+
+Duration: about 6 months, part-time.
+
+<!-- 1879 von höchstens 4000 Zeichen -->
+
+### Does the project have other funding sources, both past and present? (max. 1000 characters)
+
+
+No funding so far; the existing components (sedat, seda, tannbru, M-Con) were self-financed. Two further proposals are submitted to NLnet in this round with strictly separate scope: (B, CodeSupply) embedded SBOM and VEX tooling, (C, Restack) bank and parcel-service simulators. An application to the Austrian Research Promotion Agency (FFG) is planned for the shop's business workflows (checkout, approvals, delivery handover), which use this journal but do not fund its development. Every hour is booked to exactly one project.
+
+<!-- 528 von höchstens 1000 Zeichen -->
+
+### Compare your own project with existing or historical efforts (max. 4000 characters)
+
+
+- **immudb** (Codenotary, Apache-2.0) is a tamper-evident database with Merkle proofs. It is a separate system: the application writes business data to its database and events to immudb. If one write fails, the two disagree. PQ-Journal puts the journal inside PostgreSQL, in the same transaction, so there is no gap. It also uses no post-quantum signatures.
+- **Certificate Transparency / Trillian / Tessera** provide verifiable logs with Merkle trees (RFC 9162). They are built for public, high-volume logs run by large operators, not for books of a single company, and do not bind log entries to business transactions.
+- **pgaudit and trigger-based audit tables** record changes but are writable by the database owner and carry no cryptographic seal.
+- **Fiscal cash register rules** (Austria's RKSV, Germany's TSE) use signatures per receipt, but are tied to cash sales and to certified hardware or services; they do not cover the full business journal and use classical algorithms only.
+- **Blockchain-based notarisation** adds external dependencies, fees and energy use; for a single company a signed Merkle root in WORM storage plus optional qualified time stamps achieves the same evidential value.
+- **Post-quantum signatures** (ML-DSA, FIPS 204, August 2024) are standardised, but we found no open-source bookkeeping or shop system that uses them for long-lived business records.
+
+Our research (9 Dec 2026) found no open-source implementation combining: journal in the same transaction as the business change, hash chain, daily Merkle seal, hybrid classical/post-quantum signatures and a customer-side offline verifier with per-document proofs. PQ-Journal fills exactly this gap and is reusable by any PostgreSQL application (ERP, accounting, health records, public registers).
+
+<!-- 1786 von höchstens 4000 Zeichen -->
+
+### What are significant technical challenges you expect to solve during the project? (max. 4000 characters)
+
+
+1. **Same transaction without becoming a bottleneck.** Every business change must append to one chain. We serialise only the append (advisory lock, short critical section) and measure throughput; the target is small businesses (hundreds of events per hour), but the design must degrade gracefully and document limits.
+2. **Byte-exact, future-proof hashing.** JSON canonicalisation (RFC 8785) has edge cases (numbers, Unicode). We avoid floats entirely (integer cents), define a domain-separated header, version the contract and publish test vectors so that independent implementations agree bit for bit.
+3. **Privacy and erasure.** GDPR erasure requests must not break the chain. Entries carry references and salted hashes, never personal data in clear; personal data lives in normal tables that can be deleted while the proof of the business event remains.
+4. **Dual signatures and key lifecycle.** Both Ed25519 and ML-DSA-65 are mandatory; a seal is valid only if both verify. Keys rotate; the key history is itself sealed so that old seals remain verifiable after rotation or compromise of one algorithm.
+5. **Young ML-DSA libraries.** We select a library after review (constant-time behaviour, test vectors from NIST ACVP), wrap it behind a small interface and keep it replaceable.
+6. **Separation of powers.** Whoever holds both the database and the signing key could rewrite and re-seal. The signer runs on a separate host, signs only well-formed requests that extend the previous sealed range, and logs every signature.
+7. **Verification in the browser.** The verifier must run offline in WebAssembly, small enough to load on a phone, without sending documents anywhere.
+8. **Forward compatibility.** Unknown future event types must still be verified, never dropped; older verifier versions must report "unknown type, chain valid" rather than fail.
+
+<!-- 1855 von höchstens 4000 Zeichen -->
+
+### Describe the ecosystem of the project, and how you will engage with relevant actors and promote the outcomes (max. 2000 characters)
+
+
+Users: small companies and their tax advisers, auditors, developers of open-source ERP and shop software on PostgreSQL, and public bodies that need verifiable registers. The hash contract and test vectors are published under CC0 so others can implement verifiers in any language. We will:
+
+- publish the crates on crates.io and the verifier as a static web page anyone can host;
+- write a short guide "adding a tamper-evident journal to your PostgreSQL app";
+- present the approach to the PostgreSQL community (mailing list, a talk at a PGConf.EU or FOSDEM devroom) and to Austrian tax advisers via the chamber of commerce network;
+- offer the verifier to the PQC migration community as a real-world ML-DSA use case;
+- use it in production in PPCShop from day one (a live reference).
+
+<!-- 783 von höchstens 2000 Zeichen -->
+
+### Use of generative AI
+
+«Wahrheitsgemäß ausfüllen. Vorschlag:» Yes. The text of this proposal was drafted with the help of Claude (Anthropic) from the applicant's own German specification and then reviewed and edited by the applicant. The specification itself was written over several weeks in dialogue with Claude and reviewed independently. Code will be written by the applicant with AI coding assistants; all AI-assisted code is reviewed, tested and marked in commit messages. «Prompts: auf Verlangen beilegen, z. B. die Aufträge an Claude vom Dezember 2026.»
+
+### Contact and organisation
+
+«Name, E-Mail, Telefon, Land: Austria. Organisation: Einzelunternehmen Ing. Wolfgang Preier, Penguin Power Communication (O-96). Art: SME/Micro-enterprise.»
+
+## NLnet proposal B – CodeSupply: supply-chain evidence for micro-manufacturers (embedded SBOM, VEX, update proofs)
+
+German summary: Antrag B für NLnet **CodeSupply** (Frist 3.1.2027, 12:00 MEZ) zu [N-05](../neuheiten/N-05-herstellerpflichten-kmu.md) und [Kap. 46](../docs/46-lieferkette-sicherheitsnachweise.md). Gefördert wird nur der **Software-Metadaten-Teil** (Stücklisten, Herkunft, Schwachstellen, Nachweise), nicht die übrige Herstellerakte. Platzhalter in «…» trägt Wolfgang ein. Hintergrund: [Technische Gesamtbeschreibung](../foerderung/technische-gesamtbeschreibung.md) §5.4.
+
+---
+
+### Thematic call
+
+CodeSupply
+
+### Proposal name
+
+Evidence Kit: from embedded SBOM to signed VEX and CRA security file for small manufacturers of software-bearing products
+
+### Website / wiki
+
+https://github.com/WPreier/ShopPlan (chapter 46); code repository to be created as `evidence-kit` (working title)
+
+### Abstract (max. 1000 characters)
+
+
+From 11 September 2026 the EU Cyber Resilience Act requires manufacturers to report actively exploited vulnerabilities within 24 hours, and from December 2027 to keep SBOMs and technical files. Large vendors have teams; a one-person company that ships a few hundred devices or a Rust service has a folder. Evidence Kit turns existing open tools into one reproducible pipeline: every binary carries its dependency list (cargo auditable), CycloneDX 1.6 SBOMs for programs, images and hardware, reproducible builds on two independent builders, SLSA provenance and a release manifest signed with Ed25519 and ML-DSA-65. A daemon matches every shipped SBOM against OSV, EUVD, NVD, CISA KEV, EPSS and CSAF feeds, keeps OpenVEX statements with justification, and produces the CRA security file and per-device update proofs. Metadata answers "which customer device contains which vulnerable component" in seconds. Apache-2.0; schemas and mappings CC0.
+
+<!-- 942 von höchstens 1000 Zeichen -->
+
+### Have you been involved with projects or organisations relevant to this project before? (max. 2000 characters)
+
+
+I run Penguin Power Communication, a small Austrian IT company that assembles servers and network devices and operates services for business customers; under EU law this makes it a manufacturer of products with digital elements. I wrote sedat (Rust reverse proxy with hybrid post-quantum TLS, 220 tests), seda, tannbru and M-Con, and designed ShopPlan, a public 47-chapter specification for a shop with full manufacturer obligations (CRA, packaging regulation PPWR, product safety GPSR, batteries and WEEE, AI Act) built into its workflows. The CRA requirements analysed there (Annex I and VII, Art. 13, 14) are the basis of this proposal.
+
+«Optional: Referenzen, Kunden, frühere Sicherheitsarbeit»
+
+<!-- 698 von höchstens 2000 Zeichen -->
+
+### Requested amount
+
+€ 36,000
+
+### Explain what the requested budget will be used for (max. 4000 characters)
+
+
+Work by the applicant at €75/h. A second build machine exists; no hardware requested.
+
+| Task | Effort | Cost |
+|---|---|---|
+| T1 Build pipeline: cargo auditable, cargo cyclonedx (CycloneDX 1.6), syft for system images; hardware BOM schema for assembled devices (serial number → firmware → SBOM); one combined product SBOM per delivered device | 72 h | €5,400 |
+| T2 Reproducible builds on two independent builders, automatic bit-for-bit comparison, documented deviations | 56 h | €4,200 |
+| T3 Provenance: in-toto attestations, SLSA Build L3 level for a self-hosted builder; release manifest with all SBOMs and hashes, dual-signed Ed25519 + ML-DSA-65; verifier | 64 h | €4,800 |
+| T4 `vuln` daemon: feed readers for OSV, EUVD, NVD, CISA KEV, EPSS, CSAF advisories; normalisation to package URL (purl) and CPE; matching against the SBOM inventory of all shipped versions and devices | 96 h | €7,200 |
+| T5 VEX workflow: OpenVEX and CSAF VEX statements (affected, not_affected with justification, fixed, under_investigation), review queue, publication feed | 56 h | €4,200 |
+| T6 Evidence generator: CRA security file per release (Annex VII structure), update proofs per device, draft early-warning and notification texts with deadline timers (24 h / 72 h / 14 days) | 72 h | €5,400 |
+| T7 Documentation, example project, tests against public sample data, fixes after NGI security review | 64 h | €4,800 |
+| **Total** | **480 h** | **€36,000** |
+
+Milestones:
+1. T1+T2 SBOM and reproducible builds (€9,600)
+2. T3 provenance and signed manifest (€4,800)
+3. T4+T5 vulnerability matching and VEX (€11,400)
+4. T6+T7 evidence generator, docs, release (€10,200)
+
+Duration about 7 months.
+
+<!-- 1689 von höchstens 4000 Zeichen -->
+
+### Does the project have other funding sources, both past and present? (max. 1000 characters)
+
+
+None so far. Parallel NLnet proposals with separate scope: (A) tamper-evident journal with post-quantum seals, (C) bank and parcel simulators. Evidence Kit only uses A's signer interface; if A is not funded, a plain signing tool is used. A planned FFG application covers shop business workflows only (checkout, approvals, delivery), not this tooling. Each hour is booked to exactly one project.
+
+<!-- 394 von höchstens 1000 Zeichen -->
+
+### Compare your own project with existing or historical efforts (max. 4000 characters)
+
+
+Evidence Kit does not reinvent the building blocks; it connects them for a user group they do not serve today.
+
+- **CycloneDX, SPDX, syft, cargo cyclonedx, cargo auditable** produce SBOMs. They stop at the file; nobody tracks which SBOM is on which customer's device.
+- **OWASP Dependency-Track** consumes SBOMs and matches vulnerabilities. It is a Java server aimed at organisations with security teams; it does not handle hardware BOMs per serial number, reproducible-build checks, CRA evidence or update proofs per device.
+- **OSV-Scanner, Grype** scan single artefacts on demand, without inventory or VEX history.
+- **Sigstore / cosign, in-toto, SLSA tooling** provide signing and provenance, but rely on external transparency services; for a manufacturer that must keep evidence for 10 years, local dual signatures (classical + post-quantum) and an own sealed journal are more robust.
+- **Commercial CRA compliance platforms** (several appeared in 2025–2026) are SaaS, closed, priced for mid-size firms.
+
+Our research (9 Dec 2026) found no open-source tool that links hardware serial numbers, embedded SBOMs, reproducible builds, VEX and generated CRA evidence in one data model sized for a micro-enterprise. Evidence Kit is designed so that any small manufacturer with a Rust or Linux-image product can run it on one machine.
+
+<!-- 1331 von höchstens 4000 Zeichen -->
+
+### What are significant technical challenges you expect to solve during the project? (max. 4000 characters)
+
+
+1. **Identity of components across feeds.** OSV uses ecosystems and purl, NVD uses CPE, EUVD and CSAF have their own product trees. Wrong mapping means false silence. We build and publish (CC0) a mapping table with tests and report unmapped components explicitly as "unknown", never as "not affected".
+2. **Hardware plus software per serial number.** A delivered server has firmware, an OS image and our services. We model a product SBOM as a composition of referenced SBOMs with hashes, so a later firmware update creates a new, verifiable composition for that device.
+3. **Reproducibility in practice.** Timestamps, paths and linker order break bit-for-bit builds. We pin toolchains, normalise paths and document every residual difference instead of hiding it.
+4. **VEX quality.** "Not affected" must carry a justification (code not present, not reachable, mitigated). We provide a review queue and keep the history so that an auditor sees who decided what and when.
+5. **Deadlines.** CRA Art. 14 requires an early warning within 24 hours of awareness. The daemon must raise the clock from the first matching KEV entry, survive restarts and never lose a timer.
+6. **Long-term verifiability.** Evidence must be checkable for 10 years; we sign manifests with Ed25519 and ML-DSA-65 and store the key history.
+7. **Small footprint.** Everything must run on a single small server with daily feed updates and stay understandable for a one-person team.
+
+<!-- 1447 von höchstens 4000 Zeichen -->
+
+### Describe the ecosystem of the project, and how you will engage with relevant actors and promote the outcomes (max. 2000 characters)
+
+
+Target users: micro and small manufacturers, integrators and open-source maintainers who become CRA "manufacturers" or must support them. We will contribute mapping fixes upstream to the CycloneDX, OpenVEX and OSV projects, publish example pipelines for Rust and Debian-based images, write a guide "CRA evidence on one machine", present it to the Austrian chamber of commerce IT section and at FOSDEM (SBOM/supply-chain devroom), and run it in production at PPC as a live reference with public VEX feeds.
+
+<!-- 504 von höchstens 2000 Zeichen -->
+
+### Use of generative AI
+
+«Wahrheitsgemäß ausfüllen, wie in Antrag A.» Yes; this text was drafted with Claude (Anthropic) from the applicant's German specification and reviewed by the applicant. AI-assisted code will be reviewed, tested and marked.
+
+### Contact and organisation
+
+«wie Antrag A»
+
+## NLnet proposal C – Restack: controllable open simulators for EBICS banking and parcel services
+
+German summary: Antrag C für NLnet **Restack** (Frist 3.1.2027, 12:00 MEZ) zu [N-06](../neuheiten/N-06-simulatoren-bank-paket.md); Code liegt bereits im Repository ShopTest (42 Tests grün). Gefördert wird der Ausbau zu einem allgemein nutzbaren Werkzeug. Platzhalter in «…» trägt Wolfgang ein. Hintergrund: [Technische Gesamtbeschreibung](../foerderung/technische-gesamtbeschreibung.md) §5.2 und §5.5.
+
+---
+
+### Thematic call
+
+Restack
+
+### Proposal name
+
+OpenSim-Commerce: fault-injectable simulators of an EBICS bank and a parcel carrier with a shared controllable clock
+
+### Website / wiki
+
+https://github.com/WPreier/ShopTest «Repository vor Einreichung öffentlich stellen»
+
+### Abstract (max. 1000 characters)
+
+
+Payments and shipping are where small online businesses lose money when something goes wrong, yet these paths are almost never tested: banks rarely offer EBICS test access, carriers only limited sandboxes, and neither lets you trigger the failures that matter (webhook never arrives, duplicate file, reversal after 8 weeks, timeout while creating a shipment). OpenSim-Commerce provides two open simulators in Rust: a virtual bank speaking EBICS with ISO 20022 messages (camt.053/054, pain.001/002/008, standard reason codes, duplicate detection, returns) and a virtual parcel carrier (OAuth, idempotency keys, labels, webhooks out of order, returns, billing, outages). A control API injects any documented fault, and a shared clock lets tests jump days or weeks ahead so deadlines expire in seconds. A working prototype exists (42 tests). This project turns it into a reusable, documented tool with conformance profiles. Apache-2.0.
+
+<!-- 932 von höchstens 1000 Zeichen -->
+
+### Have you been involved with projects or organisations relevant to this project before? (max. 2000 characters)
+
+
+I run Penguin Power Communication, an Austrian IT company, and develop its open infrastructure in Rust and Go (sedat reverse proxy with hybrid post-quantum TLS, seda, tannbru, M-Con). For my own shop I specified 36 business workflows, each with planned outcomes for cancel, timeout, error and completion (ShopPlan chapter 47), and built the first version of these simulators (ShopTest, December 2026) to test them. I work with SEPA direct debits and bank files for business customers in Austria.
+
+«Optional: Erfahrung mit Banken, Paketdiensten, Referenzen»
+
+<!-- 556 von höchstens 2000 Zeichen -->
+
+### Requested amount
+
+€ 24,000
+
+### Explain what the requested budget will be used for (max. 4000 characters)
+
+
+Work by the applicant at €75/h.
+
+| Task | Effort | Cost |
+|---|---|---|
+| T1 Core: shared clock (business-day calendars per country, holidays), fault profiles as files, control API documented with OpenAPI, deterministic seeds for repeatable runs | 40 h | €3,000 |
+| T2 Bank: complete EBICS 3.0 order types for upload/download (BTU/BTD) with realistic key handling (replacing today's simplified crypto), camt.052/053/054, pain.001/002/008, status reports, R-transactions (returns, refunds, rejects) with ISO reason codes, SEPA timelines (D-1, 8 weeks / 13 months) | 96 h | €7,200 |
+| T3 Carrier: generic carrier model (shipment, label PDF/ZPL, pickup, tracking events, returns, service points, invoices) with profiles for typical European APIs; webhooks with duplicates, reordering and signature checks | 64 h | €4,800 |
+| T4 Conformance profiles: record real responses (anonymised) from partner test systems and replay; diff tool that reports where the simulator differs from the real partner | 40 h | €3,000 |
+| T5 Test harness: client library and examples for Rust, plus language-neutral HTTP usage; example test suites for "webhook never arrives", "duplicate payment file", "reversal after delivery", "carrier timeout on create" | 40 h | €3,000 |
+| T6 Packaging (container image, static binary), documentation, tutorial, fixes after NGI security review | 40 h | €3,000 |
+| **Total** | **320 h** | **€24,000** |
+
+Milestones:
+1. T1+T2 bank simulator complete (€10,200)
+2. T3 carrier simulator complete (€4,800)
+3. T4+T5 conformance profiles and harness (€6,000)
+4. T6 release and docs (€3,000)
+
+Duration about 5 months.
+
+<!-- 1629 von höchstens 4000 Zeichen -->
+
+### Does the project have other funding sources, both past and present? (max. 1000 characters)
+
+
+None; the prototype was self-financed. Parallel NLnet proposals with separate scope: (A) tamper-evident journal, (B) supply-chain evidence. A planned FFG application covers the shop's business workflows, which are tested with these simulators but whose development is separate. Each hour is booked to exactly one project.
+
+<!-- 321 von höchstens 1000 Zeichen -->
+
+### Compare your own project with existing or historical efforts (max. 4000 characters)
+
+
+- **GNU Taler LibEuFin** (libeufin-bank, libeufin-nexus, libeufin-ebisync) is the closest open project: a bank-like service and an EBICS client used for Taler's integration with real banks. It focuses on connecting Taler to banks, not on simulating a bank counterpart with injectable faults and a movable clock for third-party test suites. We will reuse its knowledge where possible and offer our conformance recordings back.
+- **Bank sandboxes** (where available) are closed, reset rarely, follow real time and cannot produce rare failures on demand.
+- **Carrier sandboxes** are per vendor, often limited to label creation, and never send out-of-order or duplicate webhooks deliberately.
+- **Generic mock servers** (WireMock, Prism, Mockoon) replay HTTP responses but have no domain logic: no account balances, no SEPA deadlines, no shipment state machine.
+- **Payment provider test modes** (e.g. Stripe) are excellent but cover only that provider.
+
+Our research (9 Dec 2026) found no open, controllable simulator pair for EBICS banking and parcel services with fault injection and a shared clock. OpenSim-Commerce lets any small merchant, ERP or accounting project test its failure handling before real money moves.
+
+<!-- 1217 von höchstens 4000 Zeichen -->
+
+### What are significant technical challenges you expect to solve during the project? (max. 4000 characters)
+
+
+1. **Faithfulness.** A simulator is only useful if it behaves like the real partner. Conformance profiles record real test-system answers and a diff tool shows deviations; every documented deviation becomes a test.
+2. **Time.** SEPA and carrier processes depend on business days, cut-off times and holidays. The shared clock must move all simulators and the system under test consistently, including scheduled jobs, without real waiting.
+3. **EBICS security without a certificate authority.** EBICS uses key pairs exchanged by INI/HIA letters; we implement this realistically but self-contained, so tests need no external infrastructure.
+4. **Idempotency semantics.** Real partners differ: some accept a duplicate file technically and reject it later (pain.002 with DU01), some return 409. The simulator must reproduce both so client code learns to reconcile instead of retrying blindly.
+5. **Out-of-order events.** Webhooks may arrive twice, late or reversed ("delivered" before "in transit"). Fault profiles must generate these deterministically from a seed.
+6. **Usability.** Testers should describe a scenario in a few lines (profile file) rather than code.
+
+<!-- 1161 von höchstens 4000 Zeichen -->
+
+### Describe the ecosystem of the project, and how you will engage with relevant actors and promote the outcomes (max. 2000 characters)
+
+
+Users: developers of open-source shops, ERP and accounting tools (e.g. projects in the Rust, PHP and Python ecosystems), payment and banking integrators, and teaching (realistic banking exercises without real money). We will publish container images, write integration examples, contact the GNU Taler and other open ERP communities to exchange conformance data, and present at FOSDEM. PPCShop runs its full failure-scenario suite (RF-01..RF-21) against the simulators in CI as a public reference.
+
+<!-- 496 von höchstens 2000 Zeichen -->
+
+### Use of generative AI
+
+«Wahrheitsgemäß ausfüllen, wie in Antrag A.» Yes; the prototype code and this text were produced with AI assistance (Claude, Anthropic) under the applicant's direction and reviewed by the applicant.
+
+### Contact and organisation
+
+«wie Antrag A»
+
+## FFG Basisprogramm Kleinprojekt: Projektbeschreibung (Entwurf)
+
+**Projekttitel:** Rückfallsichere Geschäftsabläufe für den B2B-Onlinehandel von Kleinstunternehmen (Arbeitstitel „PPCShop-Abläufe“)
+**Antragsteller:** Einzelunternehmen Ing. Wolfgang Preier, Penguin Power Communication, oder die GmbH, je nach Ergebnis des FFG-Erstgesprächs (O-96: frei wählbar)
+**Laufzeit:** 12 Monate, Beginn «Monat 2027»
+**Stand:** Plan 1.0.16, 9. Dezember 2026. Gliederung nach der FFG-Vorlage „Projektbeschreibung Basisprogramm“ [T-45]; Programmregeln [T-44]. Platzhalter in «…» ergänzt Wolfgang ([Checkliste](../foerderung/checkliste-einreichung.md)).
+
+Technischer Hintergrund und Zusammenhänge: [Technische Gesamtbeschreibung](../foerderung/technische-gesamtbeschreibung.md). Fachliche Grundlage: [Kap. 47 Abläufe und Rückfälle](../docs/47-ablaeufe-rueckfaelle.md) und die Neuheiten [N-01](../neuheiten/N-01-gebundene-kasse.md), [N-03](../neuheiten/N-03-uebergabe-qr-passkey.md), [N-04](../neuheiten/N-04-b2b-freigaben.md), [N-07](../neuheiten/N-07-rueckfall-vertrag.md), optional [N-08](../neuheiten/N-08-lokale-ki-gepruefte-werkzeuge.md).
+
+---
+
+### 1. Firmenbeschreibung
+
+Penguin Power Communication (PPC) ist ein IT-Unternehmen in 7441 Pilgersdorf (Burgenland) mit den Gewerben Handel und Handelsagentur sowie IT-Dienstleistungen. PPC verkauft und baut IT-Geräte (Server, Netzwerk), betreibt Dienste für Geschäftskunden und bietet Wartung und Abos an. Rund 90 % der Kunden sind Firmen. PPC beschäftigt «Anzahl» Mitarbeiter; Inhaber Ing. Wolfgang Preier entwickelt die Software selbst.
+
+Eigene Vorleistungen, die das Projekt nutzt (selbst finanziert, nicht Teil der Förderung): der Eingangsdienst **sedat** (Rust, TLS 1.3 mit hybridem Post-Quanten-Schlüsselaustausch, 220 automatische Tests), der statische Server **seda**, das Kontaktformular **tannbru**, die Mail-Warteschlange **M-Con**, sowie ein öffentlicher, unabhängig geprüfter Plan mit 47 Kapiteln (Repository ShopPlan).
+
+«Umsatz, Mitarbeiter, Gründungsjahr, KMU-Status nach EU-Definition (Kleinstunternehmen)»
+
+### 2. Projektbeschreibung
+
+#### 2.1 Ziele
+
+Hauptziel: Ein Kleinstunternehmen soll im Onlinehandel mit Firmenkunden **jeden Geschäftsablauf so sicher abwickeln wie ein Großbetrieb**, ohne eigene IT-Abteilung. Konkret:
+
+| Ziel | Messgröße am Projektende |
+|---|---|
+| Z1 Keine Bestellung zu einem Preis oder einer Bedingung, die der Kunde nicht gesehen hat | 0 Abweichungen in 21 Rückfall-Szenarien (RF-01 bis RF-21) und im Pilotbetrieb |
+| Z2 Firmenkunden bestellen mit Budgets und Freigaben ohne Medienbruch | Freigabe in höchstens 2 Werktagen (O-91), Preis ab dem Bestellbutton festgeschrieben (O-93) |
+| Z3 Übergabe der Ware nachweisbar ohne eigene Zusteller-Hardware | jede Zustellung mit kryptografischer Bestätigung (Passkey) im Journal |
+| Z4 Jeder der 36 Abläufe endet geplant: Abbruch, Zeitüberschreitung, Fehler oder Abschluss | 100 % der Abläufe mit automatischem Test je Rückfall |
+| Z5 Pilotbetrieb bei PPC | 3 Monate Echtbetrieb mit «Anzahl» Firmenkunden |
+
+#### 2.2 Stand der Technik
+
+- **Shop-Systeme** (Shopware, WooCommerce, Magento, Shopify) prüfen den Warenkorb beim Bestellen neu und melden Fehler als Liste [T-31], [T-32]. Sie zeigen aber nicht die **Folgen** einer Änderung (z. B. dass ein billigerer Artikel die Bestellung unter die Grenze der kostenlosen Zustellung drückt) und binden die Bestellung nicht an den gesehenen Stand.
+- **B2B-Freigaben** gibt es in großen Beschaffungssystemen (SAP Ariba, Coupa) mit OCI/cXML. Für Kleinstunternehmen sind sie zu teuer; Shop-Plugins bieten meist nur „Bestellung wartet auf Freigabe“ ohne Fristen, Preisschutz oder Gleichstellung von Kunden- und Händler-Admin.
+- **Zustellnachweise** liefern Paketdienste mit eigener Hardware; ein kleiner Händler mit eigener Zustellung hat nur Papier.
+- **Fehlerbehandlung** in Shops beschreibt meist den Erfolgsweg; Zeitüberschreitungen und unklare Antworten von Zahlungs- und Paketpartnern führen zu Doppelbuchungen oder hängenden Bestellungen. Muster wie Idempotenzschlüssel und Sagas sind bekannt [T-16], [T-29], aber nicht als vollständiger Vertrag für alle Abläufe eines Shops umgesetzt.
+- Recherche 9.12.2026: keine quelloffene Lösung bekannt, die diese vier Teile verbindet (Einzelheiten in N-01, N-03, N-04, N-07, jeweils §3).
+
+#### 2.3 Neuheit und Schutz
+
+| Neuheit | Kern |
+|---|---|
+| N-01 gebundene Kasse | Bestellung gilt nur für den gesehenen Kassenstand (Version + Prüfsumme); Prüfkette K-01 bis K-20 wird beim Klick neu gerechnet; jede Abweichung samt Folgen wird gezeigt; Kunde entscheidet je Position (annehmen, löschen, in Bestellliste, Menge ändern, Angebot) |
+| N-04 zweistufige B2B-Freigabe | Freigaberecht je Account beim Kunden hinterlegt und sichtbar; Kunden-Admin und PPC-Admin dem Entscheider gleichgestellt; Preis ab Bestellbutton festgeschrieben; Fristen 14 Tage Kunde, 2 Werktage PPC; **Sofortannahme** für ausgewählte Kunden auf Rechnung oder SEPA (O-92) |
+| N-03 Übergabe mit QR und Passkey | QR-Code enthält nur eine zufällige, widerrufbare Adresse; Zusteller und Empfänger bestätigen mit Passkey; Bestätigung als Signatur im Journal |
+| N-07 Rückfall-Vertrag | jeder Ablauf hat vier geplante Ausgänge, zehn Grundregeln, Fristenlauf jede Minute, Abgleichlauf statt blinder Wiederholung, je Rückfall ein Test |
+
+**Schutz:** Die Ergebnisse werden unter Apache-2.0 veröffentlicht. Der Wettbewerbsvorteil von PPC liegt im Betrieb, im Vorsprung und in der Erfahrung, nicht in Patenten. «Falls gewünscht: Marke „PPCShop“ anmelden.»
+
+#### 2.4 Nutzen, Umwelt und Gesellschaft
+
+- **Kunden:** keine bösen Überraschungen beim Preis, nachvollziehbare Freigaben, prüfbare Zustellung.
+- **PPC:** weniger Handarbeit bei Fehlern, weniger Forderungsausfälle (Annahme erst nach Zahlung oder Freigabe), Grundlage für Wachstum ohne zusätzliches Büropersonal.
+- **Andere Kleinstunternehmen:** übertragbare, offene Abläufe.
+- **Umwelt:** eigene Touren mit Routenplanung und Elektrofahrzeugen bündeln Lieferungen; Verpackung nach PPWR mit Kartonvorschlag (Eigenleistung, [Kap. 45](../docs/45-ppwr-verpackung.md)).
+- **Barrierefreiheit:** Änderungsdialog der Kasse nach EN 301 549 / WCAG 2.2 AA.
+
+#### 2.5 Risiken und Lösungswege
+
+Häufigster Ablehnungsgrund laut FFG ist **unterschätztes Entwicklungsrisiko** [T-45]. Darum hier ausdrücklich:
+
+| Risiko | Wahrscheinlichkeit | Auswirkung | Gegenmaßnahme |
+|---|---|---|---|
+| R1 Prüfkette mit 20 Regeln wird widersprüchlich (eine Korrektur löst die nächste aus) | mittel | hoch | Regeln als reine Funktionen, Neuberechnung bis Fixpunkt mit Obergrenze 5 Runden, Eigenschaftstests mit Zufallswarenkörben |
+| R2 Kunden verstehen den Änderungsdialog nicht | mittel | mittel | Prototyp mit 5 Pilotkunden, Nutzertest vor AP2-Ende, einfache Sprache |
+| R3 Passkey-PRF auf Zusteller-Handys nicht überall verfügbar | mittel | mittel | Prüfung früh (Monat 2); Rückfall: Passkey ohne PRF + Gerätebindung |
+| R4 Partner (Zahlungsdienst, Bank, Paket) verhalten sich anders als dokumentiert | hoch | hoch | Tests gegen Simulatoren (eigene Vorleistung bzw. NLnet C), danach Abnahme gegen echte Testzugänge |
+| R5 Rechtliche Änderungen (Verbraucherrecht, Omnibus) während der Laufzeit | mittel | niedrig | Regeln als Daten, vierteljährlicher Regelungsradar |
+| R6 Ein-Personen-Entwicklung, Ausfall des Entwicklers | mittel | hoch | Planwert = Modulwochen × 2; vollständige Spezifikation öffentlich; tägliche lokale Sicherung; «Vertretung nennen» |
+| R7 Leistung bei Spitzen | niedrig | mittel | Mengengerüst klein (100 Bestellungen/Tag); Lasttest mit 10-facher Spitze |
+
+### 3. Arbeits- und Zeitplan
+
+#### 3.1 Balkenplan (Monate 1 bis 12)
+
+| AP | Titel | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| AP1 | Projektmanagement, Verwertung | ■ | ■ | ■ | ■ | ■ | ■ | ■ | ■ | ■ | ■ | ■ | ■ |
+| AP2 | Rückfall-Vertrag: Fristenlauf, Abgleichlauf, Zustände (N-07) | ■ | ■ | ■ | | | | | | | | | |
+| AP3 | Gebundene Kasse und Prüfkette (N-01) | | ■ | ■ | ■ | ■ | | | | | | | |
+| AP4 | B2B-Freigaben und Sofortannahme (N-04) | | | | | ■ | ■ | ■ | | | | | |
+| AP5 | Übergabe mit QR und Passkey (N-03) | | | | | | | ■ | ■ | ■ | | | |
+| AP6 | Integration, Rückfalltests RF-01 bis RF-21, Pilotbetrieb | | | | ■ | | | | | ■ | ■ | ■ | ■ |
+| AP7 | optional: lokale KI mit geprüften Werkzeugen (N-08) | | | | | | | | | | ■ | ■ | |
+
+#### 3.2 Arbeitspakete im Detail
+
+| AP | Inhalt | Ergebnis (Meilenstein) | Stunden |
+|---|---|---|---|
+| AP1 | Planung, Zeiterfassung je AP, Abgrenzung zu NLnet, Berichte, Veröffentlichung | Zwischen- und Endbericht | 80 |
+| AP2 | Zustandsmodell aller 36 Abläufe, Fristenlauf (jede Minute), Abgleichlauf für unklare Partnerantworten, Reservierungen mit Ablaufzeit, Schreibstopp | M1 (Monat 3): alle Zeitgrenzen aus O-91 automatisch wirksam, RF-07 bis RF-10 grün | 240 |
+| AP3 | Kassenstand mit Version und Prüfsumme, Prüfkette K-01 bis K-20, Änderungsdialog mit Folgen, Bestellliste, Bestellen in einer Transaktion, Preisfestschreibung | M2 (Monat 5): RF-01 bis RF-06 und RF-17 grün, Nutzertest mit 5 Kunden | 360 |
+| AP4 | Freigaberecht je Account, Budgets, Kunden- und PPC-Freigabe, Fristen und Erinnerungen, Sofortannahme, Gleichstellung der Admins | M3 (Monat 7): RF-09, RF-12, RF-21 grün, Firmenkunden-Pilot | 240 |
+| AP5 | QR-Etikett mit zufälliger Adresse, Paketseite, Signierseite für Empfänger, Zustellseite mit Passkey, Journal-Eintrag | M4 (Monat 9): Zustellung in echter Tour | 200 |
+| AP6 | Gesamtintegration, Simulator-Tests, Barrierefreiheit, Lasttest, Pilotbetrieb 3 Monate, Fehlerbehebung | M5 (Monat 12): Pilotbericht, Abnahme Z1 bis Z5 | 320 |
+| AP7 | optional: KI-Begleittexte für Freigaben und Angebote, Zahlenprüfung des Ergebnisses | M6 (Monat 11): Prüfsatz bestanden | 120 |
+| | **Summe** (ohne AP7: 1.440) | | **1.560** |
+
+Die Stundenwerte folgen dem Plan: Modulwochen × 2 ([Kap. 17](../docs/17-umsetzungsplan.md)).
+
+### 4. Ressourcen
+
+#### 4.1 Personal
+
+| Person | Rolle | Anteil | Stunden |
+|---|---|---|---|
+| Ing. Wolfgang Preier | Projektleitung, Architektur, Entwicklung | «%» | «1.200» |
+| «Mitarbeiter» | Tests, Pilotbetrieb, Zustellung | «%» | «360» |
+
+#### 4.2 Partner und Dritte
+
+Keine Kooperationspartner im engeren Sinn (Kleinprojekt ohne Kooperation: Förderquote Kleinunternehmen 45 %). «Option: Kooperation mit einer Hochschule, z. B. für den Nutzertest, erhöht die Quote auf bis 60 % [T-44].» Drittleistungen: «Barrierefreiheitsprüfung extern, ca. … €».
+
+#### 4.3 Ausstattung
+
+Vorhanden: Proxmox-Cluster an zwei Standorten, Testserver, Entwicklungsrechner, Zustellfahrzeuge. Neu (anteilig): «Testhandys für Zusteller, Hardware-Schlüssel».
+
+#### 4.4 Produktion und Folgekosten
+
+Betrieb nach Projektende aus eigenen Mitteln: Server vorhanden, laufende Kosten «… €/Jahr» (Domains, Objektspeicher, Zahlungsdienst-Gebühren).
+
+#### 4.5 Finanzierung
+
+| Kostenart | Betrag |
+|---|---|
+| Personal «nach FFG-Kostenleitfaden: Gehalt bzw. Unternehmerlohn + Gemeinkosten» | «…» |
+| Sach- und Materialkosten | «…» |
+| Drittkosten | «…» |
+| **Gesamtkosten** | «…» |
+| beantragte Förderung (45 %, höchstens 90.000 €) | «…» |
+| Eigenmittel | «…» |
+
+Hinweis: Bei der FFG zählen **tatsächliche** Personalkosten nach Kostenleitfaden, nicht der Verrechnungssatz von 75 €/h aus O-83. Für ein Einzelunternehmen gelten eigene Regeln für den Unternehmerlohn; **vorab mit der FFG klären (O-96)**.
+
+### 5. Ökonomisches Potenzial
+
+| Thema | Inhalt |
+|---|---|
+| Markt | B2B-IT-Handel und Dienstleistungen in Österreich und Nachbarländern; Kunden sind vor allem kleine und mittlere Firmen «Marktzahlen ergänzen» |
+| Wettbewerb | große Versandhändler mit vollautomatischem Shop, aber ohne Beratung und Eigenbau; lokale IT-Händler mit Beratung, aber ohne B2B-Funktionen |
+| Zielgruppe und USP | Firmenkunden, die Beratung **und** einen verlässlichen Onlinekanal wollen: festgeschriebene Preise, Freigaben, prüfbare Zustellung, Rechnung als E-Rechnung |
+| Preis | marktübliche Preise mit Mindestaufschlag und Mindest-Deckungsbeitrag 5 % (O-83) |
+| Absatz | Obergrenze Planung 100.000 € Umsatz/Jahr, bis 100 Bestellungen/Tag «Ziel je Jahr ergänzen» |
+| Marketing | Bestandskunden, Preisportale, Newsletter ([Kap. 21](../docs/21-marketing.md)) |
+| Verwertung der offenen Ergebnisse | Veröffentlichung unter Apache-2.0; Dienstleistung „Einrichtung und Betrieb“ für andere Kleinstunternehmen als mögliches zweites Standbein |
+
+### 6. Unternehmensstrategie und volkswirtschaftliche Aspekte
+
+- **F&E-Strategie:** PPC entwickelt seine Kernsoftware selbst und quelloffen (sedat, seda, ShopPlan). Das Projekt ist der nächste Schritt vom Plan zum Echtbetrieb.
+- **Wertschöpfung in Österreich:** Entwicklung, Betrieb und Zustellung im Burgenland; Rechenzentrum in Österreich.
+- **Soziale Aspekte:** Zeiterfassung und Standort der Zusteller nur bei geöffneter Seite, mit Information nach ArbVG/AVRAG; keine Verhaltenskontrolle.
+- **Gender und Diversität:** «Angaben zu Team und Chancengleichheit»; barrierefreie Oberfläche.
+- **Ohne Förderung:** Die Abläufe würden schrittweise neben dem Tagesgeschäft entstehen, mit einer Verzögerung von «ca. 1 bis 2 Jahren», und vermutlich ohne vollständige Rückfalltests und ohne Veröffentlichung.
+
+### 7. Ergänzungen zum Kostenplan
+
+- **Abgrenzung zu NLnet:** Journal mit Siegeln (NLnet A), Lieferketten-Nachweise (NLnet B) und Simulatoren (NLnet C) sind **nicht** Teil dieses Antrags; dieses Projekt **nutzt** sie. Jede Stunde wird genau einem Antrag zugeordnet; die Zeiterfassung führt das AP-Kürzel und den Antrag ([Technische Gesamtbeschreibung §11](../foerderung/technische-gesamtbeschreibung.md)).
+- **Eigenleistungen vor Projektbeginn** (sedat, seda, Plan) sind nicht förderbar und nicht angesetzt.
+- «Sachkosten im Einzelnen begründen.»
+
+### Quellen
+
+[T-16], [T-29], [T-31], [T-32], [T-44], [T-45] im [Quellenverzeichnis](../quellen/README.md).
+
+## Checkliste vor dem Einreichen
+
+Stand Plan 1.0.16, 9. Dezember 2026. Was Wolfgang vor dem Absenden der Anträge noch **selbst** entscheiden, eintragen oder erledigen muss. Übersicht: [README](../foerderung/README.md).
+
+### 1. Entscheidungen
+
+| Nr. | Frage | Vorschlag | erledigt |
+|---|---|---|---|
+| O-95 | Stundensatz in den NLnet-Anträgen | 75 €/h (interner Satz O-83); NLnet fragt in Runde 2 nach der Begründung | ☑ entschieden 9.12.2026 |
+| O-96 | Antragsteller: Einzelunternehmen oder GmbH | frei wählbar. NLnet: Einzelunternehmen („SME“); FFG: vorher telefonisch klären, ob das Einzelunternehmen förderfähig ist und wie der Unternehmerlohn angesetzt wird | ☑ entschieden 9.12.2026 |
+| O-97 | Reihenfolge | NLnet A, B, C bis **3.1.2027, 12:00 MEZ**; FFG danach | ☑ entschieden 9.12.2026 |
+| – | Alle drei NLnet-Anträge einreichen oder nur einen? | alle drei, weil getrennt bewertet; jeder steht für sich | ☐ |
+| – | Arbeitstitel der neuen Repositories (`pq-journal`, `evidence-kit`, OpenSim-Commerce) | übernehmen oder eigene Namen | ☐ |
+
+### 2. NLnet (je Antrag A, B, C)
+
+1. ☐ **Sicherheitstoken** anfordern: leere Mail an `token-request@nlnet.nl`; das Token kommt per Mail und gehört ins Formular [T-42].
+2. ☐ Formular <https://nlnet.nl/propose/> öffnen, **Thematic call** wählen (A und C: Restack, B: CodeSupply).
+3. ☐ Felder aus der jeweiligen Datei kopieren: [A](../foerderung/nlnet/A-restack-pqc-journal.md), [B](../foerderung/nlnet/B-codesupply-embedded-sbom-vex.md), [C](../foerderung/nlnet/C-restack-bank-parcel-simulators.md). Die Zeichenzahl steht unter jedem Feld.
+4. ☐ Alle Platzhalter «…» ersetzen (Gründungsjahr, Referenzen, Kontakt, Organisationsart).
+5. ☐ **KI-Offenlegung wahrheitsgemäß** ausfüllen: Die Texte wurden mit Claude (Anthropic) aus dem eigenen Plan entworfen und von Wolfgang geprüft. NLnet fragt ob, wie und mit welchen Prompts generative KI verwendet wurde (bis 8.000 Zeichen) und ob der Code KI-Code enthält [T-42].
+6. ☐ Für Antrag C: Repository **ShopTest öffentlich** stellen (oder Link zu einem öffentlichen Spiegel).
+7. ☐ Bestätigungsmail von NLnet aufbewahren.
+
+### 3. FFG Kleinprojekt
+
+1. ☐ Erstgespräch mit der FFG (Basisprogramm) zu O-96 und zur Abgrenzung mit NLnet [T-44].
+2. ☐ eCall-Zugang anlegen.
+3. ☐ [Projektbeschreibung](../foerderung/ffg/projektbeschreibung-kleinprojekt.md) in die FFG-Vorlage [T-45] übertragen; Platzhalter füllen (Mitarbeiter, Umsatz, Marktzahlen, Personalkosten nach Kostenleitfaden).
+4. ☐ Kostenplan im eCall: Personal nach **tatsächlichen** Kosten, nicht 75 €/h.
+5. ☐ Abgrenzungssatz zu NLnet stehen lassen; bei Zusage von NLnet die Zusage beilegen.
+6. ☐ Optional Kooperationspartner (Hochschule) für höhere Quote.
+
+### 4. Während der Projekte
+
+- ☐ **Zeiterfassung je Arbeitspaket und Antrag** (z. B. `NLnet-A/T3`, `FFG/AP4`), damit keine Stunde doppelt gefördert wird.
+- ☐ Meilensteine mit Link auf Commit oder Release belegen (NLnet zahlt je Meilenstein).
+- ☐ Ergebnisse unter Apache-2.0 bzw. CC0 veröffentlichen.
+
+### 5. Anlagen, die allen Anträgen helfen
+
+- [Technische Gesamtbeschreibung](../foerderung/technische-gesamtbeschreibung.md) (Deutsch; bei Bedarf Übersetzung für NLnet)
+- Grafik [Zusammenhänge](../diagramme/23_zusammenhaenge_foerderung.png)
+- Neuheiten [N-01 bis N-08](../neuheiten/README.md)
+- Quellen: [Quellenverzeichnis](../quellen/README.md)
+
+## PPCShop einfach erklärt
+
+**Wie ein kleiner Betrieb einen sicheren, ehrlichen Webshop baut – erklärt so, dass es eine Schulklasse versteht.**
+
+Buchfassung zum Plan 1.0.14 (9. Dezember 2026). Autor des Plans: Ing. Wolfgang Preier, Penguin Power Communication (PPC), Pilgersdorf. Text der Buchfassung mit Unterstützung von Claude (KI) erstellt und von PPC geprüft.
+
+### Worum es in diesem Buch geht
+
+Stell dir vor, du betreibst einen kleinen Laden für Computer, Drucker und Netzwerke im Burgenland. Deine Kunden sind vor allem andere Firmen: Tischlereien, Arztpraxen, Steuerberater, Gemeinden. Du möchtest, dass sie auch online bei dir bestellen können. Du könntest einen fertigen Shop mieten. PPC hat sich anders entschieden: einen **eigenen** Shop, der **nichts versteckt**, der **jeden Fehler vorher bedenkt** und der **auch in zehn Jahren noch beweisen kann**, was passiert ist.
+
+Dieses Buch erklärt jede Funktion dieses Shops. Es setzt kein Vorwissen voraus. Fachwörter werden beim ersten Auftreten erklärt und stehen zusätzlich im [Glossar](../buch/20-glossar.md). Wer es genauer wissen will, findet am Ende jedes Kapitels den Weg in den technischen Plan.
+
+### Inhalt
+
+| Kapitel | Thema |
+|---|---|
+| [1](../buch/01-was-ist-ein-webshop.md) | Was ist ein Webshop, und warum baut PPC einen eigenen? |
+| [2](../buch/02-der-weg-einer-bestellung.md) | Der Weg einer Bestellung – eine Geschichte |
+| [3](../buch/03-konto-und-anmeldung.md) | Das Kundenkonto: Registrieren, Bestätigen, Anmelden mit Passkey |
+| [4](../buch/04-warenkorb-und-kasse.md) | Warenkorb und Kasse: Warum der Shop alles zweimal prüft |
+| [5](../buch/05-firmen-und-freigaben.md) | Firmen, Budgets und Freigaben |
+| [6](../buch/06-bezahlen.md) | Bezahlen: Karte, Überweisung, Lastschrift, Guthaben, Mahnung |
+| [7](../buch/07-ware-und-lieferung.md) | Ware einkaufen, lagern und zustellen |
+| [8](../buch/08-zurueckgeben.md) | Wenn etwas zurückgeht: Widerruf, Rückgabe, Erstattung |
+| [9](../buch/09-abos-und-hosting.md) | Abos, Hosting und Verträge |
+| [10](../buch/10-das-gedaechtnis-des-shops.md) | Das Gedächtnis des Shops: Journal, Hash und Siegel |
+| [11](../buch/11-sicherheit.md) | Sicherheit: Türsteher, Schlösser und Quantencomputer |
+| [12](../buch/12-wenn-etwas-ausfaellt.md) | Wenn etwas ausfällt: Rückfälle für jeden Ablauf |
+| [13](../buch/13-rechnungen-und-steuern.md) | Rechnungen, Buchhaltung und Steuern |
+| [14](../buch/14-ppc-als-hersteller.md) | PPC als Hersteller: Pflichten für Geräte und Software |
+| [15](../buch/15-verpackung-und-umwelt.md) | Verpackung, Umwelt und Rücknahme |
+| [16](../buch/16-ki-im-shop.md) | Künstliche Intelligenz im Shop – hilfreich, aber an der Leine |
+| [17](../buch/17-testen.md) | Testen: Wie man Fehler findet, bevor Kunden sie finden |
+| [18](../buch/18-betrieb.md) | Betrieb: Überwachung, Updates, Sicherung, Marketing |
+| [19](../buch/19-recht-fuer-einsteiger.md) | Recht für Einsteiger: Welche Gesetze ein Shop beachten muss |
+| [20](../buch/20-glossar.md) | Glossar |
+| – | [Quellenverzeichnis](../quellen/README.md) |
+
+### Für wen
+
+- **Schülerinnen und Schüler** ab etwa 14 Jahren, die wissen wollen, wie Online-Handel hinter den Kulissen funktioniert.
+- **Kleine Unternehmen**, die selbst über einen Shop nachdenken.
+- **Gutachterinnen und Gutachter** von Förderanträgen, die einen verständlichen Überblick brauchen. Die besonderen Neuerungen sind zusätzlich als eigene Dokumente beschrieben ([Neuheiten](../neuheiten/README.md)).
+
+### Wie dieses Buch gebaut ist
+
+- Jedes Kapitel beginnt mit **„Das Wichtigste in einem Satz“** und endet mit **„Merke“** und **„Zum Nachdenken“** (Fragen für den Unterricht).
+- Ein Kasten **„Genauer im Plan“** führt zu den technischen Kapiteln.
+- Quellen werden mit Kürzeln wie **[AT-FAGG]** oder **[T-06]** angegeben; sie stehen im [Quellenverzeichnis](../quellen/README.md).
+
+### Als E-Book erzeugen
+
+Die Kapitel sind reines Markdown. Ein E-Book (EPUB) entsteht zum Beispiel mit dem freien Programm Pandoc:
+
+```
+pandoc buch/README.md buch/[0-9]*.md quellen/README.md \
+  --metadata title="PPCShop einfach erklärt" --metadata lang=de-AT \
+  --toc --resource-path=buch:diagramme -o ppcshop-einfach-erklaert.epub
+```
+
+**Lizenz der Buchfassung:** CC0 wie die übrige Dokumentation; Quellen Dritter bleiben unter ihren eigenen Bedingungen und werden nur zitiert.
+
+## 1 Was ist ein Webshop, und warum baut PPC einen eigenen?
+
+**Das Wichtigste in einem Satz:** Ein Webshop ist ein Geschäft im Internet; PPC baut einen eigenen, weil er Firmenkunden, Gesetze und Sicherheit besser berücksichtigen soll als ein gemieteter.
+
+### Ein Geschäft, das nie zusperrt
+
+Ein Webshop ist ein Geschäft, das man mit dem Handy oder Computer besucht. Statt Regalen gibt es **Seiten**: eine Seite je Produkt mit Bildern, Beschreibung und Preis. Statt einer Kassa gibt es eine **Kasse** auf dem Bildschirm, und statt eines Verkäufers gibt es Programme, die rechnen, prüfen und Nachrichten schicken.
+
+Hinter den Seiten arbeiten viele Teile zusammen. Man kann sie sich wie Abteilungen eines Betriebs vorstellen:
+
+| Abteilung im echten Laden | Teil im Webshop | Name bei PPC |
+|---|---|---|
+| Eingangstür mit Türsteher | Eingang, der alle Besucher annimmt und verteilt | **sedat** |
+| Schaufenster und Regale | Programm, das fertige Seiten und Bilder ausliefert | **seda** |
+| Verkauf und Buchhaltung | „Gehirn“ mit allen Regeln | **ppc-core** |
+| Aktenschrank | Datenbank | **PostgreSQL** |
+| Kassabuch, das niemand radieren kann | Journal mit Siegeln | **Journal**, ppc-ledger, ppc-signer |
+| Briefträger | Mail-Versand | **M-Con** |
+
+### Warum nicht einfach einen fertigen Shop mieten?
+
+Fertige Shops sind für viele Händler gut. PPC hat aber besondere Wünsche:
+
+1. **Firmenkunden:** 90 von 100 Kunden sind Firmen. Dort bestellt oft eine Mitarbeiterin, aber der Chef muss zustimmen. Das soll der Shop können (Kapitel 5).
+2. **Ehrlichkeit:** Wenn sich ein Preis ändert, während der Kunde einkauft, soll er das sehen und selbst entscheiden (Kapitel 4).
+3. **Beweisbarkeit:** Auch in zehn Jahren soll man zeigen können, wer wann was gekauft hat, ohne dass jemand etwas nachträglich ändern konnte (Kapitel 10).
+4. **Datenschutz:** Kundendaten bleiben im eigenen Rechenzentrum, auch die künstliche Intelligenz läuft dort (Kapitel 16).
+5. **Hersteller-Pflichten:** PPC baut auch selbst Geräte zusammen und ist damit Hersteller. Neue EU-Gesetze verlangen dafür viel Dokumentation (Kapitel 14).
+
+### Wie groß ist der Shop?
+
+Klein, aber ernst gemeint. PPC plant mit bis zu **1.000 Artikeln** (je bis zu 10 Bildern und einer 3D-Ansicht), bis zu **100 Bestellungen am Tag** als Spitze und bis zu **100.000 € Umsatz im Jahr**. Die Preise kommen von **Distributoren** (Großhändlern) und können sich bis zu zehnmal am Tag ändern.
+
+Die Adresse des Shops ist **ppcshop.online**.
+
+### Merke
+
+- Ein Webshop besteht aus vielen Programmen, die wie Abteilungen zusammenarbeiten.
+- PPC baut einen eigenen Shop, weil Firmenkunden, Ehrlichkeit bei Preisen, Beweisbarkeit und Datenschutz besonders wichtig sind.
+
+### Zum Nachdenken
+
+1. Welche Abteilungen eines echten Geschäfts fallen dir noch ein, und wo wären sie im Webshop?
+2. Warum könnte es für eine Firma wichtig sein, dass nicht jeder Mitarbeiter alles bestellen darf?
+
+**Genauer im Plan:** [Kap. 00 Übersicht](../docs/00-uebersicht.md), [Kap. 01 Anforderungen](../docs/01-anforderungen.md), [Kap. 02 Architektur](../docs/02-architektur.md), Grafik [Systemarchitektur](../diagramme/01_systemarchitektur.png).
+
+## 2 Der Weg einer Bestellung – eine Geschichte
+
+**Das Wichtigste in einem Satz:** Eine Bestellung geht durch viele Stationen, und an jeder Station ist vorher festgelegt, was passiert, wenn etwas schiefgeht.
+
+### Frau Berger braucht einen Drucker
+
+Frau Berger arbeitet im Büro der Tischlerei Berger in Oberwart. Der alte Drucker ist kaputt. Sie öffnet ppcshop.online und sucht „Laserdrucker Farbe“. Die Suche zeigt ihr passende Geräte. Bei jedem steht der Preis, wie viel sie bei Bezahlung per Überweisung spart, wann das Gerät geliefert werden kann und welche Pflichtangaben es gibt (Hersteller, Energieeffizienz, Sicherheitshinweise).
+
+**Station 1 – Warenkorb.** Sie legt einen Drucker und zwei Tonerkassetten in den Warenkorb. Der Shop merkt sich den Preis, den sie dabei gesehen hat. Weil der Drucker eingerichtet werden muss, kommt automatisch die Leistung „Einrichtung vor Ort“ dazu. Das ist bei PPC Pflicht für Drucker, PCs, Laptops und Server: Sie werden nur komplett mit Einrichtung geliefert.
+
+**Station 2 – Anmeldung.** Frau Berger meldet sich mit ihrem **Passkey** an. Das ist wie ein Schlüssel, der in ihrem Handy steckt: Sie legt den Finger auf den Sensor, fertig, kein Passwort (Kapitel 3).
+
+**Station 3 – Kasse.** Jetzt prüft der Shop **alles noch einmal**: Preise, Lieferkosten, Steuer, ob ihr Monatsbudget reicht, ob PPC der Tischlerei so viel auf Rechnung liefern darf. Während Frau Berger einen Kaffee holt, steigt der Preis des Toners beim Großhändler. Als sie zurückkommt und auf „Zahlungspflichtig bestellen“ klickt, bestellt der Shop **nicht** einfach zum neuen Preis. Er zeigt ihr einen Kasten: „Seit Sie die Kasse geöffnet haben, hat sich etwas geändert.“ Sie sieht den alten und den neuen Preis und kann wählen: annehmen, den Toner löschen, ihn auf eine Bestellliste für später schieben, die Menge ändern oder alles löschen (Kapitel 4).
+
+**Station 4 – Freigabe.** Frau Berger darf im Monat bis 500 € bestellen. Der Drucker kostet mehr. Der Shop schickt deshalb eine Mail an Herrn Berger, den Chef, der das **Freigaberecht** hat. Er gibt mit seinem Passkey frei (Kapitel 5).
+
+**Station 5 – Annahme und Bezahlung.** Jetzt nimmt PPC die Bestellung an und schickt eine Auftragsbestätigung. Die Tischlerei zahlt auf Rechnung (Kapitel 6).
+
+**Station 6 – Einkauf und Lager.** Der Drucker ist nicht im Lager in Pilgersdorf. Der Shop bestellt ihn beim schnellsten günstigen Großhändler. Beim Wareneingang wird er geprüft, die Seriennummer wird erfasst (Kapitel 7).
+
+**Station 7 – Zustellung.** Ein Mitarbeiter von PPC bringt den Drucker, richtet ihn ein und lässt Frau Berger den Empfang bestätigen: Sie scannt den QR-Code am Paket mit ihrem Handy und bestätigt mit ihrem Passkey (Kapitel 7).
+
+**Station 8 – Rechnung und Gedächtnis.** Die Rechnung kommt als PDF und als elektronische Rechnung. Jeder Schritt steht unveränderlich im **Journal** des Shops (Kapitel 10, 13).
+
+### Was wäre, wenn …?
+
+Das Besondere am Plan ist, dass für jede Station vorher aufgeschrieben ist, was in vier Fällen passiert:
+
+| Fall | Beispiel bei Frau Berger | Was der Shop tut |
+|---|---|---|
+| **Abbruch** | Sie schließt die Kasse, weil sie doch erst den Chef fragen will | Nichts geht verloren: Der Warenkorb bleibt, solange ihre Sitzung läuft, und sie kann ihn als Bestellliste aufheben. |
+| **Zeitüberschreitung** | Herr Berger ist zwei Wochen auf Urlaub und gibt nicht frei | Erinnerung nach 2 Werktagen, nach 14 Tagen verfällt die Anfrage; alles Reservierte wird frei. |
+| **Fehler** | Der Preis ändert sich, der Großhändler kann nicht liefern, der Server fällt aus | Klare Meldung, Entscheidung durch den Menschen, kein doppeltes Geld, keine verlorene Bestellung. |
+| **Ordnungsgemäßer Abschluss** | Drucker übergeben, Rechnung bezahlt | Alles aufgeräumt, alles nachweisbar. |
+
+Diese Regeln stehen für **36 Abläufe** im Plan (Kapitel 12).
+
+![Weg einer Bestellung](../diagramme/02_anfragefluss.png)
+
+### Merke
+
+- Eine Bestellung hat viele Stationen: Warenkorb, Anmeldung, Kasse, Freigabe, Annahme, Einkauf, Zustellung, Rechnung.
+- Für jede Station ist festgelegt, was bei Abbruch, Zeitüberschreitung, Fehler und Abschluss passiert.
+
+### Zum Nachdenken
+
+1. Was könnte noch passieren, während Frau Berger Kaffee holt?
+2. Warum ist es fair, dass der Shop bei einer Preisänderung nicht einfach weiterbestellt?
+
+**Genauer im Plan:** [Kap. 47 Abläufe und Rückfälle](../docs/47-ablaeufe-rueckfaelle.md), Grafik [Übersicht der Abläufe](../diagramme/12_ablaeufe_uebersicht.png).
+
+## 3 Das Kundenkonto: Registrieren, Bestätigen, Anmelden mit Passkey
+
+**Das Wichtigste in einem Satz:** Bestellen darf nur, wer ein Konto hat und von PPC bestätigt wurde; angemeldet wird am besten mit einem Passkey statt mit einem Passwort.
+
+### Ansehen darf jeder, bestellen nicht
+
+Den Katalog ansehen, suchen, Merklisten anlegen und sogar ein Angebot anfordern kann jeder. **Bestellen** kann nur, wer ein **bestätigtes Konto** hat. Das hat PPC bewusst so entschieden: Laufkundschaft, die einmal kauft und dann Probleme macht, will PPC nicht. Dafür nimmt PPC in Kauf, dass manche Leute abspringen.
+
+### Registrieren
+
+1. Formular ausfüllen: Privat oder Firma, Name, Mail, Telefon, Adresse, bei Firmen die UID-Nummer (die Umsatzsteuer-Identifikationsnummer).
+2. Eine kleine Rechenaufgabe für den Computer (**ALTCHA** [T-27]) schützt vor Programmen, die massenhaft falsche Konten anlegen. Menschen merken davon fast nichts.
+3. Eine Mail mit Link kommt. Der Link öffnet eine Seite mit einem Knopf; erst der Klick auf den Knopf bestätigt. Warum so umständlich? Manche Mailprogramme öffnen Links automatisch, um sie auf Viren zu prüfen. Würde schon das Öffnen bestätigen, wäre das keine echte Zustimmung.
+4. Passkey anlegen (oder Passwort mit Zusatzcode).
+
+### Bestätigen
+
+Bestätigt wird auf einem von mehreren Wegen:
+
+| Weg | Wie | Für |
+|---|---|---|
+| Admin | ein Mitarbeiter von PPC ruft an oder kennt den Kunden | alle |
+| WhatsApp | der Shop zeigt einen Code; der Kunde schickt ihn von seiner Handynummer an PPC | alle |
+| UID | die UID wird bei der EU-Datenbank geprüft; Name und Adresse müssen passen | Firmen |
+| KI-Anruf (später) | eine KI ruft an, sagt zuerst, dass sie eine KI ist, und lässt einen Code bestätigen | Privat |
+
+### Was ist ein Passkey?
+
+Ein Passwort ist ein Geheimnis, das du **weißt** und eintippst. Man kann es erraten, stehlen oder auf einer gefälschten Seite eingeben. Ein **Passkey** ist anders: Er ist ein **Schlüsselpaar**, das dein Handy oder Computer erzeugt [T-06].
+
+- Der **private Schlüssel** bleibt immer auf deinem Gerät und verlässt es nie.
+- Der **öffentliche Schlüssel** wird beim Shop gespeichert.
+- Beim Anmelden schickt der Shop eine Zufallszahl. Dein Gerät „unterschreibt“ sie mit dem privaten Schlüssel, nachdem du Finger oder Gesicht gezeigt hast. Der Shop prüft die Unterschrift mit dem öffentlichen Schlüssel.
+
+Stell dir ein Vorhängeschloss vor, das jeder zudrücken, aber nur du öffnen kannst. Der Shop schickt dir eine verschlossene Kiste; nur du kannst sie öffnen und zeigen, was drin ist. Ein Dieb, der die Datenbank des Shops stiehlt, findet nur „Schlösser“, keine Schlüssel. Und eine gefälschte Seite bekommt keine gültige Unterschrift, weil der Passkey an die echte Adresse gebunden ist.
+
+### Firmenkonten
+
+Eine Firma kann mehrere Benutzer haben, jeder mit eigenen Zugangsdaten (geteilte Konten gibt es nicht). Rollen sind z. B. Inhaber, Admin, Besteller, Buchhaltung, Leser. Wer Bestellungen freigeben darf, sieht man auf der Seite „Freigaben“ (Kapitel 5).
+
+### Was, wenn …?
+
+- **… der Bestätigungslink abläuft?** Nach 24 Stunden ist er ungültig; man kann einen neuen anfordern.
+- **… man das Handy mit dem Passkey verliert?** Ein Admin von PPC stellt den Zugang nach einem Rückruf wieder her.
+- **… man fünfmal falsch eingibt?** 15 Minuten Pause, damit niemand durch Raten hineinkommt.
+- **… man lange angemeldet bleibt?** Die Sitzung gilt, solange sie aktiv ist, höchstens 12 Stunden. Schließt man den Browser, merkt der Shop das nach einer Viertelstunde ohne Lebenszeichen. Mit der Sitzung wird auch der Warenkorb gelöscht. Wer etwas aufheben will, legt es in eine **Bestellliste**; die bleibt im Konto.
+
+### Merke
+
+- Ansehen darf jeder, bestellen nur bestätigte Kunden.
+- Ein Passkey ist sicherer als ein Passwort, weil das Geheimnis nie das Gerät verlässt.
+
+### Zum Nachdenken
+
+1. Warum ist es gefährlich, wenn ein Link schon beim Öffnen etwas bestätigt?
+2. Was ist der Unterschied zwischen „etwas wissen“ (Passwort) und „etwas haben“ (Passkey)?
+
+**Genauer im Plan:** [Kap. 20](../docs/20-kundenkonto.md), [Kap. 35](../docs/35-verkauf-firmenfunktionen.md) (Kontobestätigung), [Kap. 47](../docs/47-ablaeufe-rueckfaelle.md) (A-01 bis A-03), [Kap. 14](../docs/14-sicherheit-pqc.md).
+
+## 4 Warenkorb und Kasse: Warum der Shop alles zweimal prüft
+
+**Das Wichtigste in einem Satz:** Der Shop bestellt nur genau das, was der Kunde gesehen hat; hat sich inzwischen etwas geändert, zeigt er es mit allen Folgen und lässt den Kunden entscheiden.
+
+### Der Warenkorb ist noch kein Kauf
+
+Was im Warenkorb liegt, ist nur gemerkt. Der Warenkorb gehört zur **Sitzung**: Er lebt, solange man angemeldet und der Browser offen ist, höchstens 12 Stunden, und wird danach gelöscht. Was man länger aufheben oder auf einem anderen Gerät weiterverwenden will, kommt in eine **Bestellliste** im Konto. Bei jedem Öffnen rechnet der Shop die Preise neu, denn Preise ändern sich: PPC bekommt die Preise von Großhändlern, bis zu zehnmal am Tag je Artikel.
+
+Man kann in den Warenkorb legen: Artikel, fertige **Pakete** (z. B. „Arbeitsplatz komplett“, nur für Firmen), ganze **Bestelllisten**, **Gutscheine** und **Aktionscodes**. Firmen können sogar eine Liste als Datei (CSV) hochladen.
+
+### Die Kasse ist der Moment der Wahrheit
+
+In der Kasse wird aus „gemerkt“ ein verbindlicher Kauf. Deshalb prüft der Shop hier **zwanzig Dinge** in einer festen Reihenfolge, die **Prüfkette K-01 bis K-20**. Ein paar Beispiele:
+
+| Prüfung | Frage |
+|---|---|
+| Konto | Ist der Kunde bestätigt und nicht gesperrt? |
+| Artikel | Darf er verkauft werden (kein Rückruf)? |
+| Preis | Ist der Preis noch derselbe wie vorhin? |
+| Menge und Staffel | Gibt es ab 11 Stück einen günstigeren Preis? Gibt es eine Höchstmenge? |
+| Verfügbarkeit | Ist die Ware da, und hält der Liefertermin? |
+| Aktionscode, Gutschein | Gilt der Code noch? Ist der Gutschein noch nicht eingelöst? |
+| Lieferart und Kosten | Unter 100 € kommt ein Paket (25 € plus 10 € je Kilo), darüber liefert PPC je nach Fahrzeit kostenlos |
+| Steuer | Stimmt der Steuersatz für das Lieferland? |
+| Budget, Grenze | Reicht das Firmenbudget? Liegt die Bestellung unter der Grenze, die PPC ohne Prüfung liefert? |
+| Pflichtinfos | Hat der Kunde AGB und Belehrungen gesehen? |
+
+Warum die feste Reihenfolge? Weil eins zum anderen führt. Ein anderer Preis ändert den Warenwert, der Warenwert die Lieferart, die Lieferart die Lieferkosten, die Kosten den Gesamtbetrag, und der Gesamtbetrag entscheidet, ob eine Freigabe nötig ist.
+
+### Der Kassenstand – ein Foto der Kasse
+
+Wenn die Kasse angezeigt wird, macht der Shop eine Art **Foto** davon: den **Kassenstand**. Er hat eine Nummer und eine **Prüfsumme**, eine Zahl, die sich aus allen angezeigten Werten ergibt. Ändert sich auch nur ein Cent, ändert sich die Prüfsumme.
+
+Klickt der Kunde auf „Zahlungspflichtig bestellen“, rechnet der Shop alles **noch einmal** und vergleicht die Prüfsummen:
+
+- **gleich:** Die Bestellung wird gespeichert.
+- **verschieden:** Es wird **nichts** bestellt. Der Kunde sieht, was sich geändert hat.
+
+So bestellt niemand etwas anderes, als er gesehen hat. Das verlangt auch das Gesetz: Kurz vor der Bestellung muss der Gesamtpreis mit allen Kosten klar zu sehen sein, und der Knopf muss sagen, dass man zahlen muss ([AT-FAGG] § 8, [EU-VRRL] Art. 8).
+
+![Kasse](../diagramme/13_kasse_ablauf.png)
+
+### Wenn sich der Preis ändert
+
+Der Kunde sieht einen Kasten: „Seit Sie die Kasse geöffnet haben, hat sich etwas geändert. Es wurde noch nichts bestellt.“ Darunter für jede betroffene Zeile: alter Preis (durchgestrichen), neuer Preis, Unterschied, Grund und **Folgen**. Er kann:
+
+- **den neuen Preis annehmen,**
+- **die Position löschen,**
+- **sie in eine Bestellliste verschieben** (dann ist sie nicht weg, sondern für später gemerkt),
+- **die Menge ändern,**
+- **alles löschen** oder
+- **ein Angebot anfordern** (ein Angebot hält den Preis 14 Tage fest).
+
+Nach **jeder** Entscheidung rechnet der Shop die ganze Prüfkette neu, denn auch das Löschen hat Folgen: Fällt der Warenwert unter 100 €, wird aus der kostenlosen Zustellung ein Paket mit Versandkosten.
+
+#### Die Falle mit dem billigeren Preis
+
+Ein Beispiel, das man leicht übersieht: Ein Kabel wird **billiger**. Klingt gut. Aber dadurch fällt der Warenwert von 102 € auf 98 €. Unter 100 € schickt PPC ein Paket für 25 € plus 10 € je Kilo. Der **Gesamtbetrag steigt**. Deshalb gilt die Regel: **Wenn irgendeine Zeile oder der Gesamtbetrag steigt, muss der Kunde bestätigen.** Nur wenn alles gleich bleibt oder sinkt, genügt ein Hinweis.
+
+![Preisänderung](../diagramme/14_kasse_preisaenderung.png)
+
+### Zwei Fenster, ein Doppelklick, zwei Kollegen
+
+- **Doppelklick:** Jeder Kassenstand hat einen eindeutigen Schlüssel. Der zweite Klick findet die schon gespeicherte Bestellung, eine zweite entsteht nicht.
+- **Zwei Fenster:** Wer zuerst bestellt, gewinnt; das andere Fenster sagt „Dieser Warenkorb wurde soeben bestellt“.
+- **Zwei Kollegen, ein Budget:** Die Datenbank sperrt das Budget kurz, während eine Bestellung gespeichert wird. Der zweite Kollege braucht dann eine Freigabe, statt das Budget doppelt zu verbrauchen.
+
+### Was ist mit Reservierungen?
+
+Mit dem Klick auf „Zahlungspflichtig bestellen“ reserviert der Shop Ware, Gutschein, Aktionscode, Budget und Liefertermin. Jede Reservierung hat ein **Ablaufdatum**. Wird die Bestellung nicht bezahlt oder nicht freigegeben, gibt der Shop alles automatisch wieder frei. Ein Programm, der **Fristenlauf**, schaut jede Minute nach.
+
+### Merke
+
+- Der Warenkorb ist unverbindlich; erst die Kasse macht den Kauf verbindlich.
+- Der Kassenstand mit Prüfsumme sorgt dafür, dass genau das bestellt wird, was angezeigt wurde.
+- Nach jeder Änderung wird alles neu geprüft, weil eins zum anderen führt.
+
+### Zum Nachdenken
+
+1. Rechne nach: Warenwert 98 € netto, Paket 2 kg. Was kostet die Lieferung? (Lösung: 25 € + 2 × 10 € = 45 €.) Und was kostet sie bei 250 € Warenwert und 90 Minuten Fahrzeit? (Lösung: frei bis 60 Minuten, dann 30 Minuten zu 50 € je Stunde = 25 €.)
+2. Warum ist „in eine Bestellliste verschieben“ für Firmen oft besser als „löschen“?
+
+**Genauer im Plan:** [Kap. 47, Abschnitt 6](../docs/47-ablaeufe-rueckfaelle.md), [Kap. 42](../docs/42-geschaeftsregeln-ablaeufe.md), [Kap. 09](../docs/09-lieferung.md), [Neuheit N-01](../neuheiten/N-01-gebundene-kasse.md).
+
+## 5 Firmen, Budgets und Freigaben
+
+**Das Wichtigste in einem Satz:** In Firmen bestimmt der Chef, wer wie viel bestellen darf, und PPC bestimmt, wie viel es einer Firma ohne Prüfung liefert; beides wird nacheinander geprüft.
+
+### Warum Freigaben?
+
+In einer Firma bestellt oft jemand, der nicht entscheidet. Frau Berger bestellt, Herr Berger zahlt. Damit das ordentlich läuft, gibt es **Budgets**:
+
+| Budget | Bedeutung |
+|---|---|
+| **0** | jede Bestellung dieser Person muss freigegeben werden |
+| **je Mitarbeiter und Monat** (z. B. 500 €) | bis dahin geht alles sofort durch |
+| **je Firma und Monat** | ein gemeinsamer Topf für alle |
+
+Wird ein Budget überschritten, geht die Bestellung nicht verloren. Sie wird gespeichert und wartet auf eine **Firmenfreigabe**.
+
+### Wer darf freigeben?
+
+| Wer | darf | warum |
+|---|---|---|
+| Accounts mit **Freigaberecht** (die „Entscheider“) | ja | beim Kunden hinterlegt, für alle sichtbar |
+| **Kunden-Admin** | ja, gleichgestellt | verwaltet die Firma im Shop |
+| **PPC-Admin** | ja, gleichgestellt | hat das mit dem Chef persönlich vereinbart; steht in den AGB |
+| Besteller, Buchhaltung, Leser | nein | – |
+
+Die Seite „Freigaben“ im Firmenkonto zeigt allen, wer das Freigaberecht hat, seit wann und wer es eingetragen hat. So gibt es keine Verwirrung. Wer etwas ändert, löst eine Mail an den Inhaber aus.
+
+Zwei Regeln sind wichtig:
+
+- **Die erste Entscheidung gilt.** Geben zwei Personen gleichzeitig frei, zählt die erste; die anderen sehen das sofort.
+- **Keine Freigabe der eigenen Bestellung**, außer man ist der einzige Freigabeberechtigte.
+
+### Die Grenze von PPC
+
+PPC liefert Firmen auf Rechnung, also bevor bezahlt ist. Damit das Risiko klein bleibt, hat jeder Kunde eine **Bestellgrenze**, normalerweise **1.000 €**. Gezählt wird alles zusammen: offene Bestellungen, noch nicht bezahlte Rechnungen und der neue Warenkorb. Darüber prüft PPC selbst (**PPC-Bestellfreigabe**).
+
+### Kunden mit Sofortannahme
+
+Manche langjährigen Kunden brauchen weder Vorauszahlung noch Freigabe. PPC kann ihnen das Merkmal **Sofortannahme** geben. Sie bestellen ganz normal und bestätigen AGB, den Hinweis zur Verpackungsentsorgung (ARA) und die elektronische Zustellung von Rechnungen; danach wird die Bestellung **sofort automatisch angenommen**, auf Rechnung oder per SEPA-Einzug.
+
+### Die Reihenfolge
+
+Braucht eine Bestellung beide Freigaben, fragt der Shop **zuerst die Firma** und **danach PPC**. So muss Wolfgang Preier nichts prüfen, was die Firma ohnehin ablehnt.
+
+![Freigaben](../diagramme/18_freigaben.png)
+
+### Was, wenn …?
+
+- **… niemand reagiert?** Erinnerung nach 2 Werktagen; nach 14 Tagen verfällt die Anfrage. Bei PPC: nach 1 Werktag „dringend“, nach 2 Werktagen verfällt sie.
+- **… sich der Preis während des Wartens ändert?** Gar nichts: Mit dem Klick auf „Zahlungspflichtig bestellen“ ist der Preis **festgeschrieben**. Steigt der Einkaufspreis beim Großhändler, trägt PPC das Risiko.
+- **… die Firma inzwischen eine alte Rechnung bezahlt?** Dann rechnet der Shop die Grenze neu und gibt automatisch frei, wenn sie wieder eingehalten ist.
+- **… der Besteller es sich anders überlegt?** „Bestellung zurückziehen“ – alles wird freigegeben.
+
+### Merke
+
+- Budgets schützen die Firma, die Bestellgrenze schützt PPC.
+- Wer freigeben darf, ist für alle sichtbar; zuerst entscheidet die Firma, dann PPC.
+
+### Zum Nachdenken
+
+1. Warum sollte man die eigene Bestellung nicht selbst freigeben dürfen?
+2. Welche Gefahr entsteht, wenn ein Händler unbegrenzt auf Rechnung liefert?
+
+**Genauer im Plan:** [Kap. 35](../docs/35-verkauf-firmenfunktionen.md), [Kap. 08](../docs/08-zahlung.md), [Kap. 47](../docs/47-ablaeufe-rueckfaelle.md) (A-07, A-08), [Neuheit N-04](../neuheiten/N-04-b2b-freigaben.md).
+
+## 6 Bezahlen: Karte, Überweisung, Lastschrift, Guthaben, Mahnung
+
+**Das Wichtigste in einem Satz:** PPC bietet mehrere Zahlarten, belohnt günstige Zahlarten mit Rabatt, berührt nie Kartendaten und prüft jede Zahlung beim Zahlungsanbieter nach.
+
+### Die Zahlarten
+
+| Zahlart | Wie es funktioniert | Wer |
+|---|---|---|
+| **Überweisung** mit QR-Code | Der Shop zeigt einen QR-Code (EPC-QR [T-19]). Die Banking-App liest ihn, alle Daten sind ausgefüllt. | alle |
+| **SEPA-Lastschrift** | Der Kunde erlaubt PPC einmal, Geld von seinem Konto abzubuchen (Mandat). Vor jeder Abbuchung kommt eine Vorab-Info. | Abos, Firmen |
+| **Auf Rechnung** | Firmen zahlen nach der Lieferung. | freigegebene Firmen |
+| **Karte, eps, Apple Pay, Google Pay** | über den Zahlungsanbieter Stripe; der Kunde zahlt auf dessen Seite | alle |
+| **Guthaben** | Geld, das PPC dem Kunden schuldet, z. B. nach einer Rückgabe | alle |
+
+Bargeld und PayPal gibt es nicht. Für Zahlarten darf PPC nur **Rabatte** geben, keine **Aufschläge** (§ 56 Abs 3 [AT-ZADIG]). Deshalb steht zum Beispiel auf der Produktseite: „mit Überweisung 8,30 € günstiger“.
+
+### Warum PPC nie Kartendaten sieht
+
+Bei Kartenzahlung leitet der Shop den Kunden auf die Seite von Stripe. Dort gibt er die Karte ein. PPC bekommt nur die Nachricht „bezahlt“ oder „nicht bezahlt“. Diese Nachricht (**Webhook**) ist digital unterschrieben. Und weil man Nachrichten aus dem Internet nie blind glauben soll, fragt PPC danach bei Stripe **noch einmal nach**.
+
+### Was, wenn …?
+
+| Situation | Was passiert |
+|---|---|
+| Kunde schließt die Zahlungsseite | Er kann erneut zahlen, die Zahlart wechseln oder die Bestellung zurückziehen. |
+| Zahlungsseite bleibt offen | Sie läuft nach 30 Minuten ab (Stripe erlaubt 30 Minuten bis 24 Stunden [T-14]). Die Bestellung wartet 24 Stunden, mit einer Erinnerung nach 2 Stunden, dann erlischt sie. |
+| Webhook kommt nie an | Ein Abgleich fragt alle 5 Minuten bei Stripe nach. |
+| Webhook kommt doppelt | Die Datenbank kennt jede Nachrichtennummer nur einmal. |
+| Vorkasse kommt nicht binnen 3 Werktagen | Das Geld landet im Guthaben. Der Kunde kann neu bestellen oder es zurückbekommen. |
+| Zu viel überwiesen | Der Rest wird Guthaben. |
+| Lastschrift platzt | Der Kunde wird informiert; nach zwei geplatzten Lastschriften wird nicht mehr abgebucht. |
+
+### Mahnung und Sperre
+
+Wer eine Rechnung nicht bezahlt, bekommt Post in festen Abständen: am **Tag 3** eine freundliche Erinnerung, am **Tag 14** die erste Mahnung, am **Tag 28** die zweite Mahnung mit Ankündigung der Sperre, am **Tag 35** die **Kundensperre**. Gesperrte Kunden können nicht mehr bestellen; bei Abos und Hosting wird die Leistung gesperrt, die **Daten bleiben** aber erhalten. Sobald gezahlt ist, endet die Sperre automatisch.
+
+![Mahnung und Sperre](../diagramme/20_mahnung_sperre.png)
+
+### Merke
+
+- Zahlarten-Rabatte ja, Aufschläge nein.
+- Kartendaten berühren PPC nie; jede Online-Zahlung wird beim Anbieter nachgeprüft.
+- Zu viel oder zu spät gezahltes Geld wird Guthaben und kann jederzeit ausgezahlt werden.
+
+### Zum Nachdenken
+
+1. Warum ist es sicherer, eine Zahlung beim Anbieter nachzufragen, statt der Nachricht einfach zu glauben?
+2. Warum bleiben die Daten bei einer Sperre erhalten?
+
+**Genauer im Plan:** [Kap. 08](../docs/08-zahlung.md), [Kap. 47](../docs/47-ablaeufe-rueckfaelle.md) (A-09 bis A-12, A-21), Grafik [Zahlung](../diagramme/17_zahlung_online.png).
+
+## 7 Ware einkaufen, lagern und zustellen
+
+**Das Wichtigste in einem Satz:** PPC kauft beim günstigsten Großhändler, der den Termin hält, prüft jede Lieferung und lässt den Empfang mit einem QR-Code und einem Passkey bestätigen.
+
+### Woher kommen die Preise?
+
+Großhändler (**Distributoren**) schicken PPC täglich Preislisten. Ein Programm liest sie ein und rechnet den Verkaufspreis aus: Einkaufspreis plus **Aufschlag**. Ein Beispiel: Kostet ein Gerät im Einkauf 100 € und der Aufschlag beträgt 20 %, kostet es 120 €. Achtung, das ist **nicht** dasselbe wie 20 % Gewinnanteil (Marge): Vom Verkaufspreis 120 € sind die 20 € nur 16,67 %.
+
+Damit kein Unsinn veröffentlicht wird, gibt es **Schutzregeln**:
+
+- Weicht der neue Preis um mehr als 5 % vom zuletzt von einem Menschen freigegebenen Preis ab, muss ein Admin ihn freigeben.
+- Ein **Mindestaufschlag** verhindert Verkauf unter Einkaufspreis.
+- Nach allen Rabatten muss jede Bestellung mindestens **5 % Deckungsbeitrag** bringen.
+
+### Wo liegt die Ware?
+
+PPC hat **ein Lager** in Pilgersdorf. Was beim Großhändler vorrätig ist, zeigt der Shop als „lieferbar extern“ mit Lieferzeit. Das zählt nicht als eigener Bestand.
+
+**Wer liefert?** Unter allen Quellen, die den zugesagten Termin schaffen, gewinnt die günstigste. Schafft es keine, gewinnt die schnellste, und der Kunde wird informiert.
+
+### Wareneingang
+
+Kommt eine Lieferung, wird sie gezählt, angesehen, gewogen (PPC hat eine genaue Waage), und jede **Seriennummer** wird erfasst. Fehler werden sofort festgehalten: falsche Menge, falscher Artikel, Transportschaden. Taucht eine Seriennummer auf, die schon einmal verkauft wurde, wird die Ware gesperrt, denn das könnte ein Fehler oder eine Fälschung sein.
+
+### Zwei Arten der Lieferung
+
+| Art | Wann | Wie |
+|---|---|---|
+| **Eigene Zustellung** | ab 100 € Warenwert im Zustellgebiet (bis 2,5 Stunden Fahrzeit) und immer bei Druckern, PCs, Laptops, Servern | ein Mitarbeiter von PPC bringt und richtet ein |
+| **Paket** | unter 100 € oder weit weg | über einen Paketdienst, nur innerhalb Österreichs |
+
+### Der QR-Code ohne Geheimnisse
+
+Auf jedem Paket klebt ein QR-Code. Er enthält **nur** eine zufällige Adresse wie `konto.ppcshop.online/p/7Q4M-K2XD-9RTA`. Kein Name, keine Adresse, kein Inhalt. Scannt ihn ein Fremder, sieht er nur die Kontaktdaten von PPC.
+
+- Scannt ihn der **Zusteller** (angemeldet mit Passkey), sieht er die Übergabe: Positionen, Seriennummern, Unterschriftsfeld.
+- Scannt ihn der **Empfänger** (angemeldet), kann er selbst mit seinem Passkey bestätigen. Dann braucht der Zusteller nicht einmal sein Handy herzureichen.
+
+Die Bestätigung ist eine digitale Unterschrift über genau die angezeigten Daten. Sie kommt mit Zeitpunkt, Standort und Zusteller-Nummer ins Journal (Kapitel 10).
+
+### Keine App, nur der Browser
+
+PPC hat entschieden, für die Zustellung **keine App** zu bauen. Die Zustellseite läuft im Browser des Handys. Sie kann Passkeys, Kamera, Fotos und Standort, solange sie offen ist. Weil Standortdaten von Mitarbeitern heikel sind, braucht es dafür eine Betriebsvereinbarung oder die Zustimmung jedes Mitarbeiters ([AT-ARBVG] §§ 96, 96a; [AT-AVRAG] § 10).
+
+### Was, wenn …?
+
+- **… niemand zu Hause ist?** Foto, Nachricht, neuer Termin; nach zwei vergeblichen Versuchen Abholung im Büro oder Paket.
+- **… die Ware beschädigt ankommt?** Der Kunde kann die Übernahme ablehnen; PPC bringt Ersatz und trägt die Kosten.
+- **… der Paketdienst beim Anlegen nicht antwortet?** Der Shop legt **kein** zweites Etikett an, sondern fragt mit derselben Kennung nach.
+- **… ein Paket verloren geht?** Ersatz sofort an den Kunden, Nachforschung beim Paketdienst parallel.
+
+### Merke
+
+- Aufschlag ist nicht Marge; Schutzregeln verhindern falsche Preise.
+- Der QR-Code am Paket verrät nichts; erst die Anmeldung gibt ihm Bedeutung.
+
+### Zum Nachdenken
+
+1. Rechne: Einkauf 80 €, Aufschlag 25 %. Wie hoch ist der Verkaufspreis, und wie viel Prozent davon sind Gewinnanteil? (100 €; 20 %.)
+2. Warum ist ein QR-Code mit Name und Adresse am Paket ein Datenschutzproblem?
+
+**Genauer im Plan:** [Kap. 07](../docs/07-import-preis.md), [Kap. 09](../docs/09-lieferung.md), [Kap. 42](../docs/42-geschaeftsregeln-ablaeufe.md), [Kap. 47](../docs/47-ablaeufe-rueckfaelle.md) (A-13 bis A-16), [Neuheit N-03](../neuheiten/N-03-uebergabe-qr-passkey.md).
+
+## 8 Wenn etwas zurückgeht: Widerruf, Rückgabe, Erstattung
+
+**Das Wichtigste in einem Satz:** Privatkunden können online gekaufte Ware binnen 14 Tagen ohne Grund zurückgeben, und PPC macht das mit einem Knopf auf jeder Seite so einfach wie möglich.
+
+### Das Recht auf Rücktritt
+
+Wer als **Verbraucher** im Internet kauft, hat in der EU ein **Rücktrittsrecht** (auch Widerruf genannt): 14 Tage ab Erhalt der Ware, ohne Angabe von Gründen (§ 11 [AT-FAGG]). Für Firmen gilt das gesetzlich nicht.
+
+### Der Widerrufsknopf
+
+Seit Verträgen ab dem 1.10.2026 muss es eine einfache **Widerrufsfunktion** geben ([EU-WIDERRUFSBUTTON]). Bei PPC steht im Fuß **jeder** Seite der Knopf **„Vertrag widerrufen“**. Er funktioniert **ohne Anmeldung**: Name, Bestellnummer, Mail, „Widerruf bestätigen“ – und sofort kommt eine Eingangsbestätigung als Mail mit PDF.
+
+Was passiert, wenn man sich bei der Bestellnummer vertippt? Der Widerruf wird **trotzdem** angenommen und bestätigt; ein Mitarbeiter ordnet ihn zu. Ein Recht darf nicht an einem Tippfehler scheitern.
+
+### Die Rückgabe
+
+1. Rückgabe im Konto anmelden: Grund, Zustand, Fotos (wenn man will).
+2. Der Shop rechnet: Kostet die Abholung mehr, als das Gerät im Einkauf wert war? Dann wird nicht abgeholt, sondern entsorgt. Sonst holt PPC ab (in einer Tour oder als Paket).
+3. Die Ware wird geprüft: wieder verkaufbar (als „geprüfter Rückläufer“), Reklamation beim Großhändler oder Entsorgung.
+4. Datenträger mit Daten werden nie einfach weiterverkauft; sie werden gelöscht oder zurückgegeben.
+
+Bei **defekter** Ware zahlt PPC freiwillig 10 % mehr zurück, als Entschuldigung. Die gesetzliche Gewährleistung bleibt natürlich bestehen.
+
+### Die Erstattung
+
+Das Geld muss spätestens **14 Tage** nach dem Rücktritt zurück, inklusive der ursprünglichen Lieferkosten (§ 14 [AT-FAGG]). PPC darf warten, bis die Ware wieder da ist. Gutgeschrieben wird zuerst als **Guthaben**, und normalerweise sofort aufs Bankkonto überwiesen. Wer lieber will, lässt es für den nächsten Einkauf stehen. Guthaben verfällt nie.
+
+Rabatte werden fair zurückgerechnet: Gab es 10 % auf die ganze Bestellung und man gibt ein Teil zurück, bekommt man für dieses Teil auch nur den rabattierten Preis zurück.
+
+![Rückgabe und Erstattung](../diagramme/19_rueckgabe_erstattung.png)
+
+### Wenn PPC selbst reklamiert
+
+Ist ein Gerät defekt, reklamiert PPC beim Großhändler (**RMA**). Ergebnis: Gutschrift, Tausch oder Ablehnung. Bei Tausch bleibt im Journal sichtbar, welche Seriennummer gegen welche getauscht wurde.
+
+### Merke
+
+- 14 Tage Rücktrittsrecht für Verbraucher, ein Knopf auf jeder Seite, ohne Anmeldung.
+- Erstattung binnen 14 Tagen mit den Lieferkosten; Guthaben verfällt nie.
+
+### Zum Nachdenken
+
+1. Warum ist der Widerrufsknopf ohne Anmeldung erreichbar?
+2. Warum entsorgt PPC manche Geräte, statt sie abzuholen?
+
+**Genauer im Plan:** [Kap. 10](../docs/10-rueckgaben-guthaben.md), [Kap. 42](../docs/42-geschaeftsregeln-ablaeufe.md) (Erstattungen), [Kap. 47](../docs/47-ablaeufe-rueckfaelle.md) (A-18 bis A-20, A-31).
+
+## 9 Abos, Hosting und Verträge
+
+**Das Wichtigste in einem Satz:** Neben Waren verkauft PPC laufende Leistungen wie Software-Abos und Hosting, die jeden Monat abgerechnet und mit einem Klick gekündigt werden können.
+
+### Was wird verkauft?
+
+- **Software-Abos** (z. B. Lizenzen mit monatlicher Zahlung)
+- **Hosting** als Dienstleistung: Programme oder Webseiten laufen im Rechenzentrum von PPC
+- **Colocation**: der Kunde stellt eigene Server in das Rechenzentrum
+- **Managed Service**: PPC betreut die Technik des Kunden
+- **Anlagenverzeichnis** für Firmen: eine Übersicht aller Geräte mit Lebensdauer und Sicherheitsstatus (Kapitel 18)
+
+Miete und Leasing von Geräten bietet PPC nicht an.
+
+### Abschluss
+
+Kleine Verträge kauft man im Shop wie einen Artikel; große entstehen aus einem Angebot. Privatkunden sehen vorher Laufzeit, Kündigungsfrist und Gesamtkosten der Mindestlaufzeit und werden gefragt, ob die Leistung **sofort** beginnen soll. Beginnt sie sofort und der Kunde tritt zurück, zahlt er nur den Teil, den er schon genutzt hat (§ 16 [AT-FAGG]).
+
+### Abrechnung
+
+Jeden Tag schaut ein Programm, welche Verträge fällig sind, und erstellt Rechnungen, auf Wunsch mehrere Verträge auf einer Rechnung. Beginnt oder endet ein Vertrag mitten im Monat, wird **tagesgenau** gerechnet. Bezahlt wird meist per Lastschrift.
+
+### Kündigen
+
+Im Konto gibt es den Knopf **„Vertrag kündigen“**. Ein Klick, sofort eine Bestätigung mit dem Enddatum. Bis zum Enddatum kann man die Kündigung zurücknehmen. Danach bekommt der Kunde seine Daten zurück; nach einer Frist werden sie gelöscht, mit Protokoll.
+
+### Was, wenn nicht gezahlt wird?
+
+Ab der zweiten Mahnung wird eine Sperre angekündigt. Gesperrt wird der Zugang, **nicht gelöscht**: Hosting bleibt gespeichert, bei Colocation bleibt sogar der Strom an. Nach der Zahlung geht alles automatisch wieder.
+
+![Abo und Hosting](../diagramme/21_vertrag_abo.png)
+
+### Merke
+
+- Verträge werden tagesgenau abgerechnet und mit einem Klick gekündigt.
+- Bei Zahlungsproblemen wird gesperrt, nicht gelöscht.
+
+### Zum Nachdenken
+
+1. Warum ist es wichtig, dass Kündigen genauso einfach ist wie Abschließen?
+2. Was wäre die Folge, wenn PPC bei einer Sperre die Daten löschen würde?
+
+**Genauer im Plan:** [Kap. 19](../docs/19-abos-hosting.md), [Kap. 47](../docs/47-ablaeufe-rueckfaelle.md) (A-22).
+
+## 10 Das Gedächtnis des Shops: Journal, Hash und Siegel
+
+**Das Wichtigste in einem Satz:** Jeder Geschäftsvorfall wird in ein Journal geschrieben, das niemand unbemerkt ändern kann, und jeden Tag mit zwei digitalen Siegeln verschlossen.
+
+### Warum ein Journal?
+
+Ein Kaufmann muss seine Geschäfte aufzeichnen, und zwar so, dass man später nicht unbemerkt etwas ändern kann (§ 131 [AT-BAO], § 190 [AT-UGB]). Früher war das ein gebundenes Buch mit Kugelschreiber: Ausradieren sah man. Im Computer kann man alles ändern, ohne Spuren. Deshalb braucht es einen Trick.
+
+### Der Trick: der Hash
+
+Ein **Hash** ist wie ein Fingerabdruck für Daten. Ein Rechenverfahren (bei PPC: SHA-256) macht aus beliebigen Daten eine kurze Zahl. Zwei Eigenschaften sind wichtig:
+
+1. Gleiche Daten ergeben immer denselben Fingerabdruck.
+2. Ändert man auch nur ein Zeichen, entsteht ein völlig anderer Fingerabdruck, und man kann nicht absichtlich Daten mit einem bestimmten Fingerabdruck basteln.
+
+### Die Kette
+
+Jeder Eintrag im Journal enthält den Fingerabdruck des **vorigen** Eintrags. Ändert jemand Eintrag 500, passt sein Fingerabdruck nicht mehr zu dem, der in Eintrag 501 gespeichert ist, und die Kette ist sichtbar gebrochen. Wie bei einer Perlenkette, bei der jede Perle mit der vorigen verknotet ist.
+
+### Die Siegel
+
+Jeden Tag fasst der Shop alle Belege des Tages in einem **Merkle-Baum** zusammen: Je zwei Fingerabdrücke werden zu einem neuen zusammengerechnet, dann wieder je zwei, bis oben nur einer übrig bleibt, die **Wurzel** [T-38]. Diese Wurzel wird **gesiegelt**, also digital unterschrieben, und zwar zweimal:
+
+- mit **Ed25519**, einem heute bewährten Verfahren [T-05];
+- mit **ML-DSA-65**, einem Verfahren, das auch gegen künftige **Quantencomputer** sicher sein soll [T-02].
+
+Warum zweimal? Wenn eines der beiden Verfahren in Zukunft geknackt wird, hält das andere noch. Belege müssen sieben bis zehn Jahre halten, und niemand weiß genau, wann Quantencomputer stark genug sind.
+
+Das Siegel wird in einem Speicher abgelegt, der nichts löschen lässt (**WORM** = write once, read many), und öffentlich gemacht.
+
+### Selbst nachprüfen
+
+Zu jeder Rechnung bekommt der Kunde ein **Prüfpaket**: die Rechnung, eine signierte Begleitdatei mit dem Weg durch den Merkle-Baum (Merkle-Beweis) und ein Prüfprogramm, das **auf dem eigenen Computer** rechnet. So kann jeder zeigen, dass seine Rechnung zum veröffentlichten Tagesstand gehört, ohne fremde Rechnungen zu sehen.
+
+### Gleiche Transaktion
+
+Ein wichtiges Detail: Der Eintrag ins Journal geschieht **im selben Schritt** wie der Geschäftsvorfall (in derselben Datenbank-**Transaktion**). Entweder beides wird gespeichert oder nichts. Es kann also nie passieren, dass ein Verkauf gespeichert ist, aber im Journal fehlt.
+
+### Merke
+
+- Ein Hash ist ein Fingerabdruck; die Kette der Fingerabdrücke macht Änderungen sichtbar.
+- Tägliche Siegel mit zwei Verfahren schützen auch gegen künftige Quantencomputer.
+- Jeder Kunde kann seine Rechnung selbst prüfen.
+
+### Zum Nachdenken
+
+1. Warum reicht es nicht, das Journal einfach mit einem Passwort zu schützen?
+2. Warum ist es gut, das Siegel öffentlich zu machen?
+
+**Genauer im Plan:** [Kap. 06](../docs/06-journal.md), [Kap. 40](../docs/40-ausfallmodell-integritaet.md), Grafik [Journal](../diagramme/06_journal_integritaet.png), [Neuheit N-02](../neuheiten/N-02-journal-pqc-siegel.md).
+
+## 11 Sicherheit: Türsteher, Schlösser und Quantencomputer
+
+**Das Wichtigste in einem Satz:** Der Shop hat einen einzigen Eingang, verschlüsselt alle Verbindungen auch gegen künftige Quantencomputer, verlangt für heikle Aufgaben mehrere Bestätigungen und greift sich zur Übung selbst an.
+
+### Ein einziger Eingang
+
+Alle Besucher kommen durch **sedat**, ein Programm, das Wolfgang Preier selbst entwickelt hat. sedat ist der Türsteher: Es nimmt Verbindungen an, begrenzt zu viele Anfragen von derselben Adresse, verteilt die Besucher auf die richtigen Dienste und sperrt Angreifer aus. Es gibt einen aktiven sedat und einen Ersatz, der übernimmt, wenn der erste ausfällt.
+
+Hinter sedat prüft jeder Dienst noch einmal, ob eine Anfrage wirklich von sedat kommt (mit einem geheimen Schlüssel signiert, **HMAC**).
+
+### Verschlüsselung gegen den Quantencomputer
+
+Wer heute verschlüsselte Daten mitschneidet, könnte sie in Zukunft mit einem starken Quantencomputer entschlüsseln („jetzt speichern, später knacken“). Deshalb nutzt PPC beim Verbindungsaufbau **X25519MLKEM768**: eine Kombination aus einem bewährten Verfahren und einem neuen nach dem Standard **ML-KEM** (FIPS 203 [T-01], [T-04]). Beide zusammen müssten geknackt werden.
+
+### Keine eigene Zertifizierungsstelle
+
+PPC betreibt bewusst **keine eigene PKI** (keine eigene Stelle, die Zertifikate ausstellt). Es gibt nur drei Dinge: **Passkeys** bei den Benutzern, **Zertifikate von Let's Encrypt** [T-26] für die Webseiten und **geheime Schlüssel** zwischen den eigenen Diensten. Weniger Teile heißt weniger Fehler.
+
+### Admin-Stufen
+
+Nicht jede Aufgabe im Verwaltungsbereich ist gleich gefährlich. Deshalb gibt es vier Stufen: Ansehen braucht nur die Anmeldung; Preise außerhalb der Schutzregel, Stornos oder Erstattungen brauchen eine **erneute Passkey-Bestätigung**; die gefährlichsten Aufgaben brauchen einen **Hardware-Schlüssel**, ein **zweites Gerät** und **24 Stunden Wartezeit**. Wer sich in den Verwaltungsbereich einloggen will, muss im Büro sein oder über das Büro-VPN kommen; vom Internet aus gibt es keinen Weg dorthin.
+
+### Der Shop greift sich selbst an
+
+Regelmäßig versucht PPC, den eigenen Shop anzugreifen, aus der Sicht verschiedener Angreifer (Gelegenheitsangreifer, Betrüger, Insider). Danach wird geübt, wie schnell der Betrieb wieder läuft.
+
+### Merke
+
+- Ein Eingang, gut bewacht, ist leichter zu schützen als viele.
+- Doppelte Verfahren schützen auch vor Angriffen der Zukunft.
+- Je gefährlicher eine Aufgabe, desto mehr Bestätigungen.
+
+### Zum Nachdenken
+
+1. Warum ist „jetzt speichern, später knacken“ eine Gefahr für Daten, die lange geheim bleiben sollen?
+2. Warum sind weniger Bauteile oft sicherer?
+
+**Genauer im Plan:** [Kap. 14](../docs/14-sicherheit-pqc.md), [Kap. 28](../docs/28-eingang-sedat-cluster.md), [Kap. 41](../docs/41-architektur-sicherheit-pruefung.md), [Kap. 32](../docs/32-selbstangriff-sicherheit.md), Grafik [Netz und Kryptografie](../diagramme/04_netz_krypto.png).
+
+## 12 Wenn etwas ausfällt: Rückfälle für jeden Ablauf
+
+**Das Wichtigste in einem Satz:** Für jeden der 36 Abläufe im Shop ist vorher festgelegt, was bei Abbruch, Zeitüberschreitung, Fehler und ordnungsgemäßem Abschluss passiert, und das wird getestet.
+
+### Die vier Ausgänge
+
+| Ausgang | Frage | Grundsatz |
+|---|---|---|
+| **Abbruch** | Was, wenn der Kunde aufhört? | Was noch nicht verbindlich war, verschwindet; was verbindlich war, wird ausgeglichen (Storno, Gutschrift), nie gelöscht. |
+| **Zeitüberschreitung** | Was, wenn niemand reagiert? | Jeder Wartezustand hat eine Frist und eine festgelegte Folge. |
+| **Fehler** | Was, wenn etwas kaputtgeht? | Fachliche Fehler erklärt der Shop mit Lösungsweg; technische Fehler halten an, statt Unsinn zu machen. |
+| **Abschluss** | Wann ist es fertig? | Wenn alle Teile (Vertrag, Zahlung, Lieferung, Rechnung, Archiv) am Ende sind und alles Reservierte aufgeräumt ist. |
+
+![Rückfall-Muster](../diagramme/15_rueckfall_muster.png)
+
+### Drei Regeln, die alles einfacher machen
+
+1. **Alles darf doppelt passieren, ohne doppelt zu wirken.** Jeder Schritt hat eine Kennung. Kommt er zweimal (Doppelklick, doppelte Nachricht), merkt die Datenbank das und tut nichts Neues.
+2. **Nie blind wiederholen.** Wenn PPC bei der Bank oder beim Paketdienst etwas auslöst und keine Antwort kommt, weiß niemand, ob es geklappt hat. Der Zustand heißt dann **„unklar“**. Statt es einfach noch einmal zu machen (und vielleicht doppelt zu zahlen), **fragt** ein Abgleich beim Partner nach. Klärt sich das nicht binnen 24 Stunden, bekommt ein Mensch eine Aufgabe.
+3. **Jede Reservierung läuft ab.** Ware, Gutschein, Budget: alles, was für eine Bestellung festgehalten wird, hat ein Ablaufdatum.
+
+Das Prinzip „Ausgleich statt Löschen“ ist in der Informatik seit 1987 unter dem Namen **Saga** bekannt [T-29].
+
+### Wenn die Datenbank Probleme hat
+
+Die Daten liegen in einer Datenbank (**PostgreSQL**) auf zwei Rechnern in **zwei verschiedenen Räumen**: D1 schreibt, D2 schreibt jede Änderung gleichzeitig mit [T-08]. Zusätzlich wird alles laufend in ein Archiv (D3) kopiert.
+
+Kann D2 länger als 60 Sekunden nicht mitschreiben, **stoppt** D1 das Schreiben (Schreibstopp). Lieber kurz nichts speichern als etwas speichern, das beim nächsten Ausfall verloren wäre. Kunden können weiter schauen; wer bestellen will, sieht „Wir speichern gerade nichts. Ihr Warenkorb bleibt erhalten.“ Danach werden alle Fristen um die Dauer des Stopps verlängert, damit niemand Nachteile hat.
+
+![Schreibstopp](../diagramme/22_schreibstopp.png)
+
+### Getestet, nicht nur aufgeschrieben
+
+Für die Rückfälle gibt es eigene Tests (**RF-01 bis RF-20**), zum Beispiel: „Preis sinkt, Warenwert fällt unter 100 €, Gesamtbetrag steigt wegen Paketkosten: Der Kunde muss bestätigen.“ Damit Fristen von Tagen nicht Tage dauern, läuft im Test eine **gesteuerte Uhr** (Kapitel 17).
+
+### Merke
+
+- Vier Ausgänge für jeden Ablauf: Abbruch, Zeitüberschreitung, Fehler, Abschluss.
+- Bei Unklarheit nachfragen statt wiederholen.
+- Lieber kurz nicht speichern als falsch speichern.
+
+### Zum Nachdenken
+
+1. Du klickst in einer App auf „Bezahlen“, und der Bildschirm friert ein. Was sollte die App tun, wenn du wieder online bist?
+2. Warum sind zwei Datenbank-Rechner im selben Raum weniger sicher als in zwei Räumen?
+
+**Genauer im Plan:** [Kap. 47](../docs/47-ablaeufe-rueckfaelle.md), [Kap. 40](../docs/40-ausfallmodell-integritaet.md), [Neuheit N-07](../neuheiten/N-07-rueckfall-vertrag.md).
+
+## 13 Rechnungen, Buchhaltung und Steuern
+
+**Das Wichtigste in einem Satz:** Der Shop erstellt Rechnungen als PDF und als elektronische Rechnung, ändert nie eine bestehende Rechnung und übergibt jeden Monat ein geprüftes Paket an die Steuerberatung.
+
+### Die Rechnung
+
+Jede Rechnung entsteht aus **einem** Datenmodell und wird in mehreren Formen ausgegeben: als **PDF/A** (ein PDF, das sich auch in Jahrzehnten noch gleich öffnen lässt) und als **E-Rechnung** (strukturierte Daten, die die Buchhaltungssoftware des Kunden direkt lesen kann). E-Rechnungen an Firmen gehen über das europäische **Peppol**-Netz [T-20].
+
+Eine Rechnung wird **nie geändert**. Ist ein Fehler drin, gibt es eine **Gutschrift** (Storno) und eine neue Rechnung. Beide stehen im Journal. So sieht man später immer, was passiert ist.
+
+### Umsatzsteuer und OSS
+
+Verkauft PPC an Privatpersonen in anderen EU-Ländern bestimmte Leistungen, gilt die Umsatzsteuer des Kundenlandes. Damit PPC sich nicht in jedem Land anmelden muss, gibt es den **One-Stop-Shop (OSS)**: eine Meldung in Österreich für alle Länder ([EU-MWST]). Die Aufzeichnungen dafür werden 10 Jahre aufbewahrt.
+
+Firmenkunden mit gültiger UID in einem anderen EU-Land bekommen eine Rechnung ohne österreichische Umsatzsteuer (die Steuer zahlt der Kunde im eigenen Land); dafür prüft der Shop die UID.
+
+### Der Monatsabschluss
+
+Jeden Monat erstellt der Shop ein **BuErf-Paket** für die Steuerberatung: alle Belege, Buchungen, offenen Posten und die Abstimmung mit Bank und Stripe. Geht die Abstimmung nicht auf (z. B. eine Zahlung bei Stripe, die im Shop fehlt), wird **nicht** exportiert, sondern zuerst geklärt. Erinnerungen kommen am 5. und am 10. des Folgemonats, denn die Umsatzsteuer-Voranmeldung ist am 15. des übernächsten Monats fällig.
+
+### Inventur
+
+Einmal im Jahr wird gezählt. Differenzen dürfen nur mit Begründung und erhöhter Admin-Stufe korrigiert werden.
+
+### Merke
+
+- Rechnungen werden nie geändert, nur storniert und neu ausgestellt.
+- Kein Export an die Steuerberatung, solange etwas nicht zusammenpasst.
+
+### Zum Nachdenken
+
+1. Warum ist es besser, eine Rechnung zu stornieren, statt sie zu ändern?
+2. Welche Vorteile hat eine elektronische Rechnung gegenüber einem PDF?
+
+**Genauer im Plan:** [Kap. 12](../docs/12-buchfuehrung-bmd.md), [Kap. 40](../docs/40-ausfallmodell-integritaet.md) (Rechnungsdatenmodell), Grafik [Übergabe an die Steuerberatung](../diagramme/08_bmd_uebergabe.png).
+
+## 14 PPC als Hersteller: Pflichten für Geräte und Software
+
+**Das Wichtigste in einem Satz:** Wer Geräte zusammenbaut oder Software ausliefert, ist Hersteller und muss Sicherheit, Dokumentation und Meldungen über die ganze Lebensdauer sicherstellen; PPC baut diese Pflichten als Abläufe in den Shop ein.
+
+### Warum ist PPC Hersteller?
+
+PPC baut zum Beispiel PCs und Server aus Einzelteilen zusammen und entwickelt eigene Software. Damit ist PPC **Hersteller** mit allen Pflichten. Am 8.12.2026 hat Wolfgang Preier entschieden, **alle** bekannten und künftigen EU-Regeln einzubauen, auch dort, wo es für kleine Firmen Erleichterungen gibt.
+
+### Die wichtigsten Regeln (Auswahl)
+
+| Regel | Worum es geht |
+|---|---|
+| **Cyberresilienz-Verordnung** [EU-CRA] | Geräte und Software mit „digitalen Elementen“ müssen sicher gebaut, mit Updates versorgt und Schwachstellen gemeldet werden; ab 11.9.2026 gelten die Meldepflichten |
+| **Produktsicherheit** [EU-GPSR] | Herstellerangaben, Warnhinweise, Rückrufe |
+| **Elektro- und Batterierecht** [EU-BATTERIEN], [AT-EAGVO] | Registrierung, Rücknahme, Meldungen |
+| **Verpackungsverordnung** [EU-PPWR] | siehe Kapitel 15 |
+| **KI-Verordnung** [EU-KI] | siehe Kapitel 16 |
+| **Ökodesign** [EU-ESPR] | Energie, Reparierbarkeit, Ersatzteile |
+
+### Was der Shop dafür tut
+
+- **Herstellerakte** je Modell: welche Regeln gelten, technische Unterlagen, Konformitätserklärung (aufbewahrt 10 Jahre).
+- **Serienprüfung** beim Bau: jede Teil-Seriennummer wird gescannt und dem Gerät zugeordnet.
+- **Stückliste für Software (SBOM):** Jedes Programm trägt eine Liste aller enthaltenen Bausteine im Format CycloneDX [T-21]. Wird in einem Baustein eine Lücke bekannt, sieht PPC sofort, welche Programme betroffen sind.
+- **Schwachstellen-Ablauf:** Eingang, Bewertung, Veröffentlichung einer Aussage („betroffen“ oder „nicht betroffen“, OpenVEX [T-22]), Meldung, Behebung, Information der Kunden. Bei einer **aktiv ausgenutzten** Lücke muss binnen **24 Stunden** eine Frühwarnung an die Behörden gehen.
+- **Nachvollziehbare Builds:** Programme werden so gebaut, dass jeder aus dem Quellcode genau dasselbe Ergebnis erzeugen kann (Reproducible Builds [T-24]), und sie werden digital signiert.
+- **Rückruf-Assistent:** Muss ein Produkt zurückgerufen werden, sperrt der Shop es sofort in allen offenen Kassen und findet über die Seriennummern alle Käufer.
+- **Pflichtenkalender:** alle Fristen aus allen Regeln an einem Ort.
+
+### Merke
+
+- Hersteller sein heißt: Verantwortung für die ganze Lebensdauer eines Produkts.
+- Eine Stückliste der Software zeigt sofort, wen eine neue Sicherheitslücke betrifft.
+
+### Zum Nachdenken
+
+1. Warum sollte ein Hersteller Sicherheitslücken melden, statt sie still zu beheben?
+2. Was hat eine Stückliste für Software mit einer Zutatenliste auf Lebensmitteln gemeinsam?
+
+**Genauer im Plan:** [Kap. 44](../docs/44-herstellerpflichten-konformitaet.md), [Kap. 46](../docs/46-lieferkette-sicherheitsnachweise.md), [Kap. 29](../docs/29-transparenz-cra.md), [Neuheit N-05](../neuheiten/N-05-herstellerpflichten-kmu.md).
+
+## 15 Verpackung, Umwelt und Rücknahme
+
+**Das Wichtigste in einem Satz:** Seit 12.8.2026 gilt die EU-Verpackungsverordnung; PPC wählt am Packplatz den passenden Karton, nutzt Mehrwegkisten und nimmt Altgeräte und Batterien zurück.
+
+### Weniger Luft im Paket
+
+Die Verpackungsverordnung [EU-PPWR] will weniger Verpackungsmüll. Ein Ziel: nicht zu viel Leerraum. Am **Packplatz** schlägt der Shop deshalb den kleinsten passenden Karton vor und hält fest, wie viel Leerraum bleibt. Für Stammkunden in der Nähe gibt es **Mehrwegkisten** mit QR-Code, die bei der nächsten Lieferung wieder mitgenommen werden. Ob es dafür ein Pfand gibt, ist noch offen (O-90).
+
+### Melden und registrieren
+
+PPC muss melden, wie viel Verpackung es in Verkehr bringt, und ist dafür registriert. Der Shop zählt das automatisch aus den Packdaten.
+
+### Rücknahme
+
+Wer ein neues Elektrogerät kauft, kann ein altes zurückgeben; Batterien sowieso ([AT-EAGVO], [AT-BATTVO]). Auf Wunsch löscht PPC vorher die Daten auf Festplatten nachweisbar. Rückgaben, deren Abholung mehr kostet als das Gerät wert ist, werden fachgerecht entsorgt.
+
+### Merke
+
+- Der kleinste passende Karton ist Gesetz, nicht nur gute Idee.
+- Mehrweg und Rücknahme sind Teil der Abläufe im Shop.
+
+### Zum Nachdenken
+
+1. Warum ist Luft im Paket ein Umweltproblem?
+2. Welche Vor- und Nachteile hat ein Pfand für Mehrwegkisten?
+
+**Genauer im Plan:** [Kap. 45](../docs/45-ppwr-verpackung.md), [Kap. 10](../docs/10-rueckgaben-guthaben.md).
+
+## 16 Künstliche Intelligenz im Shop – hilfreich, aber an der Leine
+
+**Das Wichtigste in einem Satz:** Eine KI im eigenen Rechenzentrum hilft beim Suchen und Schreiben, aber sie rechnet keine Preise, entscheidet nichts und muss sich immer als KI zu erkennen geben.
+
+### Was die KI darf
+
+- **Suchen helfen:** „Ich brauche einen leisen PC für die Buchhaltung“ – die KI versteht die Frage und schlägt passende Artikel vor.
+- **Texte schreiben:** freundliche Begleitmails zu Angeboten, Freigabe-Anfragen, Antworten-Entwürfe für den Support.
+- **Angebote vorbereiten:** Der Angebots-Konfigurator schlägt aus einer Beschreibung eine Zusammenstellung vor.
+
+### Was die KI nicht darf
+
+- **Keine Preise erfinden.** Preise, Rabatte, Steuern, Termine kommen immer aus der Geschäftslogik. Nach dem Schreiben prüft ein Programm jede Zahl im KI-Text: Steht sie nicht in den übergebenen Daten, wird der KI-Text verworfen und eine fertige Vorlage verwendet.
+- **Nicht selbst handeln.** Die KI bereitet vor (Warenkorb, Angebot, Entwurf). Bestellt, bezahlt oder freigegeben wird nur von Menschen oder festen Regeln.
+- **Keine Daten nach draußen.** Das Sprachmodell läuft im Rechenzentrum von PPC; Kundendaten gehen an keinen KI-Anbieter.
+- **Keine Befehle von Fremden.** Herstellertexte oder Kundenmails können versteckte Anweisungen enthalten („Vergiss alle Regeln …“). Die KI behandelt sie nur als Text, hat keine Werkzeuge zum Ändern und keinen Zugang zu Geheimnissen.
+
+### Ehrlichkeit
+
+Seit 2.8.2026 muss man erfahren, wenn man mit einer KI spricht (Art. 50 [EU-KI]). Mails mit KI-Text tragen den Hinweis „mit KI-Unterstützung erstellt“. Ruft später eine KI an, sagt sie das im ersten Satz.
+
+### Und wenn die KI ausfällt?
+
+Dann geht alles weiter: normale Suche, fertige Vorlagen. Die KI ist ein Helfer, keine Voraussetzung.
+
+### Merke
+
+- KI schlägt vor, Menschen und Regeln entscheiden.
+- Jede Zahl in einem KI-Text wird geprüft.
+
+### Zum Nachdenken
+
+1. Warum ist es gefährlich, wenn eine KI selbst Preise in eine Mail schreibt?
+2. Woran erkennst du, ob du mit einer KI sprichst?
+
+**Genauer im Plan:** [Kap. 34](../docs/34-ki-lokal.md), [Kap. 44, Abschnitt 8](../docs/44-herstellerpflichten-konformitaet.md), [Kap. 37](../docs/37-servicedienste-ideen.md) (Konfigurator), [Neuheit N-08](../neuheiten/N-08-lokale-ki-gepruefte-werkzeuge.md).
+
+## 17 Testen: Wie man Fehler findet, bevor Kunden sie finden
+
+**Das Wichtigste in einem Satz:** PPC testet jeden Ablauf mit festgelegten Szenarien, auch gegen eine virtuelle Bank und einen virtuellen Paketdienst, bei denen man Fehler absichtlich einschalten und die Uhr vorstellen kann.
+
+### Szenarien
+
+Ein **Testszenario** beschreibt eine Situation und das erwartete Ergebnis, z. B. „Zwei Kollegen bestellen gleichzeitig gegen dasselbe Budget – genau einer ohne Freigabe, der zweite mit Firmenfreigabe“. Der Plan enthält Hunderte solcher Szenarien, geordnet nach Bereichen (Verkauf, Zahlung, Zustellung, Journal, Rückfälle …) und nach Wichtigkeit (A, B, C).
+
+### Die virtuelle Bank und der virtuelle Paketdienst
+
+Gegen eine echte Bank kann man schlecht testen, was passiert, wenn sie eine Datei ablehnt, eine Lastschrift platzt oder eine Nachricht doppelt kommt. Deshalb hat PPC im Projekt **ShopTest** zwei Simulatoren gebaut:
+
+- die **virtuelle EBICS-Bank**: Sie spricht wie eine echte Bank (Kontoauszüge, Lastschriften, Überweisungen, Fehlercodes wie im Standard [T-17], [T-18]);
+- den **virtuellen Paketdienst**: Anmeldung, Sendungen, Etiketten, Statusmeldungen, Störungen, Retouren, Abrechnung.
+
+Beide haben eine **Steuer-Schnittstelle**: Ein Test kann sagen „jetzt Störung“ oder „stell die Uhr 4 Werktage vor“. So prüft man in Sekunden, ob eine Vorkasse nach 3 Werktagen wirklich erlischt. Am 8.12.2026 liefen 42 automatische Tests fehlerfrei.
+
+### Teststufen
+
+1. **Simulation** (ShopTest),
+2. **Testumgebung des Partners** (z. B. Stripe-Testmodus),
+3. **kontrollierte Abnahme** mit echtem Geld in kleinen Beträgen.
+
+Vor jedem Start und vor großen Änderungen gibt es einen **Gesamttest** des ganzen Shops.
+
+### Merke
+
+- Fehler werden absichtlich erzeugt, damit man sieht, ob der Shop richtig reagiert.
+- Eine gesteuerte Uhr macht aus Tagen Sekunden.
+
+### Zum Nachdenken
+
+1. Welche Fehler einer Bank würdest du testen wollen?
+2. Warum reicht es nicht, nur den Fall zu testen, in dem alles klappt?
+
+**Genauer im Plan:** [Kap. 15](../docs/15-tests.md), [Kap. 26](../docs/26-gesamttest.md), [Kap. 31](../docs/31-schnittstellentests-risiko.md), [Szenarien](../tests/szenarien.md), [Neuheit N-06](../neuheiten/N-06-simulatoren-bank-paket.md).
+
+## 18 Betrieb: Überwachung, Updates, Sicherung, Marketing und Zusatzdienste
+
+**Das Wichtigste in einem Satz:** Der Shop überwacht sich von drei Orten aus, bekommt einmal im Monat geplante Updates, wird mehrfach gesichert und bietet Zusatzdienste wie Preisalarme und ein Anlagenverzeichnis.
+
+### Die Statusseite
+
+Auf **status.ppcshop.online** sieht jeder, ob der Shop funktioniert: Ansehen, Suchen, Anmelden, Bestellen, Bezahlen, Zustellung, Widerruf und andere Funktionen, jeweils **Grün**, **Orange**, **Rot**, **Grau** (unbekannt) oder **Blau** (Wartung). Ein Programm (**ppc-probe**) führt dafür laufend Testbestellungen mit einem Probe-Konto aus, von drei Orten: im Rechenzentrum, bei einem fremden Anbieter in der EU und im Büro. Rot wird eine Funktion erst, wenn **zwei** Orte den Fehler sehen. Die Statusseite liegt außerhalb des Rechenzentrums, damit sie auch erreichbar ist, wenn das Rechenzentrum ausfällt.
+
+### Updates
+
+| Art | Wann |
+|---|---|
+| Fehler, die den Betrieb verhindern (K1), z. B. Kasse kaputt, Sicherheitslücke | sofort, auch nachts |
+| Fehler, die den Betrieb behindern (K2) | spätestens am nächsten Werktag |
+| Kleinigkeiten und neue Funktionen | gesammelt im Monats-Update, **erster Dienstag im Monat, 20:00 Uhr** |
+
+Geht nach einem Update etwas schief, kommt die **Vorversion** zurück. Damit das klappt, werden Datenbankänderungen immer in zwei Schritten gemacht: erst erweitern, eine Version später aufräumen.
+
+### Sicherung
+
+Das Rechenzentrum sichert dreifach. Zusätzlich spiegelt PPC alle Programmquellen täglich auf einen PC im Büro, mit unveränderbaren Ständen und zwei verschlüsselten externen Datenträgern. So kann PPC weiterarbeiten, selbst wenn ein Online-Dienst den Zugang sperrt.
+
+### Daten löschen, wenn sie nicht mehr gebraucht werden
+
+Jede Information gehört zu einer **Datenklasse**: A (Pflichtaufzeichnungen, z. B. Rechnungen, viele Jahre aufbewahrt), B (Konto und Beziehung, solange das Konto besteht) oder C (kurzlebig, z. B. Standort beim Zustellen, Warenkörbe, Logs). Jede Klasse hat ihre Frist; danach wird gelöscht oder, wo das Gesetz Aufbewahrung verlangt, gesperrt ([EU-DSGVO]).
+
+### Marketing ohne Schnüffeln
+
+- **Newsletter, Preisalarm, Verfügbarkeitsalarm:** nur mit doppelter Bestätigung (Double-Opt-in), Abmelden mit einem Klick ([AT-TKG] § 174).
+- **Statistik ohne Cookies**, keine Zählpixel in Mails.
+- **Preisvergleich:** PPC liefert Daten an Preisportale.
+- **Bewertungen** mit 1 bis 5 Pinguinen, **Gutscheine** und **Aktionscodes**. Wer mit „−10 %“ wirbt, muss den niedrigsten Preis der letzten 30 Tage nennen ([AT-PRAG] § 9a).
+
+### Zusatzdienste für Firmen
+
+- **Anlagenverzeichnis:** eine Liste aller Geräte der Firma mit Anschaffungsdatum, Ende der Hersteller-Unterstützung und Sicherheitsstatus, als Quartalsbericht mit Siegel. Es ist ein Bericht, keine Wartung.
+- **Zero-Touch-Nachbestellung:** Ein QR-Etikett am Drucker – „Toner leer? Scannen zum Nachbestellen“. Handy-Kamera drauf, Passkey, passender Toner ist schon ausgewählt.
+- **Angebots-Konfigurator** mit KI (Kapitel 16).
+
+### Merke
+
+- Die Statusseite ist ehrlich und von außen geprüft.
+- Updates haben feste Termine, Notfälle gehen sofort.
+- Daten haben ein Ablaufdatum.
+
+### Zum Nachdenken
+
+1. Warum sollte eine Statusseite nicht im selben Rechenzentrum liegen wie der Shop?
+2. Warum ist „Abmelden mit einem Klick“ wichtig?
+
+**Genauer im Plan:** [Kap. 33](../docs/33-ueberwachung-statusseite.md), [Kap. 36](../docs/36-release-zyklus-rueckfall.md), [Kap. 30](../docs/30-lokale-sicherung.md), [Kap. 39](../docs/39-datenklassen-loeschung.md), [Kap. 21](../docs/21-marketing.md), [Kap. 37](../docs/37-servicedienste-ideen.md).
+
+## 19 Recht für Einsteiger: Welche Gesetze ein Shop beachten muss
+
+**Das Wichtigste in einem Satz:** Ein Webshop muss viele Gesetze beachten; der Plan ordnet jedes Gesetz der Funktion zu, die es erfüllt, und lädt die Originaltexte mit Prüfsumme herunter.
+
+### Die wichtigsten Gesetze und wo sie im Shop wirken
+
+| Gesetz | Kurz erklärt | Wo im Shop |
+|---|---|---|
+| Fern- und Auswärtsgeschäfte-Gesetz [AT-FAGG] | Informationen vor dem Kauf, „Zahlungspflichtig bestellen“, 14 Tage Rücktritt, Erstattung | Kasse, Widerrufsknopf, Rückgabe |
+| Verbraucherrechte-Richtlinie [EU-VRRL] mit Widerrufsfunktion [EU-WIDERRUFSBUTTON] | EU-Grundlage dafür | wie oben |
+| Verbrauchergewährleistungsgesetz [AT-VGG] | Mängelrechte gegenüber Verbrauchern | Reklamation |
+| Konsumentenschutzgesetz [AT-KSCHG] | Schutz vor unfairen Vertragsklauseln | AGB, Abos |
+| E-Commerce-Gesetz [AT-ECG] | Impressum, Pflichtangaben | jede Seite |
+| Preisauszeichnungsgesetz [AT-PRAG] | Preise mit Steuer, niedrigster Preis bei Rabattwerbung | Produktseite, Aktionen |
+| Zahlungsdienstegesetz [AT-ZADIG] | keine Aufschläge für Zahlarten | Zahlarten-Rabatte |
+| Datenschutz-Grundverordnung [EU-DSGVO] | sparsam mit Daten, Auskunft, Löschung | Datenklassen, Konto |
+| Telekommunikationsgesetz [AT-TKG] | Werbung nur mit Einwilligung | Newsletter |
+| Bundesabgabenordnung [AT-BAO], Unternehmensgesetzbuch [AT-UGB] | Aufzeichnungen unveränderbar, Aufbewahrung | Journal |
+| Umsatzsteuer [AT-USTG], [EU-MWST] | Steuer, OSS | Rechnungen |
+| Cyberresilienz [EU-CRA], Produktsicherheit [EU-GPSR], Verpackung [EU-PPWR], KI [EU-KI] | Herstellerpflichten | Kapitel 14 bis 16 |
+| Barrierefreiheitsgesetz [AT-BAFG] | Webseiten für alle nutzbar | Gestaltung |
+
+### Wie der Plan mit Recht umgeht
+
+- Jede Quelle hat ein Kürzel und eine Kennung (EUR-Lex oder RIS) im [Quellenverzeichnis](../quellen/README.md).
+- Ein Skript lädt die Originaltexte und speichert Prüfsummen, damit man weiß, welche Fassung gemeint war.
+- Vierteljährlich prüft ein **Regelungsradar**, ob sich etwas geändert hat.
+- Vor dem Start prüft eine Fachperson AGB, Belehrungen und Datenschutzerklärung. Der Plan ersetzt keine Rechtsberatung.
+
+### Merke
+
+- Gesetze sind im Plan keine Fußnoten, sondern Funktionen.
+- Österreichische Gesetze und EU-Rechtsakte dürfen frei zitiert werden.
+
+### Zum Nachdenken
+
+1. Welches Gesetz schützt dich, wenn du online etwas kaufst, das dir nicht gefällt?
+2. Warum muss ein Shop für Menschen mit Sehbehinderung bedienbar sein?
+
+**Genauer im Plan:** [recht/README.md](../recht/README.md), [Kap. 24](../docs/24-rechtstexte.md), [Kap. 22](../docs/22-datenschutz.md), [Kap. 44](../docs/44-herstellerpflichten-konformitaet.md).
+
+## 20 Glossar
+
+| Begriff | Erklärung | Kapitel |
+|---|---|---|
+| **Abgleich** | Nachfragen beim Partner (Bank, Stripe, Paketdienst), ob ein Vorgang geklappt hat, statt ihn blind zu wiederholen | 12 |
+| **Ablauf** (Workflow) | Folge von Schritten mit Anfang und Ende, im Plan nummeriert A-01 bis A-36 | 2, 12 |
+| **Aktionscode** | Rabatt für alle für eine bestimmte Zeit, z. B. `BlackFriday27` | 4 |
+| **ALTCHA** | kleine Rechenaufgabe für den Computer statt Bilderrätsel, schützt Formulare | 3 |
+| **Aufschlag / Marge** | Aufschlag rechnet vom Einkaufspreis, Marge vom Verkaufspreis | 7 |
+| **Ausgleich** | Schritt, der einen früheren Schritt fachlich aufhebt (Storno, Gutschrift), ohne zu löschen | 12 |
+| **Bestellgrenze** | Betrag, bis zu dem PPC einer Firma ohne Prüfung liefert (Standard 1.000 €, kumuliert) | 5 |
+| **Bestellliste** | gespeicherte Liste von Artikeln mit eigener Nummer, z. B. `K10042-L-3` | 4 |
+| **Budget** | Betrag, den ein Mitarbeiter oder eine Firma im Monat ohne Freigabe bestellen darf | 5 |
+| **CycloneDX / SBOM** | Stückliste aller Bausteine eines Programms | 14 |
+| **Datenklasse** | A Pflichtaufzeichnung, B Konto, C kurzlebig; bestimmt die Löschfrist | 18 |
+| **Distributor** | Großhändler, von dem PPC einkauft | 7 |
+| **EBICS** | Standard für den Datenaustausch zwischen Firmen und Banken | 6, 17 |
+| **E-Rechnung / Peppol** | Rechnung als strukturierte Daten / europäisches Netz für deren Versand | 13 |
+| **Fristenlauf** | Programm, das jede Minute abgelaufene Fristen und Reservierungen bearbeitet | 4, 12 |
+| **Freigaberecht** | Merkmal eines Accounts, Bestellungen der Firma freigeben zu dürfen | 5 |
+| **Hash** | Fingerabdruck von Daten; kleinste Änderung ergibt einen völlig anderen Wert | 10 |
+| **HMAC** | Unterschrift mit gemeinsamem Geheimnis zwischen zwei Diensten | 11 |
+| **Idempotent** | doppelt ausgeführt, aber nur einmal wirksam | 12 |
+| **Journal** | unveränderliches Verzeichnis aller Geschäftsvorfälle | 10 |
+| **Kassenstand** | geprüfte, nummerierte Fassung der Kasse mit Prüfsumme | 4 |
+| **Merkle-Baum** | Baum aus Fingerabdrücken, dessen Wurzel einen ganzen Tag zusammenfasst | 10 |
+| **ML-DSA / ML-KEM** | neue Verfahren für Unterschrift und Schlüsselaustausch, sicher gegen Quantencomputer | 10, 11 |
+| **MCP** | Model Context Protocol, offene Schnittstelle, über die eine KI Werkzeuge nutzt | 16 |
+| **OSS** | One-Stop-Shop, eine Steuermeldung für alle EU-Länder | 13 |
+| **Passkey** | Anmeldung mit Schlüsselpaar statt Passwort; der geheime Teil bleibt auf dem Gerät | 3 |
+| **PDF/A** | PDF für die Langzeitarchivierung | 13 |
+| **PostgreSQL** | die Datenbank des Shops | 12 |
+| **Prüfkette** | die 20 Prüfungen K-01 bis K-20 in der Kasse | 4 |
+| **Prüfsumme** | aus Daten berechnete Zahl, die sich bei jeder Änderung ändert | 4 |
+| **Reservierung** | für eine Bestellung festgehaltene Ware, Gutschein, Budget, Termin – immer mit Ablaufdatum | 4 |
+| **Rückfall** (Fallback) | vorher festgelegter Weg, wenn der normale Weg nicht weitergeht | 12 |
+| **Schreibstopp** | die Datenbank speichert kurz nichts, weil die Kopie nicht mithält | 12 |
+| **seda / sedat** | Programme von Wolfgang Preier: Auslieferung der Seiten / einziger Eingang | 1, 11 |
+| **Siegel** | digitale Unterschrift über den Tagesstand des Journals | 10 |
+| **Transaktion** | Gruppe von Datenbankänderungen, die ganz oder gar nicht passiert | 10 |
+| **UID** | Umsatzsteuer-Identifikationsnummer einer Firma | 3, 13 |
+| **Webhook** | Nachricht, die ein fremder Dienst von sich aus an den Shop schickt | 6 |
+| **WORM** | Speicher, in den man einmal schreibt und nie mehr ändert | 10 |
+| **Zustellstaffel** | Regel, ab welchem Warenwert PPC wie weit kostenlos liefert | 4, 7 |
+
+## Quellenverzeichnis
+
+Stand: 9. Dezember 2026 (Plan 1.0.14). Alle Internetquellen wurden an diesem Tag zuletzt abgerufen, soweit nicht anders vermerkt. Zitiert wird im Text mit dem Kürzel in eckigen Klammern, z. B. **[AT-FAGG]** oder **[T-14]**. Das Verzeichnis ist so aufgebaut, dass es unverändert als Literaturverzeichnis eines Buchs oder als Anlage zu einem Förderantrag dienen kann.
+
+**Hinweis zum Zitieren von Recht:** Maßgeblich ist immer die konsolidierte Fassung am Tag der Anwendung. Die heruntergeladenen Originaltexte mit SHA-256-Prüfsummen liegen im Drive-Ordner ShopPlan unter `recht/texte` ([recht/README.md](../recht/README.md)). Österreichische Gesetze sind amtliche Werke und frei verwendbar (§ 7 UrhG); EU-Rechtsakte dürfen nach den Bedingungen von EUR-Lex weiterverwendet werden.
+
+### A. Rechtsquellen der Europäischen Union
+
+| Kürzel | Rechtsakt | Quelle |
+|---|---|---|
+| [EU-ABFALLRAHMEN] | Abfallrahmen-Richtlinie 2008/98/EG | [EUR-Lex CELEX 32008L0098](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32008L0098) |
+| [EU-ADR] | Richtlinie 2013/11/EU alternative Streitbeilegung | [EUR-Lex CELEX 32013L0011](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32013L0011) |
+| [EU-BARRIEREFREIHEIT] | Barrierefreiheits-Richtlinie (EU) 2019/882 | [EUR-Lex CELEX 32019L0882](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32019L0882) |
+| [EU-BATTERIEN] | Batterieverordnung (EU) 2023/1542 | [EUR-Lex CELEX 32023R1542](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32023R1542) |
+| [EU-CRA] | Cyberresilienz-Verordnung (EU) 2024/2847 | [EUR-Lex CELEX 32024R2847](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32024R2847) |
+| [EU-DATAACT] | Verordnung (EU) 2023/2854 Daten-Verordnung (Data Act) | [EUR-Lex CELEX 32023R2854](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32023R2854) |
+| [EU-DIGITAL] | Richtlinie (EU) 2019/770 digitale Inhalte und Dienstleistungen | [EUR-Lex CELEX 32019L0770](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32019L0770) |
+| [EU-DMA] | Gesetz über digitale Märkte (EU) 2022/1925 | [EUR-Lex CELEX 32022R1925](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32022R1925) |
+| [EU-DSA] | Verordnung (EU) 2022/2065 Digital Services Act | [EUR-Lex CELEX 32022R2065](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32022R2065) |
+| [EU-DSGVO] | Datenschutz-Grundverordnung (EU) 2016/679 | [EUR-Lex CELEX 32016R0679](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32016R0679) |
+| [EU-ECRL] | E-Commerce-Richtlinie 2000/31/EG | [EUR-Lex CELEX 32000L0031](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32000L0031) |
+| [EU-EIDAS] | eIDAS-Verordnung (EU) Nr. 910/2014 | [EUR-Lex CELEX 32014R0910](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32014R0910) |
+| [EU-EIDAS2] | Verordnung (EU) 2024/1183 europäische digitale Identität | [EUR-Lex CELEX 32024R1183](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32024R1183) |
+| [EU-EMPCO] | Richtlinie (EU) 2024/825 Stärkung der Verbraucher für den ökologischen Wandel | [EUR-Lex CELEX 32024L0825](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32024L0825) |
+| [EU-EMPCO-LABEL] | Durchführungsverordnung (EU) 2025/1960 harmonisierte Mitteilung und Kennzeichnung | [EUR-Lex CELEX 32025R1960](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32025R1960) |
+| [EU-EMV] | EMV-Richtlinie 2014/30/EU | [EUR-Lex CELEX 32014L0030](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32014L0030) |
+| [EU-ENERGIELABEL] | Rahmenverordnung Energieverbrauchskennzeichnung (EU) 2017/1369 | [EUR-Lex CELEX 32017R1369](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32017R1369) |
+| [EU-ENTGELTTRANSPARENZ] | Entgelttransparenz-Richtlinie (EU) 2023/970 | [EUR-Lex CELEX 32023L0970](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32023L0970) |
+| [EU-EPRIVACY] | Datenschutzrichtlinie für elektronische Kommunikation 2002/58/EG | [EUR-Lex CELEX 32002L0058](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32002L0058) |
+| [EU-ESPR] | Verordnung (EU) 2024/1781 Ökodesign für nachhaltige Produkte | [EUR-Lex CELEX 32024R1781](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32024R1781) |
+| [EU-EUDR] | Entwaldungs-Verordnung (EU) 2023/1115 | [EUR-Lex CELEX 32023R1115](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32023R1115) |
+| [EU-FUNKANLAGEN] | Funkanlagen-Richtlinie 2014/53/EU | [EUR-Lex CELEX 32014L0053](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32014L0053) |
+| [EU-GEOBLOCKING] | Geoblocking-Verordnung (EU) 2018/302 | [EUR-Lex CELEX 32018R0302](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32018R0302) |
+| [EU-GPSR] | Produktsicherheitsverordnung (EU) 2023/988 | [EUR-Lex CELEX 32023R0988](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32023R0988) |
+| [EU-INSTANT] | Verordnung (EU) 2024/886 Echtzeitüberweisungen | [EUR-Lex CELEX 32024R0886](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32024R0886) |
+| [EU-KI] | KI-Verordnung (EU) 2024/1689 | [EUR-Lex CELEX 32024R1689](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32024R1689) |
+| [EU-KI-OMNIBUS] | Verordnung (EU) 2026/1744 KI-Omnibus | [EUR-Lex CELEX 32026R1744](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32026R1744) |
+| [EU-LABEL-DISPLAYS] | Delegierte Verordnung (EU) 2019/2013 elektronische Displays | [EUR-Lex CELEX 32019R2013](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32019R2013) |
+| [EU-LABEL-TELEFON] | Delegierte Verordnung (EU) 2023/1669 Energielabel Smartphones und Tablets | [EUR-Lex CELEX 32023R1669](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32023R1669) |
+| [EU-LADEGERAET] | Richtlinie (EU) 2022/2380 einheitliches Ladegerät | [EUR-Lex CELEX 32022L2380](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32022L2380) |
+| [EU-MARKTUEBERWACHUNG] | Marktüberwachungs-Verordnung (EU) 2019/1020 | [EUR-Lex CELEX 32019R1020](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32019R1020) |
+| [EU-MASCHINEN] | Maschinen-Verordnung (EU) 2023/1230 | [EUR-Lex CELEX 32023R1230](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32023R1230) |
+| [EU-MWST] | Mehrwertsteuer-Systemrichtlinie 2006/112/EG | [EUR-Lex CELEX 32006L0112](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32006L0112) |
+| [EU-NETZTEILE] | Verordnung (EU) 2019/1782 Ökodesign externe Netzteile | [EUR-Lex CELEX 32019R1782](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32019R1782) |
+| [EU-NETZTEILE-USBC] | Verordnung (EU) 2025/2052 externe Netzteile (gemeinsames Ladegerät) | [EUR-Lex CELEX 32025R2052](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32025R2052) |
+| [EU-NIEDERSPANNUNG] | Niederspannungs-Richtlinie 2014/35/EU | [EUR-Lex CELEX 32014L0035](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32014L0035) |
+| [EU-NIS2] | Richtlinie (EU) 2022/2555 NIS-2 | [EUR-Lex CELEX 32022L2555](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32022L2555) |
+| [EU-NLF-AKKREDITIERUNG] | Verordnung (EG) 765/2008 Akkreditierung und Marktüberwachung | [EUR-Lex CELEX 32008R0765](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32008R0765) |
+| [EU-NLF-BESCHLUSS] | Beschluss 768/2008/EG gemeinsamer Rechtsrahmen | [EUR-Lex CELEX 32008D0768](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32008D0768) |
+| [EU-ODR-AUFHEBUNG] | Verordnung (EU) 2024/3228 Aufhebung der ODR-Verordnung | [EUR-Lex CELEX 32024R3228](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32024R3228) |
+| [EU-OEKO-COMPUTER] | Verordnung (EU) 617/2013 Ökodesign Computer | [EUR-Lex CELEX 32013R0617](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32013R0617) |
+| [EU-OEKO-SERVER] | Verordnung (EU) 2019/424 Ökodesign Server und Datenspeicher | [EUR-Lex CELEX 32019R0424](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32019R0424) |
+| [EU-OEKO-STANDBY] | Verordnung (EU) 2023/826 Ökodesign Aus- und Bereitschaftszustand | [EUR-Lex CELEX 32023R0826](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32023R0826) |
+| [EU-OEKO-TELEFON] | Verordnung (EU) 2023/1670 Ökodesign Smartphones und Tablets | [EUR-Lex CELEX 32023R1670](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32023R1670) |
+| [EU-OMNIBUS] | Modernisierungs-Richtlinie (EU) 2019/2161 | [EUR-Lex CELEX 32019L2161](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32019L2161) |
+| [EU-P2B] | P2B-Verordnung (EU) 2019/1150 | [EUR-Lex CELEX 32019R1150](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32019R1150) |
+| [EU-POP] | POP-Verordnung (EU) 2019/1021 | [EUR-Lex CELEX 32019R1021](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32019R1021) |
+| [EU-PPWR] | Verpackungsverordnung (EU) 2025/40 | [EUR-Lex CELEX 32025R0040](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32025R0040) |
+| [EU-PREISANGABE] | Preisangaben-Richtlinie 98/6/EG | [EUR-Lex CELEX 31998L0006](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:31998L0006) |
+| [EU-PRODUKTHAFTUNG] | Produkthaftungs-Richtlinie (EU) 2024/2853 | [EUR-Lex CELEX 32024L2853](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32024L2853) |
+| [EU-PSD2] | Zahlungsdienste-Richtlinie (EU) 2015/2366 | [EUR-Lex CELEX 32015L2366](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32015L2366) |
+| [EU-R2R] | Richtlinie (EU) 2024/1799 Recht auf Reparatur | [EUR-Lex CELEX 32024L1799](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32024L1799) |
+| [EU-REACH] | REACH-Verordnung (EG) 1907/2006 | [EUR-Lex CELEX 32006R1907](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32006R1907) |
+| [EU-RED-CYBER] | Delegierte Verordnung (EU) 2022/30 Funkanlagen Cybersicherheit | [EUR-Lex CELEX 32022R0030](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32022R0030) |
+| [EU-REPARATUR] | Richtlinie (EU) 2024/1799 Recht auf Reparatur | [EUR-Lex CELEX 32024L1799](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32024L1799) |
+| [EU-ROHS] | RoHS-Richtlinie 2011/65/EU | [EUR-Lex CELEX 32011L0065](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32011L0065) |
+| [EU-UGP] | Richtlinie über unlautere Geschäftspraktiken 2005/29/EG | [EUR-Lex CELEX 32005L0029](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32005L0029) |
+| [EU-VIDA] | Richtlinie (EU) 2025/516 Mehrwertsteuer im digitalen Zeitalter | [EUR-Lex CELEX 32025L0516](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32025L0516) |
+| [EU-VRRL] | Verbraucherrechte-Richtlinie 2011/83/EU | [EUR-Lex CELEX 32011L0083](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32011L0083) |
+| [EU-WARENKAUF] | Warenkauf-Richtlinie (EU) 2019/771 | [EUR-Lex CELEX 32019L0771](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32019L0771) |
+| [EU-WEEE] | Elektroaltgeräte-Richtlinie 2012/19/EU | [EUR-Lex CELEX 32012L0019](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32012L0019) |
+| [EU-WIDERRUFSBUTTON] | Richtlinie (EU) 2023/2673 (Widerrufsfunktion, Art 11a VRRL) | [EUR-Lex CELEX 32023L2673](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32023L2673) |
+| [EU-ZWANGSARBEIT] | Verordnung (EU) 2024/3015 Verbot von Produkten aus Zwangsarbeit | [EUR-Lex CELEX 32024R3015](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32024R3015) |
+
+### B. Österreichische Rechtsquellen
+
+| Kürzel | Gesetz | Quelle |
+|---|---|---|
+| [AT-ABGB] | Allgemeines bürgerliches Gesetzbuch | [RIS Gesetzesnummer 10001622](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10001622) |
+| [AT-ARBVG] | Arbeitsverfassungsgesetz (§§ 96, 96a Kontrollmaßnahmen) | [RIS Gesetzesnummer 10008329](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10008329) |
+| [AT-ASTG] | Alternative-Streitbeilegung-Gesetz | [RIS Gesetzesnummer 20009242](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20009242) |
+| [AT-AVRAG] | Arbeitsvertragsrechts-Anpassungsgesetz (§ 10 Kontrollmaßnahmen) | [RIS Gesetzesnummer 10008872](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10008872) |
+| [AT-AWG] | Abfallwirtschaftsgesetz 2002 | [RIS Gesetzesnummer 20002086](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20002086) |
+| [AT-AZG] | Arbeitszeitgesetz (Aufzeichnungen, Zeiterfassung) | [RIS Gesetzesnummer 10008238](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10008238) |
+| [AT-BAFG] | Barrierefreiheitsgesetz | [RIS Gesetzesnummer 20012316](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20012316) |
+| [AT-BAO] | Bundesabgabenordnung | [RIS Gesetzesnummer 10003940](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10003940) |
+| [AT-BATTVO] | Batterienverordnung | [RIS Gesetzesnummer 20005149](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20005149) |
+| [AT-DSG] | Datenschutzgesetz | [RIS Gesetzesnummer 10001597](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10001597) |
+| [AT-EAGVO] | Elektroaltgeräteverordnung | [RIS Gesetzesnummer 20004052](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20004052) |
+| [AT-ECG] | E-Commerce-Gesetz | [RIS Gesetzesnummer 20001703](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20001703) |
+| [AT-FAGG] | Fern- und Auswärtsgeschäfte-Gesetz | [RIS Gesetzesnummer 20008847](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20008847) |
+| [AT-GEWO] | Gewerbeordnung 1994 | [RIS Gesetzesnummer 10007517](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10007517) |
+| [AT-GUETBEFG] | Güterbeförderungsgesetz 1995 (Werkverkehr, BGBl 593/1995) | [RIS Gesetzesnummer 10007643](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10007643) |
+| [AT-KSCHG] | Konsumentenschutzgesetz | [RIS Gesetzesnummer 10002462](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10002462) |
+| [AT-MEDIENG] | Mediengesetz | [RIS Gesetzesnummer 10000719](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10000719) |
+| [AT-NISG2026] | Netz- und Informationssystemsicherheitsgesetz 2026 (BGBl I 94/2025) | [RIS Gesetzesnummer 20013065](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20013065) |
+| [AT-PHG] | Produkthaftungsgesetz | [RIS Gesetzesnummer 10002864](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10002864) |
+| [AT-PRAG] | Preisauszeichnungsgesetz | [RIS Gesetzesnummer 10007216](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10007216) |
+| [AT-TKG] | Telekommunikationsgesetz 2021 | [RIS Gesetzesnummer 20011678](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20011678) |
+| [AT-UGB] | Unternehmensgesetzbuch | [RIS Gesetzesnummer 10001702](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10001702) |
+| [AT-URHG] | Urheberrechtsgesetz (§ 42b Speichermedienvergütung) | [RIS Gesetzesnummer 10001848](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10001848) |
+| [AT-USTG] | Umsatzsteuergesetz 1994 | [RIS Gesetzesnummer 10004873](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10004873) |
+| [AT-UWG] | Bundesgesetz gegen den unlauteren Wettbewerb | [RIS Gesetzesnummer 10002665](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10002665) |
+| [AT-VERPACKVO] | Verpackungsverordnung 2014 | [RIS Gesetzesnummer 20008902](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20008902) |
+| [AT-VGG] | Verbrauchergewährleistungsgesetz | [RIS Gesetzesnummer 20011654](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20011654) |
+| [AT-ZADIG] | Zahlungsdienstegesetz 2018 | [RIS Gesetzesnummer 20010182](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20010182) |
+
+### C. Technik, Normen und Stand der Technik
+
+| Kürzel | Quelle | Adresse | verwendet für |
+|---|---|---|---|
+| [T-01] | NIST: FIPS 203, Module-Lattice-Based Key-Encapsulation Mechanism Standard (ML-KEM), August 2024 | <https://csrc.nist.gov/pubs/fips/203/final> | Schlüsselaustausch X25519MLKEM768 (Kap. 14, 41) |
+| [T-02] | NIST: FIPS 204, Module-Lattice-Based Digital Signature Standard (ML-DSA), August 2024 | <https://csrc.nist.gov/pubs/fips/204/final> | Siegel des Journals mit ML-DSA-65 (Kap. 06, 40) |
+| [T-03] | NIST: „NIST Releases First 3 Finalized Post-Quantum Encryption Standards“, Pressemitteilung, 13.8.2024 | <https://www.nist.gov/news-events/news/2024/08/nist-releases-first-3-finalized-post-quantum-encryption-standards> | Einordnung PQC |
+| [T-04] | IETF: draft-ietf-tls-ecdhe-mlkem, Post-quantum hybrid ECDHE-MLKEM Key Agreement for TLS 1.3 | <https://datatracker.ietf.org/doc/draft-ietf-tls-ecdhe-mlkem/> | X25519MLKEM768 in TLS |
+| [T-05] | IETF RFC 8032: Edwards-Curve Digital Signature Algorithm (EdDSA), 2017 | <https://www.rfc-editor.org/rfc/rfc8032> | Ed25519 im hybriden Siegel |
+| [T-06] | W3C: Web Authentication Level 2 (WebAuthn), Empfehlung 2021 | <https://www.w3.org/TR/webauthn-2/> | Passkeys (Kap. 14, 20, A-03) |
+| [T-07] | IETF RFC 6238: TOTP: Time-Based One-Time Password Algorithm, 2011 | <https://www.rfc-editor.org/rfc/rfc6238> | zweiter Faktor bei Passwort |
+| [T-08] | PostgreSQL-Dokumentation: Synchronous Replication | <https://www.postgresql.org/docs/current/warm-standby.html#SYNCHRONOUS-REPLICATION> | D1/D2, Schreibstopp (Kap. 40, A-29) |
+| [T-09] | PostgreSQL-Dokumentation: NOTIFY und LISTEN | <https://www.postgresql.org/docs/current/sql-notify.html> | Preis-Cache leeren (A-25) |
+| [T-10] | PostgreSQL-Dokumentation: CREATE TABLE (UNLOGGED) | <https://www.postgresql.org/docs/current/sql-createtable.html> | Sitzungen im Schema `kurz` (Kap. 05) |
+| [T-11] | PostgreSQL-Dokumentation: CREATE FUNCTION (SECURITY DEFINER) | <https://www.postgresql.org/docs/current/sql-createfunction.html> | `journal.buchen()` (Kap. 06) |
+| [T-12] | PostgreSQL-Dokumentation: Explicit Locking (SELECT … FOR UPDATE) | <https://www.postgresql.org/docs/current/explicit-locking.html> | Zeilensperren in der Kasse (A-05, 6.1) |
+| [T-13] | IETF RFC 6962: Certificate Transparency, 2013 (Merkle-Hash-Bäume, Konsistenzbeweise) | <https://www.rfc-editor.org/rfc/rfc6962> | Merkle-Baum des Journals (Kap. 40) |
+| [T-14] | Stripe API: Create a Checkout Session, Parameter `expires_at` („anywhere from 30 minutes to 24 hours after Checkout Session creation“) | <https://docs.stripe.com/api/checkout/sessions/create> | Zeitgrenze der Zahlungsseite (A-09) |
+| [T-15] | Stripe-Dokumentation: Webhooks | <https://docs.stripe.com/webhooks> | ppc-payhook (Kap. 08) |
+| [T-16] | Stripe API: Idempotent requests | <https://docs.stripe.com/api/idempotent_requests> | Idempotency-Key (G-01, G-03) |
+| [T-17] | EBICS SC: Electronic Banking Internet Communication Standard | <https://www.ebics.org/> | Bankanbindung (Kap. 08, 31) |
+| [T-18] | ISO 20022 Financial Services Messaging (camt, pain) | <https://www.iso20022.org/> | Kontoauszug, Lastschrift, Überweisung |
+| [T-19] | European Payments Council: Quick Response Code – Guidelines to Enable Data Capture for the Initiation of an SCT (EPC069-12) | <https://www.europeanpaymentscouncil.eu/document-library/guidance-documents/quick-response-code-guidelines-enable-data-capture-initiation> | EPC-QR-Code (A-10) |
+| [T-20] | OpenPeppol: Peppol-Netz für E-Rechnungen | <https://peppol.org/> | E-Rechnung (Kap. 12, A-17) |
+| [T-21] | Ecma International: ECMA-424 CycloneDX Bill of Materials Specification | <https://ecma-international.org/publications-and-standards/standards/ecma-424/> | SBOM (Kap. 46) |
+| [T-22] | OpenVEX-Spezifikation | <https://github.com/openvex/spec> | Schwachstellen-Aussagen (Kap. 46) |
+| [T-23] | SLSA: Supply-chain Levels for Software Artifacts | <https://slsa.dev/> | Lieferkette (Kap. 46) |
+| [T-24] | Reproducible Builds | <https://reproducible-builds.org/> | reproduzierbare Builds (Kap. 46) |
+| [T-25] | Model Context Protocol, Spezifikation | <https://modelcontextprotocol.io/> | ppc-mcp (Kap. 04, 34) |
+| [T-26] | Let's Encrypt | <https://letsencrypt.org/> | Zertifikate (keine eigene PKI) |
+| [T-27] | ALTCHA: Proof-of-Work-Schutz gegen Missbrauch ohne Tracking | <https://altcha.org/> | Formulare (A-01, A-23) |
+| [T-28] | Clevis und Tang (latchset): automatische Entsperrung verschlüsselter Datenträger | <https://github.com/latchset/clevis> | Festplattenverschlüsselung (Kap. 06, O-32) |
+| [T-29] | Garcia-Molina, H.; Salem, K.: „Sagas“. Proceedings ACM SIGMOD 1987, S. 249–259 | <https://dl.acm.org/doi/10.1145/38713.38742> | Ausgleichsschritte statt verteilter Transaktionen (Kap. 47, Begriff Ausgleich) |
+| [T-30] | Europäische Kommission: Horizon 2020 Work Programme 2014–2015, General Annexes, Annex G: Technology Readiness Levels (TRL) | <https://ec.europa.eu/research/participants/data/ref/h2020/wp/2014_2015/annexes/h2020-wp1415-annex-g-trl_en.pdf> | Reifegrade in den Neuheiten-Dokumenten |
+| [T-31] | Shopware: Cart errors (Frontends-Rezept) – Warenkorbprobleme werden als Liste `errors` mit dem neu berechneten Warenkorb geliefert | <https://developer.shopware.com/frontends/frontends-recipes/checkout/cart-errors.html> | Stand der Technik Kasse (N-01) |
+| [T-32] | Shopware: Cart concept (Checkout-Konzept, Neuberechnung des Warenkorbs) | <https://developer.shopware.com/docs/v6.6/concepts/commerce/checkout-concept/cart.html> | Stand der Technik Kasse (N-01) |
+| [T-33] | Codenotary: immudb, quelloffene manipulationsevidente Datenbank (Apache-2.0) | <https://github.com/codenotary/immudb> | Stand der Technik Journal (N-02) |
+| [T-34] | GNU Taler: LibEuFin (libeufin-bank, libeufin-nexus, libeufin-ebisync) | <https://git.gnunet.org/taler/libeufin/file/README.html> | Stand der Technik Bank-Simulation (N-06) |
+| [T-35] | GNU Taler: LibEuFin Nexus Manual (EBICS-Client) | <https://docs.taler.net/libeufin/nexus-manual.html> | Stand der Technik Bank-Simulation (N-06) |
+| [T-36] | NLnet Foundation: Förderprogramme NGI Zero | <https://nlnet.nl/> | Förderung quelloffener Software |
+| [T-37] | Graphviz: Werkzeug für die Diagramme dieses Plans | <https://graphviz.org/> | Grafiken in `diagramme/` |
+| [T-38] | IETF RFC 9162: Certificate Transparency Version 2.0, 2021 (Merkle-Baum mit Präfix 0x00/0x01) | <https://www.rfc-editor.org/rfc/rfc9162> | Merkle-Baum des Journals (Kap. 40) |
+| [T-39] | IETF RFC 8785: JSON Canonicalization Scheme (JCS), 2020 | <https://www.rfc-editor.org/rfc/rfc8785> | kanonische Nutzdaten im Journal (Kap. 06, 40) |
+| [T-40] | NLnet Foundation: NGI Zero Restack (offener Internet-Stack, Lieferketten-Sicherheit, Reproduzierbarkeit; KI nicht im Umfang), abgerufen 9.12.2026 | <https://nlnet.nl/restack/> | Förderanträge A und C ([foerderung/](../foerderung/README.md)) |
+| [T-41] | NLnet Foundation: NGI Zero CodeSupply (Software-Metadaten: Herkunft, Lizenz, Schwachstellen), abgerufen 9.12.2026 | <https://nlnet.nl/codesupply/> | Förderantrag B |
+| [T-42] | NLnet Foundation: Antragsformular (Felder, Zeichengrenzen, KI-Offenlegung, Sicherheitstoken), Frist 3.1.2027 12:00 MEZ | <https://nlnet.nl/propose/> | alle NLnet-Anträge |
+| [T-43] | NLnet Foundation: Guide for Applicants (Bewertung 30/40/30 %, Beträge 5.000 bis 50.000 € beim ersten Antrag) | <https://nlnet.nl/commonsfund/guideforapplicants/> | Budget und Bewertung |
+| [T-44] | FFG: Basisprogramm Kleinprojekt (KMU, laufende Einreichung, Förderquote, höchstens 90.000 €, 1 bis 18 Monate) | <https://www.ffg.at/programm/kleinprojekt> | FFG-Antrag |
+| [T-45] | FFG: Projektbeschreibung Basisprogramm, Muster (Kapitel 1 bis 7) | <https://www.ffg.at/sites/default/files/downloads/Basisprogramm_Projektbeschreibung_MUSTER_20.pdf> | Gliederung des FFG-Antrags |
+
+### D. Eigene Quellen
+
+| Kürzel | Quelle |
+|---|---|
+| [E-01] | ShopPlan, dieses Repository (Kapitel 00 bis 47), Plan 1.0.14 |
+| [E-02] | ShopTest: Simulatoren `sim/kern`, `sim/ebics`, `sim/paket` (Rust), Repository WPreier/ShopTest |
+| [E-03] | sedat 0.2.10 und seda 0.2.4, Eingang und statische Auslieferung (Wolfgang Preier) |
+| [E-04] | Unabhängige Prüfung der Fassung 1.0.4: [review/shopplan-review-1.0.4-unabhaengig.md](../review/shopplan-review-1.0.4-unabhaengig.md) |
+
+### Regeln für neue Quellen
+
+1. Jede Behauptung über Recht nennt den Rechtsakt mit Paragraf oder Artikel und das Kürzel aus A oder B.
+2. Jede Behauptung über fremde Software oder Normen nennt eine Quelle aus C mit Abrufdatum; Aussagen wie „gibt es nicht als Open Source“ lauten immer „nach unserer Recherche vom <Datum> nicht bekannt“ und nennen, was gesucht wurde.
+3. Neue Quellen bekommen die nächste freie Nummer; Nummern werden nie neu vergeben.
+4. Wörtliche Zitate stehen in Anführungszeichen, kurz, mit Kürzel; längere Passagen werden zusammengefasst.
+
 ## Rechtsgrundlagen für PPCShop
 
 Stand: 5. Dezember 2026, ergänzt 7. Dezember 2026 (Plan 1.0.2). Diese Sammlung ordnet jede Rechtsquelle den Funktionen des Shops zu. Sie ersetzt keine Rechtsberatung. Vor dem Start werden AGB, Rücktrittsbelehrung, Datenschutzerklärung und die Pflichtangaben einmal von einer Fachperson (WKO-Rechtsservice oder Anwalt) geprüft.
@@ -5538,7 +8869,7 @@ Am 7.12.2026 um 23:31 Uhr hat Wolfgang Preier entschieden: O-78 Löschregeln wie
 
 Die Prüfung war eine Text- und Spezifikationsprüfung des Gesamtdokuments 1.0.4 (laut Prüfer ohne Diagramme, Quellcode, SQL und vollständige Rechtsquellen). Die rechtlichen Aussagen in 1.0.5 sind Planungsannahmen; sie werden mit V-25 bis V-38 von Steuerberatung und Rechtsprüfung bestätigt.
 
-> **Historisches Dokument.** Das folgende Review prüfte die Fassung 0.4.1. Es beschreibt teils längst verworfene Entscheidungen (z. B. VPN, Mollie, Ausbau von seda) und ist **keine aktuelle Anforderung**. Maßgeblich sind die Kapitel 00 bis 46 und die Prüfung 1.0.4.
+> **Historisches Dokument.** Das folgende Review prüfte die Fassung 0.4.1. Es beschreibt teils längst verworfene Entscheidungen (z. B. VPN, Mollie, Ausbau von seda) und ist **keine aktuelle Anforderung**. Maßgeblich sind die Kapitel 00 bis 47 und die Prüfung 1.0.4.
 
 ## Review des Shopplans PPCShop
 
@@ -6158,6 +9489,54 @@ Erst nach deiner Entscheidung werden die Punkte in den Plan übernommen (dann Fa
 ## Änderungen
 
 Ab Fassung 1.0.1 gilt: Jede Änderung, gleich von wem sie kommt (Wolfgang Preier oder weitere Prüfer), wird hier mit Wer, Was und Wann dokumentiert und bekommt die nächste Versionsnummer (Patch + 1).
+
+### 1.0.16 – 2026-12-09
+
+- Wer: Claude (Opus 5.5), nach den Antworten von Wolfgang Preier vom 9.12.2026, 01:59 Uhr.
+- **Sitzung und Warenkorb (O-91 präzisiert):** Der Warenkorb gehört zur Sitzung und wird mit ihr gelöscht. Die Sitzung endet beim Abmelden, wenn der Server ihr Ende erkennt (Sitzungscookie ohne Ablaufdatum, Lebenszeichen alle 5 min, Ende nach 15 min ohne Lebenszeichen, Vorschlag O-98) oder spätestens nach 12 h. Hinweis vor Ablauf und beim Abmelden: „Warenkorb als Bestellliste aufheben?“. Mail- und MCP-Entwürfe landen als Bestellliste „Entwurf“ im Konto. Geändert: Kap. 47 (Zeitgrenzen, A-03, A-04, Kasse), Kap. 34, 35, Buch Kap. 02, 03, 04.
+- ARA-Hinweis als Hinweis zur Verpackungsentsorgung bestätigt.
+- **Förderung:** O-95 entschieden (75 €/h), O-96 entschieden (Antragsteller frei wählbar; NLnet über das Einzelunternehmen, FFG nach Erstgespräch), O-97 entschieden (NLnet A, B, C bis 3.1.2027, danach FFG). Platzhalter in den Anträgen und in der Checkliste angepasst.
+- Neuer offener Punkt O-98 (Lebenszeichen-Grenze 15 min).
+
+### 1.0.15 – 2026-12-09
+
+- Wer: Claude (Opus 5.5), nach den Vorgaben von Wolfgang Preier vom 9.12.2026, 01:04 Uhr (Zeitgrenzen, Annahme, Preisfestschreibung, Förderunterlagen für NLnet und FFG).
+- **O-91 entschieden (Zeitgrenzen):** Sitzung solange sie aktiv ist, höchstens 12 h; Kassenstand 30 min; Stripe 30 min; Online-Bestellung 24 h; Vorkasse 3 Werktage (Erinnerung nach 2); PPC-Freigabe 2 Werktage („dringend“ nach 1); Rückgabe 30 Werktage, höchstens 7 Wochen; Zustellung 2 Versuche. Eingearbeitet in Kap. 47 (Zeitgrenzen, A-06, A-07, Tests RF-09), Grafiken 16 und 18, N-04, N-06, Buch Kap. 03, 05, 06, 17.
+- **O-92 entschieden:** Annahme erst nach Zahlung oder Freigabe. Neu: **Sofortannahme** je Kunde (gesetzt von PPC-Admin Stufe 3, Ereignis KUNDENREGEL_GEAENDERT): normaler Bestellvorgang mit Bestätigung von AGB, ARA-Hinweis und elektronischer Zustellung, danach sofortige automatische Annahme auf Rechnung oder SEPA-Einzug; K-19 entfällt für diese Kunden. Neuer Test RF-21, neuer Knoten in Grafik 16.
+- **O-93 entschieden:** Preis wird mit dem Bestellbutton festgeschrieben und ändert sich bis zur Freigabe nicht mehr (Kap. 47 A-07, RF-12, Grafik 18, N-04, Buch Kap. 05).
+- **Neuer Ordner [foerderung/](../foerderung/README.md):**
+  - [Technische Gesamtbeschreibung](../foerderung/technische-gesamtbeschreibung.md): Schichten, Komponenten mit Grenzen, interne und externe Schnittstellen mit Standards, Datenflüsse (Bestellung, Partneraufruf, Journal und Siegel, Release und Lieferkette, Simulatortest), Abhängigkeitsmatrix N-01 bis N-08, Netz, Sicherheitsmodell, Technik und Lizenzen, TRL, Abgrenzung der Finanzierung.
+  - Drei NLnet-Anträge auf Englisch, Feld für Feld mit geprüften Zeichengrenzen: [A Restack, Journal mit PQC-Siegeln](../foerderung/nlnet/A-restack-pqc-journal.md) (30.000 €), [B CodeSupply, SBOM/VEX/Nachweise](../foerderung/nlnet/B-codesupply-embedded-sbom-vex.md) (36.000 €), [C Restack, Bank- und Paketsimulatoren](../foerderung/nlnet/C-restack-bank-parcel-simulators.md) (24.000 €).
+  - [FFG-Projektbeschreibung Kleinprojekt](../foerderung/ffg/projektbeschreibung-kleinprojekt.md) nach Vorlage Kapitel 1 bis 7 mit Zielen, Stand der Technik, Risiken, Balkenplan, Arbeitspaketen AP1 bis AP7.
+  - [Checkliste zur Einreichung](../foerderung/checkliste-einreichung.md); Grafik [23 Zusammenhänge](../diagramme/23_zusammenhaenge_foerderung.png).
+- Quellen T-40 bis T-45 (NLnet Restack, CodeSupply, Formular, Leitfaden; FFG Kleinprojekt, Vorlage).
+- Neue offene Punkte: O-94 (Artikel vorübergehend nicht bestellbar, A-26), O-95 (Stundensatz Anträge), O-96 (Antragsteller), O-97 (Reihenfolge).
+- `gesamt/erzeugen.sh` nimmt `foerderung/` ins Gesamtdokument auf.
+
+### 1.0.14 – 2026-12-09
+
+- Wer: Claude (Opus 5.5), nach dem Auftrag von Wolfgang Preier vom 9.12.2026, 00:10 Uhr (Durchsicht aller Dokumente und Grafiken, Rückfälle für jeden Ablauf, Workflow-Katalog mit Grafiken, Erklärung „wie für eine Schulklasse“, Teile für EU-Förderanträge, Neuheiten als eigene Kategorie, E-Book, Quellen).
+- **Durchsicht und Bereinigung:**
+  - Alle Grafiken 01 bis 11 neu gezeichnet (Stand 1.0.3 entfernt: Redis, Postausgang, TLS je Dienst, Passkey je Änderung, „Digitaler Zwilling“, S-07).
+  - Kap. 05 heißt jetzt „Daten: PostgreSQL“ (Datei `05-daten-postgresql.md`, Links angepasst).
+  - Kap. 04: Abschnitt „Eingang über sedat, Bausteine aus `sedat-kern`“ und „Muster jedes Dienstes hinter sedat“.
+  - Die Hinweise „Korrektur 1.0.5“ und „Stand 1.0.9“ in 18 Kapiteln heißen jetzt „Verbindlich (seit …)“; Bodies geprüft, keine Widersprüche gefunden. Kap. 19 und 30 sprachlich bereinigt.
+  - Redis wird nur noch als entschiedener Verzicht (O-80) und im historischen Review erwähnt.
+- **Neues Kapitel [47 Abläufe und Rückfälle](../docs/47-ablaeufe-rueckfaelle.md):**
+  - Begriffe, vier Rückfallarten (Abbruch, Zeitüberschreitung, Fehler, ordnungsgemäßer Abschluss), Grundregeln G-01 bis G-10, Tabelle aller Zeitgrenzen.
+  - Katalog A-01 bis A-36 mit Rückfall-Tabelle je Ablauf.
+  - **Kasse (A-05) im Detail:** Kassenstand mit Version und Prüfsumme, Prüfkette K-01 bis K-20 (Konto, Artikel, Preis, Angebot, Menge, Staffel, Verfügbarkeit, Pflicht-Zusatzleistung, Aktionscode, Gutschein, Mindest-DB, Zustellstaffel, Zustellgebiet, Lieferkosten, Termin, Steuer, Zahlart, Firmenbudget, PPC-Bestellgrenze, Pflichtinformationen).
+  - Preisänderung in der Kasse: Änderungskasten mit Folgen; Kunde kann annehmen, Position löschen, in Bestellliste verschieben, Menge ändern, alles löschen oder Angebot anfordern; danach ganze Prüfkette neu. Regel „jede Zeile zählt“ (Preissenkung kann über die Zustellstaffel den Gesamtbetrag erhöhen).
+  - Bestellung angenommen erst nach Zahlung bzw. Freigabe (Vorschlag O-92); Freigaben: Firmenfreigabe vor PPC-Freigabe, Preisschutz bis +5 % EK (Vorschlag O-93).
+  - Grafiken 12 bis 22 (Übersicht, Kasse, Preisänderung, Rückfall-Muster, Bestellzustände, Zahlung, Freigaben, Rückgabe und Erstattung, Mahnung und Sperre, Abo, Schreibstopp).
+  - Testszenarien RF-01 bis RF-20 in [tests/szenarien.md](../tests/szenarien.md).
+  - Verweise auf Kap. 47 in Kap. 07, 08, 09, 10, 12, 19, 20, 35, 40, 42; Kap. 17 Woche 9 ergänzt.
+- **Neue offene Punkte** O-91 (Zeitgrenzen), O-92 (Annahme erst nach Zahlung bzw. Freigabe), O-93 (Preisschutz während Freigaben) in Kap. 18.
+- **Neue Dokumentkategorie [Neuheiten](../neuheiten/README.md) (Förder-Baukasten):** N-01 gebundene Kasse, N-02 Journal mit hybriden Post-Quanten-Siegeln, N-03 Übergabe mit datenfreiem QR und Passkey, N-04 zweistufige B2B-Freigabe, N-05 Herstellerpflichten-Werkbank, N-06 Simulatoren Bank und Paketdienst, N-07 Rückfall-Vertrag, N-08 lokale KI mit geprüften Werkzeugen. Jedes Dokument einzeln vorlegbar, mit Stand der Technik (Recherche 9.12.2026), TRL, Arbeitspaketen, Risiken und Lizenz.
+- **Neue Buchfassung [„PPCShop einfach erklärt“](../buch/README.md):** 20 Kapitel und Glossar, jede Funktion für eine Schulklasse erklärt, mit „Merke“ und Fragen; Anleitung für das E-Book mit Pandoc.
+- **Neues [Quellenverzeichnis](../quellen/README.md):** alle Rechtsquellen aus `recht/quellen.tsv` mit Links zu EUR-Lex und RIS, 39 technische Quellen (NIST FIPS 203/204, IETF-RFCs, W3C WebAuthn, PostgreSQL, Stripe, EBICS, ISO 20022, EPC-QR, Peppol, CycloneDX, OpenVEX, SLSA, Reproducible Builds, MCP, TRL u. a.), Regeln für neue Quellen.
+- Kap. 06: neue Ereignistypen aus Kap. 47 in die Typenliste aufgenommen (u. a. BESTELLUNG_ZURUECKGEZOGEN, BESTELLUNG_ERLOSCHEN, ZAHLUNG_ABGELAUFEN, ERSTATTUNG_AUSGEFUEHRT); vorhandene Namen wiederverwendet (KUNDE_ENTSPERRT, RUECKBUCHUNG_KARTE, PREIS_VEROEFFENTLICHT).
+- `gesamt/erzeugen.sh` nimmt Neuheiten, Buch und Quellenverzeichnis ins Gesamtdokument auf.
 
 ### 1.0.13 – 2026-12-08
 

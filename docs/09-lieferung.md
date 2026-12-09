@@ -1,5 +1,7 @@
 # 09 Lieferung
 
+> **Abläufe mit Rückfällen (1.0.14):** Abbruch, Zeitüberschreitung, Fehler und ordnungsgemäßer Abschluss stehen in [47](47-ablaeufe-rueckfaelle.md) (A-15, A-16).
+
 ## Lieferarten
 
 | Lieferart | Gebiet | Kosten | Nachweis |

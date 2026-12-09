@@ -1,6 +1,6 @@
 # 37 Servicedienste: Anlagenverzeichnis, Zero-Touch-Nachbestellung, KI-Angebots-Konfigurator
 
-> **Korrektur 1.0.5:** Der „Digitale Zwilling“ heißt ab jetzt **„PPC Anlagenverzeichnis“** (Lebenszyklus- und Sicherheitsübersicht); Status Grün/Orange/Rot/**Grau** mit Datum und Quelle der letzten Prüfung ([42](42-geschaeftsregeln-ablaeufe.md), Abschnitt 10). Der Bericht enthält keinen eigenen Hash mehr; geprüft wird über ein getrenntes signiertes Manifest ([40](40-ausfallmodell-integritaet.md)). Neue Ideen stehen im [Erweiterungskatalog](43-erweiterungskatalog.md).
+> **Verbindlich (seit 1.0.5):** Der „Digitale Zwilling“ heißt ab jetzt **„PPC Anlagenverzeichnis“** (Lebenszyklus- und Sicherheitsübersicht); Status Grün/Orange/Rot/**Grau** mit Datum und Quelle der letzten Prüfung ([42](42-geschaeftsregeln-ablaeufe.md), Abschnitt 10). Der Bericht enthält keinen eigenen Hash mehr; geprüft wird über ein getrenntes signiertes Manifest ([40](40-ausfallmodell-integritaet.md)). Neue Ideen stehen im [Erweiterungskatalog](43-erweiterungskatalog.md).
 
 **Vorgabe (7.12.2026):** Drei Ideen werden eingeplant. Alle drei bauen auf vorhandenen Teilen auf: Geräteakte mit Seriennummern ([20](20-kundenkonto.md)), Update-Zeiträume nach VGG und CRA ([24](24-rechtstexte.md)), DYMO-Etiketten ([09](09-lieferung.md)), Pakete und Lager ([07](07-import-preis.md), [35](35-verkauf-firmenfunktionen.md)), lokale KI ([34](34-ki-lokal.md)) und Angebotsanfrage (SV-02).
 

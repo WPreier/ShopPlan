@@ -1,5 +1,7 @@
 # 07 Katalog, Import, Preis, Pakete und Marktpreise
 
+> **Abläufe mit Rückfällen (1.0.14):** Abbruch, Zeitüberschreitung, Fehler und ordnungsgemäßer Abschluss stehen in [47](47-ablaeufe-rueckfaelle.md) (A-13, A-14, A-25, A-26).
+
 ![Import und Preisfindung](../diagramme/06_import_preis.png)
 
 Die Distributoren und ihre Zugänge betreut PPC selbst. Der Plan beschreibt die technische Seite.

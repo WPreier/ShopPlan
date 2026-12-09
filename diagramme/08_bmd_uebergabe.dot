@@ -1,7 +1,7 @@
 digraph G {
-  graph [rankdir=TB, fontname="Fira Sans", fontsize=22, labelloc=t, label="Monatliche Übergabe an die Steuerberatung (BMD NTCS)\n ", nodesep=0.35, ranksep=0.45, pad=0.3, newrank=true];
-  node  [fontname="Fira Sans", fontsize=11, shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#A1A1AA", penwidth=1.2, margin="0.14,0.07"];
-  edge  [fontname="Fira Sans", fontsize=9.5, color="#52525B", arrowsize=0.7];
+  graph [rankdir=TB, fontname="DejaVu Sans", fontsize=22, labelloc=t, label="Monatliche Übergabe an die Steuerberatung (BMD NTCS)\n ", nodesep=0.35, ranksep=0.45, pad=0.3, newrank=true];
+  node  [fontname="DejaVu Sans", fontsize=11, shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#A1A1AA", penwidth=1.2, margin="0.14,0.07"];
+  edge  [fontname="DejaVu Sans", fontsize=9.5, color="#52525B", arrowsize=0.7];
   subgraph cluster_ppc { label="PPCShop"; style="rounded,filled"; fillcolor="#ECFDF5"; color="#0F766E"; fontsize=13;
     ab  [label="Monatsabschluss\nAdmin-App: offene Scans? ppc-verify grün?", color="#0F766E"];
     ex  [label="ppc-buerf\npersonenkonten.csv · buchungen.csv\nPDFs flach · Kontrollliste · Manifest + Signatur", color="#0F766E", penwidth=2];

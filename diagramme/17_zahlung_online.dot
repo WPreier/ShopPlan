@@ -1,0 +1,18 @@
+digraph G {
+  graph [rankdir=TB, fontname="DejaVu Sans", fontsize=20, labelloc=t, label="PPCShop 1.0.14: Zahlung über Stripe (A-09) und Überweisung (A-10)\n ", nodesep=0.3, ranksep=0.45, pad=0.3];
+  node  [fontname="DejaVu Sans", fontsize=11, shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#A1A1AA", penwidth=1.2, margin="0.14,0.07"];
+  edge  [fontname="DejaVu Sans", fontsize=9.5, color="#52525B", arrowsize=0.7];
+  b [label="Bestellung gespeichert\nZahlungsvorgang beabsichtigt", color="#0F766E"];
+  s [label="Stripe Checkout Session\nIdempotency-Key · gilt 30 min"];
+  k [label="Kunde zahlt bei Stripe"];
+  w [label="Webhook → ppc-payhook\nSignatur prüfen · UNIQUE(anbieter, ereignis_id)"];
+  n [label="ppc-pay fragt Status nach"];
+  e [label="ZAHLUNG_EINGEGANGEN → Annahme (A-06)", color="#0F766E", penwidth=2];
+  x [label="Seite geschlossen / abgelehnt:\nerneut zahlen · Zahlart wechseln · zurückziehen", fillcolor="#FFFBEB", color="#D97706"];
+  v [label="Sitzung verfällt (30 min)\nBestellung 24 h offen, Erinnerung nach 2 h,\ndann erloschen", fillcolor="#FFFBEB", color="#D97706"];
+  a [label="Abgleichlauf alle 5 min\nfür beabsichtigt / unklar\nnach 24 h Aufgabe", fillcolor="#FEF2F2", color="#DC2626"];
+  q [label="Überweisung: EPC-QR mit Referenz"]; c [label="camt.053 (George, ab 2027 EBICS)\nAbgleich Referenz, sonst Vorschlag"];
+  g [label="Überzahlung · späte Zahlung → Guthaben (A-12)\nTeilzahlung → Restforderung", fillcolor="#FFFBEB", color="#D97706"];
+  b -> s -> k -> w -> n -> e; k -> x [style=dashed]; s -> v [style=dashed]; w -> a [style=dashed, label="kommt nicht"]; a -> n;
+  b -> q -> c -> e; c -> g [style=dashed];
+}

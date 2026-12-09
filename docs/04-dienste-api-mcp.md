@@ -1,30 +1,31 @@
 # 04 Dienste, APIs und MCP
 
-> **Korrektur 1.0.5:** Sitzungen liegen in PostgreSQL statt Redis (entschieden O-80). Zustandsändernde Aufrufe nur per POST; Links aus Mails öffnen eine Bestätigungsseite. Der Rücksprung von Zahlungsseiten funktioniert ohne Sitzungscookie über ein signiertes Rücksprung-Token ([42](42-geschaeftsregeln-ablaeufe.md), Abschnitt 9). Idempotenz dauerhaft in PostgreSQL ([40](40-ausfallmodell-integritaet.md)).
+> **Verbindlich (seit 1.0.5):** Sitzungen liegen in PostgreSQL statt Redis (entschieden O-80). Zustandsändernde Aufrufe nur per POST; Links aus Mails öffnen eine Bestätigungsseite. Der Rücksprung von Zahlungsseiten funktioniert ohne Sitzungscookie über ein signiertes Rücksprung-Token ([42](42-geschaeftsregeln-ablaeufe.md), Abschnitt 9). Idempotenz dauerhaft in PostgreSQL ([40](40-ausfallmodell-integritaet.md)).
 
-## Eigene Eingänge statt sedat
+## Eingang über sedat, Bausteine aus `sedat-kern`
 
-APIs und MCP laufen nicht über sedat. Jeder öffentliche Dienst (`ppc-edge`, `ppc-payhook`, `ppc-mcp`) hat seinen **eigenen TLS-Eingang**. Die Bausteine dafür kommen aus sedat und liegen als Crate **`sedat-kern`** im PPCShop-Workspace:
+Alle öffentlichen Namen, auch die APIs und der MCP-Server, laufen über **sedat als einzigen öffentlichen Eingang** (O-60, [28](28-eingang-sedat-cluster.md)). sedat beendet TLS, prüft Grenzen und Zeitlimits je Route und verteilt auf die Dienste im internen Netz. Die Dienste (`ppc-edge`, `ppc-payhook`, `ppc-mcp`, tannbru) haben **keine aus dem Internet erreichbaren Ports**. Für die interne TLS-Verbindung und gemeinsame Sicherheitsbausteine binden sie das versionierte Crate **`sedat-kern`** aus dem sedat-Repository ein (kein lokaler Klon, [41](41-architektur-sicherheit-pruefung.md)):
 
-| Baustein | aus sedat übernommen |
+| Baustein | wo er wirkt |
 |---|---|
-| TLS 1.3 mit rustls und aws-lc-rs, X25519MLKEM768 bevorzugt, X25519 als Rückfall | ja |
-| ACME DNS-01 mit ARI, Zertifikat je Adresse | ja |
-| Grenzen: Verbindungen, Header, Körpergröße, Zeitlimits | ja |
-| Rate-Limits und IP-Sperren (gleitend) | ja |
-| Audit-Log als JSONL, Prometheus-Werte | ja |
-| Landlock, seccomp, Rechteabgabe | ja |
-| Selbsttest (`tls_pq_kx` u. a.) | ja |
+| TLS 1.3 mit rustls und aws-lc-rs, X25519MLKEM768 bevorzugt, X25519 als Rückfall | öffentlich in sedat; intern zwischen sedat und Diensten über `sedat-kern` |
+| ACME DNS-01 mit ARI | sedat für alle öffentlichen Namen; interne Namen unter der eigenen Domain ebenfalls über DNS-01 |
+| Grenzen: Verbindungen, Header, Körpergröße, Zeitlimits | je Route in sedat |
+| Rate-Limits und IP-Sperren | je IP in sedat; je Konto in ppc-core (PostgreSQL) |
+| Audit-Log als JSONL, Prometheus-Werte | sedat und jeder Dienst |
+| Landlock, seccomp, Rechteabgabe | jeder Dienst |
+| Selbsttest (`tls_pq_kx` u. a.) | sedat und jeder Dienst beim Start |
 
-Jeder Dienst bindet `sedat-kern` lokal ein und wird unabhängig von sedat aktualisiert. Sicherheitskorrekturen in sedat werden bewusst nachgezogen (Abgleich in jedem Release, Test SEC-06).
+Eine Sicherheitskorrektur in sedat oder `sedat-kern` kommt mit einem Versionssprung in alle Dienste (Abgleich in jedem Release, Test SEC-06).
 
-## Muster jedes öffentlichen Dienstes
+## Muster jedes Dienstes hinter sedat
 
-1. TLS-Eingang aus `sedat-kern`, eigenes Zertifikat, eigene Limits.
-2. Strenge Prüfung von Origin und Referer bei Formularen, Rate-Limit je IP und je Konto, ALTCHA bei Formularen, die Bots anziehen.
+1. Hört nur im internen Netz, TLS über `sedat-kern`, eigene Limits zusätzlich zu denen von sedat.
+2. Strenge Prüfung von Origin und Referer bei Formularen, Rate-Limit je Konto, ALTCHA bei Formularen, die Bots anziehen.
 3. Feste Schemata für alle Felder, unbekannte Felder werden abgelehnt.
 4. Aufruf von ppc-core über TLS 1.3 (PQC) mit **HMAC-signierter Anfrage** (Schlüssel je Dienst, Zeitstempel, Nonce, Idempotenz-Schlüssel), nach dem Muster der M-Con-API. Die Dienste halten keine Geschäftsdaten.
 5. Seiten mit Daten (Konto, Warenkorb, Kasse, Bestätigung) rendert ppc-edge serverseitig mit askama im Rahmenlayout ([03](03-webseiten-seda.md)).
+6. Jeder Ablauf hat einen definierten Abbruch, eine Zeitgrenze und einen Fehlerfall mit ordnungsgemäßem Abschluss ([47](47-ablaeufe-rueckfaelle.md)).
 
 ![Weg einer Bestellung](../diagramme/02_anfragefluss.png)
 
