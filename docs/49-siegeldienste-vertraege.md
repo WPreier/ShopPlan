@@ -1,6 +1,6 @@
 # 49 Siegeldienste: Verträge, Vereinbarungen und eigenes Angebot
 
-Fassung 1.0.21 · neu am 9.12.2026 nach Vorgabe von Wolfgang Preier (9.12.2026, 22:08 Uhr)
+Fassung 1.0.22 · neu am 9.12.2026 (1.0.21), O-102 entschieden 9.12.2026 (1.0.22) nach Vorgabe von Wolfgang Preier (9.12.2026, 22:08 Uhr)
 
 Das Tagessiegel des Journals (Kap. 06) braucht drei Dienste: den **Signierdienst** auf der Signier-VM, einen **qualifizierten Zeitstempel** (O-21, V-39) und eine **WORM-Ablage** (O-09, V-08). Dieses Kapitel legt fest, was PPC von jedem dieser Dienste verlangt. Die Festlegung erfolgt aus Sicht von PPC. Die Gegenseite ist vorerst je ein Simulator in ShopTest, der den Vertrag **provisorisch akzeptiert**: Er setzt ihn genau um, und Tests halten das Verhalten fest. Damit kann die Umsetzung weiterlaufen, bevor ein Anbieter gewählt ist. Ein echter Anbieter muss später dieselben Punkte erfüllen, oder der Adapter in PPCShop wird angepasst (neue Fassung des Vertrags).
 
@@ -82,7 +82,57 @@ Die Änderung der eIDAS-Verordnung durch die Verordnung (EU) 2024/1183 [EU-2024-
 | `ppc-pruefen` (neu, Vorschlag, öffentlich) | nur `ppc-verify` mit Testvektoren, damit Kunden und Prüfer ohne den Shop-Code prüfen können | mit Stufe A |
 | `ShopTest` | bleibt die Gegenseite für Tests, auch für den neuen Dienst | jetzt |
 
-Neuer offener Punkt **O-102**: Soll PPC Stufe A (und später B) anbieten? Vorschlag: ja, nach Stufe 2 des Shops, zuerst für die eigenen Hosting-Kunden.
+**O-102 entschieden 9.12.2026, 23:31 (Wolfgang Preier):** Gibt es keinen öffentlichen, freien und sicheren Open-Source-Dienst, baut PPC ihn selbst und bietet ihn an. Ergebnis der Prüfung und Bauplan: Abschnitt 6.
+
+## 6 PPC-Siegel: Prüfung, Entscheidung, Bauplan (O-102)
+
+### 6.1 Was es schon gibt (Stand 9.12.2026)
+
+| Dienst oder Software | Was es leistet | Warum es allein nicht reicht |
+|---|---|---|
+| FreeTSA.org [FREETSA] | freier RFC-3161-Zeitstempel im Netz | nicht qualifiziert, Betrieb ohne vertragliche Zusage, keine Bündelung, keine Ablage |
+| Sigstore Timestamp Authority [SIG-TSA] | Open-Source-Software (Apache-2.0) für einen eigenen RFC-3161-Dienst | nur Zeitstempel; nicht qualifiziert; für Software-Signaturen gedacht |
+| Sigstore Rekor (öffentliche Instanz) | öffentliches Transparenz-Log, frei nutzbar | für Signaturen von Software gebaut; keine Zusage für Geschäftsaufzeichnungen, keine Aufbewahrungsfrist nach BAO |
+| Trillian / Tessera [TRILLIAN] | Bausteine für eigene Transparenz-Logs | nur Bausteine, kein fertiger Dienst |
+| OpenTimestamps, IETF-Entwurf „Bitcoin-Anchored Temporal Proof“ [OTS-DRAFT] | Zeitnachweis durch Verankerung in Bitcoin, frei | Nachweis erst nach Stunden; rechtlich kein qualifizierter Zeitstempel |
+
+**Ergebnis:** Kein freier Dienst verbindet, was PPC braucht: viele Hashes je Tag bündeln (Merkle-Baum), hybrid und quantensicher signieren (Ed25519 + ML-DSA-65), mit einem **qualifizierten** eIDAS-Zeitstempel versehen, **7 Jahre unlöschbar** ablegen (WORM) und ohne den Anbieter prüfbar machen. Also baut PPC diesen Dienst selbst. Die freien Dienste nutzt PPC **zusätzlich** als unabhängige Anker: Jedes Tagessiegel geht auch in Rekor und zu OpenTimestamps. Das kostet nichts und macht es noch schwerer, ein Siegel unbemerkt zu ersetzen.
+
+### 6.2 Was PPC-Siegel leistet
+
+1. Ein Kunde (Mandant) schickt **nur Hashes** (SHA-256) seiner Aufzeichnungen, nie die Daten selbst: Kassenjournal, Rechnungen, Verträge, Protokolle.
+2. PPC trägt jeden Hash in ein **Transparenz-Log** im offenen Format C2SP tlog-tiles ein (dasselbe Format wie Sigstore und Certificate Transparency, damit vorhandene Werkzeuge und fremde „Zeugen“ mitprüfen können).
+3. Stündlich wird der Kopf des Logs (Checkpoint) signiert, täglich entsteht ein **Siegel** wie im Shop: Ed25519 + ML-DSA-65 von der Signier-VM (eigener Zweck `dienst`), **qualifizierter Zeitstempel** (V-39), Ablage im **WORM** (SD-03), dazu Rekor und OpenTimestamps.
+4. Der Kunde holt je Hash einen **Nachweis**: Merkle-Pfad, Checkpoint, Siegel, Zeitstempel. Das offene Programm `ppc-verify nachweis` prüft ihn ohne PPC, auch in 10 Jahren.
+5. Eine öffentliche Seite zeigt alle Checkpoints und Siegel, so wie `ppcshop-siegel` für den Shop.
+
+### 6.3 Bauplan
+
+| Teil | Inhalt | Aufwand (Modulwochen) |
+|---|---|---|
+| D1 Kern | Repository `ppc-siegeldienst` (öffentlich, Apache-2.0); Log im tlog-tiles-Format auf PostgreSQL + Kachel-Dateien; API `POST /v1/hashes` (bis 1000 je Anfrage), `GET /v1/nachweis/{hash}`; Mandanten mit HMAC-Anmeldung wie SD-01; nutzt `ppc-siegel`, `ppc-zeitstempel`, `ppc-worm`, `ppc-signer` aus PPCShop über Git mit fester Version | 3 |
+| D2 Prüfen | `ppc-verify nachweis` und Testvektoren; eigene Simulatoren in ShopTest bleiben die Gegenseite | 1 |
+| D3 Freie Anker | Eintrag des Siegel-Hashes in Sigstore Rekor; OpenTimestamps; beides nur zusätzlich, Ausfall stört nichts | 1 |
+| D4 Betrieb | VM, Überwachung, Statusseite, Sicherung, Zeugen-Signaturen (Witness) anderer Logs | 1 |
+| D5 Angebot | Kundenportal, Preise, Abrechnung über den Shop (Abo, Kap. 19), Leistungsbeschreibung | 2 |
+
+Reihenfolge: D1 und D2 beginnen sofort, im Wechsel mit Stufe 0 des Shops, weil sie den Code aus Modulwoche 2 weiterverwenden; der Shop bekommt damit seine Siegel später über denselben Dienst. D3 bis D5 folgen nach Stufe 0. Förderung: passt genau zu NLnet-Antrag A (N-02, Journal mit hybriden PQC-Siegeln); der Antrag wird um PPC-Siegel ergänzt.
+
+### 6.4 Was Wolfgang beiträgt
+
+| Nr. | Beitrag | Wofür |
+|---|---|---|
+| W-1 | öffentliches Repository `WPreier/ppc-siegeldienst` anlegen (diese Sitzung darf nur private anlegen) | D1 |
+| W-2 | Name und Adresse festlegen, Vorschlag `siegel.ppc.at` (Dienst) und `siegel.ppcshop.online` (Shop-Siegel) | D1, D4 |
+| W-3 | Vertrauensdiensteanbieter für den qualifizierten Zeitstempel wählen und Vertrag schließen (V-39); Bedarf: ein Stempel je Tag für Shop und Dienst zusammen | D1 |
+| W-4 | VM für den Dienst und Platz im Objektspeicher mit Object Lock (O-09) bereitstellen | D4 |
+| W-5 | rechtliche Seite mit Rechtsberatung klären: Leistungsbeschreibung und AGB, Haftung, Werbeaussagen (kein „qualifizierter Vertrauensdienst“), Auftragsverarbeitung entfällt, weil nur Hashes ankommen | D5 |
+| W-6 | Preise und erste Testkunden (eigene Hosting-Kunden) | D5 |
+
+## 7 Versionen von Kapitel 49
+
+* 1.0.21: Verträge SD-01 bis SD-03, Vorschläge.
+* 1.0.22: O-102 entschieden, Prüfung vorhandener Dienste, Bauplan PPC-Siegel, Beiträge W-1 bis W-6.
 
 ## Quellen
 
@@ -91,4 +141,8 @@ Neuer offener Punkt **O-102**: Soll PPC Stufe A (und später B) anbieten? Vorsch
 * [EU-2025-2531] Durchführungsverordnung (EU) 2025/2531: https://eur-lex.europa.eu/eli/reg_impl/2025/2531/oj
 * [EU-2025-2532] Durchführungsverordnung (EU) 2025/2532: https://eur-lex.europa.eu/eli/reg_impl/2025/2532/oj
 * RFC 3161 Time-Stamp Protocol: https://www.rfc-editor.org/rfc/rfc3161
+* [FREETSA] FreeTSA.org: https://freetsa.org/
+* [SIG-TSA] Sigstore Timestamp Authority: https://github.com/sigstore/timestamp-authority ; Sigstore „Trusted Time“: https://blog.sigstore.dev/trusted-time/
+* [TRILLIAN] Trillian: https://github.com/google/trillian
+* [OTS-DRAFT] IETF-Entwurf draft-fassbender-scitt-time-anchor (Bitcoin-Anchored Temporal Proof): https://datatracker.ietf.org/doc/draft-fassbender-scitt-time-anchor/
 * ISO 7064 MOD 97-10 wie bei der IBAN (Zahlungsreferenz): PPCShop `docs/zahlungsreferenz.md`

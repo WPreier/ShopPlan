@@ -2,6 +2,11 @@
 
 Ab Fassung 1.0.1 gilt: Jede Änderung, gleich von wem sie kommt (Wolfgang Preier oder weitere Prüfer), wird hier mit Wer, Was und Wann dokumentiert und bekommt die nächste Versionsnummer (Patch + 1).
 
+## 1.0.22 – 2026-12-09
+
+- Wer: Claude (Opus 5.5), nach Entscheidung von Wolfgang Preier vom 9.12.2026, 23:31 Uhr (O-102).
+- Kap. 49 Abschnitt 6 neu: Prüfung vorhandener freier Dienste (FreeTSA, Sigstore TSA und Rekor, Trillian/Tessera, OpenTimestamps), Entscheidung für den eigenen Dienst „PPC-Siegel“, Bauplan D1 bis D5 (Repository `ppc-siegeldienst`, Log im Format C2SP tlog-tiles, Nachweis je Hash, freie Zusatzanker), Beiträge von Wolfgang W-1 bis W-6. O-102 erledigt.
+
 ## 1.0.21 – 2026-12-09
 
 - Wer: Claude (Opus 5.5), nach Vorgabe von Wolfgang Preier vom 9.12.2026, 22:08 Uhr.

@@ -98,6 +98,6 @@
 | O-99 | ~~Kalkulation mit dem Lieferanten, den die Auswahlregel mit Kategorien wählen würde~~ **entschieden 9.12.2026, 14:04: akzeptiert** ([48](48-admin-aufgaben-lager-lieferanten.md)) | – | erledigt |
 | O-100 | ~~Kunde wählt binnen 14 Tagen nicht: Zeile bleibt storniert, Rückzahlung (Firmen auf Wunsch Guthaben)~~ **entschieden 9.12.2026, 14:04: akzeptiert** ([48](48-admin-aufgaben-lager-lieferanten.md)) | – | erledigt |
 | O-101 | ~~keine automatische Nachbestellung beim Mindestlager zum Start, später je Artikel einschaltbar~~ **entschieden 9.12.2026, 14:04: akzeptiert** ([48](48-admin-aufgaben-lager-lieferanten.md)) | – | erledigt |
-| O-102 | Siegeldienste selbst anbieten (Stufe A „PPC-Siegel“, Stufe B WORM-Archiv; qualifizierter Dienst nur prüfen), neue Repositories `ppc-siegeldienst` und `ppc-pruefen` ([49](49-siegeldienste-vertraege.md) Abschnitt 5). Vorschlag: ja, nach Stufe 2 | Wolfgang Preier | nach Stufe 2 |
+| O-102 | ~~Siegeldienste selbst anbieten~~ **entschieden 9.12.2026, 23:31:** gibt es keinen freien, sicheren Open-Source-Dienst, baut und betreibt PPC ihn selbst („PPC-Siegel“, [49](49-siegeldienste-vertraege.md) Abschnitt 6); Beiträge W-1 bis W-6 | – | erledigt |
 
 Entfallen gegenüber 0.4.1: O-10 (Hosting bei Malama, das Rechenzentrum stellt PPC selbst), O-11, O-16, O-17 (Barcode-Erkennung, jetzt eingebundene Bibliothek).
