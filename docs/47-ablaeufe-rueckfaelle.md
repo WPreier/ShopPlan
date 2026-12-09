@@ -50,7 +50,7 @@ Diese Regeln gelten immer. Bei den einzelnen Abläufen steht nur noch, was davon
 
 | Zeitgrenze | Wert | Folge bei Ablauf | Ablauf |
 |---|---|---|---|
-| Sitzung | **solange sie aktiv ist**, **höchstens 12 h** (O-91, präzisiert 9.12.2026 01:59): Sie endet beim Abmelden, wenn der Server das Ende erkennt (Browser geschlossen, kein Lebenszeichen mehr, O-98) oder nach 12 h | **Warenkorb wird mit der Sitzung gelöscht**; erneute Anmeldung mit Passkey; Bestelllisten bleiben im Konto | A-03 |
+| Sitzung | **solange sie aktiv ist**, **höchstens 12 h** (O-91, präzisiert 9.12.2026 01:59): Sie endet beim Abmelden, wenn der Server das Ende erkennt (Abschiedssignal ohne Folgeanfrage binnen 2 min, oder 1 h ohne Lebenszeichen, O-98) oder nach 12 h | **Warenkorb wird mit der Sitzung gelöscht**; erneute Anmeldung mit Passkey; Bestelllisten bleiben im Konto | A-03 |
 | Warenkorb | **gehört zur Sitzung** und endet mit ihr (höchstens 12 h); Preise werden bei jedem Öffnen neu berechnet | gelöscht; wer etwas aufheben will, legt es in eine Bestellliste | A-04 |
 | Warenkorb-Link aus MCP oder Mail-Bestellung | 7 Tage ([04](04-dienste-api-mcp.md)) | Link ungültig, Inhalt bleibt als Bestellliste „Entwurf“ im Konto | A-04, A-24 |
 | **Kassenstand** (geprüfte Fassung des Warenkorbs) | **30 min** | beim nächsten Klick neue Prüfkette, Unterschiede werden angezeigt | A-05 |
@@ -144,16 +144,17 @@ Die Abläufe A-34 und A-35 sind in ihren Kapiteln bereits mit Fristen und Rückf
 **Wie der Server das Ende einer Sitzung erkennt (Vorgabe 9.12.2026, 01:59):**
 
 1. **Abmelden:** sofort.
-2. **Lebenszeichen:** Jede geöffnete Shopseite sendet alle 5 Minuten ein kleines Lebenszeichen (ohne JavaScript zählt jeder Seitenaufruf). Bleibt es länger als **15 Minuten** aus (Browser oder Gerät geschlossen, Netz weg, Absturz), gilt die Sitzung als beendet (Wert O-98).
-3. **Höchstdauer:** 12 Stunden nach der Anmeldung, auch wenn der Browser die ganze Zeit offen ist.
-4. **Technisch:** Datenbankwechsel (A-29) beendet alle Sitzungen.
+2. **Abschiedssignal (Normalfall):** Beim Verlassen einer Shopseite sendet der Browser ein kurzes Signal (`pagehide` mit `navigator.sendBeacon`). Folgt binnen **2 Minuten** keine weitere Anfrage dieser Sitzung (also kein Wechsel auf eine andere Shopseite), gilt die Sitzung als beendet (O-98, entschieden 9.12.2026 02:17).
+3. **Lebenszeichen (Sicherheitsnetz):** Jede geöffnete Shopseite sendet alle 5 Minuten ein kleines Lebenszeichen (ohne JavaScript zählt jeder Seitenaufruf). Das Abschiedssignal ist nur „nach bestem Bemühen“ und fehlt bei Absturz, leerem Akku, Netzverlust oder wenn das Handy den Browser beendet. Bleibt jedes Lebenszeichen **1 Stunde** aus, gilt die Sitzung ebenfalls als beendet (O-98). Die Stunde ist bewusst großzügig: Handy-Browser frieren Tabs im Hintergrund ein, und ein kurzer Wechsel in eine andere App soll den Warenkorb nicht kosten.
+4. **Höchstdauer:** 12 Stunden nach der Anmeldung, auch wenn der Browser die ganze Zeit offen ist.
+5. **Technisch:** Datenbankwechsel (A-29) beendet alle Sitzungen.
 
-In allen vier Fällen löscht der Fristenlauf **Sitzung und Warenkorb gemeinsam**. Der Warenkorb enthält nie Reservierungen (die entstehen erst mit dem Bestellbutton), daher wird dabei nichts freigegeben. Eine schon abgeschickte Bestellung ist kein Warenkorb mehr und bleibt.
+In allen fünf Fällen löscht der Fristenlauf **Sitzung und Warenkorb gemeinsam**. Der Warenkorb enthält nie Reservierungen (die entstehen erst mit dem Bestellbutton), daher wird dabei nichts freigegeben. Eine schon abgeschickte Bestellung ist kein Warenkorb mehr und bleibt.
 
 | Rückfall | Was passiert |
 |---|---|
 | AB | Abmelden löscht Sitzung und Warenkorb sofort. Vorher fragt der Shop, wenn der Warenkorb nicht leer ist: „Warenkorb als Bestellliste aufheben?“ |
-| ZU | Kein Lebenszeichen für 15 min oder 12 h erreicht: Sitzung und Warenkorb werden gelöscht. Eine Viertelstunde vor Ablauf der 12 h zeigt eine offene Seite den Hinweis „Ihre Sitzung endet um … Uhr – Warenkorb als Bestellliste aufheben?“. Eine offene Kasse kann nicht mehr bestellt werden (der Kassenstand gehört zur Sitzung). |
+| ZU | Abschiedssignal ohne Folgeanfrage binnen 2 min, 1 h ohne Lebenszeichen oder 12 h erreicht: Sitzung und Warenkorb werden gelöscht. Eine Viertelstunde vor Ablauf der 12 h zeigt eine offene Seite den Hinweis „Ihre Sitzung endet um … Uhr – Warenkorb als Bestellliste aufheben?“. Eine offene Kasse kann nicht mehr bestellt werden (der Kassenstand gehört zur Sitzung). |
 | FE fachlich | Fünf falsche Versuche: 15 min Pause für dieses Konto und diese Adresse (sedat zählt zusätzlich je IP, [28](28-eingang-sedat-cluster.md)). Passkey verloren: Wiederherstellung nur über Admin nach Rückruf ([20](20-kundenkonto.md)). |
 | FE technisch | Datenbank-Wechsel (A-29): UNLOGGED-Tabellen sind nach einem Wechsel leer, alle Kunden müssen sich neu anmelden; damit enden auch alle Warenkörbe. Das ist gewollt und wird auf der Statusseite erklärt; Bestelllisten bleiben. |
 | OK | Anmeldung; keine Journal-Ereignisse (Sitzungen sind keine Geschäftsvorfälle), aber Sicherheitsprotokoll ([14](14-sicherheit-pqc.md)). |
@@ -275,9 +276,9 @@ Erst wenn kein Schritt mehr „Bestätigung nötig“ oder „Hindernis“ melde
 | Fall | Art | Was passiert | Journal |
 |---|---|---|---|
 | Kunde verlässt die Kasse (Zurück, anderer Link) | AB | Nichts. Warenkorb bleibt in der Sitzung, Kassenstand verfällt. | – |
-| Kunde schließt den Browser | AB | Sitzung endet nach 15 min ohne Lebenszeichen; Warenkorb und Kassenstand werden gelöscht. | – |
+| Kunde schließt den Browser | AB | Sitzung endet 2 min nach dem Abschiedssignal (ohne Signal nach 1 h ohne Lebenszeichen); Warenkorb und Kassenstand werden gelöscht. | – |
 | Kunde klickt „Warenkorb leeren“ | AB | Rückfrage, dann leer. | – |
-| Sitzung endet (15 min ohne Lebenszeichen oder 12 h) | ZU | Warenkorb gelöscht; nach erneuter Anmeldung leerer Warenkorb, Hinweis auf die Bestelllisten. | – |
+| Sitzung endet (Abschiedssignal + 2 min, 1 h ohne Lebenszeichen oder 12 h) | ZU | Warenkorb gelöscht; nach erneuter Anmeldung leerer Warenkorb, Hinweis auf die Bestelllisten. | – |
 | Kassenstand älter als 30 min | ZU | Klick auf den Bestellbutton rechnet neu; bei Unterschieden 6.3, sonst Bestellung. | – |
 | Doppelklick oder zweimal abgeschickt | FE | Der Schlüssel des Kassenstands ist eindeutig (G-01): der zweite Klick zeigt dieselbe Bestellung. | einmal BESTELLUNG_EINGEGANGEN |
 | Kasse in zwei Fenstern | FE | Beide Fenster haben denselben Warenkorb. Wer zuerst bestellt, gewinnt; das andere Fenster zeigt beim Klick „Dieser Warenkorb wurde soeben bestellt (Bestellung …)“. | einmal |

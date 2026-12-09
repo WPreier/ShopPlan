@@ -1,4 +1,4 @@
-# ShopPlan 1.0.16 – Gesamtdokument
+# ShopPlan 1.0.17 – Gesamtdokument
 
 Automatisch erzeugt mit `gesamt/erzeugen.sh` aus den Einzeldateien dieses Repositorys. Maßgeblich sind die Einzeldateien; bei Abweichung gilt die Einzeldatei. Links zeigen auf die Einzeldateien im Repository.
 
@@ -6,7 +6,7 @@ Automatisch erzeugt mit `gesamt/erzeugen.sh` aus den Einzeldateien dieses Reposi
 
 Planung, Spezifikation und Dokumentation von **PPCShop**, dem selbst gebauten Webshop von PPC (Pilgersdorf) für IT-Komplettsysteme, Peripherie, Hosting und eigene Software-Abos.
 
-**Aktuelle Fassung: 1.0.16 vom 9. Dezember 2026** (in Prüfung; jede Änderung bekommt eine neue Versionsnummer und einen Eintrag im [CHANGELOG](../CHANGELOG.md))
+**Aktuelle Fassung: 1.0.17 vom 9. Dezember 2026** (in Prüfung; jede Änderung bekommt eine neue Versionsnummer und einen Eintrag im [CHANGELOG](../CHANGELOG.md))
 
 ### Kurz gesagt
 
@@ -87,8 +87,10 @@ Die rechtlichen Abschnitte ordnen Pflichten der technischen Umsetzung zu und ers
 
 ## 00 Übersicht
 
-Fassung 1.0.16 · Stand 9. Dezember 2026 · in Prüfung durch Wolfgang Preier und weitere Prüfer · ersetzt 1.0.15
+Fassung 1.0.17 · Stand 9. Dezember 2026 · in Prüfung durch Wolfgang Preier und weitere Prüfer · ersetzt 1.0.16
 
+> **Fassung 1.0.17 (9.12.2026), Sitzungsende:** O-98 entschieden: Abschiedssignal beim Verlassen der Seite plus 2 min ohne Folgeanfrage beendet die Sitzung; ohne Signal nach 1 h ohne Lebenszeichen; höchstens 12 h.
+>
 > **Fassung 1.0.16 (9.12.2026), Sitzung und Warenkorb, Förderentscheidungen:** Der Warenkorb gehört zur Sitzung und wird mit ihr gelöscht (Abmelden, kein Lebenszeichen für 15 min, höchstens 12 h); Bestelllisten bleiben im Konto. ARA-Hinweis = Verpackungsentsorgung bestätigt. O-95 (75 €/h), O-96 (Antragsteller frei wählbar), O-97 (NLnet vor FFG) entschieden; neu O-98 (Lebenszeichen-Grenze).
 >
 > **Fassung 1.0.15 (9.12.2026), Entscheidungen und Förderunterlagen:** Zeitgrenzen O-91 festgelegt (Sitzung solange aktiv, höchstens 12 h; Kassenstand und Stripe 30 min; Online-Bestellung 24 h; Vorkasse 3 Werktage; PPC-Freigabe 2 Werktage; Rückgabe 30 Werktage, höchstens 7 Wochen; Zustellung 2 Versuche). O-92: Annahme erst nach Zahlung oder Freigabe, dazu Kunden mit **Sofortannahme** auf Rechnung oder SEPA. O-93: Preis ab dem Bestellbutton festgeschrieben. Neuer Ordner [Förderunterlagen](../foerderung/README.md) mit technischer Gesamtbeschreibung, drei NLnet-Anträgen und FFG-Projektbeschreibung; Grafik 23; offene Punkte O-94 bis O-97.
@@ -2375,7 +2377,7 @@ Verzögern sich Vorlaufpunkte, verschieben sich nur die Starttermine.
 | O-95 | ~~Stundensatz in den NLnet-Anträgen~~ **entschieden 9.12.2026: 75 €/h** ([foerderung/](../foerderung/README.md)) | – | erledigt |
 | O-96 | ~~Antragsteller je Förderprogramm~~ **entschieden 9.12.2026:** frei wählbar, beide Firmen gehören Wolfgang Preier. Vorschlag: NLnet über das Einzelunternehmen (dort entsteht und läuft PPCShop); FFG über die Firma, die laut FFG-Erstgespräch förderfähig ist und Entwicklung und Kosten trägt ([Checkliste](../foerderung/checkliste-einreichung.md)) | – | erledigt |
 | O-97 | ~~Reihenfolge der Anträge~~ **entschieden 9.12.2026:** NLnet A, B, C bis 3.1.2027, danach FFG | – | erledigt |
-| O-98 | **Neu 1.0.16:** Wie lange ohne Lebenszeichen, bis der Server eine Sitzung als beendet ansieht; Vorschlag **15 min** (Handy-Browser stoppen Hintergrund-Tabs, zu kurz löscht Warenkörbe beim Wechsel in eine andere App) ([47](../docs/47-ablaeufe-rueckfaelle.md), A-03) | Wolfgang Preier | Woche 9 |
+| O-98 | ~~Erkennen des Sitzungsendes~~ **entschieden 9.12.2026, 02:17:** Abschiedssignal beim Verlassen der Seite und keine Folgeanfrage binnen 2 min → Ende; ohne Signal Ende nach **1 h** ohne Lebenszeichen; höchstens 12 h ([47](../docs/47-ablaeufe-rueckfaelle.md), A-03) | – | erledigt |
 
 Entfallen gegenüber 0.4.1: O-10 (Hosting bei Malama, das Rechenzentrum stellt PPC selbst), O-11, O-16, O-17 (Barcode-Erkennung, jetzt eingebundene Bibliothek).
 
@@ -5352,7 +5354,7 @@ Diese Regeln gelten immer. Bei den einzelnen Abläufen steht nur noch, was davon
 
 | Zeitgrenze | Wert | Folge bei Ablauf | Ablauf |
 |---|---|---|---|
-| Sitzung | **solange sie aktiv ist**, **höchstens 12 h** (O-91, präzisiert 9.12.2026 01:59): Sie endet beim Abmelden, wenn der Server das Ende erkennt (Browser geschlossen, kein Lebenszeichen mehr, O-98) oder nach 12 h | **Warenkorb wird mit der Sitzung gelöscht**; erneute Anmeldung mit Passkey; Bestelllisten bleiben im Konto | A-03 |
+| Sitzung | **solange sie aktiv ist**, **höchstens 12 h** (O-91, präzisiert 9.12.2026 01:59): Sie endet beim Abmelden, wenn der Server das Ende erkennt (Abschiedssignal ohne Folgeanfrage binnen 2 min, oder 1 h ohne Lebenszeichen, O-98) oder nach 12 h | **Warenkorb wird mit der Sitzung gelöscht**; erneute Anmeldung mit Passkey; Bestelllisten bleiben im Konto | A-03 |
 | Warenkorb | **gehört zur Sitzung** und endet mit ihr (höchstens 12 h); Preise werden bei jedem Öffnen neu berechnet | gelöscht; wer etwas aufheben will, legt es in eine Bestellliste | A-04 |
 | Warenkorb-Link aus MCP oder Mail-Bestellung | 7 Tage ([04](../docs/04-dienste-api-mcp.md)) | Link ungültig, Inhalt bleibt als Bestellliste „Entwurf“ im Konto | A-04, A-24 |
 | **Kassenstand** (geprüfte Fassung des Warenkorbs) | **30 min** | beim nächsten Klick neue Prüfkette, Unterschiede werden angezeigt | A-05 |
@@ -5446,16 +5448,17 @@ Die Abläufe A-34 und A-35 sind in ihren Kapiteln bereits mit Fristen und Rückf
 **Wie der Server das Ende einer Sitzung erkennt (Vorgabe 9.12.2026, 01:59):**
 
 1. **Abmelden:** sofort.
-2. **Lebenszeichen:** Jede geöffnete Shopseite sendet alle 5 Minuten ein kleines Lebenszeichen (ohne JavaScript zählt jeder Seitenaufruf). Bleibt es länger als **15 Minuten** aus (Browser oder Gerät geschlossen, Netz weg, Absturz), gilt die Sitzung als beendet (Wert O-98).
-3. **Höchstdauer:** 12 Stunden nach der Anmeldung, auch wenn der Browser die ganze Zeit offen ist.
-4. **Technisch:** Datenbankwechsel (A-29) beendet alle Sitzungen.
+2. **Abschiedssignal (Normalfall):** Beim Verlassen einer Shopseite sendet der Browser ein kurzes Signal (`pagehide` mit `navigator.sendBeacon`). Folgt binnen **2 Minuten** keine weitere Anfrage dieser Sitzung (also kein Wechsel auf eine andere Shopseite), gilt die Sitzung als beendet (O-98, entschieden 9.12.2026 02:17).
+3. **Lebenszeichen (Sicherheitsnetz):** Jede geöffnete Shopseite sendet alle 5 Minuten ein kleines Lebenszeichen (ohne JavaScript zählt jeder Seitenaufruf). Das Abschiedssignal ist nur „nach bestem Bemühen“ und fehlt bei Absturz, leerem Akku, Netzverlust oder wenn das Handy den Browser beendet. Bleibt jedes Lebenszeichen **1 Stunde** aus, gilt die Sitzung ebenfalls als beendet (O-98). Die Stunde ist bewusst großzügig: Handy-Browser frieren Tabs im Hintergrund ein, und ein kurzer Wechsel in eine andere App soll den Warenkorb nicht kosten.
+4. **Höchstdauer:** 12 Stunden nach der Anmeldung, auch wenn der Browser die ganze Zeit offen ist.
+5. **Technisch:** Datenbankwechsel (A-29) beendet alle Sitzungen.
 
-In allen vier Fällen löscht der Fristenlauf **Sitzung und Warenkorb gemeinsam**. Der Warenkorb enthält nie Reservierungen (die entstehen erst mit dem Bestellbutton), daher wird dabei nichts freigegeben. Eine schon abgeschickte Bestellung ist kein Warenkorb mehr und bleibt.
+In allen fünf Fällen löscht der Fristenlauf **Sitzung und Warenkorb gemeinsam**. Der Warenkorb enthält nie Reservierungen (die entstehen erst mit dem Bestellbutton), daher wird dabei nichts freigegeben. Eine schon abgeschickte Bestellung ist kein Warenkorb mehr und bleibt.
 
 | Rückfall | Was passiert |
 |---|---|
 | AB | Abmelden löscht Sitzung und Warenkorb sofort. Vorher fragt der Shop, wenn der Warenkorb nicht leer ist: „Warenkorb als Bestellliste aufheben?“ |
-| ZU | Kein Lebenszeichen für 15 min oder 12 h erreicht: Sitzung und Warenkorb werden gelöscht. Eine Viertelstunde vor Ablauf der 12 h zeigt eine offene Seite den Hinweis „Ihre Sitzung endet um … Uhr – Warenkorb als Bestellliste aufheben?“. Eine offene Kasse kann nicht mehr bestellt werden (der Kassenstand gehört zur Sitzung). |
+| ZU | Abschiedssignal ohne Folgeanfrage binnen 2 min, 1 h ohne Lebenszeichen oder 12 h erreicht: Sitzung und Warenkorb werden gelöscht. Eine Viertelstunde vor Ablauf der 12 h zeigt eine offene Seite den Hinweis „Ihre Sitzung endet um … Uhr – Warenkorb als Bestellliste aufheben?“. Eine offene Kasse kann nicht mehr bestellt werden (der Kassenstand gehört zur Sitzung). |
 | FE fachlich | Fünf falsche Versuche: 15 min Pause für dieses Konto und diese Adresse (sedat zählt zusätzlich je IP, [28](../docs/28-eingang-sedat-cluster.md)). Passkey verloren: Wiederherstellung nur über Admin nach Rückruf ([20](../docs/20-kundenkonto.md)). |
 | FE technisch | Datenbank-Wechsel (A-29): UNLOGGED-Tabellen sind nach einem Wechsel leer, alle Kunden müssen sich neu anmelden; damit enden auch alle Warenkörbe. Das ist gewollt und wird auf der Statusseite erklärt; Bestelllisten bleiben. |
 | OK | Anmeldung; keine Journal-Ereignisse (Sitzungen sind keine Geschäftsvorfälle), aber Sicherheitsprotokoll ([14](../docs/14-sicherheit-pqc.md)). |
@@ -5577,9 +5580,9 @@ Erst wenn kein Schritt mehr „Bestätigung nötig“ oder „Hindernis“ melde
 | Fall | Art | Was passiert | Journal |
 |---|---|---|---|
 | Kunde verlässt die Kasse (Zurück, anderer Link) | AB | Nichts. Warenkorb bleibt in der Sitzung, Kassenstand verfällt. | – |
-| Kunde schließt den Browser | AB | Sitzung endet nach 15 min ohne Lebenszeichen; Warenkorb und Kassenstand werden gelöscht. | – |
+| Kunde schließt den Browser | AB | Sitzung endet 2 min nach dem Abschiedssignal (ohne Signal nach 1 h ohne Lebenszeichen); Warenkorb und Kassenstand werden gelöscht. | – |
 | Kunde klickt „Warenkorb leeren“ | AB | Rückfrage, dann leer. | – |
-| Sitzung endet (15 min ohne Lebenszeichen oder 12 h) | ZU | Warenkorb gelöscht; nach erneuter Anmeldung leerer Warenkorb, Hinweis auf die Bestelllisten. | – |
+| Sitzung endet (Abschiedssignal + 2 min, 1 h ohne Lebenszeichen oder 12 h) | ZU | Warenkorb gelöscht; nach erneuter Anmeldung leerer Warenkorb, Hinweis auf die Bestelllisten. | – |
 | Kassenstand älter als 30 min | ZU | Klick auf den Bestellbutton rechnet neu; bei Unterschieden 6.3, sonst Bestellung. | – |
 | Doppelklick oder zweimal abgeschickt | FE | Der Schlüssel des Kassenstands ist eindeutig (G-01): der zweite Klick zeigt dieselbe Bestellung. | einmal BESTELLUNG_EINGEGANGEN |
 | Kasse in zwei Fenstern | FE | Beide Fenster haben denselben Warenkorb. Wer zuerst bestellt, gewinnt; das andere Fenster zeigt beim Klick „Dieser Warenkorb wurde soeben bestellt (Bestellung …)“. | einmal |
@@ -7592,7 +7595,7 @@ Eine Firma kann mehrere Benutzer haben, jeder mit eigenen Zugangsdaten (geteilte
 - **… der Bestätigungslink abläuft?** Nach 24 Stunden ist er ungültig; man kann einen neuen anfordern.
 - **… man das Handy mit dem Passkey verliert?** Ein Admin von PPC stellt den Zugang nach einem Rückruf wieder her.
 - **… man fünfmal falsch eingibt?** 15 Minuten Pause, damit niemand durch Raten hineinkommt.
-- **… man lange angemeldet bleibt?** Die Sitzung gilt, solange sie aktiv ist, höchstens 12 Stunden. Schließt man den Browser, merkt der Shop das nach einer Viertelstunde ohne Lebenszeichen. Mit der Sitzung wird auch der Warenkorb gelöscht. Wer etwas aufheben will, legt es in eine **Bestellliste**; die bleibt im Konto.
+- **… man lange angemeldet bleibt?** Die Sitzung gilt, solange sie aktiv ist, höchstens 12 Stunden. Schließt man den Browser, sagt er dem Shop meist noch schnell „tschüss“; kommt danach zwei Minuten lang nichts mehr, ist die Sitzung zu Ende. Klappt das nicht (Akku leer, Absturz, Funkloch), merkt es der Shop spätestens nach einer Stunde ohne Lebenszeichen. Warum so umständlich? Eine Webseite ist kein Telefonat: Zwischen zwei Klicks besteht keine Leitung, die beim Auflegen abreißt. Mit der Sitzung wird auch der Warenkorb gelöscht. Wer etwas aufheben will, legt es in eine **Bestellliste**; die bleibt im Konto.
 
 ### Merke
 
@@ -9489,6 +9492,11 @@ Erst nach deiner Entscheidung werden die Punkte in den Plan übernommen (dann Fa
 ## Änderungen
 
 Ab Fassung 1.0.1 gilt: Jede Änderung, gleich von wem sie kommt (Wolfgang Preier oder weitere Prüfer), wird hier mit Wer, Was und Wann dokumentiert und bekommt die nächste Versionsnummer (Patch + 1).
+
+### 1.0.17 – 2026-12-09
+
+- Wer: Claude (Opus 5.5), nach Vorgabe von Wolfgang Preier vom 9.12.2026, 02:17 Uhr.
+- **O-98 entschieden (Sitzungsende):** Abschiedssignal (`pagehide` + `sendBeacon`) und keine Folgeanfrage binnen 2 min beendet Sitzung und Warenkorb; ohne Signal endet die Sitzung nach 1 h ohne Lebenszeichen; höchstens 12 h. Kap. 47 (Zeitgrenzen, A-03, Kasse), Kap. 18, Buch Kap. 03 mit Erklärung, warum der Server das Schließen nicht direkt sieht.
 
 ### 1.0.16 – 2026-12-09
 

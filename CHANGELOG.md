@@ -2,6 +2,11 @@
 
 Ab Fassung 1.0.1 gilt: Jede Änderung, gleich von wem sie kommt (Wolfgang Preier oder weitere Prüfer), wird hier mit Wer, Was und Wann dokumentiert und bekommt die nächste Versionsnummer (Patch + 1).
 
+## 1.0.17 – 2026-12-09
+
+- Wer: Claude (Opus 5.5), nach Vorgabe von Wolfgang Preier vom 9.12.2026, 02:17 Uhr.
+- **O-98 entschieden (Sitzungsende):** Abschiedssignal (`pagehide` + `sendBeacon`) und keine Folgeanfrage binnen 2 min beendet Sitzung und Warenkorb; ohne Signal endet die Sitzung nach 1 h ohne Lebenszeichen; höchstens 12 h. Kap. 47 (Zeitgrenzen, A-03, Kasse), Kap. 18, Buch Kap. 03 mit Erklärung, warum der Server das Schließen nicht direkt sieht.
+
 ## 1.0.16 – 2026-12-09
 
 - Wer: Claude (Opus 5.5), nach den Antworten von Wolfgang Preier vom 9.12.2026, 01:59 Uhr.
