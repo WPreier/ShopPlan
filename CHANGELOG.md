@@ -2,6 +2,13 @@
 
 Ab Fassung 1.0.1 gilt: Jede Änderung, gleich von wem sie kommt (Wolfgang Preier oder weitere Prüfer), wird hier mit Wer, Was und Wann dokumentiert und bekommt die nächste Versionsnummer (Patch + 1).
 
+## 1.0.21 – 2026-12-09
+
+- Wer: Claude (Opus 5.5), nach Vorgabe von Wolfgang Preier vom 9.12.2026, 22:08 Uhr.
+- **Neues Kapitel 49 Siegeldienste:** Verträge SD-01 (Signierdienst, interne Vereinbarung), SD-02 (qualifizierter Zeitstempel, Anforderungen an den Anbieter V-39), SD-03 (WORM, Anforderungen V-08); Gegenseite provisorisch die ShopTest-Simulatoren `signier-sim`, `tsa-sim`, `worm-sim` (ShopTest 0.2.0), geprüft mit PPCShop `ci/sim-test.sh`. Vorschläge, Siegeldienste selbst anzubieten (Stufe A „PPC-Siegel“, Stufe B WORM-Archiv, Stufe C qualifizierter Dienst nur prüfen) mit neuen Repositories; neuer offener Punkt O-102.
+- **Kap. 08:** Belegnummern 6-stellig, numerische Zahlungsreferenz mit Prüfziffern nach ISO 7064 MOD 97-10 (Beispiel `9382692027000001`), auch in den Shop-FAQ. O-40 ergänzt.
+- Kap. 17: V-08 und V-39 verweisen auf die Verträge. Kap. 28: sedat 0.2.15 (Sicherheitsupdates, CI).
+
 ## 1.0.20 – 2026-12-09
 
 - Wer: Claude (Opus 5.5), nach Vorgabe von Wolfgang Preier vom 9.12.2026, 14:16 Uhr („Ich von hier aus“: Schnittstelle auf der Seite des Ticketsystems einbauen).

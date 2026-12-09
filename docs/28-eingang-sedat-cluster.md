@@ -49,6 +49,8 @@
 
 Wolfgang Preier hat die gewünschten Änderungen selbst eingebaut (Meldung 8.12.2026, 03:38). Geprüft wurde der öffentliche Stand `main` von sedat **0.2.10** (Commit 9fda529, 8.12.2026), davor 0.2.6 und 0.2.8. **Alle 220 Tests** (Bibliothek und Integration) laufen grün, darunter neue Tests am echten Proxy für 403 durch den Netzfilter und 504 bei hängendem Upstream.
 
+**Nachtrag 9.12.2026:** Aktueller Stand ist sedat **0.2.15** (`main` a0dd8e9). 0.2.11 bis 0.2.14 hat Wolfgang Preier gebaut (u. a. Hersteller- und Autorenangaben). 0.2.15 (Claude, PR 43): Sicherheitsupdates `serde_json` 1.0.157 und `url` 2.5.9 (RustSec-Meldungen), dazu wieder grüne CI (Formatierung und neue Clippy-Prüfungen). Offen, an Wolfgang gemeldet: `chrono` und `rustls-pemfile` werden nicht mehr gepflegt (RUSTSEC-2026-0543, RUSTSEC-2025-0134) und sollten ersetzt werden.
+
 | Nr. | Funktion | Stand 0.2.10 |
 |---|---|---|
 | – | mehrere Instanzen (`sedat@…`), Angriffssperren (fail2ban-ähnlich), geteilte Sperrliste über Datei mit HMAC; gemeinsames `/run/sedat` bleibt bei Neustarts erhalten | **vorhanden** (0.2.5, 0.2.6, 9fda529) |

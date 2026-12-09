@@ -1,7 +1,9 @@
 # 00 Übersicht
 
-Fassung 1.0.20 · Stand 9. Dezember 2026 · in Prüfung durch Wolfgang Preier und weitere Prüfer · ersetzt 1.0.19
+Fassung 1.0.21 · Stand 9. Dezember 2026 · in Prüfung durch Wolfgang Preier und weitere Prüfer · ersetzt 1.0.20
 
+> **Fassung 1.0.21 (9.12.2026), Siegeldienste und Zahlungsreferenz:** Neues Kapitel [49](49-siegeldienste-vertraege.md): Verträge SD-01 Signierdienst, SD-02 qualifizierter Zeitstempel, SD-03 WORM, provisorisch akzeptiert von den ShopTest-Simulatoren; Vorschläge, solche Dienste selbst anzubieten (O-102). Kap. 08: Belegnummern 6-stellig und numerische Zahlungsreferenz mit MOD-97-Prüfziffern. Kap. 28: sedat 0.2.15.
+>
 > **Fassung 1.0.20 (9.12.2026), Ticketschnittstelle gebaut:** Die Gegenseite im IT-Ticketsystem ist umgesetzt; Kap. 11 beschreibt jetzt die tatsächlichen Aufrufe, Signatur, Statuswerte und Webhooks. Kontaktdaten der Kunden gehen nicht ins Ticketsystem.
 >
 > **Fassung 1.0.19 (9.12.2026), Admin entscheidet bei Lieferantenproblemen:** O-99 bis O-101 akzeptiert. IT-Ticket-ID bei jeder Admin-Aktion mit Link, Ticket wird nach Erledigung im Shop automatisch geschlossen. Ablehnung durch einen Lieferanten, keine Antwort binnen 24 Stunden und „kein Lieferant mehr“ werden dem Admin vorgelegt; bei „kein Lieferant mehr“ entscheidet der Admin (woanders bestellen, Alternative, Kunden fragen, stornieren, warten).
@@ -156,5 +158,6 @@ Grundlage sind das [Review 0.0.1](../review/shopplan-review.md) und die Entschei
 | [46 Lieferkette, Sicherheitsnachweise, Meldewege](46-lieferkette-sicherheitsnachweise.md) | eingebettete SBOM, CycloneDX, OpenVEX, Feeds, `ppc-vuln`, reproduzierbare Builds, SLSA, signierte Releases, Sicherheitsakte, Update-Nachweise, Schwachstellen- und Vorfallablauf, Pflichtenkalender (neu 1.0.10) |
 | [47 Abläufe und Rückfälle](47-ablaeufe-rueckfaelle.md) | Katalog aller 36 Abläufe A-01 bis A-36 mit Abbruch, Zeitüberschreitung, Fehler und ordnungsgemäßem Abschluss; Kasse mit Kassenstand und Prüfkette K-01 bis K-20; Preisänderung in der Kasse; Grafiken 12 bis 22 (neu 1.0.14) |
 | [48 Admin-Aufgaben, Mindestlager, Lieferantenwahl](48-admin-aufgaben-lager-lieferanten.md) | Seite „Offene Punkte“ mit Ticket für jede Admin-Entscheidung; Lagerregel je Artikel und Lager (Mindestlager oder „extern genügt“); Lieferantenkategorien bevorzugt, nur wenn nötig, vermeiden; automatischer Lieferantenwechsel; „kein Lieferant mehr“ mit Kundenmitteilung; Tests RF-22 bis RF-31 (neu 1.0.18) |
+| [49 Siegeldienste: Verträge und eigenes Angebot](49-siegeldienste-vertraege.md) | Verträge SD-01 Signierdienst, SD-02 qualifizierter Zeitstempel (V-39), SD-03 WORM (V-08), provisorisch akzeptiert von den ShopTest-Simulatoren; Vorschläge für eigene Siegeldienste und Repositories (O-102) (neu 1.0.21) |
 | [Recht](../recht/README.md) | Rechtsregister |
 | [BMD](../bmd/buerf-spezifikation.md) | BuErf-Spezifikation und [Brücke](../bmd/bruecke/README.md) |
