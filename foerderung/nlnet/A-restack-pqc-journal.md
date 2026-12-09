@@ -1,6 +1,6 @@
-# NLnet proposal A – Restack: tamper-evident business journal with hybrid post-quantum seals
+# NLnet proposal A – Restack: PQ-Journal and PPC-Seals, tamper-evident business records with hybrid post-quantum seals
 
-German summary: Antrag A für NLnet **Restack** (Frist 3.1.2027, 12:00 MEZ) zur Neuheit [N-02](../../neuheiten/N-02-journal-pqc-siegel.md). Feld für Feld in der Reihenfolge des Formulars <https://nlnet.nl/propose/> [T-42]; Zeichenzahlen sind unter jedem Feld vermerkt und liegen unter den Grenzen. Platzhalter in «…» trägt Wolfgang ein ([Checkliste](../checkliste-einreichung.md)). Technischer Hintergrund: [Technische Gesamtbeschreibung](../technische-gesamtbeschreibung.md) §5.3.
+German summary: Antrag A für NLnet **Restack** (Frist 3.1.2027, 12:00 MEZ), **Fassung 2 vom 9.12.2026** (Plan 1.0.23). Neu gegenüber Fassung 1: der offene Siegeldienst **PPC-Seals** (`seals.ppc.at`, Repository `ppc-sealservice`, Entscheidung O-102), der Stand des schon selbst finanzierten Codes (PPCShop 0.3, wird **nicht** beantragt) und ein Budget von **45.000 €** (600 h × 75 €) statt 30.000 €. Feld für Feld in der Reihenfolge des Formulars <https://nlnet.nl/propose/> [T-42]; Zeichenzahlen stehen unter jedem Feld. Platzhalter in «…» trägt Wolfgang ein ([Checkliste](../checkliste-einreichung.md)). Lesefassung mit Erklärung auf Deutsch: [A-lesefassung.md](A-lesefassung.md).
 
 ---
 
@@ -10,118 +10,111 @@ Restack
 
 ## Proposal name
 
-PQ-Journal: same-transaction tamper-evident business journal for PostgreSQL with hybrid Ed25519/ML-DSA seals and offline verification
+PQ-Journal and PPC-Seals: tamper-evident business records with hybrid post-quantum seals, transparency-log proofs and offline verification
 
 ## Website / wiki
 
-https://github.com/WPreier/ShopPlan (specification, chapters 06 and 40); code repository to be created as `pq-journal` (working title)
+https://github.com/WPreier/ppc-sealservice (seal service, Apache-2.0) · https://github.com/WPreier/PPCShop (journal, signer, verifier, Apache-2.0) · https://github.com/WPreier/ShopPlan (specification, CC0)
 
 ## Abstract (max. 1000 characters)
 
+Small businesses must keep records that cannot be altered unnoticed for 7–10 years, yet must trust their vendor's software. PQ-Journal makes PostgreSQL itself tamper-evident: each business event is appended in the same transaction, hash-chained, rolled into a Merkle tree (RFC 9162) and sealed daily with Ed25519 and ML-DSA-65 (FIPS 204), plus a qualified RFC 3161 timestamp and WORM storage. PPC-Seals opens this to anyone: clients submit only SHA-256 hashes, the service logs them in a public C2SP tlog-tiles transparency log, signs checkpoints with hybrid keys, anchors daily seals in Sigstore Rekor and OpenTimestamps, and returns a per-hash proof bundle. A free offline verifier (CLI, WebAssembly, second implementation in Go) checks a single invoice without the vendor and without revealing other data. The core already runs; the grant generalises it, opens the service and makes proofs last decades. Apache-2.0, specs CC0.
 
-Small businesses must keep books that cannot be altered unnoticed, yet they rely on trusting a vendor's software. Existing tamper-evident databases (e.g. immudb) run as a second system beside the business database, creating gaps between "business data written" and "log written". PQ-Journal makes PostgreSQL itself the tamper-evident store: every business event is appended by a single privileged function in the same transaction as the change, hash-chained, rolled into a daily Merkle tree (RFC 9162) and sealed with two signatures, Ed25519 and ML-DSA-65 (FIPS 204), so seals stay verifiable for the 7–10 years records must be kept. A published byte-exact hash contract (RFC 8785 canonical JSON, test vectors) lets anyone write a verifier. Customers, auditors and courts get per-document Merkle proofs and a free offline verifier (CLI and WebAssembly) that checks one invoice without revealing other data. All results are Apache-2.0, contract and vectors CC0.
-
-<!-- 960 von höchstens 1000 Zeichen -->
+<!-- 929 von höchstens 1000 Zeichen -->
 
 ## Have you been involved with projects or organisations relevant to this project before? (max. 2000 characters)
 
+I am an Austrian engineer (Ing.) running a small IT company, Penguin Power Communication, since «Jahr». I build and operate servers, networks and hardware for business customers and am the developer of the infrastructure this proposal builds on:
 
-I am an Austrian engineer (Ing.) running a small IT company, Penguin Power Communication, since «Jahr». I build and operate servers, networks and hardware for business customers and am the sole developer of the infrastructure this proposal builds on:
+- PPCShop (Rust, Apache-2.0, version 0.3): already contains, self-financed, the hash contract v1 with 20 test vectors, the PostgreSQL journal module, daily Merkle seals with Ed25519 + ML-DSA-65, a separate signer service with HMAC-authenticated requests, an RFC 3161 timestamp client with full token validation, WORM export via S3 Object Lock, and an independent verifier written against a different crypto library. CI runs every test, a weekly security report and reproducible builds.
+- ShopTest (Rust): open simulators for a bank (EBICS), a parcel service, a timestamp authority, WORM storage and the signer, so every interface is tested without partners (proposal C).
+- ppc-sealservice: the new open seal service; its log crate already passes the Certificate Transparency test vectors.
+- sedat (Rust): reverse proxy with TLS 1.3 and hybrid key exchange X25519MLKEM768, HTTP/3, ACME; seda, tannbru, M-Con.
 
-- sedat (Rust): a reverse proxy and single public entry point with TLS 1.3 and hybrid post-quantum key exchange X25519MLKEM768, HTTP/2 and HTTP/3, ACME DNS-01 with ARI, per-route limits and upstream pools; version 0.2.10 with 220 passing tests.
-- seda (Rust): an in-memory static file server.
-- tannbru (Go): contact form with ALTCHA proof-of-work instead of tracking CAPTCHAs.
-- M-Con (Go): mail queue with archive.
-- ShopTest (Rust): open simulators for an EBICS bank and a parcel service (separate proposal C).
+The full design is public: ShopPlan, a 49-chapter specification with legal requirements (§ 131 BAO, § 190 UGB, EU Cyber Resilience Act, eIDAS) and failure handling for 36 business workflows.
 
-The full design of the system this journal belongs to is public: ShopPlan, a 47-chapter specification with an independent review, covering legal requirements (Austrian Federal Fiscal Code § 131 BAO, Commercial Code § 190 UGB, EU Cyber Resilience Act) and failure handling for 36 business workflows.
-
-«Optional: frühere Projekte, Kunden, Referenzen, GitHub-Profil»
-
-<!-- 1130 von höchstens 2000 Zeichen -->
+<!-- 1346 von höchstens 2000 Zeichen -->
 
 ## Requested amount
 
-€ 30,000
+€ 45,000
 
 ## Explain what the requested budget will be used for (max. 4000 characters)
 
-
-All work is done by the applicant at an hourly rate of €75. No hardware is requested; existing test servers are used.
+All work is done by the applicant at €75 per hour. No hardware is requested. Already finished, self-financed work (see above) is not part of this request; the grant pays for generalisation, the open service and long-term verifiability.
 
 | Task | Effort | Cost |
 |---|---|---|
-| T1 Hash contract v1: byte-exact entry format, domain separators, canonical JSON (RFC 8785), amounts as integer cents, references instead of personal data; test vectors; written spec (CC0) | 40 h | €3,000 |
-| T2 PostgreSQL module: owner role, single `SECURITY DEFINER` append function, revoke UPDATE/DELETE, chain checks, tests on PostgreSQL 16–18 | 64 h | €4,800 |
-| T3 Daily Merkle tree per RFC 9162, consistency and inclusion proofs, monthly roll-up | 48 h | €3,600 |
-| T4 Signer service: separate host, HMAC-authenticated requests, Ed25519 + ML-DSA-65 dual signatures, purpose binding, signing log that is itself sealed, key history and rotation | 72 h | €5,400 |
-| T5 WORM export: seals and roots to S3-compatible object storage with Object Lock; public seal page (static) | 32 h | €2,400 |
-| T6 Verifier `pq-verify`: independent code base (no shared library except the contract), CLI and WebAssembly build that runs fully in the browser; verifies chain, seals, inclusion proof of a single document | 80 h | €6,000 |
-| T7 Interoperability: second verifier implementation of the test vectors in another language «z. B. Go», cross-check in CI | 24 h | €1,800 |
-| T8 Documentation, packaging as crates, examples for non-shop use (generic PostgreSQL application), security self-review and fixes after the NGI security audit | 40 h | €3,000 |
-| **Total** | **400 h** | **€30,000** |
+| T1 PQ-Journal as a reusable package for any PostgreSQL application (not only the shop): SQL module, Rust crates, PostgreSQL 16–18, migration guide | 64 h | €4,800 |
+| T2 Verifier in WebAssembly: checks a proof bundle fully in the browser, offline, phone-sized | 72 h | €5,400 |
+| T3 Second verifier implementation in Go (hash contract, Merkle proofs, both signatures, RFC 3161), cross-checked in CI | 40 h | €3,000 |
+| T4 Transparency log for the service: C2SP tlog-tiles storage, checkpoints as C2SP signed notes with an added ML-DSA-65 signature line; written proposal for hybrid signatures in signed notes | 80 h | €6,000 |
+| T5 Service API: tenants, idempotent hash submission, per-hash proof bundle format `ppc-proof/1` (spec CC0), rate limits | 64 h | €4,800 |
+| T6 Independent anchors and witnesses: Sigstore Rekor, OpenTimestamps, compatibility with existing tlog witnesses (cosignatures) | 56 h | €4,200 |
+| T7 Proofs that last: renewal of timestamps and signatures before algorithms weaken (evidence records in the spirit of RFC 4998), documented re-sealing | 64 h | €4,800 |
+| T8 Key lifecycle: signer keys unlocked only via Clevis/Tang, sealed key history, rotation and compromise drills | 48 h | €3,600 |
+| T9 Robustness: fuzzing of all parsers (checkpoints, tiles, timestamp tokens, proof bundles), weekly security report per CRA Annex I | 56 h | €4,200 |
+| T10 Documentation, packaging, guides for developers and auditors, fixes after the NGI security audit | 56 h | €4,200 |
+| **Total** | **600 h** | **€45,000** |
 
-Milestones (each paid on completion):
-1. T1+T2: contract, vectors, PostgreSQL module with tests (€7,800)
-2. T3+T4: Merkle proofs and dual-signature signer (€9,000)
-3. T5+T6: WORM export and verifier CLI/WASM (€8,400)
-4. T7+T8: second implementation, docs, release (€4,800)
+Milestones (paid on completion):
+1. T1+T4: reusable journal package, transparency log with hybrid checkpoints (€10,800)
+2. T5+T6: open service API, proof bundles, Rekor/OpenTimestamps anchors (€9,000)
+3. T2+T3+T9: WebAssembly and Go verifiers, fuzzing, security reports (€12,600)
+4. T7+T8+T10: long-term renewal, key lifecycle, documentation, release (€12,600)
 
-Duration: about 6 months, part-time.
+Duration: about 8 months, part-time.
 
-<!-- 1879 von höchstens 4000 Zeichen -->
+<!-- 2208 von höchstens 4000 Zeichen -->
 
 ## Does the project have other funding sources, both past and present? (max. 1000 characters)
 
+No funding so far; everything existing (PPCShop journal and seals, ShopTest, sedat) was self-financed. Two further proposals go to NLnet in this round with separate scope: (B, CodeSupply) embedded SBOM and VEX tooling, (C, Restack) bank, parcel and trust-service simulators. An application to the Austrian Research Promotion Agency (FFG) is planned for the shop's business workflows, which use this journal but do not fund it. The seal service may later be offered commercially to small businesses; the software stays Apache-2.0 and the public log stays free to read and verify. Every hour is booked to exactly one project.
 
-No funding so far; the existing components (sedat, seda, tannbru, M-Con) were self-financed. Two further proposals are submitted to NLnet in this round with strictly separate scope: (B, CodeSupply) embedded SBOM and VEX tooling, (C, Restack) bank and parcel-service simulators. An application to the Austrian Research Promotion Agency (FFG) is planned for the shop's business workflows (checkout, approvals, delivery handover), which use this journal but do not fund its development. Every hour is booked to exactly one project.
-
-<!-- 528 von höchstens 1000 Zeichen -->
+<!-- 623 von höchstens 1000 Zeichen -->
 
 ## Compare your own project with existing or historical efforts (max. 4000 characters)
 
+- **immudb** (Apache-2.0) is a tamper-evident database beside the business database; the two can disagree after a failed write. PQ-Journal appends inside PostgreSQL, in the same transaction. immudb uses no post-quantum signatures.
+- **Certificate Transparency, Trillian, Tessera, Sigstore Rekor** provide verifiable Merkle logs and tooling (C2SP tlog-tiles, checkpoints, witnesses). They are built for software and certificate transparency, not for business records with legal retention periods, and sign with classical algorithms only. PPC-Seals reuses their open formats instead of inventing new ones, so existing tools and witnesses can read our log, and adds hybrid ML-DSA signatures, qualified timestamps and WORM retention.
+- **Free timestamp services** (e.g. FreeTSA) give RFC 3161 tokens without guarantees; **OpenTimestamps** anchors in Bitcoin but has no legal status as a qualified timestamp. We use both kinds only as extra anchors beside a qualified eIDAS timestamp.
+- **Fiscal cash register rules** (Austria's RKSV, Germany's TSE) sign receipts with certified hardware or services, classical algorithms only, and cover cash sales, not the whole business journal.
+- **pgaudit and trigger audit tables** are writable by the database owner and carry no cryptographic seal.
+- **Blockchain notarisation** adds fees and external dependencies; a signed Merkle root in WORM storage plus public anchors gives the same evidential value for one company.
 
-- **immudb** (Codenotary, Apache-2.0) is a tamper-evident database with Merkle proofs. It is a separate system: the application writes business data to its database and events to immudb. If one write fails, the two disagree. PQ-Journal puts the journal inside PostgreSQL, in the same transaction, so there is no gap. It also uses no post-quantum signatures.
-- **Certificate Transparency / Trillian / Tessera** provide verifiable logs with Merkle trees (RFC 9162). They are built for public, high-volume logs run by large operators, not for books of a single company, and do not bind log entries to business transactions.
-- **pgaudit and trigger-based audit tables** record changes but are writable by the database owner and carry no cryptographic seal.
-- **Fiscal cash register rules** (Austria's RKSV, Germany's TSE) use signatures per receipt, but are tied to cash sales and to certified hardware or services; they do not cover the full business journal and use classical algorithms only.
-- **Blockchain-based notarisation** adds external dependencies, fees and energy use; for a single company a signed Merkle root in WORM storage plus optional qualified time stamps achieves the same evidential value.
-- **Post-quantum signatures** (ML-DSA, FIPS 204, August 2024) are standardised, but we found no open-source bookkeeping or shop system that uses them for long-lived business records.
+Our research (9 Dec 2026) found no open-source system combining: journal in the same transaction, hash chain, daily Merkle seal, hybrid classical/post-quantum signatures, qualified timestamp, WORM retention, a public transparency log in standard formats, and an offline per-document verifier. PQ-Journal and PPC-Seals fill exactly this gap for any PostgreSQL application (ERP, accounting, health records, public registers) and, through the service, for businesses that have no own infrastructure.
 
-Our research (9 Dec 2026) found no open-source implementation combining: journal in the same transaction as the business change, hash chain, daily Merkle seal, hybrid classical/post-quantum signatures and a customer-side offline verifier with per-document proofs. PQ-Journal fills exactly this gap and is reusable by any PostgreSQL application (ERP, accounting, health records, public registers).
-
-<!-- 1786 von höchstens 4000 Zeichen -->
+<!-- 1954 von höchstens 4000 Zeichen -->
 
 ## What are significant technical challenges you expect to solve during the project? (max. 4000 characters)
 
+1. **Same transaction without a bottleneck.** Only the append is serialised (short critical section); limits are measured and documented.
+2. **Byte-exact hashing for decades.** Integer cents instead of floats, RFC 8785 canonical JSON, domain separators, versioned contract and test vectors so that Rust, Go and WebAssembly agree bit for bit.
+3. **Hybrid signatures in standard formats.** C2SP signed notes define classical key types; we add an ML-DSA-65 line that older verifiers ignore safely, and document it as a proposal to the C2SP community.
+4. **Proofs that outlive algorithms.** A seal from 2027 must still convince a court in 2037. We renew timestamps and signatures over existing proofs before algorithms weaken (evidence-record approach) and keep the history verifiable.
+5. **Privacy.** The service receives only hashes; tenants are separated in the leaf format; we recommend salted hashes so short documents cannot be guessed. GDPR erasure in the journal never breaks the chain because personal data stays outside it.
+6. **Separation of powers.** Signing keys live on a separate host, unlocked only through Tang servers; the signer accepts only seals that extend the previous range and logs every signature. Public checkpoints, witnesses and external anchors make a silent rewrite by the operator detectable.
+7. **Young post-quantum libraries.** Seals are produced with AWS-LC and verified with RustCrypto and Go's standard library; disagreement fails the build.
+8. **Verification without the vendor.** The WebAssembly verifier must run offline on a phone and never upload documents.
 
-1. **Same transaction without becoming a bottleneck.** Every business change must append to one chain. We serialise only the append (advisory lock, short critical section) and measure throughput; the target is small businesses (hundreds of events per hour), but the design must degrade gracefully and document limits.
-2. **Byte-exact, future-proof hashing.** JSON canonicalisation (RFC 8785) has edge cases (numbers, Unicode). We avoid floats entirely (integer cents), define a domain-separated header, version the contract and publish test vectors so that independent implementations agree bit for bit.
-3. **Privacy and erasure.** GDPR erasure requests must not break the chain. Entries carry references and salted hashes, never personal data in clear; personal data lives in normal tables that can be deleted while the proof of the business event remains.
-4. **Dual signatures and key lifecycle.** Both Ed25519 and ML-DSA-65 are mandatory; a seal is valid only if both verify. Keys rotate; the key history is itself sealed so that old seals remain verifiable after rotation or compromise of one algorithm.
-5. **Young ML-DSA libraries.** We select a library after review (constant-time behaviour, test vectors from NIST ACVP), wrap it behind a small interface and keep it replaceable.
-6. **Separation of powers.** Whoever holds both the database and the signing key could rewrite and re-seal. The signer runs on a separate host, signs only well-formed requests that extend the previous sealed range, and logs every signature.
-7. **Verification in the browser.** The verifier must run offline in WebAssembly, small enough to load on a phone, without sending documents anywhere.
-8. **Forward compatibility.** Unknown future event types must still be verified, never dropped; older verifier versions must report "unknown type, chain valid" rather than fail.
-
-<!-- 1855 von höchstens 4000 Zeichen -->
+<!-- 1595 von höchstens 4000 Zeichen -->
 
 ## Describe the ecosystem of the project, and how you will engage with relevant actors and promote the outcomes (max. 2000 characters)
 
+Users: small companies and their tax advisers, auditors, developers of open-source ERP and shop software on PostgreSQL, operators of public registers, and the transparency-log community. We will:
 
-Users: small companies and their tax advisers, auditors, developers of open-source ERP and shop software on PostgreSQL, and public bodies that need verifiable registers. The hash contract and test vectors are published under CC0 so others can implement verifiers in any language. We will:
+- publish crates, the Go module and the WebAssembly verifier as a static page anyone can host;
+- run PPC-Seals at seals.ppc.at with a public log readable by standard tlog tools, and invite independent witnesses;
+- propose hybrid ML-DSA signatures for signed notes to C2SP and share results with Sigstore and the PQC migration community;
+- write guides "tamper-evident journal for your PostgreSQL app" and "verifying a seal as an auditor";
+- present at FOSDEM or PGConf.EU and to Austrian tax advisers via the chamber of commerce;
+- use everything in production in PPCShop from day one.
 
-- publish the crates on crates.io and the verifier as a static web page anyone can host;
-- write a short guide "adding a tamper-evident journal to your PostgreSQL app";
-- present the approach to the PostgreSQL community (mailing list, a talk at a PGConf.EU or FOSDEM devroom) and to Austrian tax advisers via the chamber of commerce network;
-- offer the verifier to the PQC migration community as a real-world ML-DSA use case;
-- use it in production in PPCShop from day one (a live reference).
-
-<!-- 783 von höchstens 2000 Zeichen -->
+<!-- 782 von höchstens 2000 Zeichen -->
 
 ## Use of generative AI
 
-«Wahrheitsgemäß ausfüllen. Vorschlag:» Yes. The text of this proposal was drafted with the help of Claude (Anthropic) from the applicant's own German specification and then reviewed and edited by the applicant. The specification itself was written over several weeks in dialogue with Claude and reviewed independently. Code will be written by the applicant with AI coding assistants; all AI-assisted code is reviewed, tested and marked in commit messages. «Prompts: auf Verlangen beilegen, z. B. die Aufträge an Claude vom Dezember 2026.»
+«Wahrheitsgemäß ausfüllen. Vorschlag:» Yes. The text of this proposal was drafted with the help of Claude (Anthropic) from the applicant's own German specification and then reviewed and edited by the applicant. The specification and the existing code were written in dialogue with Claude; all AI-assisted code is reviewed, tested, marked in commit messages (co-author line) and checked by CI and an independent verifier. «Prompts: auf Verlangen beilegen, z. B. die Aufträge an Claude vom Dezember 2026.»
 
 ## Contact and organisation
 

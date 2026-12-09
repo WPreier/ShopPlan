@@ -20,7 +20,7 @@ Dieser Ordner enthält die **antragsfertigen Texte** für zwei Förderwege. Er b
 
 | Neuheit | NLnet | FFG | Begründung |
 |---|---|---|---|
-| N-02 Journal mit hybriden PQC-Siegeln | **Restack** (Antrag A) | – | vertrauensbildende Technik, eigenständig wiederverwendbar |
+| N-02 Journal mit hybriden PQC-Siegeln und offener Siegeldienst PPC-Seals (Kap. 49) | **Restack** (Antrag A, Fassung 2: 45.000 €) | – | vertrauensbildende Technik, eigenständig wiederverwendbar |
 | N-05 / Kap. 46 eingebettete SBOM, OpenVEX, Update-Nachweise | **CodeSupply** (Antrag B) | – | Software-Metadaten, Herkunft, Schwachstellen |
 | N-06 Simulatoren Bank und Paketdienst | **Restack** (Antrag C) | – | offene Standards (ISO 20022, EBICS), Testbarkeit, Interoperabilität |
 | N-01 gebundene Kasse | – | **FFG** | Kernentwicklung des Shops, hohes Entwicklungsrisiko |
@@ -36,7 +36,8 @@ Dieser Ordner enthält die **antragsfertigen Texte** für zwei Förderwege. Er b
 | Datei | Zweck |
 |---|---|
 | [technische-gesamtbeschreibung.md](technische-gesamtbeschreibung.md) | **Technische Beschreibung und Zusammenhänge** des Gesamtsystems: Komponenten, Schnittstellen, Datenflüsse, Abhängigkeiten, Sicherheitsmodell, Standards, Reifegrad. Anlage zu allen Anträgen. |
-| [nlnet/A-restack-pqc-journal.md](nlnet/A-restack-pqc-journal.md) | NLnet-Antrag A (Englisch), Feld für Feld |
+| [nlnet/A-restack-pqc-journal.md](nlnet/A-restack-pqc-journal.md) | NLnet-Antrag A (Englisch), Feld für Feld; Fassung 2 mit PPC-Seals |
+| [nlnet/A-lesefassung.md](nlnet/A-lesefassung.md) | Lesefassung von Antrag A auf Deutsch: Änderungen, Arbeitspakete, was Wolfgang prüfen muss |
 | [nlnet/B-codesupply-embedded-sbom-vex.md](nlnet/B-codesupply-embedded-sbom-vex.md) | NLnet-Antrag B (Englisch) |
 | [nlnet/C-restack-bank-parcel-simulators.md](nlnet/C-restack-bank-parcel-simulators.md) | NLnet-Antrag C (Englisch) |
 | [ffg/projektbeschreibung-kleinprojekt.md](ffg/projektbeschreibung-kleinprojekt.md) | FFG-Projektbeschreibung nach Vorlage, Kapitel 1 bis 7 |
