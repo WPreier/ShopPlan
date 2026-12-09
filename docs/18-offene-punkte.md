@@ -94,6 +94,6 @@
 | O-95 | ~~Stundensatz in den NLnet-Anträgen~~ **entschieden 9.12.2026: 75 €/h** ([foerderung/](../foerderung/README.md)) | – | erledigt |
 | O-96 | ~~Antragsteller je Förderprogramm~~ **entschieden 9.12.2026:** frei wählbar, beide Firmen gehören Wolfgang Preier. Vorschlag: NLnet über das Einzelunternehmen (dort entsteht und läuft PPCShop); FFG über die Firma, die laut FFG-Erstgespräch förderfähig ist und Entwicklung und Kosten trägt ([Checkliste](../foerderung/checkliste-einreichung.md)) | – | erledigt |
 | O-97 | ~~Reihenfolge der Anträge~~ **entschieden 9.12.2026:** NLnet A, B, C bis 3.1.2027, danach FFG | – | erledigt |
-| O-98 | **Neu 1.0.16:** Wie lange ohne Lebenszeichen, bis der Server eine Sitzung als beendet ansieht; Vorschlag **15 min** (Handy-Browser stoppen Hintergrund-Tabs, zu kurz löscht Warenkörbe beim Wechsel in eine andere App) ([47](47-ablaeufe-rueckfaelle.md), A-03) | Wolfgang Preier | Woche 9 |
+| O-98 | ~~Erkennen des Sitzungsendes~~ **entschieden 9.12.2026, 02:17:** Abschiedssignal beim Verlassen der Seite und keine Folgeanfrage binnen 2 min → Ende; ohne Signal Ende nach **1 h** ohne Lebenszeichen; höchstens 12 h ([47](47-ablaeufe-rueckfaelle.md), A-03) | – | erledigt |
 
 Entfallen gegenüber 0.4.1: O-10 (Hosting bei Malama, das Rechenzentrum stellt PPC selbst), O-11, O-16, O-17 (Barcode-Erkennung, jetzt eingebundene Bibliothek).
