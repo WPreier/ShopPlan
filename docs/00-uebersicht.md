@@ -1,7 +1,9 @@
 # 00 Übersicht
 
-Fassung 1.0.17 · Stand 9. Dezember 2026 · in Prüfung durch Wolfgang Preier und weitere Prüfer · ersetzt 1.0.16
+Fassung 1.0.18 · Stand 9. Dezember 2026 · in Prüfung durch Wolfgang Preier und weitere Prüfer · ersetzt 1.0.17
 
+> **Fassung 1.0.18 (9.12.2026), Admin-Aufgaben, Lager, Lieferanten:** O-94 entschieden. Neues Kapitel [48](48-admin-aufgaben-lager-lieferanten.md): Seite „Offene Punkte“ mit Ticket für jede Admin-Entscheidung (Grundregel G-11), Lagerregel je Artikel und Lager, Lieferantenkategorien mit automatischem Wechsel bei Ablehnung, „kein Lieferant mehr“ mit sofortiger Kundenmitteilung und Wahlmöglichkeiten. Neue offene Punkte O-99 bis O-101. Kap. 05 Sitzung und Warenkorb an 1.0.16/1.0.17 angeglichen.
+>
 > **Fassung 1.0.17 (9.12.2026), Sitzungsende:** O-98 entschieden: Abschiedssignal beim Verlassen der Seite plus 2 min ohne Folgeanfrage beendet die Sitzung; ohne Signal nach 1 h ohne Lebenszeichen; höchstens 12 h.
 >
 > **Fassung 1.0.16 (9.12.2026), Sitzung und Warenkorb, Förderentscheidungen:** Der Warenkorb gehört zur Sitzung und wird mit ihr gelöscht (Abmelden, kein Lebenszeichen für 15 min, höchstens 12 h); Bestelllisten bleiben im Konto. ARA-Hinweis = Verpackungsentsorgung bestätigt. O-95 (75 €/h), O-96 (Antragsteller frei wählbar), O-97 (NLnet vor FFG) entschieden; neu O-98 (Lebenszeichen-Grenze).
@@ -149,5 +151,6 @@ Grundlage sind das [Review 0.0.1](../review/shopplan-review.md) und die Entschei
 | [45 Verpackungsverordnung (PPWR) vollständig](45-ppwr-verpackung.md) | Rollen, Zeitplan bis 2040, Stammdaten, Leerraum, Mehrweg, Registrierung, Mengenmeldung, Abläufe P-01 bis P-10 (neu 1.0.10) |
 | [46 Lieferkette, Sicherheitsnachweise, Meldewege](46-lieferkette-sicherheitsnachweise.md) | eingebettete SBOM, CycloneDX, OpenVEX, Feeds, `ppc-vuln`, reproduzierbare Builds, SLSA, signierte Releases, Sicherheitsakte, Update-Nachweise, Schwachstellen- und Vorfallablauf, Pflichtenkalender (neu 1.0.10) |
 | [47 Abläufe und Rückfälle](47-ablaeufe-rueckfaelle.md) | Katalog aller 36 Abläufe A-01 bis A-36 mit Abbruch, Zeitüberschreitung, Fehler und ordnungsgemäßem Abschluss; Kasse mit Kassenstand und Prüfkette K-01 bis K-20; Preisänderung in der Kasse; Grafiken 12 bis 22 (neu 1.0.14) |
+| [48 Admin-Aufgaben, Mindestlager, Lieferantenwahl](48-admin-aufgaben-lager-lieferanten.md) | Seite „Offene Punkte“ mit Ticket für jede Admin-Entscheidung; Lagerregel je Artikel und Lager (Mindestlager oder „extern genügt“); Lieferantenkategorien bevorzugt, nur wenn nötig, vermeiden; automatischer Lieferantenwechsel; „kein Lieferant mehr“ mit Kundenmitteilung; Tests RF-22 bis RF-31 (neu 1.0.18) |
 | [Recht](../recht/README.md) | Rechtsregister |
 | [BMD](../bmd/buerf-spezifikation.md) | BuErf-Spezifikation und [Brücke](../bmd/bruecke/README.md) |

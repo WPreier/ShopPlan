@@ -10,6 +10,7 @@ Tickets werden im **externen Ticketsystem** bearbeitet. Der Shop führt keine ei
 | Kundenkonto | „Frage zu dieser Bestellung / diesem Gerät“: ppc-core übergibt an das Ticketsystem mit Kundennummer, Bestellung, Seriennummer |
 | Mail, Telefon | direkt im Ticketsystem |
 | MCP | Werkzeug `ticket_uebergeben` (Stub, siehe unten) |
+| Admin-Entscheidungen (seit 1.0.18) | jeder offene Punkt der Admin-Seite erzeugt ein Ticket der Kategorie „Admin-Entscheidung“; entschieden wird im Shop, das Ticket folgt ([48](48-admin-aufgaben-lager-lieferanten.md) Abschnitt 2.3) |
 
 ### Ticketschnittstelle (Vorschlag O-24, 8.12.2026)
 

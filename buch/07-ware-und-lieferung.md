@@ -1,6 +1,6 @@
 # 7 Ware einkaufen, lagern und zustellen
 
-**Das Wichtigste in einem Satz:** PPC kauft beim günstigsten Großhändler, der den Termin hält, prüft jede Lieferung und lässt den Empfang mit einem QR-Code und einem Passkey bestätigen.
+**Das Wichtigste in einem Satz:** PPC kauft zuerst bei bevorzugten Großhändlern, dort beim günstigsten, der den Termin hält, prüft jede Lieferung und lässt den Empfang mit einem QR-Code und einem Passkey bestätigen.
 
 ## Woher kommen die Preise?
 
@@ -16,7 +16,21 @@ Damit kein Unsinn veröffentlicht wird, gibt es **Schutzregeln**:
 
 PPC hat **ein Lager** in Pilgersdorf. Was beim Großhändler vorrätig ist, zeigt der Shop als „lieferbar extern“ mit Lieferzeit. Das zählt nicht als eigener Bestand.
 
-**Wer liefert?** Unter allen Quellen, die den zugesagten Termin schaffen, gewinnt die günstigste. Schafft es keine, gewinnt die schnellste, und der Kunde wird informiert.
+**Wie viel liegt im Lager?** Für jeden Artikel steht fest, wie viel mindestens im Lager liegen soll (**Mindestlager**), zum Beispiel 3 Stück Tonerkartuschen. Fällt der Bestand darunter, bekommt der Admin eine Erinnerung mit einem Bestellvorschlag. Bei anderen Artikeln steht „**extern genügt**“: PPC hält keine eigenen, es reicht, wenn mindestens ein zugelassener Großhändler welche hat. Hat keiner welche, zeigt der Shop „derzeit nicht bestellbar“.
+
+**Wer liefert?** Großhändler kommen in drei Gruppen, wie Noten in der Schule:
+
+| Gruppe | Bedeutung |
+|---|---|
+| bevorzugt | erste Wahl |
+| nur wenn nötig | wenn kein bevorzugter liefern kann |
+| vermeiden | nur, wenn sonst gar keiner liefern kann |
+
+Innerhalb einer Gruppe gewinnt der günstigste, der den Termin schafft. Sagt ein Großhändler „nein“ (aus welchem Grund auch immer), fragt der Shop **sofort und von selbst** den nächsten: zuerst in derselben Gruppe, dann in der nächstschlechteren.
+
+**Und wenn keiner mehr liefern kann?** Dann wird diese Position storniert, und der Kunde erfährt es sofort. Er darf wählen: ein anderes Produkt nehmen, Geld zurück bzw. Guthaben (wenn er schon bezahlt hat) oder, beim Kauf auf Rechnung, die Position oder den ganzen Auftrag stornieren.
+
+**Wer kümmert sich um das, was die Maschine nicht entscheiden darf?** Alles, was ein Mensch entscheiden muss, steht auf einer Seite „**Offene Punkte**“ in der Admin-App und zusätzlich als Ticket im IT-Ticketsystem: offene Bestellungen, Freigaben, zu niedriger Lagerstand, Preise zur Freigabe. Jeder Punkt hat eine Frist und sagt, was passiert, wenn niemand rechtzeitig entscheidet. So bleibt nichts liegen, nur weil es niemand gesehen hat.
 
 ## Wareneingang
 

@@ -43,6 +43,7 @@ Diese Regeln gelten immer. Bei den einzelnen Abläufen steht nur noch, was davon
 | G-08 | **Neu prüfen statt vertrauen:** Bevor ein Schritt etwas Verbindliches tut (bestellen, freigeben, zahlen, versenden), prüft er die Regeln **neu** mit den aktuellen Daten, nicht mit dem, was vorher angezeigt wurde. Ergebnis anders → der Mensch entscheidet neu. | Zwischen Anzeigen und Klicken kann sich alles ändern. |
 | G-09 | **Ein Mensch, wenn die Maschine nicht weiter weiß:** Jeder Ablauf endet im schlimmsten Fall als Aufgabe für einen Admin, nie in einem stillen Hängenbleiben. | Wolfgang will alles an einem Ort sehen. |
 | G-10 | **Mitteilungen sind selbst ein Ablauf (A-28):** „angenommen“ ist nicht „zugestellt“. Rechtlich wichtige Mitteilungen liegen zusätzlich im Konto. | Mails gehen verloren. |
+| G-11 | **Jede Admin-Entscheidung ist ein offener Punkt** (neu 1.0.18, [48](48-admin-aufgaben-lager-lieferanten.md)): Wartet ein Ablauf auf einen Admin, steht er auf der Seite „Offene Punkte“ und als Ticket im IT-Ticketsystem, mit Frist und dem, was nach der Frist automatisch passiert. „Aufgabe“ heißt in diesem Kapitel immer ein solcher offener Punkt. | Nichts bleibt liegen, weil es niemand gesehen hat. |
 
 ### Zeitgrenzen auf einen Blick
 
@@ -222,7 +223,7 @@ Jeder Schritt liefert eines von fünf Ergebnissen:
 | K-04 | **Angebotspreis:** Positionen aus einem Angebot behalten ihren Preis bis zum Ablauf (14 Tage); ist das Angebot inzwischen abgelaufen, gilt der Listenpreis | [42](42-geschaeftsregeln-ablaeufe.md), A-23 | Bestätigung nötig |
 | K-05 | **Menge:** Höchstmenge je Artikel und Kunde, Verpackungseinheit, Mindestmenge | [08](08-zahlung.md) | Bestätigung nötig (Menge wird auf das Erlaubte gesetzt) |
 | K-06 | **Staffelpreis** (ab 11 Stück): Menge geändert → Staffel neu | [35](35-verkauf-firmenfunktionen.md) | Hinweis oder Bestätigung |
-| K-07 | **Verfügbarkeit und Lieferzeit:** eigener Bestand frei, sonst schnellste Quelle laut Beschaffungsregel; zugesagter Termin noch haltbar | [42](42-geschaeftsregeln-ablaeufe.md), Abschnitt 4 | Hinweis (später lieferbar) oder Bestätigung (Termin nicht mehr haltbar, Teillieferung?) |
+| K-07 | **Verfügbarkeit und Lieferzeit:** eigener Bestand frei, sonst Lieferant laut Auswahlregel mit Kategorien; Lagerregel des Artikels („Mindestlager“ oder „extern genügt“); zugesagter Termin noch haltbar | [48](48-admin-aufgaben-lager-lieferanten.md), Abschnitte 3 und 4 | Hinweis (später lieferbar) oder Bestätigung (Termin nicht mehr haltbar, Teillieferung?) |
 | K-08 | **Pflicht-Zusatzleistungen:** Drucker, PC, Laptop, Server nur mit Einrichtung und Zustellung vor Ort | [09](09-lieferung.md) | Hindernis, wenn entfernt; Hinweis, wenn automatisch ergänzt |
 | K-09 | **Aktionscode:** gültig (Zeitraum, Mindestwert, ausgenommene Artikel), höchstens einer je Bestellung | [35](35-verkauf-firmenfunktionen.md) | Bestätigung nötig, wenn abgelaufen oder Mindestwert unterschritten |
 | K-10 | **Gutscheine:** noch nicht eingelöst, Restwert | [35](35-verkauf-firmenfunktionen.md) | Bestätigung nötig |
@@ -429,13 +430,14 @@ Beide Freigaben sind **getrennt**: Die Firmenfreigabe schützt den Kunden vor ei
 
 ### A-13 Beschaffung beim Distributor
 
-**Schritte:** Auftrag angenommen, kein freier eigener Bestand → Beschaffungsregel ([42](42-geschaeftsregeln-ablaeufe.md), Abschnitt 4) wählt die Quelle → Bestellung beim Distributor `beabsichtigt` → Portal, Mail oder Schnittstelle → `bestätigt` mit Liefertermin.
+**Schritte:** Auftrag angenommen, kein freier eigener Bestand → Auswahlregel mit **Lieferantenkategorien** (bevorzugt, nur wenn nötig, vermeiden; [48](48-admin-aufgaben-lager-lieferanten.md) Abschnitt 4) wählt den Lieferanten → Bestellung beim Distributor `beabsichtigt` → Portal, Mail oder Schnittstelle → `bestätigt` mit Liefertermin.
 
 | Rückfall | Was passiert |
 |---|---|
 | AB durch Kunden | siehe A-06 „AB nach Annahme“: noch nicht beim Distributor bestellt → kostenlos; schon bestellt → Admin entscheidet (Storno beim Distributor oder Lagerware). |
-| ZU: Distributor bestätigt nicht binnen 1 Werktag | Aufgabe; Abgleich beim Distributor (G-03), keine zweite Bestellung. |
-| FE: Distributor kann nicht liefern | nächste Quelle nach der Regel; hält keine den zugesagten Termin, Mail an den Kunden mit neuem Termin und den Möglichkeiten „warten“, „Teillieferung“, „Position stornieren“ (bei Privat ohne Kosten; bei Firma ebenso, weil PPC den Termin nicht hält). |
+| ZU: Distributor bestätigt nicht binnen 1 Werktag | Offener Punkt; Abgleich beim Distributor (G-03). Ergibt er „keine Bestellung“, gilt das als Ablehnung (nächste Zeile); bei „unklar“ kein Wechsel, keine zweite Bestellung. |
+| FE: Lieferant lehnt ab (aus welchem Grund auch immer) | **automatisch** der nächste Lieferant, zuerst in derselben Kategorie, sonst in der nächstschlechteren ([48](48-admin-aufgaben-lager-lieferanten.md) Abschnitt 5). Hält keiner den zugesagten Termin, Mail an den Kunden mit neuem Termin und den Möglichkeiten „warten“, „Teillieferung“, „Position stornieren“ (bei Privat ohne Kosten; bei Firma ebenso, weil PPC den Termin nicht hält). |
+| FE: kein Lieferant mehr übrig | Zeile storniert, Kunde **sofort** informiert mit den Möglichkeiten: anderes Produkt wählen, Gutschrift (Guthaben oder Rückzahlung), bei Rechnung bzw. SEPA Zeile oder ganzen Auftrag stornieren ([48](48-admin-aufgaben-lager-lieferanten.md) Abschnitt 5.3). AUFTRAGSZEILE_NICHT_LIEFERBAR. |
 | FE: Einkaufspreis gestiegen nach der Annahme | **Der Verkaufspreis bleibt**, das Risiko trägt PPC (der Vertrag ist geschlossen). Fällt der Deckungsbeitrag unter 5 %, entsteht nur eine Aufgabe zur Information. |
 | OK | Ware unterwegs, Liefertermin in der Auftragsakte. |
 
@@ -617,7 +619,7 @@ Alle drei Wege erzeugen **nur einen Warenkorb-Entwurf**; bestellt wird immer in 
 | FE: seda-Seiten nicht neu erzeugt | Kasse rechnet ohnehin neu (K-03); Überwachung meldet veraltete Preisversionen. |
 | OK | PREIS_VEROEFFENTLICHT mit Preisversion; laufende Kassen sehen die Änderung bei der nächsten Prüfung. |
 
-**A-26 Manuelle Preisfreigabe:** Admin-Stufe 3 (Passkey oder Freigabesitzung bis 15 min, [41](41-architektur-sicherheit-pruefung.md)). Nicht freigegeben nach 24 h → der alte Preis bleibt; ist der Einkaufspreis gestiegen und der Mindestaufschlag unterschritten, wird der Artikel bis zur Entscheidung auf „vorübergehend nicht bestellbar“ gesetzt (Vorschlag, O-94), damit nicht mit Verlust verkauft wird.
+**A-26 Manuelle Preisfreigabe:** Admin-Stufe 3 (Passkey oder Freigabesitzung bis 15 min, [41](41-architektur-sicherheit-pruefung.md)). Nicht freigegeben nach 24 h → der alte Preis bleibt; ist der Einkaufspreis gestiegen und der Mindestaufschlag unterschritten, wird der Artikel bis zur Entscheidung auf „vorübergehend nicht bestellbar“ gesetzt (**entschieden 9.12.2026, O-94**), damit nicht mit Verlust verkauft wird. Die Preisfreigabe steht als offener Punkt auf der Admin-Seite und als Ticket ([48](48-admin-aufgaben-lager-lieferanten.md)).
 
 ## 18. Betrieb: A-27 Monatsabschluss, A-28 Mitteilungen, A-29 Schreibstopp, A-30 Release, A-32 Löschung, A-33 Support
 
@@ -699,6 +701,7 @@ Jeder Rückfall in diesem Kapitel bekommt mindestens ein Testszenario in [tests/
 | RF-18 | Kundensperre während einer offenen Kasse | A-21, A-05 |
 | RF-19 | Rückruf eines Artikels mit offenen Kassen und Bestellungen | A-35, A-05 |
 | RF-20 | Release mit Rückfall während offener Kassen | A-30 |
+| RF-22 bis RF-31 | Lieferantenwechsel, kein Lieferant mehr, Mindestlager, offene Punkte mit Ticket, O-94 ([48](48-admin-aufgaben-lager-lieferanten.md) Abschnitt 7) | A-13, A-26 |
 
 ## 21. Entscheidungen und offene Punkte aus diesem Kapitel
 
@@ -707,4 +710,4 @@ Jeder Rückfall in diesem Kapitel bekommt mindestens ein Testszenario in [tests/
 | O-91 | Zeitgrenzen | **entschieden 9.12.2026:** Sitzung solange aktiv, höchstens 12 h, Warenkorb endet mit der Sitzung (präzisiert 01:59); Kassenstand 30 min; Stripe 30 min; Online-Bestellung 24 h; Vorkasse 3 Werktage; PPC-Freigabe 2 Werktage; Rückgabe 30 Werktage (höchstens 7 Wochen); Zustellung 2 Versuche |
 | O-92 | Annahme erst nach Zahlung bzw. Freigabe | **entschieden 9.12.2026:** ja; zusätzlich Kunden mit **Sofortannahme** (normale Kasse mit AGB, ARA-Hinweis, elektronischer Zustellung, dann sofortige automatische Annahme auf Rechnung oder SEPA-Einzug) |
 | O-93 | Preis während der Freigabe | **entschieden 9.12.2026:** Preis wird mit dem Bestellbutton festgeschrieben und ändert sich bis zur Freigabe nicht mehr |
-| O-94 | „Vorübergehend nicht bestellbar“, wenn der Mindestaufschlag unterschritten ist und die Preisfreigabe aussteht (A-26) | Vorschlag, offen |
+| O-94 | „Vorübergehend nicht bestellbar“, wenn der Mindestaufschlag unterschritten ist und die Preisfreigabe aussteht (A-26) | **entschieden 9.12.2026:** ja; alle Admin-Entscheidungen als offene Punkte mit Ticket ([48](48-admin-aufgaben-lager-lieferanten.md)) |

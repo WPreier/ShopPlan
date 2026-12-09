@@ -71,6 +71,8 @@ Kap. 07 rechnet den Listenpreis weiter mit **Aufschlag**; die Schutzregel heißt
 
 ## 4. Beschaffung und Bestand
 
+> **Verbindlich (seit 1.0.18):** Die Auswahlregel mit **Lieferantenkategorien** (bevorzugt, nur wenn nötig, vermeiden) und die **Lagerregel je Artikel** stehen in [48](48-admin-aufgaben-lager-lieferanten.md). Die Kategorie kommt vor dem Preis; der folgende Absatz gilt nur noch **innerhalb** einer Kategorie.
+
 **Eine Beschaffungsregel** (ersetzt die unterschiedlichen Aussagen in Kap. 07 und 09): Unter den Quellen, die den **zugesagten Liefertermin** einhalten, gewinnt der niedrigste effektive EK; hält keine den Termin, gewinnt die schnellste, und der Kunde wird informiert. Wolfgang kann im Einzelfall anders wählen.
 
 **Distributor ist kein Lager:** Verfügbarkeit beim Distributor heißt `lieferbar_extern` mit Lieferzeit; sie zählt **nicht** als eigener Bestand, wird nicht inventiert und nicht bewertet (Kap. 38 korrigiert).
@@ -106,7 +108,7 @@ Die Akte zeigt immer die **nächste erforderliche Aktion**. Die Zustandsmodelle 
 
 ## 7. Zentrale Aufgabenliste
 
-Die **Startseite der Admin-App** ist „Meine Aufgaben“, automatisch aus allen Abläufen: Zahlungsabweichung prüfen, Wareneingang kontrollieren, Seriennummern erfassen, Zustellungen bündeln, Angebot freigeben, Monatsexport freigeben, unklare Zahlungen, Fristen (Rücktritt, Gewährleistung), Integritätswarnungen. Jede Aufgabe verlinkt in die betroffene Auftragsakte.
+Die **Startseite der Admin-App** ist „Offene Punkte“ (seit 1.0.18, mit Ticket im IT-Ticketsystem und Katalog aller Typen in [48](48-admin-aufgaben-lager-lieferanten.md) Abschnitt 2), automatisch aus allen Abläufen: Zahlungsabweichung prüfen, Wareneingang kontrollieren, Seriennummern erfassen, Zustellungen bündeln, Angebot freigeben, Monatsexport freigeben, unklare Zahlungen, Fristen (Rücktritt, Gewährleistung), Integritätswarnungen. Jede Aufgabe verlinkt in die betroffene Auftragsakte.
 
 ## 8. Mail: angenommen ist nicht zugestellt
 

@@ -2,6 +2,20 @@
 
 Ab Fassung 1.0.1 gilt: Jede Änderung, gleich von wem sie kommt (Wolfgang Preier oder weitere Prüfer), wird hier mit Wer, Was und Wann dokumentiert und bekommt die nächste Versionsnummer (Patch + 1).
 
+## 1.0.18 – 2026-12-09
+
+- Wer: Claude (Opus 5.5), nach Vorgabe von Wolfgang Preier vom 9.12.2026, 13:33 Uhr.
+- **O-94 entschieden:** Artikel „vorübergehend nicht bestellbar“, solange der Mindestaufschlag unterschritten ist und die Preisfreigabe aussteht.
+- **Neues Kapitel [48 Admin-Aufgaben, Mindestlager und Lieferantenwahl](docs/48-admin-aufgaben-lager-lieferanten.md):**
+  - Seite „Offene Punkte“ (Startseite der Admin-App, Webseite im Büronetz, Admin-MCP lesend) für alles, was ein Admin entscheiden muss, mit Frist, Priorität, Automatik nach Fristablauf und Katalog der Typen; je Punkt ein Ticket im IT-Ticketsystem (Entscheidung immer im Shop). Neue Grundregel G-11 in Kap. 47.
+  - Lagerregel je Artikel und Lager: Mindestlager (mit Zielbestand und Nachbestellvorschlag) oder „extern genügt“ (ein zugelassener Lieferant mit Bestand > 0); Anzeige und K-07 danach.
+  - Lieferantenkategorien bevorzugt, nur wenn nötig, vermeiden (erweiterbar, je Artikel abweichend); Kategorie vor Preis.
+  - Ablehnung durch einen Lieferanten: automatischer Wechsel, zuerst in derselben, dann in der nächstschlechteren Kategorie; kein blinder Wechsel bei unklarer Antwort.
+  - Kein Lieferant mehr: Zeile storniert, Kunde sofort informiert mit Wahl anderes Produkt, Gutschrift (Guthaben oder Rückzahlung), bei Rechnung/SEPA Zeile oder ganzen Auftrag stornieren.
+  - Datenmodell, Tests RF-22 bis RF-31, virtueller Distributor für ShopTest, Grafik 24.
+- Angepasst: Kap. 05 (Schema `aufgabe`; Sitzung und Warenkorb an 1.0.16/1.0.17 angeglichen), 06 (neue Ereignisse), 07, 11, 13, 17 (Wochen 4, 5, 9), 18, 42 (Abschnitte 4 und 7), 47 (G-11, A-13, A-26, K-07, Tests), `tests/szenarien.md` (RF-09 und RF-12 an 1.0.15 angeglichen, RF-21 bis RF-31), Buch Kap. 07 und Glossar.
+- Neue offene Punkte O-99 (Kalkulation nach Auswahlregel), O-100 (keine Wahl des Kunden binnen 14 Tagen), O-101 (automatische Nachbestellung).
+
 ## 1.0.17 – 2026-12-09
 
 - Wer: Claude (Opus 5.5), nach Vorgabe von Wolfgang Preier vom 9.12.2026, 02:17 Uhr.

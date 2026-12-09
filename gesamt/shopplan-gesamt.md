@@ -1,4 +1,4 @@
-# ShopPlan 1.0.17 – Gesamtdokument
+# ShopPlan 1.0.18 – Gesamtdokument
 
 Automatisch erzeugt mit `gesamt/erzeugen.sh` aus den Einzeldateien dieses Repositorys. Maßgeblich sind die Einzeldateien; bei Abweichung gilt die Einzeldatei. Links zeigen auf die Einzeldateien im Repository.
 
@@ -6,7 +6,7 @@ Automatisch erzeugt mit `gesamt/erzeugen.sh` aus den Einzeldateien dieses Reposi
 
 Planung, Spezifikation und Dokumentation von **PPCShop**, dem selbst gebauten Webshop von PPC (Pilgersdorf) für IT-Komplettsysteme, Peripherie, Hosting und eigene Software-Abos.
 
-**Aktuelle Fassung: 1.0.17 vom 9. Dezember 2026** (in Prüfung; jede Änderung bekommt eine neue Versionsnummer und einen Eintrag im [CHANGELOG](../CHANGELOG.md))
+**Aktuelle Fassung: 1.0.18 vom 9. Dezember 2026** (in Prüfung; jede Änderung bekommt eine neue Versionsnummer und einen Eintrag im [CHANGELOG](../CHANGELOG.md))
 
 ### Kurz gesagt
 
@@ -23,7 +23,7 @@ Planung, Spezifikation und Dokumentation von **PPCShop**, dem selbst gebauten We
 - **Gesamttest:** vollautomatisch mit virtuellem Kunden, Admin, Produkt, Paket und Zahlung ([26](../docs/26-gesamttest.md)); Pflicht beim Monats-Release und bei Umbauten, bei Fehlerbehebungen nur bei Hinweis auf andere Teile.
 - **Release-Zyklus:** Betriebsfehler sofort, Kleinigkeiten und Erweiterungen höchstens monatlich, Wünsche nach Bedarf; jedes Update mit Rückfall auf die Vorversion ([36](../docs/36-release-zyklus-rueckfall.md)).
 - **Servicedienste:** Anlagenverzeichnis (bisher „Digitaler Zwilling“), Zero-Touch-Nachbestellung per QR, KI-Angebots-Konfigurator ([37](../docs/37-servicedienste-ideen.md)); Aufwand mehrerer Läger ([38](../docs/38-mehrere-laeger-aufwand.md)); weitere Ideen im [Erweiterungskatalog](../docs/43-erweiterungskatalog.md).
-- **Abläufe mit Rückfällen (seit 1.0.14):** Katalog aller 36 Abläufe mit Abbruch, Zeitüberschreitung, Fehler und ordnungsgemäßem Abschluss; Kasse mit Kassenstand und Prüfkette K-01 bis K-20 ([47](../docs/47-ablaeufe-rueckfaelle.md)). Dazu [Neuheiten für Förderanträge](../neuheiten/README.md), die Buchfassung [„einfach erklärt“](../buch/README.md) und ein [Quellenverzeichnis](../quellen/README.md). Seit 1.0.15 [Förderunterlagen für NLnet und FFG](../foerderung/README.md).
+- **Abläufe mit Rückfällen (seit 1.0.14):** Katalog aller 36 Abläufe mit Abbruch, Zeitüberschreitung, Fehler und ordnungsgemäßem Abschluss; Kasse mit Kassenstand und Prüfkette K-01 bis K-20 ([47](../docs/47-ablaeufe-rueckfaelle.md)). Dazu [Neuheiten für Förderanträge](../neuheiten/README.md), die Buchfassung [„einfach erklärt“](../buch/README.md) und ein [Quellenverzeichnis](../quellen/README.md). Seit 1.0.15 [Förderunterlagen für NLnet und FFG](../foerderung/README.md). Seit 1.0.18 [Admin-Aufgaben, Mindestlager und Lieferantenwahl](../docs/48-admin-aufgaben-lager-lieferanten.md).
 - **PPC als Hersteller (seit 1.0.10):** alle EU-Regelungen mit Abläufen ([44](../docs/44-herstellerpflichten-konformitaet.md)), seit 1.0.11 mit vollständiger KI-Verordnung, Verpackungsverordnung vollständig ([45](../docs/45-ppwr-verpackung.md)), Lieferkette und Sicherheitsnachweise mit SBOM, VEX, SLSA, reproduzierbaren Builds, Schwachstellen- und Vorfallablauf ([46](../docs/46-lieferkette-sicherheitsnachweise.md)).
 - **Zustellung:** für Laufkundschaft Staffel nach Fahrzeit ab Kunden-PLZ (ab 100 € bis 30 min, ab 200 € bis 60 min, ab 500 € bis 2,5 h frei, sonst 50 €/h), Kunden mit Abnahmevertrag ohne Zustellkosten; Regel im Kundenkonto sichtbar ([09](../docs/09-lieferung.md)).
 - **Skalierung:** 1 bis m Eingänge mit 1 bis n Datenspeichern, zustandslose Dienste, Leiterwahl über PostgreSQL ([27](../docs/27-skalierung-nm.md)).
@@ -87,8 +87,10 @@ Die rechtlichen Abschnitte ordnen Pflichten der technischen Umsetzung zu und ers
 
 ## 00 Übersicht
 
-Fassung 1.0.17 · Stand 9. Dezember 2026 · in Prüfung durch Wolfgang Preier und weitere Prüfer · ersetzt 1.0.16
+Fassung 1.0.18 · Stand 9. Dezember 2026 · in Prüfung durch Wolfgang Preier und weitere Prüfer · ersetzt 1.0.17
 
+> **Fassung 1.0.18 (9.12.2026), Admin-Aufgaben, Lager, Lieferanten:** O-94 entschieden. Neues Kapitel [48](../docs/48-admin-aufgaben-lager-lieferanten.md): Seite „Offene Punkte“ mit Ticket für jede Admin-Entscheidung (Grundregel G-11), Lagerregel je Artikel und Lager, Lieferantenkategorien mit automatischem Wechsel bei Ablehnung, „kein Lieferant mehr“ mit sofortiger Kundenmitteilung und Wahlmöglichkeiten. Neue offene Punkte O-99 bis O-101. Kap. 05 Sitzung und Warenkorb an 1.0.16/1.0.17 angeglichen.
+>
 > **Fassung 1.0.17 (9.12.2026), Sitzungsende:** O-98 entschieden: Abschiedssignal beim Verlassen der Seite plus 2 min ohne Folgeanfrage beendet die Sitzung; ohne Signal nach 1 h ohne Lebenszeichen; höchstens 12 h.
 >
 > **Fassung 1.0.16 (9.12.2026), Sitzung und Warenkorb, Förderentscheidungen:** Der Warenkorb gehört zur Sitzung und wird mit ihr gelöscht (Abmelden, kein Lebenszeichen für 15 min, höchstens 12 h); Bestelllisten bleiben im Konto. ARA-Hinweis = Verpackungsentsorgung bestätigt. O-95 (75 €/h), O-96 (Antragsteller frei wählbar), O-97 (NLnet vor FFG) entschieden; neu O-98 (Lebenszeichen-Grenze).
@@ -236,6 +238,7 @@ Grundlage sind das [Review 0.0.1](../review/shopplan-review.md) und die Entschei
 | [45 Verpackungsverordnung (PPWR) vollständig](../docs/45-ppwr-verpackung.md) | Rollen, Zeitplan bis 2040, Stammdaten, Leerraum, Mehrweg, Registrierung, Mengenmeldung, Abläufe P-01 bis P-10 (neu 1.0.10) |
 | [46 Lieferkette, Sicherheitsnachweise, Meldewege](../docs/46-lieferkette-sicherheitsnachweise.md) | eingebettete SBOM, CycloneDX, OpenVEX, Feeds, `ppc-vuln`, reproduzierbare Builds, SLSA, signierte Releases, Sicherheitsakte, Update-Nachweise, Schwachstellen- und Vorfallablauf, Pflichtenkalender (neu 1.0.10) |
 | [47 Abläufe und Rückfälle](../docs/47-ablaeufe-rueckfaelle.md) | Katalog aller 36 Abläufe A-01 bis A-36 mit Abbruch, Zeitüberschreitung, Fehler und ordnungsgemäßem Abschluss; Kasse mit Kassenstand und Prüfkette K-01 bis K-20; Preisänderung in der Kasse; Grafiken 12 bis 22 (neu 1.0.14) |
+| [48 Admin-Aufgaben, Mindestlager, Lieferantenwahl](../docs/48-admin-aufgaben-lager-lieferanten.md) | Seite „Offene Punkte“ mit Ticket für jede Admin-Entscheidung; Lagerregel je Artikel und Lager (Mindestlager oder „extern genügt“); Lieferantenkategorien bevorzugt, nur wenn nötig, vermeiden; automatischer Lieferantenwechsel; „kein Lieferant mehr“ mit Kundenmitteilung; Tests RF-22 bis RF-31 (neu 1.0.18) |
 | [Recht](../recht/README.md) | Rechtsregister |
 | [BMD](../bmd/buerf-spezifikation.md) | BuErf-Spezifikation und [Brücke](../bmd/bruecke/README.md) |
 
@@ -843,6 +846,7 @@ Begründung siehe Fassung 0.4 (Archiv). Kurz: Open Source ohne Grenzen, ausgerei
 | `anlage` | **Hosting-Hardware von PPC und Colocation-Geräte der Kunden** (Seriennummer, Zugang, Standort, Vertrag) | ppc_core |
 | `steuer` | **Steuersätze je Land mit Gültigkeit**, Leistungsort-Regeln, OSS-Schwellenwert | ppc_core |
 | `ticket` | Verknüpfung Kunde, Bestellung, Gerät ↔ Ticket im Ticketsystem | ppc_core |
+| `aufgabe` | **Offene Punkte für Admin-Entscheidungen** mit Typ, Bezug, Frist, Priorität, Ticket, Status (neu 1.0.18, [48](../docs/48-admin-aufgaben-lager-lieferanten.md)) | ppc_core |
 | `beleg` | Dokumente mit Hash und Archivschlüssel, Nummernkreise, **Vorlagen-Versionen** | ppc_core |
 | ~~`postausgang`~~ | entfällt (O-79): Journal über `journal.buchen()`, ppc_core nur EXECUTE | – |
 | `journal` | Ereignisse, Siegel, Exporte, Admin-Aktionen | **nur ppc_ledger** (INSERT) |
@@ -865,8 +869,8 @@ Rollen:
 
 | Tabelle in `kurz` | Inhalt | Lebensdauer | Art |
 |---|---|---|---|
-| `sitzung` | Sitzung (Kunde, Rolle, CSRF-Token) | 30 min Leerlauf, max. 12 h | `UNLOGGED` (geht beim Wechsel auf den Bereitschaftsknoten verloren; Kunden melden sich neu an) |
-| `warenkorb` | Warenkorb, auch vom MCP vorbereitet oder per CSV hochgeladen | 7 Tage, angemeldet 90 Tage | normal (repliziert) |
+| `sitzung` | Sitzung (Kunde, Rolle, CSRF-Token) | Ende nach Abschiedssignal + 2 min oder 1 h ohne Lebenszeichen, max. 12 h (O-98, [47](../docs/47-ablaeufe-rueckfaelle.md) A-03) | `UNLOGGED` (geht beim Wechsel auf den Bereitschaftsknoten verloren; Kunden melden sich neu an) |
+| `warenkorb` | Warenkorb der Sitzung, auch per CSV hochgeladen; MCP- und Mail-Entwürfe liegen als Bestellliste „Entwurf“ im Schema `liste` | wird mit der Sitzung gelöscht (1.0.16) | normal (repliziert) |
 | `preis_cache` | berechneter Preis je Artikel und Kondition | bis zur nächsten Preisveröffentlichung | `UNLOGGED` |
 | `altcha` | verbrauchte ALTCHA-Aufgaben (gemeinsam für tannbru und ppc-edge) | bis Ablauf | `UNLOGGED` |
 | `uebergabecode` | Einmal-Code der Signierseite für den Empfänger | 15 Minuten, einmalig | normal |
@@ -918,6 +922,7 @@ Die Speicherung ist chronologisch und exakt. Die Anwendung hat keine Möglichkei
 | Neu in 1.0.2 | ZUSTELLREGEL_GEAENDERT, ZUSTELLAUFPREIS (Fahrzeit, Freigrenze, Betrag), BERICHT_ERSTELLT (Anlagenverzeichnis; Prüfung über getrenntes signiertes Manifest, [42](../docs/42-geschaeftsregeln-ablaeufe.md)), GERAET_ERFASST_DURCH_KUNDE, GERAET_GEAENDERT, GERAET_AUSGEMUSTERT, WARTUNGSVERTRAG_ERFASST, NACHBESTELL_CODE_ERSTELLT, NACHBESTELL_CODE_GESPERRT, UMLAGERUNG_START, UMLAGERUNG_EINGANG, INVENTUR_DIFFERENZ, ABWERTUNG, RELEASE_INSTALLIERT, RELEASE_ZURUECKGENOMMEN (Version, Grund) |
 | Neu in 1.0.14 (Abläufe, [47](../docs/47-ablaeufe-rueckfaelle.md)) | BESTELLUNG_EINGEGANGEN, AUFTRAG_ANGENOMMEN, BESTELLUNG_ZURUECKGEZOGEN, BESTELLUNG_ERLOSCHEN (Grund), BESTELLUNG_ABGELEHNT, STORNO_ANGEFRAGT, BESTELLUNG_STORNIERT, ZAHLUNG_ABGELAUFEN, ZAHLUNG_ABGELEHNT, ZAHLUNG_ABWEICHUNG, ERSTATTUNG_AUSGEFUEHRT, PAKET_ZUGESTELLT, KONTO_BESTAETIGUNG_ENTZOGEN, KUENDIGUNG_ZURUECKGENOMMEN, FORDERUNG_ABGESCHRIEBEN, BESTAND_KORRIGIERT, FREIGABERECHT_GEAENDERT |
 | Neu in 1.0.15 (Sofortannahme, O-92) | KUNDENREGEL_GEAENDERT (Merkmal Sofortannahme gesetzt oder entfernt, Admin-Stufe 3) |
+| Neu in 1.0.18 ([48](../docs/48-admin-aufgaben-lager-lieferanten.md)) | AUFGABE_ANGELEGT, AUFGABE_ABGESCHLOSSEN, LIEFERANTENKATEGORIE_GEAENDERT, LAGERREGEL_GEAENDERT, LIEFERANTENBESTELLUNG_ABGELEHNT, LIEFERANT_GEWECHSELT, AUFTRAGSZEILE_NICHT_LIEFERBAR |
 | Einwilligungen | EINWILLIGUNG_ERTEILT, EINWILLIGUNG_WIDERRUFEN (Newsletter, Alarme, Abstellgenehmigung) |
 | Allgemein | STORNO, KORREKTUR, BELEG_ERFASST, MAIL_ZUGESTELLT (Hash der .eml), ADMIN_AKTION (mit Passkey-Bestätigung), EXPORT_BUERF, BUERF_QUITTUNG, INVENTUR, SIEGEL, SIEGEL_VEROEFFENTLICHT |
 
@@ -1153,7 +1158,7 @@ Jede Quelle bekommt ein eigenes Rust-Binary `ppc-feed-<name>` oder ein Format-Mo
 
 ### Quellenauswahl und Kalkulation
 
-Nur bestätigt zugeordnete, aktuelle und lieferbare Angebote zählen. **Korrektur 1.0.5:** Unter den Quellen, die den zugesagten Liefertermin einhalten, gewinnt der niedrigste effektive Einkaufspreis; hält keine den Termin, die schnellste ([42](../docs/42-geschaeftsregeln-ablaeufe.md), Abschnitt 4). Ohne gültige Quelle ist das Produkt „derzeit nicht bestellbar“.
+Nur bestätigt zugeordnete, aktuelle und lieferbare Angebote zählen. **Seit 1.0.18** zuerst nach **Lieferantenkategorie** (bevorzugt, nur wenn nötig, vermeiden), erst innerhalb der Kategorie nach Termin und Preis; die Kalkulation rechnet mit dem Lieferanten, den diese Regel wählen würde (Vorschlag O-99, [48](../docs/48-admin-aufgaben-lager-lieferanten.md)). **Korrektur 1.0.5:** Unter den Quellen, die den zugesagten Liefertermin einhalten, gewinnt der niedrigste effektive Einkaufspreis; hält keine den Termin, die schnellste ([42](../docs/42-geschaeftsregeln-ablaeufe.md), Abschnitt 4). Ohne gültige Quelle ist das Produkt „derzeit nicht bestellbar“.
 
 ```
 Effektiver EK   = EK netto + Zuschläge des Distributors − Rabatte und Boni des Lieferanten
@@ -1665,6 +1670,7 @@ Tickets werden im **externen Ticketsystem** bearbeitet. Der Shop führt keine ei
 | Kundenkonto | „Frage zu dieser Bestellung / diesem Gerät“: ppc-core übergibt an das Ticketsystem mit Kundennummer, Bestellung, Seriennummer |
 | Mail, Telefon | direkt im Ticketsystem |
 | MCP | Werkzeug `ticket_uebergeben` (Stub, siehe unten) |
+| Admin-Entscheidungen (seit 1.0.18) | jeder offene Punkt der Admin-Seite erzeugt ein Ticket der Kategorie „Admin-Entscheidung“; entschieden wird im Shop, das Ticket folgt ([48](../docs/48-admin-aufgaben-lager-lieferanten.md) Abschnitt 2.3) |
 
 #### Ticketschnittstelle (Vorschlag O-24, 8.12.2026)
 
@@ -1888,9 +1894,10 @@ Diese Trennung hält zwei Wege offen:
 
 | Bereich | Funktionen |
 |---|---|
+| **Offene Punkte** (Startseite, seit 1.0.18) | alles, was ein Admin entscheiden muss: offene Bestellungen und Freigaben, Preisfreigaben, Mindestlager unterschritten, Lieferantenprobleme, Zahlungen, Fristen, Pflichten; je Punkt Frist, Priorität, Schaltflächen für die Entscheidung und Link zum Ticket im IT-Ticketsystem ([48](../docs/48-admin-aufgaben-lager-lieferanten.md)) |
 | Katalog | Produkte, Merkmale, Kategorien, Artikelgruppen, Bilder, 3D-Modelle, Pflichtangaben, Kompatibilitätsmerkmale, Zuordnung zu Händlerartikeln, Seiten neu erzeugen, Prüfung „veröffentlichbar“ |
 | Pakete | Paket-Editor: Stückliste aus Produkten und Dienstleistungen, Wahlpositionen, automatischer Preis, Kompatibilitätsprüfung, Vorschau |
-| Beschaffung | Feeds, Laufprotokolle, Lieferantenbestellungen, Wareneingang mit Seriennummern und Etikettendruck auf dem DYMO LabelWriter 5XL am LAN ([09](../docs/09-lieferung.md)), Reklamationen beim Lieferanten |
+| Beschaffung | **Lieferanten mit Kategorie** (bevorzugt, nur wenn nötig, vermeiden; je Artikel abweichend), **Lagerregel je Artikel und Lager** (Mindestlager oder „extern genügt“), Nachbestellvorschläge, Feeds, Laufprotokolle, Lieferantenbestellungen mit Bestellversuchen, Wareneingang mit Seriennummern und Etikettendruck auf dem DYMO LabelWriter 5XL am LAN ([09](../docs/09-lieferung.md)), Reklamationen beim Lieferanten |
 | Preise | Regeln, Vorschläge freigeben, Kundenkonditionen, **Zahlart-Rabatte je Artikel, Gruppe, Kunde**, Aktionen, **Marktpreise mit Verlauf** |
 | Kunden | Konten, Firmen und Firmenbenutzer, Freigabe für Rechnungskauf, Kreditlimit, UID-Prüfungen, SEPA-Mandate, Sperren, Direktkunden, DSGVO-Anfragen |
 | Aufträge | Bestellungen, Angebote, Rechnungen, offene Posten, Skonto, **Mahnwesen**, Zahlungsabgleich (camt, Stripe), Rückbuchungen |
@@ -2241,12 +2248,12 @@ Die alten Startnummern 0 bis 5 entsprechen diesen Stufen. Die Wochenangaben „n
 | 1 | Fundament | Repositories (Workspace, `ShopTest`, `PPCBuErf`), Spiegel auf dem PC (`ppc-spiegel`), Rauchtest-Grundgerüst mit ersten Simulatoren, `ppc-probe` mit inneren Proben, CI-Schritte als Skripte unabhängig von GitHub, Transparenzseite `/offen/` (Grundgerüst, `security.txt`), Regeln für Skalierung (zustandslos, Idempotenz, Warteschlangen, Leiterwahl), Gesamttest-Grundgerüst, **Auslieferung mit Versionsverzeichnissen und Rückfall, Migrationsregel „erweitern, dann aufräumen“, vorwärtsverträgliche Journal-Ereignisse** ([36](../docs/36-release-zyklus-rueckfall.md)), Lizenz, CI (cargo-deny, Geheimnissuche, **reproduzierbarer Build auf zwei Bauumgebungen, eingebettete SBOM mit `cargo auditable`, CycloneDX, SLSA-Herkunft, signiertes Release-Manifest**, [46](../docs/46-lieferkette-sicherheitsnachweise.md)), `sedat-kern` aus sedat übernehmen, Let's Encrypt DNS-01 für alle Namen, PostgreSQL mit TLS (PQC) und Bereitschaftsknoten, Rollen, Staging; Test Windows-TLS (O-13) | Handshake X25519MLKEM768 an allen Eingängen und zur Datenbank; JOU-01 |
 | 2 | Journal | geschützte Funktion `journal.buchen()`, ppc-ledger, ppc-signer, ppc-verify, Tagessiegel, WORM, öffentliche Siegel, Nummernkreise | JOU-01 bis JOU-05 |
 | 3 | Belege | ppc-docgen mit Typst-Vorlagen (Rechnung, Gutschrift, Lieferschein, Bestätigung, Mahnung, Angebot), PDF/A, ebInterface 6.1, UBL; Mails über M-Con | BEL-01 bis BEL-07 |
-| 4 | Katalog, Import, Preis | Schemas, Pflichtangaben, Artikelgruppen, zwei Feeds, Zuordnung, Kalkulation, Rabatte inkl. Zahlart, Schutzregeln, Kompatibilitätsmerkmale, Lieferzeit-Historie; **Läger, Lagerorte, Distributoren als externe Lagerorte** (SV-16), **Zusatzleistungen je Artikelgruppe** (SV-17), Staffelpreise ab 11 Stück (SV-09) | IMP-01 bis IMP-03, KOM-01; 20 Produkte kalkuliert |
-| 5 | Admin-App Grundgerüst | Admin-API, Admin-MCP, Passkey-Anmeldung und -Bestätigung, Katalog, Preise, Kunden, Aufträge auf Rechnung, Journal lesen; **Ablaufansicht** aus den Zustandsmodellen (SV-19) | ADM-01 bis ADM-03 |
+| 4 | Katalog, Import, Preis | Schemas, Pflichtangaben, Artikelgruppen, zwei Feeds, Zuordnung, Kalkulation, Rabatte inkl. Zahlart, Schutzregeln, Kompatibilitätsmerkmale, Lieferzeit-Historie; **Läger, Lagerorte, Distributoren als externe Lagerorte** (SV-16), **Zusatzleistungen je Artikelgruppe** (SV-17), Staffelpreise ab 11 Stück (SV-09) Seit 1.0.18: Lieferantenkategorien, Lagerregel je Artikel, Auswahlregel, virtueller Distributor in ShopTest ([48](../docs/48-admin-aufgaben-lager-lieferanten.md)). | IMP-01 bis IMP-03, KOM-01; 20 Produkte kalkuliert |
+| 5 | Admin-App Grundgerüst | Admin-API, Admin-MCP, Passkey-Anmeldung und -Bestätigung, Katalog, Preise, Kunden, Aufträge auf Rechnung, Journal lesen; **Ablaufansicht** aus den Zustandsmodellen (SV-19) Seit 1.0.18: Startseite „Offene Punkte“ mit Ticket ([48](../docs/48-admin-aufgaben-lager-lieferanten.md)). | ADM-01 bis ADM-03 |
 | 6 | Buchführung, Bank | ppc-buerf, Testimport bei der Steuerberatung, ppc-bank (camt-Abgleich), offene Posten, Skonto, Steuer-Regeltabelle, OSS-Grundlage | BUE-01 bis BUE-03, ZAH-07 bis ZAH-09 → **Start 0: interne Auftragsabwicklung** (Direktkunden, Rechnung, E-Rechnung, Journal, BuErf) |
 | 7 | Seiten | seda 0.2.4 einrichten (zwei Instanzen), externe Status-VM und `status.ppcshop.online`, ppc-sitegen, ppc-pubd, Layout-Vertrag, Produkt- und Paket-Template mit Pflichtblöcken, Medien (Bilder, 3D), Inhalte aus Markdown | KAT-01 bis KAT-09, SED-01 bis SED-05 |
 | 8 | Konto | ppc-edge mit sedat-kern bzw. hinter sedat-dienste (O-60), Passkeys, Firmen und Firmenbenutzer, Kundenakte, Widerruf ohne Anmeldung, DSGVO, ALTCHA; **Kontobestätigung** (Admin, WhatsApp, UID; KI-Anruf später), mehrere Lieferadressen und Packstationen (SV-01, SV-23) | KON-01 bis KON-12, SEC-02, SEC-03 |
-| 9 | Kasse | Warenkorb, Kasse, Pflichtinformationen, Zahlart-Rabatte, Lieferprognose, Kompatibilitätswarnung, UID Stufe 2, Bestellbutton, Bestätigung; Geräte nur komplett mit Einrichtung und Lieferung vor Ort (SV-17), Servicezeiten und Betriebsurlaub (SV-21); **Kassenstand mit Prüfsumme, Prüfkette K-01 bis K-20, Änderungsdialog, Fristenlauf und Reservierungen mit Ablaufzeit** ([47](../docs/47-ablaeufe-rueckfaelle.md)) | KAS-01 bis KAS-16, RUE-01 |
+| 9 | Kasse | Warenkorb, Kasse, Pflichtinformationen, Zahlart-Rabatte, Lieferprognose, Kompatibilitätswarnung, UID Stufe 2, Bestellbutton, Bestätigung; Geräte nur komplett mit Einrichtung und Lieferung vor Ort (SV-17), Servicezeiten und Betriebsurlaub (SV-21); **Kassenstand mit Prüfsumme, Prüfkette K-01 bis K-20, Änderungsdialog, Fristenlauf und Reservierungen mit Ablaufzeit** ([47](../docs/47-ablaeufe-rueckfaelle.md)) Seit 1.0.18: Lieferantenwechsel bei Ablehnung, „kein Lieferant mehr“ mit Kundenmitteilung (RF-22 bis RF-31). | KAS-01 bis KAS-16, RUE-01 |
 | 10 | Lieferung | Zustell-API, Paketseite und QR-Etikett mit Pinguin, **Zustellseite im Browser** (Grundfunktionen), Signierseite, **Zustellstaffel mit PLZ-Fahrzeittabelle und Anzeige im Konto**, Abstellen mit Foto, Touren, Lieferstörungen, Wareneingangskontrolle | LIE-01 bis LIE-05, LIE-08 bis LIE-10 → **Start 1: Firmen- und Direktkunden auf Rechnung** |
 | 11 | Verträge | Abos, Hosting, Colocation, Abrechnungslauf, SEPA-Mandate, pain.008, Rücklastschriften, Mahnwesen, Kunden- und Leistungssperre | VER-01 bis VER-08, SEP-01 bis SEP-04, MAH-01 bis MAH-04 |
 | 12 | Online-Zahlung | **Zahlungs-API `ppc-pay` mit Plugin-Protokoll**, Plugin `pay-stripe`, Simulator-Plugin, ppc-payhook, Erstattungen nur per pain.001 mit vereinbartem Erstattungsweg, Rückbuchungen | ZAH-01 bis ZAH-06, ZAH-10, ZAH-11 |
@@ -2373,11 +2380,14 @@ Verzögern sich Vorlaufpunkte, verschieben sich nur die Starttermine.
 | O-91 | ~~Zeitgrenzen der Abläufe~~ **entschieden 9.12.2026, 01:04:** Sitzung solange aktiv, höchstens 12 h; Kassenstand 30 min; Stripe 30 min; Online-Bestellung 24 h; Vorkasse 3 Werktage; PPC-Freigabe 2 Werktage; Rückgabe 30 Werktage (höchstens 7 Wochen); Zustellung 2 Versuche ([47](../docs/47-ablaeufe-rueckfaelle.md)) | – | erledigt |
 | O-92 | ~~Annahme erst nach Zahlung bzw. Freigabe~~ **entschieden 9.12.2026:** ja; dazu Kunden mit **Sofortannahme** (sofortige automatische Annahme auf Rechnung oder SEPA-Einzug nach Bestätigung von AGB, ARA-Hinweis, elektronischer Zustellung) ([47](../docs/47-ablaeufe-rueckfaelle.md), A-06) | – | erledigt |
 | O-93 | ~~Preisschutz während Freigaben~~ **entschieden 9.12.2026:** Preis wird mit dem Bestellbutton festgeschrieben und ändert sich bis zur Freigabe nicht mehr ([47](../docs/47-ablaeufe-rueckfaelle.md), A-07) | – | erledigt |
-| O-94 | **Neu 1.0.15:** Artikel „vorübergehend nicht bestellbar“, wenn der Mindestaufschlag unterschritten ist und die manuelle Preisfreigabe aussteht ([47](../docs/47-ablaeufe-rueckfaelle.md), A-26) | Wolfgang Preier | Stufe 2 |
+| O-94 | ~~Artikel vorübergehend nicht bestellbar~~ **entschieden 9.12.2026, 13:33:** ja; dazu Seite „Offene Punkte“ mit Ticket für alle Admin-Entscheidungen, Lagerregel je Artikel, Lieferantenkategorien und automatische Ersatzwahl ([48](../docs/48-admin-aufgaben-lager-lieferanten.md)) | – | erledigt |
 | O-95 | ~~Stundensatz in den NLnet-Anträgen~~ **entschieden 9.12.2026: 75 €/h** ([foerderung/](../foerderung/README.md)) | – | erledigt |
 | O-96 | ~~Antragsteller je Förderprogramm~~ **entschieden 9.12.2026:** frei wählbar, beide Firmen gehören Wolfgang Preier. Vorschlag: NLnet über das Einzelunternehmen (dort entsteht und läuft PPCShop); FFG über die Firma, die laut FFG-Erstgespräch förderfähig ist und Entwicklung und Kosten trägt ([Checkliste](../foerderung/checkliste-einreichung.md)) | – | erledigt |
 | O-97 | ~~Reihenfolge der Anträge~~ **entschieden 9.12.2026:** NLnet A, B, C bis 3.1.2027, danach FFG | – | erledigt |
 | O-98 | ~~Erkennen des Sitzungsendes~~ **entschieden 9.12.2026, 02:17:** Abschiedssignal beim Verlassen der Seite und keine Folgeanfrage binnen 2 min → Ende; ohne Signal Ende nach **1 h** ohne Lebenszeichen; höchstens 12 h ([47](../docs/47-ablaeufe-rueckfaelle.md), A-03) | – | erledigt |
+| O-99 | **Neu 1.0.18:** Kalkulation mit dem Lieferanten, den die Auswahlregel mit Kategorien heute wählen würde (nicht mit dem billigsten aller Lieferanten) ([48](../docs/48-admin-aufgaben-lager-lieferanten.md) 4.2) | Wolfgang Preier | Woche 4 |
+| O-100 | **Neu 1.0.18:** Kunde wählt bei „kein Lieferant mehr“ binnen 14 Tagen nicht: Zeile bleibt storniert, bereits Bezahltes wird zurückgezahlt (Firmen auf Wunsch Guthaben) ([48](../docs/48-admin-aufgaben-lager-lieferanten.md) 5.3) | Wolfgang Preier | Woche 9 |
+| O-101 | **Neu 1.0.18:** Automatische Nachbestellung beim Mindestlager ohne Bestätigung; Vorschlag: zum Start aus, später je Artikel einschaltbar ([48](../docs/48-admin-aufgaben-lager-lieferanten.md) 3.3) | Wolfgang Preier | Woche 4 |
 
 Entfallen gegenüber 0.4.1: O-10 (Hosting bei Malama, das Rechenzentrum stellt PPC selbst), O-11, O-16, O-17 (Barcode-Erkennung, jetzt eingebundene Bibliothek).
 
@@ -4701,6 +4711,8 @@ Kap. 07 rechnet den Listenpreis weiter mit **Aufschlag**; die Schutzregel heißt
 
 ### 4. Beschaffung und Bestand
 
+> **Verbindlich (seit 1.0.18):** Die Auswahlregel mit **Lieferantenkategorien** (bevorzugt, nur wenn nötig, vermeiden) und die **Lagerregel je Artikel** stehen in [48](../docs/48-admin-aufgaben-lager-lieferanten.md). Die Kategorie kommt vor dem Preis; der folgende Absatz gilt nur noch **innerhalb** einer Kategorie.
+
 **Eine Beschaffungsregel** (ersetzt die unterschiedlichen Aussagen in Kap. 07 und 09): Unter den Quellen, die den **zugesagten Liefertermin** einhalten, gewinnt der niedrigste effektive EK; hält keine den Termin, gewinnt die schnellste, und der Kunde wird informiert. Wolfgang kann im Einzelfall anders wählen.
 
 **Distributor ist kein Lager:** Verfügbarkeit beim Distributor heißt `lieferbar_extern` mit Lieferzeit; sie zählt **nicht** als eigener Bestand, wird nicht inventiert und nicht bewertet (Kap. 38 korrigiert).
@@ -4736,7 +4748,7 @@ Die Akte zeigt immer die **nächste erforderliche Aktion**. Die Zustandsmodelle 
 
 ### 7. Zentrale Aufgabenliste
 
-Die **Startseite der Admin-App** ist „Meine Aufgaben“, automatisch aus allen Abläufen: Zahlungsabweichung prüfen, Wareneingang kontrollieren, Seriennummern erfassen, Zustellungen bündeln, Angebot freigeben, Monatsexport freigeben, unklare Zahlungen, Fristen (Rücktritt, Gewährleistung), Integritätswarnungen. Jede Aufgabe verlinkt in die betroffene Auftragsakte.
+Die **Startseite der Admin-App** ist „Offene Punkte“ (seit 1.0.18, mit Ticket im IT-Ticketsystem und Katalog aller Typen in [48](../docs/48-admin-aufgaben-lager-lieferanten.md) Abschnitt 2), automatisch aus allen Abläufen: Zahlungsabweichung prüfen, Wareneingang kontrollieren, Seriennummern erfassen, Zustellungen bündeln, Angebot freigeben, Monatsexport freigeben, unklare Zahlungen, Fristen (Rücktritt, Gewährleistung), Integritätswarnungen. Jede Aufgabe verlinkt in die betroffene Auftragsakte.
 
 ### 8. Mail: angenommen ist nicht zugestellt
 
@@ -5347,6 +5359,7 @@ Diese Regeln gelten immer. Bei den einzelnen Abläufen steht nur noch, was davon
 | G-08 | **Neu prüfen statt vertrauen:** Bevor ein Schritt etwas Verbindliches tut (bestellen, freigeben, zahlen, versenden), prüft er die Regeln **neu** mit den aktuellen Daten, nicht mit dem, was vorher angezeigt wurde. Ergebnis anders → der Mensch entscheidet neu. | Zwischen Anzeigen und Klicken kann sich alles ändern. |
 | G-09 | **Ein Mensch, wenn die Maschine nicht weiter weiß:** Jeder Ablauf endet im schlimmsten Fall als Aufgabe für einen Admin, nie in einem stillen Hängenbleiben. | Wolfgang will alles an einem Ort sehen. |
 | G-10 | **Mitteilungen sind selbst ein Ablauf (A-28):** „angenommen“ ist nicht „zugestellt“. Rechtlich wichtige Mitteilungen liegen zusätzlich im Konto. | Mails gehen verloren. |
+| G-11 | **Jede Admin-Entscheidung ist ein offener Punkt** (neu 1.0.18, [48](../docs/48-admin-aufgaben-lager-lieferanten.md)): Wartet ein Ablauf auf einen Admin, steht er auf der Seite „Offene Punkte“ und als Ticket im IT-Ticketsystem, mit Frist und dem, was nach der Frist automatisch passiert. „Aufgabe“ heißt in diesem Kapitel immer ein solcher offener Punkt. | Nichts bleibt liegen, weil es niemand gesehen hat. |
 
 #### Zeitgrenzen auf einen Blick
 
@@ -5526,7 +5539,7 @@ Jeder Schritt liefert eines von fünf Ergebnissen:
 | K-04 | **Angebotspreis:** Positionen aus einem Angebot behalten ihren Preis bis zum Ablauf (14 Tage); ist das Angebot inzwischen abgelaufen, gilt der Listenpreis | [42](../docs/42-geschaeftsregeln-ablaeufe.md), A-23 | Bestätigung nötig |
 | K-05 | **Menge:** Höchstmenge je Artikel und Kunde, Verpackungseinheit, Mindestmenge | [08](../docs/08-zahlung.md) | Bestätigung nötig (Menge wird auf das Erlaubte gesetzt) |
 | K-06 | **Staffelpreis** (ab 11 Stück): Menge geändert → Staffel neu | [35](../docs/35-verkauf-firmenfunktionen.md) | Hinweis oder Bestätigung |
-| K-07 | **Verfügbarkeit und Lieferzeit:** eigener Bestand frei, sonst schnellste Quelle laut Beschaffungsregel; zugesagter Termin noch haltbar | [42](../docs/42-geschaeftsregeln-ablaeufe.md), Abschnitt 4 | Hinweis (später lieferbar) oder Bestätigung (Termin nicht mehr haltbar, Teillieferung?) |
+| K-07 | **Verfügbarkeit und Lieferzeit:** eigener Bestand frei, sonst Lieferant laut Auswahlregel mit Kategorien; Lagerregel des Artikels („Mindestlager“ oder „extern genügt“); zugesagter Termin noch haltbar | [48](../docs/48-admin-aufgaben-lager-lieferanten.md), Abschnitte 3 und 4 | Hinweis (später lieferbar) oder Bestätigung (Termin nicht mehr haltbar, Teillieferung?) |
 | K-08 | **Pflicht-Zusatzleistungen:** Drucker, PC, Laptop, Server nur mit Einrichtung und Zustellung vor Ort | [09](../docs/09-lieferung.md) | Hindernis, wenn entfernt; Hinweis, wenn automatisch ergänzt |
 | K-09 | **Aktionscode:** gültig (Zeitraum, Mindestwert, ausgenommene Artikel), höchstens einer je Bestellung | [35](../docs/35-verkauf-firmenfunktionen.md) | Bestätigung nötig, wenn abgelaufen oder Mindestwert unterschritten |
 | K-10 | **Gutscheine:** noch nicht eingelöst, Restwert | [35](../docs/35-verkauf-firmenfunktionen.md) | Bestätigung nötig |
@@ -5733,13 +5746,14 @@ Beide Freigaben sind **getrennt**: Die Firmenfreigabe schützt den Kunden vor ei
 
 #### A-13 Beschaffung beim Distributor
 
-**Schritte:** Auftrag angenommen, kein freier eigener Bestand → Beschaffungsregel ([42](../docs/42-geschaeftsregeln-ablaeufe.md), Abschnitt 4) wählt die Quelle → Bestellung beim Distributor `beabsichtigt` → Portal, Mail oder Schnittstelle → `bestätigt` mit Liefertermin.
+**Schritte:** Auftrag angenommen, kein freier eigener Bestand → Auswahlregel mit **Lieferantenkategorien** (bevorzugt, nur wenn nötig, vermeiden; [48](../docs/48-admin-aufgaben-lager-lieferanten.md) Abschnitt 4) wählt den Lieferanten → Bestellung beim Distributor `beabsichtigt` → Portal, Mail oder Schnittstelle → `bestätigt` mit Liefertermin.
 
 | Rückfall | Was passiert |
 |---|---|
 | AB durch Kunden | siehe A-06 „AB nach Annahme“: noch nicht beim Distributor bestellt → kostenlos; schon bestellt → Admin entscheidet (Storno beim Distributor oder Lagerware). |
-| ZU: Distributor bestätigt nicht binnen 1 Werktag | Aufgabe; Abgleich beim Distributor (G-03), keine zweite Bestellung. |
-| FE: Distributor kann nicht liefern | nächste Quelle nach der Regel; hält keine den zugesagten Termin, Mail an den Kunden mit neuem Termin und den Möglichkeiten „warten“, „Teillieferung“, „Position stornieren“ (bei Privat ohne Kosten; bei Firma ebenso, weil PPC den Termin nicht hält). |
+| ZU: Distributor bestätigt nicht binnen 1 Werktag | Offener Punkt; Abgleich beim Distributor (G-03). Ergibt er „keine Bestellung“, gilt das als Ablehnung (nächste Zeile); bei „unklar“ kein Wechsel, keine zweite Bestellung. |
+| FE: Lieferant lehnt ab (aus welchem Grund auch immer) | **automatisch** der nächste Lieferant, zuerst in derselben Kategorie, sonst in der nächstschlechteren ([48](../docs/48-admin-aufgaben-lager-lieferanten.md) Abschnitt 5). Hält keiner den zugesagten Termin, Mail an den Kunden mit neuem Termin und den Möglichkeiten „warten“, „Teillieferung“, „Position stornieren“ (bei Privat ohne Kosten; bei Firma ebenso, weil PPC den Termin nicht hält). |
+| FE: kein Lieferant mehr übrig | Zeile storniert, Kunde **sofort** informiert mit den Möglichkeiten: anderes Produkt wählen, Gutschrift (Guthaben oder Rückzahlung), bei Rechnung bzw. SEPA Zeile oder ganzen Auftrag stornieren ([48](../docs/48-admin-aufgaben-lager-lieferanten.md) Abschnitt 5.3). AUFTRAGSZEILE_NICHT_LIEFERBAR. |
 | FE: Einkaufspreis gestiegen nach der Annahme | **Der Verkaufspreis bleibt**, das Risiko trägt PPC (der Vertrag ist geschlossen). Fällt der Deckungsbeitrag unter 5 %, entsteht nur eine Aufgabe zur Information. |
 | OK | Ware unterwegs, Liefertermin in der Auftragsakte. |
 
@@ -5921,7 +5935,7 @@ Alle drei Wege erzeugen **nur einen Warenkorb-Entwurf**; bestellt wird immer in 
 | FE: seda-Seiten nicht neu erzeugt | Kasse rechnet ohnehin neu (K-03); Überwachung meldet veraltete Preisversionen. |
 | OK | PREIS_VEROEFFENTLICHT mit Preisversion; laufende Kassen sehen die Änderung bei der nächsten Prüfung. |
 
-**A-26 Manuelle Preisfreigabe:** Admin-Stufe 3 (Passkey oder Freigabesitzung bis 15 min, [41](../docs/41-architektur-sicherheit-pruefung.md)). Nicht freigegeben nach 24 h → der alte Preis bleibt; ist der Einkaufspreis gestiegen und der Mindestaufschlag unterschritten, wird der Artikel bis zur Entscheidung auf „vorübergehend nicht bestellbar“ gesetzt (Vorschlag, O-94), damit nicht mit Verlust verkauft wird.
+**A-26 Manuelle Preisfreigabe:** Admin-Stufe 3 (Passkey oder Freigabesitzung bis 15 min, [41](../docs/41-architektur-sicherheit-pruefung.md)). Nicht freigegeben nach 24 h → der alte Preis bleibt; ist der Einkaufspreis gestiegen und der Mindestaufschlag unterschritten, wird der Artikel bis zur Entscheidung auf „vorübergehend nicht bestellbar“ gesetzt (**entschieden 9.12.2026, O-94**), damit nicht mit Verlust verkauft wird. Die Preisfreigabe steht als offener Punkt auf der Admin-Seite und als Ticket ([48](../docs/48-admin-aufgaben-lager-lieferanten.md)).
 
 ### 18. Betrieb: A-27 Monatsabschluss, A-28 Mitteilungen, A-29 Schreibstopp, A-30 Release, A-32 Löschung, A-33 Support
 
@@ -6003,6 +6017,7 @@ Jeder Rückfall in diesem Kapitel bekommt mindestens ein Testszenario in [tests/
 | RF-18 | Kundensperre während einer offenen Kasse | A-21, A-05 |
 | RF-19 | Rückruf eines Artikels mit offenen Kassen und Bestellungen | A-35, A-05 |
 | RF-20 | Release mit Rückfall während offener Kassen | A-30 |
+| RF-22 bis RF-31 | Lieferantenwechsel, kein Lieferant mehr, Mindestlager, offene Punkte mit Ticket, O-94 ([48](../docs/48-admin-aufgaben-lager-lieferanten.md) Abschnitt 7) | A-13, A-26 |
 
 ### 21. Entscheidungen und offene Punkte aus diesem Kapitel
 
@@ -6011,7 +6026,250 @@ Jeder Rückfall in diesem Kapitel bekommt mindestens ein Testszenario in [tests/
 | O-91 | Zeitgrenzen | **entschieden 9.12.2026:** Sitzung solange aktiv, höchstens 12 h, Warenkorb endet mit der Sitzung (präzisiert 01:59); Kassenstand 30 min; Stripe 30 min; Online-Bestellung 24 h; Vorkasse 3 Werktage; PPC-Freigabe 2 Werktage; Rückgabe 30 Werktage (höchstens 7 Wochen); Zustellung 2 Versuche |
 | O-92 | Annahme erst nach Zahlung bzw. Freigabe | **entschieden 9.12.2026:** ja; zusätzlich Kunden mit **Sofortannahme** (normale Kasse mit AGB, ARA-Hinweis, elektronischer Zustellung, dann sofortige automatische Annahme auf Rechnung oder SEPA-Einzug) |
 | O-93 | Preis während der Freigabe | **entschieden 9.12.2026:** Preis wird mit dem Bestellbutton festgeschrieben und ändert sich bis zur Freigabe nicht mehr |
-| O-94 | „Vorübergehend nicht bestellbar“, wenn der Mindestaufschlag unterschritten ist und die Preisfreigabe aussteht (A-26) | Vorschlag, offen |
+| O-94 | „Vorübergehend nicht bestellbar“, wenn der Mindestaufschlag unterschritten ist und die Preisfreigabe aussteht (A-26) | **entschieden 9.12.2026:** ja; alle Admin-Entscheidungen als offene Punkte mit Ticket ([48](../docs/48-admin-aufgaben-lager-lieferanten.md)) |
+
+## 48 Admin-Aufgaben, Mindestlager und Lieferantenwahl
+
+Fassung 1.0.18 · neu am 9. Dezember 2026 · Vorgabe Wolfgang Preier vom 9.12.2026, 13:33 Uhr. Ergänzt [42](../docs/42-geschaeftsregeln-ablaeufe.md) (Abschnitte 4 und 7), [47](../docs/47-ablaeufe-rueckfaelle.md) (A-06, A-13, A-26), [07](../docs/07-import-preis.md), [11](../docs/11-support-nachverfolgung.md) und [13](../docs/13-administration.md). Grafik: [24 Lieferantenwahl](../diagramme/24_lieferantenwahl.png).
+
+> **Verbindlich (seit 1.0.18):** Wo dieses Kapitel und ältere Kapitel sich unterscheiden, gilt dieses Kapitel. Das betrifft vor allem die Beschaffungsregel in Kap. 42 Abschnitt 4: Die **Lieferantenkategorie** kommt jetzt **vor** dem Preis.
+
+### 1. Worum es geht
+
+Drei Vorgaben vom 9.12.2026 hängen zusammen:
+
+1. **Alles, was der Admin entscheiden muss, steht an einem Ort**: auf der Seite „Offene Punkte“ der Admin-App, und zusätzlich als Ticket im IT-Ticketsystem.
+2. **Jeder Artikel hat eine Lagerregel**: einen Mindestlagerstand je Lager, oder die Angabe, dass es reicht, wenn ein zugelassener Lieferant Bestand hat.
+3. **Lieferanten haben Kategorien** (bevorzugt, nur wenn nötig, vermeiden). Bestellt wird in dieser Reihenfolge. Lehnt ein Lieferant ab, wählt der Shop automatisch den nächsten. Bleibt keiner übrig, wird die Position storniert und der Kunde sofort informiert, mit Wahlmöglichkeiten.
+
+Begriffe: **Lieferant** heißt hier jeder Distributor oder Händler, bei dem PPC einkauft. **Zugelassen** ist ein Lieferant für einen Artikel, wenn die Zuordnung Händlerartikel ↔ Artikel bestätigt ist ([07](../docs/07-import-preis.md)) und der Lieferant nicht gesperrt ist.
+
+### 2. Seite „Offene Punkte“ (Admin-Aufgaben)
+
+#### 2.1 Grundsatz
+
+Die Startseite der Admin-App ([13](../docs/13-administration.md), [42](../docs/42-geschaeftsregeln-ablaeufe.md) Abschnitt 7) heißt **„Offene Punkte“**. Jeder Ablauf, der eine Entscheidung oder Handlung eines Admins braucht, legt dort automatisch einen Eintrag an. Kein Ablauf darf auf einen Admin warten, ohne dass ein offener Punkt existiert. Das ist eine neue Grundregel, die für alle Abläufe in Kap. 47 gilt (**G-11**).
+
+Dieselbe Liste gibt es als Webseite `admin.ppcshop.online/offene-punkte` (nur Büronetz bzw. Büro-VPN, O-30) und über den Admin-MCP (nur lesen; entscheiden nur mit Passkey).
+
+#### 2.2 Inhalt eines offenen Punkts
+
+| Feld | Inhalt |
+|---|---|
+| Nummer | `OP-<Jahr>-<laufend>`, eindeutig |
+| Typ | aus dem Katalog in 2.4 |
+| Bezug | Auftrag, Auftragszeile, Artikel, Lager, Lieferant, Kunde, Vertrag, Release (mit Link) |
+| Worum es geht | ein Satz, erzeugt aus dem Ablauf |
+| Was zu tun ist | die möglichen Entscheidungen als Schaltflächen (z. B. „freigeben“, „ablehnen“, „nachbestellen“) |
+| Frist | Zeitpunkt, bis wann entschieden sein muss, und was danach automatisch passiert |
+| Priorität | normal, dringend (Frist in weniger als 1 Werktag oder Kunde wartet), kritisch (gesetzliche Frist, Sicherheit) |
+| Admin-Stufe | welche Stufe die Entscheidung braucht ([41](../docs/41-architektur-sicherheit-pruefung.md)) |
+| Ticket | Ticketnummer im IT-Ticketsystem und Link |
+| Status | offen, in Arbeit (wer), erledigt (Entscheidung, wer, wann), hinfällig (Grund, z. B. Kunde hat selbst storniert) |
+
+Es gibt **höchstens einen offenen Punkt je Typ und Bezug**. Tritt dieselbe Lage erneut auf (z. B. Mindestlager wieder unterschritten), wird der bestehende Punkt aktualisiert, nicht ein zweiter angelegt.
+
+#### 2.3 Ticket im IT-Ticketsystem
+
+Jeder offene Punkt erzeugt über die Ticketschnittstelle ([11](../docs/11-support-nachverfolgung.md)) ein Ticket:
+
+- `POST /tickets` mit `shop_ref` = Nummer des offenen Punkts (Idempotenz: kein doppeltes Ticket), Kategorie „Admin-Entscheidung“, Priorität wie oben, Bezug, Frist und Link auf die Admin-Seite. Personendaten nur so weit nötig (Kundennummer statt Name, wo möglich).
+- Ändert sich der Punkt (Frist, Priorität, erledigt), schreibt der Shop einen Kommentar; ist er erledigt, wird das Ticket mit der Entscheidung geschlossen.
+- **Entschieden wird immer im Shop**, weil nur dort Admin-Stufe, Passkey und Journal greifen. Schließt jemand das Ticket im Ticketsystem, ohne im Shop zu entscheiden, bleibt der offene Punkt offen und der Shop öffnet das Ticket wieder mit dem Hinweis „Entscheidung im Shop fehlt“.
+- Ist das Ticketsystem nicht erreichbar, steht der Punkt trotzdem sofort auf der Seite; das Ticket wird aus der Warteschlange nachgereicht (Kap. 11, Ausfall).
+
+#### 2.4 Katalog der Typen
+
+| Typ | Auslöser | Mögliche Entscheidungen | Frist und Automatik |
+|---|---|---|---|
+| **Bestellung wartet auf PPC-Freigabe** | A-08 | freigeben, ablehnen, Angebot statt Bestellung | 2 Werktage, „dringend“ nach 1; danach erlischt die Bestellung (O-91) |
+| **Firmenfreigabe überfällig** (nur Hinweis) | A-07, 10 Tage ohne Entscheidung beim Kunden | Kunden erinnern, nichts tun | Bestellung erlischt nach 14 Tagen |
+| **Offene Bestellung ohne Fortschritt** | Auftrag angenommen, aber nach 2 Werktagen weder bestellt noch kommissioniert | Ursache klären, Lieferant wählen | täglich neu bewertet |
+| **Storno-Anfrage** | A-06 „AB nach Annahme“ bei bestellter Ware | Storno beim Lieferanten, Lagerware, ablehnen | 1 Werktag |
+| **Preisfreigabe** | A-26 | Preis freigeben, ablehnen | 24 h; Artikel bis dahin „vorübergehend nicht bestellbar“, wenn der Mindestaufschlag unterschritten ist (**O-94 entschieden**) |
+| **Mindestlager unterschritten** | Abschnitt 3 | nachbestellen (Menge, Lieferant vorgeschlagen), Mindestlager ändern, ignorieren bis Datum | sofort sichtbar; „dringend“, wenn der freie Bestand 0 ist |
+| **Kein Lieferant mehr verfügbar** | Abschnitt 5 | nur Hinweis, Kunde ist schon informiert; ggf. Ersatzartikel anlegen | – |
+| **Lieferant bestätigt nicht** | A-13, 1 Werktag ohne Bestätigung | Abgleich, als abgelehnt werten | 1 Werktag |
+| **Lieferung überfällig** | A-14 | beim Lieferanten nachfragen, Kunde informieren | täglich |
+| **Ausweichen auf „vermeiden“** | Abschnitt 4: Bestellung ginge nur noch an einen Lieferanten der Kategorie „vermeiden“ | Hinweis; bestellt wird trotzdem automatisch (Vorgabe) | – |
+| **Deckungsbeitrag unter 5 %** | A-13 nach Lieferantenwechsel | Hinweis | – |
+| Zahlungen | unklare Zahlung, Zahlungsabweichung, Rückbuchung (A-09 bis A-12) | zuordnen, erstatten | je Ablauf |
+| Rückabwicklung | Widerruf mit Fehlern, RMA, Erstattung fehlgeschlagen (A-18 bis A-20, A-31) | je Ablauf | gesetzliche Fristen |
+| Ware | Eingangsabweichung, Transportschaden, doppelte Seriennummer, Inventurdifferenz (A-14, A-36) | je Ablauf | – |
+| Pflichten | Pflichtenkalender, Schwachstellen SW, Vorfälle VF, Rückruf ([44](../docs/44-herstellerpflichten-konformitaet.md), [46](../docs/46-lieferkette-sicherheitsnachweise.md)) | je Ablauf | gesetzlich, z. B. 24 h (kritisch) |
+| Betrieb | Feed-Fehler, Siegel, Integritätswarnung, Schreibstopp, Release | je Ablauf | – |
+
+Der Katalog ist im Code als Aufzählung festgelegt; die Tabelle hier und die Hilfe in der Admin-App werden daraus erzeugt. Ein neuer Ablauf, der einen Admin braucht, ist erst fertig, wenn er einen Typ in diesem Katalog hat (Abnahmekriterium).
+
+#### 2.5 Rückfälle der Seite selbst
+
+| Rückfall | Was passiert |
+|---|---|
+| AB | Ein Admin übernimmt einen Punkt („in Arbeit“) und gibt ihn zurück: Status wieder offen, Vermerk. |
+| ZU | Frist läuft ab: die im Typ festgelegte Automatik greift (z. B. Bestellung erlischt). Gibt es keine Automatik, steigt die Priorität auf „dringend“ und Wolfgang bekommt eine Mail. |
+| FE | Ticketsystem nicht erreichbar: Warteschlange (2.3). Admin-App nicht erreichbar: Webseite oder Admin-MCP. |
+| OK | Entscheidung mit Passkey, Ereignis im Journal, Ticket geschlossen. |
+
+Journal: AUFGABE_ANGELEGT und AUFGABE_ABGESCHLOSSEN (Typ, Bezug, Entscheidung, Dauer). So ist nachweisbar, wie schnell reagiert wurde (z. B. bei Meldefristen nach [46](../docs/46-lieferkette-sicherheitsnachweise.md)).
+
+### 3. Lagerregel je Artikel
+
+#### 3.1 Zwei Arten
+
+Jeder lagerfähige Artikel bekommt **je Lager** eine Lagerregel (Schema `lager`, Tabelle `artikel_lagerregel`):
+
+| Art | Bedeutung | Pflichtfelder |
+|---|---|---|
+| **Mindestlager** | PPC hält den Artikel selbst vorrätig. Fällt der **freie Bestand** (Bestand minus Reservierungen und feste Zuordnungen) unter den Mindestlagerstand, entsteht der offene Punkt „Mindestlager unterschritten“. | Mindestlagerstand (≥ 1), Zielbestand für den Nachbestellvorschlag, Verpackungseinheit |
+| **Extern genügt** | PPC hält keinen eigenen Bestand vor. Es genügt, wenn **mindestens ein zugelassener Lieferant** einen Lagerstand > 0 meldet. | – (Mindestlagerstand 0) |
+
+Ein neuer Artikel ist erst **veröffentlichbar** ([13](../docs/13-administration.md)), wenn für jedes Lager eine Lagerregel eingetragen ist. Derzeit gibt es ein Lager (SV-16); weitere Läger bekommen ihre eigene Regel ([38](../docs/38-mehrere-laeger-aufwand.md)). Dienstleistungen, Abos und Pakete haben keine Lagerregel; Pakete erben die Verfügbarkeit ihrer Bestandteile.
+
+#### 3.2 Was der Kunde sieht (Verfügbarkeit, K-07)
+
+| Lage | Anzeige | Bestellbar |
+|---|---|---|
+| Freier eigener Bestand > 0 | „Auf Lager“ mit Menge bis 10, darüber „mehr als 10“ | ja |
+| Eigener Bestand 0, ein zugelassener Lieferant > 0 | „Lieferbar in x bis y Tagen“ (Prognose, [07](../docs/07-import-preis.md)) | ja |
+| Eigener Bestand 0, alle zugelassenen Lieferanten 0 oder ohne aktuelle Meldung (älter als 48 h, A-25) | „Derzeit nicht bestellbar“, Knopf „Benachrichtigen, wenn lieferbar“ | nein |
+| Artikel gesperrt (Rückruf, Preisfreigabe ausstehend, O-94) | „Vorübergehend nicht bestellbar“ | nein |
+
+Die Prüfkette in der Kasse (K-07 Verfügbarkeit, [47](../docs/47-ablaeufe-rueckfaelle.md)) rechnet genau mit dieser Tabelle.
+
+#### 3.3 Nachbestellvorschlag
+
+Beim Punkt „Mindestlager unterschritten“ schlägt der Shop vor:
+
+- **Menge** = Zielbestand − freier Bestand − bereits offene Lieferantenbestellungen, aufgerundet auf die Verpackungseinheit.
+- **Lieferant** nach der Reihenfolge in Abschnitt 4.
+
+Der Admin bestätigt mit einem Klick, ändert Menge oder Lieferant, oder stellt den Punkt bis zu einem Datum zurück. Eine **automatische Nachbestellung ohne Bestätigung** ist vorbereitet, aber zum Start aus (Vorschlag **O-101**).
+
+### 4. Lieferantenkategorien und Reihenfolge
+
+#### 4.1 Kategorien
+
+Jeder Lieferant hat genau eine Kategorie; je Artikel kann sie abweichend festgelegt werden (z. B. ein sonst bevorzugter Distributor ist für Drucker zu vermeiden):
+
+| Kategorie | Bedeutung |
+|---|---|
+| **1 bevorzugt** | erste Wahl |
+| **2 nur wenn nötig** | nur, wenn kein bevorzugter Lieferant liefern kann |
+| **3 vermeiden** | nur, wenn sonst gar keiner liefern kann; erzeugt einen Hinweis auf der Seite „Offene Punkte“ |
+
+Weitere Kategorien sind möglich (die Vorgabe lautet „mindestens drei“); die Reihenfolge ist eine Zahl, neue Kategorien lassen sich dazwischen einfügen. Änderungen einer Kategorie: Admin-Stufe 2, Journal LIEFERANTENKATEGORIE_GEAENDERT.
+
+#### 4.2 Auswahlregel (ersetzt Kap. 42 Abschnitt 4)
+
+Für jede Auftragszeile, die nicht aus eigenem Bestand bedient wird, und für jeden Nachbestellvorschlag:
+
+1. **Kandidaten:** alle zugelassenen Lieferanten des Artikels mit Lagerstand > 0 (oder bestätigter Lieferzeit) und aktueller Meldung, die diese Zeile **noch nicht abgelehnt** haben.
+2. **Kategorie zuerst:** nur Kandidaten der besten vorhandenen Kategorie.
+3. **Innerhalb der Kategorie** wie bisher: unter denen, die den zugesagten Liefertermin halten, der niedrigste effektive Einkaufspreis; hält keiner den Termin, der schnellste.
+4. Bleibt in der Kategorie keiner, weiter mit der nächstschlechteren Kategorie, wieder ab Schritt 3.
+
+Wolfgang kann im Einzelfall anders wählen (Admin-Stufe 2, Begründung im Journal).
+
+**Folge für den Verkaufspreis:** Die Kalkulation ([07](../docs/07-import-preis.md), A-25) rechnet mit dem Lieferanten, den diese Regel **heute** wählen würde, nicht mit dem billigsten aller Lieferanten. Sonst würde der Shop mit dem Preis eines Lieferanten werben, bei dem er gar nicht bestellt (Vorschlag **O-99**).
+
+### 5. Ablehnung durch einen Lieferanten
+
+#### 5.1 Ablauf (neu in A-13)
+
+Ein Lieferant „lehnt ab“, wenn er die Bestellung ausdrücklich ablehnt (aus welchem Grund auch immer: kein Bestand, Artikel ausgelaufen, Kreditlimit, Fehler), wenn er nur einen Teil bestätigt (der Rest gilt als abgelehnt), oder wenn er nach 1 Werktag nicht bestätigt **und** der Abgleich ergibt, dass keine Bestellung bei ihm besteht (G-03: nie blind doppelt bestellen).
+
+```
+Bestellung an Lieferant L1 (Kategorie 1)
+   │ abgelehnt
+   ▼
+nächster Kandidat in Kategorie 1? ── ja ──► Bestellung an L2
+   │ nein
+   ▼
+nächster Kandidat in Kategorie 2, dann 3? ── ja ──► Bestellung an L3
+   │ nein
+   ▼
+kein Lieferant mehr: Zeile nicht lieferbar (5.3)
+```
+
+Jeder Wechsel geschieht **automatisch und sofort**, ohne auf den Admin zu warten. Journal je Schritt: LIEFERANTENBESTELLUNG_ABGELEHNT (Lieferant, Grund), LIEFERANT_GEWECHSELT (von, nach, Kategorie).
+
+#### 5.2 Folgen eines Wechsels
+
+| Folge | Regel |
+|---|---|
+| Einkaufspreis höher | Verkaufspreis bleibt (Vertrag geschlossen, A-13); offener Punkt „Deckungsbeitrag unter 5 %“ nur als Hinweis |
+| Liefertermin hält nicht mehr | Mail an den Kunden mit neuem Termin und den Möglichkeiten „warten“, „Teillieferung“, „Position stornieren“ (wie bisher A-13) |
+| Lieferant der Kategorie „vermeiden“ | Hinweis auf „Offene Punkte“ |
+| Teilbestätigung | bestätigte Menge bleibt beim ersten Lieferanten, der Rest läuft durch die Auswahl |
+
+#### 5.3 Kein Lieferant mehr
+
+Bleibt nach allen Kategorien kein Lieferant übrig und ist kein eigener Bestand frei, wird die **betroffene Auftragszeile storniert** (AUFTRAGSZEILE_NICHT_LIEFERBAR, BESTELLUNG_STORNIERT für die Zeile) und der Kunde **sofort** informiert: per Mail, im Kundenkonto und, bei Firmen mit Freigabe, auch an den Freigeber. Die Mail nennt die Zeile, den Grund in einfachen Worten und diese Möglichkeiten:
+
+| Möglichkeit | Wann angeboten | Was passiert |
+|---|---|---|
+| **Anderes Produkt wählen** | immer | Link auf Vorschläge (Nachfolger, ähnliche Artikel, „passt dazu“); das neue Produkt kommt mit **aktuellem** Preis als neue Zeile in diesen Auftrag (eigene kurze Kasse mit Prüfkette, K-01 bis K-20). Preisdifferenz: Mehrbetrag wird nachbelastet bzw. auf die Rechnung gesetzt, Minderbetrag gutgeschrieben |
+| **Gutschrift erhalten** | wenn schon bezahlt (Vorkasse, Stripe, eingezogene Lastschrift) | Gutschrift über die Zeile (GUTSCHRIFT_ERSTELLT). Der Kunde wählt: **Guthaben im Kundenkonto** oder **Rückzahlung** auf dem ursprünglichen Zahlungsweg (A-20). Bei Verbrauchern ist die Rückzahlung der Standard; Guthaben nur, wenn sie es ausdrücklich wählen |
+| **Zeile stornieren** | Kauf auf Rechnung oder SEPA, noch nicht bezahlt | Zeile bleibt storniert, Rechnung bzw. Lastschrift wird um die Zeile gekürzt |
+| **Ganzen Auftrag stornieren** | Kauf auf Rechnung oder SEPA, solange noch nichts versandt ist; bei bezahlten Aufträgen ebenfalls, dann mit Gutschrift über alles | übrige Zeilen werden beim Lieferanten storniert, wo möglich; schon gelieferte Ware folgt A-18/A-19 |
+
+Die übrigen Zeilen des Auftrags laufen weiter, solange der Kunde nichts anderes wählt.
+
+**Frist für die Wahl:** 14 Tage. Wählt der Kunde nicht, bleibt es bei der stornierten Zeile; ist schon bezahlt, wird **zurückgezahlt** (bei Firmen auf Wunsch als Guthaben) (Vorschlag **O-100**). Erinnerung nach 7 Tagen.
+
+Pakete: Fällt ein Bestandteil eines Pakets aus, betrifft das die ganze Paketzeile; der Shop schlägt zuerst ein gleichwertiges Paket mit Ersatzbestandteil vor (Kompatibilitätsprüfung).
+
+Auf der Seite „Offene Punkte“ erscheint ein Hinweis „Kein Lieferant mehr verfügbar“, damit der Admin den Artikel prüft (Zuordnungen, neuer Lieferant, Artikel auslaufen lassen).
+
+#### 5.4 Rückfälle
+
+| Rückfall | Was passiert |
+|---|---|
+| AB durch Kunden während der Suche | wie A-06 „AB nach Annahme“; laufende Lieferantenbestellungen werden storniert, wo möglich |
+| ZU: Lieferant bestätigt nicht | 1 Werktag, dann Abgleich; ergibt er „keine Bestellung“, gilt das als Ablehnung (5.1); ergibt er „unklar“, offener Punkt, **kein** Wechsel (sonst Gefahr der Doppelbestellung) |
+| FE: Schnittstelle des Lieferanten gestört | Bestellung `unklar`, Abgleich; Mail-Vorlage als Rückfallweg ([07](../docs/07-import-preis.md)) |
+| FE: Mail an den Kunden nicht zustellbar | offener Punkt „Kunde nicht erreichbar“, zusätzlich Anzeige im Konto |
+| OK | Lieferant bestätigt; Liefertermin in der Auftragsakte |
+
+### 6. Datenmodell (Auszug)
+
+| Tabelle | Inhalt |
+|---|---|
+| `lager.artikel_lagerregel` | artikel_id, lager_id, art (`mindestlager` / `extern_genuegt`), mindestbestand, zielbestand, verpackungseinheit |
+| `einkauf.lieferant` | lieferant_id, name, kategorie (1, 2, 3 …), gesperrt |
+| `einkauf.lieferant_artikel` | lieferant_id, artikel_id, zugelassen, kategorie_abweichend, letzte_meldung, lagerstand, lieferzeit |
+| `einkauf.bestellversuch` | auftragszeile_id, lieferant_id, zeitpunkt, ergebnis (`bestätigt`, `abgelehnt`, `unklar`), grund |
+| `aufgabe.offener_punkt` | nummer, typ, bezug, frist, prioritaet, admin_stufe, ticket_id, status, entscheidung |
+
+### 7. Tests
+
+| Nr. | Szenario | Erwartung |
+|---|---|---|
+| RF-22 | Bevorzugter Lieferant lehnt ab, zweiter bevorzugter liefert | automatischer Wechsel in Kategorie 1, kein offener Punkt außer Hinweis bei DB < 5 % |
+| RF-23 | Alle bevorzugten lehnen ab, „nur wenn nötig“ liefert später als zugesagt | Wechsel in Kategorie 2, Mail mit neuem Termin und drei Möglichkeiten |
+| RF-24 | Nur noch ein Lieferant „vermeiden“ | Bestellung dort, Hinweis auf „Offene Punkte“ |
+| RF-25 | Kein Lieferant mehr, Kunde hat per Stripe bezahlt | Zeile storniert, Mail sofort, Kunde wählt Guthaben; Verbraucher ohne Wahl nach 14 Tagen: Rückzahlung |
+| RF-26 | Kein Lieferant mehr, Firma auf Rechnung, 3 Zeilen | Kunde storniert ganzen Auftrag; übrige Lieferantenbestellungen storniert |
+| RF-27 | Lieferant antwortet nicht, Abgleich „unklar“ | kein Wechsel, offener Punkt, keine Doppelbestellung |
+| RF-28 | Freier Bestand fällt unter Mindestlager | ein offener Punkt mit Mengen- und Lieferantenvorschlag, Ticket angelegt; zweites Unterschreiten aktualisiert denselben Punkt |
+| RF-29 | Artikel „extern genügt“, alle Lieferanten melden 0 | Kasse zeigt „derzeit nicht bestellbar“ (K-07) |
+| RF-30 | Ticket im Ticketsystem geschlossen, im Shop nicht entschieden | Punkt bleibt offen, Ticket wird wieder geöffnet |
+| RF-31 | Preisfreigabe ausstehend, Mindestaufschlag unterschritten | Artikel „vorübergehend nicht bestellbar“ bis zur Freigabe (O-94) |
+
+Die Simulatoren in ShopTest bekommen dafür einen **virtuellen Distributor** (Bestellung annehmen, ablehnen, teilweise bestätigen, schweigen), nach demselben Muster wie Bank und Paketdienst ([31](../docs/31-schnittstellentests-risiko.md)).
+
+### 8. Entscheidungen und offene Punkte
+
+| Nr. | Frage | Stand |
+|---|---|---|
+| O-94 | „Vorübergehend nicht bestellbar“ bei unterschrittenem Mindestaufschlag und ausstehender Preisfreigabe | **entschieden 9.12.2026:** ja; dazu Seite „Offene Punkte“ mit Ticket für alle Admin-Entscheidungen |
+| O-99 | Kalkulation mit dem Lieferanten, den die Auswahlregel heute wählen würde | Vorschlag |
+| O-100 | Wenn der Kunde bei „kein Lieferant mehr“ binnen 14 Tagen nicht wählt: Zeile bleibt storniert, Rückzahlung (Firmen auf Wunsch Guthaben) | Vorschlag |
+| O-101 | Automatische Nachbestellung beim Mindestlager ohne Bestätigung | Vorschlag: zum Start aus, später je Artikel einschaltbar |
+
+### 9. Umsetzung
+
+Modulwoche 4 (Katalog, Import, Preis) für Kategorien, Lagerregel, Auswahlregel und virtuellen Distributor; Woche 5 (Admin-App) für die Seite „Offene Punkte“ mit Ticket als Rahmen, der mit jedem Ablauf wächst; Woche 9 (Kasse) für K-07 sowie Ablehnung, Wechsel und Kundenmitteilung ([17](../docs/17-umsetzungsplan.md)).
 
 ## Neuheiten: Verfahren für Förderanträge (Förder-Baukasten)
 
@@ -7811,7 +8069,7 @@ Wer eine Rechnung nicht bezahlt, bekommt Post in festen Abständen: am **Tag 3**
 
 ## 7 Ware einkaufen, lagern und zustellen
 
-**Das Wichtigste in einem Satz:** PPC kauft beim günstigsten Großhändler, der den Termin hält, prüft jede Lieferung und lässt den Empfang mit einem QR-Code und einem Passkey bestätigen.
+**Das Wichtigste in einem Satz:** PPC kauft zuerst bei bevorzugten Großhändlern, dort beim günstigsten, der den Termin hält, prüft jede Lieferung und lässt den Empfang mit einem QR-Code und einem Passkey bestätigen.
 
 ### Woher kommen die Preise?
 
@@ -7827,7 +8085,21 @@ Damit kein Unsinn veröffentlicht wird, gibt es **Schutzregeln**:
 
 PPC hat **ein Lager** in Pilgersdorf. Was beim Großhändler vorrätig ist, zeigt der Shop als „lieferbar extern“ mit Lieferzeit. Das zählt nicht als eigener Bestand.
 
-**Wer liefert?** Unter allen Quellen, die den zugesagten Termin schaffen, gewinnt die günstigste. Schafft es keine, gewinnt die schnellste, und der Kunde wird informiert.
+**Wie viel liegt im Lager?** Für jeden Artikel steht fest, wie viel mindestens im Lager liegen soll (**Mindestlager**), zum Beispiel 3 Stück Tonerkartuschen. Fällt der Bestand darunter, bekommt der Admin eine Erinnerung mit einem Bestellvorschlag. Bei anderen Artikeln steht „**extern genügt**“: PPC hält keine eigenen, es reicht, wenn mindestens ein zugelassener Großhändler welche hat. Hat keiner welche, zeigt der Shop „derzeit nicht bestellbar“.
+
+**Wer liefert?** Großhändler kommen in drei Gruppen, wie Noten in der Schule:
+
+| Gruppe | Bedeutung |
+|---|---|
+| bevorzugt | erste Wahl |
+| nur wenn nötig | wenn kein bevorzugter liefern kann |
+| vermeiden | nur, wenn sonst gar keiner liefern kann |
+
+Innerhalb einer Gruppe gewinnt der günstigste, der den Termin schafft. Sagt ein Großhändler „nein“ (aus welchem Grund auch immer), fragt der Shop **sofort und von selbst** den nächsten: zuerst in derselben Gruppe, dann in der nächstschlechteren.
+
+**Und wenn keiner mehr liefern kann?** Dann wird diese Position storniert, und der Kunde erfährt es sofort. Er darf wählen: ein anderes Produkt nehmen, Geld zurück bzw. Guthaben (wenn er schon bezahlt hat) oder, beim Kauf auf Rechnung, die Position oder den ganzen Auftrag stornieren.
+
+**Wer kümmert sich um das, was die Maschine nicht entscheiden darf?** Alles, was ein Mensch entscheiden muss, steht auf einer Seite „**Offene Punkte**“ in der Admin-App und zusätzlich als Ticket im IT-Ticketsystem: offene Bestellungen, Freigaben, zu niedriger Lagerstand, Preise zur Freigabe. Jeder Punkt hat eine Frist und sagt, was passiert, wenn niemand rechtzeitig entscheidet. So bleibt nichts liegen, nur weil es niemand gesehen hat.
 
 ### Wareneingang
 
@@ -8389,6 +8661,9 @@ Jede Information gehört zu einer **Datenklasse**: A (Pflichtaufzeichnungen, z. 
 | **CycloneDX / SBOM** | Stückliste aller Bausteine eines Programms | 14 |
 | **Datenklasse** | A Pflichtaufzeichnung, B Konto, C kurzlebig; bestimmt die Löschfrist | 18 |
 | **Distributor** | Großhändler, von dem PPC einkauft | 7 |
+| **Lieferantenkategorie** | Gruppe eines Großhändlers: bevorzugt, nur wenn nötig, vermeiden | 7 |
+| **Mindestlager** | Menge, die mindestens im eigenen Lager liegen soll | 7 |
+| **Offene Punkte** | Seite der Admin-App mit allem, was ein Mensch entscheiden muss, jeweils auch als Ticket | 7 |
 | **EBICS** | Standard für den Datenaustausch zwischen Firmen und Banken | 6, 17 |
 | **E-Rechnung / Peppol** | Rechnung als strukturierte Daten / europäisches Netz für deren Versand | 13 |
 | **Fristenlauf** | Programm, das jede Minute abgelaufene Fristen und Reservierungen bearbeitet | 4, 12 |
@@ -9492,6 +9767,20 @@ Erst nach deiner Entscheidung werden die Punkte in den Plan übernommen (dann Fa
 ## Änderungen
 
 Ab Fassung 1.0.1 gilt: Jede Änderung, gleich von wem sie kommt (Wolfgang Preier oder weitere Prüfer), wird hier mit Wer, Was und Wann dokumentiert und bekommt die nächste Versionsnummer (Patch + 1).
+
+### 1.0.18 – 2026-12-09
+
+- Wer: Claude (Opus 5.5), nach Vorgabe von Wolfgang Preier vom 9.12.2026, 13:33 Uhr.
+- **O-94 entschieden:** Artikel „vorübergehend nicht bestellbar“, solange der Mindestaufschlag unterschritten ist und die Preisfreigabe aussteht.
+- **Neues Kapitel [48 Admin-Aufgaben, Mindestlager und Lieferantenwahl](../docs/48-admin-aufgaben-lager-lieferanten.md):**
+  - Seite „Offene Punkte“ (Startseite der Admin-App, Webseite im Büronetz, Admin-MCP lesend) für alles, was ein Admin entscheiden muss, mit Frist, Priorität, Automatik nach Fristablauf und Katalog der Typen; je Punkt ein Ticket im IT-Ticketsystem (Entscheidung immer im Shop). Neue Grundregel G-11 in Kap. 47.
+  - Lagerregel je Artikel und Lager: Mindestlager (mit Zielbestand und Nachbestellvorschlag) oder „extern genügt“ (ein zugelassener Lieferant mit Bestand > 0); Anzeige und K-07 danach.
+  - Lieferantenkategorien bevorzugt, nur wenn nötig, vermeiden (erweiterbar, je Artikel abweichend); Kategorie vor Preis.
+  - Ablehnung durch einen Lieferanten: automatischer Wechsel, zuerst in derselben, dann in der nächstschlechteren Kategorie; kein blinder Wechsel bei unklarer Antwort.
+  - Kein Lieferant mehr: Zeile storniert, Kunde sofort informiert mit Wahl anderes Produkt, Gutschrift (Guthaben oder Rückzahlung), bei Rechnung/SEPA Zeile oder ganzen Auftrag stornieren.
+  - Datenmodell, Tests RF-22 bis RF-31, virtueller Distributor für ShopTest, Grafik 24.
+- Angepasst: Kap. 05 (Schema `aufgabe`; Sitzung und Warenkorb an 1.0.16/1.0.17 angeglichen), 06 (neue Ereignisse), 07, 11, 13, 17 (Wochen 4, 5, 9), 18, 42 (Abschnitte 4 und 7), 47 (G-11, A-13, A-26, K-07, Tests), `tests/szenarien.md` (RF-09 und RF-12 an 1.0.15 angeglichen, RF-21 bis RF-31), Buch Kap. 07 und Glossar.
+- Neue offene Punkte O-99 (Kalkulation nach Auswahlregel), O-100 (keine Wahl des Kunden binnen 14 Tagen), O-101 (automatische Nachbestellung).
 
 ### 1.0.17 – 2026-12-09
 

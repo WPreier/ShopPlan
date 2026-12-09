@@ -14,6 +14,9 @@
 | **CycloneDX / SBOM** | Stückliste aller Bausteine eines Programms | 14 |
 | **Datenklasse** | A Pflichtaufzeichnung, B Konto, C kurzlebig; bestimmt die Löschfrist | 18 |
 | **Distributor** | Großhändler, von dem PPC einkauft | 7 |
+| **Lieferantenkategorie** | Gruppe eines Großhändlers: bevorzugt, nur wenn nötig, vermeiden | 7 |
+| **Mindestlager** | Menge, die mindestens im eigenen Lager liegen soll | 7 |
+| **Offene Punkte** | Seite der Admin-App mit allem, was ein Mensch entscheiden muss, jeweils auch als Ticket | 7 |
 | **EBICS** | Standard für den Datenaustausch zwischen Firmen und Banken | 6, 17 |
 | **E-Rechnung / Peppol** | Rechnung als strukturierte Daten / europäisches Netz für deren Versand | 13 |
 | **Fristenlauf** | Programm, das jede Minute abgelaufene Fristen und Reservierungen bearbeitet | 4, 12 |
