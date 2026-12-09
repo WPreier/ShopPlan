@@ -2,6 +2,12 @@
 
 Ab Fassung 1.0.1 gilt: Jede Änderung, gleich von wem sie kommt (Wolfgang Preier oder weitere Prüfer), wird hier mit Wer, Was und Wann dokumentiert und bekommt die nächste Versionsnummer (Patch + 1).
 
+## 1.0.20 – 2026-12-09
+
+- Wer: Claude (Opus 5.5), nach Vorgabe von Wolfgang Preier vom 9.12.2026, 14:16 Uhr („Ich von hier aus“: Schnittstelle auf der Seite des Ticketsystems einbauen).
+- **Kap. 11 Ticketschnittstelle** an die gebaute Gegenseite angeglichen: Aufrufe mit genauen Feldern (`kunde.nummer`/`name`, `kategorie` admin_entscheidung/bestellung/kunde, `prioritaet` P1–P4, `bezug`, `fristhinweis`), Antwortform mit `ticket_id` (`JJ-NNNN`) und Statuswerten, `PATCH` mit `erledigt`/`hinfaellig`/`offen` (geschlossen bleibt geschlossen), Signatur-Kopfzeilen `X-PPC-Zeit`/`-Nonce`/`-Signatur`, Webhook-Körper und Wiederholung, `GET /health`. E-Mail und Telefon der Kunden gehen nicht mehr ins Ticketsystem, Anhänge vorerst nicht.
+- Kap. 48 Abschnitt 2.3: Abschluss in einem `PATCH`-Aufruf; Rückfrage oder Abschluss ohne Shop-Entscheidung öffnet das Ticket wieder.
+
 ## 1.0.19 – 2026-12-09
 
 - Wer: Claude (Opus 5.5), nach Vorgabe von Wolfgang Preier vom 9.12.2026, 14:04 Uhr.
