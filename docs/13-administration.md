@@ -10,9 +10,10 @@ Diese Trennung hält zwei Wege offen:
 
 | Bereich | Funktionen |
 |---|---|
+| **Offene Punkte** (Startseite, seit 1.0.18) | alles, was ein Admin entscheiden muss: offene Bestellungen und Freigaben, Preisfreigaben, Mindestlager unterschritten, Lieferantenprobleme, Zahlungen, Fristen, Pflichten; je Punkt Frist, Priorität, Schaltflächen für die Entscheidung und Link zum Ticket im IT-Ticketsystem ([48](48-admin-aufgaben-lager-lieferanten.md)) |
 | Katalog | Produkte, Merkmale, Kategorien, Artikelgruppen, Bilder, 3D-Modelle, Pflichtangaben, Kompatibilitätsmerkmale, Zuordnung zu Händlerartikeln, Seiten neu erzeugen, Prüfung „veröffentlichbar“ |
 | Pakete | Paket-Editor: Stückliste aus Produkten und Dienstleistungen, Wahlpositionen, automatischer Preis, Kompatibilitätsprüfung, Vorschau |
-| Beschaffung | Feeds, Laufprotokolle, Lieferantenbestellungen, Wareneingang mit Seriennummern und Etikettendruck auf dem DYMO LabelWriter 5XL am LAN ([09](09-lieferung.md)), Reklamationen beim Lieferanten |
+| Beschaffung | **Lieferanten mit Kategorie** (bevorzugt, nur wenn nötig, vermeiden; je Artikel abweichend), **Lagerregel je Artikel und Lager** (Mindestlager oder „extern genügt“), Nachbestellvorschläge, Feeds, Laufprotokolle, Lieferantenbestellungen mit Bestellversuchen, Wareneingang mit Seriennummern und Etikettendruck auf dem DYMO LabelWriter 5XL am LAN ([09](09-lieferung.md)), Reklamationen beim Lieferanten |
 | Preise | Regeln, Vorschläge freigeben, Kundenkonditionen, **Zahlart-Rabatte je Artikel, Gruppe, Kunde**, Aktionen, **Marktpreise mit Verlauf** |
 | Kunden | Konten, Firmen und Firmenbenutzer, Freigabe für Rechnungskauf, Kreditlimit, UID-Prüfungen, SEPA-Mandate, Sperren, Direktkunden, DSGVO-Anfragen |
 | Aufträge | Bestellungen, Angebote, Rechnungen, offene Posten, Skonto, **Mahnwesen**, Zahlungsabgleich (camt, Stripe), Rückbuchungen |

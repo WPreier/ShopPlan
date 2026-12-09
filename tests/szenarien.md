@@ -543,10 +543,10 @@ Alle Szenarien laufen mit gesteuerter Uhr und den Simulatoren aus ShopTest ([47]
 | RF-06 | A | Doppelklick auf den Bestellbutton, auch mit 2 Browserfenstern (A-05) | genau eine Bestellung, zweites Fenster zeigt Hinweis |
 | RF-07 | A | Stripe-Seite geschlossen; nach 30 min verfällt sie; nach 24 h erlischt die Bestellung; Reservierungen sind frei (A-09, A-06) | ZAHLUNG_ABGELAUFEN, BESTELLUNG_ERLOSCHEN, Reservierungen frei |
 | RF-08 | A | Webhook kommt nie; Abgleichlauf findet die Zahlung (A-09) | ZAHLUNG_EINGEGANGEN durch Abgleich, keine doppelte Annahme |
-| RF-09 | A | Vorkasse wird am Tag 8 bezahlt: Guthaben und Mail mit zwei Möglichkeiten (A-10, A-12) | GUTHABEN_ZUGANG, Mail mit zwei Schaltflächen |
+| RF-09 | A | Vorkasse wird am 4. Werktag bezahlt (Frist 3 Werktage, O-91): Guthaben und Mail mit zwei Möglichkeiten (A-10, A-12) | GUTHABEN_ZUGANG, Mail mit zwei Schaltflächen |
 | RF-10 | A | Firmenfreigabe nach 14 Tagen verfallen (A-07) | Erinnerung nach 2 Werktagen, BESTELLUNG_ERLOSCHEN nach 14 Tagen |
 | RF-11 | A | Firmenfreigabe nötig und danach PPC-Freigabe: Reihenfolge, Mails (A-07, A-08) | Firmenfreigabe zuerst, PPC-Aufgabe erst danach |
-| RF-12 | A | Einkaufspreis steigt während der Firmenfreigabe um 8 %: Entscheider sieht den Änderungskasten (A-07) | Änderungskasten beim Entscheider, Besteller informiert |
+| RF-12 | A | Einkaufspreis steigt während der Firmenfreigabe um 8 % (A-07) | Verkaufspreis bleibt festgeschrieben (O-93), kein Änderungskasten |
 | RF-13 | A | Paketdienst antwortet beim Anlegen nicht: kein zweites Etikett (A-16) | Zustand unklar, Abgleich über Idempotency-Key, ein Etikett |
 | RF-14 | A | Widerruf mit falscher Bestellnummer: trotzdem bestätigt, Aufgabe (A-18) | Eingangsbestätigung sofort, Aufgabe Zuordnen |
 | RF-15 | A | Erstattung bei abgelaufener Karte (A-20) | Erstattung binnen 14 Tagen, Überweisung nach Rückfrage |
@@ -555,3 +555,14 @@ Alle Szenarien laufen mit gesteuerter Uhr und den Simulatoren aus ShopTest ([47]
 | RF-18 | A | Kundensperre während einer offenen Kasse (A-21, A-05) | K-01 Hindernis, Bestellung nicht möglich |
 | RF-19 | A | Rückruf eines Artikels mit offenen Kassen und Bestellungen (A-35, A-05) | K-02 Hindernis, Aufgaben für offene Bestellungen, betroffene Kunden gefunden |
 | RF-20 | A | Release mit Rückfall während offener Kassen (A-30) | Kassenstand neu gerechnet, keine verlorene Bestellung |
+| RF-21 | A | Kunde mit Sofortannahme bestellt 3.000 € auf Rechnung (A-05, A-06) | keine PPC-Freigabe, sofort AUFTRAG_ANGENOMMEN, AGB/ARA/elektronische Zustellung bestätigt |
+| RF-22 | A | Bevorzugter Lieferant lehnt ab, zweiter bevorzugter liefert (A-13, [48](../docs/48-admin-aufgaben-lager-lieferanten.md)) | automatischer Wechsel in Kategorie 1, LIEFERANT_GEWECHSELT |
+| RF-23 | A | Alle bevorzugten lehnen ab, „nur wenn nötig“ liefert später als zugesagt (A-13) | Wechsel in Kategorie 2, Mail mit neuem Termin und drei Möglichkeiten |
+| RF-24 | A | Nur noch ein Lieferant „vermeiden“ (A-13) | Bestellung dort, Hinweis auf „Offene Punkte“ |
+| RF-25 | A | Kein Lieferant mehr, Kunde hat per Stripe bezahlt (A-13, A-20) | Zeile storniert, Mail sofort, Wahl Guthaben oder Rückzahlung; ohne Wahl nach 14 Tagen Rückzahlung |
+| RF-26 | A | Kein Lieferant mehr, Firma auf Rechnung, 3 Zeilen (A-13) | Kunde storniert ganzen Auftrag, übrige Lieferantenbestellungen storniert |
+| RF-27 | A | Lieferant antwortet nicht, Abgleich „unklar“ (A-13) | kein Wechsel, offener Punkt, keine Doppelbestellung |
+| RF-28 | A | Freier Bestand fällt unter Mindestlager | ein offener Punkt mit Vorschlag, Ticket angelegt; zweites Unterschreiten aktualisiert denselben Punkt |
+| RF-29 | A | Artikel „extern genügt“, alle Lieferanten melden 0 (K-07) | „derzeit nicht bestellbar“ |
+| RF-30 | A | Ticket im Ticketsystem geschlossen, im Shop nicht entschieden | Punkt bleibt offen, Ticket wird wieder geöffnet |
+| RF-31 | A | Preisfreigabe ausstehend, Mindestaufschlag unterschritten (A-26) | Artikel „vorübergehend nicht bestellbar“ bis zur Freigabe (O-94) |

@@ -1,0 +1,29 @@
+digraph lieferantenwahl {
+  graph [rankdir=TB, fontname="DejaVu Sans", fontsize=12, labelloc=t, nodesep=0.4, ranksep=0.45,
+         label="Lieferantenwahl und Ersatz bei Ablehnung (Kap. 48, Plan 1.0.18)"];
+  node  [shape=box, style="rounded,filled", fillcolor="#ffffff", fontname="DejaVu Sans", fontsize=10];
+  edge  [fontname="DejaVu Sans", fontsize=9, color="#555555"];
+
+  start [label="Auftragszeile angenommen\nkein freier eigener Bestand", fillcolor="#fff6d5"];
+  kand  [label="Kandidaten: zugelassene Lieferanten\nmit Bestand > 0, aktueller Meldung,\nnoch nicht abgelehnt"];
+  kat   [label="beste vorhandene Kategorie\n1 bevorzugt → 2 nur wenn nötig → 3 vermeiden", fillcolor="#e3f0fb"];
+  wahl  [label="in der Kategorie: hält Termin + niedrigster eff. EK,\nsonst der schnellste"];
+  best  [label="Bestellung beabsichtigt → senden"];
+  ok    [label="bestätigt\nLiefertermin in der Auftragsakte", fillcolor="#e8f5e3"];
+  abl   [label="abgelehnt (Grund egal)\noder Abgleich: keine Bestellung", fillcolor="#fde2e1"];
+  unkl  [label="unklar\n→ offener Punkt, KEIN Wechsel", fillcolor="#fde2e1"];
+  leer  [label="kein Lieferant mehr", fillcolor="#fde2e1"];
+  kunde [label="Zeile storniert, Kunde sofort informiert:\nanderes Produkt · Gutschrift (Guthaben oder Rückzahlung)\n· bei Rechnung/SEPA Zeile oder Auftrag stornieren", fillcolor="#fff6d5"];
+  hinw  [label="Hinweise auf „Offene Punkte“ (+ Ticket):\nKategorie „vermeiden“, DB < 5 %, Termin verschoben", shape=note, fillcolor="#f4f4f4"];
+
+  start -> kand -> kat;
+  kat -> wahl [label="Kandidaten vorhanden"];
+  kat -> leer [label="keine"];
+  wahl -> best;
+  best -> ok;
+  best -> abl;
+  best -> unkl [label="keine Antwort"];
+  abl -> kand [label="Lieferant ausschließen,\nautomatisch weiter"];
+  leer -> kunde;
+  ok -> hinw [style=dashed];
+}

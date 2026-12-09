@@ -40,7 +40,7 @@ Jede Quelle bekommt ein eigenes Rust-Binary `ppc-feed-<name>` oder ein Format-Mo
 
 ## Quellenauswahl und Kalkulation
 
-Nur bestätigt zugeordnete, aktuelle und lieferbare Angebote zählen. **Korrektur 1.0.5:** Unter den Quellen, die den zugesagten Liefertermin einhalten, gewinnt der niedrigste effektive Einkaufspreis; hält keine den Termin, die schnellste ([42](42-geschaeftsregeln-ablaeufe.md), Abschnitt 4). Ohne gültige Quelle ist das Produkt „derzeit nicht bestellbar“.
+Nur bestätigt zugeordnete, aktuelle und lieferbare Angebote zählen. **Seit 1.0.18** zuerst nach **Lieferantenkategorie** (bevorzugt, nur wenn nötig, vermeiden), erst innerhalb der Kategorie nach Termin und Preis; die Kalkulation rechnet mit dem Lieferanten, den diese Regel wählen würde (Vorschlag O-99, [48](48-admin-aufgaben-lager-lieferanten.md)). **Korrektur 1.0.5:** Unter den Quellen, die den zugesagten Liefertermin einhalten, gewinnt der niedrigste effektive Einkaufspreis; hält keine den Termin, die schnellste ([42](42-geschaeftsregeln-ablaeufe.md), Abschnitt 4). Ohne gültige Quelle ist das Produkt „derzeit nicht bestellbar“.
 
 ```
 Effektiver EK   = EK netto + Zuschläge des Distributors − Rabatte und Boni des Lieferanten
