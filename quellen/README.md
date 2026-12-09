@@ -148,6 +148,12 @@ Stand: 9. Dezember 2026 (Plan 1.0.14). Alle Internetquellen wurden an diesem Tag
 | [T-37] | Graphviz: Werkzeug für die Diagramme dieses Plans | <https://graphviz.org/> | Grafiken in `diagramme/` |
 | [T-38] | IETF RFC 9162: Certificate Transparency Version 2.0, 2021 (Merkle-Baum mit Präfix 0x00/0x01) | <https://www.rfc-editor.org/rfc/rfc9162> | Merkle-Baum des Journals (Kap. 40) |
 | [T-39] | IETF RFC 8785: JSON Canonicalization Scheme (JCS), 2020 | <https://www.rfc-editor.org/rfc/rfc8785> | kanonische Nutzdaten im Journal (Kap. 06, 40) |
+| [T-40] | NLnet Foundation: NGI Zero Restack (offener Internet-Stack, Lieferketten-Sicherheit, Reproduzierbarkeit; KI nicht im Umfang), abgerufen 9.12.2026 | <https://nlnet.nl/restack/> | Förderanträge A und C ([foerderung/](../foerderung/README.md)) |
+| [T-41] | NLnet Foundation: NGI Zero CodeSupply (Software-Metadaten: Herkunft, Lizenz, Schwachstellen), abgerufen 9.12.2026 | <https://nlnet.nl/codesupply/> | Förderantrag B |
+| [T-42] | NLnet Foundation: Antragsformular (Felder, Zeichengrenzen, KI-Offenlegung, Sicherheitstoken), Frist 3.1.2027 12:00 MEZ | <https://nlnet.nl/propose/> | alle NLnet-Anträge |
+| [T-43] | NLnet Foundation: Guide for Applicants (Bewertung 30/40/30 %, Beträge 5.000 bis 50.000 € beim ersten Antrag) | <https://nlnet.nl/commonsfund/guideforapplicants/> | Budget und Bewertung |
+| [T-44] | FFG: Basisprogramm Kleinprojekt (KMU, laufende Einreichung, Förderquote, höchstens 90.000 €, 1 bis 18 Monate) | <https://www.ffg.at/programm/kleinprojekt> | FFG-Antrag |
+| [T-45] | FFG: Projektbeschreibung Basisprogramm, Muster (Kapitel 1 bis 7) | <https://www.ffg.at/sites/default/files/downloads/Basisprogramm_Projektbeschreibung_MUSTER_20.pdf> | Gliederung des FFG-Antrags |
 
 ## D. Eigene Quellen
 

@@ -26,7 +26,7 @@ Bei Kartenzahlung leitet der Shop den Kunden auf die Seite von Stripe. Dort gibt
 | Zahlungsseite bleibt offen | Sie läuft nach 30 Minuten ab (Stripe erlaubt 30 Minuten bis 24 Stunden [T-14]). Die Bestellung wartet 24 Stunden, mit einer Erinnerung nach 2 Stunden, dann erlischt sie. |
 | Webhook kommt nie an | Ein Abgleich fragt alle 5 Minuten bei Stripe nach. |
 | Webhook kommt doppelt | Die Datenbank kennt jede Nachrichtennummer nur einmal. |
-| Vorkasse wird zu spät überwiesen | Das Geld landet im Guthaben. Der Kunde kann neu bestellen oder es zurückbekommen. |
+| Vorkasse kommt nicht binnen 3 Werktagen | Das Geld landet im Guthaben. Der Kunde kann neu bestellen oder es zurückbekommen. |
 | Zu viel überwiesen | Der Rest wird Guthaben. |
 | Lastschrift platzt | Der Kunde wird informiert; nach zwei geplatzten Lastschriften wird nicht mehr abgebucht. |
 

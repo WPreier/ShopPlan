@@ -46,27 +46,26 @@ Diese Regeln gelten immer. Bei den einzelnen Abläufen steht nur noch, was davon
 
 ### Zeitgrenzen auf einen Blick
 
-Werte mit „Vorschlag“ sind neu in 1.0.14 und warten auf die Bestätigung durch Wolfgang (**O-91**, [18](18-offene-punkte.md)).
+**Entschieden 9.12.2026, 01:04 (Wolfgang Preier, O-91).** Werte mit „Vorschlag“ warten noch auf eine Bestätigung.
 
 | Zeitgrenze | Wert | Folge bei Ablauf | Ablauf |
 |---|---|---|---|
-| Sitzung ohne Aktivität | 30 min (Vorschlag) | Abmeldung; Warenkorb bleibt im Konto | A-03 |
-| Sitzung höchstens | 12 h (Vorschlag) | erneute Anmeldung mit Passkey | A-03 |
+| Sitzung | **solange sie aktiv ist** (Browser offen, Kunde nicht abgemeldet), **höchstens 12 h** | erneute Anmeldung mit Passkey; Warenkorb bleibt im Konto | A-03 |
 | Warenkorb im Konto | unbegrenzt, Preise werden bei jedem Öffnen neu berechnet | – | A-04 |
 | Warenkorb-Link aus MCP oder Mail-Bestellung | 7 Tage ([04](04-dienste-api-mcp.md)) | Link ungültig, Inhalt bleibt als Entwurf im Konto | A-04, A-24 |
-| **Kassenstand** (geprüfte Fassung des Warenkorbs) | 30 min (Vorschlag) | beim nächsten Klick neue Prüfkette, Unterschiede werden angezeigt | A-05 |
-| Stripe-Zahlungsseite | 30 min (kürzeste Zeit, die Stripe erlaubt; Vorschlag) | Sitzung verfällt, Kunde kann neu zahlen oder Zahlart wechseln | A-09 |
-| Bestellung mit Online-Zahlung, nicht bezahlt | 24 h (Vorschlag) | Bestellung erlischt, Reservierungen frei | A-06, A-09 |
-| Vorkasse per Überweisung | 7 Tage (Vorschlag), Erinnerung nach 3 Tagen | Bestellung erlischt, späte Zahlung → Guthaben | A-10 |
+| **Kassenstand** (geprüfte Fassung des Warenkorbs) | **30 min** | beim nächsten Klick neue Prüfkette, Unterschiede werden angezeigt | A-05 |
+| Stripe-Zahlungsseite | **30 min** (kürzeste Zeit, die Stripe erlaubt [T-14]) | Sitzung verfällt, Kunde kann neu zahlen oder Zahlart wechseln | A-09 |
+| Bestellung mit Online-Zahlung, nicht bezahlt | **24 h** | Bestellung erlischt, Reservierungen frei | A-06, A-09 |
+| Vorkasse per Überweisung | **3 Werktage**, Erinnerung nach 2 Werktagen | Bestellung erlischt, späte Zahlung → Guthaben | A-10 |
 | Firmenfreigabe | Erinnerung nach 2 Werktagen, verfällt nach 14 Tagen ([35](35-verkauf-firmenfunktionen.md)) | Bestellung erlischt | A-07 |
-| PPC-Bestellfreigabe | Antwort in der Regel binnen 1 Werktag; nach 3 Werktagen Aufgabe „dringend“, nach 7 Werktagen erlischt die Bestellung (Vorschlag) | Bestellung erlischt, Kunde informiert | A-08 |
+| PPC-Bestellfreigabe | **2 Werktage**: nach 1 Werktag Aufgabe „dringend“, nach 2 Werktagen erlischt die Bestellung | Bestellung erlischt, Kunde informiert | A-08 |
 | Partner-Aufruf (Stripe, Bank, Paketdienst) | 30 s je Aufruf, danach `unklar` | Abgleichlauf alle 5 min, nach 24 h Aufgabe | G-03 |
 | Angebot | 14 Tage ([42](42-geschaeftsregeln-ablaeufe.md)) | ANGEBOT_ABGELAUFEN | A-23 |
 | Rücktrittsfrist Privat | 14 Tage ab Übergabe (§ 11 FAGG) | Rücktritt nur noch als Kulanz | A-18 |
 | Erstattung nach Rücktritt | spätestens 14 Tage (§ 14 FAGG) | Aufgabe „Frist läuft ab“ 3 Tage vorher | A-20 |
 | Mahnstufen | Tag 3, 14, 28, 35 ([08](08-zahlung.md)) | nächste Stufe, dann Kundensperre | A-21 |
-| Rückgabe angemeldet, Ware nicht abgegeben | 30 Tage (Vorschlag) | Rückgabe erlischt, Kunde informiert | A-19 |
-| Zustellversuch erfolglos | 2 Versuche, dann Abholung im Büro oder Paket (Vorschlag) | A-15 Rückfall | A-15 |
+| Rückgabe angemeldet, Ware nicht abgegeben | **30 Werktage, höchstens 7 Wochen** | Rückgabe erlischt, Kunde informiert | A-19 |
+| Zustellversuch erfolglos | **2 Versuche**, dann Abholung im Büro oder Paket | A-15 Rückfall | A-15 |
 
 ## 3. Übersicht aller Abläufe
 
@@ -145,7 +144,7 @@ Die Abläufe A-34 und A-35 sind in ihren Kapiteln bereits mit Fristen und Rückf
 | Rückfall | Was passiert |
 |---|---|
 | AB | Abmelden löscht die Sitzung sofort; der Warenkorb bleibt im Konto. |
-| ZU | 30 min ohne Aktivität oder 12 h insgesamt (Vorschlag, O-91): Sitzung endet. Wer gerade in der Kasse war, landet nach der Anmeldung wieder in der Kasse, die Prüfkette läuft neu (A-05). |
+| ZU | Die Sitzung gilt, solange sie aktiv ist, höchstens 12 h (O-91): danach endet sie. Wer gerade in der Kasse war, landet nach der Anmeldung wieder in der Kasse, die Prüfkette läuft neu (A-05). |
 | FE fachlich | Fünf falsche Versuche: 15 min Pause für dieses Konto und diese Adresse (sedat zählt zusätzlich je IP, [28](28-eingang-sedat-cluster.md)). Passkey verloren: Wiederherstellung nur über Admin nach Rückruf ([20](20-kundenkonto.md)). |
 | FE technisch | Datenbank-Wechsel (A-29): UNLOGGED-Tabellen sind nach einem Wechsel leer, alle Kunden müssen sich neu anmelden. Das ist gewollt und wird auf der Statusseite erklärt; Warenkörbe liegen **nicht** in UNLOGGED-Tabellen und bleiben. |
 | OK | Anmeldung; keine Journal-Ereignisse (Sitzungen sind keine Geschäftsvorfälle), aber Sicherheitsprotokoll ([14](14-sicherheit-pqc.md)). |
@@ -187,7 +186,7 @@ Die Kasse arbeitet mit einem **Kassenstand**: einer geprüften, nummerierten Fas
 3. Beim Klick auf **„Zahlungspflichtig bestellen“** läuft die Prüfkette **noch einmal**, in derselben Datenbank-Transaktion, in der die Bestellung angelegt wird. Budget, Bestellgrenze, Gutschein und Bestand werden dabei mit Zeilensperren (`SELECT … FOR UPDATE`) gelesen, damit zwei gleichzeitige Bestellungen dasselbe Budget nicht doppelt verbrauchen.
 4. **Stimmt die neue Prüfsumme mit der angezeigten überein**, entsteht die Bestellung (A-06).
 5. **Weicht sie ab**, entsteht **keine** Bestellung. Der Kunde sieht den neuen Kassenstand mit allen Unterschieden markiert (6.3) und entscheidet neu. Ein stilles Anpassen gibt es nicht, auch nicht zugunsten des Kunden, wenn sich dadurch an anderer Stelle etwas ändert.
-6. Ein Kassenstand gilt 30 min (Vorschlag, O-91). Ein älterer Kassenstand wird beim Klick immer neu berechnet, auch wenn sich nichts geändert hätte; der Kunde merkt davon nur etwas, wenn es Unterschiede gibt.
+6. Ein Kassenstand gilt 30 min (O-91). Ein älterer Kassenstand wird beim Klick immer neu berechnet, auch wenn sich nichts geändert hätte; der Kunde merkt davon nur etwas, wenn es Unterschiede gibt.
 
 Rechtlicher Hintergrund: Unmittelbar vor der Bestellung müssen Verbraucher die wesentlichen Merkmale, den **Gesamtpreis** einschließlich Steuern und aller Liefer- und sonstigen Kosten klar sehen, und der Bestellbutton muss eindeutig auf die Zahlungspflicht hinweisen (§ 8 Abs 1 und 2 FAGG, Art. 8 Abs. 2 Verbraucherrechte-Richtlinie 2011/83/EU). Ein Preis, der sich nach dem Klick ändert, wäre nicht der angezeigte Gesamtpreis. Der Kassenstand stellt sicher, dass der Kunde genau das bestellt, was er gesehen hat. Bei Firmen gilt dieselbe Technik, weil sie Streit vermeidet.
 
@@ -225,7 +224,7 @@ Jeder Schritt liefert eines von fünf Ergebnissen:
 | K-16 | **Steuer:** Leistungsort, UID gültig (Stufe 2), OSS-Satz des Lieferlands | [12](12-buchfuehrung-bmd.md) | Bestätigung nötig, wenn sich der Bruttobetrag ändert |
 | K-17 | **Zahlarten:** erlaubt für Kunde und Betrag (Rechnung nur nach Freigabe, Lastschrift nur mit gültigem Mandat), **Zahlart-Rabatt** neu | [08](08-zahlung.md) | Bestätigung nötig, wenn die gewählte Zahlart wegfällt oder der Rabatt sich ändert |
 | K-18 | **Budget der Firma** (Budget 0, je Mitarbeiter, je Firma und Monat) | [35](35-verkauf-firmenfunktionen.md), A-07 | Umleitung „Firmenfreigabe nötig“ |
-| K-19 | **Bestellgrenze von PPC** kumuliert (offene Bestellungen + offene Forderungen + dieser Kassenstand, Standard 1.000 €) | [08](08-zahlung.md), [42](42-geschaeftsregeln-ablaeufe.md), A-08 | Umleitung „Freigabe durch PPC nötig“ |
+| K-19 | **Bestellgrenze von PPC** kumuliert (offene Bestellungen + offene Forderungen + dieser Kassenstand, Standard 1.000 €); **entfällt bei Kunden mit Sofortannahme** (O-92) | [08](08-zahlung.md), [42](42-geschaeftsregeln-ablaeufe.md), A-08 | Umleitung „Freigabe durch PPC nötig“ |
 | K-20 | **Pflichtinformationen vollständig:** AGB, Rücktrittsbelehrung (Privat), Vertragsunterlagen für Abo und Hosting, Zustimmung zum vorzeitigen Beginn (§ 18 FAGG) wo nötig | [24](24-rechtstexte.md), [19](19-abos-hosting.md) | Bestätigung nötig (Häkchen) |
 
 **Wichtig bei Preissenkungen:** Ein niedrigerer Artikelpreis ist nicht immer günstiger für den Kunden. Fällt der Warenwert dadurch unter 100 €, wechselt die Lieferart von „Zustellung frei“ auf „Paket 25 € + 10 €/kg“ (K-12, K-14), und der Gesamtbetrag kann **steigen**. Deshalb entscheidet nicht der einzelne Preis, sondern der **Gesamtbetrag und jede einzelne Kostenzeile**: Steigt irgendeine Zeile oder der Gesamtbetrag, braucht es eine Bestätigung; sinkt alles, genügt ein Hinweis.
@@ -295,15 +294,18 @@ Die Eingangsbestätigung ist **noch keine Annahme** ([42](42-geschaeftsregeln-ab
 
 ![Zustände einer Bestellung](../diagramme/16_bestellung_zustaende.png)
 
-Nach dem Bestellbutton hat die Bestellung den Vertragszustand **eingegangen**. Ob und wann sie **angenommen** wird, hängt von Freigaben und Zahlart ab (Vorschlag 1.0.14, O-92):
+Nach dem Bestellbutton hat die Bestellung den Vertragszustand **eingegangen**. Ob und wann sie **angenommen** wird, hängt von Freigaben und Zahlart ab (**entschieden 9.12.2026, O-92**):
 
 | Fall | Annahme (AUFTRAG_ANGENOMMEN) |
 |---|---|
+| **Kunde mit Sofortannahme** (Merkmal je Kunde, siehe unten) | **sofort, automatisch**, auf Rechnung oder SEPA-Einzug |
 | Firma auf Rechnung oder Lastschrift, keine Freigabe nötig | sofort |
 | Firmenfreigabe nötig (A-07) | nach FIRMENFREIGABE_ERTEILT |
 | PPC-Bestellfreigabe nötig (A-08) | nach BESTELLFREIGABE_ERTEILT (bei beidem: nach der zweiten Freigabe) |
 | Online-Zahlung (Stripe) | wenn die Zahlung `eingegangen` ist (A-09) |
 | Vorkasse per Überweisung | wenn die Zahlung `eingegangen` ist (A-10) |
+
+**Sofortannahme (Vorgabe 9.12.2026):** Manche Kunden brauchen weder Vorauszahlung noch Freigabe. Für sie gilt der normale Bestellvorgang mit Bestätigung von AGB, ARA-Hinweis (Entsorgung der Verpackung, [45](45-ppwr-verpackung.md)), Zustimmung zur elektronischen Zustellung von Rechnungen und Mitteilungen und den übrigen Pflichtinformationen (K-20), danach aber **sofortige automatische Annahme** auf Rechnung oder SEPA-Einzug. Das Merkmal „Sofortannahme“ setzt ein PPC-Admin je Kunde (Admin-Stufe 3, Journal KUNDENREGEL_GEAENDERT); für diese Kunden entfällt die PPC-Bestellgrenze (K-19). Firmenbudgets (K-18) gelten nur, wenn der Kunde selbst welche eingerichtet hat. Die Kasse zeigt statt „Freigabe nötig“ gleich „Ihre Bestellung wird sofort ausgeführt“.
 
 Bis zur Annahme ist die Bestellung ein **Angebot des Kunden**. Das macht den Abbruch einfach und rechtlich sauber: Erlischt die Bestellung vor der Annahme, ist nie ein Vertrag entstanden, es braucht keine Stornorechnung und keine Erstattung.
 
@@ -312,7 +314,7 @@ Bis zur Annahme ist die Bestellung ein **Angebot des Kunden**. Das macht den Abb
 | AB vor Annahme | Kunde klickt in „Meine Bestellungen“ **„Bestellung zurückziehen“**. Alle Reservierungen werden frei (Bestand, Gutschein, Aktionscode, Budget, Lieferfenster), eine offene Stripe-Sitzung wird beendet. Auf Wunsch kommen die Positionen zurück in den Warenkorb. | BESTELLUNG_ZURUECKGEZOGEN |
 | AB nach Annahme, vor Versand | „Stornierung anfragen“: bei Ware aus eigenem Bestand kostenlos; bei bereits beim Distributor bestellter Ware entscheidet der Admin (Aufgabe), bei Privatkunden ohnehin über das Rücktrittsrecht (A-18). Bereits gezahltes Geld → A-20. | STORNO_ANGEFRAGT, BESTELLUNG_STORNIERT |
 | AB nach Versand | Rücksendung bzw. Rücktritt (A-18, A-19). | – |
-| ZU | Fristen aus der Tabelle in Abschnitt 2 (Online 24 h, Vorkasse 7 Tage, Firmenfreigabe 14 Tage, PPC-Freigabe 7 Werktage). Danach erlischt die Bestellung wie beim Zurückziehen; Mail an den Kunden mit Link „Erneut in den Warenkorb“. | BESTELLUNG_ERLOSCHEN (Grund) |
+| ZU | Fristen aus der Tabelle in Abschnitt 2 (Online 24 h, Vorkasse 3 Werktage, Firmenfreigabe 14 Tage, PPC-Freigabe 2 Werktage). Danach erlischt die Bestellung wie beim Zurückziehen; Mail an den Kunden mit Link „Erneut in den Warenkorb“. | BESTELLUNG_ERLOSCHEN (Grund) |
 | FE: Freigabe abgelehnt | Bestellung erlischt, Mail mit Begründung an den Besteller. | FIRMENFREIGABE_ABGELEHNT bzw. BESTELLFREIGABE_ABGELEHNT, BESTELLUNG_ERLOSCHEN |
 | FE: Annahme nicht möglich (Ware doch nicht beschaffbar) | Admin-Aufgabe; der Kunde bekommt einen Vorschlag (Ersatzartikel, späterer Termin) oder die Bestellung wird abgelehnt. | BESTELLUNG_ABGELEHNT |
 | OK | Auftragsbestätigung als PDF/A an den Kunden und ins Konto; Reservierungen werden zu festen Zuordnungen (keine Ablaufzeit mehr); Beschaffung (A-13) bzw. Kommissionierung beginnt. | AUFTRAG_ANGENOMMEN |
@@ -334,7 +336,7 @@ Beide Freigaben sind **getrennt**: Die Firmenfreigabe schützt den Kunden vor ei
 | AB durch Besteller | „Bestellung zurückziehen“ (A-06); die Freigabeanfrage wird geschlossen, Entscheider sehen „zurückgezogen“. |
 | ZU | Erinnerung nach 2 Werktagen an alle Freigabeberechtigten, nach 14 Tagen erlischt die Bestellung. |
 | FE: Freigabe würde die Bestellgrenze von PPC überschreiten | geht nach der Firmenfreigabe automatisch in A-08. |
-| FE: **Preis oder Verfügbarkeit hat sich während der Wartezeit geändert** | Die Bestellung hält die Preise aus dem Kassenstand, solange **Reservierung und Preis gesichert** sind: Eigener Bestand ist reserviert. Für Distributor-Ware gilt der Preis bis zum Ende der Firmenfreigabe-Frist, wenn der Einkaufspreis um höchstens 5 % gestiegen ist (Vorschlag, O-93); steigt er stärker oder wird die Ware knapp, bekommt der Entscheider bei der Freigabe denselben Änderungskasten wie in der Kasse (6.3) und entscheidet über die geänderte Fassung; der Besteller wird informiert. |
+| FE: **Preis hat sich während der Wartezeit geändert** | **Der Preis ist mit dem Bestellbutton festgeschrieben** (entschieden 9.12.2026, O-93): Zwischen Bestellung und Freigabe ändert er sich nicht mehr, auch wenn der Einkaufspreis steigt; das Risiko trägt PPC. Wird Distributor-Ware in der Wartezeit knapp, bleibt der Preis trotzdem; ist sie gar nicht mehr lieferbar, gilt A-13 (neuer Termin, Teillieferung oder Storno der Position). |
 | FE: Entscheider verliert das Freigaberecht während der Anfrage | Seine Entscheidung wird nicht mehr angenommen (Prüfung beim Klick, G-08); die anderen Berechtigten bleiben zuständig. |
 | FE: Eigene Bestellung | Selbstfreigabe gesperrt, außer einziger Berechtigter ([35](35-verkauf-firmenfunktionen.md), Punkt 5). |
 | OK | FIRMENFREIGABE_ERTEILT mit Art der Person (Entscheider, Kunden-Admin, PPC-Admin); Budget wird belastet; weiter mit A-08 oder A-06. |
@@ -346,7 +348,7 @@ Beide Freigaben sind **getrennt**: Die Firmenfreigabe schützt den Kunden vor ei
 | Rückfall | Was passiert |
 |---|---|
 | AB durch Kunden | Zurückziehen wie A-06. |
-| ZU | Aufgabe „dringend“ nach 3 Werktagen; nach 7 Werktagen erlischt die Bestellung mit Mail „Wir konnten Ihre Bestellung leider nicht rechtzeitig prüfen“ (Vorschlag, O-91). |
+| ZU | Aufgabe „dringend“ nach 1 Werktag; nach 2 Werktagen erlischt die Bestellung mit Mail „Wir konnten Ihre Bestellung leider nicht rechtzeitig prüfen“ (O-91). |
 | FE: Zwischenzeit verändert die Lage (Kunde zahlt eine offene Rechnung) | Beim Öffnen der Aufgabe rechnet ppc-core die kumulierte Grenze neu; liegt sie jetzt darunter, wird automatisch freigegeben (BESTELLFREIGABE_ERTEILT, „automatisch, Grenze wieder eingehalten“). |
 | FE: Teilfreigabe gewünscht | Admin kann eine geringere Menge vorschlagen; das wird dem Kunden als geänderte Bestellung zur Bestätigung geschickt (wie 6.3). |
 | OK | BESTELLFREIGABE_ERTEILT; weiter mit A-06. |
@@ -379,7 +381,7 @@ Beide Freigaben sind **getrennt**: Die Firmenfreigabe schützt den Kunden vor ei
 | Rückfall | Was passiert |
 |---|---|
 | AB | Bei Vorkasse: „Bestellung zurückziehen“ bis zum Zahlungseingang. |
-| ZU Vorkasse | Erinnerung nach 3 Tagen, nach 7 Tagen erlischt die Bestellung (Vorschlag); späte Zahlung → Guthaben (Abschnitt 7). |
+| ZU Vorkasse | Erinnerung nach 2 Werktagen, nach 3 Werktagen erlischt die Bestellung (O-91); späte Zahlung → Guthaben (Abschnitt 7). |
 | ZU Rechnung | Fälligkeit, dann A-21. |
 | FE: Teilzahlung | Restforderung bleibt offen; bei Vorkasse wird erst nach vollständiger Zahlung angenommen; Mail mit Restbetrag und QR-Code. |
 | FE: Überzahlung | Überschuss ins Kundenguthaben (A-12), Mail mit „Auszahlen“ oder „stehen lassen“. |
@@ -456,7 +458,7 @@ Beide Freigaben sind **getrennt**: Die Firmenfreigabe schützt den Kunden vor ei
 |---|---|
 | AB durch Kunden | Termin verschieben bis zum Vortag 12:00 im Konto; danach telefonisch. Storno nur nach A-06. |
 | ZU: Fahrer verspätet sich | Live-Verfolgung zeigt die neue Zeit; über 30 min Verspätung: automatische Nachricht an den Kunden. |
-| FE: Kunde nicht angetroffen | Foto des Orts, Nachricht, neuer Termin. Nach dem zweiten erfolglosen Versuch: Abholung im Büro oder Paketversand auf Kosten laut AGB (Vorschlag, O-91). |
+| FE: Kunde nicht angetroffen | Foto des Orts, Nachricht, neuer Termin. Nach dem zweiten erfolglosen Versuch: Abholung im Büro oder Paketversand auf Kosten laut AGB (O-91). |
 | FE: Übergabe abgelehnt (Schaden, falsche Ware) | Ware fährt zurück, RUECKNAHME mit Fotos; Ersatz oder Storno, Kosten trägt PPC. |
 | FE: QR-Code nicht lesbar | Varianten B, C oder Zifferncode ([09](09-lieferung.md)). |
 | FE: Einrichtung vor Ort scheitert | Teilübergabe: Ware übergeben, Leistung „Einrichtung“ offen, neuer Termin; Rechnung erst nach Abschluss der Leistung oder als Teilrechnung (Vorschlag). |
@@ -507,7 +509,7 @@ Beide Freigaben sind **getrennt**: Die Firmenfreigabe schützt den Kunden vor ei
 | Rückfall | Was passiert |
 |---|---|
 | AB | „Rücksendung abbrechen“ bis zur Abholung. |
-| ZU | Ware nicht binnen 30 Tagen abgegeben bzw. Abholung zweimal erfolglos: Rückgabe erlischt mit Mail (Vorschlag); beim Widerruf bleibt das Recht unberührt, die Erstattung darf aber bis zum Erhalt der Ware zurückgehalten werden (§ 14 Abs 3 FAGG). |
+| ZU | Ware nicht binnen 30 Werktagen (höchstens 7 Wochen) abgegeben bzw. Abholung zweimal erfolglos: Rückgabe erlischt mit Mail (O-91); beim Widerruf bleibt das Recht unberührt, die Erstattung darf aber bis zum Erhalt der Ware zurückgehalten werden (§ 14 Abs 3 FAGG). |
 | FE: Ware beschädigt oder unvollständig zurück | Wertminderung nur, wenn sie über die Prüfung hinausgeht (§ 15 FAGG); Abzug mit Fotos begründet; Aufgabe vor der Erstattung. |
 | FE: Datenträger mit Kundendaten | nur mit Löschauftrag oder Rückgabe an den Kunden; nie ohne Vermerk weiterverkauft ([10](10-rueckgaben-guthaben.md)). |
 | OK | GUTSCHRIFT_ERSTELLT; Einheit geprüft: Wiederverkauf, RMA (A-31) oder Entsorgung. |
@@ -604,7 +606,7 @@ Alle drei Wege erzeugen **nur einen Warenkorb-Entwurf**; bestellt wird immer in 
 | FE: seda-Seiten nicht neu erzeugt | Kasse rechnet ohnehin neu (K-03); Überwachung meldet veraltete Preisversionen. |
 | OK | PREIS_VEROEFFENTLICHT mit Preisversion; laufende Kassen sehen die Änderung bei der nächsten Prüfung. |
 
-**A-26 Manuelle Preisfreigabe:** Admin-Stufe 3 (Passkey oder Freigabesitzung bis 15 min, [41](41-architektur-sicherheit-pruefung.md)). Nicht freigegeben nach 24 h → der alte Preis bleibt; ist der Einkaufspreis gestiegen und der Mindestaufschlag unterschritten, wird der Artikel bis zur Entscheidung auf „vorübergehend nicht bestellbar“ gesetzt (Vorschlag, O-93), damit nicht mit Verlust verkauft wird.
+**A-26 Manuelle Preisfreigabe:** Admin-Stufe 3 (Passkey oder Freigabesitzung bis 15 min, [41](41-architektur-sicherheit-pruefung.md)). Nicht freigegeben nach 24 h → der alte Preis bleibt; ist der Einkaufspreis gestiegen und der Mindestaufschlag unterschritten, wird der Artikel bis zur Entscheidung auf „vorübergehend nicht bestellbar“ gesetzt (Vorschlag, O-94), damit nicht mit Verlust verkauft wird.
 
 ## 18. Betrieb: A-27 Monatsabschluss, A-28 Mitteilungen, A-29 Schreibstopp, A-30 Release, A-32 Löschung, A-33 Support
 
@@ -672,11 +674,12 @@ Jeder Rückfall in diesem Kapitel bekommt mindestens ein Testszenario in [tests/
 | RF-05 | Zwei Kollegen bestellen gleichzeitig gegen dasselbe Firmenbudget | A-05, A-07 |
 | RF-06 | Doppelklick auf den Bestellbutton, auch mit 2 Browserfenstern | A-05 |
 | RF-07 | Stripe-Seite geschlossen; nach 30 min verfällt sie; nach 24 h erlischt die Bestellung; Reservierungen sind frei | A-09, A-06 |
+| RF-21 | Kunde mit Sofortannahme bestellt 3.000 € auf Rechnung: keine PPC-Freigabe, sofort AUFTRAG_ANGENOMMEN, AGB/ARA/elektronische Zustellung bestätigt | A-05, A-06 |
 | RF-08 | Webhook kommt nie; Abgleichlauf findet die Zahlung | A-09 |
-| RF-09 | Vorkasse wird am Tag 8 bezahlt: Guthaben und Mail mit zwei Möglichkeiten | A-10, A-12 |
+| RF-09 | Vorkasse wird am 4. Werktag bezahlt: Guthaben und Mail mit zwei Möglichkeiten | A-10, A-12 |
 | RF-10 | Firmenfreigabe nach 14 Tagen verfallen | A-07 |
 | RF-11 | Firmenfreigabe nötig und danach PPC-Freigabe: Reihenfolge, Mails | A-07, A-08 |
-| RF-12 | Einkaufspreis steigt während der Firmenfreigabe um 8 %: Entscheider sieht den Änderungskasten | A-07 |
+| RF-12 | Einkaufspreis steigt während der Firmenfreigabe um 8 %: Verkaufspreis bleibt festgeschrieben | A-07 |
 | RF-13 | Paketdienst antwortet beim Anlegen nicht: kein zweites Etikett | A-16 |
 | RF-14 | Widerruf mit falscher Bestellnummer: trotzdem bestätigt, Aufgabe | A-18 |
 | RF-15 | Erstattung bei abgelaufener Karte | A-20 |
@@ -686,10 +689,11 @@ Jeder Rückfall in diesem Kapitel bekommt mindestens ein Testszenario in [tests/
 | RF-19 | Rückruf eines Artikels mit offenen Kassen und Bestellungen | A-35, A-05 |
 | RF-20 | Release mit Rückfall während offener Kassen | A-30 |
 
-## 21. Neue offene Punkte aus diesem Kapitel
+## 21. Entscheidungen und offene Punkte aus diesem Kapitel
 
-| Nr. | Frage | Vorschlag |
+| Nr. | Frage | Stand |
 |---|---|---|
-| O-91 | Zeitgrenzen bestätigen | Sitzung 30 min/12 h, Kassenstand 30 min, Stripe 30 min, Online-Bestellung 24 h, Vorkasse 7 Tage, PPC-Freigabe 7 Werktage, Rückgabe 30 Tage, Zustellung 2 Versuche |
-| O-92 | Annahme erst nach Zahlung bzw. Freigabe | Bestellung bis dahin Angebot des Kunden; erlischt ohne Storno-Beleg |
-| O-93 | Preisschutz während Freigaben und bei unterschrittenem Mindestaufschlag | Distributor-Preis hält bis +5 % EK; darüber neue Entscheidung; ohne Preisfreigabe „vorübergehend nicht bestellbar“ |
+| O-91 | Zeitgrenzen | **entschieden 9.12.2026:** Sitzung solange aktiv, höchstens 12 h; Kassenstand 30 min; Stripe 30 min; Online-Bestellung 24 h; Vorkasse 3 Werktage; PPC-Freigabe 2 Werktage; Rückgabe 30 Werktage (höchstens 7 Wochen); Zustellung 2 Versuche |
+| O-92 | Annahme erst nach Zahlung bzw. Freigabe | **entschieden 9.12.2026:** ja; zusätzlich Kunden mit **Sofortannahme** (normale Kasse mit AGB, ARA-Hinweis, elektronischer Zustellung, dann sofortige automatische Annahme auf Rechnung oder SEPA-Einzug) |
+| O-93 | Preis während der Freigabe | **entschieden 9.12.2026:** Preis wird mit dem Bestellbutton festgeschrieben und ändert sich bis zur Freigabe nicht mehr |
+| O-94 | „Vorübergehend nicht bestellbar“, wenn der Mindestaufschlag unterschritten ist und die Preisfreigabe aussteht (A-26) | Vorschlag, offen |

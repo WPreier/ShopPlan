@@ -13,7 +13,7 @@ Gegen eine echte Bank kann man schlecht testen, was passiert, wenn sie eine Date
 - die **virtuelle EBICS-Bank**: Sie spricht wie eine echte Bank (Kontoauszüge, Lastschriften, Überweisungen, Fehlercodes wie im Standard [T-17], [T-18]);
 - den **virtuellen Paketdienst**: Anmeldung, Sendungen, Etiketten, Statusmeldungen, Störungen, Retouren, Abrechnung.
 
-Beide haben eine **Steuer-Schnittstelle**: Ein Test kann sagen „jetzt Störung“ oder „stell die Uhr 8 Tage vor“. So prüft man in Sekunden, ob eine Vorkasse nach 7 Tagen wirklich erlischt. Am 8.12.2026 liefen 42 automatische Tests fehlerfrei.
+Beide haben eine **Steuer-Schnittstelle**: Ein Test kann sagen „jetzt Störung“ oder „stell die Uhr 4 Werktage vor“. So prüft man in Sekunden, ob eine Vorkasse nach 3 Werktagen wirklich erlischt. Am 8.12.2026 liefen 42 automatische Tests fehlerfrei.
 
 ## Teststufen
 

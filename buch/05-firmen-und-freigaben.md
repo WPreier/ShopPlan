@@ -34,6 +34,10 @@ Zwei Regeln sind wichtig:
 
 PPC liefert Firmen auf Rechnung, also bevor bezahlt ist. Damit das Risiko klein bleibt, hat jeder Kunde eine **Bestellgrenze**, normalerweise **1.000 €**. Gezählt wird alles zusammen: offene Bestellungen, noch nicht bezahlte Rechnungen und der neue Warenkorb. Darüber prüft PPC selbst (**PPC-Bestellfreigabe**).
 
+## Kunden mit Sofortannahme
+
+Manche langjährigen Kunden brauchen weder Vorauszahlung noch Freigabe. PPC kann ihnen das Merkmal **Sofortannahme** geben. Sie bestellen ganz normal und bestätigen AGB, den Hinweis zur Verpackungsentsorgung (ARA) und die elektronische Zustellung von Rechnungen; danach wird die Bestellung **sofort automatisch angenommen**, auf Rechnung oder per SEPA-Einzug.
+
 ## Die Reihenfolge
 
 Braucht eine Bestellung beide Freigaben, fragt der Shop **zuerst die Firma** und **danach PPC**. So muss Wolfgang Preier nichts prüfen, was die Firma ohnehin ablehnt.
@@ -42,8 +46,8 @@ Braucht eine Bestellung beide Freigaben, fragt der Shop **zuerst die Firma** und
 
 ## Was, wenn …?
 
-- **… niemand reagiert?** Erinnerung nach 2 Werktagen; nach 14 Tagen verfällt die Anfrage. Bei PPC: nach 3 Werktagen „dringend“, nach 7 Werktagen verfällt sie.
-- **… sich der Preis während des Wartens ändert?** Bis 5 % Preissteigerung beim Großhändler hält PPC den Preis. Darüber sieht der Entscheider denselben Änderungskasten wie in der Kasse und entscheidet über die neue Fassung.
+- **… niemand reagiert?** Erinnerung nach 2 Werktagen; nach 14 Tagen verfällt die Anfrage. Bei PPC: nach 1 Werktag „dringend“, nach 2 Werktagen verfällt sie.
+- **… sich der Preis während des Wartens ändert?** Gar nichts: Mit dem Klick auf „Zahlungspflichtig bestellen“ ist der Preis **festgeschrieben**. Steigt der Einkaufspreis beim Großhändler, trägt PPC das Risiko.
 - **… die Firma inzwischen eine alte Rechnung bezahlt?** Dann rechnet der Shop die Grenze neu und gibt automatisch frei, wenn sie wieder eingehalten ist.
 - **… der Besteller es sich anders überlegt?** „Bestellung zurückziehen“ – alles wird freigegeben.
 

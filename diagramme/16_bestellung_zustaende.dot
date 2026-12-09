@@ -1,13 +1,14 @@
 digraph G {
-  graph [rankdir=LR, fontname="DejaVu Sans", fontsize=20, labelloc=t, label="PPCShop 1.0.14: Zustände einer Bestellung (A-06)\n ", nodesep=0.3, ranksep=0.45, pad=0.3];
+  graph [rankdir=LR, fontname="DejaVu Sans", fontsize=20, labelloc=t, label="PPCShop 1.0.15: Zustände einer Bestellung (A-06)\n ", nodesep=0.3, ranksep=0.45, pad=0.3];
   node  [fontname="DejaVu Sans", fontsize=11, shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#A1A1AA", penwidth=1.2, margin="0.14,0.07"];
   edge  [fontname="DejaVu Sans", fontsize=9.5, color="#52525B", arrowsize=0.7];
   e [label="eingegangen\n(Angebot des Kunden)", color="#DC2626", penwidth=2];
-  ff [label="wartet auf\nFirmenfreigabe"]; pf [label="wartet auf\nPPC-Freigabe"]; za [label="Zahlung ausstehend\n(Stripe 24 h · Vorkasse 7 Tage)"];
+  ff [label="wartet auf\nFirmenfreigabe"]; pf [label="wartet auf\nPPC-Freigabe"]; za [label="Zahlung ausstehend\n(Stripe 24 h · Vorkasse 3 Werktage)"];
   an [label="angenommen\nAuftragsbestätigung", color="#0F766E", penwidth=2];
   er [label="erloschen\n(zurückgezogen · Frist · abgelehnt)\nReservierungen frei, kein Beleg", fillcolor="#F4F4F5"];
   st [label="storniert\n(nach Annahme, mit Ausgleich)", fillcolor="#FEF2F2"];
   lf [label="geliefert / übergeben"]; ab [label="abgeschlossen\nalle Teilzustände am Ende", color="#0F766E"];
+  so [label="Sofortannahme\n(Rechnung / SEPA, O-92)", color="#0F766E"]; e -> so -> an;
   e -> ff; e -> pf; e -> za; e -> an; ff -> pf; ff -> za; ff -> an; pf -> za; pf -> an; za -> an;
   e -> er [style=dashed]; ff -> er [style=dashed]; pf -> er [style=dashed]; za -> er [style=dashed];
   an -> st [style=dashed]; an -> lf -> ab;

@@ -1,0 +1,48 @@
+digraph foerderung {
+  graph [rankdir=LR, fontname="DejaVu Sans", fontsize=12, labelloc=t, nodesep=0.35, ranksep=0.7,
+         label="Zusammenhänge der Neuheiten und Förderanträge (Plan 1.0.15)\nPfeil = \"nutzt\""];
+  node  [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=10, fillcolor="#ffffff"];
+  edge  [fontname="DejaVu Sans", fontsize=9, color="#555555"];
+
+  subgraph cluster_eigen {
+    label="Eigenleistung (vorhanden)"; style="rounded,filled"; fillcolor="#eeeeee"; color="#999999";
+    sedat [label="sedat 0.2.10\nEingang, hybrides TLS"];
+    seda  [label="seda 0.2.4\nstatische Seiten"];
+    plan  [label="ShopPlan\n47 Kapitel"];
+  }
+
+  subgraph cluster_nlnet {
+    label="NLnet (Englisch, Frist 3.1.2027)"; style="rounded,filled"; fillcolor="#e3f0fb"; color="#4a8fd0";
+    A [label="Antrag A · Restack\nN-02 Journal\nHash-Kette, Merkle, Ed25519 + ML-DSA-65\nPrüfprogramm offline\n30.000 €"];
+    B [label="Antrag B · CodeSupply\nN-05 / Kap. 46 Lieferkette\nSBOM, VEX, SLSA, Sicherheitsakte\n36.000 €"];
+    C [label="Antrag C · Restack\nN-06 Simulatoren\nEBICS-Bank, Paketdienst, Uhr\n24.000 €"];
+  }
+
+  subgraph cluster_ffg {
+    label="FFG Kleinprojekt (Deutsch, laufend)"; style="rounded,filled"; fillcolor="#e8f5e3"; color="#5aa040";
+    N07 [label="AP2 · N-07\nRückfall-Vertrag\nFristen-, Abgleichlauf"];
+    N01 [label="AP3 · N-01\ngebundene Kasse\nPrüfkette K-01..K-20"];
+    N04 [label="AP4 · N-04\nB2B-Freigaben\nSofortannahme"];
+    N03 [label="AP5 · N-03\nÜbergabe QR + Passkey"];
+    N08 [label="AP7 (optional) · N-08\nlokale KI", style="rounded,dashed,filled"];
+  }
+
+  pilot [label="Pilotbetrieb PPCShop\n(AP6)", shape=box, style="rounded,bold,filled", fillcolor="#fff6d5"];
+
+  N01 -> A [label="Bestellung im Journal"];
+  N04 -> A;
+  N03 -> A [label="Signatur der Übergabe"];
+  N07 -> A [label="Ereignisse"];
+  B   -> A [label="Manifest-Hash", style=dashed];
+  N07 -> C [label="Rückfälle getestet"];
+  N01 -> C [style=dashed];
+  N04 -> N01 [label="Freigabe nach Kasse"];
+  N01 -> N07;
+  N08 -> N04 [style=dashed, label="Begleittext"];
+
+  pilot -> N01; pilot -> N03; pilot -> N04;
+  pilot -> sedat [label="einziger Eingang"];
+  pilot -> seda;
+  pilot -> B [label="Releases", style=dashed];
+  plan -> pilot [style=dotted, label="Spezifikation"];
+}

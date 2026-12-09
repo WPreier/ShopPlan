@@ -23,8 +23,9 @@ Große B2B-Plattformen und Einkaufssysteme kennen Freigabe-Workflows, oft über 
 3. **Gleichgestellt:** Entscheider, Kunden-Admin und PPC-Admin (nach persönlicher Vereinbarung, mit AGB-Klausel). Erste Entscheidung gilt; Selbstfreigabe gesperrt.
 4. **Kumulierte Lieferanten-Grenze** (Standard 1.000 €) über offene Bestellungen + offene Forderungen + Warenkorb.
 5. **Reihenfolge:** Firmenfreigabe zuerst, dann Händlerfreigabe; Neuberechnung der Grenze beim Öffnen (automatische Freigabe, wenn inzwischen bezahlt wurde).
-6. **Preisschutz:** Preis hält während der Firmenfreigabe bis +5 % Einkaufspreis; darüber sieht der Entscheider den Änderungsdialog aus N-01.
-7. **Fristen:** Erinnerung nach 2 Werktagen, Verfall nach 14 Tagen; Händler 7 Werktage.
+6. **Preis festgeschrieben:** Mit dem Bestellbutton ist der Preis fest und ändert sich bis zur Freigabe nicht mehr; das Einkaufsrisiko trägt der Händler.
+7. **Fristen:** Erinnerung nach 2 Werktagen, Verfall nach 14 Tagen; Händler 2 Werktage.
+8. **Sofortannahme** für vertrauenswürdige Kunden: normale Kasse mit allen Bestätigungen, danach sofortige automatische Annahme auf Rechnung oder SEPA-Einzug, ohne Händlerfreigabe.
 
 Grafik: [Freigaben](../diagramme/18_freigaben.png).
 
@@ -33,7 +34,7 @@ Grafik: [Freigaben](../diagramme/18_freigaben.png).
 1. Freigaberecht als **sichtbares Merkmal** statt versteckter Rolle.
 2. **Händler-Admin als gleichgestellter Freigeber** im Auftrag des Kunden, mit Nachweis.
 3. **Zwei Risikosichten in Reihenfolge**, damit der Händler nichts prüft, was die Firma ablehnt.
-4. **Preisschutz und Änderungsdialog während der Wartezeit**.
+4. **Festgeschriebener Preis während der Wartezeit** und **Sofortannahme** als dritter Weg neben den beiden Freigaben.
 
 ## 6. Nutzen
 

@@ -27,7 +27,7 @@ Rückfälle (Kap. 47) wie „Webhook kommt nie“, „Bank lehnt Datei ab“, �
 ## 5. Was daran neu ist
 
 1. **Fehler als Funktion**: jede dokumentierte Störung ist per Steuer-API gezielt auslösbar.
-2. **Gesteuerte Uhr** über beide Simulatoren, damit Fristen (Vorkasse 7 Tage, Mahnung 35 Tage) im Test ablaufen.
+2. **Gesteuerte Uhr** über beide Simulatoren, damit Fristen (Vorkasse 3 Werktage, Mahnung 35 Tage) im Test ablaufen.
 3. **Gleiche Rückgabecodes wie im Original**, damit der Shop-Code ohne Änderung gegen die echte Bank läuft.
 
 ## 6. Nutzen
