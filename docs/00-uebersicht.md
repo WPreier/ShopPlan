@@ -1,7 +1,9 @@
 # 00 Übersicht
 
-Fassung 1.0.18 · Stand 9. Dezember 2026 · in Prüfung durch Wolfgang Preier und weitere Prüfer · ersetzt 1.0.17
+Fassung 1.0.19 · Stand 9. Dezember 2026 · in Prüfung durch Wolfgang Preier und weitere Prüfer · ersetzt 1.0.18
 
+> **Fassung 1.0.19 (9.12.2026), Admin entscheidet bei Lieferantenproblemen:** O-99 bis O-101 akzeptiert. IT-Ticket-ID bei jeder Admin-Aktion mit Link, Ticket wird nach Erledigung im Shop automatisch geschlossen. Ablehnung durch einen Lieferanten, keine Antwort binnen 24 Stunden und „kein Lieferant mehr“ werden dem Admin vorgelegt; bei „kein Lieferant mehr“ entscheidet der Admin (woanders bestellen, Alternative, Kunden fragen, stornieren, warten).
+>
 > **Fassung 1.0.18 (9.12.2026), Admin-Aufgaben, Lager, Lieferanten:** O-94 entschieden. Neues Kapitel [48](48-admin-aufgaben-lager-lieferanten.md): Seite „Offene Punkte“ mit Ticket für jede Admin-Entscheidung (Grundregel G-11), Lagerregel je Artikel und Lager, Lieferantenkategorien mit automatischem Wechsel bei Ablehnung, „kein Lieferant mehr“ mit sofortiger Kundenmitteilung und Wahlmöglichkeiten. Neue offene Punkte O-99 bis O-101. Kap. 05 Sitzung und Warenkorb an 1.0.16/1.0.17 angeglichen.
 >
 > **Fassung 1.0.17 (9.12.2026), Sitzungsende:** O-98 entschieden: Abschiedssignal beim Verlassen der Seite plus 2 min ohne Folgeanfrage beendet die Sitzung; ohne Signal nach 1 h ohne Lebenszeichen; höchstens 12 h.

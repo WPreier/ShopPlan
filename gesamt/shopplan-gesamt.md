@@ -1,4 +1,4 @@
-# ShopPlan 1.0.18 – Gesamtdokument
+# ShopPlan 1.0.19 – Gesamtdokument
 
 Automatisch erzeugt mit `gesamt/erzeugen.sh` aus den Einzeldateien dieses Repositorys. Maßgeblich sind die Einzeldateien; bei Abweichung gilt die Einzeldatei. Links zeigen auf die Einzeldateien im Repository.
 
@@ -6,7 +6,7 @@ Automatisch erzeugt mit `gesamt/erzeugen.sh` aus den Einzeldateien dieses Reposi
 
 Planung, Spezifikation und Dokumentation von **PPCShop**, dem selbst gebauten Webshop von PPC (Pilgersdorf) für IT-Komplettsysteme, Peripherie, Hosting und eigene Software-Abos.
 
-**Aktuelle Fassung: 1.0.18 vom 9. Dezember 2026** (in Prüfung; jede Änderung bekommt eine neue Versionsnummer und einen Eintrag im [CHANGELOG](../CHANGELOG.md))
+**Aktuelle Fassung: 1.0.19 vom 9. Dezember 2026** (in Prüfung; jede Änderung bekommt eine neue Versionsnummer und einen Eintrag im [CHANGELOG](../CHANGELOG.md))
 
 ### Kurz gesagt
 
@@ -87,8 +87,10 @@ Die rechtlichen Abschnitte ordnen Pflichten der technischen Umsetzung zu und ers
 
 ## 00 Übersicht
 
-Fassung 1.0.18 · Stand 9. Dezember 2026 · in Prüfung durch Wolfgang Preier und weitere Prüfer · ersetzt 1.0.17
+Fassung 1.0.19 · Stand 9. Dezember 2026 · in Prüfung durch Wolfgang Preier und weitere Prüfer · ersetzt 1.0.18
 
+> **Fassung 1.0.19 (9.12.2026), Admin entscheidet bei Lieferantenproblemen:** O-99 bis O-101 akzeptiert. IT-Ticket-ID bei jeder Admin-Aktion mit Link, Ticket wird nach Erledigung im Shop automatisch geschlossen. Ablehnung durch einen Lieferanten, keine Antwort binnen 24 Stunden und „kein Lieferant mehr“ werden dem Admin vorgelegt; bei „kein Lieferant mehr“ entscheidet der Admin (woanders bestellen, Alternative, Kunden fragen, stornieren, warten).
+>
 > **Fassung 1.0.18 (9.12.2026), Admin-Aufgaben, Lager, Lieferanten:** O-94 entschieden. Neues Kapitel [48](../docs/48-admin-aufgaben-lager-lieferanten.md): Seite „Offene Punkte“ mit Ticket für jede Admin-Entscheidung (Grundregel G-11), Lagerregel je Artikel und Lager, Lieferantenkategorien mit automatischem Wechsel bei Ablehnung, „kein Lieferant mehr“ mit sofortiger Kundenmitteilung und Wahlmöglichkeiten. Neue offene Punkte O-99 bis O-101. Kap. 05 Sitzung und Warenkorb an 1.0.16/1.0.17 angeglichen.
 >
 > **Fassung 1.0.17 (9.12.2026), Sitzungsende:** O-98 entschieden: Abschiedssignal beim Verlassen der Seite plus 2 min ohne Folgeanfrage beendet die Sitzung; ohne Signal nach 1 h ohne Lebenszeichen; höchstens 12 h.
@@ -1670,7 +1672,7 @@ Tickets werden im **externen Ticketsystem** bearbeitet. Der Shop führt keine ei
 | Kundenkonto | „Frage zu dieser Bestellung / diesem Gerät“: ppc-core übergibt an das Ticketsystem mit Kundennummer, Bestellung, Seriennummer |
 | Mail, Telefon | direkt im Ticketsystem |
 | MCP | Werkzeug `ticket_uebergeben` (Stub, siehe unten) |
-| Admin-Entscheidungen (seit 1.0.18) | jeder offene Punkt der Admin-Seite erzeugt ein Ticket der Kategorie „Admin-Entscheidung“; entschieden wird im Shop, das Ticket folgt ([48](../docs/48-admin-aufgaben-lager-lieferanten.md) Abschnitt 2.3) |
+| Admin-Entscheidungen (seit 1.0.18) | jeder offene Punkt der Admin-Seite erzeugt ein Ticket der Kategorie „Admin-Entscheidung“; die IT-Ticket-ID wird bei jeder zugehörigen Admin-Aktion gespeichert und als Link „IT-Ticket <ID>“ angezeigt; entschieden wird im Shop, danach schließt der Shop das Ticket automatisch als erledigt (dafür braucht die Schnittstelle `PATCH /tickets/{ticket_id}` mit Status „erledigt“ und Abschlusskommentar) ([48](../docs/48-admin-aufgaben-lager-lieferanten.md) Abschnitt 2.3) |
 
 #### Ticketschnittstelle (Vorschlag O-24, 8.12.2026)
 
@@ -1684,6 +1686,7 @@ Wolfgang Preier setzt die Gegenseite im externen Ticketsystem selbst um. Der Sho
 | `GET /tickets/{ticket_id}` | – | Status, letzte Änderung, öffentliche Antworten |
 | `GET /tickets?kunde={kundennummer}` | – | Liste für das Kundenkonto (ID, Betreff, Status, Link) |
 | `POST /tickets/{ticket_id}/kommentare` | Nachricht des Kunden aus dem Konto | Kommentar-ID |
+| `PATCH /tickets/{ticket_id}` (neu 1.0.19) | Status (`erledigt`, `hinfällig`, `offen` zum Wiederöffnen), Abschlusskommentar mit Entscheidung, Admin, Zeitpunkt | neuer Status |
 | `DELETE /kunden/{kundennummer}` | Löschantrag nach Kap. 39 | Liste: gelöscht bzw. gesperrt bis |
 
 **Ticketsystem → Shop** (Webhook an `konto.ppcshop.online/hooks/tickets`, hinter sedat): `ticket.status_geaendert`, `ticket.antwort`, `ticket.geschlossen`, `ticket.frist` (Rücktritt oder Gewährleistung erkannt → Aufgabe in der Admin-App, Kap. 42).
@@ -2385,9 +2388,9 @@ Verzögern sich Vorlaufpunkte, verschieben sich nur die Starttermine.
 | O-96 | ~~Antragsteller je Förderprogramm~~ **entschieden 9.12.2026:** frei wählbar, beide Firmen gehören Wolfgang Preier. Vorschlag: NLnet über das Einzelunternehmen (dort entsteht und läuft PPCShop); FFG über die Firma, die laut FFG-Erstgespräch förderfähig ist und Entwicklung und Kosten trägt ([Checkliste](../foerderung/checkliste-einreichung.md)) | – | erledigt |
 | O-97 | ~~Reihenfolge der Anträge~~ **entschieden 9.12.2026:** NLnet A, B, C bis 3.1.2027, danach FFG | – | erledigt |
 | O-98 | ~~Erkennen des Sitzungsendes~~ **entschieden 9.12.2026, 02:17:** Abschiedssignal beim Verlassen der Seite und keine Folgeanfrage binnen 2 min → Ende; ohne Signal Ende nach **1 h** ohne Lebenszeichen; höchstens 12 h ([47](../docs/47-ablaeufe-rueckfaelle.md), A-03) | – | erledigt |
-| O-99 | **Neu 1.0.18:** Kalkulation mit dem Lieferanten, den die Auswahlregel mit Kategorien heute wählen würde (nicht mit dem billigsten aller Lieferanten) ([48](../docs/48-admin-aufgaben-lager-lieferanten.md) 4.2) | Wolfgang Preier | Woche 4 |
-| O-100 | **Neu 1.0.18:** Kunde wählt bei „kein Lieferant mehr“ binnen 14 Tagen nicht: Zeile bleibt storniert, bereits Bezahltes wird zurückgezahlt (Firmen auf Wunsch Guthaben) ([48](../docs/48-admin-aufgaben-lager-lieferanten.md) 5.3) | Wolfgang Preier | Woche 9 |
-| O-101 | **Neu 1.0.18:** Automatische Nachbestellung beim Mindestlager ohne Bestätigung; Vorschlag: zum Start aus, später je Artikel einschaltbar ([48](../docs/48-admin-aufgaben-lager-lieferanten.md) 3.3) | Wolfgang Preier | Woche 4 |
+| O-99 | ~~Kalkulation mit dem Lieferanten, den die Auswahlregel mit Kategorien wählen würde~~ **entschieden 9.12.2026, 14:04: akzeptiert** ([48](../docs/48-admin-aufgaben-lager-lieferanten.md)) | – | erledigt |
+| O-100 | ~~Kunde wählt binnen 14 Tagen nicht: Zeile bleibt storniert, Rückzahlung (Firmen auf Wunsch Guthaben)~~ **entschieden 9.12.2026, 14:04: akzeptiert** ([48](../docs/48-admin-aufgaben-lager-lieferanten.md)) | – | erledigt |
+| O-101 | ~~keine automatische Nachbestellung beim Mindestlager zum Start, später je Artikel einschaltbar~~ **entschieden 9.12.2026, 14:04: akzeptiert** ([48](../docs/48-admin-aufgaben-lager-lieferanten.md)) | – | erledigt |
 
 Entfallen gegenüber 0.4.1: O-10 (Hosting bei Malama, das Rechenzentrum stellt PPC selbst), O-11, O-16, O-17 (Barcode-Erkennung, jetzt eingebundene Bibliothek).
 
@@ -5359,7 +5362,7 @@ Diese Regeln gelten immer. Bei den einzelnen Abläufen steht nur noch, was davon
 | G-08 | **Neu prüfen statt vertrauen:** Bevor ein Schritt etwas Verbindliches tut (bestellen, freigeben, zahlen, versenden), prüft er die Regeln **neu** mit den aktuellen Daten, nicht mit dem, was vorher angezeigt wurde. Ergebnis anders → der Mensch entscheidet neu. | Zwischen Anzeigen und Klicken kann sich alles ändern. |
 | G-09 | **Ein Mensch, wenn die Maschine nicht weiter weiß:** Jeder Ablauf endet im schlimmsten Fall als Aufgabe für einen Admin, nie in einem stillen Hängenbleiben. | Wolfgang will alles an einem Ort sehen. |
 | G-10 | **Mitteilungen sind selbst ein Ablauf (A-28):** „angenommen“ ist nicht „zugestellt“. Rechtlich wichtige Mitteilungen liegen zusätzlich im Konto. | Mails gehen verloren. |
-| G-11 | **Jede Admin-Entscheidung ist ein offener Punkt** (neu 1.0.18, [48](../docs/48-admin-aufgaben-lager-lieferanten.md)): Wartet ein Ablauf auf einen Admin, steht er auf der Seite „Offene Punkte“ und als Ticket im IT-Ticketsystem, mit Frist und dem, was nach der Frist automatisch passiert. „Aufgabe“ heißt in diesem Kapitel immer ein solcher offener Punkt. | Nichts bleibt liegen, weil es niemand gesehen hat. |
+| G-11 | **Jede Admin-Entscheidung ist ein offener Punkt** (neu 1.0.18, [48](../docs/48-admin-aufgaben-lager-lieferanten.md)): Wartet ein Ablauf auf einen Admin, steht er auf der Seite „Offene Punkte“ und als Ticket im IT-Ticketsystem (IT-Ticket-ID mit Link bei jeder Admin-Aktion; Ticket wird automatisch geschlossen, sobald im Shop erledigt), mit Frist und dem, was nach der Frist automatisch passiert. „Aufgabe“ heißt in diesem Kapitel immer ein solcher offener Punkt. | Nichts bleibt liegen, weil es niemand gesehen hat. |
 
 #### Zeitgrenzen auf einen Blick
 
@@ -5751,9 +5754,9 @@ Beide Freigaben sind **getrennt**: Die Firmenfreigabe schützt den Kunden vor ei
 | Rückfall | Was passiert |
 |---|---|
 | AB durch Kunden | siehe A-06 „AB nach Annahme“: noch nicht beim Distributor bestellt → kostenlos; schon bestellt → Admin entscheidet (Storno beim Distributor oder Lagerware). |
-| ZU: Distributor bestätigt nicht binnen 1 Werktag | Offener Punkt; Abgleich beim Distributor (G-03). Ergibt er „keine Bestellung“, gilt das als Ablehnung (nächste Zeile); bei „unklar“ kein Wechsel, keine zweite Bestellung. |
-| FE: Lieferant lehnt ab (aus welchem Grund auch immer) | **automatisch** der nächste Lieferant, zuerst in derselben Kategorie, sonst in der nächstschlechteren ([48](../docs/48-admin-aufgaben-lager-lieferanten.md) Abschnitt 5). Hält keiner den zugesagten Termin, Mail an den Kunden mit neuem Termin und den Möglichkeiten „warten“, „Teillieferung“, „Position stornieren“ (bei Privat ohne Kosten; bei Firma ebenso, weil PPC den Termin nicht hält). |
-| FE: kein Lieferant mehr übrig | Zeile storniert, Kunde **sofort** informiert mit den Möglichkeiten: anderes Produkt wählen, Gutschrift (Guthaben oder Rückzahlung), bei Rechnung bzw. SEPA Zeile oder ganzen Auftrag stornieren ([48](../docs/48-admin-aufgaben-lager-lieferanten.md) Abschnitt 5.3). AUFTRAGSZEILE_NICHT_LIEFERBAR. |
+| ZU: Lieferant bestätigt nicht binnen 24 Stunden | Abgleich (G-03), dann **dem Admin vorgelegt**: offener Punkt mit IT-Ticket; Wechsel nur durch den Admin, bei „unklar“ nie ([48](../docs/48-admin-aufgaben-lager-lieferanten.md) 5.2). |
+| FE: Lieferant lehnt ab (aus welchem Grund auch immer) | **automatisch** der nächste Lieferant (zuerst dieselbe Kategorie, sonst die nächstschlechtere) **und** dem Admin vorgelegt: offener Punkt mit IT-Ticket ([48](../docs/48-admin-aufgaben-lager-lieferanten.md) 5.1). Hält keiner den zugesagten Termin, Mail an den Kunden mit neuem Termin und „warten“, „Teillieferung“, „Position stornieren“. |
+| FE: kein Lieferant mehr übrig | **dem Admin vorgelegt** (offener Punkt mit IT-Ticket, Frist 1 Werktag); der Admin entscheidet: trotzdem woanders bestellen, Alternative vorschlagen, Kunden fragen, stornieren oder warten. Keine automatische Stornierung ([48](../docs/48-admin-aufgaben-lager-lieferanten.md) 5.4). |
 | FE: Einkaufspreis gestiegen nach der Annahme | **Der Verkaufspreis bleibt**, das Risiko trägt PPC (der Vertrag ist geschlossen). Fällt der Deckungsbeitrag unter 5 %, entsteht nur eine Aufgabe zur Information. |
 | OK | Ware unterwegs, Liefertermin in der Auftragsakte. |
 
@@ -6017,7 +6020,7 @@ Jeder Rückfall in diesem Kapitel bekommt mindestens ein Testszenario in [tests/
 | RF-18 | Kundensperre während einer offenen Kasse | A-21, A-05 |
 | RF-19 | Rückruf eines Artikels mit offenen Kassen und Bestellungen | A-35, A-05 |
 | RF-20 | Release mit Rückfall während offener Kassen | A-30 |
-| RF-22 bis RF-31 | Lieferantenwechsel, kein Lieferant mehr, Mindestlager, offene Punkte mit Ticket, O-94 ([48](../docs/48-admin-aufgaben-lager-lieferanten.md) Abschnitt 7) | A-13, A-26 |
+| RF-22 bis RF-33 | Lieferantenwechsel, kein Lieferant mehr, Mindestlager, offene Punkte mit Ticket, O-94 ([48](../docs/48-admin-aufgaben-lager-lieferanten.md) Abschnitt 7) | A-13, A-26 |
 
 ### 21. Entscheidungen und offene Punkte aus diesem Kapitel
 
@@ -6030,7 +6033,7 @@ Jeder Rückfall in diesem Kapitel bekommt mindestens ein Testszenario in [tests/
 
 ## 48 Admin-Aufgaben, Mindestlager und Lieferantenwahl
 
-Fassung 1.0.18 · neu am 9. Dezember 2026 · Vorgabe Wolfgang Preier vom 9.12.2026, 13:33 Uhr. Ergänzt [42](../docs/42-geschaeftsregeln-ablaeufe.md) (Abschnitte 4 und 7), [47](../docs/47-ablaeufe-rueckfaelle.md) (A-06, A-13, A-26), [07](../docs/07-import-preis.md), [11](../docs/11-support-nachverfolgung.md) und [13](../docs/13-administration.md). Grafik: [24 Lieferantenwahl](../diagramme/24_lieferantenwahl.png).
+Fassung 1.0.19 · neu am 9. Dezember 2026 · Vorgaben Wolfgang Preier vom 9.12.2026, 13:33 und 14:04 Uhr. Ergänzt [42](../docs/42-geschaeftsregeln-ablaeufe.md) (Abschnitte 4 und 7), [47](../docs/47-ablaeufe-rueckfaelle.md) (A-06, A-13, A-26), [07](../docs/07-import-preis.md), [11](../docs/11-support-nachverfolgung.md) und [13](../docs/13-administration.md). Grafik: [24 Lieferantenwahl](../diagramme/24_lieferantenwahl.png).
 
 > **Verbindlich (seit 1.0.18):** Wo dieses Kapitel und ältere Kapitel sich unterscheiden, gilt dieses Kapitel. Das betrifft vor allem die Beschaffungsregel in Kap. 42 Abschnitt 4: Die **Lieferantenkategorie** kommt jetzt **vor** dem Preis.
 
@@ -6040,7 +6043,7 @@ Drei Vorgaben vom 9.12.2026 hängen zusammen:
 
 1. **Alles, was der Admin entscheiden muss, steht an einem Ort**: auf der Seite „Offene Punkte“ der Admin-App, und zusätzlich als Ticket im IT-Ticketsystem.
 2. **Jeder Artikel hat eine Lagerregel**: einen Mindestlagerstand je Lager, oder die Angabe, dass es reicht, wenn ein zugelassener Lieferant Bestand hat.
-3. **Lieferanten haben Kategorien** (bevorzugt, nur wenn nötig, vermeiden). Bestellt wird in dieser Reihenfolge. Lehnt ein Lieferant ab, wählt der Shop automatisch den nächsten. Bleibt keiner übrig, wird die Position storniert und der Kunde sofort informiert, mit Wahlmöglichkeiten.
+3. **Lieferanten haben Kategorien** (bevorzugt, nur wenn nötig, vermeiden). Bestellt wird in dieser Reihenfolge. Lehnt ein Lieferant ab, wählt der Shop automatisch den nächsten und legt die Ablehnung dem Admin vor. Keine Antwort binnen 24 Stunden und „kein Lieferant mehr“ legt der Shop ebenfalls dem Admin vor; bei „kein Lieferant mehr“ entscheidet der Admin (seit 1.0.19).
 
 Begriffe: **Lieferant** heißt hier jeder Distributor oder Händler, bei dem PPC einkauft. **Zugelassen** ist ein Lieferant für einen Artikel, wenn die Zuordnung Händlerartikel ↔ Artikel bestätigt ist ([07](../docs/07-import-preis.md)) und der Lieferant nicht gesperrt ist.
 
@@ -6064,7 +6067,7 @@ Dieselbe Liste gibt es als Webseite `admin.ppcshop.online/offene-punkte` (nur B�
 | Frist | Zeitpunkt, bis wann entschieden sein muss, und was danach automatisch passiert |
 | Priorität | normal, dringend (Frist in weniger als 1 Werktag oder Kunde wartet), kritisch (gesetzliche Frist, Sicherheit) |
 | Admin-Stufe | welche Stufe die Entscheidung braucht ([41](../docs/41-architektur-sicherheit-pruefung.md)) |
-| Ticket | Ticketnummer im IT-Ticketsystem und Link |
+| IT-Ticket | **IT-Ticket-ID** aus dem IT-Ticketsystem, angezeigt als Link „IT-Ticket &lt;ID&gt;“ |
 | Status | offen, in Arbeit (wer), erledigt (Entscheidung, wer, wann), hinfällig (Grund, z. B. Kunde hat selbst storniert) |
 
 Es gibt **höchstens einen offenen Punkt je Typ und Bezug**. Tritt dieselbe Lage erneut auf (z. B. Mindestlager wieder unterschritten), wird der bestehende Punkt aktualisiert, nicht ein zweiter angelegt.
@@ -6074,7 +6077,10 @@ Es gibt **höchstens einen offenen Punkt je Typ und Bezug**. Tritt dieselbe Lage
 Jeder offene Punkt erzeugt über die Ticketschnittstelle ([11](../docs/11-support-nachverfolgung.md)) ein Ticket:
 
 - `POST /tickets` mit `shop_ref` = Nummer des offenen Punkts (Idempotenz: kein doppeltes Ticket), Kategorie „Admin-Entscheidung“, Priorität wie oben, Bezug, Frist und Link auf die Admin-Seite. Personendaten nur so weit nötig (Kundennummer statt Name, wo möglich).
-- Ändert sich der Punkt (Frist, Priorität, erledigt), schreibt der Shop einen Kommentar; ist er erledigt, wird das Ticket mit der Entscheidung geschlossen.
+- Die Antwort enthält die **IT-Ticket-ID**. Der Shop speichert sie beim offenen Punkt **und bei jeder Admin-Aktion**, die zu diesem Punkt gehört (Tabelle `aufgabe.admin_aktion`, im Journal im Feld `ticket_id` von ADMIN_AKTION bzw. AUFGABE_ABGESCHLOSSEN). Überall, wo die Aktion angezeigt wird (offene Punkte, Auftragsakte, Kundenakte, Verlauf, Journal-Ansicht), steht ein Link **„IT-Ticket &lt;ID&gt;“** ins Ticketsystem.
+- Ändert sich der Punkt (Frist, Priorität), schreibt der Shop einen Kommentar ins Ticket.
+- **Wird die Tätigkeit im Shop-Admin erledigt, schließt der Shop das Ticket automatisch** und kennzeichnet es als **erledigt**, mit Entscheidung, Admin und Zeitpunkt als Abschlusskommentar (`POST /tickets/{id}/kommentare`, dann Status „erledigt“ über die Schnittstelle, Kap. 11). Wird der Punkt „hinfällig“, wird das Ticket ebenfalls geschlossen, mit dem Grund.
+- Admin-Aktionen ohne offenen Punkt (z. B. eine spontane Preisänderung) bekommen auf Wunsch ein Ticket; die Admin-App fragt „IT-Ticket anlegen?“, Standard ja ab Admin-Stufe 2.
 - **Entschieden wird immer im Shop**, weil nur dort Admin-Stufe, Passkey und Journal greifen. Schließt jemand das Ticket im Ticketsystem, ohne im Shop zu entscheiden, bleibt der offene Punkt offen und der Shop öffnet das Ticket wieder mit dem Hinweis „Entscheidung im Shop fehlt“.
 - Ist das Ticketsystem nicht erreichbar, steht der Punkt trotzdem sofort auf der Seite; das Ticket wird aus der Warteschlange nachgereicht (Kap. 11, Ausfall).
 
@@ -6088,11 +6094,11 @@ Jeder offene Punkt erzeugt über die Ticketschnittstelle ([11](../docs/11-suppor
 | **Storno-Anfrage** | A-06 „AB nach Annahme“ bei bestellter Ware | Storno beim Lieferanten, Lagerware, ablehnen | 1 Werktag |
 | **Preisfreigabe** | A-26 | Preis freigeben, ablehnen | 24 h; Artikel bis dahin „vorübergehend nicht bestellbar“, wenn der Mindestaufschlag unterschritten ist (**O-94 entschieden**) |
 | **Mindestlager unterschritten** | Abschnitt 3 | nachbestellen (Menge, Lieferant vorgeschlagen), Mindestlager ändern, ignorieren bis Datum | sofort sichtbar; „dringend“, wenn der freie Bestand 0 ist |
-| **Kein Lieferant mehr verfügbar** | Abschnitt 5 | nur Hinweis, Kunde ist schon informiert; ggf. Ersatzartikel anlegen | – |
-| **Lieferant bestätigt nicht** | A-13, 1 Werktag ohne Bestätigung | Abgleich, als abgelehnt werten | 1 Werktag |
+| **Lieferant hat abgelehnt** | Abschnitt 5.1 | Ersatz bestätigen, anderen Lieferanten wählen, Ersatz stornieren, Lieferant sperren | 1 Werktag; Ersatzbestellung läuft schon |
+| **Kein Lieferant mehr** | Abschnitt 5.4 | trotzdem woanders bestellen, Alternative vorschlagen, Kunden fragen, stornieren, warten | 1 Werktag, dann kritisch; **keine** automatische Stornierung |
+| **Lieferant antwortet nicht** | A-13, **24 Stunden** ohne Bestätigung | Ergebnis des Abgleichs bestätigen, als abgelehnt werten (dann Ersatz), nachfragen | dringend |
 | **Lieferung überfällig** | A-14 | beim Lieferanten nachfragen, Kunde informieren | täglich |
 | **Ausweichen auf „vermeiden“** | Abschnitt 4: Bestellung ginge nur noch an einen Lieferanten der Kategorie „vermeiden“ | Hinweis; bestellt wird trotzdem automatisch (Vorgabe) | – |
-| **Deckungsbeitrag unter 5 %** | A-13 nach Lieferantenwechsel | Hinweis | – |
 | Zahlungen | unklare Zahlung, Zahlungsabweichung, Rückbuchung (A-09 bis A-12) | zuordnen, erstatten | je Ablauf |
 | Rückabwicklung | Widerruf mit Fehlern, RMA, Erstattung fehlgeschlagen (A-18 bis A-20, A-31) | je Ablauf | gesetzliche Fristen |
 | Ware | Eingangsabweichung, Transportschaden, doppelte Seriennummer, Inventurdifferenz (A-14, A-36) | je Ablauf | – |
@@ -6108,7 +6114,7 @@ Der Katalog ist im Code als Aufzählung festgelegt; die Tabelle hier und die Hil
 | AB | Ein Admin übernimmt einen Punkt („in Arbeit“) und gibt ihn zurück: Status wieder offen, Vermerk. |
 | ZU | Frist läuft ab: die im Typ festgelegte Automatik greift (z. B. Bestellung erlischt). Gibt es keine Automatik, steigt die Priorität auf „dringend“ und Wolfgang bekommt eine Mail. |
 | FE | Ticketsystem nicht erreichbar: Warteschlange (2.3). Admin-App nicht erreichbar: Webseite oder Admin-MCP. |
-| OK | Entscheidung mit Passkey, Ereignis im Journal, Ticket geschlossen. |
+| OK | Entscheidung mit Passkey, Ereignis im Journal mit IT-Ticket-ID, Ticket automatisch geschlossen und als erledigt gekennzeichnet. |
 
 Journal: AUFGABE_ANGELEGT und AUFGABE_ABGESCHLOSSEN (Typ, Bezug, Entscheidung, Dauer). So ist nachweisbar, wie schnell reagiert wurde (z. B. bei Meldefristen nach [46](../docs/46-lieferkette-sicherheitsnachweise.md)).
 
@@ -6143,7 +6149,7 @@ Beim Punkt „Mindestlager unterschritten“ schlägt der Shop vor:
 - **Menge** = Zielbestand − freier Bestand − bereits offene Lieferantenbestellungen, aufgerundet auf die Verpackungseinheit.
 - **Lieferant** nach der Reihenfolge in Abschnitt 4.
 
-Der Admin bestätigt mit einem Klick, ändert Menge oder Lieferant, oder stellt den Punkt bis zu einem Datum zurück. Eine **automatische Nachbestellung ohne Bestätigung** ist vorbereitet, aber zum Start aus (Vorschlag **O-101**).
+Der Admin bestätigt mit einem Klick, ändert Menge oder Lieferant, oder stellt den Punkt bis zu einem Datum zurück. Eine **automatische Nachbestellung ohne Bestätigung** ist vorbereitet, aber zum Start aus (**O-101, entschieden 9.12.2026**).
 
 ### 4. Lieferantenkategorien und Reihenfolge
 
@@ -6170,63 +6176,90 @@ Für jede Auftragszeile, die nicht aus eigenem Bestand bedient wird, und für je
 
 Wolfgang kann im Einzelfall anders wählen (Admin-Stufe 2, Begründung im Journal).
 
-**Folge für den Verkaufspreis:** Die Kalkulation ([07](../docs/07-import-preis.md), A-25) rechnet mit dem Lieferanten, den diese Regel **heute** wählen würde, nicht mit dem billigsten aller Lieferanten. Sonst würde der Shop mit dem Preis eines Lieferanten werben, bei dem er gar nicht bestellt (Vorschlag **O-99**).
+**Folge für den Verkaufspreis:** Die Kalkulation ([07](../docs/07-import-preis.md), A-25) rechnet mit dem Lieferanten, den diese Regel **heute** wählen würde, nicht mit dem billigsten aller Lieferanten. Sonst würde der Shop mit dem Preis eines Lieferanten werben, bei dem er gar nicht bestellt (**O-99, entschieden 9.12.2026**).
 
-### 5. Ablehnung durch einen Lieferanten
+### 5. Ablehnung, keine Antwort, kein Lieferant
 
-#### 5.1 Ablauf (neu in A-13)
+> **Verbindlich (seit 1.0.19, Vorgabe 9.12.2026, 14:04):** Ablehnung, keine Antwort binnen 24 Stunden und „kein Lieferant mehr“ werden **jeweils dem Admin vorgelegt**, als offener Punkt mit IT-Ticket. Bei „kein Lieferant mehr“ entscheidet der Admin, wie es weitergeht; der Shop storniert nicht mehr von selbst.
 
-Ein Lieferant „lehnt ab“, wenn er die Bestellung ausdrücklich ablehnt (aus welchem Grund auch immer: kein Bestand, Artikel ausgelaufen, Kreditlimit, Fehler), wenn er nur einen Teil bestätigt (der Rest gilt als abgelehnt), oder wenn er nach 1 Werktag nicht bestätigt **und** der Abgleich ergibt, dass keine Bestellung bei ihm besteht (G-03: nie blind doppelt bestellen).
+#### 5.1 Ablehnung durch einen Lieferanten (A-13)
+
+Ein Lieferant „lehnt ab“, wenn er die Bestellung ausdrücklich ablehnt (aus welchem Grund auch immer: kein Bestand, Artikel ausgelaufen, Kreditlimit, Fehler) oder nur einen Teil bestätigt (der Rest gilt als abgelehnt).
+
+1. Der Shop **wählt sofort automatisch** den nächsten Lieferanten, zuerst in derselben Kategorie, sonst in der nächstschlechteren (Abschnitt 4), damit keine Zeit verloren geht.
+2. **Gleichzeitig** wird die Ablehnung dem Admin vorgelegt: offener Punkt „Lieferant hat abgelehnt“ mit IT-Ticket. Er zeigt Lieferant, Grund, Auftragszeile und den automatisch gewählten Ersatz.
+3. Der Admin bestätigt den Ersatz (Punkt erledigt, Ticket geschlossen) oder greift ein: anderen Lieferanten wählen, Ersatzbestellung stornieren, Lieferant oder Zuordnung sperren.
 
 ```
 Bestellung an Lieferant L1 (Kategorie 1)
-   │ abgelehnt
+   │ abgelehnt ──────────────► offener Punkt + IT-Ticket „Lieferant hat abgelehnt“
    ▼
-nächster Kandidat in Kategorie 1? ── ja ──► Bestellung an L2
+nächster Kandidat in Kategorie 1? ── ja ──► Bestellung an L2 (automatisch)
    │ nein
    ▼
-nächster Kandidat in Kategorie 2, dann 3? ── ja ──► Bestellung an L3
+nächster Kandidat in Kategorie 2, dann 3? ── ja ──► Bestellung an L3 (automatisch)
    │ nein
    ▼
-kein Lieferant mehr: Zeile nicht lieferbar (5.3)
+kein Lieferant mehr ─────────► offener Punkt + IT-Ticket, Admin entscheidet (5.4)
 ```
 
-Jeder Wechsel geschieht **automatisch und sofort**, ohne auf den Admin zu warten. Journal je Schritt: LIEFERANTENBESTELLUNG_ABGELEHNT (Lieferant, Grund), LIEFERANT_GEWECHSELT (von, nach, Kategorie).
+Journal je Schritt: LIEFERANTENBESTELLUNG_ABGELEHNT (Lieferant, Grund), LIEFERANT_GEWECHSELT (von, nach, Kategorie).
 
-#### 5.2 Folgen eines Wechsels
+#### 5.2 Keine Antwort binnen 24 Stunden
+
+Bestätigt ein Lieferant eine Bestellung nicht binnen **24 Stunden** (Uhrzeit, nicht Werktage), wird das dem Admin vorgelegt: offener Punkt „Lieferant antwortet nicht“ mit IT-Ticket, Priorität dringend. Vorher läuft der Abgleich (G-03); sein Ergebnis steht im Punkt:
+
+| Ergebnis des Abgleichs | Vorschlag im offenen Punkt | Automatik |
+|---|---|---|
+| Bestellung beim Lieferanten vorhanden | „bestätigt“ eintragen | keine; Admin bestätigt |
+| keine Bestellung beim Lieferanten | „als abgelehnt werten“ → Ersatz nach 5.1 | keine; erst der Admin löst den Wechsel aus |
+| unklar | beim Lieferanten nachfragen (Telefon, Mail) | **kein** Wechsel, sonst droht eine Doppelbestellung |
+
+#### 5.3 Folgen eines Wechsels
 
 | Folge | Regel |
 |---|---|
-| Einkaufspreis höher | Verkaufspreis bleibt (Vertrag geschlossen, A-13); offener Punkt „Deckungsbeitrag unter 5 %“ nur als Hinweis |
+| Einkaufspreis höher | Verkaufspreis bleibt (Vertrag geschlossen, A-13); im offenen Punkt steht der neue Deckungsbeitrag, unter 5 % rot markiert |
 | Liefertermin hält nicht mehr | Mail an den Kunden mit neuem Termin und den Möglichkeiten „warten“, „Teillieferung“, „Position stornieren“ (wie bisher A-13) |
-| Lieferant der Kategorie „vermeiden“ | Hinweis auf „Offene Punkte“ |
+| Lieferant der Kategorie „vermeiden“ | im offenen Punkt hervorgehoben |
 | Teilbestätigung | bestätigte Menge bleibt beim ersten Lieferanten, der Rest läuft durch die Auswahl |
 
-#### 5.3 Kein Lieferant mehr
+#### 5.4 Kein Lieferant mehr: der Admin entscheidet
 
-Bleibt nach allen Kategorien kein Lieferant übrig und ist kein eigener Bestand frei, wird die **betroffene Auftragszeile storniert** (AUFTRAGSZEILE_NICHT_LIEFERBAR, BESTELLUNG_STORNIERT für die Zeile) und der Kunde **sofort** informiert: per Mail, im Kundenkonto und, bei Firmen mit Freigabe, auch an den Freigeber. Die Mail nennt die Zeile, den Grund in einfachen Worten und diese Möglichkeiten:
+Bleibt nach allen Kategorien kein Lieferant übrig und ist kein eigener Bestand frei, legt der Shop den offenen Punkt „Kein Lieferant mehr“ mit IT-Ticket an (Priorität dringend, Frist **1 Werktag**). Die Auftragszeile bekommt den Teilzustand „Beschaffung: wartet auf Entscheidung“; **nichts wird automatisch storniert**. Der Kunde sieht im Konto „Ihre Bestellung wird gerade geprüft“, ohne weitere Mail.
+
+Der Admin wählt eine dieser Entscheidungen:
+
+| Entscheidung | Was passiert |
+|---|---|
+| **Trotzdem woanders bestellen** | bei einem Lieferanten außerhalb der Auswahl (nicht zugeordnet, gesperrt, ohne gemeldeten Bestand oder neu). Der Admin wählt Lieferant und Einkaufspreis; Admin-Stufe 2, Begründung im Journal; danach weiter wie A-13 |
+| **Alternative vorschlagen** | der Admin wählt einen oder mehrere Ersatzartikel; der Kunde bekommt eine Mail mit diesen Vorschlägen zum **aktuellen** Preis (eigene kurze Kasse mit Prüfkette K-01 bis K-20) und kann annehmen oder ablehnen; lehnt er ab oder antwortet nicht binnen 14 Tagen, gilt „Stornieren“ |
+| **Kunden fragen** | Mail mit den Möglichkeiten aus der Tabelle unten; der Kunde wählt |
+| **Stornieren** | Zeile storniert (AUFTRAGSZEILE_NICHT_LIEFERBAR, BESTELLUNG_STORNIERT für die Zeile), Kunde sofort informiert; bereits Bezahltes nach O-100 |
+| **Warten** | z. B. Lieferant meldet Ware in 2 Wochen; Admin setzt ein Datum, Kunde bekommt den neuen Termin mit „warten“, „Position stornieren“ |
+
+Möglichkeiten für den Kunden (bei „Kunden fragen“ und in jeder Storno-Mail):
 
 | Möglichkeit | Wann angeboten | Was passiert |
 |---|---|---|
-| **Anderes Produkt wählen** | immer | Link auf Vorschläge (Nachfolger, ähnliche Artikel, „passt dazu“); das neue Produkt kommt mit **aktuellem** Preis als neue Zeile in diesen Auftrag (eigene kurze Kasse mit Prüfkette, K-01 bis K-20). Preisdifferenz: Mehrbetrag wird nachbelastet bzw. auf die Rechnung gesetzt, Minderbetrag gutgeschrieben |
-| **Gutschrift erhalten** | wenn schon bezahlt (Vorkasse, Stripe, eingezogene Lastschrift) | Gutschrift über die Zeile (GUTSCHRIFT_ERSTELLT). Der Kunde wählt: **Guthaben im Kundenkonto** oder **Rückzahlung** auf dem ursprünglichen Zahlungsweg (A-20). Bei Verbrauchern ist die Rückzahlung der Standard; Guthaben nur, wenn sie es ausdrücklich wählen |
-| **Zeile stornieren** | Kauf auf Rechnung oder SEPA, noch nicht bezahlt | Zeile bleibt storniert, Rechnung bzw. Lastschrift wird um die Zeile gekürzt |
-| **Ganzen Auftrag stornieren** | Kauf auf Rechnung oder SEPA, solange noch nichts versandt ist; bei bezahlten Aufträgen ebenfalls, dann mit Gutschrift über alles | übrige Zeilen werden beim Lieferanten storniert, wo möglich; schon gelieferte Ware folgt A-18/A-19 |
+| **Anderes Produkt wählen** | immer | Vorschläge (vom Admin gewählt oder Nachfolger, ähnliche Artikel, „passt dazu“); neue Zeile mit **aktuellem** Preis; Mehrbetrag nachbelastet bzw. auf die Rechnung, Minderbetrag gutgeschrieben |
+| **Gutschrift erhalten** | wenn schon bezahlt (Vorkasse, Stripe, eingezogene Lastschrift) | GUTSCHRIFT_ERSTELLT; der Kunde wählt **Guthaben im Kundenkonto** oder **Rückzahlung** auf dem ursprünglichen Zahlungsweg (A-20). Bei Verbrauchern ist die Rückzahlung der Standard |
+| **Zeile stornieren** | Kauf auf Rechnung oder SEPA, noch nicht bezahlt | Rechnung bzw. Lastschrift wird um die Zeile gekürzt |
+| **Ganzen Auftrag stornieren** | solange noch nichts versandt ist (bei bezahlten Aufträgen mit Gutschrift über alles) | übrige Zeilen werden beim Lieferanten storniert, wo möglich; schon Geliefertes folgt A-18/A-19 |
 
-Die übrigen Zeilen des Auftrags laufen weiter, solange der Kunde nichts anderes wählt.
+Die übrigen Zeilen laufen weiter, solange der Kunde nichts anderes wählt. **Frist für die Wahl des Kunden:** 14 Tage, Erinnerung nach 7 Tagen; wählt er nicht, bleibt die Zeile storniert und Bezahltes wird zurückgezahlt, Firmen auf Wunsch als Guthaben (**O-100, entschieden 9.12.2026**). Antwort des Kunden und Fristablauf erzeugen wieder einen offenen Punkt bzw. aktualisieren den bestehenden.
 
-**Frist für die Wahl:** 14 Tage. Wählt der Kunde nicht, bleibt es bei der stornierten Zeile; ist schon bezahlt, wird **zurückgezahlt** (bei Firmen auf Wunsch als Guthaben) (Vorschlag **O-100**). Erinnerung nach 7 Tagen.
+**Entscheidet der Admin nicht binnen 1 Werktag:** Priorität „kritisch“, Mail an Wolfgang, Kommentar im IT-Ticket. Nach 2 Werktagen bekommt der Kunde automatisch die Mail „Lieferung verzögert sich, wir melden uns bis …“ (Datum = heute + 2 Werktage); storniert wird weiterhin nur durch den Admin oder den Kunden.
 
-Pakete: Fällt ein Bestandteil eines Pakets aus, betrifft das die ganze Paketzeile; der Shop schlägt zuerst ein gleichwertiges Paket mit Ersatzbestandteil vor (Kompatibilitätsprüfung).
+Pakete: Fällt ein Bestandteil eines Pakets aus, betrifft das die ganze Paketzeile; der offene Punkt schlägt zuerst ein gleichwertiges Paket mit Ersatzbestandteil vor (Kompatibilitätsprüfung).
 
-Auf der Seite „Offene Punkte“ erscheint ein Hinweis „Kein Lieferant mehr verfügbar“, damit der Admin den Artikel prüft (Zuordnungen, neuer Lieferant, Artikel auslaufen lassen).
-
-#### 5.4 Rückfälle
+#### 5.5 Rückfälle
 
 | Rückfall | Was passiert |
 |---|---|
-| AB durch Kunden während der Suche | wie A-06 „AB nach Annahme“; laufende Lieferantenbestellungen werden storniert, wo möglich |
-| ZU: Lieferant bestätigt nicht | 1 Werktag, dann Abgleich; ergibt er „keine Bestellung“, gilt das als Ablehnung (5.1); ergibt er „unklar“, offener Punkt, **kein** Wechsel (sonst Gefahr der Doppelbestellung) |
+| AB durch Kunden während der Suche | wie A-06 „AB nach Annahme“; laufende Lieferantenbestellungen werden storniert, wo möglich; offene Punkte dazu werden „hinfällig“ und ihre Tickets geschlossen |
+| ZU: Lieferant antwortet nicht | 24 h, Abgleich, dann offener Punkt (5.2) |
+| ZU: Admin entscheidet nicht | 5.4 letzter Absatz |
 | FE: Schnittstelle des Lieferanten gestört | Bestellung `unklar`, Abgleich; Mail-Vorlage als Rückfallweg ([07](../docs/07-import-preis.md)) |
 | FE: Mail an den Kunden nicht zustellbar | offener Punkt „Kunde nicht erreichbar“, zusätzlich Anzeige im Konto |
 | OK | Lieferant bestätigt; Liefertermin in der Auftragsakte |
@@ -6239,22 +6272,25 @@ Auf der Seite „Offene Punkte“ erscheint ein Hinweis „Kein Lieferant mehr v
 | `einkauf.lieferant` | lieferant_id, name, kategorie (1, 2, 3 …), gesperrt |
 | `einkauf.lieferant_artikel` | lieferant_id, artikel_id, zugelassen, kategorie_abweichend, letzte_meldung, lagerstand, lieferzeit |
 | `einkauf.bestellversuch` | auftragszeile_id, lieferant_id, zeitpunkt, ergebnis (`bestätigt`, `abgelehnt`, `unklar`), grund |
-| `aufgabe.offener_punkt` | nummer, typ, bezug, frist, prioritaet, admin_stufe, ticket_id, status, entscheidung |
+| `aufgabe.offener_punkt` | nummer, typ, bezug, frist, prioritaet, admin_stufe, it_ticket_id, status, entscheidung |
+| `aufgabe.admin_aktion` | aktion_id, offener_punkt (optional), admin, zeitpunkt, aktion, it_ticket_id, journal_event_id |
 
 ### 7. Tests
 
 | Nr. | Szenario | Erwartung |
 |---|---|---|
-| RF-22 | Bevorzugter Lieferant lehnt ab, zweiter bevorzugter liefert | automatischer Wechsel in Kategorie 1, kein offener Punkt außer Hinweis bei DB < 5 % |
+| RF-22 | Bevorzugter Lieferant lehnt ab, zweiter bevorzugter liefert | automatischer Wechsel in Kategorie 1 **und** offener Punkt „Lieferant hat abgelehnt“ mit IT-Ticket; Admin bestätigt, Ticket automatisch geschlossen |
 | RF-23 | Alle bevorzugten lehnen ab, „nur wenn nötig“ liefert später als zugesagt | Wechsel in Kategorie 2, Mail mit neuem Termin und drei Möglichkeiten |
-| RF-24 | Nur noch ein Lieferant „vermeiden“ | Bestellung dort, Hinweis auf „Offene Punkte“ |
-| RF-25 | Kein Lieferant mehr, Kunde hat per Stripe bezahlt | Zeile storniert, Mail sofort, Kunde wählt Guthaben; Verbraucher ohne Wahl nach 14 Tagen: Rückzahlung |
-| RF-26 | Kein Lieferant mehr, Firma auf Rechnung, 3 Zeilen | Kunde storniert ganzen Auftrag; übrige Lieferantenbestellungen storniert |
-| RF-27 | Lieferant antwortet nicht, Abgleich „unklar“ | kein Wechsel, offener Punkt, keine Doppelbestellung |
+| RF-24 | Nur noch ein Lieferant „vermeiden“ | Bestellung dort, im offenen Punkt hervorgehoben |
+| RF-25 | Kein Lieferant mehr, Kunde hat per Stripe bezahlt | **keine** automatische Stornierung; offener Punkt mit IT-Ticket; Admin wählt „Kunden fragen“; Verbraucher ohne Wahl nach 14 Tagen: Rückzahlung |
+| RF-26 | Kein Lieferant mehr, Admin wählt „trotzdem woanders bestellen“ bei nicht zugeordnetem Lieferanten | Admin-Stufe 2, Begründung im Journal, Bestellung läuft weiter wie A-13 |
+| RF-27 | Lieferant antwortet 24 h nicht, Abgleich „unklar“ | offener Punkt „dringend“ mit IT-Ticket, kein Wechsel, keine Doppelbestellung |
 | RF-28 | Freier Bestand fällt unter Mindestlager | ein offener Punkt mit Mengen- und Lieferantenvorschlag, Ticket angelegt; zweites Unterschreiten aktualisiert denselben Punkt |
 | RF-29 | Artikel „extern genügt“, alle Lieferanten melden 0 | Kasse zeigt „derzeit nicht bestellbar“ (K-07) |
 | RF-30 | Ticket im Ticketsystem geschlossen, im Shop nicht entschieden | Punkt bleibt offen, Ticket wird wieder geöffnet |
 | RF-31 | Preisfreigabe ausstehend, Mindestaufschlag unterschritten | Artikel „vorübergehend nicht bestellbar“ bis zur Freigabe (O-94) |
+| RF-32 | Kein Lieferant mehr, Admin entscheidet 2 Werktage nicht | Priorität kritisch nach 1 Werktag, Mail an Wolfgang; nach 2 Werktagen Verzögerungs-Mail an den Kunden; keine Stornierung |
+| RF-33 | Admin erledigt einen offenen Punkt | IT-Ticket automatisch geschlossen und „erledigt“; IT-Ticket-ID mit Link bei der Admin-Aktion, in der Auftragsakte und im Journal |
 
 Die Simulatoren in ShopTest bekommen dafür einen **virtuellen Distributor** (Bestellung annehmen, ablehnen, teilweise bestätigen, schweigen), nach demselben Muster wie Bank und Paketdienst ([31](../docs/31-schnittstellentests-risiko.md)).
 
@@ -6263,9 +6299,9 @@ Die Simulatoren in ShopTest bekommen dafür einen **virtuellen Distributor** (Be
 | Nr. | Frage | Stand |
 |---|---|---|
 | O-94 | „Vorübergehend nicht bestellbar“ bei unterschrittenem Mindestaufschlag und ausstehender Preisfreigabe | **entschieden 9.12.2026:** ja; dazu Seite „Offene Punkte“ mit Ticket für alle Admin-Entscheidungen |
-| O-99 | Kalkulation mit dem Lieferanten, den die Auswahlregel heute wählen würde | Vorschlag |
-| O-100 | Wenn der Kunde bei „kein Lieferant mehr“ binnen 14 Tagen nicht wählt: Zeile bleibt storniert, Rückzahlung (Firmen auf Wunsch Guthaben) | Vorschlag |
-| O-101 | Automatische Nachbestellung beim Mindestlager ohne Bestätigung | Vorschlag: zum Start aus, später je Artikel einschaltbar |
+| O-99 | Kalkulation mit dem Lieferanten, den die Auswahlregel heute wählen würde | **entschieden 9.12.2026:** ja |
+| O-100 | Wenn der Kunde binnen 14 Tagen nicht wählt: Zeile bleibt storniert, Rückzahlung (Firmen auf Wunsch Guthaben) | **entschieden 9.12.2026:** ja |
+| O-101 | Automatische Nachbestellung beim Mindestlager ohne Bestätigung | **entschieden 9.12.2026:** zum Start aus, später je Artikel einschaltbar |
 
 ### 9. Umsetzung
 
@@ -8095,11 +8131,11 @@ PPC hat **ein Lager** in Pilgersdorf. Was beim Großhändler vorrätig ist, zeig
 | nur wenn nötig | wenn kein bevorzugter liefern kann |
 | vermeiden | nur, wenn sonst gar keiner liefern kann |
 
-Innerhalb einer Gruppe gewinnt der günstigste, der den Termin schafft. Sagt ein Großhändler „nein“ (aus welchem Grund auch immer), fragt der Shop **sofort und von selbst** den nächsten: zuerst in derselben Gruppe, dann in der nächstschlechteren.
+Innerhalb einer Gruppe gewinnt der günstigste, der den Termin schafft. Sagt ein Großhändler „nein“ (aus welchem Grund auch immer), fragt der Shop **sofort und von selbst** den nächsten: zuerst in derselben Gruppe, dann in der nächstschlechteren. Trotzdem bekommt der Admin Bescheid und kann eingreifen. Antwortet ein Großhändler einen ganzen Tag (24 Stunden) gar nicht, entscheidet der Admin, denn sonst könnte man aus Versehen doppelt bestellen.
 
-**Und wenn keiner mehr liefern kann?** Dann wird diese Position storniert, und der Kunde erfährt es sofort. Er darf wählen: ein anderes Produkt nehmen, Geld zurück bzw. Guthaben (wenn er schon bezahlt hat) oder, beim Kauf auf Rechnung, die Position oder den ganzen Auftrag stornieren.
+**Und wenn keiner mehr liefern kann?** Dann entscheidet ein Mensch: Der Admin kann trotzdem anderswo bestellen, dem Kunden eine Alternative vorschlagen, den Kunden fragen, warten oder stornieren. Wird gefragt oder storniert, darf der Kunde wählen: ein anderes Produkt nehmen, Geld zurück bzw. Guthaben (wenn er schon bezahlt hat) oder, beim Kauf auf Rechnung, die Position oder den ganzen Auftrag stornieren.
 
-**Wer kümmert sich um das, was die Maschine nicht entscheiden darf?** Alles, was ein Mensch entscheiden muss, steht auf einer Seite „**Offene Punkte**“ in der Admin-App und zusätzlich als Ticket im IT-Ticketsystem: offene Bestellungen, Freigaben, zu niedriger Lagerstand, Preise zur Freigabe. Jeder Punkt hat eine Frist und sagt, was passiert, wenn niemand rechtzeitig entscheidet. So bleibt nichts liegen, nur weil es niemand gesehen hat.
+**Wer kümmert sich um das, was die Maschine nicht entscheiden darf?** Alles, was ein Mensch entscheiden muss, steht auf einer Seite „**Offene Punkte**“ in der Admin-App und zusätzlich als Ticket im IT-Ticketsystem: offene Bestellungen, Freigaben, zu niedriger Lagerstand, Preise zur Freigabe. Jeder Punkt hat eine Frist und sagt, was passiert, wenn niemand rechtzeitig entscheidet. Bei jeder Entscheidung steht die Nummer des Tickets als Link, und ist die Sache im Shop erledigt, schließt der Shop das Ticket von selbst. So bleibt nichts liegen, nur weil es niemand gesehen hat.
 
 ### Wareneingang
 
@@ -9767,6 +9803,14 @@ Erst nach deiner Entscheidung werden die Punkte in den Plan übernommen (dann Fa
 ## Änderungen
 
 Ab Fassung 1.0.1 gilt: Jede Änderung, gleich von wem sie kommt (Wolfgang Preier oder weitere Prüfer), wird hier mit Wer, Was und Wann dokumentiert und bekommt die nächste Versionsnummer (Patch + 1).
+
+### 1.0.19 – 2026-12-09
+
+- Wer: Claude (Opus 5.5), nach Vorgabe von Wolfgang Preier vom 9.12.2026, 14:04 Uhr.
+- O-99, O-100, O-101 akzeptiert.
+- **IT-Ticket:** IT-Ticket-ID wird bei jeder Admin-Aktion gespeichert (`aufgabe.admin_aktion`, Journal) und überall als Link „IT-Ticket <ID>“ angezeigt; nach Erledigung im Shop schließt der Shop das Ticket automatisch als „erledigt“ (neuer Aufruf `PATCH /tickets/{id}` in Kap. 11).
+- **Lieferanten (Kap. 48 Abschnitt 5 neu, Kap. 47 A-13):** Ablehnung → automatischer Ersatz **und** offener Punkt mit IT-Ticket; keine Antwort binnen 24 Stunden → offener Punkt, Wechsel nur durch den Admin; kein Lieferant mehr → offener Punkt, Admin entscheidet (trotzdem woanders bestellen, Alternative vorschlagen, Kunden fragen, stornieren, warten), keine automatische Stornierung; nach 1 Werktag kritisch, nach 2 Werktagen Verzögerungs-Mail an den Kunden.
+- Tests RF-22 und RF-24 bis RF-27 angepasst, neu RF-32 und RF-33; Grafik 24 und Buch Kap. 07 angepasst.
 
 ### 1.0.18 – 2026-12-09
 

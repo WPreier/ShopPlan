@@ -556,13 +556,15 @@ Alle Szenarien laufen mit gesteuerter Uhr und den Simulatoren aus ShopTest ([47]
 | RF-19 | A | Rückruf eines Artikels mit offenen Kassen und Bestellungen (A-35, A-05) | K-02 Hindernis, Aufgaben für offene Bestellungen, betroffene Kunden gefunden |
 | RF-20 | A | Release mit Rückfall während offener Kassen (A-30) | Kassenstand neu gerechnet, keine verlorene Bestellung |
 | RF-21 | A | Kunde mit Sofortannahme bestellt 3.000 € auf Rechnung (A-05, A-06) | keine PPC-Freigabe, sofort AUFTRAG_ANGENOMMEN, AGB/ARA/elektronische Zustellung bestätigt |
-| RF-22 | A | Bevorzugter Lieferant lehnt ab, zweiter bevorzugter liefert (A-13, [48](../docs/48-admin-aufgaben-lager-lieferanten.md)) | automatischer Wechsel in Kategorie 1, LIEFERANT_GEWECHSELT |
+| RF-22 | A | Bevorzugter Lieferant lehnt ab, zweiter bevorzugter liefert (A-13, [48](../docs/48-admin-aufgaben-lager-lieferanten.md)) | automatischer Wechsel und offener Punkt mit IT-Ticket; Admin bestätigt, Ticket automatisch geschlossen |
 | RF-23 | A | Alle bevorzugten lehnen ab, „nur wenn nötig“ liefert später als zugesagt (A-13) | Wechsel in Kategorie 2, Mail mit neuem Termin und drei Möglichkeiten |
-| RF-24 | A | Nur noch ein Lieferant „vermeiden“ (A-13) | Bestellung dort, Hinweis auf „Offene Punkte“ |
-| RF-25 | A | Kein Lieferant mehr, Kunde hat per Stripe bezahlt (A-13, A-20) | Zeile storniert, Mail sofort, Wahl Guthaben oder Rückzahlung; ohne Wahl nach 14 Tagen Rückzahlung |
-| RF-26 | A | Kein Lieferant mehr, Firma auf Rechnung, 3 Zeilen (A-13) | Kunde storniert ganzen Auftrag, übrige Lieferantenbestellungen storniert |
-| RF-27 | A | Lieferant antwortet nicht, Abgleich „unklar“ (A-13) | kein Wechsel, offener Punkt, keine Doppelbestellung |
+| RF-24 | A | Nur noch ein Lieferant „vermeiden“ (A-13) | Bestellung dort, im offenen Punkt hervorgehoben |
+| RF-25 | A | Kein Lieferant mehr, Kunde hat per Stripe bezahlt (A-13, A-20) | keine automatische Stornierung; offener Punkt mit IT-Ticket; Admin wählt „Kunden fragen“; ohne Wahl nach 14 Tagen Rückzahlung |
+| RF-26 | A | Kein Lieferant mehr, Admin bestellt trotzdem bei nicht zugeordnetem Lieferanten (A-13) | Admin-Stufe 2, Begründung im Journal, weiter wie A-13 |
+| RF-27 | A | Lieferant antwortet 24 h nicht, Abgleich „unklar“ (A-13) | offener Punkt „dringend“ mit IT-Ticket, kein Wechsel, keine Doppelbestellung |
 | RF-28 | A | Freier Bestand fällt unter Mindestlager | ein offener Punkt mit Vorschlag, Ticket angelegt; zweites Unterschreiten aktualisiert denselben Punkt |
 | RF-29 | A | Artikel „extern genügt“, alle Lieferanten melden 0 (K-07) | „derzeit nicht bestellbar“ |
 | RF-30 | A | Ticket im Ticketsystem geschlossen, im Shop nicht entschieden | Punkt bleibt offen, Ticket wird wieder geöffnet |
 | RF-31 | A | Preisfreigabe ausstehend, Mindestaufschlag unterschritten (A-26) | Artikel „vorübergehend nicht bestellbar“ bis zur Freigabe (O-94) |
+| RF-32 | A | Kein Lieferant mehr, Admin entscheidet 2 Werktage nicht | kritisch nach 1 Werktag, Mail an Wolfgang; nach 2 Werktagen Verzögerungs-Mail an den Kunden; keine Stornierung |
+| RF-33 | A | Admin erledigt einen offenen Punkt | IT-Ticket automatisch geschlossen und „erledigt“; IT-Ticket-ID mit Link bei Admin-Aktion, Auftragsakte und Journal |
