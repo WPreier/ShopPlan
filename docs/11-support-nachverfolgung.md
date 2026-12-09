@@ -10,7 +10,7 @@ Tickets werden im **externen Ticketsystem** bearbeitet. Der Shop führt keine ei
 | Kundenkonto | „Frage zu dieser Bestellung / diesem Gerät“: ppc-core übergibt an das Ticketsystem mit Kundennummer, Bestellung, Seriennummer |
 | Mail, Telefon | direkt im Ticketsystem |
 | MCP | Werkzeug `ticket_uebergeben` (Stub, siehe unten) |
-| Admin-Entscheidungen (seit 1.0.18) | jeder offene Punkt der Admin-Seite erzeugt ein Ticket der Kategorie „Admin-Entscheidung“; entschieden wird im Shop, das Ticket folgt ([48](48-admin-aufgaben-lager-lieferanten.md) Abschnitt 2.3) |
+| Admin-Entscheidungen (seit 1.0.18) | jeder offene Punkt der Admin-Seite erzeugt ein Ticket der Kategorie „Admin-Entscheidung“; die IT-Ticket-ID wird bei jeder zugehörigen Admin-Aktion gespeichert und als Link „IT-Ticket <ID>“ angezeigt; entschieden wird im Shop, danach schließt der Shop das Ticket automatisch als erledigt (dafür braucht die Schnittstelle `PATCH /tickets/{ticket_id}` mit Status „erledigt“ und Abschlusskommentar) ([48](48-admin-aufgaben-lager-lieferanten.md) Abschnitt 2.3) |
 
 ### Ticketschnittstelle (Vorschlag O-24, 8.12.2026)
 
@@ -24,6 +24,7 @@ Wolfgang Preier setzt die Gegenseite im externen Ticketsystem selbst um. Der Sho
 | `GET /tickets/{ticket_id}` | – | Status, letzte Änderung, öffentliche Antworten |
 | `GET /tickets?kunde={kundennummer}` | – | Liste für das Kundenkonto (ID, Betreff, Status, Link) |
 | `POST /tickets/{ticket_id}/kommentare` | Nachricht des Kunden aus dem Konto | Kommentar-ID |
+| `PATCH /tickets/{ticket_id}` (neu 1.0.19) | Status (`erledigt`, `hinfällig`, `offen` zum Wiederöffnen), Abschlusskommentar mit Entscheidung, Admin, Zeitpunkt | neuer Status |
 | `DELETE /kunden/{kundennummer}` | Löschantrag nach Kap. 39 | Liste: gelöscht bzw. gesperrt bis |
 
 **Ticketsystem → Shop** (Webhook an `konto.ppcshop.online/hooks/tickets`, hinter sedat): `ticket.status_geaendert`, `ticket.antwort`, `ticket.geschlossen`, `ticket.frist` (Rücktritt oder Gewährleistung erkannt → Aufgabe in der Admin-App, Kap. 42).

@@ -26,11 +26,11 @@ PPC hat **ein Lager** in Pilgersdorf. Was beim Großhändler vorrätig ist, zeig
 | nur wenn nötig | wenn kein bevorzugter liefern kann |
 | vermeiden | nur, wenn sonst gar keiner liefern kann |
 
-Innerhalb einer Gruppe gewinnt der günstigste, der den Termin schafft. Sagt ein Großhändler „nein“ (aus welchem Grund auch immer), fragt der Shop **sofort und von selbst** den nächsten: zuerst in derselben Gruppe, dann in der nächstschlechteren.
+Innerhalb einer Gruppe gewinnt der günstigste, der den Termin schafft. Sagt ein Großhändler „nein“ (aus welchem Grund auch immer), fragt der Shop **sofort und von selbst** den nächsten: zuerst in derselben Gruppe, dann in der nächstschlechteren. Trotzdem bekommt der Admin Bescheid und kann eingreifen. Antwortet ein Großhändler einen ganzen Tag (24 Stunden) gar nicht, entscheidet der Admin, denn sonst könnte man aus Versehen doppelt bestellen.
 
-**Und wenn keiner mehr liefern kann?** Dann wird diese Position storniert, und der Kunde erfährt es sofort. Er darf wählen: ein anderes Produkt nehmen, Geld zurück bzw. Guthaben (wenn er schon bezahlt hat) oder, beim Kauf auf Rechnung, die Position oder den ganzen Auftrag stornieren.
+**Und wenn keiner mehr liefern kann?** Dann entscheidet ein Mensch: Der Admin kann trotzdem anderswo bestellen, dem Kunden eine Alternative vorschlagen, den Kunden fragen, warten oder stornieren. Wird gefragt oder storniert, darf der Kunde wählen: ein anderes Produkt nehmen, Geld zurück bzw. Guthaben (wenn er schon bezahlt hat) oder, beim Kauf auf Rechnung, die Position oder den ganzen Auftrag stornieren.
 
-**Wer kümmert sich um das, was die Maschine nicht entscheiden darf?** Alles, was ein Mensch entscheiden muss, steht auf einer Seite „**Offene Punkte**“ in der Admin-App und zusätzlich als Ticket im IT-Ticketsystem: offene Bestellungen, Freigaben, zu niedriger Lagerstand, Preise zur Freigabe. Jeder Punkt hat eine Frist und sagt, was passiert, wenn niemand rechtzeitig entscheidet. So bleibt nichts liegen, nur weil es niemand gesehen hat.
+**Wer kümmert sich um das, was die Maschine nicht entscheiden darf?** Alles, was ein Mensch entscheiden muss, steht auf einer Seite „**Offene Punkte**“ in der Admin-App und zusätzlich als Ticket im IT-Ticketsystem: offene Bestellungen, Freigaben, zu niedriger Lagerstand, Preise zur Freigabe. Jeder Punkt hat eine Frist und sagt, was passiert, wenn niemand rechtzeitig entscheidet. Bei jeder Entscheidung steht die Nummer des Tickets als Link, und ist die Sache im Shop erledigt, schließt der Shop das Ticket von selbst. So bleibt nichts liegen, nur weil es niemand gesehen hat.
 
 ## Wareneingang
 

@@ -2,6 +2,14 @@
 
 Ab Fassung 1.0.1 gilt: Jede Änderung, gleich von wem sie kommt (Wolfgang Preier oder weitere Prüfer), wird hier mit Wer, Was und Wann dokumentiert und bekommt die nächste Versionsnummer (Patch + 1).
 
+## 1.0.19 – 2026-12-09
+
+- Wer: Claude (Opus 5.5), nach Vorgabe von Wolfgang Preier vom 9.12.2026, 14:04 Uhr.
+- O-99, O-100, O-101 akzeptiert.
+- **IT-Ticket:** IT-Ticket-ID wird bei jeder Admin-Aktion gespeichert (`aufgabe.admin_aktion`, Journal) und überall als Link „IT-Ticket <ID>“ angezeigt; nach Erledigung im Shop schließt der Shop das Ticket automatisch als „erledigt“ (neuer Aufruf `PATCH /tickets/{id}` in Kap. 11).
+- **Lieferanten (Kap. 48 Abschnitt 5 neu, Kap. 47 A-13):** Ablehnung → automatischer Ersatz **und** offener Punkt mit IT-Ticket; keine Antwort binnen 24 Stunden → offener Punkt, Wechsel nur durch den Admin; kein Lieferant mehr → offener Punkt, Admin entscheidet (trotzdem woanders bestellen, Alternative vorschlagen, Kunden fragen, stornieren, warten), keine automatische Stornierung; nach 1 Werktag kritisch, nach 2 Werktagen Verzögerungs-Mail an den Kunden.
+- Tests RF-22 und RF-24 bis RF-27 angepasst, neu RF-32 und RF-33; Grafik 24 und Buch Kap. 07 angepasst.
+
 ## 1.0.18 – 2026-12-09
 
 - Wer: Claude (Opus 5.5), nach Vorgabe von Wolfgang Preier vom 9.12.2026, 13:33 Uhr.

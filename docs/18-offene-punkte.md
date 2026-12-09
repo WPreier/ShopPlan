@@ -95,8 +95,8 @@
 | O-96 | ~~Antragsteller je Förderprogramm~~ **entschieden 9.12.2026:** frei wählbar, beide Firmen gehören Wolfgang Preier. Vorschlag: NLnet über das Einzelunternehmen (dort entsteht und läuft PPCShop); FFG über die Firma, die laut FFG-Erstgespräch förderfähig ist und Entwicklung und Kosten trägt ([Checkliste](../foerderung/checkliste-einreichung.md)) | – | erledigt |
 | O-97 | ~~Reihenfolge der Anträge~~ **entschieden 9.12.2026:** NLnet A, B, C bis 3.1.2027, danach FFG | – | erledigt |
 | O-98 | ~~Erkennen des Sitzungsendes~~ **entschieden 9.12.2026, 02:17:** Abschiedssignal beim Verlassen der Seite und keine Folgeanfrage binnen 2 min → Ende; ohne Signal Ende nach **1 h** ohne Lebenszeichen; höchstens 12 h ([47](47-ablaeufe-rueckfaelle.md), A-03) | – | erledigt |
-| O-99 | **Neu 1.0.18:** Kalkulation mit dem Lieferanten, den die Auswahlregel mit Kategorien heute wählen würde (nicht mit dem billigsten aller Lieferanten) ([48](48-admin-aufgaben-lager-lieferanten.md) 4.2) | Wolfgang Preier | Woche 4 |
-| O-100 | **Neu 1.0.18:** Kunde wählt bei „kein Lieferant mehr“ binnen 14 Tagen nicht: Zeile bleibt storniert, bereits Bezahltes wird zurückgezahlt (Firmen auf Wunsch Guthaben) ([48](48-admin-aufgaben-lager-lieferanten.md) 5.3) | Wolfgang Preier | Woche 9 |
-| O-101 | **Neu 1.0.18:** Automatische Nachbestellung beim Mindestlager ohne Bestätigung; Vorschlag: zum Start aus, später je Artikel einschaltbar ([48](48-admin-aufgaben-lager-lieferanten.md) 3.3) | Wolfgang Preier | Woche 4 |
+| O-99 | ~~Kalkulation mit dem Lieferanten, den die Auswahlregel mit Kategorien wählen würde~~ **entschieden 9.12.2026, 14:04: akzeptiert** ([48](48-admin-aufgaben-lager-lieferanten.md)) | – | erledigt |
+| O-100 | ~~Kunde wählt binnen 14 Tagen nicht: Zeile bleibt storniert, Rückzahlung (Firmen auf Wunsch Guthaben)~~ **entschieden 9.12.2026, 14:04: akzeptiert** ([48](48-admin-aufgaben-lager-lieferanten.md)) | – | erledigt |
+| O-101 | ~~keine automatische Nachbestellung beim Mindestlager zum Start, später je Artikel einschaltbar~~ **entschieden 9.12.2026, 14:04: akzeptiert** ([48](48-admin-aufgaben-lager-lieferanten.md)) | – | erledigt |
 
 Entfallen gegenüber 0.4.1: O-10 (Hosting bei Malama, das Rechenzentrum stellt PPC selbst), O-11, O-16, O-17 (Barcode-Erkennung, jetzt eingebundene Bibliothek).

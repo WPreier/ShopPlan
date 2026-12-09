@@ -43,7 +43,7 @@ Diese Regeln gelten immer. Bei den einzelnen Abläufen steht nur noch, was davon
 | G-08 | **Neu prüfen statt vertrauen:** Bevor ein Schritt etwas Verbindliches tut (bestellen, freigeben, zahlen, versenden), prüft er die Regeln **neu** mit den aktuellen Daten, nicht mit dem, was vorher angezeigt wurde. Ergebnis anders → der Mensch entscheidet neu. | Zwischen Anzeigen und Klicken kann sich alles ändern. |
 | G-09 | **Ein Mensch, wenn die Maschine nicht weiter weiß:** Jeder Ablauf endet im schlimmsten Fall als Aufgabe für einen Admin, nie in einem stillen Hängenbleiben. | Wolfgang will alles an einem Ort sehen. |
 | G-10 | **Mitteilungen sind selbst ein Ablauf (A-28):** „angenommen“ ist nicht „zugestellt“. Rechtlich wichtige Mitteilungen liegen zusätzlich im Konto. | Mails gehen verloren. |
-| G-11 | **Jede Admin-Entscheidung ist ein offener Punkt** (neu 1.0.18, [48](48-admin-aufgaben-lager-lieferanten.md)): Wartet ein Ablauf auf einen Admin, steht er auf der Seite „Offene Punkte“ und als Ticket im IT-Ticketsystem, mit Frist und dem, was nach der Frist automatisch passiert. „Aufgabe“ heißt in diesem Kapitel immer ein solcher offener Punkt. | Nichts bleibt liegen, weil es niemand gesehen hat. |
+| G-11 | **Jede Admin-Entscheidung ist ein offener Punkt** (neu 1.0.18, [48](48-admin-aufgaben-lager-lieferanten.md)): Wartet ein Ablauf auf einen Admin, steht er auf der Seite „Offene Punkte“ und als Ticket im IT-Ticketsystem (IT-Ticket-ID mit Link bei jeder Admin-Aktion; Ticket wird automatisch geschlossen, sobald im Shop erledigt), mit Frist und dem, was nach der Frist automatisch passiert. „Aufgabe“ heißt in diesem Kapitel immer ein solcher offener Punkt. | Nichts bleibt liegen, weil es niemand gesehen hat. |
 
 ### Zeitgrenzen auf einen Blick
 
@@ -435,9 +435,9 @@ Beide Freigaben sind **getrennt**: Die Firmenfreigabe schützt den Kunden vor ei
 | Rückfall | Was passiert |
 |---|---|
 | AB durch Kunden | siehe A-06 „AB nach Annahme“: noch nicht beim Distributor bestellt → kostenlos; schon bestellt → Admin entscheidet (Storno beim Distributor oder Lagerware). |
-| ZU: Distributor bestätigt nicht binnen 1 Werktag | Offener Punkt; Abgleich beim Distributor (G-03). Ergibt er „keine Bestellung“, gilt das als Ablehnung (nächste Zeile); bei „unklar“ kein Wechsel, keine zweite Bestellung. |
-| FE: Lieferant lehnt ab (aus welchem Grund auch immer) | **automatisch** der nächste Lieferant, zuerst in derselben Kategorie, sonst in der nächstschlechteren ([48](48-admin-aufgaben-lager-lieferanten.md) Abschnitt 5). Hält keiner den zugesagten Termin, Mail an den Kunden mit neuem Termin und den Möglichkeiten „warten“, „Teillieferung“, „Position stornieren“ (bei Privat ohne Kosten; bei Firma ebenso, weil PPC den Termin nicht hält). |
-| FE: kein Lieferant mehr übrig | Zeile storniert, Kunde **sofort** informiert mit den Möglichkeiten: anderes Produkt wählen, Gutschrift (Guthaben oder Rückzahlung), bei Rechnung bzw. SEPA Zeile oder ganzen Auftrag stornieren ([48](48-admin-aufgaben-lager-lieferanten.md) Abschnitt 5.3). AUFTRAGSZEILE_NICHT_LIEFERBAR. |
+| ZU: Lieferant bestätigt nicht binnen 24 Stunden | Abgleich (G-03), dann **dem Admin vorgelegt**: offener Punkt mit IT-Ticket; Wechsel nur durch den Admin, bei „unklar“ nie ([48](48-admin-aufgaben-lager-lieferanten.md) 5.2). |
+| FE: Lieferant lehnt ab (aus welchem Grund auch immer) | **automatisch** der nächste Lieferant (zuerst dieselbe Kategorie, sonst die nächstschlechtere) **und** dem Admin vorgelegt: offener Punkt mit IT-Ticket ([48](48-admin-aufgaben-lager-lieferanten.md) 5.1). Hält keiner den zugesagten Termin, Mail an den Kunden mit neuem Termin und „warten“, „Teillieferung“, „Position stornieren“. |
+| FE: kein Lieferant mehr übrig | **dem Admin vorgelegt** (offener Punkt mit IT-Ticket, Frist 1 Werktag); der Admin entscheidet: trotzdem woanders bestellen, Alternative vorschlagen, Kunden fragen, stornieren oder warten. Keine automatische Stornierung ([48](48-admin-aufgaben-lager-lieferanten.md) 5.4). |
 | FE: Einkaufspreis gestiegen nach der Annahme | **Der Verkaufspreis bleibt**, das Risiko trägt PPC (der Vertrag ist geschlossen). Fällt der Deckungsbeitrag unter 5 %, entsteht nur eine Aufgabe zur Information. |
 | OK | Ware unterwegs, Liefertermin in der Auftragsakte. |
 
@@ -701,7 +701,7 @@ Jeder Rückfall in diesem Kapitel bekommt mindestens ein Testszenario in [tests/
 | RF-18 | Kundensperre während einer offenen Kasse | A-21, A-05 |
 | RF-19 | Rückruf eines Artikels mit offenen Kassen und Bestellungen | A-35, A-05 |
 | RF-20 | Release mit Rückfall während offener Kassen | A-30 |
-| RF-22 bis RF-31 | Lieferantenwechsel, kein Lieferant mehr, Mindestlager, offene Punkte mit Ticket, O-94 ([48](48-admin-aufgaben-lager-lieferanten.md) Abschnitt 7) | A-13, A-26 |
+| RF-22 bis RF-33 | Lieferantenwechsel, kein Lieferant mehr, Mindestlager, offene Punkte mit Ticket, O-94 ([48](48-admin-aufgaben-lager-lieferanten.md) Abschnitt 7) | A-13, A-26 |
 
 ## 21. Entscheidungen und offene Punkte aus diesem Kapitel
 

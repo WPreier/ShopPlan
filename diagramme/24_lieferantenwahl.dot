@@ -1,6 +1,6 @@
 digraph lieferantenwahl {
   graph [rankdir=TB, fontname="DejaVu Sans", fontsize=12, labelloc=t, nodesep=0.4, ranksep=0.45,
-         label="Lieferantenwahl und Ersatz bei Ablehnung (Kap. 48, Plan 1.0.18)"];
+         label="Lieferantenwahl und Ersatz bei Ablehnung (Kap. 48, Plan 1.0.19)"];
   node  [shape=box, style="rounded,filled", fillcolor="#ffffff", fontname="DejaVu Sans", fontsize=10];
   edge  [fontname="DejaVu Sans", fontsize=9, color="#555555"];
 
@@ -10,11 +10,11 @@ digraph lieferantenwahl {
   wahl  [label="in der Kategorie: hält Termin + niedrigster eff. EK,\nsonst der schnellste"];
   best  [label="Bestellung beabsichtigt → senden"];
   ok    [label="bestätigt\nLiefertermin in der Auftragsakte", fillcolor="#e8f5e3"];
-  abl   [label="abgelehnt (Grund egal)\noder Abgleich: keine Bestellung", fillcolor="#fde2e1"];
-  unkl  [label="unklar\n→ offener Punkt, KEIN Wechsel", fillcolor="#fde2e1"];
+  abl   [label="abgelehnt (Grund egal)", fillcolor="#fde2e1"];
+  unkl  [label="24 h keine Antwort → Abgleich\n→ offener Punkt + IT-Ticket\nWechsel nur durch Admin", fillcolor="#fde2e1"];
   leer  [label="kein Lieferant mehr", fillcolor="#fde2e1"];
-  kunde [label="Zeile storniert, Kunde sofort informiert:\nanderes Produkt · Gutschrift (Guthaben oder Rückzahlung)\n· bei Rechnung/SEPA Zeile oder Auftrag stornieren", fillcolor="#fff6d5"];
-  hinw  [label="Hinweise auf „Offene Punkte“ (+ Ticket):\nKategorie „vermeiden“, DB < 5 %, Termin verschoben", shape=note, fillcolor="#f4f4f4"];
+  kunde [label="offener Punkt + IT-Ticket, Admin entscheidet (1 Werktag):\ntrotzdem woanders bestellen · Alternative vorschlagen\n· Kunden fragen · stornieren · warten\nkeine automatische Stornierung", fillcolor="#fff6d5"];
+  hinw  [label="offener Punkt + IT-Ticket „Lieferant hat abgelehnt“\n(Admin bestätigt Ersatz oder greift ein;\nTicket schließt automatisch nach Erledigung)", shape=note, fillcolor="#f4f4f4"];
 
   start -> kand -> kat;
   kat -> wahl [label="Kandidaten vorhanden"];
@@ -23,7 +23,7 @@ digraph lieferantenwahl {
   best -> ok;
   best -> abl;
   best -> unkl [label="keine Antwort"];
+  abl -> hinw [style=dashed];
   abl -> kand [label="Lieferant ausschließen,\nautomatisch weiter"];
   leer -> kunde;
-  ok -> hinw [style=dashed];
 }
