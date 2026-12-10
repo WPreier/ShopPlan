@@ -1,4 +1,4 @@
-# ShopPlan 1.0.23 – Gesamtdokument
+# ShopPlan 1.0.24 – Gesamtdokument
 
 Automatisch erzeugt mit `gesamt/erzeugen.sh` aus den Einzeldateien dieses Repositorys. Maßgeblich sind die Einzeldateien; bei Abweichung gilt die Einzeldatei. Links zeigen auf die Einzeldateien im Repository.
 
@@ -6,7 +6,7 @@ Automatisch erzeugt mit `gesamt/erzeugen.sh` aus den Einzeldateien dieses Reposi
 
 Planung, Spezifikation und Dokumentation von **PPCShop**, dem selbst gebauten Webshop von PPC (Pilgersdorf) für IT-Komplettsysteme, Peripherie, Hosting und eigene Software-Abos.
 
-**Aktuelle Fassung: 1.0.23 vom 9. Dezember 2026** (in Prüfung; jede Änderung bekommt eine neue Versionsnummer und einen Eintrag im [CHANGELOG](../CHANGELOG.md))
+**Aktuelle Fassung: 1.0.24 vom 10. Dezember 2026** (in Prüfung; jede Änderung bekommt eine neue Versionsnummer und einen Eintrag im [CHANGELOG](../CHANGELOG.md))
 
 ### Kurz gesagt
 
@@ -48,7 +48,7 @@ Planung, Spezifikation und Dokumentation von **PPCShop**, dem selbst gebauten We
 | [`gesamt/`](../gesamt/shopplan-gesamt.md) | **Gesamtdokument**: alle Teile in einer Datei, erzeugt mit `gesamt/erzeugen.sh` (nach jeder Änderung neu erzeugen) |
 | [`diagramme/`](../diagramme/) | alle Diagramme als PNG mit Graphviz-Quellen (`.dot`) |
 | [`neuheiten/`](../neuheiten/README.md) | **Förder-Baukasten**: acht eigenständige Dokumente N-01 bis N-08 zu Verfahren, die es nach unserer Recherche so nicht als Open Source gibt; einzeln für Förderanträge vorlegbar |
-| [`foerderung/`](../foerderung/README.md) | **Förderunterlagen** (seit 1.0.15): technische Gesamtbeschreibung mit Zusammenhängen, drei NLnet-Anträge (Englisch, Feld für Feld), FFG-Projektbeschreibung Kleinprojekt, Checkliste zur Einreichung |
+| [`foerderung/`](../foerderung/README.md) | **Förderunterlagen** (seit 1.0.15): technische Gesamtbeschreibung mit Zusammenhängen, drei NLnet-Anträge (seit 1.0.24 hinfällig, nur Archiv), Förderlandschaft und Entscheidung FLOSS/fund (O-103), FFG-Projektbeschreibung Kleinprojekt, Checkliste zur Einreichung |
 | [`buch/`](../buch/README.md) | **„PPCShop einfach erklärt“**: Buchfassung in 20 Kapiteln mit Glossar, für Schulklassen, Kunden und Gutachter; als E-Book erzeugbar |
 | [`quellen/`](../quellen/README.md) | **Quellenverzeichnis**: Recht (EUR-Lex, RIS), Technik und Normen, Stand der Technik, mit Abrufdatum |
 | [`archiv/`](../archiv/) | frühere Fassungen zur Nachvollziehbarkeit |
@@ -87,8 +87,10 @@ Die rechtlichen Abschnitte ordnen Pflichten der technischen Umsetzung zu und ers
 
 ## 00 Übersicht
 
-Fassung 1.0.23 · Stand 9. Dezember 2026 · in Prüfung durch Wolfgang Preier und weitere Prüfer · ersetzt 1.0.22
+Fassung 1.0.24 · Stand 10. Dezember 2026 · in Prüfung durch Wolfgang Preier und weitere Prüfer · ersetzt 1.0.23
 
+> **Fassung 1.0.24 (10.12.2026), Förderung neu:** NLnet hinfällig wegen KI-Policy; Entscheidung O-103: nur FLOSS/fund mit `funding.json`, sonst Eigenfinanzierung ([Förderlandschaft](../foerderung/foerderlandschaft.md)).
+>
 > **Fassung 1.0.23 (9.12.2026), PPC-Seals und Sicherheitsberichte:** Repository `ppc-sealservice` angelegt (0.1.0, Log-Kern), Adresse `seals.ppc.at` ([49](../docs/49-siegeldienste-vertraege.md)). NLnet-Antrag A Fassung 2 mit PPC-Seals, 45.000 €, dazu eine [Lesefassung auf Deutsch](../foerderung/nlnet/A-lesefassung.md). Sicherheitsbericht nach CRA wöchentlich und online, Audit-Verfahren ([29](../docs/29-transparenz-cra.md)).
 >
 > **Fassung 1.0.22 (9.12.2026), PPC-Siegel:** O-102 entschieden: Kein freier Dienst leistet Bündelung, hybride PQC-Siegel, qualifizierten Zeitstempel und WORM zusammen, also baut PPC den Dienst „PPC-Siegel“ selbst ([49](../docs/49-siegeldienste-vertraege.md) Abschnitt 6: Prüfung, Bauplan D1 bis D5, Beiträge W-1 bis W-6). Freie Dienste (Sigstore Rekor, OpenTimestamps) dienen als zusätzliche Anker.
@@ -2412,12 +2414,13 @@ Verzögern sich Vorlaufpunkte, verschieben sich nur die Starttermine.
 | O-94 | ~~Artikel vorübergehend nicht bestellbar~~ **entschieden 9.12.2026, 13:33:** ja; dazu Seite „Offene Punkte“ mit Ticket für alle Admin-Entscheidungen, Lagerregel je Artikel, Lieferantenkategorien und automatische Ersatzwahl ([48](../docs/48-admin-aufgaben-lager-lieferanten.md)) | – | erledigt |
 | O-95 | ~~Stundensatz in den NLnet-Anträgen~~ **entschieden 9.12.2026: 75 €/h** ([foerderung/](../foerderung/README.md)) | – | erledigt |
 | O-96 | ~~Antragsteller je Förderprogramm~~ **entschieden 9.12.2026:** frei wählbar, beide Firmen gehören Wolfgang Preier. Vorschlag: NLnet über das Einzelunternehmen (dort entsteht und läuft PPCShop); FFG über die Firma, die laut FFG-Erstgespräch förderfähig ist und Entwicklung und Kosten trägt ([Checkliste](../foerderung/checkliste-einreichung.md)) | – | erledigt |
-| O-97 | ~~Reihenfolge der Anträge~~ **entschieden 9.12.2026:** NLnet A, B, C bis 3.1.2027, danach FFG | – | erledigt |
+| O-97 | ~~Reihenfolge der Anträge~~ **entschieden 9.12.2026:** NLnet A, B, C bis 3.1.2027, danach FFG; **ersetzt durch O-103** | – | erledigt |
 | O-98 | ~~Erkennen des Sitzungsendes~~ **entschieden 9.12.2026, 02:17:** Abschiedssignal beim Verlassen der Seite und keine Folgeanfrage binnen 2 min → Ende; ohne Signal Ende nach **1 h** ohne Lebenszeichen; höchstens 12 h ([47](../docs/47-ablaeufe-rueckfaelle.md), A-03) | – | erledigt |
 | O-99 | ~~Kalkulation mit dem Lieferanten, den die Auswahlregel mit Kategorien wählen würde~~ **entschieden 9.12.2026, 14:04: akzeptiert** ([48](../docs/48-admin-aufgaben-lager-lieferanten.md)) | – | erledigt |
 | O-100 | ~~Kunde wählt binnen 14 Tagen nicht: Zeile bleibt storniert, Rückzahlung (Firmen auf Wunsch Guthaben)~~ **entschieden 9.12.2026, 14:04: akzeptiert** ([48](../docs/48-admin-aufgaben-lager-lieferanten.md)) | – | erledigt |
 | O-101 | ~~keine automatische Nachbestellung beim Mindestlager zum Start, später je Artikel einschaltbar~~ **entschieden 9.12.2026, 14:04: akzeptiert** ([48](../docs/48-admin-aufgaben-lager-lieferanten.md)) | – | erledigt |
 | O-102 | ~~Siegeldienste selbst anbieten~~ **entschieden 9.12.2026, 23:31:** gibt es keinen freien, sicheren Open-Source-Dienst, baut und betreibt PPC ihn selbst („PPC-Siegel“, [49](../docs/49-siegeldienste-vertraege.md) Abschnitt 6); Beiträge W-1 bis W-6 | – | erledigt |
+| O-103 | ~~Förderung nach Wegfall von NLnet~~ **entschieden 10.12.2026, 01:26:** nur FLOSS/fund (`funding.json`), sonst Eigenfinanzierung; NLnet hinfällig wegen KI-Policy ([foerderung/foerderlandschaft.md](../foerderung/foerderlandschaft.md)) | – | erledigt |
 
 Entfallen gegenüber 0.4.1: O-10 (Hosting bei Malama, das Rechenzentrum stellt PPC selbst), O-11, O-16, O-17 (Barcode-Erkennung, jetzt eingebundene Bibliothek).
 
@@ -5356,7 +5359,7 @@ Die Admin-App zeigt **eine** Liste aller Fristen: Meldungen nach Abschnitt 8, Me
 | Anlagenverzeichnis ([37](../docs/37-servicedienste-ideen.md)) | Hersteller-CSAF-Feeds für Fremdgeräte, Bericht mit offenen Sicherheitshinweisen |
 | Tests | Szenarien LKS-01 bis LKS-14 |
 | Zeitplan ([17](../docs/17-umsetzungsplan.md)) | Grundlagen (reproduzierbar, eingebettete SBOM, Signatur, Herkunft) in Woche 1 und 2; `ppc-vuln`, `ppc-nachweis`, Vorfall-Ablauf in Modulwoche H1; volle CRA-Pflichten ab 11.12.2027 |
-| Förderung | genau der Inhalt der NLnet-Ausschreibung **CodeSupply** (Lieferketten-Metadaten); `ppc-vuln` und `ppc-nachweis` als eigenständige Open-Source-Werkzeuge förderfähig (siehe Förderbericht) |
+| Förderung | (bis 1.0.23: NLnet CodeSupply; seit 1.0.24 hinfällig, O-103) genau der Inhalt der NLnet-Ausschreibung **CodeSupply** (Lieferketten-Metadaten); `ppc-vuln` und `ppc-nachweis` als eigenständige Open-Source-Werkzeuge förderfähig (siehe Förderbericht) |
 
 ## 47 Abläufe und Rückfälle (Katalog aller Workflows)
 
@@ -6484,6 +6487,7 @@ Reihenfolge: D1 und D2 beginnen sofort, im Wechsel mit Stufe 0 des Shops, weil s
 * 1.0.21: Verträge SD-01 bis SD-03, Vorschläge.
 * 1.0.22: O-102 entschieden, Prüfung vorhandener Dienste, Bauplan PPC-Siegel, Beiträge W-1 bis W-6.
 * 1.0.23: Repository `ppc-sealservice` (0.1.0 mit Log-Kern `seal-log`) und Adresse `seals.ppc.at`; englischer Name „PPC-Seals“ im NLnet-Antrag A (Fassung 2); jedes Repository bekommt Doku, Versionierung, CHANGELOG und einen wöchentlichen Sicherheitsbericht nach CRA (Kap. 29).
+* 1.0.24: NLnet hinfällig (O-103); PPC-Seals wird selbst finanziert, Förder-Manifest `funding.json` für FLOSS/fund im Repository ppc-sealservice (0.1.1).
 
 ### Quellen
 
@@ -7038,6 +7042,8 @@ Kapitel [34](../docs/34-ki-lokal.md), [04](../docs/04-dienste-api-mcp.md), [44](
 
 Stand: Plan 1.0.16, 9. Dezember 2026. Antragsteller: Ing. Wolfgang Preier (NLnet: Einzelunternehmen PPC; FFG: Einzelunternehmen oder GmbH nach FFG-Erstgespräch; entschieden O-96).
 
+> **Stand 1.0.24 (10.12.2026): NLnet ist hinfällig.** NLnet nimmt keine Anträge an, bei denen generative KI beim Schreiben oder Entwickeln mitarbeitet [T-46]; hier ist beides der Fall. Die Anträge A, B und C bleiben nur als Archiv. **Entscheidung Wolfgang Preier (10.12.2026, 01:26): nur FLOSS/fund, sonst Eigenfinanzierung.** Umgesetzt mit `funding.json` im Repository ppc-sealservice (Projekte PPC-Seals, PPCShop PQ-Journal, ShopTest-Simulatoren) und Verweisen in den Repositories. Übersicht aller geprüften Programme: [foerderlandschaft.md](../foerderung/foerderlandschaft.md). Die FFG-Projektbeschreibung bleibt als Reserve; die FFG erlaubt KI bei Anträgen ausdrücklich [T-47].
+
 Dieser Ordner enthält die **antragsfertigen Texte** für zwei Förderwege. Er baut auf dem [Förder-Baukasten](../neuheiten/README.md) (N-01 bis N-08) auf und ergänzt, was Gutachter zusätzlich verlangen: **technische Beschreibung, Zusammenhänge der Teile, Arbeitspakete, Abgrenzung zwischen den Anträgen**.
 
 ### Die Förderwege im Überblick (Recherche 9.12.2026)
@@ -7071,6 +7077,7 @@ Dieser Ordner enthält die **antragsfertigen Texte** für zwei Förderwege. Er b
 
 | Datei | Zweck |
 |---|---|
+| [foerderlandschaft.md](../foerderung/foerderlandschaft.md) | **Neu 1.0.24:** geprüfte Förderprogramme weltweit (10.12.2026), Haltung zu KI, Entscheidung |
 | [technische-gesamtbeschreibung.md](../foerderung/technische-gesamtbeschreibung.md) | **Technische Beschreibung und Zusammenhänge** des Gesamtsystems: Komponenten, Schnittstellen, Datenflüsse, Abhängigkeiten, Sicherheitsmodell, Standards, Reifegrad. Anlage zu allen Anträgen. |
 | [nlnet/A-restack-pqc-journal.md](../foerderung/nlnet/A-restack-pqc-journal.md) | NLnet-Antrag A (Englisch), Feld für Feld; Fassung 2 mit PPC-Seals |
 | [nlnet/A-lesefassung.md](../foerderung/nlnet/A-lesefassung.md) | Lesefassung von Antrag A auf Deutsch: Änderungen, Arbeitspakete, was Wolfgang prüfen muss |
@@ -7087,7 +7094,7 @@ Grafik der Zusammenhänge: [23_zusammenhaenge_foerderung](../diagramme/23_zusamm
 |---|---|---|
 | O-95 | Stundensatz | **75 €/h** in allen NLnet-Budgets (bei der FFG zählen die tatsächlichen Personalkosten) |
 | O-96 | Antragsteller | **frei wählbar**, beide Firmen gehören Wolfgang Preier; NLnet über das Einzelunternehmen, FFG nach Erstgespräch |
-| O-97 | Reihenfolge | **NLnet A, B, C bis 3.1.2027, 12:00 MEZ, danach FFG** |
+| O-97 | Reihenfolge | ~~NLnet A, B, C bis 3.1.2027, danach FFG~~ **ersetzt 10.12.2026 (O-103): kein NLnet, nur FLOSS/fund, sonst Eigenfinanzierung** |
 
 ## Technische Gesamtbeschreibung PPCShop: Teile, Schnittstellen und Zusammenhänge
 
@@ -7312,6 +7319,8 @@ Standards und Werkzeuge im [Quellenverzeichnis](../quellen/README.md): [T-01] bi
 
 ## NLnet-Antrag A, Fassung 2: Lesefassung auf Deutsch
 
+> **HINFÄLLIG seit 10.12.2026 (Plan 1.0.24, O-103):** NLnet nimmt keine KI-gestützten Anträge und Entwicklungen an [T-46]. Diese Datei bleibt nur als Archiv; Textteile dürfen für FLOSS/fund oder andere Programme weiterverwendet werden.
+
 Stand 9.12.2026 (Plan 1.0.23). Zum Durchlesen in Ruhe. Der einzureichende englische Text steht in [A-restack-pqc-journal.md](../foerderung/nlnet/A-restack-pqc-journal.md). Frist: **3. Jänner 2027, 12:00 MEZ**, Programm **NGI Zero Restack** [T-40].
 
 ### 1 Worum es geht, in drei Sätzen
@@ -7366,6 +7375,8 @@ Hash-Vertrag v1 mit 20 Testvektoren, Journal-Modul in PostgreSQL, tägliche Merk
 B (CodeSupply) betrifft SBOM und VEX, C (Restack) die Simulatoren (jetzt auch Zeitstempel, WORM, Signierdienst). Der FFG-Antrag betrifft die Abläufe des Shops. Jede Stunde gehört genau einem Antrag (Zeiterfassung je Paket, z. B. `NLnet-A/T4`).
 
 ## NLnet proposal A – Restack: PQ-Journal and PPC-Seals, tamper-evident business records with hybrid post-quantum seals
+
+> **HINFÄLLIG seit 10.12.2026 (Plan 1.0.24, O-103):** NLnet nimmt keine KI-gestützten Anträge und Entwicklungen an [T-46]. Diese Datei bleibt nur als Archiv; Textteile dürfen für FLOSS/fund oder andere Programme weiterverwendet werden.
 
 German summary: Antrag A für NLnet **Restack** (Frist 3.1.2027, 12:00 MEZ), **Fassung 2 vom 9.12.2026** (Plan 1.0.23). Neu gegenüber Fassung 1: der offene Siegeldienst **PPC-Seals** (`seals.ppc.at`, Repository `ppc-sealservice`, Entscheidung O-102), der Stand des schon selbst finanzierten Codes (PPCShop 0.3, wird **nicht** beantragt) und ein Budget von **45.000 €** (600 h × 75 €) statt 30.000 €. Feld für Feld in der Reihenfolge des Formulars <https://nlnet.nl/propose/> [T-42]; Zeichenzahlen stehen unter jedem Feld. Platzhalter in «…» trägt Wolfgang ein ([Checkliste](../foerderung/checkliste-einreichung.md)). Lesefassung mit Erklärung auf Deutsch: [A-lesefassung.md](../foerderung/nlnet/A-lesefassung.md).
 
@@ -7489,6 +7500,8 @@ Users: small companies and their tax advisers, auditors, developers of open-sour
 
 ## NLnet proposal B – CodeSupply: supply-chain evidence for micro-manufacturers (embedded SBOM, VEX, update proofs)
 
+> **HINFÄLLIG seit 10.12.2026 (Plan 1.0.24, O-103):** NLnet nimmt keine KI-gestützten Anträge und Entwicklungen an [T-46]. Diese Datei bleibt nur als Archiv; Textteile dürfen für FLOSS/fund oder andere Programme weiterverwendet werden.
+
 German summary: Antrag B für NLnet **CodeSupply** (Frist 3.1.2027, 12:00 MEZ) zu [N-05](../neuheiten/N-05-herstellerpflichten-kmu.md) und [Kap. 46](../docs/46-lieferkette-sicherheitsnachweise.md). Gefördert wird nur der **Software-Metadaten-Teil** (Stücklisten, Herkunft, Schwachstellen, Nachweise), nicht die übrige Herstellerakte. Platzhalter in «…» trägt Wolfgang ein. Hintergrund: [Technische Gesamtbeschreibung](../foerderung/technische-gesamtbeschreibung.md) §5.4.
 
 ---
@@ -7602,6 +7615,8 @@ Target users: micro and small manufacturers, integrators and open-source maintai
 «wie Antrag A»
 
 ## NLnet proposal C – Restack: controllable open simulators for EBICS banking and parcel services
+
+> **HINFÄLLIG seit 10.12.2026 (Plan 1.0.24, O-103):** NLnet nimmt keine KI-gestützten Anträge und Entwicklungen an [T-46]. Diese Datei bleibt nur als Archiv; Textteile dürfen für FLOSS/fund oder andere Programme weiterverwendet werden.
 
 German summary: Antrag C für NLnet **Restack** (Frist 3.1.2027, 12:00 MEZ) zu [N-06](../neuheiten/N-06-simulatoren-bank-paket.md); Code liegt bereits im Repository ShopTest (42 Tests grün). Gefördert wird der Ausbau zu einem allgemein nutzbaren Werkzeug. Platzhalter in «…» trägt Wolfgang ein. Hintergrund: [Technische Gesamtbeschreibung](../foerderung/technische-gesamtbeschreibung.md) §5.2 und §5.5.
 
@@ -7879,6 +7894,8 @@ Hinweis: Bei der FFG zählen **tatsächliche** Personalkosten nach Kostenleitfad
 [T-16], [T-29], [T-31], [T-32], [T-44], [T-45] im [Quellenverzeichnis](../quellen/README.md).
 
 ## Checkliste vor dem Einreichen
+
+> **Ab 1.0.24 (10.12.2026) gelten Abschnitt 1 und 2 nicht mehr:** NLnet ist hinfällig (O-103, [README](../foerderung/README.md)). Für FLOSS/fund ist nur noch zu tun: Manifest-URL `https://github.com/WPreier/ppc-sealservice/blob/main/funding.json` im Verzeichnis von FLOSS/fund eintragen (dir.floss.fund/submit) und E-Mail-Adresse im Manifest prüfen.
 
 Stand Plan 1.0.16, 9. Dezember 2026. Was Wolfgang vor dem Absenden der Anträge noch **selbst** entscheiden, eintragen oder erledigen muss. Übersicht: [README](../foerderung/README.md).
 
@@ -9124,6 +9141,17 @@ Stand: 9. Dezember 2026 (Plan 1.0.14). Alle Internetquellen wurden an diesem Tag
 | [T-42] | NLnet Foundation: Antragsformular (Felder, Zeichengrenzen, KI-Offenlegung, Sicherheitstoken), Frist 3.1.2027 12:00 MEZ | <https://nlnet.nl/propose/> | alle NLnet-Anträge |
 | [T-43] | NLnet Foundation: Guide for Applicants (Bewertung 30/40/30 %, Beträge 5.000 bis 50.000 € beim ersten Antrag) | <https://nlnet.nl/commonsfund/guideforapplicants/> | Budget und Bewertung |
 | [T-44] | FFG: Basisprogramm Kleinprojekt (KMU, laufende Einreichung, Förderquote, höchstens 90.000 €, 1 bis 18 Monate) | <https://www.ffg.at/programm/kleinprojekt> | FFG-Antrag |
+| [T-46] | NLnet Foundation: Policy zur Nutzung generativer KI (Grund für den Verzicht auf NLnet, 10.12.2026) | <https://nlnet.nl/foundation/policies/generativeAI/> | Förderung |
+| [T-47] | FFG: Position zur Verwendung generativer AI bei Förderanträgen (erlaubt, keine Kennzeichnungspflicht, Stand Mai 2025) | <https://www.ffg.at/zur-verwendung-von-generativer-ai-bei-der-erstellung-von-foerderantraegen> | Förderung |
+| [T-48] | FFG: Basisprogramm Kleinprojekt 2026 (bis 150.000 € Kosten, 45 %/60 %, Einreichung laufend, 2027 fortgesetzt) | <https://www.ffg.at/ausschreibung/basisprogramm-kleinprojekt-2026> | Förderung |
+| [T-49] | Internet Stiftung Austria: netidee Call 21, Förderbedingungen (bis 60.000 €, Eigentümer höchstens 45 €/h, Open Source) | <https://www.netidee.at/sites/default/files/2026-03/Call%2021%20F%C3%B6rderbedingungen%20%282026%29.pdf> | Förderung |
+| [T-50] | fundingjson.org: Schema funding.json v1.1.0 (FLOSS/fund) | <https://fundingjson.org> | Förderung |
+| [T-51] | FLOSS/fund (Zerodha): 10.000 bis 100.000 $ je Projekt, Aufnahme über funding.json | <https://grantsdatabase.org/2026/01/19/floss-fund-a-global-funding-initiative-supporting-open-source-software/> | Förderung |
+| [T-52] | Sovereign Tech Fund: Bewerbung (ab 50.000 €, nur etablierte Software) | <https://sovereign.tech/programs/fund> | Förderung |
+| [T-53] | Alpha-Omega: How to apply (Fenster Jänner, April, Juli, Oktober) | <https://alpha-omega.dev/grants/how-to-apply/> | Förderung |
+| [T-54] | GitHub Secure Open Source Fund (10.000 $, rollierend) | <https://github.com/open-source/github-secure-open-source-fund> | Förderung |
+| [T-55] | European Innovation Council: Accelerator (bis 2,5 Mio. €, Stichtage 2027) | <https://eic.ec.europa.eu/eic-accelerator_en> | Förderung |
+| [T-56] | ECCC Digital Europe Call 11 (DIGITAL-ECCC-2027-DEPLOY-CYBER-11, Frist 14.1.2027), Zusammenfassung | <https://www.aegister.com/en/cms/insights/digital-europe-eccc-cybersecurity-call-2027/> | Förderung |
 | [T-45] | FFG: Projektbeschreibung Basisprogramm, Muster (Kapitel 1 bis 7) | <https://www.ffg.at/sites/default/files/downloads/Basisprogramm_Projektbeschreibung_MUSTER_20.pdf> | Gliederung des FFG-Antrags |
 
 ### D. Eigene Quellen
@@ -10043,6 +10071,13 @@ Erst nach deiner Entscheidung werden die Punkte in den Plan übernommen (dann Fa
 ## Änderungen
 
 Ab Fassung 1.0.1 gilt: Jede Änderung, gleich von wem sie kommt (Wolfgang Preier oder weitere Prüfer), wird hier mit Wer, Was und Wann dokumentiert und bekommt die nächste Versionsnummer (Patch + 1).
+
+### 1.0.24 – 2026-12-10
+
+- Wer: Claude (Opus 5.5), nach Mitteilung und Entscheidung von Wolfgang Preier vom 10.12.2026, 01:22 und 01:26 Uhr (O-103).
+- NLnet-Anträge A, B, C als hinfällig markiert (KI-Policy von NLnet [T-46]); Checkliste angepasst; O-97 durch O-103 ersetzt.
+- Neu `foerderung/foerderlandschaft.md`: geprüfte Programme weltweit mit Haltung zu KI; Entscheidung nur FLOSS/fund (`funding.json` in ppc-sealservice 0.1.1, Verweise in PPCShop 0.3.2 und ShopTest 0.2.1).
+- Quellen T-46 bis T-56; Kap. 46 und 49 ergänzt.
 
 ### 1.0.23 – 2026-12-09
 

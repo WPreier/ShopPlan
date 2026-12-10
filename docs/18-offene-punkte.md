@@ -93,11 +93,12 @@
 | O-94 | ~~Artikel vorübergehend nicht bestellbar~~ **entschieden 9.12.2026, 13:33:** ja; dazu Seite „Offene Punkte“ mit Ticket für alle Admin-Entscheidungen, Lagerregel je Artikel, Lieferantenkategorien und automatische Ersatzwahl ([48](48-admin-aufgaben-lager-lieferanten.md)) | – | erledigt |
 | O-95 | ~~Stundensatz in den NLnet-Anträgen~~ **entschieden 9.12.2026: 75 €/h** ([foerderung/](../foerderung/README.md)) | – | erledigt |
 | O-96 | ~~Antragsteller je Förderprogramm~~ **entschieden 9.12.2026:** frei wählbar, beide Firmen gehören Wolfgang Preier. Vorschlag: NLnet über das Einzelunternehmen (dort entsteht und läuft PPCShop); FFG über die Firma, die laut FFG-Erstgespräch förderfähig ist und Entwicklung und Kosten trägt ([Checkliste](../foerderung/checkliste-einreichung.md)) | – | erledigt |
-| O-97 | ~~Reihenfolge der Anträge~~ **entschieden 9.12.2026:** NLnet A, B, C bis 3.1.2027, danach FFG | – | erledigt |
+| O-97 | ~~Reihenfolge der Anträge~~ **entschieden 9.12.2026:** NLnet A, B, C bis 3.1.2027, danach FFG; **ersetzt durch O-103** | – | erledigt |
 | O-98 | ~~Erkennen des Sitzungsendes~~ **entschieden 9.12.2026, 02:17:** Abschiedssignal beim Verlassen der Seite und keine Folgeanfrage binnen 2 min → Ende; ohne Signal Ende nach **1 h** ohne Lebenszeichen; höchstens 12 h ([47](47-ablaeufe-rueckfaelle.md), A-03) | – | erledigt |
 | O-99 | ~~Kalkulation mit dem Lieferanten, den die Auswahlregel mit Kategorien wählen würde~~ **entschieden 9.12.2026, 14:04: akzeptiert** ([48](48-admin-aufgaben-lager-lieferanten.md)) | – | erledigt |
 | O-100 | ~~Kunde wählt binnen 14 Tagen nicht: Zeile bleibt storniert, Rückzahlung (Firmen auf Wunsch Guthaben)~~ **entschieden 9.12.2026, 14:04: akzeptiert** ([48](48-admin-aufgaben-lager-lieferanten.md)) | – | erledigt |
 | O-101 | ~~keine automatische Nachbestellung beim Mindestlager zum Start, später je Artikel einschaltbar~~ **entschieden 9.12.2026, 14:04: akzeptiert** ([48](48-admin-aufgaben-lager-lieferanten.md)) | – | erledigt |
 | O-102 | ~~Siegeldienste selbst anbieten~~ **entschieden 9.12.2026, 23:31:** gibt es keinen freien, sicheren Open-Source-Dienst, baut und betreibt PPC ihn selbst („PPC-Siegel“, [49](49-siegeldienste-vertraege.md) Abschnitt 6); Beiträge W-1 bis W-6 | – | erledigt |
+| O-103 | ~~Förderung nach Wegfall von NLnet~~ **entschieden 10.12.2026, 01:26:** nur FLOSS/fund (`funding.json`), sonst Eigenfinanzierung; NLnet hinfällig wegen KI-Policy ([foerderung/foerderlandschaft.md](../foerderung/foerderlandschaft.md)) | – | erledigt |
 
 Entfallen gegenüber 0.4.1: O-10 (Hosting bei Malama, das Rechenzentrum stellt PPC selbst), O-11, O-16, O-17 (Barcode-Erkennung, jetzt eingebundene Bibliothek).

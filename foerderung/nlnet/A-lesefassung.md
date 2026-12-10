@@ -1,5 +1,7 @@
 # NLnet-Antrag A, Fassung 2: Lesefassung auf Deutsch
 
+> **HINFÄLLIG seit 10.12.2026 (Plan 1.0.24, O-103):** NLnet nimmt keine KI-gestützten Anträge und Entwicklungen an [T-46]. Diese Datei bleibt nur als Archiv; Textteile dürfen für FLOSS/fund oder andere Programme weiterverwendet werden.
+
 Stand 9.12.2026 (Plan 1.0.23). Zum Durchlesen in Ruhe. Der einzureichende englische Text steht in [A-restack-pqc-journal.md](A-restack-pqc-journal.md). Frist: **3. Jänner 2027, 12:00 MEZ**, Programm **NGI Zero Restack** [T-40].
 
 ## 1 Worum es geht, in drei Sätzen

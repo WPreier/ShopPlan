@@ -2,6 +2,13 @@
 
 Ab Fassung 1.0.1 gilt: Jede Änderung, gleich von wem sie kommt (Wolfgang Preier oder weitere Prüfer), wird hier mit Wer, Was und Wann dokumentiert und bekommt die nächste Versionsnummer (Patch + 1).
 
+## 1.0.24 – 2026-12-10
+
+- Wer: Claude (Opus 5.5), nach Mitteilung und Entscheidung von Wolfgang Preier vom 10.12.2026, 01:22 und 01:26 Uhr (O-103).
+- NLnet-Anträge A, B, C als hinfällig markiert (KI-Policy von NLnet [T-46]); Checkliste angepasst; O-97 durch O-103 ersetzt.
+- Neu `foerderung/foerderlandschaft.md`: geprüfte Programme weltweit mit Haltung zu KI; Entscheidung nur FLOSS/fund (`funding.json` in ppc-sealservice 0.1.1, Verweise in PPCShop 0.3.2 und ShopTest 0.2.1).
+- Quellen T-46 bis T-56; Kap. 46 und 49 ergänzt.
+
 ## 1.0.23 – 2026-12-09
 
 - Wer: Claude (Opus 5.5), nach Vorgabe von Wolfgang Preier vom 9.12.2026, 23:42 Uhr.

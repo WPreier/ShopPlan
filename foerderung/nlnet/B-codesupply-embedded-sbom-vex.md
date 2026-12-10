@@ -1,5 +1,7 @@
 # NLnet proposal B – CodeSupply: supply-chain evidence for micro-manufacturers (embedded SBOM, VEX, update proofs)
 
+> **HINFÄLLIG seit 10.12.2026 (Plan 1.0.24, O-103):** NLnet nimmt keine KI-gestützten Anträge und Entwicklungen an [T-46]. Diese Datei bleibt nur als Archiv; Textteile dürfen für FLOSS/fund oder andere Programme weiterverwendet werden.
+
 German summary: Antrag B für NLnet **CodeSupply** (Frist 3.1.2027, 12:00 MEZ) zu [N-05](../../neuheiten/N-05-herstellerpflichten-kmu.md) und [Kap. 46](../../docs/46-lieferkette-sicherheitsnachweise.md). Gefördert wird nur der **Software-Metadaten-Teil** (Stücklisten, Herkunft, Schwachstellen, Nachweise), nicht die übrige Herstellerakte. Platzhalter in «…» trägt Wolfgang ein. Hintergrund: [Technische Gesamtbeschreibung](../technische-gesamtbeschreibung.md) §5.4.
 
 ---

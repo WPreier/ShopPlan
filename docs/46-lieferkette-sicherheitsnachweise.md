@@ -141,4 +141,4 @@ Die Admin-App zeigt **eine** Liste aller Fristen: Meldungen nach Abschnitt 8, Me
 | Anlagenverzeichnis ([37](37-servicedienste-ideen.md)) | Hersteller-CSAF-Feeds für Fremdgeräte, Bericht mit offenen Sicherheitshinweisen |
 | Tests | Szenarien LKS-01 bis LKS-14 |
 | Zeitplan ([17](17-umsetzungsplan.md)) | Grundlagen (reproduzierbar, eingebettete SBOM, Signatur, Herkunft) in Woche 1 und 2; `ppc-vuln`, `ppc-nachweis`, Vorfall-Ablauf in Modulwoche H1; volle CRA-Pflichten ab 11.12.2027 |
-| Förderung | genau der Inhalt der NLnet-Ausschreibung **CodeSupply** (Lieferketten-Metadaten); `ppc-vuln` und `ppc-nachweis` als eigenständige Open-Source-Werkzeuge förderfähig (siehe Förderbericht) |
+| Förderung | (bis 1.0.23: NLnet CodeSupply; seit 1.0.24 hinfällig, O-103) genau der Inhalt der NLnet-Ausschreibung **CodeSupply** (Lieferketten-Metadaten); `ppc-vuln` und `ppc-nachweis` als eigenständige Open-Source-Werkzeuge förderfähig (siehe Förderbericht) |

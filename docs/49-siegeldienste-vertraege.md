@@ -134,6 +134,7 @@ Reihenfolge: D1 und D2 beginnen sofort, im Wechsel mit Stufe 0 des Shops, weil s
 * 1.0.21: Verträge SD-01 bis SD-03, Vorschläge.
 * 1.0.22: O-102 entschieden, Prüfung vorhandener Dienste, Bauplan PPC-Siegel, Beiträge W-1 bis W-6.
 * 1.0.23: Repository `ppc-sealservice` (0.1.0 mit Log-Kern `seal-log`) und Adresse `seals.ppc.at`; englischer Name „PPC-Seals“ im NLnet-Antrag A (Fassung 2); jedes Repository bekommt Doku, Versionierung, CHANGELOG und einen wöchentlichen Sicherheitsbericht nach CRA (Kap. 29).
+* 1.0.24: NLnet hinfällig (O-103); PPC-Seals wird selbst finanziert, Förder-Manifest `funding.json` für FLOSS/fund im Repository ppc-sealservice (0.1.1).
 
 ## Quellen
 

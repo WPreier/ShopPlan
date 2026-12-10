@@ -2,6 +2,8 @@
 
 Stand: Plan 1.0.16, 9. Dezember 2026. Antragsteller: Ing. Wolfgang Preier (NLnet: Einzelunternehmen PPC; FFG: Einzelunternehmen oder GmbH nach FFG-Erstgespräch; entschieden O-96).
 
+> **Stand 1.0.24 (10.12.2026): NLnet ist hinfällig.** NLnet nimmt keine Anträge an, bei denen generative KI beim Schreiben oder Entwickeln mitarbeitet [T-46]; hier ist beides der Fall. Die Anträge A, B und C bleiben nur als Archiv. **Entscheidung Wolfgang Preier (10.12.2026, 01:26): nur FLOSS/fund, sonst Eigenfinanzierung.** Umgesetzt mit `funding.json` im Repository ppc-sealservice (Projekte PPC-Seals, PPCShop PQ-Journal, ShopTest-Simulatoren) und Verweisen in den Repositories. Übersicht aller geprüften Programme: [foerderlandschaft.md](foerderlandschaft.md). Die FFG-Projektbeschreibung bleibt als Reserve; die FFG erlaubt KI bei Anträgen ausdrücklich [T-47].
+
 Dieser Ordner enthält die **antragsfertigen Texte** für zwei Förderwege. Er baut auf dem [Förder-Baukasten](../neuheiten/README.md) (N-01 bis N-08) auf und ergänzt, was Gutachter zusätzlich verlangen: **technische Beschreibung, Zusammenhänge der Teile, Arbeitspakete, Abgrenzung zwischen den Anträgen**.
 
 ## Die Förderwege im Überblick (Recherche 9.12.2026)
@@ -35,6 +37,7 @@ Dieser Ordner enthält die **antragsfertigen Texte** für zwei Förderwege. Er b
 
 | Datei | Zweck |
 |---|---|
+| [foerderlandschaft.md](foerderlandschaft.md) | **Neu 1.0.24:** geprüfte Förderprogramme weltweit (10.12.2026), Haltung zu KI, Entscheidung |
 | [technische-gesamtbeschreibung.md](technische-gesamtbeschreibung.md) | **Technische Beschreibung und Zusammenhänge** des Gesamtsystems: Komponenten, Schnittstellen, Datenflüsse, Abhängigkeiten, Sicherheitsmodell, Standards, Reifegrad. Anlage zu allen Anträgen. |
 | [nlnet/A-restack-pqc-journal.md](nlnet/A-restack-pqc-journal.md) | NLnet-Antrag A (Englisch), Feld für Feld; Fassung 2 mit PPC-Seals |
 | [nlnet/A-lesefassung.md](nlnet/A-lesefassung.md) | Lesefassung von Antrag A auf Deutsch: Änderungen, Arbeitspakete, was Wolfgang prüfen muss |
@@ -51,4 +54,4 @@ Grafik der Zusammenhänge: [23_zusammenhaenge_foerderung](../diagramme/23_zusamm
 |---|---|---|
 | O-95 | Stundensatz | **75 €/h** in allen NLnet-Budgets (bei der FFG zählen die tatsächlichen Personalkosten) |
 | O-96 | Antragsteller | **frei wählbar**, beide Firmen gehören Wolfgang Preier; NLnet über das Einzelunternehmen, FFG nach Erstgespräch |
-| O-97 | Reihenfolge | **NLnet A, B, C bis 3.1.2027, 12:00 MEZ, danach FFG** |
+| O-97 | Reihenfolge | ~~NLnet A, B, C bis 3.1.2027, danach FFG~~ **ersetzt 10.12.2026 (O-103): kein NLnet, nur FLOSS/fund, sonst Eigenfinanzierung** |
