@@ -136,13 +136,13 @@ Diese Punkte bitte an Antigravity weitergeben. Der Shop nutzt CRADiPa produktiv 
 4. SD-08 Weg 1 sofort mit dem Journal; Weg 2, sobald PPC-Seals D1 läuft.
 5. SD-09 mit dem MCP-Server des Shops.
 
-## 8 Offene Entscheidungen
+## 8 Entscheidungen
 
 | Nr. | Frage | Vorschlag |
 |---|---|---|
-| O-104 | CRADiPa als eigener Dienst neben dem Shop oder als Bibliothek im Shop | **eigener Dienst** (Abschnitt 3) |
-| O-105 | Wo liegt der gültige Vertrag | in PPCShop `docs/schnittstellen/cradipa.md`, CRADiPa verweist darauf |
-| O-106 | Teile von Kap. 44 bis 46 laut Abschnitt 2 an CRADiPa abgeben | ja, wie in der Tabelle |
+| O-104 | CRADiPa als eigener Dienst neben dem Shop oder als Bibliothek im Shop | **entschieden 10.12.2026: eigener Dienst** (Abschnitt 3) |
+| O-105 | Wo liegt der gültige Vertrag | **entschieden 10.12.2026:** in PPCShop `docs/schnittstellen/cradipa.md`, CRADiPa verweist darauf |
+| O-106 | Teile von Kap. 44 bis 46 laut Abschnitt 2 an CRADiPa abgeben | **entschieden 10.12.2026: ja**, wie in der Tabelle |
 
 ## 9 Versionen dieses Kapitels
 

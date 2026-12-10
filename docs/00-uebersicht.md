@@ -2,7 +2,7 @@
 
 Fassung 1.0.25 · Stand 10. Dezember 2026 · in Prüfung durch Wolfgang Preier und weitere Prüfer · ersetzt 1.0.24
 
-> **Fassung 1.0.25 (10.12.2026), CRADiPa-Anbindung:** Neues Kapitel [50](50-cradipa-anbindung.md): CRADiPa übernimmt Regelprüfung, Produktpass, PPWR-Leerraum, EPR-Summen, Monitoring und ENISA-Entwurf; PPCShop liefert Daten über API, MCP und Web; Siegel über PPC-Seals und ppcshop-siegel. Befunde CR-01 bis CR-05 an Antigravity, offene Punkte O-104 bis O-106.
+> **Fassung 1.0.25 (10.12.2026), CRADiPa-Anbindung:** Neues Kapitel [50](50-cradipa-anbindung.md): CRADiPa übernimmt Regelprüfung, Produktpass, PPWR-Leerraum, EPR-Summen, Monitoring und ENISA-Entwurf; PPCShop liefert Daten über API, MCP und Web; Siegel über PPC-Seals und ppcshop-siegel. Befunde CR-01 bis CR-05 an Antigravity, O-104 bis O-106 entschieden (eigener Dienst, Vertrag in PPCShop, Teile von Kap. 44 bis 46 an CRADiPa).
 >
 > **Fassung 1.0.24 (10.12.2026), Förderung neu:** NLnet hinfällig wegen KI-Policy; Entscheidung O-103: nur FLOSS/fund mit `funding.json`, sonst Eigenfinanzierung ([Förderlandschaft](../foerderung/foerderlandschaft.md)).
 >

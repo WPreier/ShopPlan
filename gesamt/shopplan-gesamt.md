@@ -89,7 +89,7 @@ Die rechtlichen Abschnitte ordnen Pflichten der technischen Umsetzung zu und ers
 
 Fassung 1.0.25 · Stand 10. Dezember 2026 · in Prüfung durch Wolfgang Preier und weitere Prüfer · ersetzt 1.0.24
 
-> **Fassung 1.0.25 (10.12.2026), CRADiPa-Anbindung:** Neues Kapitel [50](../docs/50-cradipa-anbindung.md): CRADiPa übernimmt Regelprüfung, Produktpass, PPWR-Leerraum, EPR-Summen, Monitoring und ENISA-Entwurf; PPCShop liefert Daten über API, MCP und Web; Siegel über PPC-Seals und ppcshop-siegel. Befunde CR-01 bis CR-05 an Antigravity, offene Punkte O-104 bis O-106.
+> **Fassung 1.0.25 (10.12.2026), CRADiPa-Anbindung:** Neues Kapitel [50](../docs/50-cradipa-anbindung.md): CRADiPa übernimmt Regelprüfung, Produktpass, PPWR-Leerraum, EPR-Summen, Monitoring und ENISA-Entwurf; PPCShop liefert Daten über API, MCP und Web; Siegel über PPC-Seals und ppcshop-siegel. Befunde CR-01 bis CR-05 an Antigravity, O-104 bis O-106 entschieden (eigener Dienst, Vertrag in PPCShop, Teile von Kap. 44 bis 46 an CRADiPa).
 >
 > **Fassung 1.0.24 (10.12.2026), Förderung neu:** NLnet hinfällig wegen KI-Policy; Entscheidung O-103: nur FLOSS/fund mit `funding.json`, sonst Eigenfinanzierung ([Förderlandschaft](../foerderung/foerderlandschaft.md)).
 >
@@ -2424,9 +2424,9 @@ Verzögern sich Vorlaufpunkte, verschieben sich nur die Starttermine.
 | O-101 | ~~keine automatische Nachbestellung beim Mindestlager zum Start, später je Artikel einschaltbar~~ **entschieden 9.12.2026, 14:04: akzeptiert** ([48](../docs/48-admin-aufgaben-lager-lieferanten.md)) | – | erledigt |
 | O-102 | ~~Siegeldienste selbst anbieten~~ **entschieden 9.12.2026, 23:31:** gibt es keinen freien, sicheren Open-Source-Dienst, baut und betreibt PPC ihn selbst („PPC-Siegel“, [49](../docs/49-siegeldienste-vertraege.md) Abschnitt 6); Beiträge W-1 bis W-6 | – | erledigt |
 | O-103 | ~~Förderung nach Wegfall von NLnet~~ **entschieden 10.12.2026, 01:26:** nur FLOSS/fund (`funding.json`), sonst Eigenfinanzierung; NLnet hinfällig wegen KI-Policy ([foerderung/foerderlandschaft.md](../foerderung/foerderlandschaft.md)) | – | erledigt |
-| O-104 | CRADiPa als eigener Dienst neben dem Shop oder als Bibliothek ([50](../docs/50-cradipa-anbindung.md)) | Vorschlag: eigener Dienst | offen |
-| O-105 | Ablage des gültigen Vertrags PPCShop ↔ CRADiPa | Vorschlag: PPCShop `docs/schnittstellen/cradipa.md` | offen |
-| O-106 | Teile von Kap. 44 bis 46 an CRADiPa abgeben ([50](../docs/50-cradipa-anbindung.md) Abschnitt 2) | Vorschlag: ja | offen |
+| O-104 | ~~CRADiPa als eigener Dienst oder Bibliothek~~ **entschieden 10.12.2026, 01:50 (Wolfgang Preier):** eigener Dienst ([50](../docs/50-cradipa-anbindung.md)) | – | erledigt |
+| O-105 | ~~Ablage des Vertrags PPCShop ↔ CRADiPa~~ **entschieden 10.12.2026, 01:50 (Wolfgang Preier):** PPCShop `docs/schnittstellen/cradipa.md`, CRADiPa verweist darauf | – | erledigt |
+| O-106 | ~~Teile von Kap. 44 bis 46 an CRADiPa abgeben~~ **entschieden 10.12.2026, 01:50 (Wolfgang Preier):** ja, wie in [50](../docs/50-cradipa-anbindung.md) Abschnitt 2 | – | erledigt |
 
 Entfallen gegenüber 0.4.1: O-10 (Hosting bei Malama, das Rechenzentrum stellt PPC selbst), O-11, O-16, O-17 (Barcode-Erkennung, jetzt eingebundene Bibliothek).
 
@@ -4891,7 +4891,7 @@ Neu in 1.0.5 (Prüfung RV-061 bis RV-068). Ideen, die **nicht** zum Start gehör
 
 > **Neu in 1.0.10 (8.12.2026).** Entscheidung O-85 von Wolfgang Preier (8.12.2026, 16:59): „Ja, ich bin Hersteller mit allen Pflichten und Rechten.“ Dieses Kapitel ordnet **alle** bekannten EU-Regelungen, die PPC als Hersteller, Händler, Einführer, Verpackungserzeuger, Hosting-Anbieter und Betreiber treffen, und legt für jede fest, was der Shop dafür tut. Die vollständige Verpackungsverordnung steht in [45](../docs/45-ppwr-verpackung.md), die Lieferkette der eigenen Software und die Sicherheitsnachweise in [46](../docs/46-lieferkette-sicherheitsnachweise.md). Wo ältere Kapitel (03, 10, 14, 24, 29) weniger verlangen, gilt dieses Kapitel.
 
-> **Ab 1.0.25:** Regelprüfung, Produktpass, PPWR-Berechnung, EPR-Summen, Produkt-Monitoring und ENISA-Entwurf übernimmt CRADiPa über Schnittstellen; siehe [50](../docs/50-cradipa-anbindung.md) Abschnitt 2, welche Teile dieses Kapitels dadurch entfallen (Entscheidung O-106 offen).
+> **Ab 1.0.25:** Regelprüfung, Produktpass, PPWR-Berechnung, EPR-Summen, Produkt-Monitoring und ENISA-Entwurf übernimmt CRADiPa über Schnittstellen; siehe [50](../docs/50-cradipa-anbindung.md) Abschnitt 2, welche Teile dieses Kapitels dadurch entfallen (O-106, entschieden 10.12.2026).
 
 ### 1 Grundsatz
 
@@ -5142,7 +5142,7 @@ Teil der Herstellerakte (Abschnitt 5), versiegelt im Journal ([06](../docs/06-jo
 
 > **Neu in 1.0.10 (8.12.2026).** Vorgabe von Wolfgang Preier (8.12.2026, 16:59): „Bau auf jeden Fall die komplette PPWR mit allen notwendigen Prozessen und Workflows ein, auch wenn diese für kleine Firmen ausgesetzt ist.“ Grundlage: Verordnung (EU) 2025/40 (gilt ab 12.8.2026), in Österreich ergänzt durch AWG 2002 und die Verpackungsverordnung 2014 (bis zur Anpassung), in Deutschland durch das VerpackG (bei Fernabsatz nach Deutschland). Ausnahmen für Kleinstunternehmen (etwa bei den Mehrwegzielen und beim Leerraum) werden im System geführt, die Pflichten aber trotzdem erfüllt ([44](../docs/44-herstellerpflichten-konformitaet.md), Grundsatz 2).
 
-> **Ab 1.0.25:** Regelprüfung, Produktpass, PPWR-Berechnung, EPR-Summen, Produkt-Monitoring und ENISA-Entwurf übernimmt CRADiPa über Schnittstellen; siehe [50](../docs/50-cradipa-anbindung.md) Abschnitt 2, welche Teile dieses Kapitels dadurch entfallen (Entscheidung O-106 offen).
+> **Ab 1.0.25:** Regelprüfung, Produktpass, PPWR-Berechnung, EPR-Summen, Produkt-Monitoring und ENISA-Entwurf übernimmt CRADiPa über Schnittstellen; siehe [50](../docs/50-cradipa-anbindung.md) Abschnitt 2, welche Teile dieses Kapitels dadurch entfallen (O-106, entschieden 10.12.2026).
 
 ### 1 Rollen von PPC nach der PPWR
 
@@ -5230,7 +5230,7 @@ Schema `verpackung` in PostgreSQL.
 
 > **Neu in 1.0.10 (8.12.2026).** Auftrag von Wolfgang Preier (8.12.2026, 16:59): Embedded SBOM Generation, CycloneDX Export, OpenVEX Support, Dependency Tracking, Vulnerability Feed, Signed Releases, Reproducible Builds, SLSA Integration sowie automatische Sicherheitsdokumentation, SBOM-Erzeugung, Update-Nachweise, Schwachstellenmanagement, Security Incident Workflow und PPWR Reporting in den Plan einbauen, mit Ort und Auswirkungen. Dieses Kapitel ist der Nachweisweg für den CRA ([44](../docs/44-herstellerpflichten-konformitaet.md)) und ersetzt die verstreuten Stichworte in 14 (Abschnitt Lieferkette), 16, 29 und 30, die weiter gelten, soweit sie hier nicht genauer stehen. Ohne PKI: Signaturen mit eigenen Schlüsseln von ppc-signer (Ed25519 und ML-DSA-65), deren öffentliche Teile auf `/offen/` und im Repository stehen.
 
-> **Ab 1.0.25:** Regelprüfung, Produktpass, PPWR-Berechnung, EPR-Summen, Produkt-Monitoring und ENISA-Entwurf übernimmt CRADiPa über Schnittstellen; siehe [50](../docs/50-cradipa-anbindung.md) Abschnitt 2, welche Teile dieses Kapitels dadurch entfallen (Entscheidung O-106 offen).
+> **Ab 1.0.25:** Regelprüfung, Produktpass, PPWR-Berechnung, EPR-Summen, Produkt-Monitoring und ENISA-Entwurf übernimmt CRADiPa über Schnittstellen; siehe [50](../docs/50-cradipa-anbindung.md) Abschnitt 2, welche Teile dieses Kapitels dadurch entfallen (O-106, entschieden 10.12.2026).
 
 ### 1 Wo welches Element hingehört
 
@@ -6652,13 +6652,13 @@ Diese Punkte bitte an Antigravity weitergeben. Der Shop nutzt CRADiPa produktiv 
 4. SD-08 Weg 1 sofort mit dem Journal; Weg 2, sobald PPC-Seals D1 läuft.
 5. SD-09 mit dem MCP-Server des Shops.
 
-### 8 Offene Entscheidungen
+### 8 Entscheidungen
 
 | Nr. | Frage | Vorschlag |
 |---|---|---|
-| O-104 | CRADiPa als eigener Dienst neben dem Shop oder als Bibliothek im Shop | **eigener Dienst** (Abschnitt 3) |
-| O-105 | Wo liegt der gültige Vertrag | in PPCShop `docs/schnittstellen/cradipa.md`, CRADiPa verweist darauf |
-| O-106 | Teile von Kap. 44 bis 46 laut Abschnitt 2 an CRADiPa abgeben | ja, wie in der Tabelle |
+| O-104 | CRADiPa als eigener Dienst neben dem Shop oder als Bibliothek im Shop | **entschieden 10.12.2026: eigener Dienst** (Abschnitt 3) |
+| O-105 | Wo liegt der gültige Vertrag | **entschieden 10.12.2026:** in PPCShop `docs/schnittstellen/cradipa.md`, CRADiPa verweist darauf |
+| O-106 | Teile von Kap. 44 bis 46 laut Abschnitt 2 an CRADiPa abgeben | **entschieden 10.12.2026: ja**, wie in der Tabelle |
 
 ### 9 Versionen dieses Kapitels
 
@@ -10276,7 +10276,7 @@ Ab Fassung 1.0.1 gilt: Jede Änderung, gleich von wem sie kommt (Wolfgang Preier
 
 - Wer: Claude (Opus 5.5), nach Auftrag von Wolfgang Preier vom 10.12.2026, 01:34 Uhr (CRADiPa per Schnittstelle einbauen, keine Doppelentwicklung).
 - Neues Kap. 50 „CRADiPa im PPCShop“: Zuständigkeiten, entfallende Planteile aus Kap. 03, 44, 45, 46, Aufbau als eigener Dienst, Verträge SD-04 bis SD-09, Befunde CR-01 bis CR-05 in CRADiPa, Aufgabenteilung Claude/Antigravity, Reihenfolge.
-- Hinweise in Kap. 44, 45, 46; offene Punkte O-104 bis O-106; Förderlandschaft ins Gesamtdokument aufgenommen.
+- Hinweise in Kap. 44, 45, 46; O-104 bis O-106 von Wolfgang Preier am 10.12.2026, 01:50 Uhr wie vorgeschlagen entschieden; Förderlandschaft ins Gesamtdokument aufgenommen.
 
 ### 1.0.24 – 2026-12-10
 

@@ -2,7 +2,7 @@
 
 > **Neu in 1.0.10 (8.12.2026).** Auftrag von Wolfgang Preier (8.12.2026, 16:59): Embedded SBOM Generation, CycloneDX Export, OpenVEX Support, Dependency Tracking, Vulnerability Feed, Signed Releases, Reproducible Builds, SLSA Integration sowie automatische Sicherheitsdokumentation, SBOM-Erzeugung, Update-Nachweise, Schwachstellenmanagement, Security Incident Workflow und PPWR Reporting in den Plan einbauen, mit Ort und Auswirkungen. Dieses Kapitel ist der Nachweisweg für den CRA ([44](44-herstellerpflichten-konformitaet.md)) und ersetzt die verstreuten Stichworte in 14 (Abschnitt Lieferkette), 16, 29 und 30, die weiter gelten, soweit sie hier nicht genauer stehen. Ohne PKI: Signaturen mit eigenen Schlüsseln von ppc-signer (Ed25519 und ML-DSA-65), deren öffentliche Teile auf `/offen/` und im Repository stehen.
 
-> **Ab 1.0.25:** Regelprüfung, Produktpass, PPWR-Berechnung, EPR-Summen, Produkt-Monitoring und ENISA-Entwurf übernimmt CRADiPa über Schnittstellen; siehe [50](50-cradipa-anbindung.md) Abschnitt 2, welche Teile dieses Kapitels dadurch entfallen (Entscheidung O-106 offen).
+> **Ab 1.0.25:** Regelprüfung, Produktpass, PPWR-Berechnung, EPR-Summen, Produkt-Monitoring und ENISA-Entwurf übernimmt CRADiPa über Schnittstellen; siehe [50](50-cradipa-anbindung.md) Abschnitt 2, welche Teile dieses Kapitels dadurch entfallen (O-106, entschieden 10.12.2026).
 
 ## 1 Wo welches Element hingehört
 

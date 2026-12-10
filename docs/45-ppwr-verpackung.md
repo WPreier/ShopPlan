@@ -2,7 +2,7 @@
 
 > **Neu in 1.0.10 (8.12.2026).** Vorgabe von Wolfgang Preier (8.12.2026, 16:59): „Bau auf jeden Fall die komplette PPWR mit allen notwendigen Prozessen und Workflows ein, auch wenn diese für kleine Firmen ausgesetzt ist.“ Grundlage: Verordnung (EU) 2025/40 (gilt ab 12.8.2026), in Österreich ergänzt durch AWG 2002 und die Verpackungsverordnung 2014 (bis zur Anpassung), in Deutschland durch das VerpackG (bei Fernabsatz nach Deutschland). Ausnahmen für Kleinstunternehmen (etwa bei den Mehrwegzielen und beim Leerraum) werden im System geführt, die Pflichten aber trotzdem erfüllt ([44](44-herstellerpflichten-konformitaet.md), Grundsatz 2).
 
-> **Ab 1.0.25:** Regelprüfung, Produktpass, PPWR-Berechnung, EPR-Summen, Produkt-Monitoring und ENISA-Entwurf übernimmt CRADiPa über Schnittstellen; siehe [50](50-cradipa-anbindung.md) Abschnitt 2, welche Teile dieses Kapitels dadurch entfallen (Entscheidung O-106 offen).
+> **Ab 1.0.25:** Regelprüfung, Produktpass, PPWR-Berechnung, EPR-Summen, Produkt-Monitoring und ENISA-Entwurf übernimmt CRADiPa über Schnittstellen; siehe [50](50-cradipa-anbindung.md) Abschnitt 2, welche Teile dieses Kapitels dadurch entfallen (O-106, entschieden 10.12.2026).
 
 ## 1 Rollen von PPC nach der PPWR
 

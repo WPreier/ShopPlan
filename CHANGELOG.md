@@ -6,7 +6,7 @@ Ab Fassung 1.0.1 gilt: Jede Änderung, gleich von wem sie kommt (Wolfgang Preier
 
 - Wer: Claude (Opus 5.5), nach Auftrag von Wolfgang Preier vom 10.12.2026, 01:34 Uhr (CRADiPa per Schnittstelle einbauen, keine Doppelentwicklung).
 - Neues Kap. 50 „CRADiPa im PPCShop“: Zuständigkeiten, entfallende Planteile aus Kap. 03, 44, 45, 46, Aufbau als eigener Dienst, Verträge SD-04 bis SD-09, Befunde CR-01 bis CR-05 in CRADiPa, Aufgabenteilung Claude/Antigravity, Reihenfolge.
-- Hinweise in Kap. 44, 45, 46; offene Punkte O-104 bis O-106; Förderlandschaft ins Gesamtdokument aufgenommen.
+- Hinweise in Kap. 44, 45, 46; O-104 bis O-106 von Wolfgang Preier am 10.12.2026, 01:50 Uhr wie vorgeschlagen entschieden; Förderlandschaft ins Gesamtdokument aufgenommen.
 
 ## 1.0.24 – 2026-12-10
 

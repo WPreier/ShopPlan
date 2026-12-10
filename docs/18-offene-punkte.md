@@ -100,8 +100,8 @@
 | O-101 | ~~keine automatische Nachbestellung beim Mindestlager zum Start, später je Artikel einschaltbar~~ **entschieden 9.12.2026, 14:04: akzeptiert** ([48](48-admin-aufgaben-lager-lieferanten.md)) | – | erledigt |
 | O-102 | ~~Siegeldienste selbst anbieten~~ **entschieden 9.12.2026, 23:31:** gibt es keinen freien, sicheren Open-Source-Dienst, baut und betreibt PPC ihn selbst („PPC-Siegel“, [49](49-siegeldienste-vertraege.md) Abschnitt 6); Beiträge W-1 bis W-6 | – | erledigt |
 | O-103 | ~~Förderung nach Wegfall von NLnet~~ **entschieden 10.12.2026, 01:26:** nur FLOSS/fund (`funding.json`), sonst Eigenfinanzierung; NLnet hinfällig wegen KI-Policy ([foerderung/foerderlandschaft.md](../foerderung/foerderlandschaft.md)) | – | erledigt |
-| O-104 | CRADiPa als eigener Dienst neben dem Shop oder als Bibliothek ([50](50-cradipa-anbindung.md)) | Vorschlag: eigener Dienst | offen |
-| O-105 | Ablage des gültigen Vertrags PPCShop ↔ CRADiPa | Vorschlag: PPCShop `docs/schnittstellen/cradipa.md` | offen |
-| O-106 | Teile von Kap. 44 bis 46 an CRADiPa abgeben ([50](50-cradipa-anbindung.md) Abschnitt 2) | Vorschlag: ja | offen |
+| O-104 | ~~CRADiPa als eigener Dienst oder Bibliothek~~ **entschieden 10.12.2026, 01:50 (Wolfgang Preier):** eigener Dienst ([50](50-cradipa-anbindung.md)) | – | erledigt |
+| O-105 | ~~Ablage des Vertrags PPCShop ↔ CRADiPa~~ **entschieden 10.12.2026, 01:50 (Wolfgang Preier):** PPCShop `docs/schnittstellen/cradipa.md`, CRADiPa verweist darauf | – | erledigt |
+| O-106 | ~~Teile von Kap. 44 bis 46 an CRADiPa abgeben~~ **entschieden 10.12.2026, 01:50 (Wolfgang Preier):** ja, wie in [50](50-cradipa-anbindung.md) Abschnitt 2 | – | erledigt |
 
 Entfallen gegenüber 0.4.1: O-10 (Hosting bei Malama, das Rechenzentrum stellt PPC selbst), O-11, O-16, O-17 (Barcode-Erkennung, jetzt eingebundene Bibliothek).
