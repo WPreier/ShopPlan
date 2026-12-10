@@ -1,6 +1,8 @@
 # 00 Übersicht
 
-Fassung 1.0.26 · Stand 10. Dezember 2026 · in Prüfung durch Wolfgang Preier und weitere Prüfer · ersetzt 1.0.25
+Fassung 1.0.27 · Stand 10. Dezember 2026 · in Prüfung durch Wolfgang Preier und weitere Prüfer · ersetzt 1.0.26
+
+> **Fassung 1.0.27 (10.12.2026), Umsetzung begonnen:** Kap. [50](50-cradipa-anbindung.md) mit dem Stand in PPCShop 0.4.0/0.4.1 (Crate `ppc-cradipa`, Vertrag `docs/schnittstellen/cradipa.md`, Test gegen echtes CRADiPa, Nachweise im Journal) und den neuen Befunden CR-08 und CR-09.
 
 > **Fassung 1.0.26 (10.12.2026), Abstimmung mit Antigravity:** Kap. [50](50-cradipa-anbindung.md) nach dem Memo von Antigravity: CRADiPa ganz intern, Pflichtblöcke und Produktpass statisch über ppc-sitegen, Port `TransparencySealPort` zu PPC-Seals, neue Befunde CR-06 und CR-07 (Widget und CSP).
 >
