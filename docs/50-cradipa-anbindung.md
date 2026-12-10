@@ -1,6 +1,6 @@
 # 50 CRADiPa im PPCShop: Anbindung über Schnittstellen statt Doppelentwicklung
 
-Fassung 1.0.25 · neu am 10.12.2026 nach Auftrag von Wolfgang Preier (10.12.2026, 01:34 Uhr): „Prüfe, wie CRADiPa per Schnittstelle in den PPCShop eingebaut werden kann, damit keine Doppelentwicklung stattfinden muss. Im PPCShop API-, MCP- und Web-Schnittstellen für alle Aufgaben, die CRADiPa erfüllen muss, inklusive Siegel und Siegel-Repository.“
+Fassung 1.0.26 · neu am 10.12.2026 (1.0.25), abgestimmt mit dem Memo von Antigravity (1.0.26), nach Auftrag von Wolfgang Preier (10.12.2026, 01:34 Uhr): „Prüfe, wie CRADiPa per Schnittstelle in den PPCShop eingebaut werden kann, damit keine Doppelentwicklung stattfinden muss. Im PPCShop API-, MCP- und Web-Schnittstellen für alle Aufgaben, die CRADiPa erfüllen muss, inklusive Siegel und Siegel-Repository.“
 
 Geprüfter Stand: CRADiPa `main` (Workspace 0.9.0, README v0.10.0, 16 Crates), Handbuch Kap. 03 „Software-, Modul- und API-Referenz“, Schema `schemas/cce-v0.1.schema.json`. CRADiPa wird von Wolfgang Preier mit Antigravity entwickelt; PPCShop, PPC-Seals und ShopTest mit Claude. Dieses Kapitel ist der **Vorschlag von Claude**; die mit „Antigravity“ markierten Punkte sind Bitten an die CRADiPa-Seite und müssen dort bestätigt werden.
 
@@ -35,8 +35,8 @@ Geschätzte Einsparung im Zeitplan (Kap. 17): Modulwoche H1 halbiert, PPWR-Teil 
 ```
                  Internet (sedat)
                       │
-   ppcshop.online ────┼── /01/{gtin14}, /pass/*  ──► CRADiPa-Edge (öffentliche Pfade, nur lesend)
-                      │
+   ppcshop.online ────┼── statische Seiten von ppc-sitegen: Pflichtblöcke, /pass/{gtin}.json, /01/{gtin14}
+                      │      (zur Build-Zeit aus CRADiPa erzeugt, kein öffentlicher Weg zu CRADiPa)
    PPCShop (Rust) ────┼── ppc-cradipa (Client, HMAC v1) ──► CRADiPa-Edge (private API, nur intern)
       │   ▲           │
       │   └── Rückruf: GET /api/v1/compliance/katalog  ◄── CRADiPa CatalogSource „ppcshop“
@@ -46,7 +46,7 @@ Geschätzte Einsparung im Zeitplan (Kap. 17): Modulwoche H1 halbiert, PPWR-Teil 
 ```
 
 * CRADiPa läuft als **eigener Dienst** (`cradipa-edge`, Container oder systemd-Einheit) auf der Shop-VM, gebunden an `127.0.0.1` bzw. das interne Netz. Kein Einbau als Bibliothek: getrennte Verantwortung (Antigravity/Claude), getrennte Releases und CRA-Nachweise, austauschbar.
-* sedat leitet nur die **öffentlichen, lesenden** Pfade weiter: `/01/{gtin14}`, `GET /api/v1/public/passport/{gtin}`, `GET /api/v1/public/attestation/{gtin}`, `POST /api/v1/verify/*`, `POST /api/v1/zk/verify`. Alles andere ist von außen gesperrt.
+* **Kein öffentlicher Weg zu CRADiPa** (geändert in 1.0.26 nach dem Memo von Antigravity): `cradipa-edge` läuft in der Netzzone Kern (App-VM) neben `ppc-core`, ohne Zugriff auf die Schemas des Shops. Eigene Daten liegen im Schema `cradipa` mit der Rolle `cradipa_app` oder in einer eigenen SQLite-Datei. Alles Öffentliche erzeugt `ppc-sitegen` zur Build-Zeit statisch.
 * Ausfall von CRADiPa: Bestellungen laufen weiter (Kap. 40 Rückfall). Produktseiten zeigen den zuletzt gespeicherten Pass aus dem Shop-Zwischenspeicher mit Datum; Packplatz fällt auf „Karton manuell wählen und Leerraum nachmessen“ zurück und markiert die Sendung zur Nachbuchung; Monitoring holt verpasste Läufe nach.
 
 ## 4 Verträge (Fortsetzung der Nummern aus Kap. 49)
@@ -81,17 +81,18 @@ Geschätzte Einsparung im Zeitplan (Kap. 17): Modulwoche H1 halbiert, PPWR-Teil 
 * Bei „aktiv ausgenutzt“ oder Unfall: `POST /api/v1/monitoring/enisa-draft`; der Shop setzt die Melde-Uhren (VF-02), zeigt den Entwurf in der Admin-App, Wolfgang sendet ab (Stufe 3). Journal `MELDUNG_ENTWURF`, `MELDUNG_ABGESCHICKT`.
 * Kunden betroffener Seriennummern ermittelt der Shop selbst (Geräte, Anlagenverzeichnis).
 
-### SD-07 Öffentliche Seiten: Web
+### SD-07 Öffentliche Seiten: Web (statisch, geändert in 1.0.26)
 
-* Produktseite bindet `<cradipa-passport gtin=… country=AT lang=de>` ein (Kap. 03). Der Shop hält eine Kopie der letzten `PublicPassportDto` als Rückfall.
-* `ppcshop.online/01/{gtin14}` (GS1 Digital Link) wird von sedat an CRADiPa weitergeleitet; `CRADIPA_RESOLVER_BASE_URL=https://ppcshop.online`.
-* Nachweise für Firmenkunden: `GET /api/v1/public/attestation/{gtin}?disclose=…` (SD-JWT), Link im Kundenkonto.
+* `ppc-sitegen` fragt beim Erzeugen jeder Produktseite `GET /api/v1/public/passport/{gtin}` intern ab und rendert die Pflichtblöcke (GPSR, Batterie, Support-Zeitraum, Verpackung) und das DPP-QR-SVG **statisch mit askama**. Das funktioniert ohne JavaScript und entspricht der CSP. **Fehlt ein Pflichtfeld oder ist die Ampel Rot, wird die Seite nicht veröffentlicht** (Kap. 03).
+* `ppc-sitegen` schreibt zusätzlich `/pass/{gtin}.json` (öffentliche Projektion) und `/01/{gtin14}` (GS1 Digital Link als statische Seite bzw. JSON) auf dieselbe Herkunft.
+* Optional `<cradipa-passport>` mit `cradipa-wasm` unter `/assets/` als Verbesserung (Länder umschalten, Prüfung offline). Voraussetzung sind die Befunde CR-06 und CR-07 in CRADiPa. sedat setzt `'wasm-unsafe-eval'` nur auf den Produktseiten.
+* Nachweise für Firmenkunden (SD-JWT) holt `ppc-edge` im Kundenkonto intern bei CRADiPa und gibt sie als Download aus.
 
 ### SD-08 Siegel: CRADiPa-Nachweise → PPC-Seals → ppcshop-siegel
 
 * Jeder Nachweis beider Systeme bekommt einen **Hash im PPC-Siegellog**: CCE-Hash (SD-04), SBOM-Commitment, SD-JWT-Digest, ZK-Beweis-Umschlag, EPR-Monatsbeleg, ENISA-Entwurf und Meldung.
 * Weg 1 (sofort, ohne Änderung an CRADiPa): Der Shop bucht die Hashes als Journal-Ereignisse; das Tagessiegel des Journals (Kap. 06, 49) deckt sie mit ab und wird in **ppcshop-siegel** veröffentlicht.
-* Weg 2 (Bitte an Antigravity): neuer Port `SealAnchorPort` mit Adapter `PpcSealsAnchor` (`POST https://seals.ppc.at/v1/hashes`, Antwort Einschlussbeweis und Checkpoint, Kap. 49 API v1). Dann trägt CRADiPa jeden Nachweis selbst ein, auch für andere Shops, die CRADiPa ohne PPCShop nutzen.
+* Weg 2 (von Antigravity im Memo vorgeschlagen): neuer Port `TransparencySealPort` (`submit_hashes`, `fetch_proof`, `verify_proof`) mit Adapter `PpcSealServiceProxy` (`POST https://seals.ppc.at/v1/hashes`, Antwort Einschlussbeweis und Checkpoint, Kap. 49 API v1). Dann trägt CRADiPa jeden Nachweis selbst ein, auch für andere Shops, die CRADiPa ohne PPCShop nutzen.
 * Prüfen: `cradipa-verify` und `ppc-verify` erkennen beide den Einschlussbeweis (gemeinsames Format C2SP tlog-tiles / signed-note).
 
 ### SD-09 MCP: KI-Werkzeuge
@@ -114,9 +115,11 @@ Geschätzte Einsparung im Zeitplan (Kap. 17): Modulwoche H1 halbiert, PPWR-Teil 
 | CR-02 | Ohne `CRADIPA_ISSUER_SEED_HEX` nutzt `cradipa-edge` einen **festen Entwicklungs-Schlüssel** für SD-JWT | hoch in Produktion | Schalter „Produktion“: ohne Schlüssel kein Start; Schlüssel aus Signier-VM/KMS |
 | CR-03 | Nachweise nur mit **Ed25519**, keine Post-Quanten-Signatur | mittel (PPC-Vorgabe O-13: PQC zuerst) | hybrid Ed25519 + ML-DSA-65 wie `ppc-siegel` (AWS-LC), oder Signatur über den Signierdienst SD-01 |
 | CR-04 | Version uneinheitlich: Workspace `0.9.0`, README `v0.10.0` | niedrig | Version an einer Stelle pflegen, Prüfung in `cargo xtask check` |
-| CR-05 | Speicher SQLite/JSON neben PostgreSQL 18 des Shops | niedrig | vorerst SQLite mit täglicher Sicherung in WORM; später `PostgresVault` (CRADiPa ADR-0009 sieht das vor) |
+| CR-05 | Speicher SQLite/JSON neben PostgreSQL 18 des Shops | niedrig | eigenes Schema `cradipa` mit Rolle `cradipa_app` (Vorschlag des Memos) oder eigene SQLite-Datei mit täglicher Sicherung in WORM; kein Zugriff auf andere Schemas |
+| CR-06 | `<cradipa-passport>` setzt Stile inline (`<style>` im Shadow Root), das blockiert die CSP `style-src 'self'` | mittel | Stile aus `/assets/cradipa-passport.css` laden oder `adoptedStyleSheets` |
+| CR-07 | Widget ruft `api-base` zur Laufzeit ab (Pass und Prüfung per POST), CRADiPa ist aber nicht öffentlich | mittel | Daten aus `/pass/{gtin}.json` derselben Herkunft, Prüfung nur über `cradipa-wasm` |
 
-Diese Punkte bitte an Antigravity weitergeben. Der Shop nutzt CRADiPa produktiv erst, wenn CR-01 und CR-02 behoben sind.
+Antwort an Antigravity mit allen Punkten: `CRADiPa-Plan/docs/integration/02-antwort-claude-zur-abstimmung.md` (Drive), Kopie in den Projektdateien. Aufbewahrung der Siegel mindestens 10 Jahre (CRA), nicht 7. Der Shop nutzt CRADiPa produktiv erst, wenn CR-01 und CR-02 behoben sind.
 
 ## 6 Aufgabenteilung
 
@@ -124,7 +127,7 @@ Diese Punkte bitte an Antigravity weitergeben. Der Shop nutzt CRADiPa produktiv 
 |---|---|---|
 | Claude | Crate `ppc-cradipa` (Client SD-04 bis SD-07, HMAC v1, Rückfall-Zwischenspeicher), Shop-API `GET /api/v1/compliance/katalog`, CCE-Abbildung mit Tests gegen die 5 CCE-Referenzvektoren, Journal-Ereignisse `COMPLIANCE_*`, MCP-Weiterleitung, Einbindung `<cradipa-passport>`, CI-Lauf gegen echtes CRADiPa | PPCShop |
 | Claude | Rego-Paket `ppc.rego` (PPC-eigene Regeln: Eigenbau, KI-VO, Hersteller-Pflichten aus Kap. 44) als Beitrag an CRADiPa | Vorschlag als PR an CRADiPa nach Freigabe |
-| Antigravity | CR-01, CR-02 (vor Produktion), CR-03, CR-04; `PpcShopCatalogSource`; `SealAnchorPort`/`PpcSealsAnchor`; EPR-Ergänzungen (SD-05) | CRADiPa |
+| Antigravity | CR-01 (SD-01-Middleware), CR-02 (vor Produktion), CR-03, CR-04, CR-06, CR-07; `PpcShopCatalogSource`; `TransparencySealPort`/`PpcSealServiceProxy`; EPR-Ergänzungen (SD-05) | CRADiPa |
 | beide | Vertragsdatei `docs/schnittstellen/cradipa.md` in PPCShop, gleiche Fassung im CRADiPa-Handbuch; jede Änderung mit neuer Fassung auf beiden Seiten | PPCShop, CRADiPa |
 | Wolfgang | Entscheidungen O-104 bis O-106 | – |
 
@@ -147,3 +150,4 @@ Diese Punkte bitte an Antigravity weitergeben. Der Shop nutzt CRADiPa produktiv 
 ## 9 Versionen dieses Kapitels
 
 * 1.0.25: neu (Prüfung, Verträge SD-04 bis SD-09, Befunde CR-01 bis CR-05, Aufgabenteilung).
+* 1.0.26: abgestimmt mit dem Memo 01 von Antigravity: CRADiPa ganz intern, SD-07 statisch über ppc-sitegen, `TransparencySealPort`, Befunde CR-06 und CR-07, Speicher nach CR-05.
