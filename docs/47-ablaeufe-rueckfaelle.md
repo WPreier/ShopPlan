@@ -615,7 +615,7 @@ Alle drei Wege erzeugen **nur einen Warenkorb-Entwurf**; bestellt wird immer in 
 |---|---|
 | ZU: Liste bleibt aus | Artikel des Distributors werden nach 48 h als „Verfügbarkeit wird geprüft“ angezeigt (Vorschlag); Preise bleiben. |
 | FE: Datei kaputt oder halb | ganzer Import verworfen (eine Transaktion), alter Stand bleibt, Aufgabe. |
-| FE: unplausibler Sprung (z. B. Preis 0 oder ×10) | nie automatisch veröffentlicht, A-26. |
+| FE: unplausibler Sprung (Preis 0 oder mehr als 20 % gegen den aktuellen Preis, seit 1.0.28) | nie automatisch veröffentlicht, A-26; nur dieser Artikel, der übrige Lauf geht weiter. |
 | FE: seda-Seiten nicht neu erzeugt | Kasse rechnet ohnehin neu (K-03); Überwachung meldet veraltete Preisversionen. |
 | OK | PREIS_VEROEFFENTLICHT mit Preisversion; laufende Kassen sehen die Änderung bei der nächsten Prüfung. |
 

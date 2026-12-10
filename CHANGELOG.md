@@ -2,6 +2,12 @@
 
 Ab Fassung 1.0.1 gilt: Jede Änderung, gleich von wem sie kommt (Wolfgang Preier oder weitere Prüfer), wird hier mit Wer, Was und Wann dokumentiert und bekommt die nächste Versionsnummer (Patch + 1).
 
+## 1.0.28 – 2026-12-10
+
+- Wer: Claude (Opus 5.5), nach Entscheidung von Wolfgang Preier vom 10.12.2026, 22:21 Uhr („Die Rundung ist ok. Preissprung max. 20 % sonst muss eine manuelle Freigabe erfolgen.“).
+- Kap. 07: Rundung je Artikelgruppe („…,90“ für Zubehör); Anomalie = Preis 0 oder Sprung über 20 % gegen den aktuellen Preis, immer manuelle Freigabe; Sprung hält nur den Artikel an; Stand der Umsetzung PPCShop 0.5.0/0.5.1.
+- Kap. 47 A-25: Sprungschwelle 20 %. Kap. 06: Ereignistypen aus PPCShop 0.5.0. Tests IMP-02 und PRE-01 präzisiert (PRE-01: schon der zweite Schritt +4 % liegt über 5 %).
+
 ## 1.0.27 – 2026-12-10
 
 - Wer: Claude (Opus 5.5), nach Freigabe und „mach bitte weiter“ von Wolfgang Preier (10.12.2026, 02:22 und 02:30 Uhr).

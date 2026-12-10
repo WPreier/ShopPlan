@@ -1,4 +1,4 @@
-# ShopPlan 1.0.27 – Gesamtdokument
+# ShopPlan 1.0.28 – Gesamtdokument
 
 Automatisch erzeugt mit `gesamt/erzeugen.sh` aus den Einzeldateien dieses Repositorys. Maßgeblich sind die Einzeldateien; bei Abweichung gilt die Einzeldatei. Links zeigen auf die Einzeldateien im Repository.
 
@@ -6,7 +6,7 @@ Automatisch erzeugt mit `gesamt/erzeugen.sh` aus den Einzeldateien dieses Reposi
 
 Planung, Spezifikation und Dokumentation von **PPCShop**, dem selbst gebauten Webshop von PPC (Pilgersdorf) für IT-Komplettsysteme, Peripherie, Hosting und eigene Software-Abos.
 
-**Aktuelle Fassung: 1.0.27 vom 10. Dezember 2026** (in Prüfung; jede Änderung bekommt eine neue Versionsnummer und einen Eintrag im [CHANGELOG](../CHANGELOG.md))
+**Aktuelle Fassung: 1.0.28 vom 10. Dezember 2026** (in Prüfung; jede Änderung bekommt eine neue Versionsnummer und einen Eintrag im [CHANGELOG](../CHANGELOG.md))
 
 ### Kurz gesagt
 
@@ -87,8 +87,10 @@ Die rechtlichen Abschnitte ordnen Pflichten der technischen Umsetzung zu und ers
 
 ## 00 Übersicht
 
-Fassung 1.0.27 · Stand 10. Dezember 2026 · in Prüfung durch Wolfgang Preier und weitere Prüfer · ersetzt 1.0.26
+Fassung 1.0.28 · Stand 10. Dezember 2026 · in Prüfung durch Wolfgang Preier und weitere Prüfer · ersetzt 1.0.27
 
+> **Fassung 1.0.28 (10.12.2026), Katalog und Preise:** Kap. [07](../docs/07-import-preis.md) mit Wolfgangs Entscheidungen vom 10.12.2026: Preissprung über 20 % immer manuelle Freigabe, Rundung je Artikelgruppe („…,90“ für Zubehör); Stand der Umsetzung in PPCShop 0.5.0/0.5.1; Tests IMP-02 und PRE-01 präzisiert.
+>
 > **Fassung 1.0.27 (10.12.2026), Umsetzung begonnen:** Kap. [50](../docs/50-cradipa-anbindung.md) mit dem Stand in PPCShop 0.4.0/0.4.1 (Crate `ppc-cradipa`, Vertrag `docs/schnittstellen/cradipa.md`, Test gegen echtes CRADiPa, Nachweise im Journal) und den neuen Befunden CR-08 und CR-09.
 
 > **Fassung 1.0.26 (10.12.2026), Abstimmung mit Antigravity:** Kap. [50](../docs/50-cradipa-anbindung.md) nach dem Memo von Antigravity: CRADiPa ganz intern, Pflichtblöcke und Produktpass statisch über ppc-sitegen, Port `TransparencySealPort` zu PPC-Seals, neue Befunde CR-06 und CR-07 (Widget und CSP).
@@ -944,6 +946,7 @@ Die Speicherung ist chronologisch und exakt. Die Anwendung hat keine Möglichkei
 | Neu in 1.0.15 (Sofortannahme, O-92) | KUNDENREGEL_GEAENDERT (Merkmal Sofortannahme gesetzt oder entfernt, Admin-Stufe 3) |
 | Neu in 1.0.18 ([48](../docs/48-admin-aufgaben-lager-lieferanten.md)) | AUFGABE_ANGELEGT, AUFGABE_ABGESCHLOSSEN, LIEFERANTENKATEGORIE_GEAENDERT, LAGERREGEL_GEAENDERT, LIEFERANTENBESTELLUNG_ABGELEHNT, LIEFERANT_GEWECHSELT, AUFTRAGSZEILE_NICHT_LIEFERBAR |
 | Neu in 1.0.27 (CRADiPa-Nachweise, [50](../docs/50-cradipa-anbindung.md), alle nur Information) | COMPLIANCE_GEPRUEFT, VERPACKUNG_BEWERTET, EPR_GEBUCHT, EPR_MONATSBELEG, MELDUNG_ENTWURF, MELDUNG_ABGESCHICKT, NACHWEIS_ERFASST |
+| Neu in 1.0.28 (Katalog und Preise, [07](../docs/07-import-preis.md), alle nur Information) | ARTIKEL_ANGELEGT, ARTIKEL_GEAENDERT (Medien-Hashes), PREISLISTE_EINGELESEN, PREISLISTE_VERWORFEN (Datei-Hash), ZUORDNUNG_BESTAETIGT, PREIS_VORGESCHLAGEN, PREIS_VERWORFEN, BESTELLBARKEIT_GEAENDERT |
 | Einwilligungen | EINWILLIGUNG_ERTEILT, EINWILLIGUNG_WIDERRUFEN (Newsletter, Alarme, Abstellgenehmigung) |
 | Allgemein | STORNO, KORREKTUR, BELEG_ERFASST, MAIL_ZUGESTELLT (Hash der .eml), ADMIN_AKTION (mit Passkey-Bestätigung), EXPORT_BUERF, BUERF_QUITTUNG, INVENTUR, SIEGEL, SIEGEL_VEROEFFENTLICHT |
 
@@ -1186,8 +1189,10 @@ Effektiver EK   = EK netto + Zuschläge des Distributors − Rabatte und Boni de
 Gestehungspreis = Effektiver EK + Zoll + Transportkosten (Anteil je Einheit) + Paketsteuer bzw. Paketabgabe (falls anfällt)
 Listenpreis netto (roh) = Gestehungspreis × (1 + Aufschlag %) ± Produkt-/Gruppenrabatt
 Mindestaufschlag: Listenpreis netto ≥ Gestehungspreis × (1 + Mindestaufschlag %)   (Aufschlag ≠ Marge; Marge: VK = Gestehung ÷ (1 − Marge), Kap. 42)
-Rundung:        Bruttopreis auf „…9,90“ aufrunden, Netto = Brutto ÷ 1,20
+Rundung:        Bruttopreis aufrunden, Form je Artikelgruppe: „…9,90“ (Standard), „…,90“ oder Cent; Netto = Brutto ÷ 1,20
 ```
+
+**Entschieden 10.12.2026 (Wolfgang Preier):** Zubehör und andere günstige Artikel bekommen eine eigene Artikelgruppe mit Rundung „…,90“, damit z. B. ein Kabel um 3,20 € nicht auf 9,90 € springt.
 
 **Vorgabe (6.12.2026):** Lagerkosten und interne Kosten (Handling, Einrichtung, Verwaltung) werden **weder verrechnet noch berücksichtigt**. Der Gestehungspreis enthält nur die vier Bestandteile oben; jeder steht einzeln im Journal (KOSTEN_ZUGEORDNET). Dienstleistungen wie Einrichtung sind eigene Artikel mit eigenem Preis.
 
@@ -1225,7 +1230,9 @@ Reihenfolge bei mehreren Rabatten: Produkt → Gruppe → Kunde → Aktion → Z
 
 ### Schutzregeln
 
-Ein neuer Preis wird automatisch veröffentlicht, wenn er innerhalb von ±5 % **gegenüber dem zuletzt manuell freigegebenen Referenzpreis** liegt (Korrektur 1.0.5), die Mindestaufschlag erfüllt und keine Anomalie vorliegt. Sonst entsteht ein Vorschlag zur Freigabe in der Admin-App. Jede Veröffentlichung erzeugt PREIS_VEROEFFENTLICHT, leert den Preis-Cache und erzeugt die betroffenen Seiten neu. Bei bis zu 10 Änderungen je Tag und Artikel bündelt ppc-pubd die Veröffentlichung ([03](../docs/03-webseiten-seda.md)).
+Ein neuer Preis wird automatisch veröffentlicht, wenn er innerhalb von ±5 % **gegenüber dem zuletzt manuell freigegebenen Referenzpreis** liegt (Korrektur 1.0.5), die Mindestaufschlag erfüllt und keine Anomalie vorliegt. **Anomalie** (seit 1.0.28): Preis 0 oder ein **Sprung von mehr als 20 %** gegenüber dem aktuell veröffentlichten Preis, nach oben wie nach unten; ein solcher Preis braucht **immer die manuelle Freigabe** (entschieden von Wolfgang Preier am 10.12.2026). Ein Sprung hält nur den betroffenen Artikel an, nicht den ganzen Feed-Lauf; ganz verworfen wird ein Lauf bei Fehlern in der Datei (Abschnitt „Importmodule“). Sonst entsteht ein Vorschlag zur Freigabe in der Admin-App. Jede Veröffentlichung erzeugt PREIS_VEROEFFENTLICHT, leert den Preis-Cache und erzeugt die betroffenen Seiten neu. Bei bis zu 10 Änderungen je Tag und Artikel bündelt ppc-pubd die Veröffentlichung ([03](../docs/03-webseiten-seda.md)).
+
+**Stand der Umsetzung (1.0.28):** PPCShop 0.5.0 enthält Kalkulation, Rundung, Rabattreihenfolge, Staffel, 30-Tage-Tiefstpreis, Schutzregel, Lieferantenwahl (Crate `ppc-preis`), Katalog mit bis zu 10 Bildern und einer 3D-Ansicht, Preislisten als CSV mit Format je Lieferant und Freigabe mit Admin-Stufe 3 (Crate `ppc-katalog`, Migration 0007, Doku `docs/katalog-preis.md` im Repository PPCShop); 0.5.1 setzt die Sprungschwelle auf 20 %. Offen: Abruf über HTTPS/SFTP (V-10), XML/EDIFACT, Kompatibilitätsmerkmale, Läger, Lieferzeit-Historie.
 
 ### Pakete
 
@@ -5995,7 +6002,7 @@ Alle drei Wege erzeugen **nur einen Warenkorb-Entwurf**; bestellt wird immer in 
 |---|---|
 | ZU: Liste bleibt aus | Artikel des Distributors werden nach 48 h als „Verfügbarkeit wird geprüft“ angezeigt (Vorschlag); Preise bleiben. |
 | FE: Datei kaputt oder halb | ganzer Import verworfen (eine Transaktion), alter Stand bleibt, Aufgabe. |
-| FE: unplausibler Sprung (z. B. Preis 0 oder ×10) | nie automatisch veröffentlicht, A-26. |
+| FE: unplausibler Sprung (Preis 0 oder mehr als 20 % gegen den aktuellen Preis, seit 1.0.28) | nie automatisch veröffentlicht, A-26; nur dieser Artikel, der übrige Lauf geht weiter. |
 | FE: seda-Seiten nicht neu erzeugt | Kasse rechnet ohnehin neu (K-03); Überwachung meldet veraltete Preisversionen. |
 | OK | PREIS_VEROEFFENTLICHT mit Preisversion; laufende Kassen sehen die Änderung bei der nächsten Prüfung. |
 
@@ -10294,6 +10301,12 @@ Erst nach deiner Entscheidung werden die Punkte in den Plan übernommen (dann Fa
 ## Änderungen
 
 Ab Fassung 1.0.1 gilt: Jede Änderung, gleich von wem sie kommt (Wolfgang Preier oder weitere Prüfer), wird hier mit Wer, Was und Wann dokumentiert und bekommt die nächste Versionsnummer (Patch + 1).
+
+### 1.0.28 – 2026-12-10
+
+- Wer: Claude (Opus 5.5), nach Entscheidung von Wolfgang Preier vom 10.12.2026, 22:21 Uhr („Die Rundung ist ok. Preissprung max. 20 % sonst muss eine manuelle Freigabe erfolgen.“).
+- Kap. 07: Rundung je Artikelgruppe („…,90“ für Zubehör); Anomalie = Preis 0 oder Sprung über 20 % gegen den aktuellen Preis, immer manuelle Freigabe; Sprung hält nur den Artikel an; Stand der Umsetzung PPCShop 0.5.0/0.5.1.
+- Kap. 47 A-25: Sprungschwelle 20 %. Kap. 06: Ereignistypen aus PPCShop 0.5.0. Tests IMP-02 und PRE-01 präzisiert (PRE-01: schon der zweite Schritt +4 % liegt über 5 %).
 
 ### 1.0.27 – 2026-12-10
 

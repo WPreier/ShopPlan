@@ -201,7 +201,7 @@ Jedes Szenario hat eine ID, eine Priorität (A = muss vor Start grün sein, B = 
 | ID | P | Ablauf | Erwartung |
 |---|---|---|---|
 | IMP-01 | A | Feed-Lauf stündlich | neue Angebote im Staging, Protokoll |
-| IMP-02 | A | Feed mit Preissprung + 40 % | Lauf angehalten, Vorschlag, alter Preis gilt |
+| IMP-02 | A | Feed mit Preissprung + 40 % (Schwelle 20 %, 1.0.28) | für den Artikel Vorschlag mit Grund „Preissprung“, alter Preis gilt; übrige Artikel des Laufs normal |
 | IMP-03 | A | Feed fehlt länger als doppeltes Intervall | Angebot veraltet, Produkt ggf. nicht bestellbar |
 | JOU-01 | A | UPDATE/DELETE auf `journal.ereignis` als Anwendungsrolle | verweigert |
 | JOU-02 | A | Zeile direkt als Superuser verändert | ppc-verify meldet Bruch ab dieser Stelle |
@@ -433,7 +433,7 @@ Die Handy-Apps sind auf später verschoben (1.0.2); diese Szenarien gelten erst 
 | ZAH-22 | A | Erstattung nach bereits erfolgtem Chargeback | keine Erstattung, Hinweis in der Aufgabenliste |
 | ZAH-23 | A | Teilerstattung zweimal, Summe über Zahlungsbetrag | zweite abgelehnt |
 | ZAH-24 | A | Bestellgrenze kumuliert: zwei Bestellungen à 600 € | zweite braucht Freigabe |
-| PRE-01 | A | drei Preisschritte à +4 % | dritter Schritt über 5 % gegen Referenzpreis → Vorschlag statt Automatik |
+| PRE-01 | A | zwei Preisschritte à +4 % | erster Schritt automatisch; zweiter Schritt +8,16 % gegen Referenzpreis → Vorschlag statt Automatik (korrigiert 1.0.28) |
 | PRE-02 | A | Bestellrabatt mit 20 % und 10 % USt-Positionen, Teilrückgabe | Rabatt anteilig verteilt und anteilig zurückgerechnet |
 | ETI-05 | A | gedrucktes Etikett mit Handy scannen (wöchentlich) | richtige Seite, ohne Anmeldung keine Kundendaten |
 | ETI-06 | A | fotografierter Paket-QR eines Fremden | nur PPC-Kontakt und Produktinfo; widerrufener Code zeigt „ungültig“ |
