@@ -1,4 +1,4 @@
-# ShopPlan 1.0.24 – Gesamtdokument
+# ShopPlan 1.0.25 – Gesamtdokument
 
 Automatisch erzeugt mit `gesamt/erzeugen.sh` aus den Einzeldateien dieses Repositorys. Maßgeblich sind die Einzeldateien; bei Abweichung gilt die Einzeldatei. Links zeigen auf die Einzeldateien im Repository.
 
@@ -6,7 +6,7 @@ Automatisch erzeugt mit `gesamt/erzeugen.sh` aus den Einzeldateien dieses Reposi
 
 Planung, Spezifikation und Dokumentation von **PPCShop**, dem selbst gebauten Webshop von PPC (Pilgersdorf) für IT-Komplettsysteme, Peripherie, Hosting und eigene Software-Abos.
 
-**Aktuelle Fassung: 1.0.24 vom 10. Dezember 2026** (in Prüfung; jede Änderung bekommt eine neue Versionsnummer und einen Eintrag im [CHANGELOG](../CHANGELOG.md))
+**Aktuelle Fassung: 1.0.25 vom 10. Dezember 2026** (in Prüfung; jede Änderung bekommt eine neue Versionsnummer und einen Eintrag im [CHANGELOG](../CHANGELOG.md))
 
 ### Kurz gesagt
 
@@ -23,7 +23,7 @@ Planung, Spezifikation und Dokumentation von **PPCShop**, dem selbst gebauten We
 - **Gesamttest:** vollautomatisch mit virtuellem Kunden, Admin, Produkt, Paket und Zahlung ([26](../docs/26-gesamttest.md)); Pflicht beim Monats-Release und bei Umbauten, bei Fehlerbehebungen nur bei Hinweis auf andere Teile.
 - **Release-Zyklus:** Betriebsfehler sofort, Kleinigkeiten und Erweiterungen höchstens monatlich, Wünsche nach Bedarf; jedes Update mit Rückfall auf die Vorversion ([36](../docs/36-release-zyklus-rueckfall.md)).
 - **Servicedienste:** Anlagenverzeichnis (bisher „Digitaler Zwilling“), Zero-Touch-Nachbestellung per QR, KI-Angebots-Konfigurator ([37](../docs/37-servicedienste-ideen.md)); Aufwand mehrerer Läger ([38](../docs/38-mehrere-laeger-aufwand.md)); weitere Ideen im [Erweiterungskatalog](../docs/43-erweiterungskatalog.md).
-- **Abläufe mit Rückfällen (seit 1.0.14):** Katalog aller 36 Abläufe mit Abbruch, Zeitüberschreitung, Fehler und ordnungsgemäßem Abschluss; Kasse mit Kassenstand und Prüfkette K-01 bis K-20 ([47](../docs/47-ablaeufe-rueckfaelle.md)). Dazu [Neuheiten für Förderanträge](../neuheiten/README.md), die Buchfassung [„einfach erklärt“](../buch/README.md) und ein [Quellenverzeichnis](../quellen/README.md). Seit 1.0.15 [Förderunterlagen für NLnet und FFG](../foerderung/README.md). Seit 1.0.18 [Admin-Aufgaben, Mindestlager und Lieferantenwahl](../docs/48-admin-aufgaben-lager-lieferanten.md). Seit 1.0.21 [Siegeldienste: Verträge und eigenes Angebot](../docs/49-siegeldienste-vertraege.md).
+- **Abläufe mit Rückfällen (seit 1.0.14):** Katalog aller 36 Abläufe mit Abbruch, Zeitüberschreitung, Fehler und ordnungsgemäßem Abschluss; Kasse mit Kassenstand und Prüfkette K-01 bis K-20 ([47](../docs/47-ablaeufe-rueckfaelle.md)). Dazu [Neuheiten für Förderanträge](../neuheiten/README.md), die Buchfassung [„einfach erklärt“](../buch/README.md) und ein [Quellenverzeichnis](../quellen/README.md). Seit 1.0.15 [Förderunterlagen für NLnet und FFG](../foerderung/README.md). Seit 1.0.18 [Admin-Aufgaben, Mindestlager und Lieferantenwahl](../docs/48-admin-aufgaben-lager-lieferanten.md). Seit 1.0.21 [Siegeldienste: Verträge und eigenes Angebot](../docs/49-siegeldienste-vertraege.md). Seit 1.0.25 [CRADiPa im PPCShop](../docs/50-cradipa-anbindung.md).
 - **PPC als Hersteller (seit 1.0.10):** alle EU-Regelungen mit Abläufen ([44](../docs/44-herstellerpflichten-konformitaet.md)), seit 1.0.11 mit vollständiger KI-Verordnung, Verpackungsverordnung vollständig ([45](../docs/45-ppwr-verpackung.md)), Lieferkette und Sicherheitsnachweise mit SBOM, VEX, SLSA, reproduzierbaren Builds, Schwachstellen- und Vorfallablauf ([46](../docs/46-lieferkette-sicherheitsnachweise.md)).
 - **Zustellung:** für Laufkundschaft Staffel nach Fahrzeit ab Kunden-PLZ (ab 100 € bis 30 min, ab 200 € bis 60 min, ab 500 € bis 2,5 h frei, sonst 50 €/h), Kunden mit Abnahmevertrag ohne Zustellkosten; Regel im Kundenkonto sichtbar ([09](../docs/09-lieferung.md)).
 - **Skalierung:** 1 bis m Eingänge mit 1 bis n Datenspeichern, zustandslose Dienste, Leiterwahl über PostgreSQL ([27](../docs/27-skalierung-nm.md)).
@@ -87,8 +87,10 @@ Die rechtlichen Abschnitte ordnen Pflichten der technischen Umsetzung zu und ers
 
 ## 00 Übersicht
 
-Fassung 1.0.24 · Stand 10. Dezember 2026 · in Prüfung durch Wolfgang Preier und weitere Prüfer · ersetzt 1.0.23
+Fassung 1.0.25 · Stand 10. Dezember 2026 · in Prüfung durch Wolfgang Preier und weitere Prüfer · ersetzt 1.0.24
 
+> **Fassung 1.0.25 (10.12.2026), CRADiPa-Anbindung:** Neues Kapitel [50](../docs/50-cradipa-anbindung.md): CRADiPa übernimmt Regelprüfung, Produktpass, PPWR-Leerraum, EPR-Summen, Monitoring und ENISA-Entwurf; PPCShop liefert Daten über API, MCP und Web; Siegel über PPC-Seals und ppcshop-siegel. Befunde CR-01 bis CR-05 an Antigravity, offene Punkte O-104 bis O-106.
+>
 > **Fassung 1.0.24 (10.12.2026), Förderung neu:** NLnet hinfällig wegen KI-Policy; Entscheidung O-103: nur FLOSS/fund mit `funding.json`, sonst Eigenfinanzierung ([Förderlandschaft](../foerderung/foerderlandschaft.md)).
 >
 > **Fassung 1.0.23 (9.12.2026), PPC-Seals und Sicherheitsberichte:** Repository `ppc-sealservice` angelegt (0.1.0, Log-Kern), Adresse `seals.ppc.at` ([49](../docs/49-siegeldienste-vertraege.md)). NLnet-Antrag A Fassung 2 mit PPC-Seals, 45.000 €, dazu eine [Lesefassung auf Deutsch](../foerderung/nlnet/A-lesefassung.md). Sicherheitsbericht nach CRA wöchentlich und online, Audit-Verfahren ([29](../docs/29-transparenz-cra.md)).
@@ -252,6 +254,7 @@ Grundlage sind das [Review 0.0.1](../review/shopplan-review.md) und die Entschei
 | [47 Abläufe und Rückfälle](../docs/47-ablaeufe-rueckfaelle.md) | Katalog aller 36 Abläufe A-01 bis A-36 mit Abbruch, Zeitüberschreitung, Fehler und ordnungsgemäßem Abschluss; Kasse mit Kassenstand und Prüfkette K-01 bis K-20; Preisänderung in der Kasse; Grafiken 12 bis 22 (neu 1.0.14) |
 | [48 Admin-Aufgaben, Mindestlager, Lieferantenwahl](../docs/48-admin-aufgaben-lager-lieferanten.md) | Seite „Offene Punkte“ mit Ticket für jede Admin-Entscheidung; Lagerregel je Artikel und Lager (Mindestlager oder „extern genügt“); Lieferantenkategorien bevorzugt, nur wenn nötig, vermeiden; automatischer Lieferantenwechsel; „kein Lieferant mehr“ mit Kundenmitteilung; Tests RF-22 bis RF-31 (neu 1.0.18) |
 | [49 Siegeldienste: Verträge und eigenes Angebot](../docs/49-siegeldienste-vertraege.md) | Verträge SD-01 Signierdienst, SD-02 qualifizierter Zeitstempel (V-39), SD-03 WORM (V-08), provisorisch akzeptiert von den ShopTest-Simulatoren; Vorschläge für eigene Siegeldienste und Repositories (O-102) (neu 1.0.21) |
+| [50 CRADiPa im PPCShop](../docs/50-cradipa-anbindung.md) | Anbindung von CRADiPa über Schnittstellen statt Doppelentwicklung: Zuständigkeiten, entfallende Planteile, Verträge SD-04 bis SD-09 (Produktdaten, Packplatz/EPR, Überwachung, Web, Siegel, MCP), Befunde CR-01 bis CR-05 (neu 1.0.25) |
 | [Recht](../recht/README.md) | Rechtsregister |
 | [BMD](../bmd/buerf-spezifikation.md) | BuErf-Spezifikation und [Brücke](../bmd/bruecke/README.md) |
 
@@ -2421,6 +2424,9 @@ Verzögern sich Vorlaufpunkte, verschieben sich nur die Starttermine.
 | O-101 | ~~keine automatische Nachbestellung beim Mindestlager zum Start, später je Artikel einschaltbar~~ **entschieden 9.12.2026, 14:04: akzeptiert** ([48](../docs/48-admin-aufgaben-lager-lieferanten.md)) | – | erledigt |
 | O-102 | ~~Siegeldienste selbst anbieten~~ **entschieden 9.12.2026, 23:31:** gibt es keinen freien, sicheren Open-Source-Dienst, baut und betreibt PPC ihn selbst („PPC-Siegel“, [49](../docs/49-siegeldienste-vertraege.md) Abschnitt 6); Beiträge W-1 bis W-6 | – | erledigt |
 | O-103 | ~~Förderung nach Wegfall von NLnet~~ **entschieden 10.12.2026, 01:26:** nur FLOSS/fund (`funding.json`), sonst Eigenfinanzierung; NLnet hinfällig wegen KI-Policy ([foerderung/foerderlandschaft.md](../foerderung/foerderlandschaft.md)) | – | erledigt |
+| O-104 | CRADiPa als eigener Dienst neben dem Shop oder als Bibliothek ([50](../docs/50-cradipa-anbindung.md)) | Vorschlag: eigener Dienst | offen |
+| O-105 | Ablage des gültigen Vertrags PPCShop ↔ CRADiPa | Vorschlag: PPCShop `docs/schnittstellen/cradipa.md` | offen |
+| O-106 | Teile von Kap. 44 bis 46 an CRADiPa abgeben ([50](../docs/50-cradipa-anbindung.md) Abschnitt 2) | Vorschlag: ja | offen |
 
 Entfallen gegenüber 0.4.1: O-10 (Hosting bei Malama, das Rechenzentrum stellt PPC selbst), O-11, O-16, O-17 (Barcode-Erkennung, jetzt eingebundene Bibliothek).
 
@@ -4885,6 +4891,8 @@ Neu in 1.0.5 (Prüfung RV-061 bis RV-068). Ideen, die **nicht** zum Start gehör
 
 > **Neu in 1.0.10 (8.12.2026).** Entscheidung O-85 von Wolfgang Preier (8.12.2026, 16:59): „Ja, ich bin Hersteller mit allen Pflichten und Rechten.“ Dieses Kapitel ordnet **alle** bekannten EU-Regelungen, die PPC als Hersteller, Händler, Einführer, Verpackungserzeuger, Hosting-Anbieter und Betreiber treffen, und legt für jede fest, was der Shop dafür tut. Die vollständige Verpackungsverordnung steht in [45](../docs/45-ppwr-verpackung.md), die Lieferkette der eigenen Software und die Sicherheitsnachweise in [46](../docs/46-lieferkette-sicherheitsnachweise.md). Wo ältere Kapitel (03, 10, 14, 24, 29) weniger verlangen, gilt dieses Kapitel.
 
+> **Ab 1.0.25:** Regelprüfung, Produktpass, PPWR-Berechnung, EPR-Summen, Produkt-Monitoring und ENISA-Entwurf übernimmt CRADiPa über Schnittstellen; siehe [50](../docs/50-cradipa-anbindung.md) Abschnitt 2, welche Teile dieses Kapitels dadurch entfallen (Entscheidung O-106 offen).
+
 ### 1 Grundsatz
 
 1. **PPC ist Hersteller** für alles, was unter eigenem Namen oder eigener Marke in Verkehr kommt: Eigenbau-PCs, Arbeitsplätze, Server, Speicher- und Netzwerkgeräte aus Einzelteilen, Pakete mit geänderter Hardware, eigene Software, Software-Abos, die installierbare Web-App und später die Handy-Apps, Verpackungen mit Pinguin-Aufdruck.
@@ -5134,6 +5142,8 @@ Teil der Herstellerakte (Abschnitt 5), versiegelt im Journal ([06](../docs/06-jo
 
 > **Neu in 1.0.10 (8.12.2026).** Vorgabe von Wolfgang Preier (8.12.2026, 16:59): „Bau auf jeden Fall die komplette PPWR mit allen notwendigen Prozessen und Workflows ein, auch wenn diese für kleine Firmen ausgesetzt ist.“ Grundlage: Verordnung (EU) 2025/40 (gilt ab 12.8.2026), in Österreich ergänzt durch AWG 2002 und die Verpackungsverordnung 2014 (bis zur Anpassung), in Deutschland durch das VerpackG (bei Fernabsatz nach Deutschland). Ausnahmen für Kleinstunternehmen (etwa bei den Mehrwegzielen und beim Leerraum) werden im System geführt, die Pflichten aber trotzdem erfüllt ([44](../docs/44-herstellerpflichten-konformitaet.md), Grundsatz 2).
 
+> **Ab 1.0.25:** Regelprüfung, Produktpass, PPWR-Berechnung, EPR-Summen, Produkt-Monitoring und ENISA-Entwurf übernimmt CRADiPa über Schnittstellen; siehe [50](../docs/50-cradipa-anbindung.md) Abschnitt 2, welche Teile dieses Kapitels dadurch entfallen (Entscheidung O-106 offen).
+
 ### 1 Rollen von PPC nach der PPWR
 
 | Rolle (Art 3) | wann | Folgen |
@@ -5219,6 +5229,8 @@ Schema `verpackung` in PostgreSQL.
 ## 46 Lieferkette, Sicherheitsnachweise und Meldewege
 
 > **Neu in 1.0.10 (8.12.2026).** Auftrag von Wolfgang Preier (8.12.2026, 16:59): Embedded SBOM Generation, CycloneDX Export, OpenVEX Support, Dependency Tracking, Vulnerability Feed, Signed Releases, Reproducible Builds, SLSA Integration sowie automatische Sicherheitsdokumentation, SBOM-Erzeugung, Update-Nachweise, Schwachstellenmanagement, Security Incident Workflow und PPWR Reporting in den Plan einbauen, mit Ort und Auswirkungen. Dieses Kapitel ist der Nachweisweg für den CRA ([44](../docs/44-herstellerpflichten-konformitaet.md)) und ersetzt die verstreuten Stichworte in 14 (Abschnitt Lieferkette), 16, 29 und 30, die weiter gelten, soweit sie hier nicht genauer stehen. Ohne PKI: Signaturen mit eigenen Schlüsseln von ppc-signer (Ed25519 und ML-DSA-65), deren öffentliche Teile auf `/offen/` und im Repository stehen.
+
+> **Ab 1.0.25:** Regelprüfung, Produktpass, PPWR-Berechnung, EPR-Summen, Produkt-Monitoring und ENISA-Entwurf übernimmt CRADiPa über Schnittstellen; siehe [50](../docs/50-cradipa-anbindung.md) Abschnitt 2, welche Teile dieses Kapitels dadurch entfallen (Entscheidung O-106 offen).
 
 ### 1 Wo welches Element hingehört
 
@@ -6502,6 +6514,156 @@ Reihenfolge: D1 und D2 beginnen sofort, im Wechsel mit Stufe 0 des Shops, weil s
 * [OTS-DRAFT] IETF-Entwurf draft-fassbender-scitt-time-anchor (Bitcoin-Anchored Temporal Proof): https://datatracker.ietf.org/doc/draft-fassbender-scitt-time-anchor/
 * ISO 7064 MOD 97-10 wie bei der IBAN (Zahlungsreferenz): PPCShop `docs/zahlungsreferenz.md`
 
+## 50 CRADiPa im PPCShop: Anbindung über Schnittstellen statt Doppelentwicklung
+
+Fassung 1.0.25 · neu am 10.12.2026 nach Auftrag von Wolfgang Preier (10.12.2026, 01:34 Uhr): „Prüfe, wie CRADiPa per Schnittstelle in den PPCShop eingebaut werden kann, damit keine Doppelentwicklung stattfinden muss. Im PPCShop API-, MCP- und Web-Schnittstellen für alle Aufgaben, die CRADiPa erfüllen muss, inklusive Siegel und Siegel-Repository.“
+
+Geprüfter Stand: CRADiPa `main` (Workspace 0.9.0, README v0.10.0, 16 Crates), Handbuch Kap. 03 „Software-, Modul- und API-Referenz“, Schema `schemas/cce-v0.1.schema.json`. CRADiPa wird von Wolfgang Preier mit Antigravity entwickelt; PPCShop, PPC-Seals und ShopTest mit Claude. Dieses Kapitel ist der **Vorschlag von Claude**; die mit „Antigravity“ markierten Punkte sind Bitten an die CRADiPa-Seite und müssen dort bestätigt werden.
+
+### 1 Grundsatz: wer ist wofür zuständig
+
+| System | ist zuständig für | ist **nicht** zuständig für |
+|---|---|---|
+| **PPCShop** | Stammdaten (Artikel, Lieferanten, Teile, Geräte mit Seriennummer), Bestellungen, Sendungen und Packplatz, Kunden, Journal, Admin-Freigaben (Stufen, IT-Ticket), Herstellerakte als Ablage (Erklärungen, Prüfberichte als PDF/A), Melde-Uhren und Absenden durch Wolfgang | Auswertung der EU-Regeln, Produktpass, PPWR-Berechnung, EPR-Summen, Feed-Abgleich, ENISA-Entwurf |
+| **CRADiPa** | Rechtsregeln (Rego, `eu-core`), Produktpass (DPP, QR, GS1 Digital Link), PPWR Art. 24 Leerraum und Kartonwahl, EPR-Summen je Land und Material, Monitoring gegen CSAF, KEV und Safety Gate, ENISA-Meldeentwurf, SD-JWT-Nachweise, ZK-Beweise, Föderation (GTIN Commons) | Bestellungen, Zahlungen, Kunden, Journal |
+| **PPC-Seals** (`ppc-sealservice`, Kap. 49) | Zeitnachweis und Unveränderlichkeit für Hashes aller Nachweise beider Systeme | Inhalte |
+| **ppcshop-siegel** (Repository) | öffentliche Ablage der Tagessiegel und Nachweis-Listen (Spiegel auf GitHub) | – |
+
+Regel: **Was CRADiPa schon kann, baut PPCShop nicht nach.** PPCShop liefert die Daten und zeigt die Ergebnisse. Fehlt CRADiPa etwas, wird es dort ergänzt (Bitte an Antigravity), nicht im Shop.
+
+### 2 Was im Plan entfällt oder sich ändert
+
+| Plan bisher | Neu | Folge |
+|---|---|---|
+| Kap. 44 §3 Register aller Regelungen, „Assistent ordnet Rechtsakte zu“ (H-01), Regelungsradar (H-08) | Regelprüfung durch CRADiPa `PolicyEvaluator` (`eu-core.rego`); PPC-eigene Regeln (z. B. Eigenbau-Geräte, KI-VO §8) als **zusätzliches Rego-Paket** `ppc.rego`, das CRADiPa lädt | keine eigene Regel-Engine im Shop |
+| Kap. 44 §5 Tabelle `produktpass` | DPP-Daten im CCE-Umschlag bei CRADiPa; Shop hält nur Verweis (GTIN, `gs1_digital_link`, Stand) | Tabelle entfällt |
+| Kap. 45 §4 P-02 Kartonwahl und Leerraum, §5 Berechnungen | `POST /api/v1/ppwr/assess` von CRADiPa am Packplatz | eigene 3D-Regel entfällt |
+| Kap. 45 P-06 Mengenmeldung | `POST /api/v1/epr/record` je Sendung, `GET /api/v1/epr/summary` je Zeitraum; Shop erzeugt daraus nur noch den Beleg mit Siegel | eigene Summenbildung entfällt |
+| Kap. 46 §6 `ppc-vuln` (Feeds, Treffer) für **verkaufte Produkte** | `GET /api/v1/monitoring/scan` von CRADiPa | `ppc-vuln` bleibt nur für die **eigene Software** (SBOM des Shops); dafür ist SOVECA der passende Kandidat (gleiche Logik wie hier, eigener Vorschlag) |
+| Kap. 46 §7 SW-04, §8 VF-06 Meldeformulare | `POST /api/v1/monitoring/enisa-draft` liefert den Entwurf mit 24 h/72 h/14 d; Shop setzt die Uhren, zeigt den Entwurf, Wolfgang sendet ab (Stufe 3) | `ppc-nachweis` erzeugt keine eigenen ENISA-Formulare |
+| Kap. 03 Produktseite Pflichtblöcke GPSR, Pass | Web Component `<cradipa-passport>` und `/01/{gtin14}` | eigene Darstellung entfällt, Shop bindet ein |
+| Kap. 44 §5 `modell`, `konformitaet`, `teil`, `geraet`, `registrierung`, `pflicht`, `vorfall` | **bleiben im Shop** (CRADiPa hat dafür kein Datenmodell); der Shop übergibt die daraus abgeleiteten Felder an CRADiPa (Abschnitt 4) | unverändert |
+
+Geschätzte Einsparung im Zeitplan (Kap. 17): Modulwoche H1 halbiert, PPWR-Teil von Stufe 2 rund 1 Modulwoche, `ppc-vuln` für Produkte 1 Modulwoche; dafür neu 1 Modulwoche „CRADiPa-Anbindung“ (Abschnitt 7). Netto etwa 1,5 Modulwochen weniger.
+
+### 3 Aufbau
+
+```
+                 Internet (sedat)
+                      │
+   ppcshop.online ────┼── /01/{gtin14}, /pass/*  ──► CRADiPa-Edge (öffentliche Pfade, nur lesend)
+                      │
+   PPCShop (Rust) ────┼── ppc-cradipa (Client, HMAC v1) ──► CRADiPa-Edge (private API, nur intern)
+      │   ▲           │
+      │   └── Rückruf: GET /api/v1/compliance/katalog  ◄── CRADiPa CatalogSource „ppcshop“
+      │
+      ├── Journal-Ereignisse COMPLIANCE_*  ─► Tagessiegel ─► PPC-Seals ─► ppcshop-siegel
+      └── MCP-Server des Shops: Werkzeuge cradipa_* (weitergereicht, mit Admin-Stufen)
+```
+
+* CRADiPa läuft als **eigener Dienst** (`cradipa-edge`, Container oder systemd-Einheit) auf der Shop-VM, gebunden an `127.0.0.1` bzw. das interne Netz. Kein Einbau als Bibliothek: getrennte Verantwortung (Antigravity/Claude), getrennte Releases und CRA-Nachweise, austauschbar.
+* sedat leitet nur die **öffentlichen, lesenden** Pfade weiter: `/01/{gtin14}`, `GET /api/v1/public/passport/{gtin}`, `GET /api/v1/public/attestation/{gtin}`, `POST /api/v1/verify/*`, `POST /api/v1/zk/verify`. Alles andere ist von außen gesperrt.
+* Ausfall von CRADiPa: Bestellungen laufen weiter (Kap. 40 Rückfall). Produktseiten zeigen den zuletzt gespeicherten Pass aus dem Shop-Zwischenspeicher mit Datum; Packplatz fällt auf „Karton manuell wählen und Leerraum nachmessen“ zurück und markiert die Sendung zur Nachbuchung; Monitoring holt verpasste Läufe nach.
+
+### 4 Verträge (Fortsetzung der Nummern aus Kap. 49)
+
+#### SD-04 Produktdaten: PPCShop → CRADiPa
+
+* **Richtung Push:** Bei jeder Freigabe oder Änderung eines Artikels (Kap. 07, Kap. 44 H-01) sendet PPCShop den CCE-Umschlag `POST /api/v1/products`. **Richtung Pull zum Abgleich:** CRADiPa holt nachts `GET /api/v1/compliance/katalog` vom Shop (neue Shop-API, liefert alle Umschläge mit `etag`), damit nichts verloren geht. Bitte an Antigravity: `CatalogSource`-Adapter `PpcShopCatalogSource` (wie `JsonCatalogAdapter`, mit HMAC v1).
+* **Abbildung Shop → CCE v0.1:**
+
+| CCE-Feld | aus dem Shop |
+|---|---|
+| `product_identity.gtin`, `name`, `mpn`, `shop_role` | Artikel; `shop_role` aus `hersteller.modell.rolle` (Hersteller, Händler, Einführer) |
+| `economic_operators.manufacturer`, `eu_responsible_person` | Lieferanten- bzw. Herstellerstamm (Kap. 44 §7 Katalogfelder) |
+| `cra_digital_security.*` | `modell.rechtsakte`, CE, `konformitaet` (Verweis auf die Erklärung), Support-Ende; `sbom_commitment` = SHA-256 der SBOM (Eigenbau: aus dem Build, Kap. 46; Fremdgerät: vom Hersteller, sonst leer); `vex_status` aus der letzten Bewertung |
+| `dpp_physical_circularity.*` | Batterie, EPREL, Ersatzteiljahre, WEEE und Länder aus `hersteller.registrierung` |
+| `ppwr_packaging.*` | `verpackung.artikel_verpackung` mit Komponenten, Maße, Erklärung, Sortierhinweise |
+| `gpsr_safety.warnings` | Warnhinweise je Artikel |
+| `trust_and_proofs.trust_tier` | `1` bei geprüften Herstellerangaben (Admin-Stufe 2), sonst `0` (Entwurf; Regel `TRUST-001` hält ihn auf Gelb) |
+
+* Antwort: CRADiPa-Ampel (Grün, Gelb, Rot) mit Regel-IDs. Der Shop speichert sie je Artikel. **Rot sperrt den Verkauf** in die betroffenen Länder (Kap. 44 §1). Gelb erzeugt eine Admin-Aufgabe (Kap. 48).
+* Journal: `COMPLIANCE_GEPRUEFT` mit Artikel, CCE-Hash, Regelstand (`eu-core-JJJJ.MM`), Ampel.
+
+#### SD-05 Packplatz und EPR: PPCShop → CRADiPa
+
+* P-02: `POST /api/v1/ppwr/assess` mit Kartonkandidaten und Verkaufsverpackungen; Ergebnis Leerraum in %, `compliant_art24`, empfohlener Karton. Abweichung nur mit Begründung (Admin-Stufe 1), Journal `VERPACKUNG_BEWERTET`.
+* Nach dem Versand: `POST /api/v1/epr/record` je Sendung (Land, Materialcode, Masse, Kundenart). P-06: `GET /api/v1/epr/summary?period=JJJJ-MM`; der Shop macht daraus den Beleg (PDF/A, Kap. 23) und siegelt ihn.
+* Bitte an Antigravity: Kundenart (Haushalt/gewerblich) und Rücknahme-Abzug (P-04) in `EprLedger` ergänzen, falls noch nicht vorhanden; Idempotenz über eine Sendungskennung.
+
+#### SD-06 Überwachung und Meldungen: PPCShop ↔ CRADiPa
+
+* Täglich und bei neuem Feed-Eintrag: PPCShop ruft `GET /api/v1/monitoring/scan`. Treffer werden zu Vorgängen (SW-01 für Produkte, H-03 Marktbeobachtung).
+* Bei „aktiv ausgenutzt“ oder Unfall: `POST /api/v1/monitoring/enisa-draft`; der Shop setzt die Melde-Uhren (VF-02), zeigt den Entwurf in der Admin-App, Wolfgang sendet ab (Stufe 3). Journal `MELDUNG_ENTWURF`, `MELDUNG_ABGESCHICKT`.
+* Kunden betroffener Seriennummern ermittelt der Shop selbst (Geräte, Anlagenverzeichnis).
+
+#### SD-07 Öffentliche Seiten: Web
+
+* Produktseite bindet `<cradipa-passport gtin=… country=AT lang=de>` ein (Kap. 03). Der Shop hält eine Kopie der letzten `PublicPassportDto` als Rückfall.
+* `ppcshop.online/01/{gtin14}` (GS1 Digital Link) wird von sedat an CRADiPa weitergeleitet; `CRADIPA_RESOLVER_BASE_URL=https://ppcshop.online`.
+* Nachweise für Firmenkunden: `GET /api/v1/public/attestation/{gtin}?disclose=…` (SD-JWT), Link im Kundenkonto.
+
+#### SD-08 Siegel: CRADiPa-Nachweise → PPC-Seals → ppcshop-siegel
+
+* Jeder Nachweis beider Systeme bekommt einen **Hash im PPC-Siegellog**: CCE-Hash (SD-04), SBOM-Commitment, SD-JWT-Digest, ZK-Beweis-Umschlag, EPR-Monatsbeleg, ENISA-Entwurf und Meldung.
+* Weg 1 (sofort, ohne Änderung an CRADiPa): Der Shop bucht die Hashes als Journal-Ereignisse; das Tagessiegel des Journals (Kap. 06, 49) deckt sie mit ab und wird in **ppcshop-siegel** veröffentlicht.
+* Weg 2 (Bitte an Antigravity): neuer Port `SealAnchorPort` mit Adapter `PpcSealsAnchor` (`POST https://seals.ppc.at/v1/hashes`, Antwort Einschlussbeweis und Checkpoint, Kap. 49 API v1). Dann trägt CRADiPa jeden Nachweis selbst ein, auch für andere Shops, die CRADiPa ohne PPCShop nutzen.
+* Prüfen: `cradipa-verify` und `ppc-verify` erkennen beide den Einschlussbeweis (gemeinsames Format C2SP tlog-tiles / signed-note).
+
+#### SD-09 MCP: KI-Werkzeuge
+
+* Der MCP-Server des Shops (O-50) reicht die CRADiPa-Werkzeuge `cradipa_validate_gtin`, `cradipa_evaluate_product`, `cradipa_assess_ppwr_carton`, `cradipa_generate_dpp_qr` weiter, **nur lesend** und mit der Admin-Stufe des Aufrufers. Schreibende Aufrufe (Produkt speichern, EPR buchen) gibt es über MCP nicht; die laufen nur über SD-04/SD-05.
+* Zusätzlich Shop-Werkzeuge `ppc_artikel_compliance` (Ampel und Regeln eines Artikels) und `ppc_meldung_status`.
+
+#### Gemeinsame Regeln für SD-04 bis SD-09
+
+* Authentisierung intern: **HMAC v1 wie SD-01** (Kopfzeilen Client-Kennung, Zeitstempel, Nonce, Signatur über Methode, Pfad, Körper-Hash), getrennte Schlüssel je Richtung; zusätzlich Bindung an `127.0.0.1` bzw. internes Netz. Bitte an Antigravity: Prüfung in `cradipa-edge` für alle nicht öffentlichen Pfade.
+* Idempotenz über `Idempotency-Key`; Zeitlimit 5 s (Packplatz 2 s), 3 Wiederholungen mit Wartezeit.
+* Versionierung: Pfad `/api/v1`, Schema-Version im Umschlag (`envelope_version`); der Shop prüft beim Start `GET /health` auf Mindestversion.
+* Tests: CI von PPCShop baut **das echte CRADiPa** aus dem öffentlichen Repository (fester Commit, Prüfsumme) und spielt SD-04 bis SD-08 durch, inklusive Störungen (Dienst weg, Zeitüberschreitung, falsche Signatur). Ein Simulator in ShopTest ist nicht nötig, weil CRADiPa offen und lokal lauffähig ist.
+
+### 5 Sicherheits- und Fehlerpunkte in CRADiPa (Meldung nach stehender Vorgabe vom 9.12.2026)
+
+| Nr. | Befund (geprüft am 10.12.2026) | Gewicht | Vorschlag |
+|---|---|---|---|
+| CR-01 | Private Pfade von `cradipa-edge` (Produkte schreiben, CSV-Import, EPR buchen, ZK-Beweis erzeugen, Monitoring, MCP-Proxy) haben **keine Authentisierung**; Schutz nur durch Bindung an `127.0.0.1` | hoch, sobald nicht nur lokal | HMAC v1 oder mTLS für alle nicht öffentlichen Pfade; Start verweigern, wenn `CRADIPA_BIND` nicht lokal ist und kein Schlüssel gesetzt |
+| CR-02 | Ohne `CRADIPA_ISSUER_SEED_HEX` nutzt `cradipa-edge` einen **festen Entwicklungs-Schlüssel** für SD-JWT | hoch in Produktion | Schalter „Produktion“: ohne Schlüssel kein Start; Schlüssel aus Signier-VM/KMS |
+| CR-03 | Nachweise nur mit **Ed25519**, keine Post-Quanten-Signatur | mittel (PPC-Vorgabe O-13: PQC zuerst) | hybrid Ed25519 + ML-DSA-65 wie `ppc-siegel` (AWS-LC), oder Signatur über den Signierdienst SD-01 |
+| CR-04 | Version uneinheitlich: Workspace `0.9.0`, README `v0.10.0` | niedrig | Version an einer Stelle pflegen, Prüfung in `cargo xtask check` |
+| CR-05 | Speicher SQLite/JSON neben PostgreSQL 18 des Shops | niedrig | vorerst SQLite mit täglicher Sicherung in WORM; später `PostgresVault` (CRADiPa ADR-0009 sieht das vor) |
+
+Diese Punkte bitte an Antigravity weitergeben. Der Shop nutzt CRADiPa produktiv erst, wenn CR-01 und CR-02 behoben sind.
+
+### 6 Aufgabenteilung
+
+| Wer | Aufgabe | Repository |
+|---|---|---|
+| Claude | Crate `ppc-cradipa` (Client SD-04 bis SD-07, HMAC v1, Rückfall-Zwischenspeicher), Shop-API `GET /api/v1/compliance/katalog`, CCE-Abbildung mit Tests gegen die 5 CCE-Referenzvektoren, Journal-Ereignisse `COMPLIANCE_*`, MCP-Weiterleitung, Einbindung `<cradipa-passport>`, CI-Lauf gegen echtes CRADiPa | PPCShop |
+| Claude | Rego-Paket `ppc.rego` (PPC-eigene Regeln: Eigenbau, KI-VO, Hersteller-Pflichten aus Kap. 44) als Beitrag an CRADiPa | Vorschlag als PR an CRADiPa nach Freigabe |
+| Antigravity | CR-01, CR-02 (vor Produktion), CR-03, CR-04; `PpcShopCatalogSource`; `SealAnchorPort`/`PpcSealsAnchor`; EPR-Ergänzungen (SD-05) | CRADiPa |
+| beide | Vertragsdatei `docs/schnittstellen/cradipa.md` in PPCShop, gleiche Fassung im CRADiPa-Handbuch; jede Änderung mit neuer Fassung auf beiden Seiten | PPCShop, CRADiPa |
+| Wolfgang | Entscheidungen O-104 bis O-106 | – |
+
+### 7 Reihenfolge
+
+1. Vertrag (dieses Kapitel) mit Antigravity abstimmen; CR-01 und CR-02 in CRADiPa beheben.
+2. PPCShop: `ppc-cradipa` mit SD-04 und SD-07 (Stufe 1, nach Katalog Kap. 07), CI gegen CRADiPa.
+3. SD-05 mit dem Packplatz (Stufe 2), SD-06 mit dem Vorfall-Ablauf (Stufe 2).
+4. SD-08 Weg 1 sofort mit dem Journal; Weg 2, sobald PPC-Seals D1 läuft.
+5. SD-09 mit dem MCP-Server des Shops.
+
+### 8 Offene Entscheidungen
+
+| Nr. | Frage | Vorschlag |
+|---|---|---|
+| O-104 | CRADiPa als eigener Dienst neben dem Shop oder als Bibliothek im Shop | **eigener Dienst** (Abschnitt 3) |
+| O-105 | Wo liegt der gültige Vertrag | in PPCShop `docs/schnittstellen/cradipa.md`, CRADiPa verweist darauf |
+| O-106 | Teile von Kap. 44 bis 46 laut Abschnitt 2 an CRADiPa abgeben | ja, wie in der Tabelle |
+
+### 9 Versionen dieses Kapitels
+
+* 1.0.25: neu (Prüfung, Verträge SD-04 bis SD-09, Befunde CR-01 bis CR-05, Aufgabenteilung).
+
 ## Neuheiten: Verfahren für Förderanträge (Förder-Baukasten)
 
 Stand: Plan 1.0.14, 9. Dezember 2026. Verantwortlich: Ing. Wolfgang Preier, Penguin Power Communication (PPC), Pilgersdorf.
@@ -7095,6 +7257,44 @@ Grafik der Zusammenhänge: [23_zusammenhaenge_foerderung](../diagramme/23_zusamm
 | O-95 | Stundensatz | **75 €/h** in allen NLnet-Budgets (bei der FFG zählen die tatsächlichen Personalkosten) |
 | O-96 | Antragsteller | **frei wählbar**, beide Firmen gehören Wolfgang Preier; NLnet über das Einzelunternehmen, FFG nach Erstgespräch |
 | O-97 | Reihenfolge | ~~NLnet A, B, C bis 3.1.2027, danach FFG~~ **ersetzt 10.12.2026 (O-103): kein NLnet, nur FLOSS/fund, sonst Eigenfinanzierung** |
+
+## Förderlandschaft für PPC-Seals, PQ-Journal und Simulatoren
+
+Fassung 1.0.24 · Recherche 10. Dezember 2026 (Claude, im Auftrag von Wolfgang Preier) · Entscheidung O-103
+
+### 1 Warum nicht mehr NLnet
+
+NLnet nimmt nach seiner Policy zu generativer KI [T-46] keine Anträge an, die mit KI geschrieben wurden, und keine geförderte Entwicklung, bei der KI mitarbeitet. Plan und Code dieses Projekts entstehen mit Claude als Co-Autor. Deshalb sind die NLnet-Anträge A, B und C hinfällig. Das Projekt SOVECA ist aus demselben Grund schon auf Eigenfinanzierung umgestiegen (SOVECA-Plan v0.7.0).
+
+### 2 Geprüfte Programme
+
+Gesucht wurden Programme, die zu den Neuheiten N-02 (PQ-Journal, PPC-Seals) und N-06 (Simulatoren) passen und KI-Mitarbeit nicht ausschließen. Wo keine KI-Regel gefunden wurde, steht „keine Regel gefunden“. Das muss vor einem Antrag beim Fördergeber nachgefragt werden.
+
+| Programm | Höhe | Frist | Haltung zu KI | Eignung |
+|---|---|---|---|---|
+| FFG Basisprogramm Kleinprojekt (AT) [T-48] | bis 150.000 € Kosten, 45 % Zuschuss (mit Forschungspartner 60 %) | laufend, 2027 fortgesetzt | bei Anträgen **ausdrücklich erlaubt**, keine Kennzeichnungspflicht [T-47] | gut, experimentelle Entwicklung mit Risiko |
+| netidee, Internet Stiftung Austria [T-49] | bis 60.000 €, 100 %, Eigentümer höchstens 45 €/h | Call 21 endete 7.7.2026, Call 22 vermutlich Sommer 2027 | keine Regel gefunden | gut, Open-Source-Pflicht erfüllt |
+| **FLOSS/fund (Zerodha, weltweit)** [T-51] | 10.000 bis 100.000 $ | laufend, ohne Antrag; Aufnahme über `funding.json` [T-50] | keine Regel gefunden | **gewählt** |
+| Sovereign Tech Fund (DE, weltweit) [T-52] | ab 50.000 € | laufend, rund 6 Monate | keine Regel gefunden | später: nur etablierte Software, kein Prototyp |
+| Alpha-Omega (Linux Foundation) [T-53] | nicht angegeben | Fenster Jänner, April, Juli, Oktober | keine Regel gefunden | später: kritische Infrastruktur nachweisen |
+| GitHub Secure Open Source Fund [T-54] | 10.000 $ plus Training | rollierend | keine Regel gefunden | später: setzt Verbreitung voraus |
+| EIC Accelerator [T-55] | Zuschuss bis 2,5 Mio. € | Stichtage 2027: 20.1., 17.3., 1.9., 4.11. | nicht geprüft | später: ab TRL 6 |
+| ECCC Digital Europe Call 11 [T-56] | Projekte 3 bis 5 Mio. €, 50 % (KMU 75 %) | 14.1.2027 | nicht geprüft | nur im Konsortium |
+| KMU.DIGITAL (AT) | – | endet 2027 | – | entfällt |
+
+### 3 Entscheidung (O-103)
+
+Wolfgang Preier, 10.12.2026, 01:26: **nur FLOSS/fund, sonst Eigenfinanzierung.**
+
+Umsetzung in Plan 1.0.24:
+
+* `funding.json` nach Schema v1.1.0 [T-50] im Repository [ppc-sealservice](https://github.com/WPreier/ppc-sealservice/blob/main/funding.json). Darin stehen der Träger (Einzelunternehmen), die drei Projekte PPC-Seals, PPCShop PQ-Journal und ShopTest-Simulatoren, ein Bedarf von 45.000 € (600 h zu 75 €/h, wie im früheren Antrag A) und freie Beträge. Als Kanal ist SEPA angegeben, Bankdaten gibt es nur auf Anfrage.
+* `.well-known/funding-manifest-urls` in ppc-sealservice (0.1.1), PPCShop (0.3.2) und ShopTest (0.2.1). Diese Dateien bestätigen, dass das Manifest für das jeweilige Repository sprechen darf.
+* Offen für Wolfgang: Manifest-URL im Verzeichnis von FLOSS/fund eintragen (dir.floss.fund/submit; aus dieser Sitzung nicht erreichbar) und die E-Mail-Adresse im Manifest prüfen.
+
+### 4 Abgrenzung zu SOVECA und CRADiPa
+
+SOVECA-Plan sieht netidee und FFG vor (jetzt ruhend), CRADiPa-Plan sieht FFG, ZIM und Digital Europe vor. Wird später doch ein Programm genutzt, gehört jede Arbeitsstunde genau einem Vorhaben. Eine Doppelförderung derselben Kosten ist bei allen Programmen ausgeschlossen.
 
 ## Technische Gesamtbeschreibung PPCShop: Teile, Schnittstellen und Zusammenhänge
 
@@ -10071,6 +10271,12 @@ Erst nach deiner Entscheidung werden die Punkte in den Plan übernommen (dann Fa
 ## Änderungen
 
 Ab Fassung 1.0.1 gilt: Jede Änderung, gleich von wem sie kommt (Wolfgang Preier oder weitere Prüfer), wird hier mit Wer, Was und Wann dokumentiert und bekommt die nächste Versionsnummer (Patch + 1).
+
+### 1.0.25 – 2026-12-10
+
+- Wer: Claude (Opus 5.5), nach Auftrag von Wolfgang Preier vom 10.12.2026, 01:34 Uhr (CRADiPa per Schnittstelle einbauen, keine Doppelentwicklung).
+- Neues Kap. 50 „CRADiPa im PPCShop“: Zuständigkeiten, entfallende Planteile aus Kap. 03, 44, 45, 46, Aufbau als eigener Dienst, Verträge SD-04 bis SD-09, Befunde CR-01 bis CR-05 in CRADiPa, Aufgabenteilung Claude/Antigravity, Reihenfolge.
+- Hinweise in Kap. 44, 45, 46; offene Punkte O-104 bis O-106; Förderlandschaft ins Gesamtdokument aufgenommen.
 
 ### 1.0.24 – 2026-12-10
 

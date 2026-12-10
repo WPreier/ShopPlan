@@ -1,7 +1,9 @@
 # 00 Übersicht
 
-Fassung 1.0.24 · Stand 10. Dezember 2026 · in Prüfung durch Wolfgang Preier und weitere Prüfer · ersetzt 1.0.23
+Fassung 1.0.25 · Stand 10. Dezember 2026 · in Prüfung durch Wolfgang Preier und weitere Prüfer · ersetzt 1.0.24
 
+> **Fassung 1.0.25 (10.12.2026), CRADiPa-Anbindung:** Neues Kapitel [50](50-cradipa-anbindung.md): CRADiPa übernimmt Regelprüfung, Produktpass, PPWR-Leerraum, EPR-Summen, Monitoring und ENISA-Entwurf; PPCShop liefert Daten über API, MCP und Web; Siegel über PPC-Seals und ppcshop-siegel. Befunde CR-01 bis CR-05 an Antigravity, offene Punkte O-104 bis O-106.
+>
 > **Fassung 1.0.24 (10.12.2026), Förderung neu:** NLnet hinfällig wegen KI-Policy; Entscheidung O-103: nur FLOSS/fund mit `funding.json`, sonst Eigenfinanzierung ([Förderlandschaft](../foerderung/foerderlandschaft.md)).
 >
 > **Fassung 1.0.23 (9.12.2026), PPC-Seals und Sicherheitsberichte:** Repository `ppc-sealservice` angelegt (0.1.0, Log-Kern), Adresse `seals.ppc.at` ([49](49-siegeldienste-vertraege.md)). NLnet-Antrag A Fassung 2 mit PPC-Seals, 45.000 €, dazu eine [Lesefassung auf Deutsch](../foerderung/nlnet/A-lesefassung.md). Sicherheitsbericht nach CRA wöchentlich und online, Audit-Verfahren ([29](29-transparenz-cra.md)).
@@ -165,5 +167,6 @@ Grundlage sind das [Review 0.0.1](../review/shopplan-review.md) und die Entschei
 | [47 Abläufe und Rückfälle](47-ablaeufe-rueckfaelle.md) | Katalog aller 36 Abläufe A-01 bis A-36 mit Abbruch, Zeitüberschreitung, Fehler und ordnungsgemäßem Abschluss; Kasse mit Kassenstand und Prüfkette K-01 bis K-20; Preisänderung in der Kasse; Grafiken 12 bis 22 (neu 1.0.14) |
 | [48 Admin-Aufgaben, Mindestlager, Lieferantenwahl](48-admin-aufgaben-lager-lieferanten.md) | Seite „Offene Punkte“ mit Ticket für jede Admin-Entscheidung; Lagerregel je Artikel und Lager (Mindestlager oder „extern genügt“); Lieferantenkategorien bevorzugt, nur wenn nötig, vermeiden; automatischer Lieferantenwechsel; „kein Lieferant mehr“ mit Kundenmitteilung; Tests RF-22 bis RF-31 (neu 1.0.18) |
 | [49 Siegeldienste: Verträge und eigenes Angebot](49-siegeldienste-vertraege.md) | Verträge SD-01 Signierdienst, SD-02 qualifizierter Zeitstempel (V-39), SD-03 WORM (V-08), provisorisch akzeptiert von den ShopTest-Simulatoren; Vorschläge für eigene Siegeldienste und Repositories (O-102) (neu 1.0.21) |
+| [50 CRADiPa im PPCShop](50-cradipa-anbindung.md) | Anbindung von CRADiPa über Schnittstellen statt Doppelentwicklung: Zuständigkeiten, entfallende Planteile, Verträge SD-04 bis SD-09 (Produktdaten, Packplatz/EPR, Überwachung, Web, Siegel, MCP), Befunde CR-01 bis CR-05 (neu 1.0.25) |
 | [Recht](../recht/README.md) | Rechtsregister |
 | [BMD](../bmd/buerf-spezifikation.md) | BuErf-Spezifikation und [Brücke](../bmd/bruecke/README.md) |

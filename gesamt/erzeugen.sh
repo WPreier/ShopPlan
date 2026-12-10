@@ -50,7 +50,7 @@ einfuegen() {
   echo
   echo "Automatisch erzeugt mit \`gesamt/erzeugen.sh\` aus den Einzeldateien dieses Repositorys. Maßgeblich sind die Einzeldateien; bei Abweichung gilt die Einzeldatei. Links zeigen auf die Einzeldateien im Repository."
   echo
-  for f in README.md docs/[0-9]*.md neuheiten/README.md neuheiten/N-*.md foerderung/README.md foerderung/technische-gesamtbeschreibung.md foerderung/nlnet/*.md foerderung/ffg/*.md foerderung/checkliste-einreichung.md buch/README.md buch/[0-9]*.md quellen/README.md recht/README.md review/shopplan-review-1.0.4-unabhaengig.md; do
+  for f in README.md docs/[0-9]*.md neuheiten/README.md neuheiten/N-*.md foerderung/README.md foerderung/foerderlandschaft.md foerderung/technische-gesamtbeschreibung.md foerderung/nlnet/*.md foerderung/ffg/*.md foerderung/checkliste-einreichung.md buch/README.md buch/[0-9]*.md quellen/README.md recht/README.md review/shopplan-review-1.0.4-unabhaengig.md; do
     einfuegen "$f"
   done
   echo "> **Historisches Dokument.** Das folgende Review prüfte die Fassung 0.4.1. Es beschreibt teils längst verworfene Entscheidungen (z. B. VPN, Mollie, Ausbau von seda) und ist **keine aktuelle Anforderung**. Maßgeblich sind die Kapitel 00 bis 47 und die Prüfung 1.0.4."
