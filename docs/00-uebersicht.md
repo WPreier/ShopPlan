@@ -1,7 +1,9 @@
 # 00 Übersicht
 
-Fassung 1.0.23 · Stand 9. Dezember 2026 · in Prüfung durch Wolfgang Preier und weitere Prüfer · ersetzt 1.0.22
+Fassung 1.0.24 · Stand 10. Dezember 2026 · in Prüfung durch Wolfgang Preier und weitere Prüfer · ersetzt 1.0.23
 
+> **Fassung 1.0.24 (10.12.2026), Förderung neu:** NLnet hinfällig wegen KI-Policy; Entscheidung O-103: nur FLOSS/fund mit `funding.json`, sonst Eigenfinanzierung ([Förderlandschaft](../foerderung/foerderlandschaft.md)).
+>
 > **Fassung 1.0.23 (9.12.2026), PPC-Seals und Sicherheitsberichte:** Repository `ppc-sealservice` angelegt (0.1.0, Log-Kern), Adresse `seals.ppc.at` ([49](49-siegeldienste-vertraege.md)). NLnet-Antrag A Fassung 2 mit PPC-Seals, 45.000 €, dazu eine [Lesefassung auf Deutsch](../foerderung/nlnet/A-lesefassung.md). Sicherheitsbericht nach CRA wöchentlich und online, Audit-Verfahren ([29](29-transparenz-cra.md)).
 >
 > **Fassung 1.0.22 (9.12.2026), PPC-Siegel:** O-102 entschieden: Kein freier Dienst leistet Bündelung, hybride PQC-Siegel, qualifizierten Zeitstempel und WORM zusammen, also baut PPC den Dienst „PPC-Siegel“ selbst ([49](49-siegeldienste-vertraege.md) Abschnitt 6: Prüfung, Bauplan D1 bis D5, Beiträge W-1 bis W-6). Freie Dienste (Sigstore Rekor, OpenTimestamps) dienen als zusätzliche Anker.

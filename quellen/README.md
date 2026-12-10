@@ -153,6 +153,17 @@ Stand: 9. Dezember 2026 (Plan 1.0.14). Alle Internetquellen wurden an diesem Tag
 | [T-42] | NLnet Foundation: Antragsformular (Felder, Zeichengrenzen, KI-Offenlegung, Sicherheitstoken), Frist 3.1.2027 12:00 MEZ | <https://nlnet.nl/propose/> | alle NLnet-Anträge |
 | [T-43] | NLnet Foundation: Guide for Applicants (Bewertung 30/40/30 %, Beträge 5.000 bis 50.000 € beim ersten Antrag) | <https://nlnet.nl/commonsfund/guideforapplicants/> | Budget und Bewertung |
 | [T-44] | FFG: Basisprogramm Kleinprojekt (KMU, laufende Einreichung, Förderquote, höchstens 90.000 €, 1 bis 18 Monate) | <https://www.ffg.at/programm/kleinprojekt> | FFG-Antrag |
+| [T-46] | NLnet Foundation: Policy zur Nutzung generativer KI (Grund für den Verzicht auf NLnet, 10.12.2026) | <https://nlnet.nl/foundation/policies/generativeAI/> | Förderung |
+| [T-47] | FFG: Position zur Verwendung generativer AI bei Förderanträgen (erlaubt, keine Kennzeichnungspflicht, Stand Mai 2025) | <https://www.ffg.at/zur-verwendung-von-generativer-ai-bei-der-erstellung-von-foerderantraegen> | Förderung |
+| [T-48] | FFG: Basisprogramm Kleinprojekt 2026 (bis 150.000 € Kosten, 45 %/60 %, Einreichung laufend, 2027 fortgesetzt) | <https://www.ffg.at/ausschreibung/basisprogramm-kleinprojekt-2026> | Förderung |
+| [T-49] | Internet Stiftung Austria: netidee Call 21, Förderbedingungen (bis 60.000 €, Eigentümer höchstens 45 €/h, Open Source) | <https://www.netidee.at/sites/default/files/2026-03/Call%2021%20F%C3%B6rderbedingungen%20%282026%29.pdf> | Förderung |
+| [T-50] | fundingjson.org: Schema funding.json v1.1.0 (FLOSS/fund) | <https://fundingjson.org> | Förderung |
+| [T-51] | FLOSS/fund (Zerodha): 10.000 bis 100.000 $ je Projekt, Aufnahme über funding.json | <https://grantsdatabase.org/2026/01/19/floss-fund-a-global-funding-initiative-supporting-open-source-software/> | Förderung |
+| [T-52] | Sovereign Tech Fund: Bewerbung (ab 50.000 €, nur etablierte Software) | <https://sovereign.tech/programs/fund> | Förderung |
+| [T-53] | Alpha-Omega: How to apply (Fenster Jänner, April, Juli, Oktober) | <https://alpha-omega.dev/grants/how-to-apply/> | Förderung |
+| [T-54] | GitHub Secure Open Source Fund (10.000 $, rollierend) | <https://github.com/open-source/github-secure-open-source-fund> | Förderung |
+| [T-55] | European Innovation Council: Accelerator (bis 2,5 Mio. €, Stichtage 2027) | <https://eic.ec.europa.eu/eic-accelerator_en> | Förderung |
+| [T-56] | ECCC Digital Europe Call 11 (DIGITAL-ECCC-2027-DEPLOY-CYBER-11, Frist 14.1.2027), Zusammenfassung | <https://www.aegister.com/en/cms/insights/digital-europe-eccc-cybersecurity-call-2027/> | Förderung |
 | [T-45] | FFG: Projektbeschreibung Basisprogramm, Muster (Kapitel 1 bis 7) | <https://www.ffg.at/sites/default/files/downloads/Basisprogramm_Projektbeschreibung_MUSTER_20.pdf> | Gliederung des FFG-Antrags |
 
 ## D. Eigene Quellen

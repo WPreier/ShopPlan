@@ -1,5 +1,7 @@
 # Checkliste vor dem Einreichen
 
+> **Ab 1.0.24 (10.12.2026) gelten Abschnitt 1 und 2 nicht mehr:** NLnet ist hinfällig (O-103, [README](README.md)). Für FLOSS/fund ist nur noch zu tun: Manifest-URL `https://github.com/WPreier/ppc-sealservice/blob/main/funding.json` im Verzeichnis von FLOSS/fund eintragen (dir.floss.fund/submit) und E-Mail-Adresse im Manifest prüfen.
+
 Stand Plan 1.0.16, 9. Dezember 2026. Was Wolfgang vor dem Absenden der Anträge noch **selbst** entscheiden, eintragen oder erledigen muss. Übersicht: [README](README.md).
 
 ## 1. Entscheidungen

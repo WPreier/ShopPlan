@@ -1,5 +1,7 @@
 # NLnet proposal A – Restack: PQ-Journal and PPC-Seals, tamper-evident business records with hybrid post-quantum seals
 
+> **HINFÄLLIG seit 10.12.2026 (Plan 1.0.24, O-103):** NLnet nimmt keine KI-gestützten Anträge und Entwicklungen an [T-46]. Diese Datei bleibt nur als Archiv; Textteile dürfen für FLOSS/fund oder andere Programme weiterverwendet werden.
+
 German summary: Antrag A für NLnet **Restack** (Frist 3.1.2027, 12:00 MEZ), **Fassung 2 vom 9.12.2026** (Plan 1.0.23). Neu gegenüber Fassung 1: der offene Siegeldienst **PPC-Seals** (`seals.ppc.at`, Repository `ppc-sealservice`, Entscheidung O-102), der Stand des schon selbst finanzierten Codes (PPCShop 0.3, wird **nicht** beantragt) und ein Budget von **45.000 €** (600 h × 75 €) statt 30.000 €. Feld für Feld in der Reihenfolge des Formulars <https://nlnet.nl/propose/> [T-42]; Zeichenzahlen stehen unter jedem Feld. Platzhalter in «…» trägt Wolfgang ein ([Checkliste](../checkliste-einreichung.md)). Lesefassung mit Erklärung auf Deutsch: [A-lesefassung.md](A-lesefassung.md).
 
 ---
