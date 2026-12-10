@@ -47,8 +47,10 @@ Effektiver EK   = EK netto + Zuschläge des Distributors − Rabatte und Boni de
 Gestehungspreis = Effektiver EK + Zoll + Transportkosten (Anteil je Einheit) + Paketsteuer bzw. Paketabgabe (falls anfällt)
 Listenpreis netto (roh) = Gestehungspreis × (1 + Aufschlag %) ± Produkt-/Gruppenrabatt
 Mindestaufschlag: Listenpreis netto ≥ Gestehungspreis × (1 + Mindestaufschlag %)   (Aufschlag ≠ Marge; Marge: VK = Gestehung ÷ (1 − Marge), Kap. 42)
-Rundung:        Bruttopreis auf „…9,90“ aufrunden, Netto = Brutto ÷ 1,20
+Rundung:        Bruttopreis aufrunden, Form je Artikelgruppe: „…9,90“ (Standard), „…,90“ oder Cent; Netto = Brutto ÷ 1,20
 ```
+
+**Entschieden 10.12.2026 (Wolfgang Preier):** Zubehör und andere günstige Artikel bekommen eine eigene Artikelgruppe mit Rundung „…,90“, damit z. B. ein Kabel um 3,20 € nicht auf 9,90 € springt.
 
 **Vorgabe (6.12.2026):** Lagerkosten und interne Kosten (Handling, Einrichtung, Verwaltung) werden **weder verrechnet noch berücksichtigt**. Der Gestehungspreis enthält nur die vier Bestandteile oben; jeder steht einzeln im Journal (KOSTEN_ZUGEORDNET). Dienstleistungen wie Einrichtung sind eigene Artikel mit eigenem Preis.
 
@@ -86,7 +88,9 @@ Reihenfolge bei mehreren Rabatten: Produkt → Gruppe → Kunde → Aktion → Z
 
 ## Schutzregeln
 
-Ein neuer Preis wird automatisch veröffentlicht, wenn er innerhalb von ±5 % **gegenüber dem zuletzt manuell freigegebenen Referenzpreis** liegt (Korrektur 1.0.5), die Mindestaufschlag erfüllt und keine Anomalie vorliegt. Sonst entsteht ein Vorschlag zur Freigabe in der Admin-App. Jede Veröffentlichung erzeugt PREIS_VEROEFFENTLICHT, leert den Preis-Cache und erzeugt die betroffenen Seiten neu. Bei bis zu 10 Änderungen je Tag und Artikel bündelt ppc-pubd die Veröffentlichung ([03](03-webseiten-seda.md)).
+Ein neuer Preis wird automatisch veröffentlicht, wenn er innerhalb von ±5 % **gegenüber dem zuletzt manuell freigegebenen Referenzpreis** liegt (Korrektur 1.0.5), die Mindestaufschlag erfüllt und keine Anomalie vorliegt. **Anomalie** (seit 1.0.28): Preis 0 oder ein **Sprung von mehr als 20 %** gegenüber dem aktuell veröffentlichten Preis, nach oben wie nach unten; ein solcher Preis braucht **immer die manuelle Freigabe** (entschieden von Wolfgang Preier am 10.12.2026). Ein Sprung hält nur den betroffenen Artikel an, nicht den ganzen Feed-Lauf; ganz verworfen wird ein Lauf bei Fehlern in der Datei (Abschnitt „Importmodule“). Sonst entsteht ein Vorschlag zur Freigabe in der Admin-App. Jede Veröffentlichung erzeugt PREIS_VEROEFFENTLICHT, leert den Preis-Cache und erzeugt die betroffenen Seiten neu. Bei bis zu 10 Änderungen je Tag und Artikel bündelt ppc-pubd die Veröffentlichung ([03](03-webseiten-seda.md)).
+
+**Stand der Umsetzung (1.0.28):** PPCShop 0.5.0 enthält Kalkulation, Rundung, Rabattreihenfolge, Staffel, 30-Tage-Tiefstpreis, Schutzregel, Lieferantenwahl (Crate `ppc-preis`), Katalog mit bis zu 10 Bildern und einer 3D-Ansicht, Preislisten als CSV mit Format je Lieferant und Freigabe mit Admin-Stufe 3 (Crate `ppc-katalog`, Migration 0007, Doku `docs/katalog-preis.md` im Repository PPCShop); 0.5.1 setzt die Sprungschwelle auf 20 %. Offen: Abruf über HTTPS/SFTP (V-10), XML/EDIFACT, Kompatibilitätsmerkmale, Läger, Lieferzeit-Historie.
 
 ## Pakete
 

@@ -1,7 +1,9 @@
 # 00 Übersicht
 
-Fassung 1.0.27 · Stand 10. Dezember 2026 · in Prüfung durch Wolfgang Preier und weitere Prüfer · ersetzt 1.0.26
+Fassung 1.0.28 · Stand 10. Dezember 2026 · in Prüfung durch Wolfgang Preier und weitere Prüfer · ersetzt 1.0.27
 
+> **Fassung 1.0.28 (10.12.2026), Katalog und Preise:** Kap. [07](07-import-preis.md) mit Wolfgangs Entscheidungen vom 10.12.2026: Preissprung über 20 % immer manuelle Freigabe, Rundung je Artikelgruppe („…,90“ für Zubehör); Stand der Umsetzung in PPCShop 0.5.0/0.5.1; Tests IMP-02 und PRE-01 präzisiert.
+>
 > **Fassung 1.0.27 (10.12.2026), Umsetzung begonnen:** Kap. [50](50-cradipa-anbindung.md) mit dem Stand in PPCShop 0.4.0/0.4.1 (Crate `ppc-cradipa`, Vertrag `docs/schnittstellen/cradipa.md`, Test gegen echtes CRADiPa, Nachweise im Journal) und den neuen Befunden CR-08 und CR-09.
 
 > **Fassung 1.0.26 (10.12.2026), Abstimmung mit Antigravity:** Kap. [50](50-cradipa-anbindung.md) nach dem Memo von Antigravity: CRADiPa ganz intern, Pflichtblöcke und Produktpass statisch über ppc-sitegen, Port `TransparencySealPort` zu PPC-Seals, neue Befunde CR-06 und CR-07 (Widget und CSP).
