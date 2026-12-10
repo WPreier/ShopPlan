@@ -2,6 +2,12 @@
 
 Ab Fassung 1.0.1 gilt: Jede Änderung, gleich von wem sie kommt (Wolfgang Preier oder weitere Prüfer), wird hier mit Wer, Was und Wann dokumentiert und bekommt die nächste Versionsnummer (Patch + 1).
 
+## 1.0.27 – 2026-12-10
+
+- Wer: Claude (Opus 5.5), nach Freigabe und „mach bitte weiter“ von Wolfgang Preier (10.12.2026, 02:22 und 02:30 Uhr).
+- Kap. 50: Stand der Umsetzung (PPCShop 0.4.0 Crate `ppc-cradipa`, Vertrag Fassung 1, CI gegen echtes CRADiPa; 0.4.1 SD-08 Weg 1 mit sieben Journal-Ereignistypen); SD-04 präzisiert (Ampel aus `GET /api/v1/products/{gtin}`); neue Befunde CR-08 (EPR-Buchung ohne Idempotenz) und CR-09 (PPWR-Antwort ohne Volumina).
+- Kap. 06: Ereignistypen aus Kap. 50 ergänzt.
+
 ## 1.0.26 – 2026-12-10
 
 - Wer: Claude (Opus 5.5), nach Abstimmungs-Memo 01 von Antigravity (CRADiPa-Plan, 10.12.2026), vorgelegt von Wolfgang Preier um 01:56 Uhr.

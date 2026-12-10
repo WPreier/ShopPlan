@@ -1,4 +1,4 @@
-# ShopPlan 1.0.26 – Gesamtdokument
+# ShopPlan 1.0.27 – Gesamtdokument
 
 Automatisch erzeugt mit `gesamt/erzeugen.sh` aus den Einzeldateien dieses Repositorys. Maßgeblich sind die Einzeldateien; bei Abweichung gilt die Einzeldatei. Links zeigen auf die Einzeldateien im Repository.
 
@@ -6,7 +6,7 @@ Automatisch erzeugt mit `gesamt/erzeugen.sh` aus den Einzeldateien dieses Reposi
 
 Planung, Spezifikation und Dokumentation von **PPCShop**, dem selbst gebauten Webshop von PPC (Pilgersdorf) für IT-Komplettsysteme, Peripherie, Hosting und eigene Software-Abos.
 
-**Aktuelle Fassung: 1.0.26 vom 10. Dezember 2026** (in Prüfung; jede Änderung bekommt eine neue Versionsnummer und einen Eintrag im [CHANGELOG](../CHANGELOG.md))
+**Aktuelle Fassung: 1.0.27 vom 10. Dezember 2026** (in Prüfung; jede Änderung bekommt eine neue Versionsnummer und einen Eintrag im [CHANGELOG](../CHANGELOG.md))
 
 ### Kurz gesagt
 
@@ -87,7 +87,9 @@ Die rechtlichen Abschnitte ordnen Pflichten der technischen Umsetzung zu und ers
 
 ## 00 Übersicht
 
-Fassung 1.0.26 · Stand 10. Dezember 2026 · in Prüfung durch Wolfgang Preier und weitere Prüfer · ersetzt 1.0.25
+Fassung 1.0.27 · Stand 10. Dezember 2026 · in Prüfung durch Wolfgang Preier und weitere Prüfer · ersetzt 1.0.26
+
+> **Fassung 1.0.27 (10.12.2026), Umsetzung begonnen:** Kap. [50](../docs/50-cradipa-anbindung.md) mit dem Stand in PPCShop 0.4.0/0.4.1 (Crate `ppc-cradipa`, Vertrag `docs/schnittstellen/cradipa.md`, Test gegen echtes CRADiPa, Nachweise im Journal) und den neuen Befunden CR-08 und CR-09.
 
 > **Fassung 1.0.26 (10.12.2026), Abstimmung mit Antigravity:** Kap. [50](../docs/50-cradipa-anbindung.md) nach dem Memo von Antigravity: CRADiPa ganz intern, Pflichtblöcke und Produktpass statisch über ppc-sitegen, Port `TransparencySealPort` zu PPC-Seals, neue Befunde CR-06 und CR-07 (Widget und CSP).
 >
@@ -941,6 +943,7 @@ Die Speicherung ist chronologisch und exakt. Die Anwendung hat keine Möglichkei
 | Neu in 1.0.14 (Abläufe, [47](../docs/47-ablaeufe-rueckfaelle.md)) | BESTELLUNG_EINGEGANGEN, AUFTRAG_ANGENOMMEN, BESTELLUNG_ZURUECKGEZOGEN, BESTELLUNG_ERLOSCHEN (Grund), BESTELLUNG_ABGELEHNT, STORNO_ANGEFRAGT, BESTELLUNG_STORNIERT, ZAHLUNG_ABGELAUFEN, ZAHLUNG_ABGELEHNT, ZAHLUNG_ABWEICHUNG, ERSTATTUNG_AUSGEFUEHRT, PAKET_ZUGESTELLT, KONTO_BESTAETIGUNG_ENTZOGEN, KUENDIGUNG_ZURUECKGENOMMEN, FORDERUNG_ABGESCHRIEBEN, BESTAND_KORRIGIERT, FREIGABERECHT_GEAENDERT |
 | Neu in 1.0.15 (Sofortannahme, O-92) | KUNDENREGEL_GEAENDERT (Merkmal Sofortannahme gesetzt oder entfernt, Admin-Stufe 3) |
 | Neu in 1.0.18 ([48](../docs/48-admin-aufgaben-lager-lieferanten.md)) | AUFGABE_ANGELEGT, AUFGABE_ABGESCHLOSSEN, LIEFERANTENKATEGORIE_GEAENDERT, LAGERREGEL_GEAENDERT, LIEFERANTENBESTELLUNG_ABGELEHNT, LIEFERANT_GEWECHSELT, AUFTRAGSZEILE_NICHT_LIEFERBAR |
+| Neu in 1.0.27 (CRADiPa-Nachweise, [50](../docs/50-cradipa-anbindung.md), alle nur Information) | COMPLIANCE_GEPRUEFT, VERPACKUNG_BEWERTET, EPR_GEBUCHT, EPR_MONATSBELEG, MELDUNG_ENTWURF, MELDUNG_ABGESCHICKT, NACHWEIS_ERFASST |
 | Einwilligungen | EINWILLIGUNG_ERTEILT, EINWILLIGUNG_WIDERRUFEN (Newsletter, Alarme, Abstellgenehmigung) |
 | Allgemein | STORNO, KORREKTUR, BELEG_ERFASST, MAIL_ZUGESTELLT (Hash der .eml), ADMIN_AKTION (mit Passkey-Bestätigung), EXPORT_BUERF, BUERF_QUITTUNG, INVENTUR, SIEGEL, SIEGEL_VEROEFFENTLICHT |
 
@@ -6518,7 +6521,7 @@ Reihenfolge: D1 und D2 beginnen sofort, im Wechsel mit Stufe 0 des Shops, weil s
 
 ## 50 CRADiPa im PPCShop: Anbindung über Schnittstellen statt Doppelentwicklung
 
-Fassung 1.0.26 · neu am 10.12.2026 (1.0.25), abgestimmt mit dem Memo von Antigravity (1.0.26), nach Auftrag von Wolfgang Preier (10.12.2026, 01:34 Uhr): „Prüfe, wie CRADiPa per Schnittstelle in den PPCShop eingebaut werden kann, damit keine Doppelentwicklung stattfinden muss. Im PPCShop API-, MCP- und Web-Schnittstellen für alle Aufgaben, die CRADiPa erfüllen muss, inklusive Siegel und Siegel-Repository.“
+Fassung 1.0.27 · neu am 10.12.2026 (1.0.25), abgestimmt mit dem Memo von Antigravity (1.0.26), Umsetzungsstand (1.0.27), nach Auftrag von Wolfgang Preier (10.12.2026, 01:34 Uhr): „Prüfe, wie CRADiPa per Schnittstelle in den PPCShop eingebaut werden kann, damit keine Doppelentwicklung stattfinden muss. Im PPCShop API-, MCP- und Web-Schnittstellen für alle Aufgaben, die CRADiPa erfüllen muss, inklusive Siegel und Siegel-Repository.“
 
 Geprüfter Stand: CRADiPa `main` (Workspace 0.9.0, README v0.10.0, 16 Crates), Handbuch Kap. 03 „Software-, Modul- und API-Referenz“, Schema `schemas/cce-v0.1.schema.json`. CRADiPa wird von Wolfgang Preier mit Antigravity entwickelt; PPCShop, PPC-Seals und ShopTest mit Claude. Dieses Kapitel ist der **Vorschlag von Claude**; die mit „Antigravity“ markierten Punkte sind Bitten an die CRADiPa-Seite und müssen dort bestätigt werden.
 
@@ -6584,7 +6587,7 @@ Geschätzte Einsparung im Zeitplan (Kap. 17): Modulwoche H1 halbiert, PPWR-Teil 
 | `gpsr_safety.warnings` | Warnhinweise je Artikel |
 | `trust_and_proofs.trust_tier` | `1` bei geprüften Herstellerangaben (Admin-Stufe 2), sonst `0` (Entwurf; Regel `TRUST-001` hält ihn auf Gelb) |
 
-* Antwort: CRADiPa-Ampel (Grün, Gelb, Rot) mit Regel-IDs. Der Shop speichert sie je Artikel. **Rot sperrt den Verkauf** in die betroffenen Länder (Kap. 44 §1). Gelb erzeugt eine Admin-Aufgabe (Kap. 48).
+* Antwort: `POST` speichert nur (201); die CRADiPa-Ampel (Grün, Gelb, Rot) mit Regel-IDs holt der Shop je Zielland mit `GET /api/v1/products/{gtin}?country=..&date=..` und prüft dabei, dass der gespeicherte Umschlag dem gesendeten gleicht (1.0.27, nach Test gegen das echte CRADiPa). Der Shop speichert sie je Artikel. **Rot sperrt den Verkauf** in die betroffenen Länder (Kap. 44 §1). Gelb erzeugt eine Admin-Aufgabe (Kap. 48).
 * Journal: `COMPLIANCE_GEPRUEFT` mit Artikel, CCE-Hash, Regelstand (`eu-core-JJJJ.MM`), Ampel.
 
 #### SD-05 Packplatz und EPR: PPCShop → CRADiPa
@@ -6636,8 +6639,21 @@ Geschätzte Einsparung im Zeitplan (Kap. 17): Modulwoche H1 halbiert, PPWR-Teil 
 | CR-05 | Speicher SQLite/JSON neben PostgreSQL 18 des Shops | niedrig | eigenes Schema `cradipa` mit Rolle `cradipa_app` (Vorschlag des Memos) oder eigene SQLite-Datei mit täglicher Sicherung in WORM; kein Zugriff auf andere Schemas |
 | CR-06 | `<cradipa-passport>` setzt Stile inline (`<style>` im Shadow Root), das blockiert die CSP `style-src 'self'` | mittel | Stile aus `/assets/cradipa-passport.css` laden oder `adoptedStyleSheets` |
 | CR-07 | Widget ruft `api-base` zur Laufzeit ab (Pass und Prüfung per POST), CRADiPa ist aber nicht öffentlich | mittel | Daten aus `/pass/{gtin}.json` derselben Herkunft, Prüfung nur über `cradipa-wasm` |
+| CR-08 | `POST /api/v1/epr/record` wertet `Idempotency-Key` nicht aus: zweimal gesendet ergibt doppelte Masse (nachgestellt am 10.12.2026) | mittel (falsche EPR-Meldung) | Idempotenz über Sendungskennung im `EprLedger`; bis dahin wiederholt der Shop EPR-Buchungen nie und bucht bei Ausfall nach |
+| CR-09 | Antwort von `/api/v1/ppwr/assess` nur mit `empty_space_pct` und `compliant_art24`, ohne Volumina | niedrig | Karton- und Produktvolumen mitliefern, damit der Nachweis nachrechenbar ist |
 
 Antwort an Antigravity mit allen Punkten: `CRADiPa-Plan/docs/integration/02-antwort-claude-zur-abstimmung.md` (Drive), Kopie in den Projektdateien. Aufbewahrung der Siegel mindestens 10 Jahre (CRA), nicht 7. Der Shop nutzt CRADiPa produktiv erst, wenn CR-01 und CR-02 behoben sind.
+
+### 5a Stand der Umsetzung (1.0.27)
+
+| Was | Wo | Stand |
+|---|---|---|
+| Vertrag SD-04 bis SD-09 | PPCShop `docs/schnittstellen/cradipa.md` (Fassung 2) | gültig (O-105); Kopie für Antigravity im Drive-Ordner CRADiPa-Plan/docs/integration |
+| Crate `ppc-cradipa` (CCE v0.1, Abbildung, Client HMAC v1, Rückfall, Katalog-API) | PPCShop 0.4.0 | fertig, 5 CCE-Referenzvektoren verlustfrei |
+| Test gegen echtes CRADiPa | `ci/cradipa-test.sh`, CI-Job `cradipa`, Commit 245668c | grün |
+| SD-08 Weg 1: Nachweise im Journal | PPCShop 0.4.1, Migration 0006, `ppc_cradipa::journal` | fertig: `COMPLIANCE_GEPRUEFT`, `VERPACKUNG_BEWERTET`, `EPR_GEBUCHT`, `EPR_MONATSBELEG`, `MELDUNG_ENTWURF`, `MELDUNG_ABGESCHICKT`, `NACHWEIS_ERFASST` (alle nur Information; Hash in `doc_sha256` → Tagessiegel) |
+| Shop-API, Packplatz, Melde-Uhren, MCP | PPCShop | mit den Stufen laut Abschnitt 7 |
+| CR-01, CR-02, CR-08 | CRADiPa (Antigravity) | offen; produktiv erst danach |
 
 ### 6 Aufgabenteilung
 
@@ -6669,6 +6685,7 @@ Antwort an Antigravity mit allen Punkten: `CRADiPa-Plan/docs/integration/02-antw
 
 * 1.0.25: neu (Prüfung, Verträge SD-04 bis SD-09, Befunde CR-01 bis CR-05, Aufgabenteilung).
 * 1.0.26: abgestimmt mit dem Memo 01 von Antigravity: CRADiPa ganz intern, SD-07 statisch über ppc-sitegen, `TransparencySealPort`, Befunde CR-06 und CR-07, Speicher nach CR-05.
+* 1.0.27: Stand der Umsetzung (Abschnitt 5a), SD-04 Ampel über `GET`, Befunde CR-08 und CR-09.
 
 ## Neuheiten: Verfahren für Förderanträge (Förder-Baukasten)
 
@@ -10277,6 +10294,12 @@ Erst nach deiner Entscheidung werden die Punkte in den Plan übernommen (dann Fa
 ## Änderungen
 
 Ab Fassung 1.0.1 gilt: Jede Änderung, gleich von wem sie kommt (Wolfgang Preier oder weitere Prüfer), wird hier mit Wer, Was und Wann dokumentiert und bekommt die nächste Versionsnummer (Patch + 1).
+
+### 1.0.27 – 2026-12-10
+
+- Wer: Claude (Opus 5.5), nach Freigabe und „mach bitte weiter“ von Wolfgang Preier (10.12.2026, 02:22 und 02:30 Uhr).
+- Kap. 50: Stand der Umsetzung (PPCShop 0.4.0 Crate `ppc-cradipa`, Vertrag Fassung 1, CI gegen echtes CRADiPa; 0.4.1 SD-08 Weg 1 mit sieben Journal-Ereignistypen); SD-04 präzisiert (Ampel aus `GET /api/v1/products/{gtin}`); neue Befunde CR-08 (EPR-Buchung ohne Idempotenz) und CR-09 (PPWR-Antwort ohne Volumina).
+- Kap. 06: Ereignistypen aus Kap. 50 ergänzt.
 
 ### 1.0.26 – 2026-12-10
 
