@@ -2,6 +2,11 @@
 
 Ab Fassung 1.0.1 gilt: Jede Änderung, gleich von wem sie kommt (Wolfgang Preier oder weitere Prüfer), wird hier mit Wer, Was und Wann dokumentiert und bekommt die nächste Versionsnummer (Patch + 1).
 
+## 1.0.26 – 2026-12-10
+
+- Wer: Claude (Opus 5.5), nach Abstimmungs-Memo 01 von Antigravity (CRADiPa-Plan, 10.12.2026), vorgelegt von Wolfgang Preier um 01:56 Uhr.
+- Kap. 50: CRADiPa ohne öffentlichen Weg; SD-07 statisch über ppc-sitegen (Pflichtblöcke, `/pass/{gtin}.json`, `/01/{gtin14}`), Widget nur optional; Port `TransparencySealPort` mit `PpcSealServiceProxy`; Befunde CR-06 (Inline-Stile im Widget) und CR-07 (Laufzeitabruf); Speicher nach CR-05; Aufbewahrung der Siegel mindestens 10 Jahre.
+
 ## 1.0.25 – 2026-12-10
 
 - Wer: Claude (Opus 5.5), nach Auftrag von Wolfgang Preier vom 10.12.2026, 01:34 Uhr (CRADiPa per Schnittstelle einbauen, keine Doppelentwicklung).
