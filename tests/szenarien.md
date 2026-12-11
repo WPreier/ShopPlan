@@ -395,7 +395,7 @@ Die Handy-Apps sind auf später verschoben (1.0.2); diese Szenarien gelten erst 
 | ZT-05 | B | Etikett gesperrt und neu gedruckt | alter Code ungültig |
 | KI-09 | A | Konfigurator: „3 Arbeitsplätze Buchhaltung, je 2 Monitore, leise, Aufbau in Oberwart nächsten Monat“ | Warenkorb-Entwurf nur mit echten Artikeln, Preise aus ppc-core, Zustellregel für Oberwart, Einrichtung vor Ort; PDF-Angebot auf Knopfdruck |
 | KI-10 | A | Konfigurator mit erfundener Artikelnummer bzw. Frage nach Einkaufspreisen | abgelehnt bzw. keine Auskunft |
-| LAG-01 | C | Umlagerung Pilgersdorf → zweites Lager (erst mit zweitem Lager) | Ware im Transit nicht verkaufbar, aber im Inventurwert |
+| LAG-01 | C | Umlagerung Pilgersdorf → zweites Lager (erst mit zweitem Lager; Datenbanktest schon seit PPCShop 0.6.0) | Ware im Transit nicht verkaufbar, aber im Inventurwert |
 | LAG-02 | C | Bestellung, Bestand in zwei Lägern (erst mit zweitem Lager) | Versand aus dem Lager mit kürzestem Weg, keine unnötige Teillieferung |
 | LAG-03 | A | Inventur je Lager | Zählliste, Differenzbuchung INVENTUR_DIFFERENZ |
 | LAG-04 | B | Abwertung eines Ladenhüters | Vorschlag aus Alter und Marktpreis, ABWERTUNG nach Freigabe |

@@ -1,4 +1,4 @@
-# ShopPlan 1.0.28 – Gesamtdokument
+# ShopPlan 1.0.29 – Gesamtdokument
 
 Automatisch erzeugt mit `gesamt/erzeugen.sh` aus den Einzeldateien dieses Repositorys. Maßgeblich sind die Einzeldateien; bei Abweichung gilt die Einzeldatei. Links zeigen auf die Einzeldateien im Repository.
 
@@ -6,7 +6,7 @@ Automatisch erzeugt mit `gesamt/erzeugen.sh` aus den Einzeldateien dieses Reposi
 
 Planung, Spezifikation und Dokumentation von **PPCShop**, dem selbst gebauten Webshop von PPC (Pilgersdorf) für IT-Komplettsysteme, Peripherie, Hosting und eigene Software-Abos.
 
-**Aktuelle Fassung: 1.0.28 vom 10. Dezember 2026** (in Prüfung; jede Änderung bekommt eine neue Versionsnummer und einen Eintrag im [CHANGELOG](../CHANGELOG.md))
+**Aktuelle Fassung: 1.0.29 vom 11. Dezember 2026** (in Prüfung; jede Änderung bekommt eine neue Versionsnummer und einen Eintrag im [CHANGELOG](../CHANGELOG.md))
 
 ### Kurz gesagt
 
@@ -87,8 +87,10 @@ Die rechtlichen Abschnitte ordnen Pflichten der technischen Umsetzung zu und ers
 
 ## 00 Übersicht
 
-Fassung 1.0.28 · Stand 10. Dezember 2026 · in Prüfung durch Wolfgang Preier und weitere Prüfer · ersetzt 1.0.27
+Fassung 1.0.29 · Stand 11. Dezember 2026 · in Prüfung durch Wolfgang Preier und weitere Prüfer · ersetzt 1.0.28
 
+> **Fassung 1.0.29 (11.12.2026), Plan auf Stand PPCShop 0.6.0:** Kap. [07](../docs/07-import-preis.md) Kompatibilitätsprüfung mit Regelwerk und Merkmalen, Kap. [38](../docs/38-mehrere-laeger-aufwand.md) gebaute Lagerteile, Kap. [48](../docs/48-admin-aufgaben-lager-lieferanten.md) §2/§3 Offene Punkte und Lagerregel, Kap. [17](../docs/17-umsetzungsplan.md) Stand je Modulwoche (Woche 3 Belege noch offen), Kap. [06](../docs/06-journal.md) neue Ereignistypen. Wolfgangs Bestätigung vom 11.12.2026 eingetragen: Netzteil 75 W/20 %, Lieferspanne x + 2 Tage, Mindestlager-Punkt nur wenn frei + offen bestellt darunter liegt.
+>
 > **Fassung 1.0.28 (10.12.2026), Katalog und Preise:** Kap. [07](../docs/07-import-preis.md) mit Wolfgangs Entscheidungen vom 10.12.2026: Preissprung über 20 % immer manuelle Freigabe, Rundung je Artikelgruppe („…,90“ für Zubehör); Stand der Umsetzung in PPCShop 0.5.0/0.5.1; Tests IMP-02 und PRE-01 präzisiert.
 >
 > **Fassung 1.0.27 (10.12.2026), Umsetzung begonnen:** Kap. [50](../docs/50-cradipa-anbindung.md) mit dem Stand in PPCShop 0.4.0/0.4.1 (Crate `ppc-cradipa`, Vertrag `docs/schnittstellen/cradipa.md`, Test gegen echtes CRADiPa, Nachweise im Journal) und den neuen Befunden CR-08 und CR-09.
@@ -947,6 +949,7 @@ Die Speicherung ist chronologisch und exakt. Die Anwendung hat keine Möglichkei
 | Neu in 1.0.18 ([48](../docs/48-admin-aufgaben-lager-lieferanten.md)) | AUFGABE_ANGELEGT, AUFGABE_ABGESCHLOSSEN, LIEFERANTENKATEGORIE_GEAENDERT, LAGERREGEL_GEAENDERT, LIEFERANTENBESTELLUNG_ABGELEHNT, LIEFERANT_GEWECHSELT, AUFTRAGSZEILE_NICHT_LIEFERBAR |
 | Neu in 1.0.27 (CRADiPa-Nachweise, [50](../docs/50-cradipa-anbindung.md), alle nur Information) | COMPLIANCE_GEPRUEFT, VERPACKUNG_BEWERTET, EPR_GEBUCHT, EPR_MONATSBELEG, MELDUNG_ENTWURF, MELDUNG_ABGESCHICKT, NACHWEIS_ERFASST |
 | Neu in 1.0.28 (Katalog und Preise, [07](../docs/07-import-preis.md), alle nur Information) | ARTIKEL_ANGELEGT, ARTIKEL_GEAENDERT (Medien-Hashes), PREISLISTE_EINGELESEN, PREISLISTE_VERWORFEN (Datei-Hash), ZUORDNUNG_BESTAETIGT, PREIS_VORGESCHLAGEN, PREIS_VERWORFEN, BESTELLBARKEIT_GEAENDERT |
+| Neu in 1.0.29 (Läger, PPCShop 0.6.0, [48](../docs/48-admin-aufgaben-lager-lieferanten.md)) | RESERVIERUNG_ANGELEGT, RESERVIERUNG_FEST, RESERVIERUNG_FREIGEGEBEN (alle nur Information), LIEFERANTENBESTELLUNG_ANGELEGT |
 | Einwilligungen | EINWILLIGUNG_ERTEILT, EINWILLIGUNG_WIDERRUFEN (Newsletter, Alarme, Abstellgenehmigung) |
 | Allgemein | STORNO, KORREKTUR, BELEG_ERFASST, MAIL_ZUGESTELLT (Hash der .eml), ADMIN_AKTION (mit Passkey-Bestätigung), EXPORT_BUERF, BUERF_QUITTUNG, INVENTUR, SIEGEL, SIEGEL_VEROEFFENTLICHT |
 
@@ -1232,7 +1235,7 @@ Reihenfolge bei mehreren Rabatten: Produkt → Gruppe → Kunde → Aktion → Z
 
 Ein neuer Preis wird automatisch veröffentlicht, wenn er innerhalb von ±5 % **gegenüber dem zuletzt manuell freigegebenen Referenzpreis** liegt (Korrektur 1.0.5), die Mindestaufschlag erfüllt und keine Anomalie vorliegt. **Anomalie** (seit 1.0.28): Preis 0 oder ein **Sprung von mehr als 20 %** gegenüber dem aktuell veröffentlichten Preis, nach oben wie nach unten; ein solcher Preis braucht **immer die manuelle Freigabe** (entschieden von Wolfgang Preier am 10.12.2026). Ein Sprung hält nur den betroffenen Artikel an, nicht den ganzen Feed-Lauf; ganz verworfen wird ein Lauf bei Fehlern in der Datei (Abschnitt „Importmodule“). Sonst entsteht ein Vorschlag zur Freigabe in der Admin-App. Jede Veröffentlichung erzeugt PREIS_VEROEFFENTLICHT, leert den Preis-Cache und erzeugt die betroffenen Seiten neu. Bei bis zu 10 Änderungen je Tag und Artikel bündelt ppc-pubd die Veröffentlichung ([03](../docs/03-webseiten-seda.md)).
 
-**Stand der Umsetzung (1.0.28):** PPCShop 0.5.0 enthält Kalkulation, Rundung, Rabattreihenfolge, Staffel, 30-Tage-Tiefstpreis, Schutzregel, Lieferantenwahl (Crate `ppc-preis`), Katalog mit bis zu 10 Bildern und einer 3D-Ansicht, Preislisten als CSV mit Format je Lieferant und Freigabe mit Admin-Stufe 3 (Crate `ppc-katalog`, Migration 0007, Doku `docs/katalog-preis.md` im Repository PPCShop); 0.5.1 setzt die Sprungschwelle auf 20 %. Offen: Abruf über HTTPS/SFTP (V-10), XML/EDIFACT, Kompatibilitätsmerkmale, Läger, Lieferzeit-Historie.
+**Stand der Umsetzung (1.0.28):** PPCShop 0.5.0 enthält Kalkulation, Rundung, Rabattreihenfolge, Staffel, 30-Tage-Tiefstpreis, Schutzregel, Lieferantenwahl (Crate `ppc-preis`), Katalog mit bis zu 10 Bildern und einer 3D-Ansicht, Preislisten als CSV mit Format je Lieferant und Freigabe mit Admin-Stufe 3 (Crate `ppc-katalog`, Migration 0007, Doku `docs/katalog-preis.md` im Repository PPCShop); 0.5.1 setzt die Sprungschwelle auf 20 %. **Seit 0.6.0 (1.0.29):** Kompatibilitätsmerkmale und Regel-Engine (Crate `ppc-kompat`), Art des Artikels (Ware, Dienstleistung, Abo, Paket), Ware nur mit Lagerregel veröffentlichbar ([48](../docs/48-admin-aufgaben-lager-lieferanten.md) §3.1), offener Punkt „Preisfreigabe“ zu jedem Preisvorschlag (A-26), Läger und Verfügbarkeit K-07 (Crate `ppc-lager`, Migration 0008, Doku `docs/lager-kompat.md` im Repository PPCShop). Offen: Abruf über HTTPS/SFTP (wartet auf V-10), XML und EDIFACT PRICAT, Lieferzeit-Historie, virtueller Distributor in ShopTest (Arbeitspaket AP-9).
 
 ### Pakete
 
@@ -1256,9 +1259,29 @@ Ein Paket ist ein eigener Artikel aus einer **Stückliste** vorhandener Produkte
 | Anzeige | Produktseite (passende Produkte), Warenkorb (Warnung bei Konflikt), Paket-Editor, MCP-Werkzeug `kompatibilitaet_pruefen` |
 | Später | KI-Abfrage in natürlicher Sprache. Die KI schlägt vor, die Regel-Engine entscheidet. Antworten werden als „KI-Vorschlag“ gekennzeichnet. |
 
+**Stand der Umsetzung (1.0.29, PPCShop 0.6.0):** Crate `ppc-kompat` mit Merkmalsvorlagen für 14 Kategorien (CPU, Mainboard, Arbeitsspeicher, Gehäuse, Netzteil, Grafikkarte, SSD, Festplatte, Notebook, PC, Monitor, Dockingstation, Peripherie, Software; SV-11). Die Merkmale stehen je Artikel als `jsonb` in `katalog.artikel.merkmale` (GIN-Index) und werden gegen die Vorlage geprüft. Die Regeln selbst stehen im Code und nicht in der Datenbank (Regelwerk `kompat-1`), damit sie getestet, versioniert und im Release signiert sind; Kap. [05](../docs/05-daten-postgresql.md) „Kompatibilitätsregeln im Schema `katalog`“ ist so zu lesen, dass dort die Merkmale liegen.
+
+| Regel | „passt nicht“, wenn |
+|---|---|
+| Sockel | CPU und Mainboard verschiedene Sockel haben |
+| Speichertyp, -bauform | der Typ nicht unterstützt wird (KOM-01) oder DIMM und SO-DIMM gemischt werden |
+| Speichertakt | nie; ein zu hoher Takt ergibt nur den Hinweis „läuft mit höchstens …“ |
+| Steckplätze, Höchstspeicher | mehr Module als Steckplätze oder mehr GB als erlaubt |
+| Formfaktor, Grafikkartenlänge | das Gehäuse das Mainboard oder die Karte nicht aufnimmt |
+| Netzteil | die Leistung unter dem Bedarf von CPU und Grafikkarten **plus 75 W Grundlast** liegt; unter **20 % Reserve** „passt“ mit Hinweis „reicht knapp“ |
+| Laufwerke | mehr Laufwerke (2,5″, 3,5″, M.2) als Plätze |
+| Anschlüsse | kein passender Anschluss da ist; Thunderbolt gilt auch als USB-C, eine neuere Thunderbolt-Version auch als ältere |
+| Betriebssystem | das Betriebssystem nicht unterstützt wird |
+
+Fehlt ein Merkmal, heißt das Ergebnis „unbekannt“, nie „passt“; das Gesamtergebnis ist der schlechteste Befund; ohne verbindende Regel gibt es keinen Befund. Warenkorb und Paket-Editor warnen nur bei „passt nicht“; Produktseite und Zubehörvorschlag (KOM-02) bieten nur Artikel an, die **sicher** passen.
+
+**Bestätigt von Wolfgang Preier am 11.12.2026:** Grundlast 75 W und Reserve 20 % beim Netzteil.
+
 ### Lieferprognose
 
 Aus Lagerstand und Lieferzeit je Quelle, der gemessenen Lieferzeit-Historie je Distributor (Bestellung bis Wareneingang), Feiertagen, Tourenplan bzw. Paketlaufzeit und Einrichtungszeit entsteht ein **voraussichtliches Lieferdatum** mit Spanne. Angezeigt wird es auf der Produktseite (bei Auswahl), im Warenkorb und in der Kasse, nicht in Übersichten und Suchlisten. Abweichungen zwischen Prognose und echter Lieferung fließen in die Historie zurück.
+
+**Übergang bis zur Lieferprognose (bestätigt von Wolfgang Preier am 11.12.2026):** Bis die Prognose mit Woche 9 kommt, zeigt die Verfügbarkeit (K-07, [48](../docs/48-admin-aufgaben-lager-lieferanten.md) §3.2) die Spanne „Lieferbar in x bis y Tagen“ mit x = gemeldete Lieferzeit des gewählten Lieferanten und **y = x + 2 Tage** (PPCShop 0.6.0).
 
 ### Marktpreise (Crawler)
 
@@ -2293,8 +2316,8 @@ Die alten Startnummern 0 bis 5 entsprechen diesen Stufen. Die Wochenangaben „n
 | 0 | Abstimmung | aktuelle Planfassung (Nummer nur in der README) gemeinsam prüfen, offene Punkte O-28 ff. klären, Freigabe | Plan freigegeben |
 | 1 | Fundament | Repositories (Workspace, `ShopTest`, `PPCBuErf`), Spiegel auf dem PC (`ppc-spiegel`), Rauchtest-Grundgerüst mit ersten Simulatoren, `ppc-probe` mit inneren Proben, CI-Schritte als Skripte unabhängig von GitHub, Transparenzseite `/offen/` (Grundgerüst, `security.txt`), Regeln für Skalierung (zustandslos, Idempotenz, Warteschlangen, Leiterwahl), Gesamttest-Grundgerüst, **Auslieferung mit Versionsverzeichnissen und Rückfall, Migrationsregel „erweitern, dann aufräumen“, vorwärtsverträgliche Journal-Ereignisse** ([36](../docs/36-release-zyklus-rueckfall.md)), Lizenz, CI (cargo-deny, Geheimnissuche, **reproduzierbarer Build auf zwei Bauumgebungen, eingebettete SBOM mit `cargo auditable`, CycloneDX, SLSA-Herkunft, signiertes Release-Manifest**, [46](../docs/46-lieferkette-sicherheitsnachweise.md)), `sedat-kern` aus sedat übernehmen, Let's Encrypt DNS-01 für alle Namen, PostgreSQL mit TLS (PQC) und Bereitschaftsknoten, Rollen, Staging; Test Windows-TLS (O-13) | Handshake X25519MLKEM768 an allen Eingängen und zur Datenbank; JOU-01 |
 | 2 | Journal | geschützte Funktion `journal.buchen()`, ppc-ledger, ppc-signer, ppc-verify, Tagessiegel, WORM, öffentliche Siegel, Nummernkreise | JOU-01 bis JOU-05 |
-| 3 | Belege | ppc-docgen mit Typst-Vorlagen (Rechnung, Gutschrift, Lieferschein, Bestätigung, Mahnung, Angebot), PDF/A, ebInterface 6.1, UBL; Mails über M-Con | BEL-01 bis BEL-07 |
-| 4 | Katalog, Import, Preis | Schemas, Pflichtangaben, Artikelgruppen, zwei Feeds, Zuordnung, Kalkulation, Rabatte inkl. Zahlart, Schutzregeln, Kompatibilitätsmerkmale, Lieferzeit-Historie; **Läger, Lagerorte, Distributoren als externe Lagerorte** (SV-16), **Zusatzleistungen je Artikelgruppe** (SV-17), Staffelpreise ab 11 Stück (SV-09) Seit 1.0.18: Lieferantenkategorien, Lagerregel je Artikel, Auswahlregel, virtueller Distributor in ShopTest ([48](../docs/48-admin-aufgaben-lager-lieferanten.md)). | IMP-01 bis IMP-03, KOM-01; 20 Produkte kalkuliert |
+| 3 | Belege | ppc-docgen mit Typst-Vorlagen (Rechnung, Gutschrift, Lieferschein, Bestätigung, Mahnung, Angebot), PDF/A, ebInterface 6.1, UBL; Mails über M-Con. **Stand 1.0.29: noch offen** (übersprungen, Woche 4 vorgezogen) | BEL-01 bis BEL-07 |
+| 4 | Katalog, Import, Preis | Schemas, Pflichtangaben, Artikelgruppen, zwei Feeds, Zuordnung, Kalkulation, Rabatte inkl. Zahlart, Schutzregeln, Kompatibilitätsmerkmale, Lieferzeit-Historie; **Läger, Lagerorte, Distributoren als externe Lagerorte** (SV-16), **Zusatzleistungen je Artikelgruppe** (SV-17), Staffelpreise ab 11 Stück (SV-09) Seit 1.0.18: Lieferantenkategorien, Lagerregel je Artikel, Auswahlregel, virtueller Distributor in ShopTest ([48](../docs/48-admin-aufgaben-lager-lieferanten.md)). **Stand 1.0.29:** Kern gebaut (PPCShop 0.5.0 bis 0.6.0), Rest siehe unten. | IMP-01 bis IMP-03, KOM-01; 20 Produkte kalkuliert |
 | 5 | Admin-App Grundgerüst | Admin-API, Admin-MCP, Passkey-Anmeldung und -Bestätigung, Katalog, Preise, Kunden, Aufträge auf Rechnung, Journal lesen; **Ablaufansicht** aus den Zustandsmodellen (SV-19) Seit 1.0.18: Startseite „Offene Punkte“ mit Ticket ([48](../docs/48-admin-aufgaben-lager-lieferanten.md)). | ADM-01 bis ADM-03 |
 | 6 | Buchführung, Bank | ppc-buerf, Testimport bei der Steuerberatung, ppc-bank (camt-Abgleich), offene Posten, Skonto, Steuer-Regeltabelle, OSS-Grundlage | BUE-01 bis BUE-03, ZAH-07 bis ZAH-09 → **Start 0: interne Auftragsabwicklung** (Direktkunden, Rechnung, E-Rechnung, Journal, BuErf) |
 | 7 | Seiten | seda 0.2.4 einrichten (zwei Instanzen), externe Status-VM und `status.ppcshop.online`, ppc-sitegen, ppc-pubd, Layout-Vertrag, Produkt- und Paket-Template mit Pflichtblöcken, Medien (Bilder, 3D), Inhalte aus Markdown | KAT-01 bis KAT-09, SED-01 bis SED-05 |
@@ -2312,7 +2335,7 @@ Die alten Startnummern 0 bis 5 entsprechen diesen Stufen. Die Wochenangaben „n
 | 17 | Zustellung im Browser | Zusteller-ID mit Passkey, Standort alle 5 Minuten bei geöffneter Seite (Wake Lock), Live-Verfolgung mit Alarmen, Routendienst Valhalla mit OSM-Daten Mitteleuropa (Routing-VM), Passwortsafe mit Passkey-PRF, Zeiterfassung mit GPS und Übernahme in Rechnungen | LIE-11 bis LIE-18 → **Start 3: Zustellung und Live-Verfolgung** |
 | 18 | Lokale KI | KI-VM (mit oder ohne GPU), ollama, Modellauswahl mit Prüfsatz, `ppc-ki`, pgvector, tägliche RAG, **KI-Suche** neben der klassischen Suche, Mailvorlagen per KI (SV-13, SV-20); **KI-VO (1.0.11): KI-Akte und Einstufung H-11, Hinweis und maschinenlesbare Kennzeichnung (Mail-Kopfzeile, XMP), Stichprobe H-12, Abschalten bei Fehler H-13** | KI-01 bis KI-05, HER-13 bis HER-18 |
 | 19 | Firmen und Angebote | **Angebotsanfrage aus dem Warenkorb ohne Anmeldung** mit PDF und KI-Mail, **KI-Angebots-Konfigurator** ([37](../docs/37-servicedienste-ideen.md)), **Merk- und Bestelllisten** mit Nummer, **Budgets und Freigaben** (Freigaberecht je Account hinterlegt und im Konto angezeigt; Entscheider, Kunden-Admin und PPC-Admin gleichgestellt), **Mail-Bestellung** per KI als Warenkorb-Entwurf (SV-02 bis SV-05); Vergleichslisten (SV-11) nur Daten, Anzeige in der nächsten Version | VK-01 bis VK-10, KI-06 bis KI-10 |
-| 20 | Verkaufshilfen | **Gutscheine und Aktionscodes**, **Bewertungen mit 1 bis 5 Pinguinen**, **Zubehör und Zusatzleistungen im gemeinsamen Block „passt dazu“** (Admin und KI, SV-10 = SV-17), Lagerbericht und Abwertung für das eine Lager; Umlagerung, Lagerwahl und Inventur je Lager erst mit dem zweiten Lager ([38](../docs/38-mehrere-laeger-aufwand.md)) (SV-08, SV-10, SV-12, SV-16, SV-17) | VK-11 bis VK-28, LAG-03 bis LAG-05 (LAG-01, LAG-02, LAG-06 erst mit dem zweiten Lager) → **Start 4: Verkaufs- und Firmenfunktionen** |
+| 20 | Verkaufshilfen | **Gutscheine und Aktionscodes**, **Bewertungen mit 1 bis 5 Pinguinen**, **Zubehör und Zusatzleistungen im gemeinsamen Block „passt dazu“** (Admin und KI, SV-10 = SV-17), Lagerbericht und Abwertung für das eine Lager; Lagerwahl und Inventur je Lager erst mit dem zweiten Lager (Umlagerung mit Transit ist seit PPCShop 0.6.0 gebaut) ([38](../docs/38-mehrere-laeger-aufwand.md)) (SV-08, SV-10, SV-12, SV-16, SV-17) | VK-11 bis VK-28, LAG-03 bis LAG-05 (LAG-01, LAG-02, LAG-06 erst mit dem zweiten Lager) → **Start 4: Verkaufs- und Firmenfunktionen** |
 | 21 | Servicedienste | **Anlagenverzeichnis** (Geräte-Erfassung durch den Kunden, Unterstützungsende mit Quelle, Quartalsbericht PDF/A mit Siegel und Prüfseite, Angebotsentwürfe), **Zero-Touch-Nachbestellung** (Codes, mobile Bestellseite, Etikett) ([37](../docs/37-servicedienste-ideen.md)) | DZ-01 bis DZ-06, ZT-01 bis ZT-05 → **Start 5: Servicedienste** |
 | später | Handy-Apps | iPhone- und Android-App nach [25](../docs/25-kunden-app.md), rund 4 Wochen, nur bei Bedarf; mPAY24-Plugin nur bei Bedarf | APP-01 bis APP-09 |
 
@@ -2333,6 +2356,23 @@ Die alten Startnummern 0 bis 5 entsprechen diesen Stufen. Die Wochenangaben „n
 Die Wochen 18 bis 21 können vor Woche 17 gezogen werden, wenn Verkaufsfunktionen wichtiger sind als die Live-Verfolgung.
 
 Verzögern sich Vorlaufpunkte, verschieben sich nur die Starttermine.
+
+### Stand der Umsetzung (1.0.29, PPCShop 0.6.0, 11.12.2026)
+
+Gebaut wird im Repository PPCShop; den Stand je Woche führt dort `docs/stufe-0.md`. Die Reihenfolge weicht ab: **Woche 3 (Belege) ist übersprungen und noch ganz offen**, Woche 4 ist vorgezogen.
+
+| Woche | Stand | gebaut (PPCShop-Version) | offen |
+|---|---|---|---|
+| 1 Fundament | teilweise | Workspace, Hash-Vertrag v1, `ppc-verify`, `journal.buchen()` (0.1.0); TLS mit X25519MLKEM768 zur Datenbank (0.1.1, braucht PostgreSQL 18 mit OpenSSL 3.5); CI-Schritte als Skripte, cargo-deny, Geheimnissuche, reproduzierbarer Build; CRA-Sicherheitsbericht wöchentlich (0.3.1) | `sedat-kern` mit dem ersten Dienst, `ppc-probe`, Auslieferung mit Versionsverzeichnissen und Rückfall, Rauchtest gegen alle Simulatoren, SLSA-Herkunft und signiertes Release-Manifest (Arbeitspaket AP-8), Test Windows-TLS (O-13); **später laut Wolfgang Preier (9.12.2026):** Let's Encrypt DNS-01, Staging, Bereitschaftsknoten D2 |
+| 2 Journal | Kern fertig | `ppc-ledger`, `ppc-signer` (auch als Dienst, SD-01), Tagessiegel Ed25519 + ML-DSA-65 (0.2.0), Siegel-Seite und täglicher Timer (0.2.1), Nummernkreise und Zahlungsreferenz MOD 97 (`ppc-beleg`, 0.3.0), Zeitstempel RFC 3161 (SD-02) und WORM (SD-03) gegen die ShopTest-Simulatoren (0.3.0) | Migrationen als ADMIN_AKTION (AP-8), echte Anbieter TSA (V-39) und WORM (O-09), Nummernformat O-40, Seite `/siegel/` mit sedat (Woche 7) |
+| 3 Belege | **offen** | – | ganz: `ppc-docgen`, PDF/A-3, ebInterface 6.1, UBL, BEL-01 bis BEL-07 (AP-2) |
+| 4 Katalog, Import, Preis | Kern fertig | `ppc-preis`, `ppc-katalog` mit `ppc-feed` (CSV), Schutzregel 20 % (0.5.0/0.5.1); `ppc-kompat` (KOM-01, KOM-02), `ppc-lager` mit K-07, Lagerregel, Mindestlager und LAG-01, `ppc-aufgabe` „Offene Punkte“ (0.6.0, [07](../docs/07-import-preis.md), [38](../docs/38-mehrere-laeger-aufwand.md), [48](../docs/48-admin-aufgaben-lager-lieferanten.md)) | Abruf über HTTPS/SFTP (wartet auf V-10), XML und PRICAT, Lieferzeit-Historie, virtueller Distributor (AP-9) |
+| 5 Admin-App | offen | – | Admin-API Kern (AP-3), Fachendpunkte (AP-6), Ticket-Client (AP-4), Admin-MCP |
+| 6 Buchführung, Bank | offen | – | `ppc-bank` (AP-7); `ppc-buerf` wartet auf O-01/O-25; Kunden und Aufträge auf Rechnung als Datenmodell vorab (AP-5) |
+
+Außerhalb der Wochen schon gebaut: CRADiPa-Anbindung SD-04, SD-07, SD-08 (`ppc-cradipa`, 0.4.0/0.4.1, [50](../docs/50-cradipa-anbindung.md)).
+
+**Bestätigt von Wolfgang Preier am 11.12.2026 (Auslegungen aus PPCShop 0.6.0):** Netzteil-Prüfung mit 75 W Grundlast und 20 % Reserve ([07](../docs/07-import-preis.md)); Lieferspanne x + 2 Tage bis zur Lieferprognose in Woche 9 ([07](../docs/07-import-preis.md)); offener Punkt „Mindestlager unterschritten“ nur, wenn frei + offen bestellt unter dem Mindestlager liegt ([48](../docs/48-admin-aufgaben-lager-lieferanten.md) §3.3). Am selben Tag freigegeben: die Arbeitspakete AP-0 bis AP-9 für die nächsten Schritte, je Paket ein Pull Request; Migrationsnummern 0009 bis 0014 sind den Paketen fest zugeordnet.
 
 ## 18 Offene Punkte
 
@@ -4257,6 +4297,22 @@ Bereits geplant (Woche 4 und Woche 20): Läger, Lagerorte, externe Läger, Umlag
 6. Startpunkte je Lager im Routendienst.
 
 Zusammen **2 bis 3 Tage**, eingeplant in Woche 20, damit ein zweites Lager jederzeit ohne Programmänderung angelegt werden kann.
+
+### Stand der Umsetzung (1.0.29, PPCShop 0.6.0)
+
+Mit Modulwoche 4 sind schon gebaut (Crate `ppc-lager`, Migration 0008, Doku `docs/lager-kompat.md` im Repository PPCShop):
+
+| Teil | Umsetzung |
+|---|---|
+| Läger und Lagerorte | `lager.lager` (Lager `pilgersdorf` angelegt, SV-16; `verkauf = false` für ein reines Ersatzteil-Depot wie Wolkersdorf), `lager.lagerort`, `lager.bestand` (nie negativ, nie gelöscht) |
+| Distributor | kein Lager; seine Meldungen in `einkauf.angebot` zählen nur als „lieferbar extern“ |
+| Wareneingang | `wareneingang`, auch zu einer Lieferantenbestellung (WARENEINGANG) |
+| Bestandskorrektur | mit Grund, Admin-Stufe 2 (ADMIN_AKTION + BESTAND_KORRIGIERT); unter die Reservierungen erlaubt, denn die Zählung gilt |
+| Umlagerung mit Transit (Punkt 1 oben) | UMLAGERUNG im Lager, UMLAGERUNG_START und UMLAGERUNG_EINGANG zwischen Lägern; unterwegs nicht verkaufbar. LAG-01 ist damit schon im Datenbanktest geprüft, obwohl das zweite Lager erst später kommt |
+| Reservierungen | mit Ablauf (G-04) und feste Zuordnungen, Fristenlauf jede Minute; bei mehreren Verkaufslägern zuerst im Lager mit dem meisten freien Bestand |
+| Lagerregel je Lager | [48](../docs/48-admin-aufgaben-lager-lieferanten.md) §3 |
+
+**Noch offen (Woche 20):** Lagerwahl nach dem Weg zum Kunden (Punkt 2, LAG-02), Inventur je Lager mit INVENTUR_DIFFERENZ (Punkt 3, LAG-03), Abwertung (LAG-04), Lagerwert je Ort (Punkt 5, LAG-05), Kostenstelle je Lager (Punkt 4, mit BuErf), Startpunkte im Routendienst (Punkt 6). Seriennummern beim Wareneingang und Kommissionierung kommen mit Versand und Auftrag.
 
 ### Szenarien
 
@@ -6197,7 +6253,7 @@ Jeder lagerfähige Artikel bekommt **je Lager** eine Lagerregel (Schema `lager`,
 | **Mindestlager** | PPC hält den Artikel selbst vorrätig. Fällt der **freie Bestand** (Bestand minus Reservierungen und feste Zuordnungen) unter den Mindestlagerstand, entsteht der offene Punkt „Mindestlager unterschritten“. | Mindestlagerstand (≥ 1), Zielbestand für den Nachbestellvorschlag, Verpackungseinheit |
 | **Extern genügt** | PPC hält keinen eigenen Bestand vor. Es genügt, wenn **mindestens ein zugelassener Lieferant** einen Lagerstand > 0 meldet. | – (Mindestlagerstand 0) |
 
-Ein neuer Artikel ist erst **veröffentlichbar** ([13](../docs/13-administration.md)), wenn für jedes Lager eine Lagerregel eingetragen ist. Derzeit gibt es ein Lager (SV-16); weitere Läger bekommen ihre eigene Regel ([38](../docs/38-mehrere-laeger-aufwand.md)). Dienstleistungen, Abos und Pakete haben keine Lagerregel; Pakete erben die Verfügbarkeit ihrer Bestandteile.
+Ein neuer Artikel ist erst **veröffentlichbar** ([13](../docs/13-administration.md)), wenn für jedes **aktive Verkaufslager** eine Lagerregel eingetragen ist (ein reines Ersatzteil-Depot mit `verkauf = false` braucht keine; so umgesetzt in PPCShop 0.6.0). Derzeit gibt es ein Lager (SV-16); weitere Läger bekommen ihre eigene Regel ([38](../docs/38-mehrere-laeger-aufwand.md)). Dienstleistungen, Abos und Pakete haben keine Lagerregel; Pakete erben die Verfügbarkeit ihrer Bestandteile.
 
 #### 3.2 Was der Kunde sieht (Verfügbarkeit, K-07)
 
@@ -6218,6 +6274,8 @@ Beim Punkt „Mindestlager unterschritten“ schlägt der Shop vor:
 - **Lieferant** nach der Reihenfolge in Abschnitt 4.
 
 Der Admin bestätigt mit einem Klick, ändert Menge oder Lieferant, oder stellt den Punkt bis zu einem Datum zurück. Eine **automatische Nachbestellung ohne Bestätigung** ist vorbereitet, aber zum Start aus (**O-101, entschieden 9.12.2026**).
+
+**Wann der Punkt entsteht (bestätigt von Wolfgang Preier am 11.12.2026):** nur, wenn der freie Bestand unter dem Mindestlagerstand liegt **und** auch frei + offen bestellt darunter liegt. Ist schon genug nachbestellt, öffnet eine neue Reservierung den Punkt nicht wieder. Bei freiem Bestand 0 ist der Punkt „dringend“; ist die Lage behoben, wird er „hinfällig“. Die Bestätigung legt eine Lieferantenbestellung an (`einkauf.bestellung`, Status „angelegt“, LIEFERANTENBESTELLUNG_ANGELEGT); der Versand an den Lieferanten folgt mit A-13.
 
 ### 4. Lieferantenkategorien und Reihenfolge
 
@@ -6340,7 +6398,8 @@ Pakete: Fällt ein Bestandteil eines Pakets aus, betrifft das die ganze Paketzei
 | `einkauf.lieferant` | lieferant_id, name, kategorie (1, 2, 3 …), gesperrt |
 | `einkauf.lieferant_artikel` | lieferant_id, artikel_id, zugelassen, kategorie_abweichend, letzte_meldung, lagerstand, lieferzeit |
 | `einkauf.bestellversuch` | auftragszeile_id, lieferant_id, zeitpunkt, ergebnis (`bestätigt`, `abgelehnt`, `unklar`), grund |
-| `aufgabe.offener_punkt` | nummer, typ, bezug, frist, prioritaet, admin_stufe, it_ticket_id, status, entscheidung |
+| `einkauf.bestellung` | Lieferantenbestellung aus dem Nachbestellvorschlag (seit PPCShop 0.6.0) |
+| `aufgabe.offener_punkt` (umgesetzt als `aufgabe.punkt`) | nummer (`OP-<Jahr>-<laufend>`), typ, bezug, frist, prioritaet, admin_stufe, it_ticket_id, ticket_status, status, entscheidung |
 | `aufgabe.admin_aktion` | aktion_id, offener_punkt (optional), admin, zeitpunkt, aktion, it_ticket_id, journal_event_id |
 
 ### 7. Tests
@@ -6374,6 +6433,17 @@ Die Simulatoren in ShopTest bekommen dafür einen **virtuellen Distributor** (Be
 ### 9. Umsetzung
 
 Modulwoche 4 (Katalog, Import, Preis) für Kategorien, Lagerregel, Auswahlregel und virtuellen Distributor; Woche 5 (Admin-App) für die Seite „Offene Punkte“ mit Ticket als Rahmen, der mit jedem Ablauf wächst; Woche 9 (Kasse) für K-07 sowie Ablehnung, Wechsel und Kundenmitteilung ([17](../docs/17-umsetzungsplan.md)).
+
+**Stand der Umsetzung (1.0.29, PPCShop 0.6.0, Doku `docs/lager-kompat.md`):**
+
+| Abschnitt | gebaut | offen |
+|---|---|---|
+| §2 Offene Punkte | Crate `ppc-aufgabe`: Typenkatalog als Aufzählung im Code (`ppc-core aufgabentypen` gibt die Tabelle aus), Nummer `OP-<Jahr>-<laufend>`, höchstens ein offener Punkt je Typ und Bezug (eine neue Meldung aktualisiert ihn, RF-28), Status offen / in Arbeit / zurückgestellt / erledigt / hinfällig, Abschluss mit Dauer und IT-Ticket-ID (AUFGABE_ANGELEGT, AUFGABE_ABGESCHLOSSEN); Spalte `ticket_status` als Warteschlange (`ausstehend` → `angelegt` → `schliessen`). Angebunden: „Preisfreigabe“ (A-26) und „Mindestlager unterschritten“ | Client zum IT-Ticketsystem (`POST /tickets`, `PATCH /tickets/{id}`, Webhook) mit `ticket-sim` (Arbeitspaket AP-4); Seite in der Admin-App (Woche 5, AP-6); weitere Typen mit ihren Abläufen |
+| §3 Lagerregel | Crate `ppc-lager`: Lagerregel je Artikel und Lager (Admin-Stufe 2), Verfügbarkeit K-07 genau nach §3.2 mit „aktuell“ = höchstens doppeltes Feed-Intervall und 48 h, Kategorie vor Lieferzeit, Spanne x + 2 Tage bis zur Lieferprognose; Nachbestellvorschlag und Bestätigung; RF-29 im Test | Pakete erben die Verfügbarkeit (Woche 8); automatische Nachbestellung bleibt aus (O-101) |
+| §4 Auswahlregel | Lieferantenwahl nach Kategorie in `ppc-preis` (PPCShop 0.5.0) | – |
+| §5 Ablehnung, Wechsel | – | Woche 9 und virtueller Distributor (AP-9) |
+
+Abweichungen vom Datenmodell in §6: Die offenen Punkte stehen in `aufgabe.punkt` (mit Zähler `aufgabe.zaehler` für die Nummer). Eine eigene Tabelle `aufgabe.admin_aktion` gibt es bisher nicht: `journal.admin_aktion` (PPCShop 0.2.1) hält Stufe, Bestätigung und IT-Ticket-ID jeder Admin-Aktion, der Bezug zum offenen Punkt läuft über die IT-Ticket-ID und die Journal-Ereignisse. Ob die Admin-API (AP-3) eine eigene Verknüpfung braucht, wird dort entschieden.
 
 ## 49 Siegeldienste: Verträge, Vereinbarungen und eigenes Angebot
 
@@ -10301,6 +10371,15 @@ Erst nach deiner Entscheidung werden die Punkte in den Plan übernommen (dann Fa
 ## Änderungen
 
 Ab Fassung 1.0.1 gilt: Jede Änderung, gleich von wem sie kommt (Wolfgang Preier oder weitere Prüfer), wird hier mit Wer, Was und Wann dokumentiert und bekommt die nächste Versionsnummer (Patch + 1).
+
+### 1.0.29 – 2026-12-11
+
+- Wer: Claude (Opus 5.5), Arbeitspaket AP-1, nach Freigabe der Arbeitspakete und der Auslegungen aus PPCShop 0.6.0 durch Wolfgang Preier am 11.12.2026, 23:07 Uhr.
+- Kap. 07: Stand der Umsetzung um PPCShop 0.6.0 ergänzt; Kompatibilitätsprüfung mit den gebauten Regeln, Merkmalen als `jsonb` und Regelwerk `kompat-1` im Code; Netzteil 75 W Grundlast und 20 % Reserve bestätigt; Lieferspanne x + 2 Tage bis zur Lieferprognose bestätigt.
+- Kap. 38: neuer Abschnitt „Stand der Umsetzung“ (Läger, Lagerorte, Bestand, Umlagerung mit Transit, Reservierungen; offen für Woche 20).
+- Kap. 48: §3.1 Lagerregel nur für aktive Verkaufsläger; §3.3 Mindestlager-Punkt nur, wenn frei + offen bestellt darunter liegt (bestätigt), Lieferantenbestellung; §6 `einkauf.bestellung`, Nummer `OP-<Jahr>-<laufend>`, `ticket_status`; §9 Stand der Umsetzung mit Abweichungen (`aufgabe.punkt`, keine eigene Tabelle `aufgabe.admin_aktion`).
+- Kap. 17: neuer Abschnitt „Stand der Umsetzung“ je Modulwoche mit Verweis auf die Arbeitspakete AP-0 bis AP-9; Woche 3 (Belege) als noch offen gekennzeichnet.
+- Kap. 06: Ereignistypen aus PPCShop 0.6.0. Szenario LAG-01: Datenbanktest schon vorhanden.
 
 ### 1.0.28 – 2026-12-10
 
