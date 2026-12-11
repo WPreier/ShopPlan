@@ -90,7 +90,7 @@ Reihenfolge bei mehreren Rabatten: Produkt → Gruppe → Kunde → Aktion → Z
 
 Ein neuer Preis wird automatisch veröffentlicht, wenn er innerhalb von ±5 % **gegenüber dem zuletzt manuell freigegebenen Referenzpreis** liegt (Korrektur 1.0.5), die Mindestaufschlag erfüllt und keine Anomalie vorliegt. **Anomalie** (seit 1.0.28): Preis 0 oder ein **Sprung von mehr als 20 %** gegenüber dem aktuell veröffentlichten Preis, nach oben wie nach unten; ein solcher Preis braucht **immer die manuelle Freigabe** (entschieden von Wolfgang Preier am 10.12.2026). Ein Sprung hält nur den betroffenen Artikel an, nicht den ganzen Feed-Lauf; ganz verworfen wird ein Lauf bei Fehlern in der Datei (Abschnitt „Importmodule“). Sonst entsteht ein Vorschlag zur Freigabe in der Admin-App. Jede Veröffentlichung erzeugt PREIS_VEROEFFENTLICHT, leert den Preis-Cache und erzeugt die betroffenen Seiten neu. Bei bis zu 10 Änderungen je Tag und Artikel bündelt ppc-pubd die Veröffentlichung ([03](03-webseiten-seda.md)).
 
-**Stand der Umsetzung (1.0.28):** PPCShop 0.5.0 enthält Kalkulation, Rundung, Rabattreihenfolge, Staffel, 30-Tage-Tiefstpreis, Schutzregel, Lieferantenwahl (Crate `ppc-preis`), Katalog mit bis zu 10 Bildern und einer 3D-Ansicht, Preislisten als CSV mit Format je Lieferant und Freigabe mit Admin-Stufe 3 (Crate `ppc-katalog`, Migration 0007, Doku `docs/katalog-preis.md` im Repository PPCShop); 0.5.1 setzt die Sprungschwelle auf 20 %. Offen: Abruf über HTTPS/SFTP (V-10), XML/EDIFACT, Kompatibilitätsmerkmale, Läger, Lieferzeit-Historie.
+**Stand der Umsetzung (1.0.28):** PPCShop 0.5.0 enthält Kalkulation, Rundung, Rabattreihenfolge, Staffel, 30-Tage-Tiefstpreis, Schutzregel, Lieferantenwahl (Crate `ppc-preis`), Katalog mit bis zu 10 Bildern und einer 3D-Ansicht, Preislisten als CSV mit Format je Lieferant und Freigabe mit Admin-Stufe 3 (Crate `ppc-katalog`, Migration 0007, Doku `docs/katalog-preis.md` im Repository PPCShop); 0.5.1 setzt die Sprungschwelle auf 20 %. **Seit 0.6.0 (1.0.29):** Kompatibilitätsmerkmale und Regel-Engine (Crate `ppc-kompat`), Art des Artikels (Ware, Dienstleistung, Abo, Paket), Ware nur mit Lagerregel veröffentlichbar ([48](48-admin-aufgaben-lager-lieferanten.md) §3.1), offener Punkt „Preisfreigabe“ zu jedem Preisvorschlag (A-26), Läger und Verfügbarkeit K-07 (Crate `ppc-lager`, Migration 0008, Doku `docs/lager-kompat.md` im Repository PPCShop). Offen: Abruf über HTTPS/SFTP (wartet auf V-10), XML und EDIFACT PRICAT, Lieferzeit-Historie, virtueller Distributor in ShopTest (Arbeitspaket AP-9).
 
 ## Pakete
 
@@ -114,9 +114,29 @@ Ein Paket ist ein eigener Artikel aus einer **Stückliste** vorhandener Produkte
 | Anzeige | Produktseite (passende Produkte), Warenkorb (Warnung bei Konflikt), Paket-Editor, MCP-Werkzeug `kompatibilitaet_pruefen` |
 | Später | KI-Abfrage in natürlicher Sprache. Die KI schlägt vor, die Regel-Engine entscheidet. Antworten werden als „KI-Vorschlag“ gekennzeichnet. |
 
+**Stand der Umsetzung (1.0.29, PPCShop 0.6.0):** Crate `ppc-kompat` mit Merkmalsvorlagen für 14 Kategorien (CPU, Mainboard, Arbeitsspeicher, Gehäuse, Netzteil, Grafikkarte, SSD, Festplatte, Notebook, PC, Monitor, Dockingstation, Peripherie, Software; SV-11). Die Merkmale stehen je Artikel als `jsonb` in `katalog.artikel.merkmale` (GIN-Index) und werden gegen die Vorlage geprüft. Die Regeln selbst stehen im Code und nicht in der Datenbank (Regelwerk `kompat-1`), damit sie getestet, versioniert und im Release signiert sind; Kap. [05](05-daten-postgresql.md) „Kompatibilitätsregeln im Schema `katalog`“ ist so zu lesen, dass dort die Merkmale liegen.
+
+| Regel | „passt nicht“, wenn |
+|---|---|
+| Sockel | CPU und Mainboard verschiedene Sockel haben |
+| Speichertyp, -bauform | der Typ nicht unterstützt wird (KOM-01) oder DIMM und SO-DIMM gemischt werden |
+| Speichertakt | nie; ein zu hoher Takt ergibt nur den Hinweis „läuft mit höchstens …“ |
+| Steckplätze, Höchstspeicher | mehr Module als Steckplätze oder mehr GB als erlaubt |
+| Formfaktor, Grafikkartenlänge | das Gehäuse das Mainboard oder die Karte nicht aufnimmt |
+| Netzteil | die Leistung unter dem Bedarf von CPU und Grafikkarten **plus 75 W Grundlast** liegt; unter **20 % Reserve** „passt“ mit Hinweis „reicht knapp“ |
+| Laufwerke | mehr Laufwerke (2,5″, 3,5″, M.2) als Plätze |
+| Anschlüsse | kein passender Anschluss da ist; Thunderbolt gilt auch als USB-C, eine neuere Thunderbolt-Version auch als ältere |
+| Betriebssystem | das Betriebssystem nicht unterstützt wird |
+
+Fehlt ein Merkmal, heißt das Ergebnis „unbekannt“, nie „passt“; das Gesamtergebnis ist der schlechteste Befund; ohne verbindende Regel gibt es keinen Befund. Warenkorb und Paket-Editor warnen nur bei „passt nicht“; Produktseite und Zubehörvorschlag (KOM-02) bieten nur Artikel an, die **sicher** passen.
+
+**Bestätigt von Wolfgang Preier am 11.12.2026:** Grundlast 75 W und Reserve 20 % beim Netzteil.
+
 ## Lieferprognose
 
 Aus Lagerstand und Lieferzeit je Quelle, der gemessenen Lieferzeit-Historie je Distributor (Bestellung bis Wareneingang), Feiertagen, Tourenplan bzw. Paketlaufzeit und Einrichtungszeit entsteht ein **voraussichtliches Lieferdatum** mit Spanne. Angezeigt wird es auf der Produktseite (bei Auswahl), im Warenkorb und in der Kasse, nicht in Übersichten und Suchlisten. Abweichungen zwischen Prognose und echter Lieferung fließen in die Historie zurück.
+
+**Übergang bis zur Lieferprognose (bestätigt von Wolfgang Preier am 11.12.2026):** Bis die Prognose mit Woche 9 kommt, zeigt die Verfügbarkeit (K-07, [48](48-admin-aufgaben-lager-lieferanten.md) §3.2) die Spanne „Lieferbar in x bis y Tagen“ mit x = gemeldete Lieferzeit des gewählten Lieferanten und **y = x + 2 Tage** (PPCShop 0.6.0).
 
 ## Marktpreise (Crawler)
 

@@ -96,7 +96,7 @@ Jeder lagerfähige Artikel bekommt **je Lager** eine Lagerregel (Schema `lager`,
 | **Mindestlager** | PPC hält den Artikel selbst vorrätig. Fällt der **freie Bestand** (Bestand minus Reservierungen und feste Zuordnungen) unter den Mindestlagerstand, entsteht der offene Punkt „Mindestlager unterschritten“. | Mindestlagerstand (≥ 1), Zielbestand für den Nachbestellvorschlag, Verpackungseinheit |
 | **Extern genügt** | PPC hält keinen eigenen Bestand vor. Es genügt, wenn **mindestens ein zugelassener Lieferant** einen Lagerstand > 0 meldet. | – (Mindestlagerstand 0) |
 
-Ein neuer Artikel ist erst **veröffentlichbar** ([13](13-administration.md)), wenn für jedes Lager eine Lagerregel eingetragen ist. Derzeit gibt es ein Lager (SV-16); weitere Läger bekommen ihre eigene Regel ([38](38-mehrere-laeger-aufwand.md)). Dienstleistungen, Abos und Pakete haben keine Lagerregel; Pakete erben die Verfügbarkeit ihrer Bestandteile.
+Ein neuer Artikel ist erst **veröffentlichbar** ([13](13-administration.md)), wenn für jedes **aktive Verkaufslager** eine Lagerregel eingetragen ist (ein reines Ersatzteil-Depot mit `verkauf = false` braucht keine; so umgesetzt in PPCShop 0.6.0). Derzeit gibt es ein Lager (SV-16); weitere Läger bekommen ihre eigene Regel ([38](38-mehrere-laeger-aufwand.md)). Dienstleistungen, Abos und Pakete haben keine Lagerregel; Pakete erben die Verfügbarkeit ihrer Bestandteile.
 
 ### 3.2 Was der Kunde sieht (Verfügbarkeit, K-07)
 
@@ -117,6 +117,8 @@ Beim Punkt „Mindestlager unterschritten“ schlägt der Shop vor:
 - **Lieferant** nach der Reihenfolge in Abschnitt 4.
 
 Der Admin bestätigt mit einem Klick, ändert Menge oder Lieferant, oder stellt den Punkt bis zu einem Datum zurück. Eine **automatische Nachbestellung ohne Bestätigung** ist vorbereitet, aber zum Start aus (**O-101, entschieden 9.12.2026**).
+
+**Wann der Punkt entsteht (bestätigt von Wolfgang Preier am 11.12.2026):** nur, wenn der freie Bestand unter dem Mindestlagerstand liegt **und** auch frei + offen bestellt darunter liegt. Ist schon genug nachbestellt, öffnet eine neue Reservierung den Punkt nicht wieder. Bei freiem Bestand 0 ist der Punkt „dringend“; ist die Lage behoben, wird er „hinfällig“. Die Bestätigung legt eine Lieferantenbestellung an (`einkauf.bestellung`, Status „angelegt“, LIEFERANTENBESTELLUNG_ANGELEGT); der Versand an den Lieferanten folgt mit A-13.
 
 ## 4. Lieferantenkategorien und Reihenfolge
 
@@ -239,7 +241,8 @@ Pakete: Fällt ein Bestandteil eines Pakets aus, betrifft das die ganze Paketzei
 | `einkauf.lieferant` | lieferant_id, name, kategorie (1, 2, 3 …), gesperrt |
 | `einkauf.lieferant_artikel` | lieferant_id, artikel_id, zugelassen, kategorie_abweichend, letzte_meldung, lagerstand, lieferzeit |
 | `einkauf.bestellversuch` | auftragszeile_id, lieferant_id, zeitpunkt, ergebnis (`bestätigt`, `abgelehnt`, `unklar`), grund |
-| `aufgabe.offener_punkt` | nummer, typ, bezug, frist, prioritaet, admin_stufe, it_ticket_id, status, entscheidung |
+| `einkauf.bestellung` | Lieferantenbestellung aus dem Nachbestellvorschlag (seit PPCShop 0.6.0) |
+| `aufgabe.offener_punkt` (umgesetzt als `aufgabe.punkt`) | nummer (`OP-<Jahr>-<laufend>`), typ, bezug, frist, prioritaet, admin_stufe, it_ticket_id, ticket_status, status, entscheidung |
 | `aufgabe.admin_aktion` | aktion_id, offener_punkt (optional), admin, zeitpunkt, aktion, it_ticket_id, journal_event_id |
 
 ## 7. Tests
@@ -273,3 +276,14 @@ Die Simulatoren in ShopTest bekommen dafür einen **virtuellen Distributor** (Be
 ## 9. Umsetzung
 
 Modulwoche 4 (Katalog, Import, Preis) für Kategorien, Lagerregel, Auswahlregel und virtuellen Distributor; Woche 5 (Admin-App) für die Seite „Offene Punkte“ mit Ticket als Rahmen, der mit jedem Ablauf wächst; Woche 9 (Kasse) für K-07 sowie Ablehnung, Wechsel und Kundenmitteilung ([17](17-umsetzungsplan.md)).
+
+**Stand der Umsetzung (1.0.29, PPCShop 0.6.0, Doku `docs/lager-kompat.md`):**
+
+| Abschnitt | gebaut | offen |
+|---|---|---|
+| §2 Offene Punkte | Crate `ppc-aufgabe`: Typenkatalog als Aufzählung im Code (`ppc-core aufgabentypen` gibt die Tabelle aus), Nummer `OP-<Jahr>-<laufend>`, höchstens ein offener Punkt je Typ und Bezug (eine neue Meldung aktualisiert ihn, RF-28), Status offen / in Arbeit / zurückgestellt / erledigt / hinfällig, Abschluss mit Dauer und IT-Ticket-ID (AUFGABE_ANGELEGT, AUFGABE_ABGESCHLOSSEN); Spalte `ticket_status` als Warteschlange (`ausstehend` → `angelegt` → `schliessen`). Angebunden: „Preisfreigabe“ (A-26) und „Mindestlager unterschritten“ | Client zum IT-Ticketsystem (`POST /tickets`, `PATCH /tickets/{id}`, Webhook) mit `ticket-sim` (Arbeitspaket AP-4); Seite in der Admin-App (Woche 5, AP-6); weitere Typen mit ihren Abläufen |
+| §3 Lagerregel | Crate `ppc-lager`: Lagerregel je Artikel und Lager (Admin-Stufe 2), Verfügbarkeit K-07 genau nach §3.2 mit „aktuell“ = höchstens doppeltes Feed-Intervall und 48 h, Kategorie vor Lieferzeit, Spanne x + 2 Tage bis zur Lieferprognose; Nachbestellvorschlag und Bestätigung; RF-29 im Test | Pakete erben die Verfügbarkeit (Woche 8); automatische Nachbestellung bleibt aus (O-101) |
+| §4 Auswahlregel | Lieferantenwahl nach Kategorie in `ppc-preis` (PPCShop 0.5.0) | – |
+| §5 Ablehnung, Wechsel | – | Woche 9 und virtueller Distributor (AP-9) |
+
+Abweichungen vom Datenmodell in §6: Die offenen Punkte stehen in `aufgabe.punkt` (mit Zähler `aufgabe.zaehler` für die Nummer). Eine eigene Tabelle `aufgabe.admin_aktion` gibt es bisher nicht: `journal.admin_aktion` (PPCShop 0.2.1) hält Stufe, Bestätigung und IT-Ticket-ID jeder Admin-Aktion, der Bezug zum offenen Punkt läuft über die IT-Ticket-ID und die Journal-Ereignisse. Ob die Admin-API (AP-3) eine eigene Verknüpfung braucht, wird dort entschieden.

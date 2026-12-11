@@ -2,6 +2,15 @@
 
 Ab Fassung 1.0.1 gilt: Jede Änderung, gleich von wem sie kommt (Wolfgang Preier oder weitere Prüfer), wird hier mit Wer, Was und Wann dokumentiert und bekommt die nächste Versionsnummer (Patch + 1).
 
+## 1.0.29 – 2026-12-11
+
+- Wer: Claude (Opus 5.5), Arbeitspaket AP-1, nach Freigabe der Arbeitspakete und der Auslegungen aus PPCShop 0.6.0 durch Wolfgang Preier am 11.12.2026, 23:07 Uhr.
+- Kap. 07: Stand der Umsetzung um PPCShop 0.6.0 ergänzt; Kompatibilitätsprüfung mit den gebauten Regeln, Merkmalen als `jsonb` und Regelwerk `kompat-1` im Code; Netzteil 75 W Grundlast und 20 % Reserve bestätigt; Lieferspanne x + 2 Tage bis zur Lieferprognose bestätigt.
+- Kap. 38: neuer Abschnitt „Stand der Umsetzung“ (Läger, Lagerorte, Bestand, Umlagerung mit Transit, Reservierungen; offen für Woche 20).
+- Kap. 48: §3.1 Lagerregel nur für aktive Verkaufsläger; §3.3 Mindestlager-Punkt nur, wenn frei + offen bestellt darunter liegt (bestätigt), Lieferantenbestellung; §6 `einkauf.bestellung`, Nummer `OP-<Jahr>-<laufend>`, `ticket_status`; §9 Stand der Umsetzung mit Abweichungen (`aufgabe.punkt`, keine eigene Tabelle `aufgabe.admin_aktion`).
+- Kap. 17: neuer Abschnitt „Stand der Umsetzung“ je Modulwoche mit Verweis auf die Arbeitspakete AP-0 bis AP-9; Woche 3 (Belege) als noch offen gekennzeichnet.
+- Kap. 06: Ereignistypen aus PPCShop 0.6.0. Szenario LAG-01: Datenbanktest schon vorhanden.
+
 ## 1.0.28 – 2026-12-10
 
 - Wer: Claude (Opus 5.5), nach Entscheidung von Wolfgang Preier vom 10.12.2026, 22:21 Uhr („Die Rundung ist ok. Preissprung max. 20 % sonst muss eine manuelle Freigabe erfolgen.“).

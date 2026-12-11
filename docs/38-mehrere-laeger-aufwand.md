@@ -45,6 +45,22 @@ Bereits geplant (Woche 4 und Woche 20): Läger, Lagerorte, externe Läger, Umlag
 
 Zusammen **2 bis 3 Tage**, eingeplant in Woche 20, damit ein zweites Lager jederzeit ohne Programmänderung angelegt werden kann.
 
+## Stand der Umsetzung (1.0.29, PPCShop 0.6.0)
+
+Mit Modulwoche 4 sind schon gebaut (Crate `ppc-lager`, Migration 0008, Doku `docs/lager-kompat.md` im Repository PPCShop):
+
+| Teil | Umsetzung |
+|---|---|
+| Läger und Lagerorte | `lager.lager` (Lager `pilgersdorf` angelegt, SV-16; `verkauf = false` für ein reines Ersatzteil-Depot wie Wolkersdorf), `lager.lagerort`, `lager.bestand` (nie negativ, nie gelöscht) |
+| Distributor | kein Lager; seine Meldungen in `einkauf.angebot` zählen nur als „lieferbar extern“ |
+| Wareneingang | `wareneingang`, auch zu einer Lieferantenbestellung (WARENEINGANG) |
+| Bestandskorrektur | mit Grund, Admin-Stufe 2 (ADMIN_AKTION + BESTAND_KORRIGIERT); unter die Reservierungen erlaubt, denn die Zählung gilt |
+| Umlagerung mit Transit (Punkt 1 oben) | UMLAGERUNG im Lager, UMLAGERUNG_START und UMLAGERUNG_EINGANG zwischen Lägern; unterwegs nicht verkaufbar. LAG-01 ist damit schon im Datenbanktest geprüft, obwohl das zweite Lager erst später kommt |
+| Reservierungen | mit Ablauf (G-04) und feste Zuordnungen, Fristenlauf jede Minute; bei mehreren Verkaufslägern zuerst im Lager mit dem meisten freien Bestand |
+| Lagerregel je Lager | [48](48-admin-aufgaben-lager-lieferanten.md) §3 |
+
+**Noch offen (Woche 20):** Lagerwahl nach dem Weg zum Kunden (Punkt 2, LAG-02), Inventur je Lager mit INVENTUR_DIFFERENZ (Punkt 3, LAG-03), Abwertung (LAG-04), Lagerwert je Ort (Punkt 5, LAG-05), Kostenstelle je Lager (Punkt 4, mit BuErf), Startpunkte im Routendienst (Punkt 6). Seriennummern beim Wareneingang und Kommissionierung kommen mit Versand und Auftrag.
+
 ## Szenarien
 
 LAG-01 bis LAG-06 in [tests/szenarien.md](../tests/szenarien.md).
