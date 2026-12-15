@@ -2,6 +2,14 @@
 
 Ab Fassung 1.0.1 gilt: Jede Änderung, gleich von wem sie kommt (Wolfgang Preier oder weitere Prüfer), wird hier mit Wer, Was und Wann dokumentiert und bekommt die nächste Versionsnummer (Patch + 1).
 
+## 1.0.30 – 2026-12-16
+
+- Wer: Claude (Opus 5.5), nach Wolfgang Preiers Bestätigung vom 16.12.2026, 00:52 Uhr („Plan bitte nachziehen, alles dokumentieren“): alle zehn Auslegungen der Belege (PPCShop 0.8.0) und A-ADM-01 bis A-ADM-07 (PPCShop 0.7.0) „ok“.
+- Kap. 12: neuer Abschnitt „Stand der Umsetzung“ für die Belege (`ppc-docgen`, Migration 0009) mit den zehn bestätigten Auslegungen; Hinweis, dass die Belegnummern-Kreise RE, GU, LS, AU, MA, AN sind und „AR“ das BMD-Buchungssymbol ist.
+- Kap. 13: neuer Abschnitt „Stand der Umsetzung“ für die Admin-API (`ppc-admin`, Migration 0010) mit A-ADM-01 bis A-ADM-07.
+- Kap. 17: Woche 3 und Kern von Woche 5 fertig, Bestätigungen vom 16.12.2026, Arbeitspakete AP-0 bis AP-3 erledigt.
+- Kap. 06: Ereignistypen aus PPCShop 0.7.0 und 0.8.0. Kap. 23: Gestaltung der Belege bis zur Vorgabe von PPC.
+
 ## 1.0.29 – 2026-12-11
 
 - Wer: Claude (Opus 5.5), Arbeitspaket AP-1, nach Freigabe der Arbeitspakete und der Auslegungen aus PPCShop 0.6.0 durch Wolfgang Preier am 11.12.2026, 23:07 Uhr.

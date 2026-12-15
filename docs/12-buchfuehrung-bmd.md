@@ -37,6 +37,25 @@ Rechnungen, Gutschriften, Mahnungen, Lieferscheine, Bestätigungen und Angebote 
 | Zusätze | EPC-QR-Code, Zahlart-Rabatt bzw. Skonto, Hinweis Gewährleistung, Leistungszeitraum, Vermerke (ig Lieferung, Reverse Charge, OSS-Land) |
 | Nachweis | Hash des PDFs im Journal; Vorlagenversion im Beleg vermerkt |
 
+### Stand der Umsetzung (1.0.30, PPCShop 0.8.0)
+
+Gebaut im Repository PPCShop als Crate `ppc-docgen` (Migration 0009, Doku `docs/belege.md`): Rechnung, Gutschrift, Lieferschein, Auftragsbestätigung, Mahnung und Angebot aus einer Typst-Vorlage (`vorlagen/belege/beleg.typ`) als PDF/A-3b, bei gleichen Daten Byte für Byte gleich. Pflichtangaben nach § 11 UStG werden vor der Nummernvergabe geprüft, ein fehlerhafter Beleg verbraucht keine Nummer. Belege, Dateien und WORM-Vermerke stehen in unveränderlichen Tabellen (`beleg.beleg`, `beleg.datei`, `beleg.archiv`); der SHA-256 des PDFs steht als `doc_sha256` im Journal und damit im Tagessiegel. Die Belegnummern-Kreise sind RE, GU, LS, AU, MA und AN ([08](08-zahlung.md), PPCShop `docs/zahlungsreferenz.md`); „AR“ in den Tabellen dieses Kapitels ist das Buchungssymbol für den BMD-Export.
+
+**Bestätigt von Wolfgang Preier am 16.12.2026 (Auslegungen aus PPCShop 0.8.0):**
+
+1. Gestaltung bis zur Vorgabe von PPC ([23](23-gestaltung.md)): Wortmarke „PPC“ mit „Penguin Power Communication“ statt Logo, Akzentfarbe Dunkelblau `#1f4e79`, Schrift Source Sans 3 (OFL 1.1, eingebettet), Anschriftfeld nach DIN 5008, Fußzeile mit Firmenangaben, Bank und UID.
+2. Jede Belegart hat ihr eigenes Ereignis im Journal (RECHNUNG_, GUTSCHRIFT_, LIEFERSCHEIN_, AUFTRAGSBESTAETIGUNG_, MAHNUNG_, ANGEBOT_ERSTELLT) statt eines gemeinsamen.
+3. Die Zahlungsreferenz steht auf jedem Beleg; Betrag und EPC-QR-Code nur auf Rechnung, Mahnung und Auftragsbestätigung mit offenem Betrag.
+4. UID des Empfängers ab 10.000 € brutto Pflicht und immer bei ig. Lieferung und Reverse Charge; steuerfreie Umsätze (Kategorie E) erst mit Befreiungsgrund im Datenmodell.
+5. Mahnspesen und Zinsen ohne Umsatzsteuer (Schadenersatz); Mahnstufe 1 heißt „Zahlungserinnerung“, ab Stufe 2 „Mahnung“.
+6. Peppol-UBL nur mit Bestellzeichen des Kunden (BuyerReference) und Peppol- oder E-Mail-Endpunkt; UBL wird getrennt erzeugt, eingebettet werden nur CII und ebInterface.
+7. Szenarien: siehe unten, BEL-03 bis BEL-05 bleiben die Mail-Szenarien aus `tests/szenarien.md`.
+8. `ppc-docgen` und `ppc-core` brauchen Rust 1.92 (Typst 0.15), die anderen Crates 1.88.
+9. Beispielbelege mit echten Firmenangaben, aber Beispiel-IBAN und erfundenen Kunden; die echte Bankverbindung kommt aus der Konfiguration.
+10. Zwei Meldungen zu `quick-xml` über Typst sind „nicht betroffen“ (keine Literaturverzeichnisse, keine fremden XML-Dateien in Typst), Nachprüfung bis 31.3.2027.
+
+Szenarien: BEL-01 (50 parallele Rechnungen lückenlos), BEL-02 (PDF/A, Pflichtangaben, WORM, Hash) und BEL-06 (eingebettete E-Rechnung, Inhalt gleich dem PDF) sind als Tests gebaut, die CI prüft mit veraPDF, XML-Schema und Schematron EN 16931. Für BEL-07/BEL-08 gibt es die Vorstufe (UBL erzeugt, gegen Peppol BIS 3 geprüft). Offen: Versand per Mail (M-Con) mit BEL-03 bis BEL-05, Adapter `ppc-peppol` zu ecosio, Vorschau und Freigabe einer Vorlagenversion in der Admin-App, Anzahlungs-, Teil-, Schluss- und Abo-Rechnungen, Nummernformat mit der Steuerberatung (O-40).
+
 ## E-Rechnung (ab Start, eingebettet)
 
 **Vorgabe (6.12.2026):** E-Rechnung wird **eingebettet**. Der Webshop erfüllt ab dem ersten Tag alle heute bekannten rechtlichen Maßnahmen, Vorschriften und Gesetze, auch solche, die erst später verpflichtend werden.

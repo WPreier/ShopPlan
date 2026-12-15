@@ -1,6 +1,9 @@
 # 00 Übersicht
 
-Fassung 1.0.29 · Stand 11. Dezember 2026 · in Prüfung durch Wolfgang Preier und weitere Prüfer · ersetzt 1.0.28
+Fassung 1.0.30 · Stand 16. Dezember 2026 · in Prüfung durch Wolfgang Preier und weitere Prüfer · ersetzt 1.0.29
+
+> **Fassung 1.0.30 (16.12.2026), Plan auf Stand PPCShop 0.8.1:** Kap. [12](12-buchfuehrung-bmd.md) Belege gebaut (`ppc-docgen`, PDF/A-3b, ebInterface 6.1 und Factur-X eingebettet, Peppol-UBL), Kap. [13](13-administration.md) Admin-API Kern gebaut (`ppc-admin`), Kap. [17](17-umsetzungsplan.md) Woche 3 und Kern von Woche 5 fertig, Kap. [06](06-journal.md) neue Ereignistypen, Kap. [23](23-gestaltung.md) Gestaltung der Belege. Wolfgangs Bestätigung vom 16.12.2026 eingetragen: zehn Auslegungen der Belege und A-ADM-01 bis A-ADM-07.
+>
 
 > **Fassung 1.0.29 (11.12.2026), Plan auf Stand PPCShop 0.6.0:** Kap. [07](07-import-preis.md) Kompatibilitätsprüfung mit Regelwerk und Merkmalen, Kap. [38](38-mehrere-laeger-aufwand.md) gebaute Lagerteile, Kap. [48](48-admin-aufgaben-lager-lieferanten.md) §2/§3 Offene Punkte und Lagerregel, Kap. [17](17-umsetzungsplan.md) Stand je Modulwoche (Woche 3 Belege noch offen), Kap. [06](06-journal.md) neue Ereignistypen. Wolfgangs Bestätigung vom 11.12.2026 eingetragen: Netzteil 75 W/20 %, Lieferspanne x + 2 Tage, Mindestlager-Punkt nur wenn frei + offen bestellt darunter liegt.
 >

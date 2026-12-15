@@ -46,6 +46,7 @@ Die Speicherung ist chronologisch und exakt. Die Anwendung hat keine Möglichkei
 | Neu in 1.0.27 (CRADiPa-Nachweise, [50](50-cradipa-anbindung.md), alle nur Information) | COMPLIANCE_GEPRUEFT, VERPACKUNG_BEWERTET, EPR_GEBUCHT, EPR_MONATSBELEG, MELDUNG_ENTWURF, MELDUNG_ABGESCHICKT, NACHWEIS_ERFASST |
 | Neu in 1.0.28 (Katalog und Preise, [07](07-import-preis.md), alle nur Information) | ARTIKEL_ANGELEGT, ARTIKEL_GEAENDERT (Medien-Hashes), PREISLISTE_EINGELESEN, PREISLISTE_VERWORFEN (Datei-Hash), ZUORDNUNG_BESTAETIGT, PREIS_VORGESCHLAGEN, PREIS_VERWORFEN, BESTELLBARKEIT_GEAENDERT |
 | Neu in 1.0.29 (Läger, PPCShop 0.6.0, [48](48-admin-aufgaben-lager-lieferanten.md)) | RESERVIERUNG_ANGELEGT, RESERVIERUNG_FEST, RESERVIERUNG_FREIGEGEBEN (alle nur Information), LIEFERANTENBESTELLUNG_ANGELEGT |
+| Neu in 1.0.30 (PPCShop 0.7.0 und 0.8.0, alle nur Information) | ADMIN_PASSKEY_REGISTRIERT ([13](13-administration.md)), LIEFERSCHEIN_ERSTELLT, AUFTRAGSBESTAETIGUNG_ERSTELLT ([12](12-buchfuehrung-bmd.md)); Rechnung, Gutschrift, Mahnung und Angebot nutzen die vorhandenen Typen *_ERSTELLT mit dem PDF-Hash in `doc_sha256` |
 | Einwilligungen | EINWILLIGUNG_ERTEILT, EINWILLIGUNG_WIDERRUFEN (Newsletter, Alarme, Abstellgenehmigung) |
 | Allgemein | STORNO, KORREKTUR, BELEG_ERFASST, MAIL_ZUGESTELLT (Hash der .eml), ADMIN_AKTION (mit Passkey-Bestätigung), EXPORT_BUERF, BUERF_QUITTUNG, INVENTUR, SIEGEL, SIEGEL_VEROEFFENTLICHT |
 
