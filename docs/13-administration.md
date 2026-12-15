@@ -44,6 +44,22 @@ Diese Trennung hält zwei Wege offen:
 5. Rollen für spätere Mitarbeiter: Verwaltung, Zustellung, Buchhaltung (nur lesen), Technik.
 6. Verteilung als MSIX-Paket, signiert mit einem **OV-Code-Signing-Zertifikat von DigiCert oder GlobalSign** (Entscheidung 6.12.2026, O-41). Der Schlüssel liegt nach den Regeln des CA/Browser-Forums auf einem Hardware-Token bzw. im Cloud-HSM des Anbieters (DigiCert KeyLocker bzw. GlobalSign-Cloud-Signatur), nie als Datei. Die Laufzeit ist begrenzt (höchstens rund 15 Monate), daher jährlicher Wechsel im Betriebshandbuch. Signiert wird beim Release-Bau auf dem Build-Rechner; zusätzlich signiert ppc-signer das Release-Manifest. Bau per PowerShell. Das ist kein Widerspruch zu „keine eigene PKI“: Das Zertifikat stammt von einer öffentlichen Stelle.
 
+## Stand der Umsetzung (1.0.30, PPCShop 0.7.0)
+
+Gebaut im Repository PPCShop als Crate `ppc-admin` (Migration 0010, Doku `docs/admin-api.md`): Passkey-Anmeldung mit eigener WebAuthn-Prüfung auf AWS-LC, die vier Admin-Stufen, Sitzungen, Vorgänge der Stufe 4 mit zweitem Gerät und 24 h Wartezeit, Zugriff nur aus dem Büronetz, Maschinenzugang nur lesend.
+
+**Bestätigt von Wolfgang Preier am 16.12.2026 (Auslegungen A-ADM-01 bis A-ADM-07):**
+
+1. A-ADM-01: Erstzugang über die Server-Konsole (`ppc-admin einrichten`, Bestätigung `server_konsole`), nur solange kein gültiger Passkey existiert.
+2. A-ADM-02: eigene WebAuthn-Prüfung statt `webauthn-rs`; die Attestierung wird gelesen, aber noch nicht gegen FIDO MDS3 geprüft; „Hardware-Schlüssel“ heißt Flag BE = 0.
+3. A-ADM-03: Fristen: Sitzung höchstens 12 h, Challenge 5 min, Einzelbestätigung 5 min, Vorgang binnen 1 h bestätigen und danach 7 Tage ausführbar, Einrichtungscode 24 h, Sperre nach 5 Fehlversuchen in 15 min.
+4. A-ADM-04: Konto sperren und Passkey widerrufen sind Stufe 3, Entsperren ist Stufe 4.
+5. A-ADM-05: Bestätigen darf jedes Konto der Stufe 4 mit Hardware-Schlüssel, auch das anlegende, solange es nur eine Person gibt (Punkt 4 oben).
+6. A-ADM-06: TLS 1.3 mit X25519MLKEM768 vor `ppc-admin` ist noch nicht gebaut; der Dienst lauscht bis dahin per HTTP auf `127.0.0.1:8095`. Vor Stufe 0 nötig.
+7. A-ADM-07: Die Mail an die zweite Adresse bei Stufe 4 wird nur als `admin.mitteilung` angelegt, bis es den Mailversand gibt.
+
+Offen: TLS vor dem Dienst, MDS3-Prüfung, Fachendpunkte (AP-6), Admin-MCP, die Windows-App selbst.
+
 ## Admin-MCP
 
 Der Admin-MCP bietet dieselben Funktionen wie die Admin-API als MCP-Werkzeuge, mit derselben Anmeldung und derselben Bestätigung je Admin-Stufe ([41](41-architektur-sicherheit-pruefung.md), O-82). Lesende Werkzeuge (Berichte, Suche, Status) dürfen KI-Assistenten im Büro ohne Bestätigung nutzen, ändernde nie ohne Passkey.

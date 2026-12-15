@@ -4,6 +4,8 @@
 
 Logo, Farben, Schriften und Bildsprache liefert PPC. Bis dahin entsteht ein schlichtes, gut lesbares Layout, das sich über CSS-Variablen anpassen lässt.
 
+**Belege (bestätigt von Wolfgang Preier am 16.12.2026):** Bis zur Vorgabe von PPC tragen die Belege oben rechts die Wortmarke „PPC“ mit „Penguin Power Communication“, Akzentfarbe Dunkelblau `#1f4e79` und die Schrift Source Sans 3 ([12](12-buchfuehrung-bmd.md), PPCShop `vorlagen/belege/beleg.typ`). Ein Logo ersetzt die Wortmarke, sobald es als Datei vorliegt.
+
 ## Seitenaufbau
 
 | Bereich | Inhalt |

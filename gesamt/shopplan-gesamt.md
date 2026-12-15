@@ -1,4 +1,4 @@
-# ShopPlan 1.0.29 – Gesamtdokument
+# ShopPlan 1.0.30 – Gesamtdokument
 
 Automatisch erzeugt mit `gesamt/erzeugen.sh` aus den Einzeldateien dieses Repositorys. Maßgeblich sind die Einzeldateien; bei Abweichung gilt die Einzeldatei. Links zeigen auf die Einzeldateien im Repository.
 
@@ -6,7 +6,7 @@ Automatisch erzeugt mit `gesamt/erzeugen.sh` aus den Einzeldateien dieses Reposi
 
 Planung, Spezifikation und Dokumentation von **PPCShop**, dem selbst gebauten Webshop von PPC (Pilgersdorf) für IT-Komplettsysteme, Peripherie, Hosting und eigene Software-Abos.
 
-**Aktuelle Fassung: 1.0.29 vom 11. Dezember 2026** (in Prüfung; jede Änderung bekommt eine neue Versionsnummer und einen Eintrag im [CHANGELOG](../CHANGELOG.md))
+**Aktuelle Fassung: 1.0.30 vom 16. Dezember 2026** (in Prüfung; jede Änderung bekommt eine neue Versionsnummer und einen Eintrag im [CHANGELOG](../CHANGELOG.md))
 
 ### Kurz gesagt
 
@@ -87,7 +87,10 @@ Die rechtlichen Abschnitte ordnen Pflichten der technischen Umsetzung zu und ers
 
 ## 00 Übersicht
 
-Fassung 1.0.29 · Stand 11. Dezember 2026 · in Prüfung durch Wolfgang Preier und weitere Prüfer · ersetzt 1.0.28
+Fassung 1.0.30 · Stand 16. Dezember 2026 · in Prüfung durch Wolfgang Preier und weitere Prüfer · ersetzt 1.0.29
+
+> **Fassung 1.0.30 (16.12.2026), Plan auf Stand PPCShop 0.8.1:** Kap. [12](../docs/12-buchfuehrung-bmd.md) Belege gebaut (`ppc-docgen`, PDF/A-3b, ebInterface 6.1 und Factur-X eingebettet, Peppol-UBL), Kap. [13](../docs/13-administration.md) Admin-API Kern gebaut (`ppc-admin`), Kap. [17](../docs/17-umsetzungsplan.md) Woche 3 und Kern von Woche 5 fertig, Kap. [06](../docs/06-journal.md) neue Ereignistypen, Kap. [23](../docs/23-gestaltung.md) Gestaltung der Belege. Wolfgangs Bestätigung vom 16.12.2026 eingetragen: zehn Auslegungen der Belege und A-ADM-01 bis A-ADM-07.
+>
 
 > **Fassung 1.0.29 (11.12.2026), Plan auf Stand PPCShop 0.6.0:** Kap. [07](../docs/07-import-preis.md) Kompatibilitätsprüfung mit Regelwerk und Merkmalen, Kap. [38](../docs/38-mehrere-laeger-aufwand.md) gebaute Lagerteile, Kap. [48](../docs/48-admin-aufgaben-lager-lieferanten.md) §2/§3 Offene Punkte und Lagerregel, Kap. [17](../docs/17-umsetzungsplan.md) Stand je Modulwoche (Woche 3 Belege noch offen), Kap. [06](../docs/06-journal.md) neue Ereignistypen. Wolfgangs Bestätigung vom 11.12.2026 eingetragen: Netzteil 75 W/20 %, Lieferspanne x + 2 Tage, Mindestlager-Punkt nur wenn frei + offen bestellt darunter liegt.
 >
@@ -950,6 +953,7 @@ Die Speicherung ist chronologisch und exakt. Die Anwendung hat keine Möglichkei
 | Neu in 1.0.27 (CRADiPa-Nachweise, [50](../docs/50-cradipa-anbindung.md), alle nur Information) | COMPLIANCE_GEPRUEFT, VERPACKUNG_BEWERTET, EPR_GEBUCHT, EPR_MONATSBELEG, MELDUNG_ENTWURF, MELDUNG_ABGESCHICKT, NACHWEIS_ERFASST |
 | Neu in 1.0.28 (Katalog und Preise, [07](../docs/07-import-preis.md), alle nur Information) | ARTIKEL_ANGELEGT, ARTIKEL_GEAENDERT (Medien-Hashes), PREISLISTE_EINGELESEN, PREISLISTE_VERWORFEN (Datei-Hash), ZUORDNUNG_BESTAETIGT, PREIS_VORGESCHLAGEN, PREIS_VERWORFEN, BESTELLBARKEIT_GEAENDERT |
 | Neu in 1.0.29 (Läger, PPCShop 0.6.0, [48](../docs/48-admin-aufgaben-lager-lieferanten.md)) | RESERVIERUNG_ANGELEGT, RESERVIERUNG_FEST, RESERVIERUNG_FREIGEGEBEN (alle nur Information), LIEFERANTENBESTELLUNG_ANGELEGT |
+| Neu in 1.0.30 (PPCShop 0.7.0 und 0.8.0, alle nur Information) | ADMIN_PASSKEY_REGISTRIERT ([13](../docs/13-administration.md)), LIEFERSCHEIN_ERSTELLT, AUFTRAGSBESTAETIGUNG_ERSTELLT ([12](../docs/12-buchfuehrung-bmd.md)); Rechnung, Gutschrift, Mahnung und Angebot nutzen die vorhandenen Typen *_ERSTELLT mit dem PDF-Hash in `doc_sha256` |
 | Einwilligungen | EINWILLIGUNG_ERTEILT, EINWILLIGUNG_WIDERRUFEN (Newsletter, Alarme, Abstellgenehmigung) |
 | Allgemein | STORNO, KORREKTUR, BELEG_ERFASST, MAIL_ZUGESTELLT (Hash der .eml), ADMIN_AKTION (mit Passkey-Bestätigung), EXPORT_BUERF, BUERF_QUITTUNG, INVENTUR, SIEGEL, SIEGEL_VEROEFFENTLICHT |
 
@@ -1851,6 +1855,25 @@ Rechnungen, Gutschriften, Mahnungen, Lieferscheine, Bestätigungen und Angebote 
 | Zusätze | EPC-QR-Code, Zahlart-Rabatt bzw. Skonto, Hinweis Gewährleistung, Leistungszeitraum, Vermerke (ig Lieferung, Reverse Charge, OSS-Land) |
 | Nachweis | Hash des PDFs im Journal; Vorlagenversion im Beleg vermerkt |
 
+#### Stand der Umsetzung (1.0.30, PPCShop 0.8.0)
+
+Gebaut im Repository PPCShop als Crate `ppc-docgen` (Migration 0009, Doku `docs/belege.md`): Rechnung, Gutschrift, Lieferschein, Auftragsbestätigung, Mahnung und Angebot aus einer Typst-Vorlage (`vorlagen/belege/beleg.typ`) als PDF/A-3b, bei gleichen Daten Byte für Byte gleich. Pflichtangaben nach § 11 UStG werden vor der Nummernvergabe geprüft, ein fehlerhafter Beleg verbraucht keine Nummer. Belege, Dateien und WORM-Vermerke stehen in unveränderlichen Tabellen (`beleg.beleg`, `beleg.datei`, `beleg.archiv`); der SHA-256 des PDFs steht als `doc_sha256` im Journal und damit im Tagessiegel. Die Belegnummern-Kreise sind RE, GU, LS, AU, MA und AN ([08](../docs/08-zahlung.md), PPCShop `docs/zahlungsreferenz.md`); „AR“ in den Tabellen dieses Kapitels ist das Buchungssymbol für den BMD-Export.
+
+**Bestätigt von Wolfgang Preier am 16.12.2026 (Auslegungen aus PPCShop 0.8.0):**
+
+1. Gestaltung bis zur Vorgabe von PPC ([23](../docs/23-gestaltung.md)): Wortmarke „PPC“ mit „Penguin Power Communication“ statt Logo, Akzentfarbe Dunkelblau `#1f4e79`, Schrift Source Sans 3 (OFL 1.1, eingebettet), Anschriftfeld nach DIN 5008, Fußzeile mit Firmenangaben, Bank und UID.
+2. Jede Belegart hat ihr eigenes Ereignis im Journal (RECHNUNG_, GUTSCHRIFT_, LIEFERSCHEIN_, AUFTRAGSBESTAETIGUNG_, MAHNUNG_, ANGEBOT_ERSTELLT) statt eines gemeinsamen.
+3. Die Zahlungsreferenz steht auf jedem Beleg; Betrag und EPC-QR-Code nur auf Rechnung, Mahnung und Auftragsbestätigung mit offenem Betrag.
+4. UID des Empfängers ab 10.000 € brutto Pflicht und immer bei ig. Lieferung und Reverse Charge; steuerfreie Umsätze (Kategorie E) erst mit Befreiungsgrund im Datenmodell.
+5. Mahnspesen und Zinsen ohne Umsatzsteuer (Schadenersatz); Mahnstufe 1 heißt „Zahlungserinnerung“, ab Stufe 2 „Mahnung“.
+6. Peppol-UBL nur mit Bestellzeichen des Kunden (BuyerReference) und Peppol- oder E-Mail-Endpunkt; UBL wird getrennt erzeugt, eingebettet werden nur CII und ebInterface.
+7. Szenarien: siehe unten, BEL-03 bis BEL-05 bleiben die Mail-Szenarien aus `tests/szenarien.md`.
+8. `ppc-docgen` und `ppc-core` brauchen Rust 1.92 (Typst 0.15), die anderen Crates 1.88.
+9. Beispielbelege mit echten Firmenangaben, aber Beispiel-IBAN und erfundenen Kunden; die echte Bankverbindung kommt aus der Konfiguration.
+10. Zwei Meldungen zu `quick-xml` über Typst sind „nicht betroffen“ (keine Literaturverzeichnisse, keine fremden XML-Dateien in Typst), Nachprüfung bis 31.3.2027.
+
+Szenarien: BEL-01 (50 parallele Rechnungen lückenlos), BEL-02 (PDF/A, Pflichtangaben, WORM, Hash) und BEL-06 (eingebettete E-Rechnung, Inhalt gleich dem PDF) sind als Tests gebaut, die CI prüft mit veraPDF, XML-Schema und Schematron EN 16931. Für BEL-07/BEL-08 gibt es die Vorstufe (UBL erzeugt, gegen Peppol BIS 3 geprüft). Offen: Versand per Mail (M-Con) mit BEL-03 bis BEL-05, Adapter `ppc-peppol` zu ecosio, Vorschau und Freigabe einer Vorlagenversion in der Admin-App, Anzahlungs-, Teil-, Schluss- und Abo-Rechnungen, Nummernformat mit der Steuerberatung (O-40).
+
 ### E-Rechnung (ab Start, eingebettet)
 
 **Vorgabe (6.12.2026):** E-Rechnung wird **eingebettet**. Der Webshop erfüllt ab dem ersten Tag alle heute bekannten rechtlichen Maßnahmen, Vorschriften und Gesetze, auch solche, die erst später verpflichtend werden.
@@ -1996,6 +2019,22 @@ Diese Trennung hält zwei Wege offen:
    - Freigabe einer Belegvorlage
 5. Rollen für spätere Mitarbeiter: Verwaltung, Zustellung, Buchhaltung (nur lesen), Technik.
 6. Verteilung als MSIX-Paket, signiert mit einem **OV-Code-Signing-Zertifikat von DigiCert oder GlobalSign** (Entscheidung 6.12.2026, O-41). Der Schlüssel liegt nach den Regeln des CA/Browser-Forums auf einem Hardware-Token bzw. im Cloud-HSM des Anbieters (DigiCert KeyLocker bzw. GlobalSign-Cloud-Signatur), nie als Datei. Die Laufzeit ist begrenzt (höchstens rund 15 Monate), daher jährlicher Wechsel im Betriebshandbuch. Signiert wird beim Release-Bau auf dem Build-Rechner; zusätzlich signiert ppc-signer das Release-Manifest. Bau per PowerShell. Das ist kein Widerspruch zu „keine eigene PKI“: Das Zertifikat stammt von einer öffentlichen Stelle.
+
+### Stand der Umsetzung (1.0.30, PPCShop 0.7.0)
+
+Gebaut im Repository PPCShop als Crate `ppc-admin` (Migration 0010, Doku `docs/admin-api.md`): Passkey-Anmeldung mit eigener WebAuthn-Prüfung auf AWS-LC, die vier Admin-Stufen, Sitzungen, Vorgänge der Stufe 4 mit zweitem Gerät und 24 h Wartezeit, Zugriff nur aus dem Büronetz, Maschinenzugang nur lesend.
+
+**Bestätigt von Wolfgang Preier am 16.12.2026 (Auslegungen A-ADM-01 bis A-ADM-07):**
+
+1. A-ADM-01: Erstzugang über die Server-Konsole (`ppc-admin einrichten`, Bestätigung `server_konsole`), nur solange kein gültiger Passkey existiert.
+2. A-ADM-02: eigene WebAuthn-Prüfung statt `webauthn-rs`; die Attestierung wird gelesen, aber noch nicht gegen FIDO MDS3 geprüft; „Hardware-Schlüssel“ heißt Flag BE = 0.
+3. A-ADM-03: Fristen: Sitzung höchstens 12 h, Challenge 5 min, Einzelbestätigung 5 min, Vorgang binnen 1 h bestätigen und danach 7 Tage ausführbar, Einrichtungscode 24 h, Sperre nach 5 Fehlversuchen in 15 min.
+4. A-ADM-04: Konto sperren und Passkey widerrufen sind Stufe 3, Entsperren ist Stufe 4.
+5. A-ADM-05: Bestätigen darf jedes Konto der Stufe 4 mit Hardware-Schlüssel, auch das anlegende, solange es nur eine Person gibt (Punkt 4 oben).
+6. A-ADM-06: TLS 1.3 mit X25519MLKEM768 vor `ppc-admin` ist noch nicht gebaut; der Dienst lauscht bis dahin per HTTP auf `127.0.0.1:8095`. Vor Stufe 0 nötig.
+7. A-ADM-07: Die Mail an die zweite Adresse bei Stufe 4 wird nur als `admin.mitteilung` angelegt, bis es den Mailversand gibt.
+
+Offen: TLS vor dem Dienst, MDS3-Prüfung, Fachendpunkte (AP-6), Admin-MCP, die Windows-App selbst.
 
 ### Admin-MCP
 
@@ -2316,7 +2355,7 @@ Die alten Startnummern 0 bis 5 entsprechen diesen Stufen. Die Wochenangaben „n
 | 0 | Abstimmung | aktuelle Planfassung (Nummer nur in der README) gemeinsam prüfen, offene Punkte O-28 ff. klären, Freigabe | Plan freigegeben |
 | 1 | Fundament | Repositories (Workspace, `ShopTest`, `PPCBuErf`), Spiegel auf dem PC (`ppc-spiegel`), Rauchtest-Grundgerüst mit ersten Simulatoren, `ppc-probe` mit inneren Proben, CI-Schritte als Skripte unabhängig von GitHub, Transparenzseite `/offen/` (Grundgerüst, `security.txt`), Regeln für Skalierung (zustandslos, Idempotenz, Warteschlangen, Leiterwahl), Gesamttest-Grundgerüst, **Auslieferung mit Versionsverzeichnissen und Rückfall, Migrationsregel „erweitern, dann aufräumen“, vorwärtsverträgliche Journal-Ereignisse** ([36](../docs/36-release-zyklus-rueckfall.md)), Lizenz, CI (cargo-deny, Geheimnissuche, **reproduzierbarer Build auf zwei Bauumgebungen, eingebettete SBOM mit `cargo auditable`, CycloneDX, SLSA-Herkunft, signiertes Release-Manifest**, [46](../docs/46-lieferkette-sicherheitsnachweise.md)), `sedat-kern` aus sedat übernehmen, Let's Encrypt DNS-01 für alle Namen, PostgreSQL mit TLS (PQC) und Bereitschaftsknoten, Rollen, Staging; Test Windows-TLS (O-13) | Handshake X25519MLKEM768 an allen Eingängen und zur Datenbank; JOU-01 |
 | 2 | Journal | geschützte Funktion `journal.buchen()`, ppc-ledger, ppc-signer, ppc-verify, Tagessiegel, WORM, öffentliche Siegel, Nummernkreise | JOU-01 bis JOU-05 |
-| 3 | Belege | ppc-docgen mit Typst-Vorlagen (Rechnung, Gutschrift, Lieferschein, Bestätigung, Mahnung, Angebot), PDF/A, ebInterface 6.1, UBL; Mails über M-Con. **Stand 1.0.29: noch offen** (übersprungen, Woche 4 vorgezogen) | BEL-01 bis BEL-07 |
+| 3 | Belege | ppc-docgen mit Typst-Vorlagen (Rechnung, Gutschrift, Lieferschein, Bestätigung, Mahnung, Angebot), PDF/A, ebInterface 6.1, UBL; Mails über M-Con. **Stand 1.0.30: gebaut in PPCShop 0.8.0**, Mails und Peppol-Übermittlung offen | BEL-01 bis BEL-07 |
 | 4 | Katalog, Import, Preis | Schemas, Pflichtangaben, Artikelgruppen, zwei Feeds, Zuordnung, Kalkulation, Rabatte inkl. Zahlart, Schutzregeln, Kompatibilitätsmerkmale, Lieferzeit-Historie; **Läger, Lagerorte, Distributoren als externe Lagerorte** (SV-16), **Zusatzleistungen je Artikelgruppe** (SV-17), Staffelpreise ab 11 Stück (SV-09) Seit 1.0.18: Lieferantenkategorien, Lagerregel je Artikel, Auswahlregel, virtueller Distributor in ShopTest ([48](../docs/48-admin-aufgaben-lager-lieferanten.md)). **Stand 1.0.29:** Kern gebaut (PPCShop 0.5.0 bis 0.6.0), Rest siehe unten. | IMP-01 bis IMP-03, KOM-01; 20 Produkte kalkuliert |
 | 5 | Admin-App Grundgerüst | Admin-API, Admin-MCP, Passkey-Anmeldung und -Bestätigung, Katalog, Preise, Kunden, Aufträge auf Rechnung, Journal lesen; **Ablaufansicht** aus den Zustandsmodellen (SV-19) Seit 1.0.18: Startseite „Offene Punkte“ mit Ticket ([48](../docs/48-admin-aufgaben-lager-lieferanten.md)). | ADM-01 bis ADM-03 |
 | 6 | Buchführung, Bank | ppc-buerf, Testimport bei der Steuerberatung, ppc-bank (camt-Abgleich), offene Posten, Skonto, Steuer-Regeltabelle, OSS-Grundlage | BUE-01 bis BUE-03, ZAH-07 bis ZAH-09 → **Start 0: interne Auftragsabwicklung** (Direktkunden, Rechnung, E-Rechnung, Journal, BuErf) |
@@ -2357,22 +2396,24 @@ Die Wochen 18 bis 21 können vor Woche 17 gezogen werden, wenn Verkaufsfunktione
 
 Verzögern sich Vorlaufpunkte, verschieben sich nur die Starttermine.
 
-### Stand der Umsetzung (1.0.29, PPCShop 0.6.0, 11.12.2026)
+### Stand der Umsetzung (1.0.30, PPCShop 0.8.1, 16.12.2026)
 
-Gebaut wird im Repository PPCShop; den Stand je Woche führt dort `docs/stufe-0.md`. Die Reihenfolge weicht ab: **Woche 3 (Belege) ist übersprungen und noch ganz offen**, Woche 4 ist vorgezogen.
+Gebaut wird im Repository PPCShop; den Stand je Woche führt dort `docs/stufe-0.md`. Die Reihenfolge weicht ab: Woche 4 wurde vor Woche 3 gebaut, der Kern von Woche 5 (Admin-API) parallel zu Woche 3.
 
 | Woche | Stand | gebaut (PPCShop-Version) | offen |
 |---|---|---|---|
 | 1 Fundament | teilweise | Workspace, Hash-Vertrag v1, `ppc-verify`, `journal.buchen()` (0.1.0); TLS mit X25519MLKEM768 zur Datenbank (0.1.1, braucht PostgreSQL 18 mit OpenSSL 3.5); CI-Schritte als Skripte, cargo-deny, Geheimnissuche, reproduzierbarer Build; CRA-Sicherheitsbericht wöchentlich (0.3.1) | `sedat-kern` mit dem ersten Dienst, `ppc-probe`, Auslieferung mit Versionsverzeichnissen und Rückfall, Rauchtest gegen alle Simulatoren, SLSA-Herkunft und signiertes Release-Manifest (Arbeitspaket AP-8), Test Windows-TLS (O-13); **später laut Wolfgang Preier (9.12.2026):** Let's Encrypt DNS-01, Staging, Bereitschaftsknoten D2 |
 | 2 Journal | Kern fertig | `ppc-ledger`, `ppc-signer` (auch als Dienst, SD-01), Tagessiegel Ed25519 + ML-DSA-65 (0.2.0), Siegel-Seite und täglicher Timer (0.2.1), Nummernkreise und Zahlungsreferenz MOD 97 (`ppc-beleg`, 0.3.0), Zeitstempel RFC 3161 (SD-02) und WORM (SD-03) gegen die ShopTest-Simulatoren (0.3.0) | Migrationen als ADMIN_AKTION (AP-8), echte Anbieter TSA (V-39) und WORM (O-09), Nummernformat O-40, Seite `/siegel/` mit sedat (Woche 7) |
-| 3 Belege | **offen** | – | ganz: `ppc-docgen`, PDF/A-3, ebInterface 6.1, UBL, BEL-01 bis BEL-07 (AP-2) |
+| 3 Belege | Kern fertig | `ppc-docgen`: sechs Belegarten als PDF/A-3b aus Typst, ebInterface 6.1 und Factur-X eingebettet, Peppol-UBL getrennt, EPC-QR, Pflichtangaben, unveränderliche Ablage mit Hash im Journal und WORM, CI mit veraPDF und Schematron; BEL-01, BEL-02, BEL-06 (0.8.0, AP-2, [12](../docs/12-buchfuehrung-bmd.md)) | Mails über M-Con (BEL-03 bis BEL-05), `ppc-peppol` zu ecosio (BEL-07, BEL-08), Vorschau und Freigabe der Vorlage in der Admin-App, Anzahlungs-, Teil- und Abo-Rechnungen, O-40 |
 | 4 Katalog, Import, Preis | Kern fertig | `ppc-preis`, `ppc-katalog` mit `ppc-feed` (CSV), Schutzregel 20 % (0.5.0/0.5.1); `ppc-kompat` (KOM-01, KOM-02), `ppc-lager` mit K-07, Lagerregel, Mindestlager und LAG-01, `ppc-aufgabe` „Offene Punkte“ (0.6.0, [07](../docs/07-import-preis.md), [38](../docs/38-mehrere-laeger-aufwand.md), [48](../docs/48-admin-aufgaben-lager-lieferanten.md)) | Abruf über HTTPS/SFTP (wartet auf V-10), XML und PRICAT, Lieferzeit-Historie, virtueller Distributor (AP-9) |
-| 5 Admin-App | offen | – | Admin-API Kern (AP-3), Fachendpunkte (AP-6), Ticket-Client (AP-4), Admin-MCP |
+| 5 Admin-App | Kern fertig | `ppc-admin`: Passkey-Anmeldung, vier Admin-Stufen, Sitzungen, Vorgänge der Stufe 4, nur Büronetz (0.7.0, AP-3, [13](../docs/13-administration.md)) | TLS vor dem Dienst, MDS3-Prüfung, Fachendpunkte (AP-6), Ticket-Client (AP-4), Admin-MCP, Windows-App |
 | 6 Buchführung, Bank | offen | – | `ppc-bank` (AP-7); `ppc-buerf` wartet auf O-01/O-25; Kunden und Aufträge auf Rechnung als Datenmodell vorab (AP-5) |
 
 Außerhalb der Wochen schon gebaut: CRADiPa-Anbindung SD-04, SD-07, SD-08 (`ppc-cradipa`, 0.4.0/0.4.1, [50](../docs/50-cradipa-anbindung.md)).
 
 **Bestätigt von Wolfgang Preier am 11.12.2026 (Auslegungen aus PPCShop 0.6.0):** Netzteil-Prüfung mit 75 W Grundlast und 20 % Reserve ([07](../docs/07-import-preis.md)); Lieferspanne x + 2 Tage bis zur Lieferprognose in Woche 9 ([07](../docs/07-import-preis.md)); offener Punkt „Mindestlager unterschritten“ nur, wenn frei + offen bestellt unter dem Mindestlager liegt ([48](../docs/48-admin-aufgaben-lager-lieferanten.md) §3.3). Am selben Tag freigegeben: die Arbeitspakete AP-0 bis AP-9 für die nächsten Schritte, je Paket ein Pull Request; Migrationsnummern 0009 bis 0014 sind den Paketen fest zugeordnet.
+
+**Bestätigt von Wolfgang Preier am 16.12.2026:** alle zehn Auslegungen der Belege aus PPCShop 0.8.0 ([12](../docs/12-buchfuehrung-bmd.md), [23](../docs/23-gestaltung.md)) und die Auslegungen A-ADM-01 bis A-ADM-07 der Admin-API aus 0.7.0 ([13](../docs/13-administration.md)). Arbeitspakete: AP-0, AP-1, AP-2 und AP-3 erledigt; als Nächstes AP-5 und AP-4.
 
 ## 18 Offene Punkte
 
@@ -2756,6 +2797,8 @@ Meldung an die Datenschutzbehörde binnen 72 Stunden, Benachrichtigung Betroffen
 ### Vorgaben, die noch fehlen
 
 Logo, Farben, Schriften und Bildsprache liefert PPC. Bis dahin entsteht ein schlichtes, gut lesbares Layout, das sich über CSS-Variablen anpassen lässt.
+
+**Belege (bestätigt von Wolfgang Preier am 16.12.2026):** Bis zur Vorgabe von PPC tragen die Belege oben rechts die Wortmarke „PPC“ mit „Penguin Power Communication“, Akzentfarbe Dunkelblau `#1f4e79` und die Schrift Source Sans 3 ([12](../docs/12-buchfuehrung-bmd.md), PPCShop `vorlagen/belege/beleg.typ`). Ein Logo ersetzt die Wortmarke, sobald es als Datei vorliegt.
 
 ### Seitenaufbau
 
@@ -10371,6 +10414,14 @@ Erst nach deiner Entscheidung werden die Punkte in den Plan übernommen (dann Fa
 ## Änderungen
 
 Ab Fassung 1.0.1 gilt: Jede Änderung, gleich von wem sie kommt (Wolfgang Preier oder weitere Prüfer), wird hier mit Wer, Was und Wann dokumentiert und bekommt die nächste Versionsnummer (Patch + 1).
+
+### 1.0.30 – 2026-12-16
+
+- Wer: Claude (Opus 5.5), nach Wolfgang Preiers Bestätigung vom 16.12.2026, 00:52 Uhr („Plan bitte nachziehen, alles dokumentieren“): alle zehn Auslegungen der Belege (PPCShop 0.8.0) und A-ADM-01 bis A-ADM-07 (PPCShop 0.7.0) „ok“.
+- Kap. 12: neuer Abschnitt „Stand der Umsetzung“ für die Belege (`ppc-docgen`, Migration 0009) mit den zehn bestätigten Auslegungen; Hinweis, dass die Belegnummern-Kreise RE, GU, LS, AU, MA, AN sind und „AR“ das BMD-Buchungssymbol ist.
+- Kap. 13: neuer Abschnitt „Stand der Umsetzung“ für die Admin-API (`ppc-admin`, Migration 0010) mit A-ADM-01 bis A-ADM-07.
+- Kap. 17: Woche 3 und Kern von Woche 5 fertig, Bestätigungen vom 16.12.2026, Arbeitspakete AP-0 bis AP-3 erledigt.
+- Kap. 06: Ereignistypen aus PPCShop 0.7.0 und 0.8.0. Kap. 23: Gestaltung der Belege bis zur Vorgabe von PPC.
 
 ### 1.0.29 – 2026-12-11
 
