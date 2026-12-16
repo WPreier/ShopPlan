@@ -2,9 +2,9 @@
 
 Planung, Spezifikation und Dokumentation von **PPCShop**, dem selbst gebauten Webshop von PPC (Pilgersdorf) für IT-Komplettsysteme, Peripherie, Hosting und eigene Software-Abos.
 
-**Aktuelle Fassung: 1.0.34 vom 16. Dezember 2026** (in Prüfung; jede Änderung bekommt eine neue Versionsnummer und einen Eintrag im [CHANGELOG](CHANGELOG.md))
+**Aktuelle Fassung: 1.0.35 vom 16. Dezember 2026** (in Prüfung; jede Änderung bekommt eine neue Versionsnummer und einen Eintrag im [CHANGELOG](CHANGELOG.md))
 
-[Risiken und CRA](docs/51-abnahme.md) · [Rollenproben, automatischer Gesamttest und Termine](docs/52-beratung-terminplan.md)
+[Risiken und CRA](docs/51-abnahme.md) · [Rollenproben, automatischer Gesamttest und Termine](docs/52-beratung-terminplan.md) · [Tiefenprüfung, Benchmark und KI-Terminplan](docs/54-tiefenpruefung-benchmark-ki-plan.md)
 
 ## Kurz gesagt
 
@@ -39,7 +39,7 @@ Planung, Spezifikation und Dokumentation von **PPCShop**, dem selbst gebauten We
 
 | Ordner | Inhalt |
 |---|---|
-| [`docs/`](docs/00-uebersicht.md) | Architektur und Umsetzungsplan in 47 Kapiteln, Einstieg: [00 Übersicht](docs/00-uebersicht.md) |
+| [`docs/`](docs/00-uebersicht.md) | Architektur und Umsetzungsplan in 55 Kapiteln (00 bis 54), Einstieg: [00 Übersicht](docs/00-uebersicht.md) |
 | [`recht/`](recht/README.md) | Rechtsregister mit allen Pflichten, Quellenliste, Download-Skripte für die Originaltexte (EUR-Lex, RIS) |
 | [`bmd/`](bmd/buerf-spezifikation.md) | BuErf-Spezifikation für die Steuerberatung und Entwurf der [BuErf-Brücke](bmd/bruecke/README.md) |
 | [`tests/`](tests/README.md) | Testkonzept, [Szenarienkatalog](tests/szenarien.md), [Testclient und Test-MCP](tests/testclient.md), [KI-Prüfprompt](tests/ki-pruefprompt.md) |
@@ -83,4 +83,4 @@ Die Texte sind bereits heruntergeladen und liegen im Drive-Ordner ShopPlan unter
 
 Die rechtlichen Abschnitte ordnen Pflichten der technischen Umsetzung zu und ersetzen keine Rechtsberatung.
 
-Co-Autor: OpenAI Codex
+Co-Autoren: OpenAI Codex, Google Antigravity (Gemini)

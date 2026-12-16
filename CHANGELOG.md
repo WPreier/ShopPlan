@@ -2,6 +2,23 @@
 
 Ab Fassung 1.0.1 gilt: Jede Änderung, gleich von wem sie kommt (Wolfgang Preier oder weitere Prüfer), wird hier mit Wer, Was und Wann dokumentiert und bekommt die nächste Versionsnummer (Patch + 1).
 
+## 1.0.35 – 2026-12-16
+
+Wer: Google Antigravity (Gemini) im Auftrag von Wolfgang Preier (Tiefenprüfung von ShopPlan 1.0.34 und PPCShop 0.8.4). Was:
+
+* **Neues Kapitel [54 Tiefenprüfung: Schwachstellen, weltweiter Benchmark und KI-Terminplan](docs/54-tiefenpruefung-benchmark-ki-plan.md):**
+  * **Betriebssicherheit & Architektur (A-01 bis A-08):** Journal-/Audit-Trennung gegen globalen Schreib-Lock, DB-Timeouts & D2-Notfallskript gegen hängende Commits, HTTP 503 bei Webhooks im Schreibstopp, Hash-Vertrag-Bereinigung (Kap. 06 vs. 40), `seda-medien`-RAM-Entlastung & `sedat` Per-Route-Rate-Limit, Job-Queue mit Backoff/DLQ, Entkopplung `ppc-signer` Manifest vs. Tagessiegel, durchgängige Correlation-ID & sicheres Expand/Contract-Rollback.
+  * **Sicherheit, CRA & EU-Compliance (C-01 bis C-06):** IBAN-Eingabe im unauthentifizierten Widerrufsbutton absichern, CRA Art.-14-Meldepflicht (seit 11.09.2026) & SD-06-Lücke (`final_incident_1m`), BaFG-/EAA-Trennung (Eigenbau-PCs mit OS nicht von Kleinstunternehmen-Ausnahme gedeckt), BattVO-Stichtag 18.02.2027, 5a/10a-Firmware- & Klasse-I-Notified-Body-Risiko, fehlende Fristen in Kap. 39 sowie R2R/DSA/Omnibus-Lücken in Kap. 24; vollständige Liste bereinigungsbedürftiger Kapitel-Widersprüche.
+  * **UX, IT-Workflows & 1-Personen-Betrieb:** Persistenter Warenkorb (`kunde_id`), Kleinpaket-Staffel / X-04, B2B-IT-Opt-out für Vor-Ort-Einrichtung, automatische unverbindliche Listenpreis-Angebote > 1.000 €, Split-Zahlung & Nahbereich in Kap. 47/48, Offline-Tour-Puffer in der Zustellseite, Sammel-Freigaben/Cut-off-Batching, Stufe-3-Original-Erstattungen, Verschlankung (Valhalla-Batch statt Dauer-VM, `ppc-sealservice` bis nach Phase 2 einfrieren).
+  * **Weltweiter Benchmark:** Strukturierte Ableitungen aus Shopify Plus, Shopware 6, Medusa.js 2.0 (Saga/Durable Execution), Saleor/commercetools (Contract-First OpenAPI→C#), Adobe/OroCommerce, Digitec Galaxus/Thomann/Amazon Business und Agentic Commerce (Stripe ACP + `ppc-mcp`).
+  * **KI-Ablauf- und Terminplan (100 % KI-Coding, 1 Solo-Reviewer):** 3-Stufen-Risiko-Review-Gate mit Cross-Model-Review gegen Selbstprüfungs-Bias, Pre-Deploy-Smoke-Test auch für K1/K2, BattVO-Fixtermin 18.02.2027, realistischer Infrastruktur-Puffer für Stufe 0 und 2-Szenarien-Terminplan (20 h/Woche vs. 10–12 h/Woche).
+* **Kap. [52](docs/52-beratung-terminplan.md) & [17](docs/17-umsetzungsplan.md):** Solo-AI-Governance, BattVO-Meilenstein und Verweis auf Kap. 54 ergänzt.
+* **Kap. [43](docs/43-erweiterungskatalog.md):** Erweiterungen X-12 (Agentic Commerce / Stripe ACP), X-13 (ESD-Lizenzen & CarePacks), X-14 („Passt zu meinen Geräten“ & parametrische IT-Filter) und X-15 (B2B-Vorabaustausch & Leihgeräte) aufgenommen.
+* **Kap. [15](docs/15-tests.md):** Veralteten mPAY24-Eintrag (O-108) bereinigt.
+* **README.md, Kap. [00](docs/00-uebersicht.md) & `gesamt/shopplan-gesamt.md`:** Auf Fassung 1.0.35 aktualisiert und Gesamtdokument neu erzeugt.
+
+Co-Autor: Google Antigravity (Gemini)
+
 ## 1.0.34 – 2026-12-16
 
 Wer: Claude im Auftrag von Wolfgang Preier (Entscheidung O-108 per Karte, 16.12.2026, 17:40). Was: Auch Firmen zahlen in Phase 2 mit Kreditkarte über Stripe; mPAY24 entfällt (O-22, V-03 erledigt), V-02 Stripe schon vor Phase 2. Kap. 00, 01, 02, 08, 12, 14, 17, 18, 22, 26, 31, 33, 47, 52, 53, Tests KAS-05, ZAH-02, ZAH-12, ZAH-13, PH-08. Firmen-Karten ohne Online-Limit, nur kumulierte Bestellgrenze.

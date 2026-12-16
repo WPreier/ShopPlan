@@ -1,6 +1,6 @@
 # 52 Rollenproben, automatischer Gesamttest und Termine
 
-Co-Autoren: OpenAI Codex (1.0.31), Claude (1.0.33) · 16.12.2026 · Vorschlag zu [17](17-umsetzungsplan.md) und [51](51-abnahme.md)
+Co-Autoren: OpenAI Codex (1.0.31), Claude (1.0.33), Google Antigravity (Gemini) (1.0.35) · 16.12.2026 · Vorschlag zu [17](17-umsetzungsplan.md), [51](51-abnahme.md) und [54](54-tiefenpruefung-benchmark-ki-plan.md)
 
 > **Geändert 1.0.33 (Vorgabe Wolfgang Preier, 16.12.2026):** Die sechs internationalen Vorbilder und der Chat-Pilot P-05 stehen jetzt als Idee **X-11** im [Erweiterungskatalog](43-erweiterungskatalog.md), frühestens nach Phase 3 (öffentlicher Privatshop). Prüfprotokolle werden nicht von Hand ausgefüllt: Der automatische Gesamttest ([26](26-gesamttest.md)) prüft alle Szenarien selbst und berichtet nur Abweichungen.
 
@@ -49,3 +49,11 @@ Annahme ab 04.01.2027 pro Woche 20 Stunden von Wolfgang für Prüfung und Freiga
 78 Kalenderwochen einschließlich sechs Wochen Reserve gegenüber dem bisherigen Richtwert von 48 Modulplanwochen. Kein zugesagter Liefertermin. Für den öffentlichen Start sind zehn zusätzliche Wochen veranschlagt. Bei 16 planbaren Stunden je Arbeitswoche ergeben sich bis dahin 896 Stunden in 56 Arbeitswochen zuzüglich sechs Pufferwochen. Bei nur zehn Stunden pro Woche und gleicher Reservequote verdoppelt sich die kapazitätsgebundene Dauer. Externe Wartezeit zusätzlich rechnen, soweit sie den kritischen Pfad trifft. Gesetzliche Termine bleiben fest.
 
 Die frühere Kapazitätsprobe für manuelle Erstproben (rund 150 Stunden) entfällt mit dem automatischen Gesamttest. Die Termine dieser Tabelle stammen aus der Annahme manueller Abnahme und werden nach den ersten vier Wochen automatischer Läufe (Ende Jänner 2027) neu gerechnet. Jeden Freitag zeigt der Abdeckungsbericht, wie viele A-Fälle der nächsten Phase noch fehlen; bei Überlauf zuerst Komfortfunktionen verschieben.
+
+### Ergänzung 1.0.35 · Steuerung bei 100 % KI-Coding und einer prüfenden Person
+
+Die vertiefte Prüfung dieses Ablauf- und Terminplans in [54 Abschnitt 4](54-tiefenpruefung-benchmark-ki-plan.md) ergänzt drei verbindliche Leitplanken:
+
+1. **Dreistufiges Risiko-Review-Gate gegen Selbstprüfungs-Bias:** Da Code und Tests von KI geschrieben werden, durchlaufen Standard-PRs (Stufe B) ein unabhängiges Cross-Model-Review; sicherheits- und finanzkritische PRs (Stufe C: `SECURITY DEFINER`, Krypto, Zahlung, Auth/Admin-Stufen, Migrationen, CRA-Meldeweg) gehen einzeln durch Wolfgangs Tiefenprüfung.
+2. **Zusätzliche Fixtermine und Infrastruktur-Puffer:** Der **BattVO-Stichtag 18.02.2027** (Entnehmbarkeit / Batteriepass) und die CRA-Scope-Klärung (O-43) sind im Vorlauf Q1 2027 fest einzutakten. Wegen offener Woche-1/2-Infrastruktur in `PPCShop/docs/stufe-0.md` (Staging, D2, WORM, TSA) ist für Stufe 0 realistischerweise +3 Wochen Puffer (Ende April 2027 bei 20 h/Woche) einzuplanen; ein zweites Szenario für **10–12 h/Woche** im laufenden IT-Alltag steht in [54 Abschnitt 4.4](54-tiefenpruefung-benchmark-ki-plan.md).
+3. **Vertrags- und Hotfix-Absicherung:** OpenAPI→C#-Codegenerierung gegen Rust/WPF-Drift sowie ein verpflichtender Pre-Deploy-Smoke-Test (< 2 min) auch für K1/K2-Hotfixes vor jedem produktiven Rollout.
