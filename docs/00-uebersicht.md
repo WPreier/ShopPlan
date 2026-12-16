@@ -1,6 +1,8 @@
 # 00 Übersicht
 
-Fassung 1.0.30 · Stand 16. Dezember 2026 · in Prüfung durch Wolfgang Preier und weitere Prüfer · ersetzt 1.0.29
+Fassung 1.0.31 · Stand 16. Dezember 2026 · in Prüfung durch Wolfgang Preier und weitere Prüfer · ersetzt 1.0.30
+
+> **1.0.31** · [Betriebsprüfung](51-abnahme.md) und [Terminplan mit Rollenproben](52-beratung-terminplan.md) zur Entscheidung.
 
 > **Fassung 1.0.30 (16.12.2026), Plan auf Stand PPCShop 0.8.1:** Kap. [12](12-buchfuehrung-bmd.md) Belege gebaut (`ppc-docgen`, PDF/A-3b, ebInterface 6.1 und Factur-X eingebettet, Peppol-UBL), Kap. [13](13-administration.md) Admin-API Kern gebaut (`ppc-admin`), Kap. [17](17-umsetzungsplan.md) Woche 3 und Kern von Woche 5 fertig, Kap. [06](06-journal.md) neue Ereignistypen, Kap. [23](23-gestaltung.md) Gestaltung der Belege. Wolfgangs Bestätigung vom 16.12.2026 eingetragen: zehn Auslegungen der Belege und A-ADM-01 bis A-ADM-07.
 >
@@ -181,3 +183,5 @@ Grundlage sind das [Review 0.0.1](../review/shopplan-review.md) und die Entschei
 | [50 CRADiPa im PPCShop](50-cradipa-anbindung.md) | Anbindung von CRADiPa über Schnittstellen statt Doppelentwicklung: Zuständigkeiten, entfallende Planteile, Verträge SD-04 bis SD-09 (Produktdaten, Packplatz/EPR, Überwachung, Web, Siegel, MCP), Befunde CR-01 bis CR-05 (neu 1.0.25) |
 | [Recht](../recht/README.md) | Rechtsregister |
 | [BMD](../bmd/buerf-spezifikation.md) | BuErf-Spezifikation und [Brücke](../bmd/bruecke/README.md) |
+
+Co-Autor: OpenAI Codex

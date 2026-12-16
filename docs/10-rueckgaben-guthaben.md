@@ -11,13 +11,13 @@
 | Rückgabe ohne Angabe von Gründen | kostenlose Abholung | Verkaufspreis |
 | Rückgabe wegen Defekt | kostenlose Abholung | Verkaufspreis + 10 % vom Bruttopreis (inkl. USt, die USt trägt PPC; O-07) |
 | Abholkosten höher als Einkaufswert | keine Abholung, Entsorgung (siehe unten) | wie oben |
-| Rücktritt eines Privatkunden nach FAGG | wie oben, gesetzliche Fristen | Verkaufspreis inkl. ursprünglicher Lieferkosten |
+| Rücktritt eines Privatkunden nach FAGG | wie oben, gesetzliche Fristen | Verkaufspreis und Lieferkosten nach § 14 FAGG |
 | Rücktritt bei Abo oder Hosting (Privat) | siehe [19](19-abos-hosting.md) | anteilig |
 
 ## Rechtliche Leitplanken
 
 1. **Widerrufsbutton:** Ab 1.10.2026 (Verträge ab diesem Tag) gibt es auf jeder Seite im Fuß die Schaltfläche **„Vertrag widerrufen“**. Sie ist **ohne Anmeldung** erreichbar. Das Formular fragt Name, Bestell- oder Vertragsnummer und E-Mail ab und wird mit **„Widerruf bestätigen“** abgeschickt. Die Eingangsbestätigung geht sofort per Mail mit PDF hinaus (§ 13a FAGG). RUECKTRITT_ERKLAERT. Rücktritte per Mail, Telefon oder Brief werden genauso erfasst.
-2. **Erstattung:** Spätestens 14 Tage nach Eingang, mit demselben Zahlungsmittel, einschließlich der ursprünglichen Lieferkosten (§ 14 FAGG). Der Betrag wird dem **Kundenguthaben** gutgeschrieben und normalerweise sofort aufs Bankkonto zurücküberwiesen; nie über mPAY24 oder Stripe. Wer mit Karte, Wallet oder eps gezahlt hat, stimmt dem ausdrücklich zu (Ablauf in [08](08-zahlung.md)).
+2. **Erstattung bei Verbraucherrücktritt:** Unverzüglich, spätestens binnen 14 Tagen ab Eingang, grundsätzlich mit demselben Zahlungsmittel. Nur ausdrücklich vereinbarte kostenfreie Alternative, kein Pflichtguthaben. Beim vollständigen Rücktritt Kosten der günstigsten angebotenen Standardlieferung einbeziehen. Bei Waren zulässiges Zurückbehalten bis Rückerhalt oder Versandnachweis prüfen, sofern PPC die Abholung nicht angeboten hat (§ 14 FAGG).
 3. **Gewährleistung:** Die Defekt-Gutschrift mit 10 % ist freiwillig. Die gesetzlichen Rechte bleiben unberührt; ab 1.10.2026 verlängert eine Verbesserung die Gewährleistung einmal um ein Jahr (§ 10 Abs 2a VGG).
 4. **Pakete** (Laptop-, Arbeitsplatz-, NAS-, Server-Pakete) gibt es **nur für Firmen** (O-19, 6.12.2026); für Firmen gilt kein gesetzliches Rücktrittsrecht. Privatkunden sehen Pakete nicht als bestellbar.
 5. **Guthaben:** verfällt nicht, nie bar, jederzeit kostenlos auszahlbar.
@@ -29,7 +29,7 @@
    - **Abholung:** Termin in einer Tour oder Paketabholung; RUECKNAHME in der Zustellseite mit Zustandsfotos.
    - **Keine Abholung:** Entsorgungsablauf.
 3. Gutschrift über GUTSCHRIFT_ERSTELLT mit eigener Nummer; Verkaufspreis und Defekt-Zuschlag getrennt ausgewiesen.
-4. Gutschrift ins Kundenguthaben (GUTHABEN_ZUGANG), danach normalerweise Rücküberweisung aufs Bankkonto (GUTHABEN_AUSZAHLUNG); auf Wunsch bleibt es für den nächsten Kauf stehen.
+4. Bei gesetzlichem Rücktritt gilt unmittelbar die Erstattungsregel oben. Bei freiwilliger Gutschrift ins Kundenguthaben (GUTHABEN_ZUGANG), danach normalerweise Rücküberweisung aufs Bankkonto (GUTHABEN_AUSZAHLUNG); auf Wunsch bleibt es für den nächsten Kauf stehen.
 5. Die zurückgenommene Einheit wird geprüft: wieder verkaufbar (als „geprüfte Rückläufer“ mit Hinweis), Reklamation beim Lieferanten oder Entsorgung.
 
 ## Reklamation beim Lieferanten (RMA)
@@ -75,3 +75,5 @@ Das Guthaben ist eine Verbindlichkeit gegenüber dem Kunden. Es ändert sich nur
 ## Buchung
 
 Gutschriften haben eigene, fortlaufende Nummern. **Defekt-Zuschlag (O-07, 6.12.2026):** 10 % vom Bruttoverkaufspreis, als Betrag einschließlich USt ausgezahlt; die USt trägt PPC, der Kunde bekommt den vollen Betrag. Auf der Gutschrift steht der Zuschlag getrennt vom Verkaufspreis. Das Erlös- bzw. Aufwandskonto legt die Steuerberatung fest (V-01).
+
+Co-Autor: OpenAI Codex

@@ -2,7 +2,9 @@
 
 Planung, Spezifikation und Dokumentation von **PPCShop**, dem selbst gebauten Webshop von PPC (Pilgersdorf) für IT-Komplettsysteme, Peripherie, Hosting und eigene Software-Abos.
 
-**Aktuelle Fassung: 1.0.30 vom 16. Dezember 2026** (in Prüfung; jede Änderung bekommt eine neue Versionsnummer und einen Eintrag im [CHANGELOG](CHANGELOG.md))
+**Aktuelle Fassung: 1.0.31 vom 16. Dezember 2026** (in Prüfung; jede Änderung bekommt eine neue Versionsnummer und einen Eintrag im [CHANGELOG](CHANGELOG.md))
+
+[Risiken und CRA](docs/51-abnahme.md) · [Beratung, Rollenproben und Termine](docs/52-beratung-terminplan.md)
 
 ## Kurz gesagt
 
@@ -80,3 +82,5 @@ Die Texte sind bereits heruntergeladen und liegen im Drive-Ordner ShopPlan unter
 ## Hinweis
 
 Die rechtlichen Abschnitte ordnen Pflichten der technischen Umsetzung zu und ersetzen keine Rechtsberatung.
+
+Co-Autor: OpenAI Codex

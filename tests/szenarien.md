@@ -155,8 +155,8 @@ Jedes Szenario hat eine ID, eine Priorität (A = muss vor Start grün sein, B = 
 | ID | P | Ablauf | Erwartung | Grundlage |
 |---|---|---|---|---|
 | RUE-01 | A | Widerrufsbutton am Tag 10 | sofortige Eingangsbestätigung mit Zeitpunkt, RUECKTRITT_ERKLAERT | § 13a FAGG |
-| RUE-02 | A | Widerrufsbutton am Tag 15 | Hinweis Frist abgelaufen, Weiterleitung an Support | § 11 FAGG |
-| RUE-03 | A | Erstattung nach Rücktritt | spätestens Tag 14 nach Eingang, per Überweisung aufs Konto, inkl. Hinlieferkosten; bei Kartenzahlung nur mit ausdrücklicher Zustimmung | § 14 FAGG |
+| RUE-02 | A | Widerrufsbutton am Tag 15 nach bestätigtem Fristbeginn bei nachweislich abgelaufener Frist | Hinweis Frist abgelaufen, Weiterleitung an Support | § 11 FAGG |
+| RUE-03 | A | Vollständiger Rücktritt mit angebotener Abholung | unverzüglich, spätestens binnen 14 Tagen ab Eingang, ursprüngliches Zahlungsmittel inkl. Standardlieferkosten, andere kostenfreie Methode nur ausdrücklich vereinbart | § 14 FAGG |
 | RUE-04 | A | Rückgabe wegen Defekt | Gutschrift Verkaufspreis + 10 % | Plan |
 | RUE-05 | A | Abholkosten > Einkaufswert | keine Abholung, Entsorgungsablauf, Gutschrift | Plan |
 | RUE-06 | A | Privatkunde hat mit Karte gezahlt und stimmt der Erstattung aufs Konto zu | Zustimmung mit Zeitpunkt (ERSTATTUNGSWEG_VEREINBART), Überweisung binnen 14 Tagen | § 14 FAGG |
@@ -568,3 +568,15 @@ Alle Szenarien laufen mit gesteuerter Uhr und den Simulatoren aus ShopTest ([47]
 | RF-31 | A | Preisfreigabe ausstehend, Mindestaufschlag unterschritten (A-26) | Artikel „vorübergehend nicht bestellbar“ bis zur Freigabe (O-94) |
 | RF-32 | A | Kein Lieferant mehr, Admin entscheidet 2 Werktage nicht | kritisch nach 1 Werktag, Mail an Wolfgang; nach 2 Werktagen Verzögerungs-Mail an den Kunden; keine Stornierung |
 | RF-33 | A | Admin erledigt einen offenen Punkt | IT-Ticket automatisch geschlossen und „erledigt“; IT-Ticket-ID mit Link bei Admin-Aktion, Auftragsakte und Journal |
+
+## Durchgängige Proben aus Kapitel 51 und 52
+
+| ID | P | Ablauf | Erwartung |
+|---|---|---|---|
+| P-01 | A | Freitag ohne Adminzugriff beide CRA-Fallarten üben | zwei getrennte Fristen, Vertretung erreicht, Probequittungen abgeglichen |
+| P-02 | A | Lieferant korrigiert Bestand und bietet Ersatz an | kein alter Bestand, Ersatz nur nach Freigabe, Rückruf vollständig |
+| P-03 | B | 141 EUR Zahlung mit zwei Retouren und doppelter Nachricht | nach Klärung 90 und 51 EUR genau einmal, BMD abgestimmt |
+| P-04 | A | Wechsel von AT in gesperrtes Lieferland | Bestellung bis zur vollständigen Länderprüfung blockiert |
+| P-05 | A | Beratung mit abgelaufenem Link, Ticketdienst und KI aus | keine fremden Daten, lokale Anfrage genau einmal, Übergabe nach Wiederanlauf |
+
+Co-Autor: OpenAI Codex
