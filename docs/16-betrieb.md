@@ -89,3 +89,18 @@ Aktive Proben, Rauchtest in der Produktion und die öffentliche Statusseite steh
 Anlauf und Herunterfahren, Notbetrieb „Shop geschlossen“ und Nur-Lese-Betrieb, Wiederanlauf aus dem Nichts, Schlüsselwechsel (ppc-signer, EBICS, HMAC), Wiederherstellung, Rückschalten einer Seiten-Generation, Journal-Alarm, CRA-Meldung, Datenschutzvorfall (72 Stunden), Monatsabschluss, Übergabe an die Steuerberatung, OSS-Quartal, Inventur, Leistungssperre und Entsperrung.
 
 Co-Autor: OpenAI Codex
+
+## Dienstadressen für Staging und Betrieb
+
+| Dienst | Adresse oder Referenz | Abnahme |
+|---|---|---|
+| sedat | öffentliche Shop-Hosts auf HTTPS 443 | einziger öffentlicher Eingang, aktive Version und Routen nach Kapitel 28 prüfen |
+| seda Seiten und Medien | 127.0.0.1:9081 und :9082 | Beispiel aus Kapitel 03, nur lokal |
+| seda Metriken | 127.0.0.1:9181 für Seiten | separaten Medien-Metrikport konfigurieren, keine Doppelbelegung |
+| ppc-admin | 127.0.0.1:8095 | HTTP im aktuellen Aufbau, TLS davor gemäß A-ADM-06 vor Stufe 0 |
+| cradipa-edge | 127.0.0.1:8787 als Beispiel | tatsächliche Basisadresse intern konfigurieren und gegen SD-04 bis SD-09 prüfen |
+| ppc-signer | 10.10.0.20:8443 laut Dienstvorlage | interne Beispieladresse, Transport und Erreichbarkeit getrennt prüfen |
+| ppc-payhook | pay.ppcshop.online über sedat | internes Ziel vor Phase 2 festlegen, Schreibstopp nach Kapitel 40 |
+| M-Con, KMBHelp, ecosio, TSA und WORM | Basisadresse pro Umgebung aus dem jeweiligen Vertrag | IF-11/13/05/30/16, Zuordnung und Rückkanäle vor Aktivierung testen |
+
+Keine geheimen Zugangsdaten ins Verzeichnis. Ein Port allein belegt weder TLS noch eine aktive Bereitstellung.

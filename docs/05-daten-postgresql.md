@@ -56,9 +56,9 @@ Rollen:
 |---|---|---|---|
 | `sitzung` | Sitzung (Kunde, Rolle, CSRF-Token) | Ende nach Abschiedssignal + 2 min oder 1 h ohne Lebenszeichen, max. 12 h (O-98, [47](47-ablaeufe-rueckfaelle.md) A-03) | `UNLOGGED` (geht beim Wechsel auf den Bereitschaftsknoten verloren; Kunden melden sich neu an) |
 | `warenkorb` | Warenkorb der Sitzung, auch per CSV hochgeladen; MCP- und Mail-Entwürfe liegen als Bestellliste „Entwurf“ im Schema `liste` | wird mit der Sitzung gelöscht (1.0.16) | normal (repliziert) |
-| `preis_cache` | berechneter Preis je Artikel und Kondition | bis zur nächsten Preisveröffentlichung | `UNLOGGED` |
+| Preis-Cache | pro Prozess in ppc-core laut O-80, keine Tabelle | Invalidierung über LISTEN/NOTIFY und Versionsprüfung vor Kauf, bei Verbindungsverlust leeren | neu aufbaubar |
 | `altcha` | verbrauchte ALTCHA-Aufgaben (gemeinsam für tannbru und ppc-edge) | bis Ablauf | `UNLOGGED` |
-| `uebergabecode` | Einmal-Code der Signierseite für den Empfänger | 15 Minuten, einmalig | normal |
+| `uebergabecode` | Einmal-Code der Signierseite für den Empfänger | 10 Minuten, einmalig (ETI-07) | normal |
 | `sperre` | Sperre gegen parallele Läufe (zusätzlich Advisory Locks) | Laufzeit | normal |
 
 Rate-Limits je IP und je Route macht sedat ([28](28-eingang-sedat-cluster.md)); Rate-Limits je Konto (Anmeldung, Bestellgrenze) zählt ppc-core in PostgreSQL. Ein Aufräumlauf löscht abgelaufene Zeilen jede Minute.

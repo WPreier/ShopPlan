@@ -38,9 +38,10 @@ Jede Tabelle und jedes WORM-Objekt bekommt im Schema eine Spalte bzw. ein Merkma
 | Passwortsafe-Einträge | C | bis der Kunde sie löscht oder 30 Tage nach Vertragsende | Vertrag |
 | Tickets | C | 3 Jahre nach Abschluss | Verjährung § 1489 ABGB |
 | KI-Anfragen, KI-Entwürfe, Angebotsanfragen ohne Konto | C | **90 Tage**; wird daraus eine Bestellung, gilt Klasse A | lit b, lit f |
+| MCP-Entwurf und Übernahmelinks | C | Link höchstens 7 Tage, keine Reservierung. MCP-Entwurf danach löschen, sofern nicht ausdrücklich als Liste übernommen. | lit b |
 | Mail-Bestellungen als Entwurf | C | 90 Tage; nach Bestellung Klasse A | lit b |
 | Server-Logs | C | IP nach 24 h gekürzt, vollständige Logs 7 Tage | lit f |
-| Sitzungen, Warenkörbe | C | Sitzung max. 12 h, Warenkorb 7 Tage (angemeldet 90 Tage) | lit b |
+| Sitzungen, Warenkörbe | C | Warenkorb endet mit der Sitzung, auch angemeldet. O-98: Abmeldung sofort, Abschied ohne Folgeanfrage nach 2 min, ohne Signal nach 1 h ohne Lebenszeichen, absolute Grenze 12 h | lit b |
 | Sicherungen (Backups) | wie Inhalt | täglich 30 Tage, monatlich 12 Monate; danach gelöscht | Regel 6 |
 
 ## Die zehn Regeln
@@ -82,3 +83,11 @@ Jede Tabelle und jedes WORM-Objekt bekommt im Schema eine Spalte bzw. ein Merkma
 
 - O-78 ist entschieden (7.12.2026): die Regeln gelten so.
 - Rechtsprüfung der Fristen mit der Steuerberatung (V-25).
+
+## Zusätzliche Löschprüfungen vor Freigabe
+
+* Personenbezug im Register der Produktsicherheitsbeschwerden auf erforderliche Angaben und Dauer beschränken, höchstens fünf Jahre nach Eintrag gemäß [GPSR Art. 9 und 11](https://eur-lex.europa.eu/legal-content/DE/ALL/?uri=CELEX%3A32023R0988). Andere Dokumentationszwecke separat zuordnen.
+* CRA-Akten nach Artikel 13 mit Inverkehrbringen und Unterstützungsdauer verknüpfen. Andere CE- und Verpackungsakten je Rolle, Rechtsakt, Einweg oder Mehrweg und Fristbeginn gemäß Kapitel 44 und 45 separat führen. Vor V-09 keine pauschale Löschung über die Rechnungsfrist.
+* Anfragetexte von technischen KI-Metadaten trennen. 90 Tage für Entwürfe, sechs Monate für das freiwillige technische Prüfprotokoll nach Kapitel 44 ohne Klartext-Kundendaten. Technische Auditdaten mit vorgeschlagenen 30 Tagen getrennt von sieben Tagen Serverlog und gesetzlichen Journalfristen prüfen. Je Klasse Fristbeginn, Löschlauf und Wiederanlauf nach Restore testen.
+
+Co-Autor: OpenAI Codex

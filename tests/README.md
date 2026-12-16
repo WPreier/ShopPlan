@@ -1,6 +1,6 @@
 # Testkonzept PPCShop
 
-Der Index erkennt eigenständige Testdateien und Testverzeichnisse, auch Verweise in Kommentaren. Inline-Tests in Produktivdateien bleiben bewusst außen vor. Ganze IDs sind erforderlich, Bereiche werden im Quelltext nicht aufgefächert. JSON-Schlüssel `referenziert` ersetzt `automatisiert`. Exit 1 bedeutet fehlende A-Verweise. Ein erfolgreicher Indexlauf ersetzt keinen CI-Testbericht. Regression mit `node tests/abdeckung.test.mjs`.
+Der Index erkennt eigenständige Testdateien und Testverzeichnisse, auch Verweise in Kommentaren. Rust-Inline-Tests werden nur mit einer eigenen Kommentarzeile `// Szenario ID` direkt vor dem Testattribut erkannt. Prüfskripte im Verzeichnis ci werden ebenfalls durchsucht. Als Pfad den tatsächlichen Checkout angeben, beispielsweise ../ShopTest oder ../shoptest. Ganze IDs sind erforderlich, Bereiche werden im Quelltext nicht aufgefächert. JSON-Schlüssel `referenziert` ersetzt `automatisiert`. Exit 1 bedeutet fehlende A-Verweise. Ein erfolgreicher Indexlauf ersetzt keinen CI-Testbericht. Regression mit `node tests/abdeckung.test.mjs`.
 
 Stand 5.12.2026
 
@@ -30,7 +30,7 @@ Ziel: **Jede Funktion, jede API und jedes MCP-Werkzeug wird automatisch geprüft
 | 8 Last | 200 gleichzeitige Besucher, 20 gleichzeitige Bestellungen, seda-Speicherbudget | `goose` (Rust) | vor jedem Start und monatlich |
 | 9 KI-Prüfung | erkundendes Testen aller Szenarien, Rechtsprüfung der Seiten | KI-Agent mit `ppc-test-mcp` und Browser | wöchentlich und vor jedem Start |
 | 10 Sicherheit | Selbstangriff `ppc-angriff` (automatisch) und Angriffstag je Angreifer (von Hand), [32](../docs/32-selbstangriff-sicherheit.md) | ShopTest, `testssl.sh`, `nuclei`, `ffuf`; Grundlage: Ebenen 2, 4, 5 | automatisch in jedem Gesamttest; von Hand vierteljährlich |
-| 11 Rauchtest | alle Funktionen und alle Schnittstellen IF-01 bis IF-24 hin und zurück gegen Simulatoren, [31](../docs/31-schnittstellentests-risiko.md) | ShopTest | **nach jeder Änderung**, unter 10 Minuten; in der Produktion alle 5 Minuten als Probe |
+| 11 Rauchtest | IF-01 und IF-03 bis IF-30 je nach Vertrag mit Simulator, Testinstanz oder synthetischer Probe, [31](../docs/31-schnittstellentests-risiko.md) | ShopTest | **nach jeder Änderung**, unter 10 Minuten; in der Produktion alle 5 Minuten als Probe |
 | 12 Gesamttest | kompletter Ablauf mit virtuellen Systemen, [26](../docs/26-gesamttest.md) | ShopTest | vor Start, Monats-Release und Umbau, jede Nacht; bei Fehlerbehebungen nur bei Hinweis auf andere Teile |
 | 13 Rückfalltest | Update und Rückfall auf die Vorversion, [36](../docs/36-release-zyklus-rueckfall.md) | ShopTest | bei jeder Major-Version und auf Wunsch des Entwicklers |
 

@@ -16,7 +16,7 @@
 |---|---|---|---|
 | Rechnung | Bankeingang mit Zahlungsreferenz nach Rechnungsstellung | Phase 1 Direktkunden, Phase 2 freigegebene Firmen | Kontoführung |
 | Direktüberweisung | Vorkasse mit EPC-QR und Bankabgleich | Phase 2 Firmen | Kontoführung |
-| SEPA-Lastschrift | Firmenmandat und pain.008 direkt über Bank | Phase 2 Firmen | O-14 |
+| SEPA-Lastschrift | Firmenmandat und pain.008 über die Bank, Verfahren vor Phase 2 gemäß O-110 freigeben | Phase 2 Firmen | O-14 |
 | Kreditkarte (alle Marken, die Stripe für PPC freischaltet) | **Stripe** (`pay-stripe`) | Phase 2 Firmen, ohne Online-Limit | V-02, O-108 |
 | Direktüberweisung, SEPA-Lastschrift (CORE) | wie bei Firmen, Mandat des Kunden | Phase 3 Laufkundschaft und Private, ohne Online-Limit | O-14 |
 | Karte, Klarna, PayPal | **Stripe** (ein Plugin `pay-stripe`) | Phase 3 Laufkundschaft und Private bis inkl. 1.000 € brutto | V-02, O-107 |

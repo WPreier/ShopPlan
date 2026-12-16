@@ -1,5 +1,7 @@
 # 03 Webseiten und seda
 
+**Versionsbezug 16.12.2026:** Für den Eingang sedat ist 0.3.1 (d1f7d41) der geprüfte Quellstand. Ab 0.2.11 existieren Ratenlimits je Route. Ältere Angaben dokumentieren frühere Ausbaustände. Die aktive Version und Konfiguration vor Freigabe nachweisen. Das statische Backend seda wird separat versioniert.
+
 > **Verbindlich (seit 1.0.5):** Verbindlich ist der Preis, den ppc-core in Warenkorb und Kasse berechnet; jede Seite trägt Preisversion und Zeitpunkt. „Ohne JavaScript“ gilt für Katalog, Suche, Warenkorb, Widerruf und Konto-Lesen (Progressive Enhancement); Passkeys, Zahlungsseiten und Zustellseite brauchen JavaScript ([42](42-geschaeftsregeln-ablaeufe.md), Abschnitt 3 und 9).
 
 ## Erzeugung der Seiten
@@ -104,6 +106,8 @@ Ohne Laden bei Bedarf braucht die Edge-VM damit **etwa 32 GB Arbeitsspeicher** (
 
 ```toml
 # /etc/seda/seiten.toml  (zweite Datei /etc/seda/medien.toml analog, Port 9082, 14 GiB)
+
+**Versionsbezug 16.12.2026:** Für den Eingang sedat ist 0.3.1 (d1f7d41) der geprüfte Quellstand. Ab 0.2.11 existieren Ratenlimits je Route. Ältere Angaben dokumentieren frühere Ausbaustände. Die aktive Version und Konfiguration vor Freigabe nachweisen. Das statische Backend seda wird separat versioniert.
 schema_version = 2
 
 [sites.seiten]
@@ -142,3 +146,5 @@ Die Content-Security-Policy erlaubt nur eigene Skripte, kein Inline-Skript.
 3. Hat sich ein Preis seit dem Seitenaufruf geändert, zeigt die Kasse den neuen Preis vor dem Bestellbutton.
 4. Streichpreise nur mit dem 30-Tage-Tiefstpreis aus dem Journal.
 5. Angemeldete Firmen sehen ihre Konditionen über `konto.ppcshop.online/api/preise`; ohne JavaScript den Listenpreis.
+
+Co-Autor: OpenAI Codex

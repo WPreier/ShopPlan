@@ -27,7 +27,7 @@ Eine Abkürzung („nur das Geänderte testen“) gibt es beim Rauchtest nicht; 
 | Nr. | Schnittstelle | Simulator ohne Partner | Prüfung ausgehend | Prüfung eingehend | Manueller Schritt |
 |---|---|---|---|---|---|
 | IF-01 | **Stripe** (Apple Pay, Google Pay) | `stripe-sim`: REST wie Stripe, Webhooks mit echter Signatur über Test-Geheimnis; zusätzlich Stripe-Testmodus | Betrag, Währung, Idempotenz-Schlüssel, Metadaten | Webhook gültig, doppelt, falsch signiert, zu alt; Zahlung erfolgreich, abgelehnt, 3-D Secure, Rückbuchung | Apple Pay auf echtem Gerät einmal je Release |
-| IF-02 | ~~mPAY24~~ **entfällt (O-108)**; nur falls Stripe als Rückfall ersetzt werden muss | `mpay24-sim`: SOAP wie mPAY24, PayPage als Testseite; zusätzlich mPAY24-Testsystem | XML gegen WSDL, Betrag, Bestellnummer, Prüfsumme | Benachrichtigung bestätigt, abgelehnt, abgebrochen, doppelt; Karten-Rückleitung | Visa und Mastercard im Testsystem |
+| IF-02 | Entfallen nach O-108 | Nummer reserviert | kein Aufruf | kein aktiver Testfall | – |
 | IF-03 | **Bank / EBICS** (Sparkasse) | **virtuelle Bank `ebics-sim`** (Abschnitt „Virtuelle Bank und virtueller Paketdienst“, O-87): EBICS 3.0 mit Testschlüsseln, nimmt pain.001/pain.008 an, liefert camt.053/054, Rücklastschriften (pacs.004-Gründe); bis 2027 auch der Dateiweg über George | pain-Dateien gegen Schema und Regeln (IBAN, Mandat, Fälligkeit, Summen) | camt-Abgleich: Zahlung zugeordnet, Teilzahlung, Überzahlung, unbekannt, Rücklastschrift | INI-Brief einmalig; echter Kontoauszugsabruf (HAC/BTD) wöchentlich ohne Auftrag |
 | IF-04 | **SEPA-Lastschrift** | wie IF-03 | Vorabinformation verschickt, Frist eingehalten | Rücklastschrift → Mahnstufe, Sperre | – |
 | IF-05 | **Peppol über ecosio** | `peppol-sim`: Schnittstelle wie die ecosio-API, prüft UBL gegen EN 16931 und Peppol BIS 3.0 (Schematron) | UBL valide, Empfänger-ID, Prüfsummen | Zustellbestätigung, Ablehnung (Message Level Response), Eingangsrechnung eines Lieferanten | Testteilnehmer bei ecosio (V-14) |
@@ -38,7 +38,7 @@ Eine Abkürzung („nur das Geänderte testen“) gibt es beim Rauchtest nicht; 
 | IF-10 | **Crawler-Quellen** | gespeicherte Testseiten | `robots.txt` beachtet, Abstand eingehalten | Preis erkannt, Seite geändert → Warnung statt falscher Preis | Prüfung neuer Quellen vor Freigabe |
 | IF-11 | **Mail** (M-Con, SMTP) | M-Con-Testinstanz und Mailpit gemäß [55](55-technik-phase-1.md) | HMAC v2, Idempotenz, Absender, DKIM, Text, Links, Anhänge | Statusabfrage, signierte Ereignisse, blockierte Nachricht, getrennte Zustellbestätigung | – |
 | IF-12 | **Push** (APNs, FCM) | Push-Simulator; `simctl push`, Emulator | Inhalt ohne Personendaten | Token ungültig → abgemeldet | Push auf echtem Gerät je Release |
-| IF-13 | **Ticketsystem** | Stub mit gleicher Schnittstelle | Übergabe vollständig | Rückmeldung Ticketnummer | – |
+| IF-13 | **Ticketsystem** | Stub mit gleicher Schnittstelle | Übergabe mit stabiler shop_ref | Ticketnummer, Doppelmeldung, 409 und Folgeticket gemäß RF-30 | – |
 | IF-14 | **Steuerberatung / BMD** (BuErf) | BuErf-Brücke im Prüfmodus | Paket signiert, Summen stimmen, Schema | Prüfbericht der Brücke | Testimport bei der Steuerberatung (V-01) |
 | IF-15 | **Let's Encrypt / DNS** | Pebble (Test-ACME) und eigener Test-DNS | Anfragen, DNS-01-Einträge | Zertifikat, Ablauf, ARI-Erneuerung, Fehler | – |
 | IF-16 | **WORM-Speicher** | MinIO mit Object Lock im Testbetrieb | Objekt mit Sperrfrist | Löschen schlägt fehl (muss!) | – |
@@ -54,6 +54,8 @@ Eine Abkürzung („nur das Geänderte testen“) gibt es beim Rauchtest nicht; 
 | IF-26 | **Meldewege** (ENISA-Plattform, Datenschutzbehörde, Safety Business Gateway, Verpackungs- und EAG-Meldungen) | Formular-Export als Datei; Prüfung der Pflichtfelder und Fristen | Inhalt vollständig, Frist eingehalten | Bestätigung wird manuell erfasst | Absenden immer manuell (Stufe 3) |
 | IF-27 | Klarna über Stripe | Stripe-Testmodus | Auftrag, Betrag, Grenzwert | Status, Doppelmeldung, Abbruch, Erstattung | Abrechnung prüfen |
 | IF-28 | PayPal über Stripe | Stripe-Testmodus | Auftrag, Betrag, Grenzwert | Status, Doppelmeldung, Abbruch, Erstattung | Abrechnung prüfen |
+| IF-29 | CRADiPa SD-04 bis SD-09 | festgelegter echter Teststand gemäß Kapitel 50 | Produkt, Packplatz, Monitoring, Pass, Nachweis und Werkzeuge nach Teilvertrag | Fehler, Zeitgrenze, Status und Idempotenz je Teilweg | SD-04 bis 07 gemäß CI, 08 und 09 gesondert nachweisen |
+| IF-30 | Zeitstempel SD-02 | tsa-sim | Anfrage zum vorgesehenen Hash | Signatur, Hashbindung, Zeit, unbekannter Aussteller und Ausfall | T3 mit V-39 vor Stufe 0 |
 
 ## Virtuelle Bank und virtueller Paketdienst (O-87, neu 1.0.10)
 
@@ -126,12 +128,12 @@ Bewertung: **Eintritt** und **Auswirkung** je 1 (gering) bis 5 (sehr hoch), Risi
 | WORM | S4 | Löschen von Belegen | 1 | 5 | 5 | Compliance-Modus, eigener Zugang, monatlicher Löschversuch-Test | 1 |
 | Routendienst | S1 | falsche Ankunftszeit | 3 | 1 | 3 | Rückfallschätzung | 1 |
 | Drucker | S2 | falsches Etikett, Drucker als Einfallstor im LAN | 2 | 3 | 6 | eigenes Netzsegment, kein Internet, Firmware aktuell | 2 |
-| Apps | S3 | gefälschte App, gestohlenes Zustellgerät | 2 | 4 | 8 | Geräteschlüssel, Passkey, Sperre aus der Admin-App | 2 |
+| Apps | S3 | gefälschte App, gestohlenes Zustellgerät | 2 | 4 | 8 | Browser-Sitzung, Passkey, Widerruf in der Admin-App | 2 |
 | Web, MCP | S3 | Angriff aus dem Internet | 5 | 4 | 20 | [32](32-selbstangriff-sicherheit.md), sedat, Limits | 5 (mittel) |
 | Datenbank, Journal, Signierdienst | S4 | Manipulation, Verlust | 1 | 5 | 5 | Rechte-Trennung, Hash-Kette, Siegel, WORM, PITR | 1 |
 
 Die höchsten Restrisiken (Web/MCP, Feeds, Zahlung) bekommen die meisten Testfälle und die engmaschigste Überwachung.
 
-IF-27 und IF-28 werden mit RAU-27 und RAU-28 geprüft. IF-01 bis IF-24 entsprechen den Rauchtest-Fällen RAU-01 bis RAU-24 in [tests/szenarien.md](../tests/szenarien.md).
+IF-01 sowie IF-03 bis IF-30 tragen gleich nummerierte RAU-Fälle. IF-02 und RAU-02 bleiben entfallen. Unfertige Teilverträge als offen ausweisen. Keine echten Meldungen oder Zahlungen im Rauchtest.
 
 Co-Autor: OpenAI Codex

@@ -69,3 +69,9 @@ Die Geräteakte entsteht aus dem Journal (Einheit, Seriennummer, Verkauf, Überg
 - Ein **Löschregister** verhindert, dass eine Wiederherstellung aus einer Sicherung ein gelöschtes Konto zurückbringt.
 
 Co-Autor: OpenAI Codex
+
+## Übernahme der Direktkunden · AP-14
+
+O-40 ist vor dem ersten Echtdatenlauf zu klären. Quellsystem und verantwortliche Person je Datenbestand, Exportformat, Stichtag, Nummernkreise und Abstimmung mit der Steuerberatung festhalten. Alt-Kundennummer dauerhaft eindeutig auf die Shop-ID abbilden. Offene Posten mit Wertstellung, Währung und Restbetrag sowie laufende Verträge mit nächstem Abrechnungstag und letztem fakturierten Zeitraum separat zuordnen. Doppelte Fakturierung an der Zeitgrenze ausschließen.
+
+Erst Probelauf mit synthetischen Daten, dann kontrollierte Stichtagsübernahme einschließlich zwischenzeitlicher Änderungen. Differenzen vor Freigabe klären. Keine Einladung vor bestätigter Identität und Abstimmung der Summen. Kein automatischer Versand von Altbelegen. ALT-01 bis ALT-03 prüfen Abbruch und Wiederanlauf. Siehe [55](55-technik-phase-1.md).

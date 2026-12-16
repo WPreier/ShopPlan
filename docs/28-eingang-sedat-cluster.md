@@ -1,8 +1,10 @@
 # 28 Eingang: sedat zentral oder getrennt, sedat als n:m-Cluster, Routendienst
 
+**Versionsbezug 16.12.2026:** Für den Eingang sedat ist 0.3.1 (d1f7d41) der geprüfte Quellstand. Ab 0.2.11 existieren Ratenlimits je Route. Ältere Angaben dokumentieren frühere Ausbaustände. Die aktive Version und Konfiguration vor Freigabe nachweisen. Das statische Backend seda wird separat versioniert.
+
 **Auftrag (6.12.2026):** Bewerten, ob sedat als **zentraler Eintrittspunkt für alle Dienste** taugt, im Gegensatz zu getrennten Eingängen je Dienst mit sedat nur für die Webseiten. Dazu überlegen, sedat zu einem **n:m-Cluster mit Lastverteilung** auszubauen. Für den Routenplaner (O-55) bewerten, ob ein eigener Dienst einfacher, sicherer und billiger ist als ein Ausbau von sedat.
 
-## Was sedat 0.2.4 konnte (geprüft am Code, Stand 6.12.2026; aktueller Stand 0.2.10 siehe unten)
+## Was sedat 0.2.4 konnte (geprüft am Code, Stand 6.12.2026; damaliger Stand 0.2.10 siehe unten)
 
 | Fähigkeit | Stand |
 |---|---|

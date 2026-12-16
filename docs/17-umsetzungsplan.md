@@ -33,7 +33,7 @@ Was keine KI verkürzt, sind Antworten und Freigaben von Partnern. Die Vorlaufpu
 | V-15 | Preisportale | Händlerkonten Geizhals, idealo, Google Merchant Center | Woche 14 |
 | V-16 | Code-Signing | OV-Zertifikat bei DigiCert oder GlobalSign bestellen (Validierung der Firma dauert Tage bis Wochen) (O-41) | Woche 5 |
 | V-17 | Apple, Google | D-U-N-S-Nummer, Apple Developer Program und Google-Play-Konsole als Organisation; Mac mini kaufen (O-57) | **später** (mit der App) |
-| V-18 | sedat (Wolfgang) | Ausbau zum n:m-IP-Frontend-Proxy: **erledigt** (sedat 0.2.10, geprüft 8.12.2026, [28](28-eingang-sedat-cluster.md)); S-07 derzeit nicht umgesetzt, ein aktiver Knoten plus Failover (O-86) | erledigt |
+| V-18 | sedat (Wolfgang) | Ausbau zum n:m-IP-Frontend-Proxy: **erledigt** (historisch 0.2.10, Quellstand jetzt 0.3.1 laut Kapitel 28, [28](28-eingang-sedat-cluster.md)); S-07 derzeit nicht umgesetzt, ein aktiver Knoten plus Failover (O-86) | erledigt |
 | V-19 | Externer Anbieter | kleine VM in der EU für Statusseite und Proben (O-63) | Woche 7 |
 | V-20 | Wolfgang Preier | PC für die lokale Sicherung einrichten, `ppc-spiegel` täglich, zwei verschlüsselte externe Datenträger ([30](30-lokale-sicherung.md)) | Woche 1 |
 | V-21 | Meta | WhatsApp-Business-Konto und Nummer für die Kontobestätigung (O-69) | Woche 8 |
@@ -69,7 +69,7 @@ Die alten Startnummern 0 bis 5 entsprechen diesen Stufen. Die Wochenangaben „n
 | V-25 | Fristen je Dokumentart und Löschregeln ([39](39-datenklassen-loeschung.md)) mit Steuerberatung | Stufe 0 |
 | V-26 | FAGG: Erstattung, Rücksendekosten, Dienstleistungen ([42](42-geschaeftsregeln-ablaeufe.md)) | Stufe 2 |
 | V-27 | USt: UID-Prüfung, OSS-Leistungsort und Schwelle | Stufe 1 |
-| V-28 | BaFG-Ausnahme und Rolle je Produktgruppe | Stufe 2 |
+| V-28 | BaFG für Shopdienst und Produkte getrennt mit V-09 prüfen | vor erstem betroffenen Angebot, ggf. Phase 1 |
 | V-29 | CRA je Produkt: Hersteller, Händler, Einführer, Betreiber | Stufe 2 |
 | V-30 | DSFA Standort der Zustellung, Beschäftigtendatenschutz | Stufe 3 |
 | V-31 | Data Act und DSA für Hosting | vor Hosting im Shop |
@@ -129,7 +129,7 @@ Die alten Startnummern 0 bis 5 entsprechen diesen Stufen. Die Wochenangaben „n
 
 **Start 1b** nach Modul 11 und 12a setzt die Firmenprüfung und alle vier Firmenzahlarten voraus. **Start 2** nach 12b und 13 öffnet Phase 3 erst nach Zahlung, Rückabwicklung und Grenzproben für Karte, Klarna und PayPal. Relevante Teile aus Modul 13 für Rücktritt, Support und Korrekturen bereits vor dem ersten betroffenen Verkauf vorziehen.
 
-**Jeder Start, jeder Monats-Release und jeder Umbau** setzt einen vollständig erfolgreichen Gesamttest voraus ([26](26-gesamttest.md)). **Fehlerbehebungen** (Betrieb verhindert oder behindert) gehen sofort mit den Einheiten-Basistests hinaus; ein Gesamttest folgt nur bei Hinweis auf andere Teile. Jedes Update lässt den Rückfall auf die Vorversion zu ([36](36-release-zyklus-rueckfall.md)). Vor Start 0 wird der Rückfall einmal getestet (REL-01 bis REL-06).
+**Jeder Start, jeder Monats-Release und jeder Umbau** setzt einen vollständig erfolgreichen Gesamttest voraus ([26](26-gesamttest.md)). **Fehlerbehebungen** folgen der risikobasierten Mindestprüfung aus Kapitel 36. Jedes Update lässt den Rückfall auf die Vorversion zu ([36](36-release-zyklus-rueckfall.md)). Vor Start 0 wird der Rückfall einmal getestet (REL-01 bis REL-06).
 
 **Start 3** (nach Woche 17) setzt voraus: Passkey-PRF auf den Zusteller-Handys geprüft, Information zu Standort und Zeiterfassung (R-44) veröffentlicht.
 
@@ -141,7 +141,7 @@ Die Wochen 18 bis 21 können vor Woche 17 gezogen werden, wenn Verkaufsfunktione
 
 Verzögern sich Vorlaufpunkte, verschieben sich nur die Starttermine.
 
-## Stand der Umsetzung (1.0.34, PPCShop 0.8.4, 16.12.2026)
+## Stand der Umsetzung (1.0.37, PPCShop 0.8.5, 16.12.2026)
 
 Gebaut wird im Repository PPCShop; den Stand je Woche führt dort `docs/stufe-0.md`. Die Reihenfolge weicht ab: Woche 4 wurde vor Woche 3 gebaut, der Kern von Woche 5 (Admin-API) parallel zu Woche 3.
 
@@ -154,7 +154,7 @@ Gebaut wird im Repository PPCShop; den Stand je Woche führt dort `docs/stufe-0.
 | 5 Admin-App | Kern fertig | `ppc-admin`: Passkey-Anmeldung, vier Admin-Stufen, Sitzungen, Vorgänge der Stufe 4, nur Büronetz (0.7.0, AP-3, [13](13-administration.md)) | TLS vor dem Dienst, MDS3-Prüfung, Fachendpunkte (AP-6), Ticket-Client (AP-4), Admin-MCP, Windows-App |
 | 6 Buchführung, Bank | offen | – | `ppc-bank` (AP-7); `ppc-buerf` wartet auf O-01/O-25; Kunden und Aufträge auf Rechnung als Datenmodell vorab (AP-5) |
 
-Seit 0.8.1 nur Pflege: 0.8.2 CI-Job Belege über Google-Spiegel von Maven Central; 0.8.3 Doku (Abnahmeaufträge auf automatischen Test und Vertriebsphasen umgestellt); 0.8.4 Doku (Firmen-Kreditkarten über Stripe). Testquellen und tatsächliche Testläufe werden getrennt ausgewertet ([52](52-beratung-terminplan.md)).
+Seit 0.8.1 nur Pflege: 0.8.2 CI-Job Belege über Google-Spiegel von Maven Central; 0.8.3 Doku (Abnahmeaufträge auf automatischen Test und Vertriebsphasen umgestellt); 0.8.4 Doku (Firmen-Kreditkarten über Stripe), 0.8.5 Dokumentationsabgleich und Vertrag IF-11. Testquellen und tatsächliche Testläufe werden getrennt ausgewertet ([52](52-beratung-terminplan.md)).
 
 Außerhalb der Wochen schon gebaut: CRADiPa-Anbindung SD-04, SD-07, SD-08 (`ppc-cradipa`, 0.4.0/0.4.1, [50](50-cradipa-anbindung.md)).
 
@@ -167,3 +167,16 @@ Außerhalb der Wochen schon gebaut: CRADiPa-Anbindung SD-04, SD-07, SD-08 (`ppc-
 Zuerst AP-10 gemäß [55](55-technik-phase-1.md) entscheiden. Danach AP-5 und darauf AP-6. AP-4 separat. AP-11 (Warteschlange) vor AP-12 (M-Con) und AP-13 (Peppol). AP-14 (Bestandskunden) auf Basis von AP-5. Keine Phase-1-Freigabe ohne erfolgreiche Endprobe einschließlich Rückabwicklung und Partnernachweisen.
 
 Co-Autoren: OpenAI Codex, Google Antigravity (Gemini)
+
+## Arbeitspakete vor dem ersten Webauftrag
+
+AP-10 ist die Entscheidung vor AP-5 und AP-6. Die DB-Zeitgrenzen aus dem Versuch gehen in AP-8, die Lieferantenalterung in AP-9. Die Nummern bezeichnen Arbeitspakete und keine feste Ausführungsreihenfolge. [55](55-technik-phase-1.md) und [56](56-konsistenz.md) regeln Abhängigkeiten und Abnahmen.
+
+| Paket | Umfang | Voraussetzung und Test |
+|---|---|---|
+| AP-15 · Web | Modul 7, Seiten, Produktpflichten, Status und Medien | freigegebene Artikeldaten, KAT und SED |
+| AP-16 · Konto | Modul 8, Einladung, Bestätigung, Sperre und Wiederherstellung | AP-5/6, AP-12/14, KON und PH-01 bis 04 |
+| AP-17 · Kasse | Modul 9, Sitzungswarenkorb, Rechnung, Reservierung, Rücktritt, Nachricht | AP-15/16, AP-11/12, KAS, RUE, Rechnung auch bei abgeschalteten Zahlungsplugins |
+| AP-18 · Lieferung | Modul 10, Wareneingang, Packplatz, Übergabe, Rückfall und Rückabwicklung | H1 und H2 vorher abgenommen, AP-17, LIE und Endlauf Kapitel 55 |
+
+AP-12 umfasst auch A-ADM-07 (zweite Adresse) und die Bestätigungen aus R-35. Technikstand und Vertragsnachweise bleiben getrennt. Phasenstart nur mit vollständigen Partnernachweisen, auch bei vorgezogener Lieferung.

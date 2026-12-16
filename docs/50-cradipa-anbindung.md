@@ -130,7 +130,7 @@ Antwort an Antigravity mit allen Punkten: `CRADiPa-Plan/docs/integration/02-antw
 | Vertrag SD-04 bis SD-09 | PPCShop `docs/schnittstellen/cradipa.md` (Fassung 2) | gültig (O-105); Kopie für Antigravity im Drive-Ordner CRADiPa-Plan/docs/integration |
 | Crate `ppc-cradipa` (CCE v0.1, Abbildung, Client HMAC v1, Rückfall, Katalog-API) | PPCShop 0.4.0 | fertig, 5 CCE-Referenzvektoren verlustfrei |
 | Test gegen echtes CRADiPa | `ci/cradipa-test.sh`, CI-Job `cradipa`, Commit 245668c | grün |
-| SD-08 Weg 1: Nachweise im Journal | PPCShop 0.4.1, Migration 0006, `ppc_cradipa::journal` | fertig: `COMPLIANCE_GEPRUEFT`, `VERPACKUNG_BEWERTET`, `EPR_GEBUCHT`, `EPR_MONATSBELEG`, `MELDUNG_ENTWURF`, `MELDUNG_ABGESCHICKT`, `NACHWEIS_ERFASST` (alle nur Information; Hash in `doc_sha256` → Tagessiegel) |
+| SD-08 Weg 1: Nachweise im Journal | PPCShop 0.4.1, Migration 0006, `ppc_cradipa::journal` | fertig: `COMPLIANCE_GEPRUEFT`, `VERPACKUNG_BEWERTET`, `EPR_GEBUCHT`, `EPR_MONATSBELEG`, `MELDUNG_ENTWURF`, `MELDUNG_ABGESCHICKT`, `NACHWEIS_ERFASST` (alle nur Information; Dateihash bei Belegbezug in kanonischer Nutzlast gebunden, `doc_sha256` zusätzlich als Verweis) |
 | Shop-API, Packplatz, Melde-Uhren, MCP | PPCShop | mit den Stufen laut Abschnitt 7 |
 | CR-01, CR-02, CR-08 | CRADiPa (Antigravity) | offen; produktiv erst danach |
 
