@@ -1,4 +1,4 @@
-# ShopPlan 1.0.32 – Gesamtdokument
+# ShopPlan 1.0.33 – Gesamtdokument
 
 Automatisch erzeugt mit `gesamt/erzeugen.sh` aus den Einzeldateien dieses Repositorys. Maßgeblich sind die Einzeldateien; bei Abweichung gilt die Einzeldatei. Links zeigen auf die Einzeldateien im Repository.
 
@@ -6,9 +6,9 @@ Automatisch erzeugt mit `gesamt/erzeugen.sh` aus den Einzeldateien dieses Reposi
 
 Planung, Spezifikation und Dokumentation von **PPCShop**, dem selbst gebauten Webshop von PPC (Pilgersdorf) für IT-Komplettsysteme, Peripherie, Hosting und eigene Software-Abos.
 
-**Aktuelle Fassung: 1.0.32 vom 16. Dezember 2026** (in Prüfung; jede Änderung bekommt eine neue Versionsnummer und einen Eintrag im [CHANGELOG](../CHANGELOG.md))
+**Aktuelle Fassung: 1.0.33 vom 16. Dezember 2026** (in Prüfung; jede Änderung bekommt eine neue Versionsnummer und einen Eintrag im [CHANGELOG](../CHANGELOG.md))
 
-[Risiken und CRA](../docs/51-abnahme.md) · [Beratung, Rollenproben und Termine](../docs/52-beratung-terminplan.md)
+[Risiken und CRA](../docs/51-abnahme.md) · [Rollenproben, automatischer Gesamttest und Termine](../docs/52-beratung-terminplan.md)
 
 ### Kurz gesagt
 
@@ -17,7 +17,7 @@ Planung, Spezifikation und Dokumentation von **PPCShop**, dem selbst gebauten We
 - **Daten:** **PostgreSQL** als einzige Quelle der Wahrheit, mit synchronem Bereitschaftsknoten und geprüftem Ausfallmodell ([40](../docs/40-ausfallmodell-integritaet.md)); **kein Redis** zum Start (entschieden O-80). Drei Datenklassen mit eindeutigen Lösch- und Aufbewahrungsregeln ([39](../docs/39-datenklassen-loeschung.md)).
 - **Journal:** unveränderlich, mit genauem Hash-Vertrag und täglichem Merkle-Baum; Schreibweg über eine geschützte Datenbankfunktion in derselben Transaktion (entschieden O-79); Siegel vom getrennten **Signierdienst** (Ed25519 + ML-DSA-65), öffentlich prüfbar.
 - **Sicherheit:** **keine eigene PKI**: Let's-Encrypt-Zertifikate, Passkeys bei Personen, private Geheimnisse zwischen Diensten. Kein VPN.
-- **[Vertriebsphasen und Zahlung](../docs/53-vertriebsphasen.md)** · Phase 1 nur persönlich freigeschaltete Direktkunden auf Rechnung. Phase 2 zusätzlich angemeldete Firmen mit Rechnung, Direktüberweisung, SEPA-Lastschrift und Visa über mPAY24. Phase 3 zusätzlich Laufkundschaft und Privatkunden mit Stripe, Klarna und PayPal, anfangs bis einschließlich 1.000 € brutto je Bestellung.
+- **[Vertriebsphasen und Zahlung](../docs/53-vertriebsphasen.md)** · Phase 1 nur persönlich freigeschaltete Direktkunden auf Rechnung. Phase 2 zusätzlich angemeldete Firmen mit Rechnung, Direktüberweisung, SEPA-Lastschrift und Kreditkarte über mPAY24. Phase 3 zusätzlich Laufkundschaft und Privatkunden mit Direktüberweisung und SEPA-Lastschrift ohne Online-Limit sowie Karte, Klarna und PayPal über Stripe bis einschließlich 1.000 € brutto je Bestellung.
 - **Verträge:** Software-Abos, Hosting als Dienstleistung, Colocation und Managed Service (keine Miete, kein Leasing), selbst abgerechnet; EU-OSS.
 - **Belege:** PDF/A-3b mit Typst-Vorlagen und **eingebetteter E-Rechnung** (Factur-X, ebInterface 6.1) ab Start, Peppol über ecosio; monatliches **BuErf-Paket** an die Steuerberatung (BMD NTCS).
 - **Kunden-App:** Handy-Apps für iPhone und Android **auf später verschoben** (Planung in [25](../docs/25-kunden-app.md) bleibt); für Windows und Mac eine installierbare Web-App (entschieden).
@@ -91,11 +91,13 @@ Co-Autor: OpenAI Codex
 
 ## 00 Übersicht
 
-Fassung 1.0.32 · Stand 16. Dezember 2026 · ersetzt 1.0.31
+Fassung 1.0.33 · Stand 16. Dezember 2026 · in Prüfung durch Wolfgang Preier · ersetzt 1.0.32
 
-> **Vertriebsphasen** · Phase 1 nur persönlich freigeschaltete Direktkunden auf Rechnung. Phase 2 zusätzlich angemeldete Firmen mit Rechnung, Direktüberweisung, SEPA-Lastschrift und Visa über mPAY24. Phase 3 zusätzlich Laufkundschaft und Privatkunden mit Stripe, Klarna und PayPal, anfangs bis einschließlich 1.000 € brutto je Bestellung. Siehe [53](../docs/53-vertriebsphasen.md).
+> **Vertriebsphasen** · Phase 1 nur persönlich freigeschaltete Direktkunden auf Rechnung. Phase 2 zusätzlich angemeldete Firmen mit Rechnung, Direktüberweisung, SEPA-Lastschrift und Kreditkarte über mPAY24. Phase 3 zusätzlich Laufkundschaft und Privatkunden mit Direktüberweisung und SEPA-Lastschrift ohne Online-Limit sowie Karte, Klarna und PayPal über Stripe bis einschließlich 1.000 € brutto je Bestellung. Siehe [53](../docs/53-vertriebsphasen.md).
 
-> **1.0.31** · [Betriebsprüfung](../docs/51-abnahme.md) und [Terminplan mit Rollenproben](../docs/52-beratung-terminplan.md) zur Entscheidung.
+> **1.0.33** · Private zahlen auch per Überweisung und SEPA-Lastschrift ohne Online-Limit; Kreditkarten in Phase 2 über mPAY24; Karte, Klarna und PayPal über Stripe; automatischer Gesamttest statt Handprotokollen ([52](../docs/52-beratung-terminplan.md)); Vorbilder und Chat-Pilot als Idee X-11 ([43](../docs/43-erweiterungskatalog.md)).
+
+> **1.0.31** · [Betriebsprüfung](../docs/51-abnahme.md) und [Terminplan mit automatischen Rollenproben](../docs/52-beratung-terminplan.md) zur Entscheidung.
 
 > **Fassung 1.0.30 (16.12.2026), Plan auf Stand PPCShop 0.8.1:** Kap. [12](../docs/12-buchfuehrung-bmd.md) Belege gebaut (`ppc-docgen`, PDF/A-3b, ebInterface 6.1 und Factur-X eingebettet, Peppol-UBL), Kap. [13](../docs/13-administration.md) Admin-API Kern gebaut (`ppc-admin`), Kap. [17](../docs/17-umsetzungsplan.md) Woche 3 und Kern von Woche 5 fertig, Kap. [06](../docs/06-journal.md) neue Ereignistypen, Kap. [23](../docs/23-gestaltung.md) Gestaltung der Belege. Wolfgangs Bestätigung vom 16.12.2026 eingetragen: zehn Auslegungen der Belege und A-ADM-01 bis A-ADM-07.
 >
@@ -181,7 +183,7 @@ Grundlage sind das [Review 0.0.1](../review/shopplan-review.md) und die Entschei
 | Admin | WPF „wie CurdCMS“ | **WPF, strikt getrennt über Admin-API und Admin-MCP**; vier Admin-Stufen, kritische Aktionen mit Transaktionsbestätigung (entschieden O-82) | O-82, 7.12.2026 |
 | Zustellseite | PWA mit Offline-Betrieb und Gerätezertifikat | **Webseite im Browser, nur online, ohne lokale Daten**; Anmeldung per Passkey; Übergabe per **QR-Code** und Unterschrift des Empfängers oder **Abstellen mit Foto** | Vorgabe |
 | seda | 0.3 mit Laden bei Bedarf | **seda unverändert (0.2.4)**, ohne Laden bei Bedarf und ohne Erweiterungen; zwei seda-Instanzen (Seiten unter `www.ppcshop.online`, Medien unter `medien.ppcshop.online`), alles im Arbeitsspeicher, Edge-VM rund 32 GB (siehe [03](../docs/03-webseiten-seda.md)) | Review E-13, Mengengerüst |
-| Zahlung | Stripe + Mollie | Phase 1 nur persönlich freigeschaltete Direktkunden auf Rechnung. Phase 2 zusätzlich angemeldete Firmen mit Rechnung, Direktüberweisung, SEPA-Lastschrift und Visa über mPAY24. Phase 3 zusätzlich Laufkundschaft und Privatkunden mit Stripe, Klarna und PayPal, anfangs bis einschließlich 1.000 € brutto je Bestellung. | Vorgabe 16.12.2026 |
+| Zahlung | Stripe + Mollie | Phase 1 nur persönlich freigeschaltete Direktkunden auf Rechnung. Phase 2 zusätzlich angemeldete Firmen mit Rechnung, Direktüberweisung, SEPA-Lastschrift und Kreditkarte über mPAY24. Phase 3 zusätzlich Laufkundschaft und Privatkunden mit Direktüberweisung und SEPA-Lastschrift ohne Online-Limit sowie Karte, Klarna und PayPal über Stripe bis einschließlich 1.000 € brutto je Bestellung. | Vorgabe 16.12.2026 |
 | Zahlart-Rabatte | je Zahlart | **je Zahlart, Artikel, Artikelgruppe und Kunde**, überall angezeigt | Vorgabe |
 | Mahnwesen, Sperre | nicht geplant | **Mahnstufen, Verzugszinsen, Kundensperre, Leistungssperre** | Vorgabe |
 | Abos und Hosting | Stichwort | **eigenes Kapitel [19](../docs/19-abos-hosting.md)**: Hosting als Dienstleistung, Colocation, Abos | Vorgabe |
@@ -274,6 +276,9 @@ Grundlage sind das [Review 0.0.1](../review/shopplan-review.md) und die Entschei
 | [48 Admin-Aufgaben, Mindestlager, Lieferantenwahl](../docs/48-admin-aufgaben-lager-lieferanten.md) | Seite „Offene Punkte“ mit Ticket für jede Admin-Entscheidung; Lagerregel je Artikel und Lager (Mindestlager oder „extern genügt“); Lieferantenkategorien bevorzugt, nur wenn nötig, vermeiden; automatischer Lieferantenwechsel; „kein Lieferant mehr“ mit Kundenmitteilung; Tests RF-22 bis RF-31 (neu 1.0.18) |
 | [49 Siegeldienste: Verträge und eigenes Angebot](../docs/49-siegeldienste-vertraege.md) | Verträge SD-01 Signierdienst, SD-02 qualifizierter Zeitstempel (V-39), SD-03 WORM (V-08), provisorisch akzeptiert von den ShopTest-Simulatoren; Vorschläge für eigene Siegeldienste und Repositories (O-102) (neu 1.0.21) |
 | [50 CRADiPa im PPCShop](../docs/50-cradipa-anbindung.md) | Anbindung von CRADiPa über Schnittstellen statt Doppelentwicklung: Zuständigkeiten, entfallende Planteile, Verträge SD-04 bis SD-09 (Produktdaten, Packplatz/EPR, Überwachung, Web, Siegel, MCP), Befunde CR-01 bis CR-05 (neu 1.0.25) |
+| [51 Abnahme](../docs/51-abnahme.md) | Vom fertigen Modul zum nachweisbar betriebenen Shop: Befunde nach Freigaberisiko, CRA-Rollen je Produktart, Proben P-01 bis P-04 (1.0.31) |
+| [52 Rollenproben, automatischer Gesamttest und Termine](../docs/52-beratung-terminplan.md) | automatische Rollenproben auf Staging, Abdeckungsbericht statt Handprotokollen, Terminvorschlag (1.0.31, geändert 1.0.33) |
+| [53 Vertriebsphasen](../docs/53-vertriebsphasen.md) | drei Phasen: Direktkunden auf Rechnung, Firmen, öffentlicher Privatshop; Zahlarten und Online-Limit je Phase (1.0.32, ergänzt 1.0.33) |
 | [Recht](../recht/README.md) | Rechtsregister |
 | [BMD](../bmd/buerf-spezifikation.md) | BuErf-Spezifikation und [Brücke](../bmd/bruecke/README.md) |
 
@@ -393,8 +398,8 @@ Begründungen:
 | F-17 | Administration als Windows-App, die nur über Admin-API und Admin-MCP arbeitet. |
 | F-18 | Importmodule und Crawler als Linux-Binaries in Rust; kein Python, kein PHP. |
 | F-19 | Alle Verbindungen mit hybridem, post-quanten-sicherem Schlüsselaustausch; Siegel hybrid signiert. |
-| F-20 | Phase 1 nur persönlich freigeschaltete Direktkunden auf Rechnung. Phase 2 zusätzlich angemeldete Firmen mit Rechnung, Direktüberweisung, SEPA-Lastschrift und Visa über mPAY24. Phase 3 zusätzlich Laufkundschaft und Privatkunden mit Stripe, Klarna und PayPal, anfangs bis einschließlich 1.000 € brutto je Bestellung. Maßgeblich ist [53](../docs/53-vertriebsphasen.md). |
-| F-20a | Harte Online-Grenze für die drei Wege der Phase 3 zusätzlich zu F-11a, keine Ausnahme durch Kundenfreigabe. |
+| F-20 | Phase 1 nur persönlich freigeschaltete Direktkunden auf Rechnung. Phase 2 zusätzlich angemeldete Firmen mit Rechnung, Direktüberweisung, SEPA-Lastschrift und Kreditkarte über mPAY24. Phase 3 zusätzlich Laufkundschaft und Privatkunden mit Direktüberweisung und SEPA-Lastschrift ohne Online-Limit sowie Karte, Klarna und PayPal über Stripe bis einschließlich 1.000 € brutto je Bestellung. Maßgeblich ist [53](../docs/53-vertriebsphasen.md). |
+| F-20a | Harte Online-Grenze für Karte, Klarna und PayPal über Stripe zusätzlich zu F-11a, keine Ausnahme durch Kundenfreigabe; Direktüberweisung und SEPA-Lastschrift ohne Online-Limit. |
 | F-21 | Tickets im externen Ticketsystem, verknüpft mit Kunde, Bestellung und Gerät; Sendungs- und Auftragsverfolgung im Konto. |
 | F-22 | MCP-Schnittstelle (anonym) für Suche, Produktinformation, Vergleich, Liefergebiet, Kompatibilität und Vorbereitung eines Warenkorbs. |
 | F-23 | Jede Funktion, jede API und jedes MCP-Werkzeug ist automatisch testbar. |
@@ -454,7 +459,7 @@ Co-Autor: OpenAI Codex
 | `ppc-edge` | ein Programm mit Modulen: Konto, Warenkorb, Kasse, Suche, Preise/Lager, Widerruf, Rückgabe, Alarme, Newsletter, Zustellung, Signierseite für Empfänger | Rust, je Modul eigener Listener möglich | neu |
 | `ppc-payhook` | Webhooks bzw. Benachrichtigungen der Zahlungsdienstleister; eigener Prozess, reicht an `ppc-pay` weiter | Rust | neu |
 | `ppc-pay` | **Zahlungs-API**: einzige Schnittstelle von ppc-core zu Online-Zahlungen; spricht über Unix-Socket und JSON mit je einem Plugin pro Zahlungsdienstleister ([08](../docs/08-zahlung.md)) | Rust | neu, Vorgabe 7.12.2026 |
-| Zahlungs-Plugins | Phase 2 `pay-mpay24` für Visa, Phase 3 Stripe, Klarna und PayPal über freigegebene Adapter, `pay-sim` für Tests. Je Prozess eigene Berechtigungen. |
+| Zahlungs-Plugins | Phase 2 `pay-mpay24` für Kreditkarten, Phase 3 `pay-stripe` für Karte, Klarna und PayPal, `pay-sim` für Tests. Je Prozess eigene Berechtigungen. |
 | `ppc-mcp` | öffentlicher MCP-Server, anonym; eigener Prozess | Rust | neu |
 | `ppc-pubd` | nimmt signierte Seiten-Generationen an, schaltet um, löst seda-Reload aus | Rust | neu |
 | tannbru | Kontaktformular mit ALTCHA, Übergabe an M-Con | Go | vorhanden (Nachfolger von ppc-contact) |
@@ -581,8 +586,8 @@ Nicht verwendet: Python, PHP.
 | Preisportale, Mitbewerber | HTTPS (öffentliche Seiten, offizielle Schnittstellen bevorzugt) | ppc-crawl ([07](../docs/07-import-preis.md)) |
 | Preisvergleich (Geizhals, idealo, Google Merchant) | Feed-Dateien | ppc-sitegen |
 | Stripe | REST-API, Webhook | Plugin `pay-stripe`, ppc-pay, ppc-payhook |
-| mPAY24 (Phase 2, Visa) | SOAP, Benachrichtigung | Plugin `pay-mpay24`, ppc-pay, ppc-payhook |
-| Klarna und PayPal (Phase 3) | Benachrichtigung und Statusabgleich pro Anbieter | ppc-pay, ppc-payhook, Zuordnung nach Vertrag |
+| mPAY24 (Phase 2, Kreditkarten) | SOAP, Benachrichtigung | Plugin `pay-mpay24`, ppc-pay, ppc-payhook |
+| Stripe mit Karte, Klarna und PayPal (Phase 3) | REST, Webhooks, Statusabfrage | Plugin `pay-stripe`, ppc-pay, ppc-payhook |
 | Bank (Sparkasse, später weitere) | EBICS 3.0: camt.053/054, pain.001, pain.008 | ppc-bank |
 | FinanzOnline / VIES | Webservice / REST | UID Stufe 2, OSS-Meldedaten |
 | Paketdienst AT | REST | Etikett, Sendungsverfolgung (O-15) |
@@ -1341,7 +1346,7 @@ Die KI läuft lokal im Büro und übernimmt Zuordnung von Händlerartikeln, Erke
 
 ### Grundsätze
 
-1. Phase 1 nur persönlich freigeschaltete Direktkunden auf Rechnung. Phase 2 zusätzlich angemeldete Firmen mit Rechnung, Direktüberweisung, SEPA-Lastschrift und Visa über mPAY24. Phase 3 zusätzlich Laufkundschaft und Privatkunden mit Stripe, Klarna und PayPal, anfangs bis einschließlich 1.000 € brutto je Bestellung.
+1. Phase 1 nur persönlich freigeschaltete Direktkunden auf Rechnung. Phase 2 zusätzlich angemeldete Firmen mit Rechnung, Direktüberweisung, SEPA-Lastschrift und Kreditkarte über mPAY24. Phase 3 zusätzlich Laufkundschaft und Privatkunden mit Direktüberweisung und SEPA-Lastschrift ohne Online-Limit sowie Karte, Klarna und PayPal über Stripe bis einschließlich 1.000 € brutto je Bestellung.
 2. Kein Bargeld. Die Freigabematrix in [53](../docs/53-vertriebsphasen.md) gilt auch bei Wiederholung und Anbieterwechsel.
 3. Je Zahlart sind nur **Rabatte** erlaubt, keine Aufschläge (§ 56 Abs 3 ZaDiG 2018).
 4. Kartendaten berühren PPC nie: die Zahlungsdienstleister zeigen ihre gehosteten Zahlungsseiten.
@@ -1354,11 +1359,12 @@ Die KI läuft lokal im Büro und übernimmt Zuordnung von Händlerartikeln, Erke
 | Rechnung | Bankeingang mit Zahlungsreferenz nach Rechnungsstellung | Phase 1 Direktkunden, Phase 2 freigegebene Firmen | Kontoführung |
 | Direktüberweisung | Vorkasse mit EPC-QR und Bankabgleich | Phase 2 Firmen | Kontoführung |
 | SEPA-Lastschrift | Firmenmandat und pain.008 direkt über Bank | Phase 2 Firmen | O-14 |
-| Visa | mPAY24 | Phase 2 Firmen | O-22 |
-| Stripe, Klarna, PayPal | je freigeschaltetem Zahlungsweg | Phase 3 Laufkundschaft und Private bis inkl. 1.000 € brutto | V-02 |
+| Kreditkarte (alle Marken, die mPAY24 für PPC freischaltet) | mPAY24 | Phase 2 Firmen | O-22 |
+| Direktüberweisung, SEPA-Lastschrift (CORE) | wie bei Firmen, Mandat des Kunden | Phase 3 Laufkundschaft und Private, ohne Online-Limit | O-14 |
+| Karte, Klarna, PayPal | **Stripe** (ein Plugin `pay-stripe`) | Phase 3 Laufkundschaft und Private bis inkl. 1.000 € brutto | V-02, O-107 |
 | Kundenguthaben | interne Forderung bzw. Auszahlung, keine eigenständige neue Kassenoption | in Phase 1 keine Verrechnung, später nur im Rahmen der zugelassenen Wege | keine |
 
-Das Online-Limit gilt für den gesamten Auftrag einschließlich Steuer und Versand nach Rabatten, vor Guthaben. Oberhalb von 100.000 Cent sind alle drei Wege gesperrt. Keine Aufteilung oder manuelle Ausnahme. Die nachstehende Freigabe betrifft ausschließlich die kumulierte Bestellgrenze.
+Das Online-Limit gilt für den gesamten Auftrag einschließlich Steuer und Versand nach Rabatten, vor Guthaben. Oberhalb von 100.000 Cent sind Karte, Klarna und PayPal gesperrt; Direktüberweisung und SEPA-Lastschrift bleiben möglich. Keine Aufteilung oder manuelle Ausnahme. Die nachstehende Freigabe betrifft ausschließlich die kumulierte Bestellgrenze.
 
 ### Bestellgrenze je Kunde
 
@@ -1383,12 +1389,12 @@ Jeder Kunde hat eine **Bestellgrenze** (Standard **1.000 € brutto, kumuliert �
 7. Das Protokoll ist versioniert; `ppc-pay` spricht immer die aktuelle und die vorige Version (Rückfall, [36](../docs/36-release-zyklus-rueckfall.md)).
 
 **Reihenfolge:**
-1. Phase 1 benötigt keinen Onlineanbieter. Phase 2 beginnt mit Visa über `pay-mpay24`, parallel zu den Bankwegen.
-2. Phase 3 bindet Stripe, Klarna und PayPal an. Freischaltung nach Einzelabnahme einschließlich Erstattung und Abgleich.
+1. Phase 1 benötigt keinen Onlineanbieter. Phase 2 beginnt mit Kreditkarten über `pay-mpay24`, parallel zu den Bankwegen.
+2. Phase 3 bindet Stripe an (`pay-stripe`), das Karte, Klarna und PayPal abwickelt (Entscheidung 16.12.2026). Freischaltung je Methode nach Abnahme einschließlich Erstattung und Abgleich.
 
 Der Stripe-Ablauf unten ist ein Beispiel. Technische Details und Statusübergänge für jeden Anbieter separat prüfen.
 
-#### mPAY24 für Visa in Phase 2
+#### mPAY24 für Kreditkarten in Phase 2
 
 - Anbieter: mPAY24 GmbH, heute Teil von Unzer (Dokumentation „Unzer Austria (mPAY24)“). Unterstützt laut Dokumentation Visa, Mastercard, Maestro, eps, Lastschrift, Wero und weitere Verfahren.
 - Anbindung: Weiterleitung auf die mPAY24-Zahlungsseite (PayPage) als ganze Seite, kein iframe. Die Schnittstelle ist SOAP-basiert; sie wird **nicht** in Rust gebaut, sondern als Plugin `pay-mpay24` (voraussichtlich C#).
@@ -1477,14 +1483,14 @@ Sperren setzt ppc-core automatisch nach Regel oder PPC manuell; jede Sperre und 
 |---|---|
 | Kunde hat per Überweisung oder Lastschrift gezahlt | Rücküberweisung auf das Konto, von dem bzw. auf das gezahlt wurde; gleiches Zahlungsmittel, § 14 FAGG erfüllt |
 | Firmenkunde, gleich welche Zahlart | Rücküberweisung auf das im Konto hinterlegte Firmenkonto |
-| **Privatkunde hat mit Stripe, Klarna oder PayPal gezahlt** | § 14 Abs 1 FAGG verlangt bei einem Rücktritt dasselbe Zahlungsmittel, außer es wird **ausdrücklich etwas anderes vereinbart** und dem Kunden entstehen keine Kosten. Deshalb: Bei der Rücktrittserklärung bzw. beim Rückgabeantrag gibt der Kunde seine IBAN an und bestätigt ausdrücklich „Erstattung auf mein Bankkonto“ (ERSTATTUNGSWEG_VEREINBART). Wählt er das nicht, erstattet PPC über den tatsächlich verwendeten Anbieter auf das ursprüngliche Zahlungsmittel (`erstattung_anlegen`); O-49 ist damit erledigt. |
+| **Privatkunde hat mit Karte, Klarna oder PayPal (über Stripe) gezahlt** | § 14 Abs 1 FAGG verlangt bei einem Rücktritt dasselbe Zahlungsmittel, außer es wird **ausdrücklich etwas anderes vereinbart** und dem Kunden entstehen keine Kosten. Deshalb: Bei der Rücktrittserklärung bzw. beim Rückgabeantrag gibt der Kunde seine IBAN an und bestätigt ausdrücklich „Erstattung auf mein Bankkonto“ (ERSTATTUNGSWEG_VEREINBART). Wählt er das nicht, erstattet PPC über den tatsächlich verwendeten Anbieter auf das ursprüngliche Zahlungsmittel (`erstattung_anlegen`); O-49 ist damit erledigt. |
 | Frist | Rücktritt: spätestens 14 Tage nach Eingang der Erklärung (§ 14 FAGG); sonst laut AGB |
 | IBAN-Prüfung | Name und IBAN werden vor der Auszahlung geprüft (Empfängerüberprüfung der Bank, sofern über EBICS verfügbar) |
 | Guthaben | verfällt nicht, nie bar, jederzeit kostenlos auszahlbar; im Konto mit allen Bewegungen sichtbar |
 
 ### Sicherheit
 
-1. Zugangsdaten aller vier Anbieter und der Bank getrennt auf der App-VM als systemd-Credentials bzw. verschlüsselte Dateien halten.
+1. Zugangsdaten von mPAY24, Stripe und der Bank getrennt auf der App-VM als systemd-Credentials bzw. verschlüsselte Dateien halten.
 2. Webhook-Eingang nur über `ppc-payhook`; Signatur- und Statusprüfung.
 3. Je Anbieter getrennte Testkonten und Banktestzugang bzw. Simulator für Staging.
 
@@ -1985,7 +1991,7 @@ Für jede steuerfreie ig Lieferung und jede Reverse-Charge-Leistung an EU-Firmen
 | Punkt | Inhalt |
 |---|---|
 | Importmodell | Spaltennamen, Kodierung, Soll/Haben-Konvention, Textlänge |
-| Kontenplan | Erlöse 20 %, ig Lieferung, Reverse Charge, OSS je Land, Wareneinsatz, Hosting, Colocation, Zahlungsanbieter (mPAY24, Stripe, Klarna, PayPal), Kundenguthaben, Kulanz, Entsorgung, Mahnspesen, Verzugszinsen |
+| Kontenplan | Erlöse 20 %, ig Lieferung, Reverse Charge, OSS je Land, Wareneinsatz, Hosting, Colocation, Zahlungsanbieter (mPAY24, Stripe mit Karte, Klarna, PayPal), Kundenguthaben, Kulanz, Entsorgung, Mahnspesen, Verzugszinsen |
 | Steuercodes | Inland, ig Lieferung, Reverse Charge, OSS, Vorsteuer |
 | Buchungssymbole | AR, GU, ER, ST oder die Kürzel von der Steuerberatung |
 | Personenkonten | Nummernkreise, Übernahme bestehender Kunden (O-40) |
@@ -2289,9 +2295,9 @@ Anlauf und Herunterfahren, Notbetrieb „Shop geschlossen“ und Nur-Lese-Betrie
 
 ![Umsetzungsplan](../diagramme/07_umsetzungsplan.png)
 
-Aktuelle Kapazitätsplanung und Partnerabhängigkeiten siehe [52](../docs/52-beratung-terminplan.md). Für bereits vertriebene Produkte die Meldebereitschaft [P-01](../docs/51-abnahme.md) sofort prüfen.
+Aktuelle Kapazitätsplanung und Partnerabhängigkeiten siehe [52](../docs/52-beratung-terminplan.md). Die Meldebereitschaft [P-01](../docs/51-abnahme.md) für bereits vertriebene Produkte wird bis spätestens 11.12.2027 hergestellt; eine Sofortmaßnahme gibt es nicht (Entscheidung Wolfgang Preier 16.12.2026, Risiko bewusst getragen).
 
-**Vertriebsfreigaben gemäß [53](../docs/53-vertriebsphasen.md)** · Phase 1 nur persönlich freigeschaltete Direktkunden auf Rechnung. Phase 2 zusätzlich angemeldete Firmen mit Rechnung, Direktüberweisung, SEPA-Lastschrift und Visa über mPAY24. Phase 3 zusätzlich Laufkundschaft und Privatkunden mit Stripe, Klarna und PayPal, anfangs bis einschließlich 1.000 € brutto je Bestellung. Ältere Verweise auf Stufe 1 meinen die geschlossene Freigabe ab 1a, Firmenfunktionen folgen in 1b. Stufe 2 entspricht Phase 3.
+**Vertriebsfreigaben gemäß [53](../docs/53-vertriebsphasen.md)** · Phase 1 nur persönlich freigeschaltete Direktkunden auf Rechnung. Phase 2 zusätzlich angemeldete Firmen mit Rechnung, Direktüberweisung, SEPA-Lastschrift und Kreditkarte über mPAY24. Phase 3 zusätzlich Laufkundschaft und Privatkunden mit Direktüberweisung und SEPA-Lastschrift ohne Online-Limit sowie Karte, Klarna und PayPal über Stripe bis einschließlich 1.000 € brutto je Bestellung. Ältere Verweise auf Stufe 1 meinen die geschlossene Freigabe ab 1a, Firmenfunktionen folgen in 1b. Stufe 2 entspricht Phase 3.
 
 ### Arbeitsweise
 
@@ -2304,8 +2310,8 @@ Was keine KI verkürzt, sind Antworten und Freigaben von Partnern. Die Vorlaufpu
 | Nr. | Partner | Was | benötigt für |
 |---|---|---|---|
 | V-01 | Steuerberatung | Importmodell, Kontenplan, Steuercodes, Übergabeweg, Testmandant (O-01, O-05, O-07) | Woche 6, Start 0 |
-| V-02 | Stripe, Klarna, PayPal | Je Anbieter Identitätsprüfung, Vertrag, Testkonto, Rückmeldungen, Abrechnung und Erstattung klären | vor Phase 3 |
-| V-03 | mPAY24 | Visa-Vertrag, Testzugang und Abrechnung (O-22), unabhängig von Apps und Stripe | vor Phase 2 |
+| V-02 | Stripe (Karte, Klarna, PayPal) | Identitätsprüfung, Vertrag, Testkonto; klären, ob Stripe für PPC in Österreich Klarna und PayPal freischaltet und welche Klarna-Varianten (O-107); Rückmeldungen, Abrechnung und Erstattung | vor Phase 3 |
+| V-03 | mPAY24 | Kreditkarten-Vertrag, Testzugang und Abrechnung (O-22), unabhängig von Apps und Stripe | vor Phase 2 |
 | V-04 | Sparkasse | EBICS-Vertrag (camt.053/054, pain.001, pain.008), INI-Brief, Konditionen Lastschrift (O-14); **erst 2027**, bis dahin Dateiaustausch über George (O-87) | 2027 |
 | V-05 | WKO | PPWR, Werkverkehr, ARGE Versandhandel, Verpackungslizenz, § 18 FAGG (O-03, O-04, O-08, O-19, O-23) | Start 1 und 2 |
 | V-06 | Paketdienst | Vertrag und Schnittstelle (O-15); **Schnittstelle erst 2027**, bis dahin Geschäftskundenportal (O-87); Vertrag vor Stufe 2 | Vertrag vor Stufe 2, Schnittstelle 2027 |
@@ -2341,8 +2347,8 @@ Die Prüfung von 1.0.4 (RV-011) hält den Zeitplan für zu optimistisch. Das sti
 |---|---|---|
 | **0 Fundament und interne Auftragsabwicklung** | Datenmodell, Journal, Preise, Belege, BMD, Sicherung und Wiederherstellung | Hash-Vektoren bestanden (Kap. 40); Testimport bei der Steuerberatung fehlerfrei; Wechsel auf D2 und Wiederherstellung aus D3 je einmal geübt; Löschregister nachgespielt (DSG-05) |
 | **1a · Phase 1 Direktkunden** | Geschlossener Webshop, persönliche Freigabe, nur Rechnung, Kundenakte, persönliche Lieferung | Rechnung bis BMD, E-Rechnung über ecosio (T3), Admin-Stufen 3 und 4, alle für zugelassene Kunden nötigen Rechtstexte, Rückabwicklung und Sicherheitsprüfung |
-| **1b · Phase 2 Firmen** | Registrierung, Anmeldung, Rechnung, Direktüberweisung, SEPA-Lastschrift, Visa über mPAY24 | Firmenprüfung, Bank und mPAY24 mit Zahlung und Rückabwicklung (T3), Phase 1 erneut geprüft |
-| **2 · Phase 3 öffentlicher Webshop** | Laufkundschaft und Privatkunden, Stripe, Klarna, PayPal, Limit gemäß [53](../docs/53-vertriebsphasen.md) | Je Anbieter Zahlung und Erstattung (T3), Grenztests, Widerrufsbutton, Kap. 32 getestet, BaFG-Rolle geklärt, Phasen 1 und 2 erneut geprüft |
+| **1b · Phase 2 Firmen** | Registrierung, Anmeldung, Rechnung, Direktüberweisung, SEPA-Lastschrift, Kreditkarte über mPAY24 | Firmenprüfung, Bank und mPAY24 mit Zahlung und Rückabwicklung (T3), Phase 1 erneut geprüft |
+| **2 · Phase 3 öffentlicher Webshop** | Laufkundschaft und Privatkunden, Direktüberweisung, SEPA-Lastschrift, Karte, Klarna und PayPal über Stripe, Limit gemäß [53](../docs/53-vertriebsphasen.md) | Je Zahlungsweg Zahlung und Erstattung (T3), Grenztests, Widerrufsbutton, Kap. 32 getestet, BaFG-Rolle geklärt, Phasen 1 und 2 erneut geprüft |
 | **3 Logistik und Automation** | QR-Etiketten (zwei Referenzarten), Zustellseite, Routen, Lieferstatus, Lieferantenimporte | DSFA Standort (V-30); gedrucktes Etikett gescannt (ETI-05); Übergabecode in drei Browsern |
 | **4 Firmenfunktionen und lokale KI** | Budgets, Freigaben, Listen, Abos, Konfigurator, Assistenz | KI-Prüfsatz mit strukturierter Prüfung bestanden; Shop läuft mit abgeschalteter KI vollständig |
 | **5 Erweiterte Servicedienste** | Anlagenverzeichnis, Nachbestellung, danach Erweiterungskatalog ([43](../docs/43-erweiterungskatalog.md)) | Prüfpaket mit lokalem Prüfprogramm; Bedingungen R-46 veröffentlicht |
@@ -2396,7 +2402,7 @@ Die alten Startnummern 0 bis 5 entsprechen diesen Stufen. Die Wochenangaben „n
 | 9 | Kasse | Warenkorb, Kasse, Pflichtinformationen, Zahlart-Rabatte, Lieferprognose, Kompatibilitätswarnung, UID Stufe 2, Bestellbutton, Bestätigung; Geräte nur komplett mit Einrichtung und Lieferung vor Ort (SV-17), Servicezeiten und Betriebsurlaub (SV-21); **Kassenstand mit Prüfsumme, Prüfkette K-01 bis K-20, Änderungsdialog, Fristenlauf und Reservierungen mit Ablaufzeit** ([47](../docs/47-ablaeufe-rueckfaelle.md)) Seit 1.0.18: Lieferantenwechsel bei Ablehnung, „kein Lieferant mehr“ mit Kundenmitteilung (RF-22 bis RF-31). | KAS-01 bis KAS-16, RUE-01 |
 | 10 | Lieferung | Zustell-API, Paketseite und QR-Etikett mit Pinguin, **Zustellseite im Browser** (Grundfunktionen), Signierseite, **Zustellstaffel mit PLZ-Fahrzeittabelle und Anzeige im Konto**, Abstellen mit Foto, Touren, Lieferstörungen, Wareneingangskontrolle | LIE-01 bis LIE-05, LIE-08 bis LIE-10 → **Start 1a: Direktkunden ausschließlich auf Rechnung** |
 | 11 | Verträge | Abos, Hosting, Colocation, Abrechnungslauf, SEPA-Mandate, pain.008, Rücklastschriften, Mahnwesen, Kunden- und Leistungssperre | VER-01 bis VER-08, SEP-01 bis SEP-04, MAH-01 bis MAH-04 |
-| 12 | Online-Zahlung | 12a vor Phase 2 · ppc-pay, pay-mpay24 für Visa, payhook und Simulator. 12b vor Phase 3 · Stripe, Klarna, PayPal, harte Bruttogrenze. Jeweils Abgleich, Erstattungen gemäß Kapitel 42 und Rückbuchungen. | ZAH und PH je Zahlungsweg |
+| 12 | Online-Zahlung | 12a vor Phase 2 · ppc-pay, pay-mpay24 für Kreditkarten, payhook und Simulator. 12b vor Phase 3 · pay-stripe für Karte, Klarna und PayPal, harte Bruttogrenze, Überweisung und SEPA-CORE für Private. Jeweils Abgleich, Erstattungen gemäß Kapitel 42 und Rückbuchungen. | ZAH und PH je Zahlungsweg |
 | 13 | Rückgaben, Support | Widerruf-Ablauf, Rückgabe, Entsorgung, Datenlöschung, Gutschrift mit Auszahlung, RMA, Ticketsystem-Stub, Zeitleiste | RUE-01 bis RUE-10, SUP-01 bis SUP-03, LIE-07 → **Start 2: Privatkunden online** |
 | 14 | Marketing | Newsletter und Alarme mit Double-Opt-in, Preisvergleich-Feeds, Sitemap, strukturierte Daten, ppc-stats; installierbare Web-App für Windows und Mac (O-51) | ALA-01 bis ALA-06, MKT-01 |
 | 15 | Pakete, Marktpreise | Paket-Editor vollständig, automatische Auspreisung, ppc-crawl mit ersten Quellen, Marktpreise in der Admin-App, Kompatibilität in Shop und Paket-Editor | PAK-01 bis PAK-04, MKT-02, MKT-03, KOM-02 |
@@ -2414,7 +2420,7 @@ Die alten Startnummern 0 bis 5 entsprechen diesen Stufen. Die Wochenangaben „n
 
 **Start 1a** (nach Woche 10) setzt voraus: Testimport bei der Steuerberatung fehlerfrei, Rechtstexte geprüft, Verpackungslizenz geklärt, **Modulwochen H1 und H2 abgeschlossen, Registrierungen gültig (V-43), Eigenbau-Modelle nach H-01 freigegeben (V-42)**.
 
-**Start 1b** nach Modul 11 und 12a setzt die Firmenprüfung und alle vier Firmenzahlarten voraus. **Start 2** nach 12b und 13 öffnet Phase 3 erst nach Zahlung, Rückabwicklung und Grenzproben für alle drei Anbieter. Relevante Teile aus Modul 13 für Rücktritt, Support und Korrekturen bereits vor dem ersten betroffenen Verkauf vorziehen.
+**Start 1b** nach Modul 11 und 12a setzt die Firmenprüfung und alle vier Firmenzahlarten voraus. **Start 2** nach 12b und 13 öffnet Phase 3 erst nach Zahlung, Rückabwicklung und Grenzproben für Karte, Klarna und PayPal. Relevante Teile aus Modul 13 für Rücktritt, Support und Korrekturen bereits vor dem ersten betroffenen Verkauf vorziehen.
 
 **Jeder Start, jeder Monats-Release und jeder Umbau** setzt einen vollständig erfolgreichen Gesamttest voraus ([26](../docs/26-gesamttest.md)). **Fehlerbehebungen** (Betrieb verhindert oder behindert) gehen sofort mit den Einheiten-Basistests hinaus; ein Gesamttest folgt nur bei Hinweis auf andere Teile. Jedes Update lässt den Rückfall auf die Vorversion zu ([36](../docs/36-release-zyklus-rueckfall.md)). Vor Start 0 wird der Rückfall einmal getestet (REL-01 bis REL-06).
 
@@ -2428,7 +2434,7 @@ Die Wochen 18 bis 21 können vor Woche 17 gezogen werden, wenn Verkaufsfunktione
 
 Verzögern sich Vorlaufpunkte, verschieben sich nur die Starttermine.
 
-### Stand der Umsetzung (1.0.30, PPCShop 0.8.1, 16.12.2026)
+### Stand der Umsetzung (1.0.33, PPCShop 0.8.3, 16.12.2026)
 
 Gebaut wird im Repository PPCShop; den Stand je Woche führt dort `docs/stufe-0.md`. Die Reihenfolge weicht ab: Woche 4 wurde vor Woche 3 gebaut, der Kern von Woche 5 (Admin-API) parallel zu Woche 3.
 
@@ -2440,6 +2446,8 @@ Gebaut wird im Repository PPCShop; den Stand je Woche führt dort `docs/stufe-0.
 | 4 Katalog, Import, Preis | Kern fertig | `ppc-preis`, `ppc-katalog` mit `ppc-feed` (CSV), Schutzregel 20 % (0.5.0/0.5.1); `ppc-kompat` (KOM-01, KOM-02), `ppc-lager` mit K-07, Lagerregel, Mindestlager und LAG-01, `ppc-aufgabe` „Offene Punkte“ (0.6.0, [07](../docs/07-import-preis.md), [38](../docs/38-mehrere-laeger-aufwand.md), [48](../docs/48-admin-aufgaben-lager-lieferanten.md)) | Abruf über HTTPS/SFTP (wartet auf V-10), XML und PRICAT, Lieferzeit-Historie, virtueller Distributor (AP-9) |
 | 5 Admin-App | Kern fertig | `ppc-admin`: Passkey-Anmeldung, vier Admin-Stufen, Sitzungen, Vorgänge der Stufe 4, nur Büronetz (0.7.0, AP-3, [13](../docs/13-administration.md)) | TLS vor dem Dienst, MDS3-Prüfung, Fachendpunkte (AP-6), Ticket-Client (AP-4), Admin-MCP, Windows-App |
 | 6 Buchführung, Bank | offen | – | `ppc-bank` (AP-7); `ppc-buerf` wartet auf O-01/O-25; Kunden und Aufträge auf Rechnung als Datenmodell vorab (AP-5) |
+
+Seit 0.8.1 nur Pflege: 0.8.2 CI-Job Belege über Google-Spiegel von Maven Central; 0.8.3 Doku (Abnahmeaufträge auf automatischen Test und Vertriebsphasen umgestellt). Automatische Abdeckung der Szenarien laut `tests/abdeckung.mjs`: 23 von 406 A-Fällen ([52](../docs/52-beratung-terminplan.md)).
 
 Außerhalb der Wochen schon gebaut: CRADiPa-Anbindung SD-04, SD-07, SD-08 (`ppc-cradipa`, 0.4.0/0.4.1, [50](../docs/50-cradipa-anbindung.md)).
 
@@ -2470,7 +2478,7 @@ Co-Autor: OpenAI Codex
 | O-19 | ~~Rücktrittsausnahme für Pakete~~ **entschieden 6.12.2026:** Pakete nur für Firmen, dafür kein Rücktrittsrecht | – | erledigt |
 | O-20 | ~~„200 km“: Luftlinie oder Straße~~ **geklärt 6.12.2026:** rund 200 Straßenkilometer oder 2,5 Stunden durchschnittliche Fahrzeit; Zustellung ab 100 € netto; Nahbereich 30 km bzw. 30 Minuten auf Anfrage | – | erledigt |
 | O-21 | ~~Qualifizierter Zeitstempel~~ **entschieden 8.12.2026: ja**, wie bei einer Registrierkasse: Tagessiegel zusätzlich mit qualifiziertem eIDAS-Zeitstempel eines Vertrauensdiensteanbieters (V-39) | – | erledigt |
-| O-22 | Vertrag, Visa-Freischaltung, Testzugang und Abrechnung vor Firmenstart | mPAY24 | Phase 2 |
+| O-22 | Vertrag, Freischaltung der Kreditkarten, Testzugang und Abrechnung vor Firmenstart | mPAY24 | Phase 2 |
 | O-23 | ARGE Elektroaltgeräte Versandhandel | WKO | V-05 |
 | O-24 | Schnittstelle zum externen Ticketsystem: **Vorschlag 8.12.2026** in Kap. 11 (Abschnitt „Ticketschnittstelle“); Wolfgang setzt sie im Ticketsystem selbst um | Wolfgang Preier | vor Stufe 1 |
 | O-25 | BMD: Import auslösbar? Rückmeldung maschinell? Brücke auf dem BMD-Server? | BMD, Steuerberatung | V-01 |
@@ -2495,7 +2503,7 @@ Co-Autor: OpenAI Codex
 | O-44 | ~~Open-Source-Lizenz~~ **entschieden 6.12.2026: Apache-2.0 für Code, CC0 für Dokumentation, CRA-Seite und Rechtshinweise**; Lizenzdateien angelegt | – | erledigt |
 | O-45 | ~~Leasing an Firmen~~ entfällt (kein Leasing, O-38) | – | – |
 | O-47 | ~~HSTS und Sicherheits-Header für `www` und `medien`~~ **erledigt 6.12.2026**: sedat 0.2.1 bis 0.2.4 | – | erledigt |
-| O-48 | **Reihenfolge entschieden 16.12.2026** gemäß [53](../docs/53-vertriebsphasen.md). Vertragliche Anbindung und Testkonten für Stripe, Klarna und PayPal klären. | Wolfgang Preier | vor Phase 3 |
+| O-48 | **Reihenfolge entschieden 16.12.2026** gemäß [53](../docs/53-vertriebsphasen.md). Ergänzt 16.12.2026 abends: Karte, Klarna und PayPal über Stripe; Private auch Überweisung und SEPA. | Wolfgang Preier | erledigt |
 | O-49 | ~~Rücktritt nach Kartenzahlung ohne Zustimmung zur Überweisung~~ **erledigt 1.0.5:** Erstattung dann über den ursprünglichen Anbieter; jedes Plugin kann erstatten ([42](../docs/42-geschaeftsregeln-ablaeufe.md)); Formulierung der Vereinbarung R-41 bleibt bei der Rechtsprüfung | Rechtsprüfung | V-09 |
 | O-50 | ~~Technik der Kunden-App~~ **entschieden 6.12.2026: SwiftUI und Jetpack Compose**, angebunden über API bzw. MCP und damit austauschbar | – | erledigt |
 | O-51 | ~~Windows und Mac~~ **entschieden 6.12.2026: installierbare Web-App** | – | erledigt |
@@ -2554,6 +2562,8 @@ Co-Autor: OpenAI Codex
 | O-104 | ~~CRADiPa als eigener Dienst oder Bibliothek~~ **entschieden 10.12.2026, 01:50 (Wolfgang Preier):** eigener Dienst ([50](../docs/50-cradipa-anbindung.md)) | – | erledigt |
 | O-105 | ~~Ablage des Vertrags PPCShop ↔ CRADiPa~~ **entschieden 10.12.2026, 01:50 (Wolfgang Preier):** PPCShop `docs/schnittstellen/cradipa.md`, CRADiPa verweist darauf | – | erledigt |
 | O-106 | ~~Teile von Kap. 44 bis 46 an CRADiPa abgeben~~ **entschieden 10.12.2026, 01:50 (Wolfgang Preier):** ja, wie in [50](../docs/50-cradipa-anbindung.md) Abschnitt 2 | – | erledigt |
+| O-107 | Welche Klarna-Varianten (sofort, 30 Tage, Raten) und ob PayPal schaltet Stripe für PPC in Österreich frei? Ratenkauf war bisher ausgeschlossen; PPC trägt bei Klarna kein Kreditrisiko ([53](../docs/53-vertriebsphasen.md)) | Wolfgang Preier, V-02 | vor Phase 3 |
+| O-108 | Kreditkarten in Phase 2 über mPAY24 (Vorgabe 16.12.2026) oder ebenfalls über Stripe, dann ein Kartenanbieter für alle Phasen und kein mPAY24-Vertrag | Wolfgang Preier | vor Phase 2 |
 
 Entfallen gegenüber 0.4.1: O-10 (Hosting bei Malama, das Rechenzentrum stellt PPC selbst), O-11, O-16, O-17 (Barcode-Erkennung, jetzt eingebundene Bibliothek).
 
@@ -2605,7 +2615,7 @@ Ereignisse: VERTRAG_BEGONNEN, VERTRAG_GEAENDERT, VERTRAG_VERLAENGERT, VERTRAG_GE
 | Leistungszeitraum | je Position auf der Rechnung |
 | Anteilige Beträge | bei Beginn, Änderung oder Ende innerhalb der Periode, tagesgenau |
 | Nutzungsabhängiges | im Nachhinein mit den erfassten Werten |
-| Zahlung | Nur je Kundengruppe zugelassene Wege gemäß [53](../docs/53-vertriebsphasen.md). Wiederkehrende Einzüge nur mit passender Vereinbarung und technischer Freigabe. Jede neue Bestellung erneut prüfen. |
+| Zahlung | Nur je Kundengruppe zugelassene Wege gemäß [53](../docs/53-vertriebsphasen.md); SEPA-Lastschrift bleibt Standard bei Verträgen (Firmen B2B-Mandat, Private CORE-Mandat), dazu Überweisung. Wiederkehrende Einzüge nur mit passender Vereinbarung und technischer Freigabe. Jede neue Bestellung erneut prüfen. |
 | Vorabinformation | Mail vor dem Einzug ([08](../docs/08-zahlung.md)) |
 | Steuer | Leistungsort nach Regeltabelle; OSS bei elektronischen Dienstleistungen an Privat im EU-Ausland ([12](../docs/12-buchfuehrung-bmd.md)) |
 | Wertsicherung | Anpassung nach Index zum vereinbarten Zeitpunkt, angekündigt mit Frist; VERTRAG_GEAENDERT |
@@ -2779,7 +2789,7 @@ Werden Kundenbewertungen eingeführt, muss der Shop angeben, ob und wie geprüft
 |---|---|---|---|---|
 | Kundenkonto | Name, Firma, Adressen, Mail, Telefon, UID, Passkey-Schlüssel, Benutzer und Rollen | Vertrag, Kundenakte | Art 6 Abs 1 lit b | – |
 | Bestellung und Lieferung | Bestelldaten, Lieferadresse, Unterschrift, Foto bei Abstellung, Standort bei Übergabe | Vertrag, Nachweis | lit b, lit c (Aufbewahrung), lit f (Nachweis) | Paketdienst |
-| Zahlung | Zahlart, IBAN, Mandat, Zahlungsstatus, Guthaben, Zustimmung zum Erstattungsweg | Vertrag | lit b | mPAY24, Stripe, Klarna, PayPal, Bank |
+| Zahlung | Zahlart, IBAN, Mandat, Zahlungsstatus, Guthaben, Zustimmung zum Erstattungsweg | Vertrag | lit b | mPAY24, Stripe (auch für Klarna und PayPal), Bank |
 | Kunden-App (später) | Geräte-Token für Push, App-Version, Betriebssystem | Benachrichtigungen | lit a (Push), lit b | Apple (APNs), Google (FCM) |
 | Live-Verfolgung | Standort der Tour alle 5 Minuten bei geöffneter Zustellseite, Alarm-Orte des Kunden | Information des Empfängers | lit b; Alarm-Orte lit a | – |
 | Zeiterfassung, GPS (Zusteller, Mitarbeiter) | Arbeitszeit, Standortspur während der Nutzung, Kunde, Tätigkeit | Arbeitszeitaufzeichnung, Leistungsnachweis | lit c (AZG), lit b; bei Mitarbeitern Betriebsvereinbarung bzw. Zustimmung (O-54) | – |
@@ -2813,7 +2823,7 @@ Werden Kundenbewertungen eingeführt, muss der Shop angeben, ob und wie geprüft
 | Rolle | Mit wem | Vertrag |
 |---|---|---|
 | PPC als Auftragsverarbeiter | Hosting-Kunden (Hosting, Managed Service) | AV-Vertrag nach Art 28 als Teil des Vertrags ([24](../docs/24-rechtstexte.md)) |
-| PPC als Verantwortlicher | mPAY24, Stripe, Klarna, PayPal | Datenschutzvereinbarungen der Anbieter |
+| PPC als Verantwortlicher | mPAY24, Stripe, Klarna und PayPal (soweit über Stripe eigene Verantwortliche) | Datenschutzvereinbarungen der Anbieter |
 | | Apple, Google (Push-Dienste, Stores) | Bedingungen der Plattformen; Push-Inhalte ohne Personendaten |
 | | Mailversand, falls ein externer Anbieter genutzt wird | AV-Vertrag |
 | | Paketdienst | eigener Verantwortlicher, keine AV |
@@ -3115,7 +3125,7 @@ Das Repository kann ich auf Wunsch privat anlegen; das zugehörige Projekt richt
 | **Admin** | Admin-API und Admin-MCP direkt; die WPF-Oberfläche über UI Automation (FlaUI) auf einer Windows-VM; Passkey-Bestätigung über einen Test-Authenticator | ja; Windows Hello im Test durch Test-Passkey ersetzt |
 | **Produkt** | Feed-Simulator eines Distributors mit Testartikeln, Preisänderungen, Fehlern | selbst bauen |
 | **Paket** | Paketdienst-Simulator (Etikett, Sendungsnummer, Status); Etikettendrucker als virtueller Drucker, der PNG und PDF ablegt; das QR-Etikett wird aus dem Bild gelesen | selbst bauen |
-| **Zahlung** | Stripe-Testmodus, Simulator-Plugin `pay-sim` mit Testzugängen für mPAY24, Klarna und PayPal, **EBICS-Simulator** (nimmt pain.001 und pain.008 an, erzeugt camt.053/054 und Rücklastschriften) | Testsysteme der Anbieter ja; EBICS-Simulator selbst bauen |
+| **Zahlung** | Stripe-Testmodus, Simulator-Plugin `pay-sim`, mPAY24-Testsystem, Klarna und PayPal im Stripe-Testmodus, **EBICS-Simulator** (nimmt pain.001 und pain.008 an, erzeugt camt.053/054 und Rücklastschriften) | Testsysteme der Anbieter ja; EBICS-Simulator selbst bauen |
 | **Mail** | Mailpit als Postfach, Prüfung von Text, Links und PDF-Anhängen | ja |
 | **Zeit** | Testuhr in Staging (Fristen, Mahnungen, Abos) | ja (Plan) |
 | **Steuerberatung** | BuErf-Brücke im Prüfmodus | ja (Plan) |
@@ -3569,7 +3579,7 @@ Eine Abkürzung („nur das Geänderte testen“) gibt es beim Rauchtest nicht; 
 | Nr. | Schnittstelle | Simulator ohne Partner | Prüfung ausgehend | Prüfung eingehend | Manueller Schritt |
 |---|---|---|---|---|---|
 | IF-01 | **Stripe** (Apple Pay, Google Pay) | `stripe-sim`: REST wie Stripe, Webhooks mit echter Signatur über Test-Geheimnis; zusätzlich Stripe-Testmodus | Betrag, Währung, Idempotenz-Schlüssel, Metadaten | Webhook gültig, doppelt, falsch signiert, zu alt; Zahlung erfolgreich, abgelehnt, 3-D Secure, Rückbuchung | Apple Pay auf echtem Gerät einmal je Release |
-| IF-02 | **mPAY24** (Visa, Phase 2) | `mpay24-sim`: SOAP wie mPAY24, PayPage als Testseite; zusätzlich mPAY24-Testsystem | XML gegen WSDL, Betrag, Bestellnummer, Prüfsumme | Benachrichtigung bestätigt, abgelehnt, abgebrochen, doppelt; Visa-Rückleitung | Visa im Testsystem |
+| IF-02 | **mPAY24** (Kreditkarten, Phase 2) | `mpay24-sim`: SOAP wie mPAY24, PayPage als Testseite; zusätzlich mPAY24-Testsystem | XML gegen WSDL, Betrag, Bestellnummer, Prüfsumme | Benachrichtigung bestätigt, abgelehnt, abgebrochen, doppelt; Karten-Rückleitung | Visa und Mastercard im Testsystem |
 | IF-03 | **Bank / EBICS** (Sparkasse) | **virtuelle Bank `ebics-sim`** (Abschnitt „Virtuelle Bank und virtueller Paketdienst“, O-87): EBICS 3.0 mit Testschlüsseln, nimmt pain.001/pain.008 an, liefert camt.053/054, Rücklastschriften (pacs.004-Gründe); bis 2027 auch der Dateiweg über George | pain-Dateien gegen Schema und Regeln (IBAN, Mandat, Fälligkeit, Summen) | camt-Abgleich: Zahlung zugeordnet, Teilzahlung, Überzahlung, unbekannt, Rücklastschrift | INI-Brief einmalig; echter Kontoauszugsabruf (HAC/BTD) wöchentlich ohne Auftrag |
 | IF-04 | **SEPA-Lastschrift** | wie IF-03 | Vorabinformation verschickt, Frist eingehalten | Rücklastschrift → Mahnstufe, Sperre | – |
 | IF-05 | **Peppol über ecosio** | `peppol-sim`: Schnittstelle wie die ecosio-API, prüft UBL gegen EN 16931 und Peppol BIS 3.0 (Schematron) | UBL valide, Empfänger-ID, Prüfsummen | Zustellbestätigung, Ablehnung (Message Level Response), Eingangsrechnung eines Lieferanten | Testteilnehmer bei ecosio (V-14) |
@@ -3594,8 +3604,8 @@ Eine Abkürzung („nur das Geänderte testen“) gibt es beim Rauchtest nicht; 
 | IF-24 | **Zeit** (NTS) | Testuhr | – | Abweichung > 1 s → Alarm | – |
 | IF-25 | **Schwachstellen-Feeds** (OSV, EUVD, KEV, EPSS, Hersteller-CSAF) | `feed-sim` mit gespeicherten Feeds und eingeschleusten Einträgen | Abrufzeiten, Spiegel | neuer Eintrag trifft eine Komponente → Treffer, Alarm, VEX-Entwurf ([46](../docs/46-lieferkette-sicherheitsnachweise.md)) | – |
 | IF-26 | **Meldewege** (ENISA-Plattform, Datenschutzbehörde, Safety Business Gateway, Verpackungs- und EAG-Meldungen) | Formular-Export als Datei; Prüfung der Pflichtfelder und Fristen | Inhalt vollständig, Frist eingehalten | Bestätigung wird manuell erfasst | Absenden immer manuell (Stufe 3) |
-| IF-27 | Klarna | Simulator und Testkonto | Auftrag, Betrag, Grenzwert | Status, Doppelmeldung, Abbruch, Erstattung | Abrechnung prüfen |
-| IF-28 | PayPal | Simulator und Testkonto | Auftrag, Betrag, Grenzwert | Status, Doppelmeldung, Abbruch, Erstattung | Abrechnung prüfen |
+| IF-27 | Klarna über Stripe | Stripe-Testmodus | Auftrag, Betrag, Grenzwert | Status, Doppelmeldung, Abbruch, Erstattung | Abrechnung prüfen |
+| IF-28 | PayPal über Stripe | Stripe-Testmodus | Auftrag, Betrag, Grenzwert | Status, Doppelmeldung, Abbruch, Erstattung | Abrechnung prüfen |
 
 ### Virtuelle Bank und virtueller Paketdienst (O-87, neu 1.0.10)
 
@@ -3822,7 +3832,7 @@ Szenarien: ANG-01 bis ANG-10 in [tests/szenarien.md](../tests/szenarien.md).
 | Suche und Filter | Antwort < 1 s | langsam | Fehler |
 | Anmelden und Konto | Probe-Konto meldet sich an | langsam | Fehler |
 | Bestellen | Probe-Bestellung bis zur Bestellübersicht | Freigaben verzögert | Fehler |
-| Je freigeschaltetem Anbieter (mPAY24, Stripe, Klarna, PayPal) | Verbindung und Testaufruf ok | langsam, Anbieter meldet Störung | nicht möglich |
+| Je freigeschaltetem Anbieter (mPAY24, Stripe mit Karte, Klarna, PayPal) | Verbindung und Testaufruf ok | langsam, Anbieter meldet Störung | nicht möglich |
 | Apple Pay, Google Pay (Stripe) | wie oben | wie oben | wie oben |
 | Überweisung und Lastschrift (Bank) | letzter Kontoauszug < 26 h, EBICS erreichbar | Abruf verspätet | EBICS seit > 2 Tagen gestört |
 | Rechnungen und E-Rechnung | Beleg erzeugt, Peppol (ecosio) erreichbar | Peppol verzögert | Belegerzeugung gestört |
@@ -3850,7 +3860,7 @@ Szenarien: ANG-01 bis ANG-10 in [tests/szenarien.md](../tests/szenarien.md).
 | Sicherung | Alter der letzten Sicherung, letzter Wiederherstellungstest | täglich |
 | Lokale Sicherung | Alter der letzten Spiegelung ([30](../docs/30-lokale-sicherung.md)) | täglich |
 | Mail | Rundlauf: M-Con sendet, Probe-Postfach empfängt | 15 min |
-| Partner | mPAY24, Stripe, Klarna, PayPal, ecosio, Paketdienst, FinanzOnline: Erreichbarkeit und ein lesender Testaufruf | 5 min |
+| Partner | mPAY24, Stripe, ecosio, Paketdienst, FinanzOnline: Erreichbarkeit und ein lesender Testaufruf | 5 min |
 | Bank | EBICS-Abruf ohne Auftrag | täglich |
 | Feeds, Crawler | letzter erfolgreicher Lauf je Quelle | je Lauf |
 | Routendienst | Testroute Pilgersdorf → Oberpullendorf | 5 min |
@@ -4855,7 +4865,7 @@ Ein Eintrag im Rechtsregister beweist nicht, dass die Anforderung im Code umgese
 
 ## 42 Geschäftsregeln und Abläufe (Korrekturen 1.0.5)
 
-Vorrang für Zahlarten und Phasen hat [53](../docs/53-vertriebsphasen.md). Die kumulierte Kundenfreigabe kann die Online-Grenze von 1.000 € brutto für Stripe, Klarna und PayPal nicht aufheben.
+Vorrang für Zahlarten und Phasen hat [53](../docs/53-vertriebsphasen.md). Die kumulierte Kundenfreigabe kann die Online-Grenze von 1.000 € brutto für Karte, Klarna und PayPal über Stripe nicht aufheben.
 
 > **Abläufe mit Rückfällen (1.0.14):** Abbruch, Zeitüberschreitung, Fehler und ordnungsgemäßer Abschluss stehen in [47](../docs/47-ablaeufe-rueckfaelle.md) (alle, besonders A-05 und A-06).
 
@@ -5050,6 +5060,36 @@ Neu in 1.0.5 (Prüfung RV-061 bis RV-068). Ideen, die **nicht** zum Start gehör
 | X-08 | **Geschäftssimulator**: neue Preis-, Rabatt-, Zustell- und Beschaffungsregeln gegen anonymisierte historische Vorgänge rechnen; vor Freigabe zeigt er betroffene Kunden, Umsätze, Deckungsbeiträge | verhindert unerwartete Verluste durch Regeländerungen | Journal, anonymisierte Daten (Kap. 39 Regel 8), Kalkulationsebenen (Kap. 42) | 2 Wochen |
 | X-09 | **Hochrisiko-KI im Sortiment** (neu 1.0.11): Händler- bzw. Einführerpflichten nach Art 23, 24 KI-VO (CE nach KI-VO, Konformitätserklärung, Gebrauchsanweisung und Registrierung prüfen, Lagerung, Meldung an Anbieter und Behörde) | Sortiment mit Zutritts-, Personal- oder Bonitätssoftware | Herstellerakte, KI-Akte ([44](../docs/44-herstellerpflichten-konformitaet.md) Abschnitt 8), H-11 | 1 Woche |
 | X-10 | **OCI-Punchout und cXML** (SV-07, „später“, Vorgabe 8.12.2026): Firmenkunden bestellen aus ihrem eigenen Einkaufssystem (SAP, Coupa u. a.); Shop als Punchout-Katalog, Warenkorb zurück ins Einkaufssystem, Bestellung per cXML oder OCI | große Firmenkunden mit Einkaufssystem | Firmenkonto, Freigaben, API (O-31) | 2–3 Wochen je Standard, Anbindung je Kunde 1–3 Tage |
+| X-11 | **Ideen aus internationalen Vorbildern und Chat-Beratung** (Codex, 1.0.31): QR zu Aufgaben, Antwortvorschläge, Vergleichsdialog, Beratungsraum, B2B-Freigabeketten, Retourenansicht, Chat-Pilot P-05; **frühestens nach Phase 3** (Vorgabe 16.12.2026), Abschnitt unten |
+
+### X-11 Ideen aus internationalen Vorbildern und Chat-Beratung (nach dem Privatshop)
+
+> Von OpenAI Codex in ShopPlan 1.0.31 als Kap. 52 vorgeschlagen; **Vorgabe Wolfgang Preier 16.12.2026: auf die Ideenliste, frühestens nach Phase 3** (öffentlicher Privatshop, [53](../docs/53-vertriebsphasen.md)). Nicht eingeplant, kein Arbeitspaket.
+
+#### Sechs Vorbilder und die Grenzen der Übertragung
+
+Auswahl international etablierter Shops und Plattformen nach passendem Ablauf. Keine Rangliste oder Aussage über Marktanteile. Quellen belegen die jeweilige Funktion. Die Ableitungen für PPC sind eigene Vorschläge.
+
+| Vorbild | Beobachtung | PPC-Probe und Entscheidung |
+|---|---|---|
+| China · [Tencent Weixin](https://www.tencent.com/products/weixin-mini-programs/) | Kleine Anwendungen über Suche und QR erreichbar | Auf Angebot und Lieferschein QR zu einer konkreten Aufgabe. Auf dem Handy ohne App öffnen. Ein Foto des Codes allein darf keine Bestellung offenlegen. |
+| Nordamerika · [Shopify Inbox](https://changelog.shopify.com/posts/suggested-replies-are-live-for-eligible-merchants-in-inbox-powered-by-shopify-magic) | Antwortvorschläge im Händlerdialog | Lokaler Entwurf mit Quellen und Stand, Mensch korrigiert und sendet. Messen, wie oft Preis, Termin oder Produktaussage korrigiert werden müssen. |
+| USA · [Amazon Rufus](https://www.aboutamazon.com/news/retail/amazon-rufus-ai-assistant-personalized-shopping-features) | Dialogorientierte Kaufberatung | „Zwei 4K-Monitore an diesem Notebook?“ als Vergleich von Ports, Auflösung und Dock darstellen. Fehlende Daten sichtbar lassen. Kein Versprechen aus Modellwissen. |
+| Deutschland · [Shopware Digital Sales Rooms](https://docs.shopware.com/en/shopware-6/extensions/digital-sales-rooms/) | Geführte Präsentation mit Termin | Für größere PC-Projekte Beratungstermin mit gemeinsamer Stückliste und markierten Änderungen. Zum Start asynchron, damit ein Mitarbeiter mehrere Anfragen bedienen kann. |
+| International · [Adobe Commerce B2B](https://experienceleague.adobe.com/en/docs/commerce-admin/b2b/purchase-orders/account-dashboard-approval-rules) | Genehmigung je Firmenstruktur und Regel | Firmenkäufer beantragt, Berechtigter sieht Differenz und genehmigt. Geänderte SKU, Menge, Adresse oder Summe erfordert erneute Prüfung. Keine Selbstfreigabe bei vorgeschriebener Trennung. |
+| Lateinamerika · [Mercado Libre](https://developers.mercadolibre.com.ar/es_ar/pagos/gestionar-devoluciones) | Retourendaten mit eigener Sendungsverfolgung | Rückweg, Prüfung und Geldfluss mit jeweils eigenem Zeitpunkt im Konto. Kunde sieht auch nach Paketankunft, wer noch handeln muss. |
+
+#### P-05 · Chat als Zugang zum bestehenden Vorgang
+
+**Frühestens nach Phase 3.** Neben dem Vergleich „Frage zu diesen Artikeln“ anbieten. Gast wählt, welche Artikel und technische Angaben er teilt. Kein automatischer Zugriff auf Verlauf oder Bestellungen. Vor dem Senden Vorschau und Antwortzeit anzeigen. Außerhalb der Bürozeit ehrliche asynchrone Anfrage mit Empfangsnummer. AP-4 übergibt eine pseudonyme Referenz an den Ticketdienst aus [11](../docs/11-support-nachverfolgung.md). Bleibt dessen Quittung aus, bleibt die Anfrage in der lokalen Warteschlange und der Kunde sieht den Eingang. Ein erneuter Versuch erzeugt kein zweites Ticket.
+
+**Berater.** Arbeitsliste nach Frist und Risiko, mit Zuständigem, letzter Nachricht, offener Frage und nächstem Termin. Bei Übernahme automatische Antworten für diesen Fall pausieren. Antwort enthält vergleichbare Karten mit Bruttopreis, Lieferfenster, Supportende, Kompatibilitätsgrund und Quelle. Revision vor Übernahme in die Kasse neu prüfen. Änderungen einzeln erklären und bestätigen lassen. Bestellung, Zahlung, Storno und Rücktritt bleiben direkt erreichbar. Die Rücktrittserklärung im Gespräch sofort zur Bearbeitung markieren und ursprünglichen Eingang sichern.
+
+**Grenzen.** Kontodaten erst nach Anmeldung und Prüfung der Zugehörigkeit bei jedem Abruf. Teilungslink kurzlebig, widerrufbar und auf freigegebene Artikeldaten begrenzt. Keine personenbezogenen Daten im QR. Kein Kartendatum, Passkey, Einmalcode oder Passwort im Chat anfordern. Anhänge im Pilot aus. Geschäftlich erforderliche Erklärungen getrennt sichern. Gespräch nach Zweck und Löschklasse aus Kap. 39 behandeln, Löschlauf auch im Ticketdienst und Suchindex testen. Keine Trainingsnutzung als Standard. Externe Messenger erst nach eigener Datenschutz- und Vertragsprüfung.
+
+**Lokale KI ab Stufe 4.** Zuerst 50 anonymisierte Beratungsfälle im Hintergrund prüfen, darunter zehn unlösbare, zehn mit widersprüchlichen Daten und fünf ohne Berechtigung. Ergänzt die 200 Such- und 50 Mailfälle aus [34](../docs/34-ki-lokal.md). Vor erster Interaktion klar als KI kennzeichnen und Wechsel zu einem Menschen anbieten ([Art. 50 KI-VO](https://digital-strategy.ec.europa.eu/en/faqs/transparency-obligations-under-article-50-ai-act)). Nur lesende Werkzeuge mit eng begrenztem Kontext. Kern liefert Werte, Modell formuliert. Ohne passende Quelle Rückfrage. Bei Ausfall Formular, Filter und Ticket weiterhin nutzbar.
+
+**Entscheidung nach vier Wochen Pilot.** Mit vorherigen vier Wochen vergleichen, Fallzahlen ausweisen. Ziel mindestens 20 % weniger aktive Bearbeitungszeit pro gelöstem Fall, keine höhere Wiederöffnungsquote binnen sieben Tagen, keine fremden Daten, unbestätigten Aktionen oder erfundenen Preis-/Kompatibilitätszusagen. Bei weniger als 30 vergleichbaren Fällen verlängern. Bei einem kritischen Fehler Bot abschalten, Gespräch an Menschen übergeben und betroffene Fälle prüfen.
 
 **Empfohlene Reihenfolge:** X-08 (schützt vor Fehlern in den eigenen Regeln), X-02, X-01, X-04, danach nach Nachfrage.
 
@@ -5623,7 +5663,7 @@ Diese Regeln gelten immer. Bei den einzelnen Abläufen steht nur noch, was davon
 | A-06 | Bestellung annehmen | Bestellbutton | Auftrag angenommen oder erloschen | [42](../docs/42-geschaeftsregeln-ablaeufe.md) | [16](../diagramme/16_bestellung_zustaende.png) |
 | A-07 | Firmenfreigabe (Budget) | Budget überschritten oder Budget 0 | freigegeben oder abgelehnt | [35](../docs/35-verkauf-firmenfunktionen.md) | [18](../diagramme/18_freigaben.png) |
 | A-08 | PPC-Bestellfreigabe (Bestellgrenze) | kumulierte Grenze überschritten | freigegeben oder abgelehnt | [08](../docs/08-zahlung.md) | [18](../diagramme/18_freigaben.png) |
-| A-09 | Online-Zahlung gemäß [53](../docs/53-vertriebsphasen.md) | Visa über mPAY24 oder Stripe, Klarna, PayPal je Phase | Zahlung eingegangen | [08](../docs/08-zahlung.md) | [17](../diagramme/17_zahlung_online.png) |
+| A-09 | Online-Zahlung gemäß [53](../docs/53-vertriebsphasen.md) | Kreditkarte über mPAY24 oder Karte, Klarna, PayPal über Stripe je Phase | Zahlung eingegangen | [08](../docs/08-zahlung.md) | [17](../diagramme/17_zahlung_online.png) |
 | A-10 | Überweisung, Vorkasse und Rechnung | Bestellung mit Überweisung | Zahlung gutgeschrieben | [08](../docs/08-zahlung.md) | [17](../diagramme/17_zahlung_online.png) |
 | A-11 | SEPA-Lastschrift (Mandat, Einzug, Rücklastschrift) | Mandat, fällige Forderung | Einzug gutgeschrieben | [08](../docs/08-zahlung.md) | – |
 | A-12 | Kundenguthaben | Gutschrift, Überzahlung | ausgezahlt oder verrechnet | [10](../docs/10-rueckgaben-guthaben.md) | [19](../diagramme/19_rueckgabe_erstattung.png) |
@@ -5776,7 +5816,7 @@ Jeder Schritt liefert eines von fünf Ergebnissen:
 | K-14 | **Lieferkosten** neu berechnet (Paket 25 € + 10 €/kg; Fahrzeit über der Freigrenze 50 €/h je angefangene 15 min) | [09](../docs/09-lieferung.md) | Bestätigung nötig, wenn höher |
 | K-15 | **Lieferfenster und Betriebszeiten:** gewählter Termin noch frei | [35](../docs/35-verkauf-firmenfunktionen.md) | Bestätigung (neuer Termin wählen) |
 | K-16 | **Steuer:** Leistungsort, UID gültig (Stufe 2), OSS-Satz des Lieferlands | [12](../docs/12-buchfuehrung-bmd.md) | Bestätigung nötig, wenn sich der Bruttobetrag ändert |
-| K-17 | **Zahlarten:** nach [53](../docs/53-vertriebsphasen.md) für Phase, Kundengruppe und Bruttoauftragswert zugelassen, bei Stripe, Klarna und PayPal anfangs maximal 100.000 Cent auch bei Sofortannahme (Rechnung nur nach Freigabe, Lastschrift nur mit gültigem Mandat), **Zahlart-Rabatt** neu | [08](../docs/08-zahlung.md) | Bestätigung nötig, wenn die gewählte Zahlart wegfällt oder der Rabatt sich ändert |
+| K-17 | **Zahlarten:** nach [53](../docs/53-vertriebsphasen.md) für Phase, Kundengruppe und Bruttoauftragswert zugelassen, bei Karte, Klarna und PayPal über Stripe anfangs maximal 100.000 Cent; Überweisung und SEPA ohne Online-Limit auch bei Sofortannahme (Rechnung nur nach Freigabe, Lastschrift nur mit gültigem Mandat), **Zahlart-Rabatt** neu | [08](../docs/08-zahlung.md) | Bestätigung nötig, wenn die gewählte Zahlart wegfällt oder der Rabatt sich ändert |
 | K-18 | **Budget der Firma** (Budget 0, je Mitarbeiter, je Firma und Monat) | [35](../docs/35-verkauf-firmenfunktionen.md), A-07 | Umleitung „Firmenfreigabe nötig“ |
 | K-19 | **Bestellgrenze von PPC** kumuliert (offene Bestellungen + offene Forderungen + dieser Kassenstand, Standard 1.000 €); **entfällt bei Kunden mit Sofortannahme** (O-92), K-17 bleibt zwingend | [08](../docs/08-zahlung.md), [42](../docs/42-geschaeftsregeln-ablaeufe.md), A-08 | Umleitung „Freigabe durch PPC nötig“ |
 | K-20 | **Pflichtinformationen vollständig:** AGB, Rücktrittsbelehrung (Privat), Vertragsunterlagen für Abo und Hosting, Zustimmung zum vorzeitigen Beginn (§ 18 FAGG) wo nötig | [24](../docs/24-rechtstexte.md), [19](../docs/19-abos-hosting.md) | Bestätigung nötig (Häkchen) |
@@ -6884,7 +6924,7 @@ Beibehalten werden der modulare Kern, PostgreSQL, das getrennte Siegel, CRADiPa 
 
 | Priorität und Fundstelle | Konkreter Ausfall | Änderung und Beweis vor Freigabe |
 |---|---|---|
-| Sofort · 17 V-44, 46 SW-04, 50 SD-06 | Stufe 2 kommt für bereits vertriebene eigene Produkte zu spät. Der dokumentierte Entwurf kennt nur final_report14d. Ein Unfall allein entscheidet keine CRA-Meldepflicht. | Bestehendes Portfolio sofort einstufen. Zwei getrennte Uhren, unabhängiger Meldeweg und Wochenendprobe P-01 unten. |
+| Bis 11.12.2027 (Entscheidung Wolfgang Preier 16.12.2026: keine Sofortmaßnahme, Risiko bewusst getragen) · 17 V-44, 46 SW-04, 50 SD-06 | Stufe 2 kommt für bereits vertriebene eigene Produkte zu spät. Der dokumentierte Entwurf kennt nur final_report14d. Ein Unfall allein entscheidet keine CRA-Meldepflicht. | Bestehendes Portfolio sofort einstufen. Zwei getrennte Uhren, unabhängiger Meldeweg und Wochenendprobe P-01 unten. |
 | Vor Stufe 0 · 40 F3, AUS-04 | Der WAL-Wechsel nach 60 s sagt nichts über den erfolgreichen Transport nach D3. Eine Lücke im Archiv kann die Wiederherstellung stoppen. | Jede 15 s Testmarke unter Last, letzte lückenlos extern bestätigte Position messen. Über 45 s warnen, bei 60 s Zielverletzung melden, schreibende Kasse kontrolliert anhalten. Bereits entstandene Lücke ausweisen. Restore mit absichtlich verzögertem Archiv, Uhr und letztem wiedergefundenem Commit protokollieren. [PostgreSQL](https://www.postgresql.org/docs/current/continuous-archiving.html) |
 | Vor Stufe 0 · 06, 39, 40, 49 | Nach Restore kann eine gelöschte Adresse wieder sichtbar oder eine bereits versandte Rechnung nochmals zugestellt werden. | D3 isoliert starten, Versand und Jobs aus. Löschregister aus D4 nachspielen, externe IDs und WORM-Hashes abgleichen, ungeklärte Fälle in Aufgabenliste. Erst nach DSG-05 und AUS-04 Verkehr freigeben. |
 | Vor Stufe 1 · 13, 17, PPCShop docs/admin-api.md | Stufe 4 benötigt Zweitgerät und 24 h. Ein alleiniger Betreiber kann bei Schlüsselverlust gleichzeitig Kundenservice und Meldungen verlieren. | Reservegerät und getrennt verwahrten registrierten Schlüssel prüfen. Sperrprobe mit Uhr, ohne Verkürzung der Wartezeit. Für Meldungen gesondert bevollmächtigte Vertretung oder dokumentierte Bereitschaft mit unabhängiger Erreichbarkeit vereinbaren. Keine KI-Freigabe. |
@@ -6892,7 +6932,7 @@ Beibehalten werden der modulare Kern, PostgreSQL, das getrennte Siegel, CRADiPa 
 | Vor Stufe 2 · 08, 10, 42, ZAH-21/22 | Alte Anweisung „nie über Stripe“ liefert bei verweigerter IBAN einen anderen Ablauf als die gültige Regel. Rückbuchung und Teilretoure können sich überschneiden. | Kapitel 10 und RUE-03 angeglichen. Gemeinsame Sperre je Zahlung, offene Rückbuchung zur Klärung, Erstattungssumme begrenzen. P-03. |
 | Vor Stufe 2 · 09, 10, 23, 24 | „Tag 15“ ab Bestellung kann bei Teillieferung zu früh sein. Ausgefallene Mail darf die Erklärung nicht verlieren. | Fristbeginn je Vertrag und Lieferung mit Rechtsgrund, Belehrungsstand und lokaler Zeit bestimmen. Unklaren Eingang sofort quittieren und prüfen. Ohne Konto und mit Tastatur testen. |
 | Vor Stufe 3 · 09, 39, 45, 50 | SD-05 wird am Packplatz gebraucht, obwohl Automatisierung erst später kommt. Eine geänderte Verpackung entwertet den alten Nachweis. | Vor erstem betroffenen Versand auch manuell Material und Masse erfassen, Korrektur verknüpfen, Gegenbestätigung prüfen. Keine doppelte Mengenmeldung nach erneutem Etikettendruck. |
-| Vor Stufe 4 · 11, 34, 35 | Ein geteiltes Gespräch kann vertrauliche Firmenpreise oder geänderte Angebote übertragen. | Zugriff beim Öffnen neu prüfen, Preis und Freigabe an Version binden, Widerruf von Rollen sofort wirksam. P-05. |
+| Vor Stufe 4 · 11, 34, 35 (nur falls Idee X-11 umgesetzt wird) | Ein geteiltes Gespräch kann vertrauliche Firmenpreise oder geänderte Angebote übertragen. | Zugriff beim Öffnen neu prüfen, Preis und Freigabe an Version binden, Widerruf von Rollen sofort wirksam. P-05. |
 
 ### Welche Pflicht betrifft welches Produkt?
 
@@ -6906,7 +6946,7 @@ Maßgeblich sind [CRA Art. 2, 3, 13–14, 19–22, 32, 69 und 71](https://eur-le
 | PPC-PC, eigener Client, Eigenmarke oder wesentliche Änderung | Herstellerrolle einschließlich Art. 21/22 bewerten | Zweck, Klasse nach Funktion und Anhängen III/IV, zulässiges Verfahren nach Art. 32, ggf. externe Stelle früh buchen. Risikoakte, Komponenten und SBOM, Anhang I, Tests, Updatekanal, Anhang VII, EU-Erklärung und Kennzeichnung vor Freigabe. |
 | Passiver Schreibtisch ohne digitale Elemente | CRA außerhalb des Anwendungsbereichs begründen | Verbraucherprodukt nach [GPSR Art. 19](https://eur-lex.europa.eu/eli/reg/2023/988/oj/deu) prüfen, Hersteller, ggf. EU-Verantwortlichen, Bild, Identifikation und Warnungen anzeigen. Verpackung und Landespflichten separat. |
 
-Art. 14 gilt für betroffene Hersteller seit 11.09.2026 auch für erfasste ältere Produkte. Allgemeine Anwendung ab 11.12.2027, Übergang nach Art. 69 je Inverkehrbringen und wesentlicher Änderung prüfen. Einkauf, Lagerzugang und Verkaufsdatum sind getrennte Ereignisse. Eine Produktfamilie allein belegt den Zeitpunkt des Inverkehrbringens einer Einheit nicht.
+Art. 14 gilt für betroffene Hersteller seit 11.09.2026 auch für erfasste ältere Produkte; Wolfgang Preier hat am 16.12.2026 entschieden, den Meldeweg erst bis 11.12.2027 aufzubauen. Allgemeine Anwendung ab 11.12.2027, Übergang nach Art. 69 je Inverkehrbringen und wesentlicher Änderung prüfen. Einkauf, Lagerzugang und Verkaufsdatum sind getrennte Ereignisse. Eine Produktfamilie allein belegt den Zeitpunkt des Inverkehrbringens einer Einheit nicht.
 
 Für Hersteller die erwartete Nutzung und Abhängigkeiten begründen. Grundsätzlich mindestens fünf Jahre Unterstützung, bei kürzer erwarteter Nutzung deren Dauer, bei langlebigen Produkten längeren Bedarf prüfen. Sicherheitsupdates ab Veröffentlichung mindestens zehn Jahre oder für den verbleibenden längeren Unterstützungszeitraum verfügbar halten. Jährlich ein altes Update abrufen, Integrität und Anleitung prüfen. Lieferantenende vor PPC-Zusage löst Ersatz-, Wartungs- oder Sperrentscheidung aus. Updatepflichten aus dem Kaufvertrag gesondert führen.
 
@@ -6931,90 +6971,69 @@ Vier getrennte Zustände führen. Auftrag kann angenommen, Zahlung unklar, Liefe
 
 **P-04 Länderfreigabe.** AT als freigegebene Testzone, DE zunächst gesperrt. Lieferadresse in der Kasse ändern. Neu berechnen und konkret anzeigen, ob Steuer, Versand, Warnsprache, Verpackung, Elektro-/Batteriepflicht, Service oder Rücknahme fehlen. Erst nach V-05, V-07, V-09, V-24 und Testbeleg freischalten. Bei Änderung der Lieferadresse nach Zahlung neu entscheiden, Mehrbetrag nie still einziehen.
 
-## 52 Beratung, Rollenproben und Termine
+## 52 Rollenproben, automatischer Gesamttest und Termine
 
-Co-Autor: OpenAI Codex · 16.12.2026 · Vorschlag zu [17](../docs/17-umsetzungsplan.md) und [51](../docs/51-abnahme.md)
+Co-Autoren: OpenAI Codex (1.0.31), Claude (1.0.33) · 16.12.2026 · Vorschlag zu [17](../docs/17-umsetzungsplan.md) und [51](../docs/51-abnahme.md)
 
-### Sechs Vorbilder und die Grenzen der Übertragung
+> **Geändert 1.0.33 (Vorgabe Wolfgang Preier, 16.12.2026):** Die sechs internationalen Vorbilder und der Chat-Pilot P-05 stehen jetzt als Idee **X-11** im [Erweiterungskatalog](../docs/43-erweiterungskatalog.md), frühestens nach Phase 3 (öffentlicher Privatshop). Prüfprotokolle werden nicht von Hand ausgefüllt: Der automatische Gesamttest ([26](../docs/26-gesamttest.md)) prüft alle Szenarien selbst und berichtet nur Abweichungen.
 
-Auswahl international etablierter Shops und Plattformen nach passendem Ablauf. Keine Rangliste oder Aussage über Marktanteile. Quellen belegen die jeweilige Funktion. Die Ableitungen für PPC sind eigene Vorschläge.
+### Rollenproben automatisch auf Staging
 
-| Vorbild | Beobachtung | PPC-Probe und Entscheidung |
-|---|---|---|
-| China · [Tencent Weixin](https://www.tencent.com/products/weixin-mini-programs/) | Kleine Anwendungen über Suche und QR erreichbar | Auf Angebot und Lieferschein QR zu einer konkreten Aufgabe. Auf dem Handy ohne App öffnen. Ein Foto des Codes allein darf keine Bestellung offenlegen. |
-| Nordamerika · [Shopify Inbox](https://changelog.shopify.com/posts/suggested-replies-are-live-for-eligible-merchants-in-inbox-powered-by-shopify-magic) | Antwortvorschläge im Händlerdialog | Lokaler Entwurf mit Quellen und Stand, Mensch korrigiert und sendet. Messen, wie oft Preis, Termin oder Produktaussage korrigiert werden müssen. |
-| USA · [Amazon Rufus](https://www.aboutamazon.com/news/retail/amazon-rufus-ai-assistant-personalized-shopping-features) | Dialogorientierte Kaufberatung | „Zwei 4K-Monitore an diesem Notebook?“ als Vergleich von Ports, Auflösung und Dock darstellen. Fehlende Daten sichtbar lassen. Kein Versprechen aus Modellwissen. |
-| Deutschland · [Shopware Digital Sales Rooms](https://docs.shopware.com/en/shopware-6/extensions/digital-sales-rooms/) | Geführte Präsentation mit Termin | Für größere PC-Projekte Beratungstermin mit gemeinsamer Stückliste und markierten Änderungen. Zum Start asynchron, damit ein Mitarbeiter mehrere Anfragen bedienen kann. |
-| International · [Adobe Commerce B2B](https://experienceleague.adobe.com/en/docs/commerce-admin/b2b/purchase-orders/account-dashboard-approval-rules) | Genehmigung je Firmenstruktur und Regel | Firmenkäufer beantragt, Berechtigter sieht Differenz und genehmigt. Geänderte SKU, Menge, Adresse oder Summe erfordert erneute Prüfung. Keine Selbstfreigabe bei vorgeschriebener Trennung. |
-| Lateinamerika · [Mercado Libre](https://developers.mercadolibre.com.ar/es_ar/pagos/gestionar-devoluciones) | Retourendaten mit eigener Sendungsverfolgung | Rückweg, Prüfung und Geldfluss mit jeweils eigenem Zeitpunkt im Konto. Kunde sieht auch nach Paketankunft, wer noch handeln muss. |
-
-### P-05 · Chat als Zugang zum bestehenden Vorgang
-
-**Beratung ab Phase 1 für eingeladene Kunden, für öffentliche Gäste ab Phase 3.** Neben dem Vergleich „Frage zu diesen Artikeln“ anbieten. Gast wählt, welche Artikel und technische Angaben er teilt. Kein automatischer Zugriff auf Verlauf oder Bestellungen. Vor dem Senden Vorschau und Antwortzeit anzeigen. Außerhalb der Bürozeit ehrliche asynchrone Anfrage mit Empfangsnummer. AP-4 übergibt eine pseudonyme Referenz an den Ticketdienst aus [11](../docs/11-support-nachverfolgung.md). Bleibt dessen Quittung aus, bleibt die Anfrage in der lokalen Warteschlange und der Kunde sieht den Eingang. Ein erneuter Versuch erzeugt kein zweites Ticket.
-
-**Berater.** Arbeitsliste nach Frist und Risiko, mit Zuständigem, letzter Nachricht, offener Frage und nächstem Termin. Bei Übernahme automatische Antworten für diesen Fall pausieren. Antwort enthält vergleichbare Karten mit Bruttopreis, Lieferfenster, Supportende, Kompatibilitätsgrund und Quelle. Revision vor Übernahme in die Kasse neu prüfen. Änderungen einzeln erklären und bestätigen lassen. Bestellung, Zahlung, Storno und Rücktritt bleiben direkt erreichbar. Die Rücktrittserklärung im Gespräch sofort zur Bearbeitung markieren und ursprünglichen Eingang sichern.
-
-**Grenzen.** Kontodaten erst nach Anmeldung und Prüfung der Zugehörigkeit bei jedem Abruf. Teilungslink kurzlebig, widerrufbar und auf freigegebene Artikeldaten begrenzt. Keine personenbezogenen Daten im QR. Kein Kartendatum, Passkey, Einmalcode oder Passwort im Chat anfordern. Anhänge im Pilot aus. Geschäftlich erforderliche Erklärungen getrennt sichern. Gespräch nach Zweck und Löschklasse aus Kap. 39 behandeln, Löschlauf auch im Ticketdienst und Suchindex testen. Keine Trainingsnutzung als Standard. Externe Messenger erst nach eigener Datenschutz- und Vertragsprüfung.
-
-**Lokale KI ab Stufe 4.** Zuerst 50 anonymisierte Beratungsfälle im Hintergrund prüfen, darunter zehn unlösbare, zehn mit widersprüchlichen Daten und fünf ohne Berechtigung. Ergänzt die 200 Such- und 50 Mailfälle aus [34](../docs/34-ki-lokal.md). Vor erster Interaktion klar als KI kennzeichnen und Wechsel zu einem Menschen anbieten ([Art. 50 KI-VO](https://digital-strategy.ec.europa.eu/en/faqs/transparency-obligations-under-article-50-ai-act)). Nur lesende Werkzeuge mit eng begrenztem Kontext. Kern liefert Werte, Modell formuliert. Ohne passende Quelle Rückfrage. Bei Ausfall Formular, Filter und Ticket weiterhin nutzbar.
-
-**Entscheidung nach vier Wochen Pilot.** Mit vorherigen vier Wochen vergleichen, Fallzahlen ausweisen. Ziel mindestens 20 % weniger aktive Bearbeitungszeit pro gelöstem Fall, keine höhere Wiederöffnungsquote binnen sieben Tagen, keine fremden Daten, unbestätigten Aktionen oder erfundenen Preis-/Kompatibilitätszusagen. Bei weniger als 30 vergleichbaren Fällen verlängern. Bei einem kritischen Fehler Bot abschalten, Gespräch an Menschen übergeben und betroffene Fälle prüfen.
-
-### Rollenabnahme auf Staging
-
-Gleicher Testbestand für Browser, Simulator und manuelle Probe. Fiktive Firma A und B, Gast G, Lieferant L und M, Admin mit getrennten Stufen. Zwei getrennte Browserprofile, definierte Testuhr, Testpostfach, ein Lagerstück, gesperrte Alternative, ein Nicht-IT-Artikel. Jeder Lauf startet aus einem bekannten Bestand. Testdaten anschließend bereinigen und Endsaldo kontrollieren. Für echte Partnerproben nur freigegebene Testmandanten bzw. vorher genehmigte Kleinbeträge verwenden.
+Alle Rollenproben laufen **automatisch** im Gesamttest aus [26](../docs/26-gesamttest.md) (ShopTest): je Rolle ein eigenes Playwright-Browserprofil, Testuhr, Mailpit, Bank-, Paket- und Zahlungssimulatoren. Gleicher Testbestand für jeden Lauf. Fiktive Firma A und B, Gast G, Lieferant L und M, Admin mit getrennten Stufen. Zwei getrennte Browserprofile, definierte Testuhr, Testpostfach, ein Lagerstück, gesperrte Alternative, ein Nicht-IT-Artikel. Jeder Lauf startet aus einem bekannten Bestand. Testdaten anschließend bereinigen und Endsaldo kontrollieren. Für echte Partnerproben nur freigegebene Testmandanten bzw. vorher genehmigte Kleinbeträge verwenden.
 
 | Rolle und Fall | Schritte wie im Alltag | Abweichung und beobachtbarer Nachweis |
 |---|---|---|
-| Interessent · KAT-01/02, P-05 | Handy, ohne Konto suchen, zwei Geräte vergleichen, Frage senden, Browser schließen, Antwort öffnen | Kein JavaScript für Grundnavigation, KI aus, Link abgelaufen. Kontakt bleibt erreichbar. Screenshot und Ticketzeit, keine fremden Daten. |
+| Interessent · KAT-01/02 | Handy, ohne Konto suchen, zwei Geräte vergleichen, Frage senden, Browser schließen, Antwort öffnen | Kein JavaScript für Grundnavigation, KI aus, Link abgelaufen. Kontakt bleibt erreichbar. Screenshot und Ticketzeit, keine fremden Daten. |
 | Lieferant · P-02 | Als L Feed liefern, Quittung lesen, fehlerhafte Zeile korrigieren, Bestellung bestätigen, Teillieferung und Ersatz anbieten | M sieht keine Daten von L. Doppelte Datei verändert Bestand nicht. Dateiprüfsumme, Zeilennummer, Auftrags- und Empfangsreferenz vergleichen. Bis zum Portal den tatsächlichen Dateiweg verwenden. |
-| Firmenkunde · P-04/05 | A erstellt Angebot, wechselt Adresse und sendet zur Freigabe. Berechtigter öffnet am zweiten Gerät, prüft Differenz und bestellt | Firmenwechsel, geänderter Preis, paralleler Kauf des letzten Stücks. Alte Genehmigung unwirksam. Auftragsversion, Einzelreservierung, Rechnung und Buchung vergleichen. |
+| Firmenkunde · P-04 | A erstellt Angebot, wechselt Adresse und sendet zur Freigabe. Berechtigter öffnet am zweiten Gerät, prüft Differenz und bestellt | Firmenwechsel, geänderter Preis, paralleler Kauf des letzten Stücks. Alte Genehmigung unwirksam. Auftragsversion, Einzelreservierung, Rechnung und Buchung vergleichen. |
 | Privatkunde · RUE-01/09, ZAH-21, P-03 | Mit Karte zahlen, Bestätigung lesen, Teillieferung empfangen, als Gast zurücktreten, Eingang und Gutschrift prüfen | Mailverzögerung, keine IBAN, erneutes Absenden. Eine Erklärung, nachvollziehbarer Zeitstempel, eine korrekte Auszahlung. Browser, Testpostfach und Anbieterkonto vergleichen. |
 | Packplatz und Zusteller · HER-05, ETI-05 | Falsche Seriennummer scannen, korrigieren, verpacken, Etikett drucken, Übergabe quittieren | Sperre nach Druck oder Netzausfall vor Übergabe. Keine unzulässige Übergabe. Physisches Etikett, Scanner, Packnachweis und Empfängeransicht prüfen. |
 | Administrator · AUS-03/04/06, P-01 | Offene Punkte bearbeiten, Freigabe am Zweitgerät prüfen, Wiederanlauf und Rückruf koordinieren | Partnerantwort fehlt, alter Knoten kehrt zurück, Freitagabend. Genau ein Schreiber, keine zweite Zahlung, dokumentierte Wiederanlaufzeit und Probequittung. |
 
-Jeden kundenbezogenen Weg mit Tastatur, sichtbarem Fokus, Screenreader, 200 % Zoom, kleinem Touchscreen, langsamer Verbindung, Zurück-Taste und Sitzungsablauf wiederholen. Fehlermeldung am betroffenen Feld vorlesen lassen, Eingaben soweit zulässig erhalten. Beobachter protokolliert Aufgabe, Zeit bis Abschluss, Fehlversuche, Hilfe und Abbruchgrund. Mindestens eine fremde Testperson pro betroffener Geschäftsrolle vor deren Start einplanen. KI-Simulation, menschliche Bedienung und Partnerbestätigung getrennt ausweisen. Keine Testperson verfügbar bedeutet offener Nachweis.
+Jeden kundenbezogenen Weg automatisch mit Tastaturbedienung, Fokusprüfung, axe-core (WCAG 2.1 AA), 200 % Zoom, kleinem Touch-Viewport, gedrosselter Verbindung, Zurück-Taste und Sitzungsablauf wiederholen; Fehlermeldung muss am betroffenen Feld im Barrierefreiheitsbaum stehen, Eingaben bleiben soweit zulässig erhalten. Gemessen werden Zeit bis Abschluss, Fehlversuche und Abbruchgrund. Ein Mensch prüft vor Phase 3 nur Stichproben mit echtem Screenreader (BaFG). Simulation und echte Partnerbestätigung (T3) werden im Bericht getrennt ausgewiesen.
 
-#### Prüfprotokolle
+#### Automatischer Gesamttest statt Prüfprotokollen
 
-Mit Node ab 20 im Planverzeichnis `node tests/protokoll.mjs` ausführen. Für einen Fall z. B. `node tests/protokoll.mjs RUE-03`. Ausgabe in eine neue geschützte Laufdatei außerhalb des Repositorys umleiten. Jeder Eintrag übernimmt Soll und ID aus [dem Katalog](../tests/szenarien.md). RAU wird je Schnittstelle aufgeteilt. Die Vorlage ist leer, der Lauf beginnt offen. Ergänzende P-Fälle sind im Katalog verknüpft.
+**Vorgabe Wolfgang Preier (16.12.2026):** Prüfprotokolle werden nicht von Hand ausgefüllt. Ein automatischer Test prüft alles selbst und meldet sich nur, wenn etwas nicht passt.
 
-Pro PR alle geänderten Funktionen, UI-Wege, API-/MCP-Operationen, Hintergrundjobs und Partnerereignisse einer ID zuordnen. Fehlende Fälle vor Implementierung ergänzen. Für jeden Weg Erfolg, Abbruch, unberechtigte Rolle, Wiederholung, Ausfall und Wiederaufnahme mit eigenen Schritten und Soll anlegen. Nicht anwendbare Varianten mit Grund freigeben. Systemjobs über Auslöser und sichtbare Wirkung prüfen. Vor Freigabe die Liste der Routen, Jobs und Rollen aus dem Build gegen diese Zuordnung abgleichen. Eine vollständige Liste für künftige Funktionen kann erst mit dem jeweiligen Build entstehen.
-
-Teststufen nach Kap. 41 anwenden. Für jede aktive Funktion alle zugehörigen Pflichtfälle einschließlich Partnernachweis grün, keine offenen kritischen Fehler. Inaktive Funktionen serverseitig gesperrt und Sperre getestet. Fehlend, blockiert oder nur simuliert bleibt offen, wenn ein Realnachweis erforderlich ist. Belege ohne Geheimnisse, Referenzen statt Kundendaten in Git. Fehler führt zu Ticket, reproduzierbarem Regressionstest, Korrektur und erneutem Lauf mit neuer Build-ID.
+1. **Jedes Szenario hat einen automatischen Test.** Jede ID aus [dem Katalog](../tests/szenarien.md) steht im zugehörigen Test in PPCShop (Modul- und Datenbanktests) oder ShopTest (Gesamtablauf, Simulatoren). Ein PR mit neuer Funktion bringt die Tests für ihre IDs mit; fehlende Fälle werden vor der Umsetzung im Katalog ergänzt. Für jeden Weg Erfolg, Abbruch, unberechtigte Rolle, Wiederholung, Ausfall und Wiederaufnahme.
+2. **Abdeckung wird gemessen, nicht geschätzt.** `node tests/abdeckung.mjs ../PPCShop ../ShopTest` zeigt je ID, ob ein automatischer Test existiert; `--nur-fehlend` listet die Lücken. Stand 16.12.2026: 26 von 476 Fällen, 23 von 406 A-Fällen (die übrigen gehören zu noch nicht gebauten Modulen).
+3. **Lauf.** Bei jedem PR die betroffenen Tests (CI), jede Nacht und vor jeder Freigabe der volle Gesamttest gegen Staging. Ergebnis als maschinenlesbarer Bericht mit Build-ID, Plan- und Code-Commit; Belege ohne Geheimnisse, Referenzen statt Kundendaten.
+4. **Bericht an Wolfgang nur bei Abweichung.** Grün: keine Nachricht, nur Eintrag auf der Statusseite ([33](../docs/33-ueberwachung-statusseite.md)). Rot oder neue Lücke bei einer aktiven Funktion: ein Ticket bzw. eine Mail mit ID, erwartetem und beobachtetem Ergebnis, Bildschirmfoto bzw. Log und dem verursachenden Commit. Fehler führt zu reproduzierbarem Regressionstest, Korrektur und erneutem Lauf.
+5. **Menschlich bleibt nur, was kein Test ersetzen kann:** echte Zahlungen und Partnerquittungen mit Kleinbeträgen (T3), die Freigabeentscheidung selbst und Stichproben vor Phase 3. Inaktive Funktionen sind serverseitig gesperrt; die Sperre ist selbst ein automatischer Test.
 
 ### Terminplan für eine freigebende Person
 
-Annahme ab 04.01.2027 pro Woche 20 Stunden von Wolfgang für Prüfung und Freigabe. Davon 8 Stunden fachliche und technische Durchsicht, 6 Stunden Abnahmen, 2 Stunden Partner, 4 Stunden Reserve. KI schreibt Code, Migrationen, Tests, Dokumentation und Rückfallanleitung. Maximal ein riskanter PR in Abnahme, ein weiterer in Vorbereitung. Sollwerte nach vier Wochen anhand tatsächlich abgenommener Fälle und Nacharbeit neu rechnen.
+Annahme ab 04.01.2027 pro Woche 20 Stunden von Wolfgang für Prüfung und Freigabe. Davon 8 Stunden fachliche und technische Durchsicht, 6 Stunden Durchsicht der Abweichungsberichte und echte Partnerproben, 2 Stunden Partner, 4 Stunden Reserve. KI schreibt Code, Migrationen, Tests, Dokumentation und Rückfallanleitung. Maximal ein riskanter PR in Abnahme, ein weiterer in Vorbereitung. Sollwerte nach vier Wochen anhand tatsächlich abgenommener Fälle und Nacharbeit neu rechnen.
 
 | Zeitraum | Lieferumfang und Abhängigkeit | Entscheidung am Ende |
 |---|---|---|
-| 16.–31.12.2026 | P-01 sofort, V-01/02/03/04/09/10/14/44 starten, Partnertermine und Vertretung klären | Meldungen auch ohne Shop möglich, offene Rechtsfragen terminiert |
-| 04.01.–26.02.2027 · 8 Wochen | AP-5 und AP-4 in getrennten PRs, dann AP-6, AP-7 vorbereiten. Testmandant, TLS, echte Siegeldienste, Wiederherstellung parallel | Interner Durchlauf mit Auftrag, Ticket, Beleg, Bankabgleich und D3-Probe |
+| 16.–31.12.2026 | V-01/02/03/04/09/10/14/44 starten, Partnertermine klären | Offene Rechtsfragen terminiert |
+| 04.01.–26.02.2027 · 8 Wochen | AP-5 und AP-4 in getrennten PRs, dann AP-6, AP-7 vorbereiten. Testmandant, TLS, Wiederherstellung parallel (Siegeldienst-Anbindung später, Vorgabe 10.12.2026) | Interner Durchlauf mit Auftrag, Ticket, Beleg, Bankabgleich und D3-Probe |
 | 01.03.–09.04. · 6 Wochen | AP-7 abschließen, AP-8/9 gemäß freigegebenem Zuschnitt einplanen. BuErf nach O-01/O-25, Staging, D2-Wechsel | Stufe 0 nur mit abgenommenem BMD-Import und Wiederanlauf |
 | 12.04.–18.06.2027 · 10 Wochen | Geschlossener AT-Webshop, Einladungen, Rechnung und Bankabgleich, ecosio, Rücktritt, Korrekturprobe und Support | **Phase 1 am 18.06.2027** nach Freigabe 1a |
-| 21.06.–24.09.2027 · 14 Wochen | Firmenregistrierung, Anmeldung, Rechnung, Direktüberweisung, SEPA und Visa über mPAY24 | **Phase 2 am 24.09.2027** nach Freigabe 1b |
-| 27.09.–19.11.2027 · 8 Wochen | Versandautomation und Rückruf vorbereiten, CRA-Akten und Nachprüfung aller aktiven Varianten | Fehlende Akte sperrt betroffene Angebote vor dem 11.12.2027. Stufe 3 erst nach Stufe 2 aktivieren. |
+| 21.06.–24.09.2027 · 14 Wochen | Firmenregistrierung, Anmeldung, Rechnung, Direktüberweisung, SEPA und Kreditkarte über mPAY24 | **Phase 2 am 24.09.2027** nach Freigabe 1b |
+| 27.09.–19.11.2027 · 8 Wochen | Versandautomation und Rückruf vorbereiten, CRA-Akten, Meldeweg P-01 mit Vertretung und Nachprüfung aller aktiven Varianten | Fehlende Akte sperrt betroffene Angebote vor dem 11.12.2027. Stufe 3 erst nach Stufe 2 aktivieren. |
 | 22.11.–31.12. · 6 Wochen | Puffer für Nacharbeit, Partner, eingeschränkten Feiertagsbetrieb und CRA-Stichtag | Keine neuen Länder während offener Pflichtfälle |
-| 03.01.–10.03.2028 · 10 Wochen | Laufkundschaft und Private, Stripe, Klarna, PayPal, Bruttogrenze, Barrierefreiheit, Erstattung und Sicherheitsabnahme | **Phase 3 am 10.03.2028** nach Freigabe 2. Anschließend Stufe 3 nach Logistikprobe. |
+| 03.01.–10.03.2028 · 10 Wochen | Laufkundschaft und Private, Überweisung, SEPA-CORE, Karte, Klarna und PayPal über Stripe, Bruttogrenze, Barrierefreiheit, Erstattung und Sicherheitsabnahme | **Phase 3 am 10.03.2028** nach Freigabe 2. Anschließend Stufe 3 nach Logistikprobe. |
 | 13.03.–05.05.2028 · 8 Wochen | Firmenbudgets, Abos, Konfigurator und lokale Assistenz einzeln freischalten | Stufe 4 nur nach Abschaltprobe |
 | 08.05.–30.06.2028 · 8 Wochen | Anlagen, Nachbestellungen und Servicepaket. Weitere EU-Länder einzeln nach P-04 | Stufe 5 nach Prüfpaket und Servicebedingungen |
 
 78 Kalenderwochen einschließlich sechs Wochen Reserve gegenüber dem bisherigen Richtwert von 48 Modulplanwochen. Kein zugesagter Liefertermin. Für den öffentlichen Start sind zehn zusätzliche Wochen veranschlagt. Bei 16 planbaren Stunden je Arbeitswoche ergeben sich bis dahin 896 Stunden in 56 Arbeitswochen zuzüglich sechs Pufferwochen. Bei nur zehn Stunden pro Woche und gleicher Reservequote verdoppelt sich die kapazitätsgebundene Dauer. Externe Wartezeit zusätzlich rechnen, soweit sie den kritischen Pfad trifft. Gesetzliche Termine bleiben fest.
 
-Kapazitätsprobe für die ursprünglichen 451 Einzelfälle bei angenommenen 20 Minuten je manueller Erstprobe ergibt rund 150 Stunden oder 25 Wochen mit sechs Abnahmestunden. Fehlerwiederholungen, weitere Varianten und Partnertermine kommen hinzu. Daher ab Januar wöchentlich testen. Jeden Freitag Reststunden durch verfügbare Wochenstunden teilen, spätesten Partnertermin berücksichtigen und bei Überlauf zuerst Komfortfunktionen verschieben.
+Die frühere Kapazitätsprobe für manuelle Erstproben (rund 150 Stunden) entfällt mit dem automatischen Gesamttest. Die Termine dieser Tabelle stammen aus der Annahme manueller Abnahme und werden nach den ersten vier Wochen automatischer Läufe (Ende Jänner 2027) neu gerechnet. Jeden Freitag zeigt der Abdeckungsbericht, wie viele A-Fälle der nächsten Phase noch fehlen; bei Überlauf zuerst Komfortfunktionen verschieben.
 
 ## 53 Vertriebsphasen und Zahlungsfreigabe
 
-Vorgabe von Wolfgang Preier vom 16.12.2026 · ShopPlan 1.0.32 · Co-Autor: OpenAI Codex
+Vorgabe von Wolfgang Preier vom 16.12.2026, ergänzt am 16.12.2026 abends (ShopPlan 1.0.33: Private auch mit Überweisung und SEPA, Kreditkarten über mPAY24, Karte, Klarna und PayPal über Stripe) · Co-Autoren: OpenAI Codex (1.0.32), Claude (1.0.33)
 
 Diese Reihenfolge ersetzt die frühere Planung „Stripe zuerst“, die Verschiebung von mPAY24 zur App und den Ausschluss von PayPal. Für Zugang und Zahlarten gilt diese Tabelle auch bei älteren Beispielen in Ablaufplänen, Diagrammen und Tests. Die technischen Stufen aus [17](../docs/17-umsetzungsplan.md) bleiben als Verweise erhalten. Der interne Start 0 ist keine Verkaufsphase.
 
 | Start | Wer kann im Webshop bestellen? | Zulässige Zahlarten der neuen Gruppe | Technische Zuordnung |
 |---|---|---|---|
 | Phase 1 | Persönlich von PPC ausgewählte, bereits bekannte Direktkunden | **Ausschließlich Kauf auf Rechnung** | Stufe 1a |
-| Phase 2 | Zusätzlich registrierte und bestätigte Firmenkunden nach Anmeldung | **Rechnung, Direktüberweisung, SEPA-Lastschrift, Visa über mPAY24** | Stufe 1b |
-| Phase 3 | Zusätzlich Laufkundschaft und Privatkunden | **Stripe, Klarna, PayPal** bis einschließlich **1.000,00 € brutto je Bestellung** zum Start | Stufe 2 |
+| Phase 2 | Zusätzlich registrierte und bestätigte Firmenkunden nach Anmeldung | **Rechnung, Direktüberweisung, SEPA-Lastschrift, Kreditkarte über mPAY24** | Stufe 1b |
+| Phase 3 | Zusätzlich Laufkundschaft und Privatkunden | **Direktüberweisung und SEPA-Lastschrift** ohne Online-Limit; **Karte, Klarna und PayPal über Stripe** bis einschließlich **1.000,00 € brutto je Bestellung** zum Start | Stufe 2 |
 
 Die Freischaltungen ergänzen einander. Nach Phase 3 bleibt beim Direktkunden die Rechnung erhalten. Ein Firmenkonto erhält keine privaten Zahlungswege. Eine Person mit mehreren Berechtigungen wählt den Einkaufskontext vor der Kasse. Bei Wechsel Preise, Steuer, Lieferbarkeit, Rabatte, Berechtigungen und Freigabe neu berechnen. Keine stillschweigende Umstufung.
 
@@ -7036,26 +7055,38 @@ Firma registriert sich, bestätigt Kontakt und richtet die Anmeldung ein. Firmen
 | Rechnung | Rechnungskauf freigegeben, Zahlungsziel und ggf. Skonto sichtbar | Bei Sperre nur andere zulässige Firmenwege anbieten |
 | Direktüberweisung | Vorkasse mit EPC-QR und eindeutiger Referenz, Versand nach zugeordnetem Eingang | Fehlbetrag oder unklarer Bezug zur Prüfung |
 | SEPA-Lastschrift | Gültiges Firmenmandat, freigegebener Einzug über die Bank, Vorabinformation und Fälligkeit dokumentiert | Widerrufenes Mandat sperrt Einzug, Rücklastschrift öffnet Forderung wieder |
-| Visa über mPAY24 | Gehostete Zahlungsseite nur für Visa, Betrag und Auftragsversion prüfen, bestätigte Zahlung abgleichen | Abbruch erlaubt neuen Versuch erst nach Statusklärung, kein automatischer Wechsel zu Stripe |
+| Kreditkarte über mPAY24 | Gehostete Zahlungsseite nur für Kreditkarten (alle Kartenmarken, die mPAY24 für PPC freischaltet, z. B. Visa und Mastercard; kein eps), Betrag und Auftragsversion prüfen, bestätigte Zahlung abgleichen | Abbruch erlaubt neuen Versuch erst nach Statusklärung, kein automatischer Wechsel zu Stripe |
 
 ### Phase 3 · Öffentlicher Verkauf
 
-Laufkundschaft kann den Katalog frei nutzen und sich ohne Einladung als Neukunde anmelden. Für den Kauf bleibt die bestätigte Anmeldung gemäß SV-01 bestehen. Ein Gastkauf ohne Konto ist damit nicht eingeführt. Stripe, Klarna und PayPal erscheinen als getrennte Optionen. Vertrag, Zielland, Währung, verfügbare Verfahren und Testzugang je Anbieter vor Freischaltung prüfen. Falls Klarna oder PayPal über einen Vermittler laufen, dieselbe Option nur einmal zeigen und tatsächlichen Abwickler samt externer Referenz speichern.
+Laufkundschaft kann den Katalog frei nutzen und sich ohne Einladung als Neukunde anmelden. Für den Kauf bleibt die bestätigte Anmeldung gemäß SV-01 bestehen. Ein Gastkauf ohne Konto ist damit nicht eingeführt.
+
+**Zahlarten für Private (Vorgabe 16.12.2026 abends):**
+
+| Auswahl | Abwicklung | Grenze |
+|---|---|---|
+| Direktüberweisung | Vorkasse mit EPC-QR und Zahlungsreferenz, Versand nach zugeordnetem Bankeingang, Zahlart-Rabatt nach [08](../docs/08-zahlung.md) | kein Online-Limit, nur kumulierte Bestellgrenze |
+| SEPA-Lastschrift | CORE-Mandat des Kunden, Einzug über die Bank (pain.008), Vorabinformation; Rücklastschrift öffnet die Forderung wieder und sperrt Lastschrift bis zur Klärung | kein Online-Limit, nur kumulierte Bestellgrenze |
+| Karte (Kredit- und Debitkarten, Wallets) | Stripe | 1.000,00 € brutto |
+| Klarna | über Stripe | 1.000,00 € brutto |
+| PayPal | über Stripe | 1.000,00 € brutto |
+
+**Ein Anbieter für Phase 3 (Entscheidung 16.12.2026):** Karte, Klarna und PayPal laufen alle über **Stripe** mit einem einzigen Plugin `pay-stripe`; ein Vertrag, ein Webhook-Weg, ein Auszahlungs- und Gebührenabgleich, ein BMD-Verrechnungskonto. Im Shop erscheinen sie als getrennte Optionen; gespeichert wird der Stripe-Zahlungsvorgang mit der tatsächlich gewählten Methode. Ob Stripe für PPC in Österreich Klarna und PayPal freischaltet und welche Klarna-Varianten (sofort, 30 Tage, Raten) dabei angeboten werden, klärt V-02 (O-107). Falls eine Methode über Stripe nicht verfügbar ist, bleibt sie gesperrt, bis Wolfgang über einen eigenen Vertrag entscheidet.
 
 #### Zwei unabhängige Prüfungen
 
-* **Online-Limit** für Stripe, Klarna und PayPal anfangs jeweils 100.000 Eurocent inklusive Umsatzsteuer, Versand und Zuschlägen nach wirksamen Rabatten. Maßgeblich ist der gesamte Bruttoauftragswert vor Verrechnung von Guthaben, Teilzahlungen oder Anzahlungen. In Eurocent aus der verbindlichen Auftragsrevision berechnen. Keine Aufteilung eines Auftrags auf mehrere Zahlungen zur Umgehung. Das Limit gilt nicht für Visa über mPAY24, SEPA, Direktüberweisung oder Rechnung.
-* **Kumulierte Bestellgrenze** nach [42](../docs/42-geschaeftsregeln-ablaeufe.md) zusätzlich prüfen. Auch bei Sofortannahme (O-92) bleibt K-17 zwingend. Eine Kundenfreigabe kann diese Grenze überschreiten, hebt das Online-Limit aber nie auf. 600 € offen plus 500 € neuer Einkauf erfordert bei 1.000 € Kundenlimit eine Freigabe. 1.000,01 € neuer Einkauf bleibt bei den drei Onlinewegen auch mit Freigabe gesperrt.
+* **Online-Limit** für Karte, Klarna und PayPal über Stripe anfangs jeweils 100.000 Eurocent inklusive Umsatzsteuer, Versand und Zuschlägen nach wirksamen Rabatten. Maßgeblich ist der gesamte Bruttoauftragswert vor Verrechnung von Guthaben, Teilzahlungen oder Anzahlungen. In Eurocent aus der verbindlichen Auftragsrevision berechnen. Keine Aufteilung eines Auftrags auf mehrere Zahlungen zur Umgehung. Das Limit gilt nicht für Kreditkarte über mPAY24, SEPA-Lastschrift, Direktüberweisung oder Rechnung. Wer über dem Limit kauft, kann als Privatkunde per Direktüberweisung oder SEPA-Lastschrift bezahlen.
+* **Kumulierte Bestellgrenze** nach [42](../docs/42-geschaeftsregeln-ablaeufe.md) zusätzlich prüfen. Auch bei Sofortannahme (O-92) bleibt K-17 zwingend. Eine Kundenfreigabe kann diese Grenze überschreiten, hebt das Online-Limit aber nie auf. 600 € offen plus 500 € neuer Einkauf erfordert bei 1.000 € Kundenlimit eine Freigabe. 1.000,01 € neuer Einkauf bleibt bei Karte, Klarna und PayPal auch mit Freigabe gesperrt; Überweisung und Lastschrift bleiben möglich.
 
-Über dem Online-Limit vor der Bestellung erklären, um wie viel der Betrag zu hoch ist. Warenkorb ändern oder unverbindliche Anfrage an PPC ermöglichen. Ohne zulässige Zahlart keine verbindliche Bestellung, keine Zahlungsanforderung und keine automatische Rechnung. Bei späterer Änderung des Startlimits Wert, Gültigkeitsbeginn, Freigebenden und Version protokollieren. Alte Aufträge für Abgleich und Erstattung weiterhin nach ihrer ursprünglichen Zahlungsreferenz bearbeiten.
+Über dem Online-Limit vor der Bestellung erklären, um wie viel der Betrag zu hoch ist. Direktüberweisung oder SEPA-Lastschrift anbieten, Warenkorb ändern oder unverbindliche Anfrage an PPC ermöglichen. Ohne zulässige Zahlart keine verbindliche Bestellung, keine Zahlungsanforderung und keine automatische Rechnung. Bei späterer Änderung des Startlimits Wert, Gültigkeitsbeginn, Freigebenden und Version protokollieren. Alte Aufträge für Abgleich und Erstattung weiterhin nach ihrer ursprünglichen Zahlungsreferenz bearbeiten.
 
 #### Gemeinsame technische Abnahme
 
 Für Web, Admin, App, API und MCP gilt dieselbe Entscheidung im Kern. Beim Laden der Kasse, vor Bestellannahme und unmittelbar vor Erzeugung eines Zahlungsversuchs erneut prüfen. Eine alte Sitzung, ein geteilter Link oder ein wiederholter Auftrag darf keine neu gesperrte Zahlart aktivieren. Nur einen offenen Zahlungsversuch pro Auftrag zulassen. Bei widersprüchlichem oder verspätetem Ergebnis Auslieferung anhalten und zuerst extern abgleichen.
 
-Je Anbieter getrennte Zugangsdaten, Testumgebung, Zahlungsreferenzen, Gebühren, Auszahlungen und Erstattungen abgleichen. Auch bei deaktivierten Neukäufen müssen alte Rückmeldungen und Rückzahlungen funktionieren. Für jeden freigegebenen Weg Erfolg, Abbruch, Doppelnachricht, Zeitüberschreitung und Rückabwicklung bis ins BMD-Testkonto prüfen. Beim Rückfall nur neue Käufe der betroffenen Phase sperren. Belege, Support, Rücktritt, Forderungen und Erstattungen bleiben verfügbar.
+Je Anbieter (Bank, mPAY24, Stripe) getrennte Zugangsdaten, Testumgebung, Zahlungsreferenzen, Gebühren, Auszahlungen und Erstattungen abgleichen. Auch bei deaktivierten Neukäufen müssen alte Rückmeldungen und Rückzahlungen funktionieren. Für jeden freigegebenen Weg Erfolg, Abbruch, Doppelnachricht, Zeitüberschreitung und Rückabwicklung bis ins BMD-Testkonto prüfen. Beim Rückfall nur neue Käufe der betroffenen Phase sperren. Belege, Support, Rücktritt, Forderungen und Erstattungen bleiben verfügbar.
 
-Die [Rollenproben](../docs/52-beratung-terminplan.md) gelten je Phase. Die Fälle PH-01 bis PH-16 im [Testkatalog](../tests/szenarien.md) ergänzen die bestehenden Zahlungsfälle. Für jede Kombination aus Rolle und Anbieter getrennte Nachweise führen. Vor jeder Erweiterung alle früheren Phasen erneut testen.
+Die [Rollenproben](../docs/52-beratung-terminplan.md) gelten je Phase. Die Fälle PH-01 bis PH-18 im [Testkatalog](../tests/szenarien.md) ergänzen die bestehenden Zahlungsfälle. Für jede Kombination aus Rolle und Zahlungsweg läuft ein eigener automatischer Test. Vor jeder Erweiterung alle früheren Phasen erneut testen.
 
 ## Neuheiten: Verfahren für Förderanträge (Förder-Baukasten)
 
@@ -7763,7 +7794,7 @@ Die vollständige Tabelle steht in [Kap. 02](../docs/02-architektur.md). Hier di
 | Browser | WebAuthn Level 3 / Passkeys, inklusive PRF-Erweiterung | Anmeldung ohne Passwort, Zusteller-Passwortsafe | [20](../docs/20-kundenkonto.md), [09](../docs/09-lieferung.md) |
 | Let's Encrypt | ACME (RFC 8555) mit DNS-01 und ARI | Zertifikate für alle Namen | [28](../docs/28-eingang-sedat-cluster.md) |
 | Bank | ISO 20022 (camt.053/054, pain.001/002/008), EBICS 3.0 ab 2027 | Kontoauszüge, Lastschrift, Erstattung | [08](../docs/08-zahlung.md) |
-| Zahlungsdienst | REST + Webhooks (Stripe zuerst) | Karte, eps, Wallets | [08](../docs/08-zahlung.md) |
+| Zahlungsdienst | REST + Webhooks (mPAY24 für Firmen, Stripe für Private) | Kreditkarte, Karte, Klarna, PayPal | [08](../docs/08-zahlung.md) |
 | E-Rechnung | EN 16931: Peppol UBL über ecosio, Factur-X/CII und ebInterface 6.1 eingebettet in PDF/A-3b | Rechnungen an Firmen und Bund | [12](../docs/12-buchfuehrung-bmd.md) |
 | Paketdienst | REST mit OAuth, Idempotency-Key, Webhooks | Sendung, Etikett, Status, Retoure | [09](../docs/09-lieferung.md) |
 | Distributoren | CSV, XML, REST je Lieferant | Preise und Bestände bis 10-mal am Tag | [07](../docs/07-import-preis.md) |
@@ -8916,7 +8947,7 @@ Braucht eine Bestellung beide Freigaben, fragt der Shop **zuerst die Firma** und
 | **Karte, eps, Apple Pay, Google Pay** | über den Zahlungsanbieter Stripe; der Kunde zahlt auf dessen Seite | alle |
 | **Guthaben** | Geld, das PPC dem Kunden schuldet, z. B. nach einer Rückgabe | alle |
 
-Bargeld und PayPal gibt es nicht. Für Zahlarten darf PPC nur **Rabatte** geben, keine **Aufschläge** (§ 56 Abs 3 [AT-ZADIG]). Deshalb steht zum Beispiel auf der Produktseite: „mit Überweisung 8,30 € günstiger“.
+Bargeld gibt es nicht. PayPal, Klarna und Karte laufen über Stripe, anfangs bis 1.000 € brutto je Bestellung; Überweisung und Lastschrift ohne diese Grenze. Für Zahlarten darf PPC nur **Rabatte** geben, keine **Aufschläge** (§ 56 Abs 3 [AT-ZADIG]). Deshalb steht zum Beispiel auf der Produktseite: „mit Überweisung 8,30 € günstiger“.
 
 ### Warum PPC nie Kartendaten sieht
 
@@ -10664,6 +10695,18 @@ Erst nach deiner Entscheidung werden die Punkte in den Plan übernommen (dann Fa
 ## Änderungen
 
 Ab Fassung 1.0.1 gilt: Jede Änderung, gleich von wem sie kommt (Wolfgang Preier oder weitere Prüfer), wird hier mit Wer, Was und Wann dokumentiert und bekommt die nächste Versionsnummer (Patch + 1).
+
+### 1.0.33 – 2026-12-16
+
+Wer: Claude im Auftrag von Wolfgang Preier (Antworten vom 16.12.2026, 17:10 auf die Prüfung der Codex-Überarbeitung). Was:
+
+* **Private zahlen** in Phase 3 per Direktüberweisung und SEPA-Lastschrift (CORE) **ohne Online-Limit**, dazu Karte, Klarna und PayPal mit 1.000 € brutto je Bestellung (Kap. 53, 08, 01, 19, buch/06; neue Tests PH-17, PH-18).
+* **Kreditkarte statt nur Visa** in Phase 2: alle Kartenmarken, die mPAY24 für PPC freischaltet (Kap. 53, 08, 02, 17, 18, 31, Tests).
+* **Karte, Klarna und PayPal laufen über Stripe** mit einem Plugin `pay-stripe` (Kap. 53, 02, 08, 17, 22, 26, 31, 33). Neue offene Punkte O-107 (Klarna-Varianten und Verfügbarkeit über Stripe in AT) und O-108 (Karten in Phase 2 eventuell auch über Stripe).
+* **Automatischer Gesamttest statt Prüfprotokollen von Hand** (Kap. 52): jede Szenario-ID hat einen automatischen Test, Bericht an Wolfgang nur bei Abweichung. `tests/protokoll.mjs` ersetzt durch `tests/abdeckung.mjs` (Abdeckungsbericht über PPCShop und ShopTest).
+* **Vorbilder und Chat-Pilot P-05** aus Kap. 52 als Idee **X-11** in den Erweiterungskatalog (Kap. 43), frühestens nach Phase 3.
+* **CRA-Meldeweg P-01** nicht sofort, sondern bis spätestens 11.12.2027 (Entscheidung Wolfgang, Kap. 17, 51, 52).
+* Kleinere Abweichungen behoben: Siegeldienste aus dem Terminplan Jänner/Februar 2027 entfernt (Anbindung später), Kap. 51 bis 53 in die Kapitelübersicht, Stand der Umsetzung auf PPCShop 0.8.3, alte Reste „Stripe zuerst“ und „kein PayPal“ entfernt.
 
 ### 1.0.32 – 2026-12-16
 

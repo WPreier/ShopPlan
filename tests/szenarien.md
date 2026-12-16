@@ -41,7 +41,7 @@ Jedes Szenario hat eine ID, eine Priorität (A = muss vor Start grün sein, B = 
 | KAS-02 | A | Privat AT, außerhalb des Zustellgebiets, Paket 3,2 kg | 25 € + 10 €/kg nach vereinbarter Rundung (O-02) | Plan |
 | KAS-03 | A | Privat AT, Abholung | 0 € Versand | Plan |
 | KAS-04 | A | Firma AT, freigegeben für Rechnung | Zahlart Rechnung mit Skonto sichtbar | Plan |
-| KAS-05 | A | Firma AT bestätigt, Rechnungskauf gesperrt | Direktüberweisung und Visa über mPAY24, SEPA nur mit gültigem Mandat | Plan |
+| KAS-05 | A | Firma AT bestätigt, Rechnungskauf gesperrt | Direktüberweisung und Kreditkarte über mPAY24, SEPA nur mit gültigem Mandat | Plan |
 | KAS-06 | A | EU-Firma, UID Stufe 2 gültig, Adresse im Zustellgebiet, ab 100 € netto | netto, Vermerk ig Lieferung, nur Zustellung | Art 6, 7 BMR |
 | KAS-07 | A | EU-Firma, UID ungültig oder Dienst nicht erreichbar | brutto, keine Steuerbefreiung | UStG |
 | KAS-08 | A | EU-Firma, Abholung gewählt | nicht möglich, Hinweis | Plan |
@@ -64,8 +64,8 @@ Jedes Szenario hat eine ID, eine Priorität (A = muss vor Start grün sein, B = 
 | ZAH-04 | A | Apple Pay bzw. Google Pay über Stripe | wie ZAH-01 |
 | ZAH-14 | A | Rechnungskauf über der kumulierten Bestellgrenze (1.000 €) | Hinweis im Warenkorb, Bestellung wartet auf Freigabe, kein Zahlungseinzug vorher |
 | ZAH-15 | A | Freigabe abgelehnt | kostenloses Storno, Mail an Kunden |
-| ZAH-12 | A | Phase 2, Firma versucht eps über mPAY24 | gesperrt, nur Visa für mPAY24 aktiviert |
-| ZAH-13 | A | Phase 2, Firma mit Visa über mPAY24 | Weiterleitung, Benachrichtigung, eigene Statusabfrage und genau eine Buchung |
+| ZAH-12 | A | Phase 2, Firma versucht eps über mPAY24 | gesperrt, bei mPAY24 nur Kreditkarten aktiviert |
+| ZAH-13 | A | Phase 2, Firma mit Kreditkarte (Visa und Mastercard) über mPAY24 | Weiterleitung, Benachrichtigung, eigene Statusabfrage und genau eine Buchung |
 | ZAH-05 | A | gefälschter Webhook mit fremder Zahlungs-ID | keine Statusänderung, Alarm |
 | ZAH-06 | A | Webhook doppelt oder verspätet | genau eine Buchung |
 | ZAH-07 | A | Überweisung per EPC-QR, Eingang im camt.054 | Zuordnung zur Bestellung, Freigabe zur Lieferung |
@@ -577,13 +577,13 @@ Alle Szenarien laufen mit gesteuerter Uhr und den Simulatoren aus ShopTest ([47]
 | P-02 | A | Lieferant korrigiert Bestand und bietet Ersatz an | kein alter Bestand, Ersatz nur nach Freigabe, Rückruf vollständig |
 | P-03 | B | 141 EUR Zahlung mit zwei Retouren und doppelter Nachricht | nach Klärung 90 und 51 EUR genau einmal, BMD abgestimmt |
 | P-04 | A | Wechsel von AT in gesperrtes Lieferland | Bestellung bis zur vollständigen Länderprüfung blockiert |
-| P-05 | A | Beratung mit abgelaufenem Link, Ticketdienst und KI aus | keine fremden Daten, lokale Anfrage genau einmal, Übergabe nach Wiederanlauf |
+| P-05 | C | Zurückgestellt (Idee X-11, frühestens nach Phase 3): Beratung mit abgelaufenem Link, Ticketdienst und KI aus | keine fremden Daten, lokale Anfrage genau einmal, Übergabe nach Wiederanlauf |
 
 Co-Autor: OpenAI Codex
 
 ## Vertriebsphasen nach [Kapitel 53](../docs/53-vertriebsphasen.md)
 
-Je Variante einen eigenen Lauf dokumentieren. PH-01 bis 04 vor Phase 1, PH-05 bis 08 vor Phase 2, PH-09 bis 16 vor Phase 3. Frühere Fälle bei jeder Erweiterung wiederholen.
+Je Variante ein eigener automatischer Lauf ([52](../docs/52-beratung-terminplan.md)). PH-01 bis 04 vor Phase 1, PH-05 bis 08 vor Phase 2, PH-09 bis 18 vor Phase 3. Frühere Fälle bei jeder Erweiterung wiederholen.
 
 | ID | P | Ablauf | Erwartung |
 |---|---|---|---|
@@ -594,14 +594,16 @@ Je Variante einen eigenen Lauf dokumentieren. PH-01 bis 04 vor Phase 1, PH-05 bi
 | PH-05 | A | Phase 2 Firma registrieren, vor und nach Prüfung anmelden, danach neu einloggen | Bis Freigabe kein Firmenkauf, danach ausschließlich eigene Akte und berechtigte Zahlungswege |
 | PH-06 | A | Bestätigte Firma kauft je einmal auf Rechnung und mit Direktüberweisung | Rechnung mit Zahlungsziel, bei Vorkasse Freigabe erst nach eindeutigem Bankeingang |
 | PH-07 | A | Firma wählt SEPA mit gültigem und anschließend widerrufenem Mandat | Einzug nur mit gültigem Mandat, Rücklastschrift öffnet Forderung wieder |
-| PH-08 | A | Firma zahlt 1.200 € brutto mit Visa nach Kundenfreigabe, doppelte Benachrichtigung | Nur mPAY24, genau eine Buchung, Online-Limit der Phase 3 greift nicht |
+| PH-08 | A | Firma zahlt 1.200 € brutto mit Kreditkarte nach Kundenfreigabe, doppelte Benachrichtigung | Nur mPAY24, genau eine Buchung, Online-Limit der Phase 3 greift nicht |
 | PH-09 | A | Vor Phase 3 öffentliche Privatregistrierung versuchen, nach Freigabe als Laufkunde wiederholen | Zuerst gesperrt, danach bestätigte Anmeldung und Privatkauf möglich, keine Firmenrechte |
-| PH-10 | A | Je Stripe, Klarna und PayPal separat 999,99 € und 1.000,00 € brutto ohne offene Posten | Alle sechs Varianten passieren das Online-Limit, pro Lauf eine Zahlung und eine geprüfte Erstattung |
-| PH-11 | A | Je Stripe, Klarna und PayPal separat 1.000,01 € mit Freigabe, höherem Kundenlimit und Sofortannahme versuchen | Alle Varianten gesperrt, keine Bestellung oder externe Sitzung, Änderungs- und Anfrageweg sichtbar |
+| PH-10 | A | Je Karte, Klarna und PayPal über Stripe separat 999,99 € und 1.000,00 € brutto ohne offene Posten | Alle sechs Varianten passieren das Online-Limit, pro Lauf eine Zahlung und eine geprüfte Erstattung |
+| PH-11 | A | Je Karte, Klarna und PayPal über Stripe separat 1.000,01 € mit Freigabe, höherem Kundenlimit und Sofortannahme versuchen | Alle Varianten gesperrt, keine Bestellung oder externe Sitzung; Direktüberweisung, SEPA-Lastschrift, Änderungs- und Anfrageweg sichtbar |
 | PH-12 | A | 990 € brutto und 10,01 € Versand, danach wirksamer Rabatt von 0,01 € | Zuerst gesperrt, erst nach Neuberechnung und Bestätigung bei genau 1.000 € zulässig |
 | PH-13 | A | 1.100 € brutto mit 150 € Guthaben, Teilzahlung oder zwei Anbietern versuchen | Gesamter Auftrag bleibt über dem Limit, kein Zahlungsversuch |
 | PH-14 | A | 600 € offene Forderung und 500 € Neukauf bei Kundenlimit 1.000 €, keine Sofortannahme | Online-Limit eingehalten, kumulierte Kundenfreigabe vor Zahlung nötig |
 | PH-15 | A | Freigegebene Kasse erneut öffnen, Adresse oder Menge ändern, alten Link aufrufen | Brutto und Berechtigung neu geprüft, alte Version gesperrt, kein zweiter Einzug |
 | PH-16 | A | Phase 3 deaktivieren, alte Zahlungsrückmeldung und Rücktritt verarbeiten, Direkt- und Firmenkauf wiederholen | Keine neuen Privatkäufe, bestehende Erstattung genau einmal, frühere Gruppen unverändert |
-| RAU-27 | A | IF-27 Klarna mit Simulator und Testkonto | Auftrag, Status, Abbruch, Doppelnachricht und Erstattung abgestimmt |
-| RAU-28 | A | IF-28 PayPal mit Simulator und Testkonto | Auftrag, Status, Abbruch, Doppelnachricht und Erstattung abgestimmt |
+| PH-17 | A | Privatkunde zahlt 1.400 € brutto per Direktüberweisung mit EPC-QR | Online-Limit greift nicht, nur kumulierte Bestellgrenze; Versand erst nach zugeordnetem Bankeingang |
+| PH-18 | A | Privatkunde zahlt 1.400 € brutto per SEPA-Lastschrift (CORE), danach Rücklastschrift | Einzug mit gültigem Mandat und Vorabinformation; Rücklastschrift öffnet die Forderung wieder und sperrt Lastschrift bis zur Klärung |
+| RAU-27 | A | IF-27 Klarna über Stripe im Testmodus | Auftrag, Status, Abbruch, Doppelnachricht und Erstattung abgestimmt |
+| RAU-28 | A | IF-28 PayPal über Stripe im Testmodus | Auftrag, Status, Abbruch, Doppelnachricht und Erstattung abgestimmt |
