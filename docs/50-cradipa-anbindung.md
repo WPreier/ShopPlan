@@ -78,7 +78,7 @@ Geschätzte Einsparung im Zeitplan (Kap. 17): Modulwoche H1 halbiert, PPWR-Teil 
 ### SD-06 Überwachung und Meldungen: PPCShop ↔ CRADiPa
 
 * Täglich und bei neuem Feed-Eintrag: PPCShop ruft `GET /api/v1/monitoring/scan`. Treffer werden zu Vorgängen (SW-01 für Produkte, H-03 Marktbeobachtung).
-* Bei „aktiv ausgenutzt“ oder Unfall: `POST /api/v1/monitoring/enisa-draft`; der Shop setzt die Melde-Uhren (VF-02), zeigt den Entwurf in der Admin-App, Wolfgang sendet ab (Stufe 3). Journal `MELDUNG_ENTWURF`, `MELDUNG_ABGESCHICKT`.
+* Unfall, aktiv ausgenutzte Schwachstelle und schwerwiegenden Sicherheitsvorfall getrennt einstufen ([P-01](51-abnahme.md)). Bei schwerwiegendem Vorfall eigenen Abschluss einen Monat nach Vorfallmeldung verfolgen, bis zur Vertragserweiterung manuell. Für die aktiv ausgenutzte Schwachstelle: `POST /api/v1/monitoring/enisa-draft`; der Shop setzt die Melde-Uhren (VF-02), zeigt den Entwurf in der Admin-App, Wolfgang sendet ab (Stufe 3). Journal `MELDUNG_ENTWURF`, `MELDUNG_ABGESCHICKT`.
 * Kunden betroffener Seriennummern ermittelt der Shop selbst (Geräte, Anlagenverzeichnis).
 
 ### SD-07 Öffentliche Seiten: Web (statisch, geändert in 1.0.26)
@@ -165,3 +165,5 @@ Antwort an Antigravity mit allen Punkten: `CRADiPa-Plan/docs/integration/02-antw
 * 1.0.25: neu (Prüfung, Verträge SD-04 bis SD-09, Befunde CR-01 bis CR-05, Aufgabenteilung).
 * 1.0.26: abgestimmt mit dem Memo 01 von Antigravity: CRADiPa ganz intern, SD-07 statisch über ppc-sitegen, `TransparencySealPort`, Befunde CR-06 und CR-07, Speicher nach CR-05.
 * 1.0.27: Stand der Umsetzung (Abschnitt 5a), SD-04 Ampel über `GET`, Befunde CR-08 und CR-09.
+
+Co-Autor: OpenAI Codex

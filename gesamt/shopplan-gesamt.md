@@ -1,4 +1,4 @@
-# ShopPlan 1.0.30 – Gesamtdokument
+# ShopPlan 1.0.31 – Gesamtdokument
 
 Automatisch erzeugt mit `gesamt/erzeugen.sh` aus den Einzeldateien dieses Repositorys. Maßgeblich sind die Einzeldateien; bei Abweichung gilt die Einzeldatei. Links zeigen auf die Einzeldateien im Repository.
 
@@ -6,7 +6,9 @@ Automatisch erzeugt mit `gesamt/erzeugen.sh` aus den Einzeldateien dieses Reposi
 
 Planung, Spezifikation und Dokumentation von **PPCShop**, dem selbst gebauten Webshop von PPC (Pilgersdorf) für IT-Komplettsysteme, Peripherie, Hosting und eigene Software-Abos.
 
-**Aktuelle Fassung: 1.0.30 vom 16. Dezember 2026** (in Prüfung; jede Änderung bekommt eine neue Versionsnummer und einen Eintrag im [CHANGELOG](../CHANGELOG.md))
+**Aktuelle Fassung: 1.0.31 vom 16. Dezember 2026** (in Prüfung; jede Änderung bekommt eine neue Versionsnummer und einen Eintrag im [CHANGELOG](../CHANGELOG.md))
+
+[Risiken und CRA](../docs/51-abnahme.md) · [Beratung, Rollenproben und Termine](../docs/52-beratung-terminplan.md)
 
 ### Kurz gesagt
 
@@ -85,9 +87,13 @@ Die Texte sind bereits heruntergeladen und liegen im Drive-Ordner ShopPlan unter
 
 Die rechtlichen Abschnitte ordnen Pflichten der technischen Umsetzung zu und ersetzen keine Rechtsberatung.
 
+Co-Autor: OpenAI Codex
+
 ## 00 Übersicht
 
-Fassung 1.0.30 · Stand 16. Dezember 2026 · in Prüfung durch Wolfgang Preier und weitere Prüfer · ersetzt 1.0.29
+Fassung 1.0.31 · Stand 16. Dezember 2026 · in Prüfung durch Wolfgang Preier und weitere Prüfer · ersetzt 1.0.30
+
+> **1.0.31** · [Betriebsprüfung](../docs/51-abnahme.md) und [Terminplan mit Rollenproben](../docs/52-beratung-terminplan.md) zur Entscheidung.
 
 > **Fassung 1.0.30 (16.12.2026), Plan auf Stand PPCShop 0.8.1:** Kap. [12](../docs/12-buchfuehrung-bmd.md) Belege gebaut (`ppc-docgen`, PDF/A-3b, ebInterface 6.1 und Factur-X eingebettet, Peppol-UBL), Kap. [13](../docs/13-administration.md) Admin-API Kern gebaut (`ppc-admin`), Kap. [17](../docs/17-umsetzungsplan.md) Woche 3 und Kern von Woche 5 fertig, Kap. [06](../docs/06-journal.md) neue Ereignistypen, Kap. [23](../docs/23-gestaltung.md) Gestaltung der Belege. Wolfgangs Bestätigung vom 16.12.2026 eingetragen: zehn Auslegungen der Belege und A-ADM-01 bis A-ADM-07.
 >
@@ -268,6 +274,8 @@ Grundlage sind das [Review 0.0.1](../review/shopplan-review.md) und die Entschei
 | [50 CRADiPa im PPCShop](../docs/50-cradipa-anbindung.md) | Anbindung von CRADiPa über Schnittstellen statt Doppelentwicklung: Zuständigkeiten, entfallende Planteile, Verträge SD-04 bis SD-09 (Produktdaten, Packplatz/EPR, Überwachung, Web, Siegel, MCP), Befunde CR-01 bis CR-05 (neu 1.0.25) |
 | [Recht](../recht/README.md) | Rechtsregister |
 | [BMD](../bmd/buerf-spezifikation.md) | BuErf-Spezifikation und [Brücke](../bmd/bruecke/README.md) |
+
+Co-Autor: OpenAI Codex
 
 ## 01 Anforderungen
 
@@ -1648,13 +1656,13 @@ ppc-core bildet aus offenen Lieferungen Touren je Tag, nach PLZ-Gebiet und Zeitf
 | Rückgabe ohne Angabe von Gründen | kostenlose Abholung | Verkaufspreis |
 | Rückgabe wegen Defekt | kostenlose Abholung | Verkaufspreis + 10 % vom Bruttopreis (inkl. USt, die USt trägt PPC; O-07) |
 | Abholkosten höher als Einkaufswert | keine Abholung, Entsorgung (siehe unten) | wie oben |
-| Rücktritt eines Privatkunden nach FAGG | wie oben, gesetzliche Fristen | Verkaufspreis inkl. ursprünglicher Lieferkosten |
+| Rücktritt eines Privatkunden nach FAGG | wie oben, gesetzliche Fristen | Verkaufspreis und Lieferkosten nach § 14 FAGG |
 | Rücktritt bei Abo oder Hosting (Privat) | siehe [19](../docs/19-abos-hosting.md) | anteilig |
 
 ### Rechtliche Leitplanken
 
 1. **Widerrufsbutton:** Ab 1.10.2026 (Verträge ab diesem Tag) gibt es auf jeder Seite im Fuß die Schaltfläche **„Vertrag widerrufen“**. Sie ist **ohne Anmeldung** erreichbar. Das Formular fragt Name, Bestell- oder Vertragsnummer und E-Mail ab und wird mit **„Widerruf bestätigen“** abgeschickt. Die Eingangsbestätigung geht sofort per Mail mit PDF hinaus (§ 13a FAGG). RUECKTRITT_ERKLAERT. Rücktritte per Mail, Telefon oder Brief werden genauso erfasst.
-2. **Erstattung:** Spätestens 14 Tage nach Eingang, mit demselben Zahlungsmittel, einschließlich der ursprünglichen Lieferkosten (§ 14 FAGG). Der Betrag wird dem **Kundenguthaben** gutgeschrieben und normalerweise sofort aufs Bankkonto zurücküberwiesen; nie über mPAY24 oder Stripe. Wer mit Karte, Wallet oder eps gezahlt hat, stimmt dem ausdrücklich zu (Ablauf in [08](../docs/08-zahlung.md)).
+2. **Erstattung bei Verbraucherrücktritt:** Unverzüglich, spätestens binnen 14 Tagen ab Eingang, grundsätzlich mit demselben Zahlungsmittel. Nur ausdrücklich vereinbarte kostenfreie Alternative, kein Pflichtguthaben. Beim vollständigen Rücktritt Kosten der günstigsten angebotenen Standardlieferung einbeziehen. Bei Waren zulässiges Zurückbehalten bis Rückerhalt oder Versandnachweis prüfen, sofern PPC die Abholung nicht angeboten hat (§ 14 FAGG).
 3. **Gewährleistung:** Die Defekt-Gutschrift mit 10 % ist freiwillig. Die gesetzlichen Rechte bleiben unberührt; ab 1.10.2026 verlängert eine Verbesserung die Gewährleistung einmal um ein Jahr (§ 10 Abs 2a VGG).
 4. **Pakete** (Laptop-, Arbeitsplatz-, NAS-, Server-Pakete) gibt es **nur für Firmen** (O-19, 6.12.2026); für Firmen gilt kein gesetzliches Rücktrittsrecht. Privatkunden sehen Pakete nicht als bestellbar.
 5. **Guthaben:** verfällt nicht, nie bar, jederzeit kostenlos auszahlbar.
@@ -1666,7 +1674,7 @@ ppc-core bildet aus offenen Lieferungen Touren je Tag, nach PLZ-Gebiet und Zeitf
    - **Abholung:** Termin in einer Tour oder Paketabholung; RUECKNAHME in der Zustellseite mit Zustandsfotos.
    - **Keine Abholung:** Entsorgungsablauf.
 3. Gutschrift über GUTSCHRIFT_ERSTELLT mit eigener Nummer; Verkaufspreis und Defekt-Zuschlag getrennt ausgewiesen.
-4. Gutschrift ins Kundenguthaben (GUTHABEN_ZUGANG), danach normalerweise Rücküberweisung aufs Bankkonto (GUTHABEN_AUSZAHLUNG); auf Wunsch bleibt es für den nächsten Kauf stehen.
+4. Bei gesetzlichem Rücktritt gilt unmittelbar die Erstattungsregel oben. Bei freiwilliger Gutschrift ins Kundenguthaben (GUTHABEN_ZUGANG), danach normalerweise Rücküberweisung aufs Bankkonto (GUTHABEN_AUSZAHLUNG); auf Wunsch bleibt es für den nächsten Kauf stehen.
 5. Die zurückgenommene Einheit wird geprüft: wieder verkaufbar (als „geprüfte Rückläufer“ mit Hinweis), Reklamation beim Lieferanten oder Entsorgung.
 
 ### Reklamation beim Lieferanten (RMA)
@@ -1712,6 +1720,8 @@ Das Guthaben ist eine Verbindlichkeit gegenüber dem Kunden. Es ändert sich nur
 ### Buchung
 
 Gutschriften haben eigene, fortlaufende Nummern. **Defekt-Zuschlag (O-07, 6.12.2026):** 10 % vom Bruttoverkaufspreis, als Betrag einschließlich USt ausgezahlt; die USt trägt PPC, der Kunde bekommt den vollen Betrag. Auf der Gutschrift steht der Zuschlag getrennt vom Verkaufspreis. Das Erlös- bzw. Aufwandskonto legt die Steuerberatung fest (V-01).
+
+Co-Autor: OpenAI Codex
 
 ## 11 Support, Mails und Nachverfolgung
 
@@ -2262,6 +2272,8 @@ Anlauf und Herunterfahren, Notbetrieb „Shop geschlossen“ und Nur-Lese-Betrie
 
 ![Umsetzungsplan](../diagramme/07_umsetzungsplan.png)
 
+Aktuelle Kapazitätsplanung und Partnerabhängigkeiten siehe [52](../docs/52-beratung-terminplan.md). Für bereits vertriebene Produkte die Meldebereitschaft [P-01](../docs/51-abnahme.md) sofort prüfen.
+
 ### Arbeitsweise
 
 Der Code wird mit KI-Werkzeugen (Cursor, Claude, ChatGPT) geschrieben; Programmieren und Gestalten geschieht online, die KI im Betrieb des Shops bleibt lokal ([34](../docs/34-ki-lokal.md)). Ein Modul durchläuft in **einer Woche** Code, Einheiten- und Modultests, Praxistest auf Staging und Prüfung auf Sicherheitsfehler. Gegenüber 0.4.1 ist der Umfang deutlich größer (Verträge, SEPA, OSS, Pakete, Marktpreise, Marketing, Belegvorlagen, seda 0.3). Daraus werden **16 Modulwochen** plus eine Abstimmungswoche, dazu die Wochen 17 bis 21 für Zustellung im Browser, KI, Firmenfunktionen und Servicedienste. **Die Handy-Apps sind auf später verschoben** (Vorgabe 7.12.2026, [25](../docs/25-kunden-app.md)); ihre vier Wochen kommen erst nach Start 5 und nur bei Bedarf. Weil seda unverändert bleibt, entfällt die seda-Arbeit in Woche 7. Erfahrungswert aus dem Review: Mit Puffer ist eher mit dem Anderthalbfachen zu rechnen.
@@ -2414,6 +2426,8 @@ Außerhalb der Wochen schon gebaut: CRADiPa-Anbindung SD-04, SD-07, SD-08 (`ppc-
 **Bestätigt von Wolfgang Preier am 11.12.2026 (Auslegungen aus PPCShop 0.6.0):** Netzteil-Prüfung mit 75 W Grundlast und 20 % Reserve ([07](../docs/07-import-preis.md)); Lieferspanne x + 2 Tage bis zur Lieferprognose in Woche 9 ([07](../docs/07-import-preis.md)); offener Punkt „Mindestlager unterschritten“ nur, wenn frei + offen bestellt unter dem Mindestlager liegt ([48](../docs/48-admin-aufgaben-lager-lieferanten.md) §3.3). Am selben Tag freigegeben: die Arbeitspakete AP-0 bis AP-9 für die nächsten Schritte, je Paket ein Pull Request; Migrationsnummern 0009 bis 0014 sind den Paketen fest zugeordnet.
 
 **Bestätigt von Wolfgang Preier am 16.12.2026:** alle zehn Auslegungen der Belege aus PPCShop 0.8.0 ([12](../docs/12-buchfuehrung-bmd.md), [23](../docs/23-gestaltung.md)) und die Auslegungen A-ADM-01 bis A-ADM-07 der Admin-API aus 0.7.0 ([13](../docs/13-administration.md)). Arbeitspakete: AP-0, AP-1, AP-2 und AP-3 erledigt; als Nächstes AP-5 und AP-4.
+
+Co-Autor: OpenAI Codex
 
 ## 18 Offene Punkte
 
@@ -6719,7 +6733,7 @@ Geschätzte Einsparung im Zeitplan (Kap. 17): Modulwoche H1 halbiert, PPWR-Teil 
 #### SD-06 Überwachung und Meldungen: PPCShop ↔ CRADiPa
 
 * Täglich und bei neuem Feed-Eintrag: PPCShop ruft `GET /api/v1/monitoring/scan`. Treffer werden zu Vorgängen (SW-01 für Produkte, H-03 Marktbeobachtung).
-* Bei „aktiv ausgenutzt“ oder Unfall: `POST /api/v1/monitoring/enisa-draft`; der Shop setzt die Melde-Uhren (VF-02), zeigt den Entwurf in der Admin-App, Wolfgang sendet ab (Stufe 3). Journal `MELDUNG_ENTWURF`, `MELDUNG_ABGESCHICKT`.
+* Unfall, aktiv ausgenutzte Schwachstelle und schwerwiegenden Sicherheitsvorfall getrennt einstufen ([P-01](../docs/51-abnahme.md)). Bei schwerwiegendem Vorfall eigenen Abschluss einen Monat nach Vorfallmeldung verfolgen, bis zur Vertragserweiterung manuell. Für die aktiv ausgenutzte Schwachstelle: `POST /api/v1/monitoring/enisa-draft`; der Shop setzt die Melde-Uhren (VF-02), zeigt den Entwurf in der Admin-App, Wolfgang sendet ab (Stufe 3). Journal `MELDUNG_ENTWURF`, `MELDUNG_ABGESCHICKT`.
 * Kunden betroffener Seriennummern ermittelt der Shop selbst (Geräte, Anlagenverzeichnis).
 
 #### SD-07 Öffentliche Seiten: Web (statisch, geändert in 1.0.26)
@@ -6806,6 +6820,143 @@ Antwort an Antigravity mit allen Punkten: `CRADiPa-Plan/docs/integration/02-antw
 * 1.0.25: neu (Prüfung, Verträge SD-04 bis SD-09, Befunde CR-01 bis CR-05, Aufgabenteilung).
 * 1.0.26: abgestimmt mit dem Memo 01 von Antigravity: CRADiPa ganz intern, SD-07 statisch über ppc-sitegen, `TransparencySealPort`, Befunde CR-06 und CR-07, Speicher nach CR-05.
 * 1.0.27: Stand der Umsetzung (Abschnitt 5a), SD-04 Ampel über `GET`, Befunde CR-08 und CR-09.
+
+Co-Autor: OpenAI Codex
+
+## 51 Vom fertigen Modul zum nachweisbar betriebenen Shop
+
+Co-Autor: OpenAI Codex · 16.12.2026 · Entscheidungsentwurf für Wolfgang Preier
+
+Basis sind ShopPlan 1.0.30 (25e7b29) und PPCShop 0.8.1 (d85b878). Geprüft wurden Plan, Testkatalog, Repository-Struktur, Verträge und dokumentierter Implementierungsstand. Keine Prüfung einer laufenden Produktion oder Konformitätsbescheinigung. Die vorgeschlagenen Termine und Schwellwerte brauchen eine Freigabe. Die bestätigten Auslegungen, AP-Nummern und Stufen aus [17](../docs/17-umsetzungsplan.md) bleiben erhalten.
+
+### Entscheidung für den ersten Umsatz
+
+Zuerst einen bestehenden österreichischen Firmenkunden mit einem freigegebenen Lagerartikel von der Anfrage bis zum abgestimmten Buchungssatz bedienen. Einmal mit fehlerhafter Lieferung und Korrektur wiederholen. Darauf erst Privatkunden und weitere Länder aufsetzen. Das begrenzt gleichzeitig offene Zahlungs-, Steuer-, Sprach- und Produktpflichten. Länder schaltet Wolfgang einzeln frei. Für private Bestellungen bleiben Firmenpakete gesperrt.
+
+Beibehalten werden der modulare Kern, PostgreSQL, das getrennte Siegel, CRADiPa als Produktakte und die Simulatoren. Der Engpass ist der Übergang zwischen diesen Teilen. Beispiel: Ein korrekt gesiegelter Beleg belegt weder die richtige Steuerentscheidung noch die tatsächliche Zustellung. Pro Vorgang müssen Angebot, Entscheidung, externe Bestätigung und wirtschaftlicher Endzustand zusammen prüfbar sein.
+
+### Befunde nach Freigaberisiko
+
+| Priorität und Fundstelle | Konkreter Ausfall | Änderung und Beweis vor Freigabe |
+|---|---|---|
+| Sofort · 17 V-44, 46 SW-04, 50 SD-06 | Stufe 2 kommt für bereits vertriebene eigene Produkte zu spät. Der dokumentierte Entwurf kennt nur final_report14d. Ein Unfall allein entscheidet keine CRA-Meldepflicht. | Bestehendes Portfolio sofort einstufen. Zwei getrennte Uhren, unabhängiger Meldeweg und Wochenendprobe P-01 unten. |
+| Vor Stufe 0 · 40 F3, AUS-04 | Der WAL-Wechsel nach 60 s sagt nichts über den erfolgreichen Transport nach D3. Eine Lücke im Archiv kann die Wiederherstellung stoppen. | Jede 15 s Testmarke unter Last, letzte lückenlos extern bestätigte Position messen. Über 45 s warnen, bei 60 s Zielverletzung melden, schreibende Kasse kontrolliert anhalten. Bereits entstandene Lücke ausweisen. Restore mit absichtlich verzögertem Archiv, Uhr und letztem wiedergefundenem Commit protokollieren. [PostgreSQL](https://www.postgresql.org/docs/current/continuous-archiving.html) |
+| Vor Stufe 0 · 06, 39, 40, 49 | Nach Restore kann eine gelöschte Adresse wieder sichtbar oder eine bereits versandte Rechnung nochmals zugestellt werden. | D3 isoliert starten, Versand und Jobs aus. Löschregister aus D4 nachspielen, externe IDs und WORM-Hashes abgleichen, ungeklärte Fälle in Aufgabenliste. Erst nach DSG-05 und AUS-04 Verkehr freigeben. |
+| Vor Stufe 1 · 13, 17, PPCShop docs/admin-api.md | Stufe 4 benötigt Zweitgerät und 24 h. Ein alleiniger Betreiber kann bei Schlüsselverlust gleichzeitig Kundenservice und Meldungen verlieren. | Reservegerät und getrennt verwahrten registrierten Schlüssel prüfen. Sperrprobe mit Uhr, ohne Verkürzung der Wartezeit. Für Meldungen gesondert bevollmächtigte Vertretung oder dokumentierte Bereitschaft mit unabhängiger Erreichbarkeit vereinbaren. Keine KI-Freigabe. |
+| Vor Stufe 1 · 07, 38, 48, 50 | Ein Feed ändert MPN oder Revision unter gleicher GTIN. Ein alter statischer Pass bleibt im Warenkorb und das letzte Stück wird zweimal versprochen. | Versionsbindung und Sperrprüfung unten. Zwei Browser kaufen gleichzeitig das letzte Stück. Genau eine Reservierung, Alternative nur mit Zustimmung. |
+| Vor Stufe 2 · 08, 10, 42, ZAH-21/22 | Alte Anweisung „nie über Stripe“ liefert bei verweigerter IBAN einen anderen Ablauf als die gültige Regel. Rückbuchung und Teilretoure können sich überschneiden. | Kapitel 10 und RUE-03 angeglichen. Gemeinsame Sperre je Zahlung, offene Rückbuchung zur Klärung, Erstattungssumme begrenzen. P-03. |
+| Vor Stufe 2 · 09, 10, 23, 24 | „Tag 15“ ab Bestellung kann bei Teillieferung zu früh sein. Ausgefallene Mail darf die Erklärung nicht verlieren. | Fristbeginn je Vertrag und Lieferung mit Rechtsgrund, Belehrungsstand und lokaler Zeit bestimmen. Unklaren Eingang sofort quittieren und prüfen. Ohne Konto und mit Tastatur testen. |
+| Vor Stufe 3 · 09, 39, 45, 50 | SD-05 wird am Packplatz gebraucht, obwohl Automatisierung erst später kommt. Eine geänderte Verpackung entwertet den alten Nachweis. | Vor erstem betroffenen Versand auch manuell Material und Masse erfassen, Korrektur verknüpfen, Gegenbestätigung prüfen. Keine doppelte Mengenmeldung nach erneutem Etikettendruck. |
+| Vor Stufe 4 · 11, 34, 35 | Ein geteiltes Gespräch kann vertrauliche Firmenpreise oder geänderte Angebote übertragen. | Zugriff beim Öffnen neu prüfen, Preis und Freigabe an Version binden, Widerruf von Rollen sofort wirksam. P-05. |
+
+### Welche Pflicht betrifft welches Produkt?
+
+Maßgeblich sind [CRA Art. 2, 3, 13–14, 19–22, 32, 69 und 71](https://eur-lex.europa.eu/eli/reg/2024/2847/oj/deu) und die [Erläuterung der Kommission zur Meldung](https://digital-strategy.ec.europa.eu/en/policies/cra-reporting). Für die konkrete Einstufung Rechtsprüfung V-09/V-44 einplanen.
+
+| Beispiel | Entscheidung im Artikelstamm | Was die Freigabe verlangt |
+|---|---|---|
+| Intern betriebener Webshop, reines Hosting | Bereitstellung auf dem Markt und notwendige entfernte Datenverarbeitung für ein Produkt getrennt untersuchen | Scope mit Begründung und Datum. Bei vertriebener Shopsoftware, Client oder produktnotwendigem Backend neu prüfen. |
+| EU-Markenrouter vom EU-Großhandel | Händlerrolle je Bezugsweg, Art. 20 | Hersteller und ggf. Importeur, CE, erforderliche Unterlagen, verständliche Anleitungen, Supportende, Abhilfeweg prüfen. Bei begründetem Zweifel sperren und eskalieren. |
+| Direktimport aus Drittland | Erstes Inverkehrbringen in der EU und Importeurrolle Art. 19 prüfen | Zusätzlich Konformitätsbewertung und technische Unterlagen des Herstellers prüfen, eigene Kontaktdaten und Aufbewahrung sichern. |
+| PPC-PC, eigener Client, Eigenmarke oder wesentliche Änderung | Herstellerrolle einschließlich Art. 21/22 bewerten | Zweck, Klasse nach Funktion und Anhängen III/IV, zulässiges Verfahren nach Art. 32, ggf. externe Stelle früh buchen. Risikoakte, Komponenten und SBOM, Anhang I, Tests, Updatekanal, Anhang VII, EU-Erklärung und Kennzeichnung vor Freigabe. |
+| Passiver Schreibtisch ohne digitale Elemente | CRA außerhalb des Anwendungsbereichs begründen | Verbraucherprodukt nach [GPSR Art. 19](https://eur-lex.europa.eu/eli/reg/2023/988/oj/deu) prüfen, Hersteller, ggf. EU-Verantwortlichen, Bild, Identifikation und Warnungen anzeigen. Verpackung und Landespflichten separat. |
+
+Art. 14 gilt für betroffene Hersteller seit 11.09.2026 auch für erfasste ältere Produkte. Allgemeine Anwendung ab 11.12.2027, Übergang nach Art. 69 je Inverkehrbringen und wesentlicher Änderung prüfen. Einkauf, Lagerzugang und Verkaufsdatum sind getrennte Ereignisse. Eine Produktfamilie allein belegt den Zeitpunkt des Inverkehrbringens einer Einheit nicht.
+
+Für Hersteller die erwartete Nutzung und Abhängigkeiten begründen. Grundsätzlich mindestens fünf Jahre Unterstützung, bei kürzer erwarteter Nutzung deren Dauer, bei langlebigen Produkten längeren Bedarf prüfen. Sicherheitsupdates ab Veröffentlichung mindestens zehn Jahre oder für den verbleibenden längeren Unterstützungszeitraum verfügbar halten. Jährlich ein altes Update abrufen, Integrität und Anleitung prüfen. Lieferantenende vor PPC-Zusage löst Ersatz-, Wartungs- oder Sperrentscheidung aus. Updatepflichten aus dem Kaufvertrag gesondert führen.
+
+#### P-01 · Freitagabend ohne Shopzugriff
+
+1. Im Übungssystem Freitag 17:00 UTC als Kenntniszeit erfassen, Quelle und Entscheidung festhalten. Lieferantenmeldung, Kundenhinweis und manuellen Eingang zusätzlich zum Tageslauf zulassen. Ein Scan darf die Uhr nie zurücksetzen.
+2. Aktiv ausgenutzte Schwachstelle und schwerwiegenden Sicherheitsvorfall unabhängig bewerten. Beide können zutreffen. Produktsicherheitsunfall und Datenschutzfall separat prüfen. Für Händler/Importeur unverzügliche Weitergabe und eigene Pflichten verfolgen.
+3. Je einschlägigem Art.-14-Fall unverzüglich handeln, Frühwarnung spätestens Samstag 17:00, Meldung Montag 17:00 UTC über die zentrale Plattform an zuständiges CSIRT und ENISA. Bei bereits erfolgter vollständiger Übermittlung Doppelmeldungen vermeiden. Empfangskennung und Zeitpunkt sichern.
+4. Schwachstelle endet mit Abschlussbericht spätestens 14 Tage ab verfügbarer Korrektur oder Abhilfemaßnahme. Vorfall endet spätestens einen Kalendermonat nach der Vorfallmeldung. Beispiel Meldung am 18.01., Abschluss bis 18.02. Uhrzeiten, Monatsende und Sommerzeit testen.
+5. Betroffene Nutzer nach Art. 14 Abs. 8 ohne unangemessene Verzögerung verständigen, sichere Handlung und Update anbieten. Zustellfehler, Ersatzkanal, Seriennummern und Abschluss nachvollziehen.
+6. Übung ohne echte Meldung. Adminzugriff und CRADiPa aus, Vertretung erhält externen Alarm, öffnet geschützte Offline-Unterlagen, dokumentiert Probequittung und trägt nach Wiederanlauf genau einmal nach. Bei Plattformausfall offiziellen Ersatzweg klären und Versuche dokumentieren. Keine automatische Fristverlängerung annehmen.
+
+### Ein Geschäftsfall über alle Systeme
+
+Vorschlag für AP-5 und AP-6. Pro Auftragsposition unveränderliche Revision aus Artikel, Variante, Bezugsweg, Land, Kundentyp, Steuerregel, Preis, Lieferfenster und freigegebenem Nachweis speichern. Personenbezug separat löschbar halten. CRADiPa besitzt die Akte, PPCShop hält Referenz, Prüfzeit, Gültigkeit und Entscheidung. Bei Veröffentlichung, Kauf, Kommissionierung und Übergabe erneut prüfen. Neue Sperre überstimmt jeden Cache und entfernt betroffene Angebote aus Suche und Exporten. Unbekannter Pflichtstatus stoppt die betroffene Position, andere Artikel bleiben verfügbar. Bei bereits bezahlter Ware Aufgabe mit Frist, Nachricht und Rückabwicklung eröffnen.
+
+Vier getrennte Zustände führen. Auftrag kann angenommen, Zahlung unklar, Lieferung reserviert und Nachweis gesperrt sein. Die Oberfläche zeigt Ursache, nächsten Schritt und Termin. Ein einziger Status „in Bearbeitung“ verdeckt diese Kombination. Jede externe Aktion erhält dauerhafte Geschäfts-ID, Revisionsnummer und Nutzdatenhash. Gleiche ID mit anderem Inhalt zur Klärung stoppen. Änderung, Journal und Ausgangsauftrag gemeinsam buchen. Nach Zeitüberschreitung zuerst beim Partner abgleichen. Empfangs-ID einmalig übernehmen. Keine blinde Wiederholung.
+
+**P-02 Beschaffung.** Lieferant liefert Datei mit 10 Stück, doppelte Datei, dann Korrektur auf 0 und verspätet wieder den alten Stand. Reihenfolge pro Quelle prüfen. In der Lieferantenansicht nur eigene Zeilen mit Fehlergrund und Korrekturmöglichkeit zeigen. Auftrag mit bestätigter Lieferzeit bleibt sichtbar, Ersatz mit anderer Revision erfordert neuen Kompatibilitäts- und Preisvergleich. Abbruch gibt Reservierung frei. Wareneingang gegen Bestellung, Seriennummer und Beleg abgleichen. Rückrufprobe findet Lager, Rückläufer, bereits ausgelieferte und noch offene Stücke.
+
+**P-03 Geld.** Testkorb 100 € + 50 €, proportionaler Rabatt 15 €, Standardversand 6 €, Zahlung 141 €. Erste Position zurück, Versand bleibt im Beispiel bestehen. Soll 90 € Erstattung, 51 € verbleiben. Bei vollständigem Rücktritt unter den Testannahmen weitere 51 €. Doppelte Nachricht und paralleler Chargeback erzeugen keine zweite Auszahlung. Nach Klärung Zahlungsanbieter, Gutschrift, Journal, Bank und BMD centgenau vergleichen. Getrennte Variante mit Expressaufschlag. Maßgeblich sind [§ 14 FAGG](https://ris.bka.gv.at/Dokumente/Bundesnormen/NOR40245433/NOR40245433.html) und [§ 13a FAGG](https://ris.bka.gv.at/Dokumente/Bundesnormen/NOR40279256/NOR40279256.html). Pro Zielland Umsetzung, Sprache und Fristen separat prüfen.
+
+**P-04 Länderfreigabe.** AT als freigegebene Testzone, DE zunächst gesperrt. Lieferadresse in der Kasse ändern. Neu berechnen und konkret anzeigen, ob Steuer, Versand, Warnsprache, Verpackung, Elektro-/Batteriepflicht, Service oder Rücknahme fehlen. Erst nach V-05, V-07, V-09, V-24 und Testbeleg freischalten. Bei Änderung der Lieferadresse nach Zahlung neu entscheiden, Mehrbetrag nie still einziehen.
+
+## 52 Beratung, Rollenproben und Termine
+
+Co-Autor: OpenAI Codex · 16.12.2026 · Vorschlag zu [17](../docs/17-umsetzungsplan.md) und [51](../docs/51-abnahme.md)
+
+### Sechs Vorbilder und die Grenzen der Übertragung
+
+Auswahl international etablierter Shops und Plattformen nach passendem Ablauf. Keine Rangliste oder Aussage über Marktanteile. Quellen belegen die jeweilige Funktion. Die Ableitungen für PPC sind eigene Vorschläge.
+
+| Vorbild | Beobachtung | PPC-Probe und Entscheidung |
+|---|---|---|
+| China · [Tencent Weixin](https://www.tencent.com/products/weixin-mini-programs/) | Kleine Anwendungen über Suche und QR erreichbar | Auf Angebot und Lieferschein QR zu einer konkreten Aufgabe. Auf dem Handy ohne App öffnen. Ein Foto des Codes allein darf keine Bestellung offenlegen. |
+| Nordamerika · [Shopify Inbox](https://changelog.shopify.com/posts/suggested-replies-are-live-for-eligible-merchants-in-inbox-powered-by-shopify-magic) | Antwortvorschläge im Händlerdialog | Lokaler Entwurf mit Quellen und Stand, Mensch korrigiert und sendet. Messen, wie oft Preis, Termin oder Produktaussage korrigiert werden müssen. |
+| USA · [Amazon Rufus](https://www.aboutamazon.com/news/retail/amazon-rufus-ai-assistant-personalized-shopping-features) | Dialogorientierte Kaufberatung | „Zwei 4K-Monitore an diesem Notebook?“ als Vergleich von Ports, Auflösung und Dock darstellen. Fehlende Daten sichtbar lassen. Kein Versprechen aus Modellwissen. |
+| Deutschland · [Shopware Digital Sales Rooms](https://docs.shopware.com/en/shopware-6/extensions/digital-sales-rooms/) | Geführte Präsentation mit Termin | Für größere PC-Projekte Beratungstermin mit gemeinsamer Stückliste und markierten Änderungen. Zum Start asynchron, damit ein Mitarbeiter mehrere Anfragen bedienen kann. |
+| International · [Adobe Commerce B2B](https://experienceleague.adobe.com/en/docs/commerce-admin/b2b/purchase-orders/account-dashboard-approval-rules) | Genehmigung je Firmenstruktur und Regel | Firmenkäufer beantragt, Berechtigter sieht Differenz und genehmigt. Geänderte SKU, Menge, Adresse oder Summe erfordert erneute Prüfung. Keine Selbstfreigabe bei vorgeschriebener Trennung. |
+| Lateinamerika · [Mercado Libre](https://developers.mercadolibre.com.ar/es_ar/pagos/gestionar-devoluciones) | Retourendaten mit eigener Sendungsverfolgung | Rückweg, Prüfung und Geldfluss mit jeweils eigenem Zeitpunkt im Konto. Kunde sieht auch nach Paketankunft, wer noch handeln muss. |
+
+### P-05 · Chat als Zugang zum bestehenden Vorgang
+
+**Pilot ab Stufe 1.** Neben dem Vergleich „Frage zu diesen Artikeln“ anbieten. Gast wählt, welche Artikel und technische Angaben er teilt. Kein automatischer Zugriff auf Verlauf oder Bestellungen. Vor dem Senden Vorschau und Antwortzeit anzeigen. Außerhalb der Bürozeit ehrliche asynchrone Anfrage mit Empfangsnummer. AP-4 übergibt eine pseudonyme Referenz an den Ticketdienst aus [11](../docs/11-support-nachverfolgung.md). Bleibt dessen Quittung aus, bleibt die Anfrage in der lokalen Warteschlange und der Kunde sieht den Eingang. Ein erneuter Versuch erzeugt kein zweites Ticket.
+
+**Berater.** Arbeitsliste nach Frist und Risiko, mit Zuständigem, letzter Nachricht, offener Frage und nächstem Termin. Bei Übernahme automatische Antworten für diesen Fall pausieren. Antwort enthält vergleichbare Karten mit Bruttopreis, Lieferfenster, Supportende, Kompatibilitätsgrund und Quelle. Revision vor Übernahme in die Kasse neu prüfen. Änderungen einzeln erklären und bestätigen lassen. Bestellung, Zahlung, Storno und Rücktritt bleiben direkt erreichbar. Die Rücktrittserklärung im Gespräch sofort zur Bearbeitung markieren und ursprünglichen Eingang sichern.
+
+**Grenzen.** Kontodaten erst nach Anmeldung und Prüfung der Zugehörigkeit bei jedem Abruf. Teilungslink kurzlebig, widerrufbar und auf freigegebene Artikeldaten begrenzt. Keine personenbezogenen Daten im QR. Kein Kartendatum, Passkey, Einmalcode oder Passwort im Chat anfordern. Anhänge im Pilot aus. Geschäftlich erforderliche Erklärungen getrennt sichern. Gespräch nach Zweck und Löschklasse aus Kap. 39 behandeln, Löschlauf auch im Ticketdienst und Suchindex testen. Keine Trainingsnutzung als Standard. Externe Messenger erst nach eigener Datenschutz- und Vertragsprüfung.
+
+**Lokale KI ab Stufe 4.** Zuerst 50 anonymisierte Beratungsfälle im Hintergrund prüfen, darunter zehn unlösbare, zehn mit widersprüchlichen Daten und fünf ohne Berechtigung. Ergänzt die 200 Such- und 50 Mailfälle aus [34](../docs/34-ki-lokal.md). Vor erster Interaktion klar als KI kennzeichnen und Wechsel zu einem Menschen anbieten ([Art. 50 KI-VO](https://digital-strategy.ec.europa.eu/en/faqs/transparency-obligations-under-article-50-ai-act)). Nur lesende Werkzeuge mit eng begrenztem Kontext. Kern liefert Werte, Modell formuliert. Ohne passende Quelle Rückfrage. Bei Ausfall Formular, Filter und Ticket weiterhin nutzbar.
+
+**Entscheidung nach vier Wochen Pilot.** Mit vorherigen vier Wochen vergleichen, Fallzahlen ausweisen. Ziel mindestens 20 % weniger aktive Bearbeitungszeit pro gelöstem Fall, keine höhere Wiederöffnungsquote binnen sieben Tagen, keine fremden Daten, unbestätigten Aktionen oder erfundenen Preis-/Kompatibilitätszusagen. Bei weniger als 30 vergleichbaren Fällen verlängern. Bei einem kritischen Fehler Bot abschalten, Gespräch an Menschen übergeben und betroffene Fälle prüfen.
+
+### Rollenabnahme auf Staging
+
+Gleicher Testbestand für Browser, Simulator und manuelle Probe. Fiktive Firma A und B, Gast G, Lieferant L und M, Admin mit getrennten Stufen. Zwei getrennte Browserprofile, definierte Testuhr, Testpostfach, ein Lagerstück, gesperrte Alternative, ein Nicht-IT-Artikel. Jeder Lauf startet aus einem bekannten Bestand. Testdaten anschließend bereinigen und Endsaldo kontrollieren. Für echte Partnerproben nur freigegebene Testmandanten bzw. vorher genehmigte Kleinbeträge verwenden.
+
+| Rolle und Fall | Schritte wie im Alltag | Abweichung und beobachtbarer Nachweis |
+|---|---|---|
+| Interessent · KAT-01/02, P-05 | Handy, ohne Konto suchen, zwei Geräte vergleichen, Frage senden, Browser schließen, Antwort öffnen | Kein JavaScript für Grundnavigation, KI aus, Link abgelaufen. Kontakt bleibt erreichbar. Screenshot und Ticketzeit, keine fremden Daten. |
+| Lieferant · P-02 | Als L Feed liefern, Quittung lesen, fehlerhafte Zeile korrigieren, Bestellung bestätigen, Teillieferung und Ersatz anbieten | M sieht keine Daten von L. Doppelte Datei verändert Bestand nicht. Dateiprüfsumme, Zeilennummer, Auftrags- und Empfangsreferenz vergleichen. Bis zum Portal den tatsächlichen Dateiweg verwenden. |
+| Firmenkunde · P-04/05 | A erstellt Angebot, wechselt Adresse und sendet zur Freigabe. Berechtigter öffnet am zweiten Gerät, prüft Differenz und bestellt | Firmenwechsel, geänderter Preis, paralleler Kauf des letzten Stücks. Alte Genehmigung unwirksam. Auftragsversion, Einzelreservierung, Rechnung und Buchung vergleichen. |
+| Privatkunde · RUE-01/09, ZAH-21, P-03 | Mit Karte zahlen, Bestätigung lesen, Teillieferung empfangen, als Gast zurücktreten, Eingang und Gutschrift prüfen | Mailverzögerung, keine IBAN, erneutes Absenden. Eine Erklärung, nachvollziehbarer Zeitstempel, eine korrekte Auszahlung. Browser, Testpostfach und Anbieterkonto vergleichen. |
+| Packplatz und Zusteller · HER-05, ETI-05 | Falsche Seriennummer scannen, korrigieren, verpacken, Etikett drucken, Übergabe quittieren | Sperre nach Druck oder Netzausfall vor Übergabe. Keine unzulässige Übergabe. Physisches Etikett, Scanner, Packnachweis und Empfängeransicht prüfen. |
+| Administrator · AUS-03/04/06, P-01 | Offene Punkte bearbeiten, Freigabe am Zweitgerät prüfen, Wiederanlauf und Rückruf koordinieren | Partnerantwort fehlt, alter Knoten kehrt zurück, Freitagabend. Genau ein Schreiber, keine zweite Zahlung, dokumentierte Wiederanlaufzeit und Probequittung. |
+
+Jeden kundenbezogenen Weg mit Tastatur, sichtbarem Fokus, Screenreader, 200 % Zoom, kleinem Touchscreen, langsamer Verbindung, Zurück-Taste und Sitzungsablauf wiederholen. Fehlermeldung am betroffenen Feld vorlesen lassen, Eingaben soweit zulässig erhalten. Beobachter protokolliert Aufgabe, Zeit bis Abschluss, Fehlversuche, Hilfe und Abbruchgrund. Mindestens eine fremde Testperson pro betroffener Geschäftsrolle vor deren Start einplanen. KI-Simulation, menschliche Bedienung und Partnerbestätigung getrennt ausweisen. Keine Testperson verfügbar bedeutet offener Nachweis.
+
+#### Prüfprotokolle
+
+Mit Node ab 20 im Planverzeichnis `node tests/protokoll.mjs` ausführen. Für einen Fall z. B. `node tests/protokoll.mjs RUE-03`. Ausgabe in eine neue geschützte Laufdatei außerhalb des Repositorys umleiten. Jeder Eintrag übernimmt Soll und ID aus [dem Katalog](../tests/szenarien.md). RAU wird je Schnittstelle aufgeteilt. Die Vorlage ist leer, der Lauf beginnt offen. Ergänzende P-Fälle sind im Katalog verknüpft.
+
+Pro PR alle geänderten Funktionen, UI-Wege, API-/MCP-Operationen, Hintergrundjobs und Partnerereignisse einer ID zuordnen. Fehlende Fälle vor Implementierung ergänzen. Für jeden Weg Erfolg, Abbruch, unberechtigte Rolle, Wiederholung, Ausfall und Wiederaufnahme mit eigenen Schritten und Soll anlegen. Nicht anwendbare Varianten mit Grund freigeben. Systemjobs über Auslöser und sichtbare Wirkung prüfen. Vor Freigabe die Liste der Routen, Jobs und Rollen aus dem Build gegen diese Zuordnung abgleichen. Eine vollständige Liste für künftige Funktionen kann erst mit dem jeweiligen Build entstehen.
+
+Teststufen nach Kap. 41 anwenden. Für jede aktive Funktion alle zugehörigen Pflichtfälle einschließlich Partnernachweis grün, keine offenen kritischen Fehler. Inaktive Funktionen serverseitig gesperrt und Sperre getestet. Fehlend, blockiert oder nur simuliert bleibt offen, wenn ein Realnachweis erforderlich ist. Belege ohne Geheimnisse, Referenzen statt Kundendaten in Git. Fehler führt zu Ticket, reproduzierbarem Regressionstest, Korrektur und erneutem Lauf mit neuer Build-ID.
+
+### Terminplan für eine freigebende Person
+
+Annahme ab 04.01.2027 pro Woche 20 Stunden von Wolfgang für Prüfung und Freigabe. Davon 8 Stunden fachliche und technische Durchsicht, 6 Stunden Abnahmen, 2 Stunden Partner, 4 Stunden Reserve. KI schreibt Code, Migrationen, Tests, Dokumentation und Rückfallanleitung. Maximal ein riskanter PR in Abnahme, ein weiterer in Vorbereitung. Sollwerte nach vier Wochen anhand tatsächlich abgenommener Fälle und Nacharbeit neu rechnen.
+
+| Zeitraum | Lieferumfang und Abhängigkeit | Entscheidung am Ende |
+|---|---|---|
+| 16.–31.12.2026 | P-01 sofort, V-01/02/09/10/14/44 starten, Partnertermine und Vertretung klären | Meldungen auch ohne Shop möglich, offene Rechtsfragen terminiert |
+| 04.01.–26.02.2027 · 8 Wochen | AP-5 und AP-4 in getrennten PRs, dann AP-6, AP-7 vorbereiten. Testmandant, TLS, echte Siegeldienste, Wiederherstellung parallel | Interner Durchlauf mit Auftrag, Ticket, Beleg, Bankabgleich und D3-Probe |
+| 01.03.–09.04. · 6 Wochen | AP-7 abschließen, AP-8/9 gemäß freigegebenem Zuschnitt einplanen. BuErf nach O-01/O-25, Staging, D2-Wechsel | Stufe 0 nur mit abgenommenem BMD-Import und Wiederanlauf |
+| 12.04.–18.06. · 10 Wochen | Geschlossener AT-Firmenpilot, ecosio, Rechnung, persönliche Lieferung, menschlicher Chat | Stufe 1 nach realer E-Rechnung und kompletter Korrekturprobe |
+| 21.06.–24.09. · 14 Wochen | Privatkunden AT, Stripe, Rücktritt, Support, Barrierefreiheit, Produktpflichten, SD-05/06 und unabhängige Sicherheitsprüfung | Stufe 2 frühestens 24.09. nach echter Zahlung und Erstattung, Rechts- und Betriebsfreigabe |
+| 27.09.–19.11. · 8 Wochen | Versandautomation, Retouren, Standorte, Rückruf, CRA-Akten und Nachprüfung aller aktiven Varianten | Stufe 3. Fehlende Akte sperrt betroffene Angebote vor dem 11.12.2027. |
+| 22.11.–31.12. · 6 Wochen | Puffer für Nacharbeit, Partner, eingeschränkten Feiertagsbetrieb und CRA-Stichtag | Keine neuen Länder während offener Pflichtfälle |
+| 03.01.–25.02.2028 · 8 Wochen | Firmenbudgets, Abos, Konfigurator und lokale Assistenz einzeln freischalten | Stufe 4 nur nach Abschaltprobe |
+| 28.02.–21.04.2028 · 8 Wochen | Anlagen, Nachbestellungen und Servicepaket. Weitere EU-Länder einzeln nach P-04 | Stufe 5 nach Prüfpaket und Servicebedingungen |
+
+68 Kalenderwochen einschließlich sechs Wochen Reserve gegenüber dem bisherigen Richtwert von 48 Modulplanwochen. Kein zugesagter Liefertermin. 38 Wochen bis zum öffentlichen Pilot ergeben 608 geplante Stunden ohne Reserve. Bei nur zehn Stunden pro Woche und gleicher Reservequote verdoppelt sich die kapazitätsgebundene Dauer. Externe Wartezeit zusätzlich rechnen, soweit sie den kritischen Pfad trifft. Gesetzliche Termine bleiben fest.
+
+Kapazitätsprobe für die ursprünglichen 451 Einzelfälle bei angenommenen 20 Minuten je manueller Erstprobe ergibt rund 150 Stunden oder 25 Wochen mit sechs Abnahmestunden. Fehlerwiederholungen, weitere Varianten und Partnertermine kommen hinzu. Daher ab Januar wöchentlich testen. Jeden Freitag Reststunden durch verfügbare Wochenstunden teilen, spätesten Partnertermin berücksichtigen und bei Überlauf zuerst Komfortfunktionen verschieben.
 
 ## Neuheiten: Verfahren für Förderanträge (Förder-Baukasten)
 
@@ -10414,6 +10565,10 @@ Erst nach deiner Entscheidung werden die Punkte in den Plan übernommen (dann Fa
 ## Änderungen
 
 Ab Fassung 1.0.1 gilt: Jede Änderung, gleich von wem sie kommt (Wolfgang Preier oder weitere Prüfer), wird hier mit Wer, Was und Wann dokumentiert und bekommt die nächste Versionsnummer (Patch + 1).
+
+### 1.0.31 – 2026-12-16
+
+Co-Autor: OpenAI Codex im Auftrag von Wolfgang Preier. Kapitel 51 und 52 ergänzen CRA-Rollen, Betriebsrisiken, internationalen Vergleich, Chatpilot, Abnahmen und Terminvorschlag. Kapitel 10 und Tests an Kapitel 42 angeglichen. SD-06 präzisiert. tests/protokoll.mjs erzeugt leere Prüfprotokolle.
 
 ### 1.0.30 – 2026-12-16
 

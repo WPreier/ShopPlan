@@ -2,6 +2,8 @@
 
 ![Umsetzungsplan](../diagramme/07_umsetzungsplan.png)
 
+Aktuelle Kapazitätsplanung und Partnerabhängigkeiten siehe [52](52-beratung-terminplan.md). Für bereits vertriebene Produkte die Meldebereitschaft [P-01](51-abnahme.md) sofort prüfen.
+
 ## Arbeitsweise
 
 Der Code wird mit KI-Werkzeugen (Cursor, Claude, ChatGPT) geschrieben; Programmieren und Gestalten geschieht online, die KI im Betrieb des Shops bleibt lokal ([34](34-ki-lokal.md)). Ein Modul durchläuft in **einer Woche** Code, Einheiten- und Modultests, Praxistest auf Staging und Prüfung auf Sicherheitsfehler. Gegenüber 0.4.1 ist der Umfang deutlich größer (Verträge, SEPA, OSS, Pakete, Marktpreise, Marketing, Belegvorlagen, seda 0.3). Daraus werden **16 Modulwochen** plus eine Abstimmungswoche, dazu die Wochen 17 bis 21 für Zustellung im Browser, KI, Firmenfunktionen und Servicedienste. **Die Handy-Apps sind auf später verschoben** (Vorgabe 7.12.2026, [25](25-kunden-app.md)); ihre vier Wochen kommen erst nach Start 5 und nur bei Bedarf. Weil seda unverändert bleibt, entfällt die seda-Arbeit in Woche 7. Erfahrungswert aus dem Review: Mit Puffer ist eher mit dem Anderthalbfachen zu rechnen.
@@ -154,3 +156,5 @@ Außerhalb der Wochen schon gebaut: CRADiPa-Anbindung SD-04, SD-07, SD-08 (`ppc-
 **Bestätigt von Wolfgang Preier am 11.12.2026 (Auslegungen aus PPCShop 0.6.0):** Netzteil-Prüfung mit 75 W Grundlast und 20 % Reserve ([07](07-import-preis.md)); Lieferspanne x + 2 Tage bis zur Lieferprognose in Woche 9 ([07](07-import-preis.md)); offener Punkt „Mindestlager unterschritten“ nur, wenn frei + offen bestellt unter dem Mindestlager liegt ([48](48-admin-aufgaben-lager-lieferanten.md) §3.3). Am selben Tag freigegeben: die Arbeitspakete AP-0 bis AP-9 für die nächsten Schritte, je Paket ein Pull Request; Migrationsnummern 0009 bis 0014 sind den Paketen fest zugeordnet.
 
 **Bestätigt von Wolfgang Preier am 16.12.2026:** alle zehn Auslegungen der Belege aus PPCShop 0.8.0 ([12](12-buchfuehrung-bmd.md), [23](23-gestaltung.md)) und die Auslegungen A-ADM-01 bis A-ADM-07 der Admin-API aus 0.7.0 ([13](13-administration.md)). Arbeitspakete: AP-0, AP-1, AP-2 und AP-3 erledigt; als Nächstes AP-5 und AP-4.
+
+Co-Autor: OpenAI Codex
