@@ -10,7 +10,7 @@
 | O-06 | Ablauf der Entsorgung ohne Abholung | intern, WKO | – |
 | O-07 | ~~Buchung und USt des 10-%-Zuschlags~~ **entschieden 6.12.2026:** 10 % vom Bruttopreis inkl. USt, die USt trägt PPC; Steuerberatung legt nur das Konto fest | Steuerberatung (Konto) | V-01 |
 | O-08 | Werkverkehr bei eigener Zustellung ins Ausland | WKO | V-05 |
-| O-09 | WORM-Speicher: **8.12.2026: derzeit kein Anbieter, kommt später.** Vor der Abnahme von Stufe 0 nötig (D4, Kap. 40); Zwischenlösung bis dahin siehe Kap. 40 | Wolfgang Preier | vor Stufe 0 |
+| O-09 | WORM-Speicher: **8.12.2026: derzeit kein Anbieter, kommt später.** D4-Funktionsnachweis vor Stufe 0 nötig. Zwischenlösung gemäß Kapitel 40 nur mit geprüfter Objektsperre, Wiederherstellung und dokumentierter Abnahme | Wolfgang Preier | vor Stufe 0 |
 | O-12 | **Erneut zu entscheiden vor AP-5 und AP-6.** Am 6.12.2026 waren tokio-postgres, deadpool-postgres und refinery gewählt. Gebaut sind synchroner Client und eigener Migrationslauf. Empfehlung und Abnahme AP-10 siehe [55](55-technik-phase-1.md). | Wolfgang Preier | offen |
 | O-13 | ~~Windows-TLS hybrid?~~ **entschieden 6.12.2026:** zuerst immer PQC, Rückfall auf klassisch eingebaut und gezählt, bis alle Gegenstellen umgestellt sind ([14](14-sicherheit-pqc.md)); Test der Windows-Seite in Woche 1. **Stand 1.0.9:** Windows 11 24H2/25H2 kann X25519MLKEM768 seit 26.5.2026, muss aber per Gruppenrichtlinie eingeschaltet werden (Kap. 14) | Test Woche 1 | – |
 | O-14 | EBICS bei der Sparkasse: Auftragsarten, Kosten je Lastschrift; **organisiert Wolfgang Preier 2027** | Wolfgang Preier | 2027 |
@@ -24,7 +24,7 @@
 | O-24 | Schnittstelle zum externen Ticketsystem: **Vorschlag 8.12.2026** in Kap. 11 (Abschnitt „Ticketschnittstelle“); Wolfgang setzt sie im Ticketsystem selbst um | Wolfgang Preier | vor Stufe 1 |
 | O-25 | BMD: Import auslösbar? Rückmeldung maschinell? Brücke auf dem BMD-Server? | BMD, Steuerberatung | V-01 |
 | O-26 | ~~Eigenes Repository für die BuErf-Brücke~~ **erledigt 6.12.2026:** Repository `PPCBuErf` angelegt | – | erledigt |
-| O-27 | ~~Umsatz „bis 100.000 €“ pro Tag oder pro Jahr?~~ **Geklärt 6.12.2026: pro Jahr.** Kleinstunternehmen-Ausnahme im BaFG greift für den Online-Shop (Dienstleistung); WCAG 2.2 AA bleibt freiwilliges Ziel | Wolfgang Preier | erledigt |
+| O-27 | **Rechtsprüfung offen.** Umsatzangabe pro Jahr bestätigt. Kleinstunternehmensstatus, Shopdienst und Verbraucherprodukte getrennt beurteilen. | Wolfgang, V-09/V-28 | vor erstem relevanten Angebot |
 | O-28 | ~~GISA-Auszug~~ **entschieden 8.12.2026:** Auszüge liegen im Drive (ShopPlan/recht/texte). Zwei freie Gewerbe am Standort Pilgersdorf: **Handelsgewerbe und Handelsagentengewerbe** (GISA-Zahl 10457535) und **Dienstleistungen in der automatischen Datenverarbeitung und Informationstechnik** (GISA-Zahl 10457719). Vermietung ist nicht nötig (keine Miete, O-38). Entsorgung gegen Pauschale bleibt bei O-76 | – | erledigt |
 | O-29 | ~~Domain~~ **entschieden 8.12.2026:** `ppcshop.online`; Unteradressen wie im Plan (`www.`, `konto.`, `medien.`, `pay.`, `mcp.`, `admin.`, `offen.` …) | – | erledigt |
 | O-30 | ~~Erreichbarkeit admin~~ **entschieden 8.12.2026:** `admin.ppcshop.online` nur aus dem **lokalen Büronetz**. Fernzugriff ausschließlich über das VPN des Büros direkt ins Büronetz (Infrastruktur des Büros, nicht Teil des Shops). Externe Zugriffe laufen über ein **Internet-Transportnetz ohne Verbindung zum Admin-Netz** | – | erledigt |
@@ -40,9 +40,10 @@
 | O-40 | Übernahme bestehender Kunden, Nummernkreise, offene Posten, laufende Verträge. **9.12.2026:** Belegnummern 6-stellig und numerische Zahlungsreferenz festgelegt (Kap. 08); Bestätigung durch die Steuerberatung offen | Steuerberatung, intern | V-11 |
 | O-41 | ~~Code-Signing~~ **entschieden 6.12.2026: DigiCert oder GlobalSign** (OV-Zertifikat, Schlüssel auf Token bzw. Cloud-HSM); Anbieter nach Angebot | intern | V-16 |
 | O-42 | entfällt (kein VPN, Vorgabe 6.12.2026) | – | – |
-| O-43 | CRA: Hersteller trotz Open Source, Pflichten für die eigene Software | intern, WKO | – |
+| O-43 | CRA-Umfang je Eigenprodukt, Software, Bezugsweg und bereits vertriebener Variante. Bestandsrisiko sofort prüfen, Termin für dokumentierte Ersteinstufung vorgeschlagen. | Wolfgang, WKO, V-09 | sofort beginnen, Ziel 31.12.2026 |
 | O-44 | ~~Open-Source-Lizenz~~ **entschieden 6.12.2026: Apache-2.0 für Code, CC0 für Dokumentation, CRA-Seite und Rechtshinweise**; Lizenzdateien angelegt | – | erledigt |
 | O-45 | ~~Leasing an Firmen~~ entfällt (kein Leasing, O-38) | – | – |
+| O-46 | Entfallen laut CHANGELOG, betraf die andere Website und nicht den Shop. Nummer bleibt gesperrt. | – | entfällt |
 | O-47 | ~~HSTS und Sicherheits-Header für `www` und `medien`~~ **erledigt 6.12.2026**: sedat 0.2.1 bis 0.2.4 | – | erledigt |
 | O-48 | **Reihenfolge entschieden 16.12.2026** gemäß [53](53-vertriebsphasen.md). Ergänzt 16.12.2026 abends: Karte, Klarna und PayPal über Stripe; Private auch Überweisung und SEPA. | Wolfgang Preier | erledigt |
 | O-49 | ~~Rücktritt nach Kartenzahlung ohne Zustimmung zur Überweisung~~ **erledigt 1.0.5:** Erstattung dann über den ursprünglichen Anbieter; jedes Plugin kann erstatten ([42](42-geschaeftsregeln-ablaeufe.md)); Formulierung der Vereinbarung R-41 bleibt bei der Rechtsprüfung | Rechtsprüfung | V-09 |
@@ -57,7 +58,7 @@
 | O-58 | ~~PostgreSQL fällt nicht aus~~ **neu 1.0.5:** Annahme entfällt; Ausfallmodell mit synchronem Bereitschaftsknoten, Schreibstopp und manuellem Wechsel ([40](40-ausfallmodell-integritaet.md)); Standort siehe O-81 | – | ersetzt |
 | O-59 | ~~Repository für den Gesamttest~~ **erledigt 6.12.2026:** Repository `ShopTest` angelegt | – | erledigt |
 | O-60 | ~~Eingang~~ **entschieden 6.12.2026:** sedat wird zentraler Eingang; Wolfgang baut sedat zum sicheren n:m-IP-Frontend-Proxy aus ([28](28-eingang-sedat-cluster.md)) | – | erledigt |
-| O-61 | ~~sedat-Ausbau zum n:m-Proxy~~ **erledigt 8.12.2026:** sedat 0.2.10 geprüft, 220 Tests grün; S-01 bis S-06 umgesetzt, Abweichungen und Regeln für die PPC-Konfiguration in Kap. 28; Rest siehe O-86 | Wolfgang Preier | erledigt |
+| O-61 | ~~sedat-Ausbau zum n:m-Proxy~~ **erledigt 8.12.2026:** damals sedat 0.2.10 geprüft, aktueller Referenzstand 0.3.1, 220 Tests grün; S-01 bis S-06 umgesetzt, Abweichungen und Regeln für die PPC-Konfiguration in Kap. 28; Rest siehe O-86 | Wolfgang Preier | erledigt |
 | O-62 | ~~Hosting als Dienstleistung~~ **geklärt 6.12.2026:** bleibt im Shop; Kalkulation **später** | Wolfgang Preier | später |
 | O-63 | ~~Externe VM~~ **entschieden 8.12.2026:** vorhanden, PPC hat eigene externe Server; Statusseite und Proben laufen dort | – | erledigt |
 | O-64 | ~~Neue Rechtsquellen nachladen~~ **erledigt 8.12.2026:** Kennungen korrigiert (NISG 2026: 20013065, GütbefG 1995: 10007643), Texte von Wolfgang heruntergeladen (Drive ShopPlan/recht/texte) | Wolfgang Preier (Skript) | erledigt |
@@ -105,6 +106,13 @@
 | O-106 | ~~Teile von Kap. 44 bis 46 an CRADiPa abgeben~~ **entschieden 10.12.2026, 01:50 (Wolfgang Preier):** ja, wie in [50](50-cradipa-anbindung.md) Abschnitt 2 | – | erledigt |
 | O-107 | Welche Klarna-Varianten (sofort, 30 Tage, Raten) und ob PayPal schaltet Stripe für PPC in Österreich frei? Ratenkauf war bisher ausgeschlossen; PPC trägt bei Klarna kein Kreditrisiko ([53](53-vertriebsphasen.md)) | Wolfgang Preier, V-02 | vor Phase 3 |
 | O-108 | ~~Kreditkarten in Phase 2 über mPAY24 oder Stripe~~ **entschieden 16.12.2026, 17:40 (Wolfgang Preier): auch Firmen-Karten über Stripe**, ein Kartenanbieter für alle Phasen, kein mPAY24 | – | erledigt |
+| O-109 | Journal-Lock erst nach AP-10-Lastmessung bewerten. Bis dahin eine Kette. | Wolfgang | vor Änderung des Schreibwegs |
+| O-110 | SEPA-Firmenverfahren B2B, CORE oder beide. Vertrag und Bankbestätigung prüfen. Keine Freischaltung ohne Entscheidung. | Wolfgang, Bank | vor Phase 2 |
+| O-111 | Feed-Alterung und Sperre nach Lieferant. Vorschlag Kapitel 56. | Wolfgang | vor AP-9 |
+| O-112 | Zusätzliches Modellreview, OpenAPI-Generierung, kurzer Vorabtest und X-12 bis X-15 einzeln freigeben oder verwerfen. | Wolfgang | vor Einführung |
+| O-113 | Über 1.000 € Rückzahlung auf Originalquelle weiterhin Stufe 4. Ausnahme Stufe 3 nur als Vorschlag. | Wolfgang | vor AP-6 |
+| O-114 | Nur Passkeys für Kunden in Phase 1? Bis zur Änderung gilt Kapitel 20. | Wolfgang | vor AP-16 |
+| O-115 | Manuelle Meldebereitschaft mit Vertretung sofort absichern. Termin für technische P-01-Automation getrennt bestätigen. | Wolfgang | sofort |
 
 Entfallen gegenüber 0.4.1: O-10 (Hosting bei Malama, das Rechenzentrum stellt PPC selbst), O-11, O-16, O-17 (Barcode-Erkennung, jetzt eingebundene Bibliothek).
 

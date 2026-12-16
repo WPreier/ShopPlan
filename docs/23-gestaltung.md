@@ -40,7 +40,7 @@ Firmen sehen den Nettopreis groß und den Bruttopreis klein, Privatkunden umgeke
 
 ## Barrierefreiheit
 
-Ziel ist **WCAG 2.2 Stufe AA** für Shop, Konto, Kasse und Zustell-Signierseite, obwohl das BaFG für PPC als Kleinstunternehmen nicht verpflichtend ist (O-27, geklärt):
+Ziel ist **WCAG 2.2 Stufe AA** für Shop, Konto, Kasse und Zustell-Signierseite. Die Rechtsprüfung nach O-27 trennt Dienstleistung und Produkte. Für die Bedienprüfung gilt:
 - Bedienung vollständig per Tastatur, sichtbarer Fokus
 - Kontraste nach AA, skalierbare Schrift
 - Alternativtexte für alle Bilder, Beschreibung statt nur 3D
@@ -53,3 +53,5 @@ Geprüft mit axe-core in jedem Testlauf (BAR-01 ff.) und einmal je Start manuell
 ## Mobil
 
 Alle Seiten responsiv; Kasse und Signierseite zuerst für das Handy gestaltet.
+
+Co-Autor: OpenAI Codex

@@ -20,7 +20,7 @@ Jede Quelle bekommt ein eigenes Rust-Binary `ppc-feed-<name>` oder ein Format-Mo
 | Plausibilität | Preissprung über Schwelle, fehlende Pflichtfelder, negativer Lagerstand, Datei deutlich kleiner als üblich: Lauf wird angehalten, Meldung in der Admin-App |
 | Zuordnung | EAN, Herstellernummer, Händlernummer; KI-Vorschläge nur zur Bestätigung |
 | Sicherheit | eigener Systembenutzer, Zugangsdaten als systemd-Credentials, Netzwerk nur zu den Händleradressen |
-| Fehler | Alarm über M-Con; der alte Stand gilt bis zum Doppelten des Intervalls, danach ist das Angebot veraltet |
+| Fehler | Alarm über M-Con; der alte Stand gilt bis zum Doppelten des Intervalls, danach ist das Angebot veraltet. Noch keine pauschale Sperre nach zwei Stunden beschlossen. AP-9 benötigt O-111 |
 | Bestellung beim Händler | Lieferantenbestellungen aus ppc-core über dieselbe Anbindung (REST, EDIFACT ORDERS oder Mail-Vorlage) |
 
 ## Produktdaten für Pflichtangaben
@@ -47,7 +47,7 @@ Effektiver EK   = EK netto + Zuschläge des Distributors − Rabatte und Boni de
 Gestehungspreis = Effektiver EK + Zoll + Transportkosten (Anteil je Einheit) + Paketsteuer bzw. Paketabgabe (falls anfällt)
 Listenpreis netto (roh) = Gestehungspreis × (1 + Aufschlag %) ± Produkt-/Gruppenrabatt
 Mindestaufschlag: Listenpreis netto ≥ Gestehungspreis × (1 + Mindestaufschlag %)   (Aufschlag ≠ Marge; Marge: VK = Gestehung ÷ (1 − Marge), Kap. 42)
-Rundung:        Bruttopreis aufrunden, Form je Artikelgruppe: „…9,90“ (Standard), „…,90“ oder Cent; Netto = Brutto ÷ 1,20
+Rundung:        Bruttopreis aufrunden, Form je Artikelgruppe: „…9,90“ (Standard), „…,90“ oder Cent; Netto = Brutto ÷ (1 + anwendbarer Steuersatz), bei 20 % also ÷ 1,20
 ```
 
 **Entschieden 10.12.2026 (Wolfgang Preier):** Zubehör und andere günstige Artikel bekommen eine eigene Artikelgruppe mit Rundung „…,90“, damit z. B. ein Kabel um 3,20 € nicht auf 9,90 € springt.
@@ -165,3 +165,7 @@ Aus Lagerstand und Lieferzeit je Quelle, der gemessenen Lieferzeit-Historie je D
 ## KI-Hilfsfunktionen
 
 Die KI läuft lokal im Büro und übernimmt Zuordnung von Händlerartikeln, Erkennung von Anomalien, Kandidatenlisten für Pakete, Konfigurationsvorschläge, Kompatibilitätsvorschläge und Textentwürfe ohne Umweltaussagen ohne Nachweis. Sie entscheidet nie über Preise, Belege oder Rechtstexte, bekommt keine Personendaten und hat keinen Schreibzugriff.
+
+Co-Autor: OpenAI Codex
+
+Der Nettolistenpreis führt die Kalkulation. Die Anzeigeform für den gerundeten Endpreis gilt je Markt. Beträge mit der Steuerentscheidung aus Kapitel 12 und demselben Belegmodell rückrechnen. Bei Reverse Charge keine österreichische Umsatzsteuer aufschlagen. Steuersatz, Rundungsdifferenz und Angebotsrevision bei Kauf festhalten.

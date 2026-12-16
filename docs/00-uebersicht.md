@@ -1,6 +1,8 @@
 # 00 Übersicht
 
-Fassung 1.0.36 · Stand 16. Dezember 2026 · in Prüfung durch Wolfgang Preier · ersetzt 1.0.35
+Fassung 1.0.37 · Stand 16. Dezember 2026 · in Prüfung durch Wolfgang Preier · ersetzt 1.0.36
+
+> **1.0.37** · [56](56-konsistenz.md) fasst die Konsistenzprüfung und noch offenen Entscheidungen zu PPCShop 0.8.5 zusammen.
 
 > **1.0.36** · [55](55-technik-phase-1.md) korrigiert die Befunde A-04, A-05, A-08 und C-01 aus Kapitel 54. AP-10 vor AP-5 und AP-6 entscheiden. AP-11 bis AP-14 für Phase 1 einplanen.
 
@@ -41,7 +43,7 @@ Fassung 1.0.36 · Stand 16. Dezember 2026 · in Prüfung durch Wolfgang Preier �
 >
 > **Fassung 1.0.17 (9.12.2026), Sitzungsende:** O-98 entschieden: Abschiedssignal beim Verlassen der Seite plus 2 min ohne Folgeanfrage beendet die Sitzung; ohne Signal nach 1 h ohne Lebenszeichen; höchstens 12 h.
 >
-> **Fassung 1.0.16 (9.12.2026), Sitzung und Warenkorb, Förderentscheidungen:** Der Warenkorb gehört zur Sitzung und wird mit ihr gelöscht (Abmelden, kein Lebenszeichen für 15 min, höchstens 12 h); Bestelllisten bleiben im Konto. ARA-Hinweis = Verpackungsentsorgung bestätigt. O-95 (75 €/h), O-96 (Antragsteller frei wählbar), O-97 (NLnet vor FFG) entschieden; neu O-98 (Lebenszeichen-Grenze).
+> **Fassung 1.0.16 (9.12.2026), Sitzung und Warenkorb, Förderentscheidungen:** Der Warenkorb gehört zur Sitzung und wird mit ihr gelöscht (Abmelden, damals 15 min, seit O-98 eine Stunde ohne Lebenszeichen, höchstens 12 h); Bestelllisten bleiben im Konto. ARA-Hinweis = Verpackungsentsorgung bestätigt. O-95 (75 €/h), O-96 (Antragsteller frei wählbar), O-97 (NLnet vor FFG) entschieden; neu O-98 (Lebenszeichen-Grenze).
 >
 > **Fassung 1.0.15 (9.12.2026), Entscheidungen und Förderunterlagen:** Zeitgrenzen O-91 festgelegt (Sitzung solange aktiv, höchstens 12 h; Kassenstand und Stripe 30 min; Online-Bestellung 24 h; Vorkasse 3 Werktage; PPC-Freigabe 2 Werktage; Rückgabe 30 Werktage, höchstens 7 Wochen; Zustellung 2 Versuche). O-92: Annahme erst nach Zahlung oder Freigabe, dazu Kunden mit **Sofortannahme** auf Rechnung oder SEPA. O-93: Preis ab dem Bestellbutton festgeschrieben. Neuer Ordner [Förderunterlagen](../foerderung/README.md) mit technischer Gesamtbeschreibung, drei NLnet-Anträgen und FFG-Projektbeschreibung; Grafik 23; offene Punkte O-94 bis O-97.
 >

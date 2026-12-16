@@ -292,7 +292,29 @@ Die Handy-Apps sind auf später verschoben (1.0.2); diese Szenarien gelten erst 
 | SPI-01 | A | tägliche Spiegelung | alle Repositories mit vollständiger Geschichte, Protokoll ohne Fehler |
 | SPI-02 | A | Release aus dem Spiegel ohne Internet bauen | gleiche Prüfsumme wie das veröffentlichte Release |
 | SPI-03 | B | Spiegelung älter als 3 Tage | interne Statusanzeige Orange |
-| RAU-01 bis RAU-24 | A | Rauchtest je Schnittstelle IF-01 bis IF-24 ([31](../docs/31-schnittstellentests-risiko.md)) hin und zurück | ausgehend und eingehend geprüft; gesamt unter 10 Minuten; nach **jeder** Änderung |
+| RAU-01 | A | IF-01 **Stripe** (Apple Pay, Google Pay) · Probe gemäß [31](../docs/31-schnittstellentests-risiko.md) | Betrag, Währung, Idempotenz-Schlüssel, Metadaten / Webhook gültig, doppelt, falsch signiert, zu alt; Zahlung erfolgreich, abgelehnt, 3-D Secure, Rückbuchung |
+| RAU-03 | A | IF-03 **Bank / EBICS** (Sparkasse) · Probe gemäß [31](../docs/31-schnittstellentests-risiko.md) | pain-Dateien gegen Schema und Regeln (IBAN, Mandat, Fälligkeit, Summen) / camt-Abgleich: Zahlung zugeordnet, Teilzahlung, Überzahlung, unbekannt, Rücklastschrift |
+| RAU-04 | A | IF-04 **SEPA-Lastschrift** · Probe gemäß [31](../docs/31-schnittstellentests-risiko.md) | Vorabinformation verschickt, Frist eingehalten / Rücklastschrift → Mahnstufe, Sperre |
+| RAU-05 | A | IF-05 **Peppol über ecosio** · Probe gemäß [31](../docs/31-schnittstellentests-risiko.md) | UBL valide, Empfänger-ID, Prüfsummen / Zustellbestätigung, Ablehnung (Message Level Response), Eingangsrechnung eines Lieferanten |
+| RAU-06 | A | IF-06 **E-Rechnung an den Bund** · Probe gemäß [31](../docs/31-schnittstellentests-risiko.md) | ebInterface 6.1 und Factur-X valide / Zustellbestätigung |
+| RAU-07 | A | IF-07 **FinanzOnline / VIES** (UID Stufe 2) · Probe gemäß [31](../docs/31-schnittstellentests-risiko.md) | Anfrageformat / Ergebnis gespeichert, Nettopreis nur bei gültiger UID |
+| RAU-08 | A | IF-08 **Paketdienst** · Probe gemäß [31](../docs/31-schnittstellentests-risiko.md) | Gewicht, Maße, Adresse / Statusfolge, verloren, Rücksendung |
+| RAU-09 | A | IF-09 **Distributoren-Feeds** · Probe gemäß [31](../docs/31-schnittstellentests-risiko.md) | Abrufzeiten, Anmeldung / neue Artikel, Preisänderung, kaputte Datei, leere Datei, Dublette |
+| RAU-10 | A | IF-10 **Crawler-Quellen** · Probe gemäß [31](../docs/31-schnittstellentests-risiko.md) | `robots.txt` beachtet, Abstand eingehalten / Preis erkannt, Seite geändert → Warnung statt falscher Preis |
+| RAU-11 | A | IF-11 **Mail** (M-Con, SMTP) · Probe gemäß [31](../docs/31-schnittstellentests-risiko.md) | HMAC v2, Idempotenz, Absender, DKIM, Text, Links, Anhänge / Statusabfrage, signierte Ereignisse, blockierte Nachricht, getrennte Zustellbestätigung |
+| RAU-12 | A | IF-12 **Push** (APNs, FCM) · Probe gemäß [31](../docs/31-schnittstellentests-risiko.md) | Inhalt ohne Personendaten / Token ungültig → abgemeldet |
+| RAU-13 | A | IF-13 **Ticketsystem** · Probe gemäß [31](../docs/31-schnittstellentests-risiko.md) | Übergabe mit stabiler shop_ref / Ticketnummer, Doppelmeldung, 409 und Folgeticket gemäß RF-30 |
+| RAU-14 | A | IF-14 **Steuerberatung / BMD** (BuErf) · Probe gemäß [31](../docs/31-schnittstellentests-risiko.md) | Paket signiert, Summen stimmen, Schema / Prüfbericht der Brücke |
+| RAU-15 | A | IF-15 **Let's Encrypt / DNS** · Probe gemäß [31](../docs/31-schnittstellentests-risiko.md) | Anfragen, DNS-01-Einträge / Zertifikat, Ablauf, ARI-Erneuerung, Fehler |
+| RAU-16 | A | IF-16 **WORM-Speicher** · Probe gemäß [31](../docs/31-schnittstellentests-risiko.md) | Objekt mit Sperrfrist / Löschen schlägt fehl (muss!) |
+| RAU-17 | A | IF-17 **Routendienst** (Valhalla) · Probe gemäß [31](../docs/31-schnittstellentests-risiko.md) | Anfrageformat über `RoutePlanner` / Fahrzeit plausibel, Ausfall → Rückfallschätzung |
+| RAU-18 | A | IF-18 **Etikettendrucker** DYMO LabelWriter 5XL · Probe gemäß [31](../docs/31-schnittstellentests-risiko.md) | Größe, Auflösung 300 dpi, Inhalt des QR / Drucker offline, Etiketten leer → Meldung in der Admin-App |
+| RAU-19 | A | IF-19 **Apps** (iOS, Android, installierbare Web-App) · Probe gemäß [31](../docs/31-schnittstellentests-risiko.md) | Anfragen an `konto` / Anmeldung, Kauf, Zustellrolle |
+| RAU-20 | A | IF-20 **Web** (`www`, `medien`, `konto`, `pay`, `mcp`, `kontakt`, `admin`, `status`) · Probe gemäß [31](../docs/31-schnittstellentests-risiko.md) | TLS-Gruppe X25519MLKEM768, Header, Antwortcodes / Inhalt, Seiten-Generation, Signatur |
+| RAU-21 | A | IF-21 **Datenbank** · Probe gemäß [31](../docs/31-schnittstellentests-risiko.md) | schreiben, lesen, Migration vor- und zurück / `journal.buchen()`, Leiterwechsel, Wechsel auf den Bereitschaftsknoten |
+| RAU-22 | A | IF-22 **Signierdienst** · Probe gemäß [31](../docs/31-schnittstellentests-risiko.md) | Signatur Ed25519 + ML-DSA-65 / ppc-verify bestätigt |
+| RAU-23 | A | IF-23 **MCP** (öffentlich, Admin) · Probe gemäß [31](../docs/31-schnittstellentests-risiko.md) | Werkzeugliste, Schemas / Antworten mit Quelle und Zeit |
+| RAU-24 | A | IF-24 **Zeit** (NTS) · Probe gemäß [31](../docs/31-schnittstellentests-risiko.md) | – / Abweichung > 1 s → Alarm |
 | DRU-01 | A | QR-Etikett 11354 für eine Einheit drucken (virtueller Drucker) | 300 dpi, QR mit Logo lesbar, Inhalt gleich der Einheiten-ID |
 | DRU-02 | B | DYMO 5XL offline bzw. ohne Etiketten | Meldung in der Admin-App, Wareneingang wartet |
 | ANG-01 | A | Berechtigungsmatrix: Kunde B ruft Objekte von Kunde A ab | überall 404, kein Datenabfluss |
@@ -564,7 +586,7 @@ Alle Szenarien laufen mit gesteuerter Uhr und den Simulatoren aus ShopTest ([47]
 | RF-27 | A | Lieferant antwortet 24 h nicht, Abgleich „unklar“ (A-13) | offener Punkt „dringend“ mit IT-Ticket, kein Wechsel, keine Doppelbestellung |
 | RF-28 | A | Freier Bestand fällt unter Mindestlager | ein offener Punkt mit Vorschlag, Ticket angelegt; zweites Unterschreiten aktualisiert denselben Punkt |
 | RF-29 | A | Artikel „extern genügt“, alle Lieferanten melden 0 (K-07) | „derzeit nicht bestellbar“ |
-| RF-30 | A | Ticket im Ticketsystem geschlossen, im Shop nicht entschieden | Punkt bleibt offen, Ticket wird wieder geöffnet |
+| RF-30 | A | Ticket im Ticketsystem geschlossen, im Shop nicht entschieden | Punkt bleibt offen. Nur vorgemerkten Abschluss zurücknehmen. Bei endgültigem Abschluss (409) genau ein Folgeticket mit neuer stabiler shop_ref und Bezug zum Vorgänger anlegen |
 | RF-31 | A | Preisfreigabe ausstehend, Mindestaufschlag unterschritten (A-26) | Artikel „vorübergehend nicht bestellbar“ bis zur Freigabe (O-94) |
 | RF-32 | A | Kein Lieferant mehr, Admin entscheidet 2 Werktage nicht | kritisch nach 1 Werktag, Mail an Wolfgang; nach 2 Werktagen Verzögerungs-Mail an den Kunden; keine Stornierung |
 | RF-33 | A | Admin erledigt einen offenen Punkt | IT-Ticket automatisch geschlossen und „erledigt“; IT-Ticket-ID mit Link bei Admin-Aktion, Auftragsakte und Journal |
@@ -622,3 +644,22 @@ Je Variante ein eigener automatischer Lauf ([52](../docs/52-beratung-terminplan.
 | PEP-01 | A | Peppol-Antwort geht verloren, Status nachholen, Ablehnung und doppelte Eingangsrechnung simulieren | Kein Zweitversand, Ablehnung sichtbar, BuErf enthält Rechnung einmal |
 | ALT-01 | A | Kunden mit gleicher Mail, gesperrtem Konto und offenen Posten zweimal importieren | Keine automatische Zusammenlegung, keine neuen Rechte, Summen und Salden stimmen |
 | ALT-02 | A | Import mit Differenz abbrechen, korrigieren, freigeben und erst dann einladen | Kein Versand im Probelauf, unveränderte Altdaten, genau eine autorisierte Einladung |
+
+## Konsistenzprüfung 1.0.37
+
+| ID | P | Ablauf | Erwartung |
+|---|---|---|---|
+| RAU-25 | A | IF-25 Testfeed mit bekanntem Treffer zweimal einlesen | Zugeordnetes Produkt, eine Aufgabe, Nachweis des Abgleichs |
+| RAU-26 | A | IF-26 Meldeentwurf mit Pflichtfeldern und Testquittung | Richtige Frist und Zuständigkeit, kein realer Versand |
+| RAU-29 | A | IF-29 CRADiPa gemäß SD-04 bis SD-09 prüfen | Ergebnis je Teilvertrag, fehlende Implementierung bleibt offen |
+| RAU-30 | A | IF-30 Zeitstempel im Simulator gültig und mit falschem Bezug prüfen | Nur zum Hash und zur Vertrauenskette passender Stempel akzeptiert |
+| SIC-03 | A | Änderung des Auszahlungskontos vor und nach zweiter Bestätigung prüfen | Unveränderbar gebundene Freigabe, Stufe 4 und 24 h erforderlich |
+| SIC-04 | A | Signierschlüssel rotieren und alte Nachweise aus Sicherung prüfen | Alte und neue Siegel mit jeweiligem Schlüssel gültig |
+| SIC-05 | A | Wiederherstellung aus D3 mit separater Verwaltungsrolle | RZ-Administration allein kann D3 nicht löschen, Wiederanlauf belegt |
+| SIC-07 | A | Erlaubtes und nicht freigegebenes Ziel am isolierten Testdienst vergleichen | Nur erlaubtes Ziel erreichbar, Regelverstoß protokolliert |
+| SIC-08 | A | Fehlerhafte und übergroße synthetische Lieferantendaten einlesen | Import abgewiesen, Freigabestand unverändert, Fehler zugeordnet |
+| SIC-10 | A | Erhöhte Admin-Rechte bei 14:59 und nach 15 Minuten prüfen | Berechtigung erlischt trotz laufender Sitzung, erneute Freigabe erforderlich |
+| SIC-12 | A | Vertretung übt zweiten Zugang mit separatem Übungsschlüssel | Berechtigter Zugriff und Widerruf protokolliert, kein Zugriff mit zurückgezogenem Schlüssel |
+| ALT-03 | A | Laufenden Vertrag mit bereits verrechnetem Zeitraum zum Stichtag importieren | Nächste Rechnung beginnt erst im offenen Zeitraum, keine Doppelbuchung |
+| AUS-08 | A | Webhook im Schreibstopp, danach Wiederholung und Abgleich einer fehlenden Nachricht | 503 ohne dauerhaften Eingang, nach Wiederanlauf genau eine Buchung je ID |
+| KORB-01 | A | Abschied, Folgeanfrage, fehlendes Lebenszeichen, absolute Frist und separaten Entwurf testen | O-98 beendet den Korb, Entwurfslink endet nach sieben Tagen, aktuelle Preise bei Übernahme |

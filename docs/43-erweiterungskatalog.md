@@ -1,5 +1,7 @@
 # 43 Erweiterungskatalog
 
+X-12 bis X-15 sind Vorschläge aus Kapitel 54. Reihenfolge und Ausführung stehen unter O-112.
+
 Neu in 1.0.5 (Prüfung RV-061 bis RV-068). Ideen, die **nicht** zum Start gehören. Jede Idee kommt erst in den Umsetzungsplan, wenn Wolfgang sie freigibt und die Startstufe 5 abgenommen ist. Bestehende Servicedienste (Anlagenverzeichnis, Zero-Touch-Nachbestellung, KI-Konfigurator) bleiben in Kap. 37.
 
 | Nr. | Idee | Nutzen | Baut auf | Aufwand (grob) |
@@ -52,3 +54,5 @@ Auswahl international etablierter Shops und Plattformen nach passendem Ablauf. K
 **Empfohlene Reihenfolge:** X-08 (schützt vor Fehlern in den eigenen Regeln), X-14 (hoher IT-Nutzen auf vorhandenen Daten), X-02, X-01, X-04 (vorziehbar für Kleinpakete/Zero-Touch), danach nach Nachfrage.
 
 Co-Autor: Google Antigravity (Gemini)
+
+Co-Autor: OpenAI Codex

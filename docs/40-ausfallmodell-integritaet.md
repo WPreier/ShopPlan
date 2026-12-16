@@ -51,7 +51,7 @@ Neu in 1.0.5 (Prüfung RV-002, RV-003, RV-004, RV-013 bis RV-017). Dieses Kapite
 3. Platte über 85 %, Journal-Antrag dauerhaft abgelehnt, Uhrzeit weicht über 2 s ab.
 4. Auf Knopfdruck in der Admin-App.
 
-Im Schreibstopp liefert sedat Katalog und Konto weiter aus; Kasse, Zahlung, Admin-Änderungen sind gesperrt; Zahlungs-Webhooks werden angenommen und gespeichert, aber erst nach Ende des Stopps verarbeitet.
+Im Schreibstopp bleiben nur sichere Lesewege aktiv. Kasse, Zahlung und Admin-Änderungen sind gesperrt. Kann ppc-payhook einen Eingang nicht dauerhaft sichern, antwortet der Dienst mit **HTTP 503**. Kein Erfolg aus RAM. Erst nach gültiger Prüfung und dauerhaft bestätigtem Eingang mit Ereignis-ID folgt 2xx. Nach Wiederanlauf [Stripe-Wiederholungen](https://docs.stripe.com/webhooks) deduplizieren und das Ausfallfenster über die Anbieter-API abgleichen. Fehlende oder unklare Vorgänge sperren die betroffene Auslieferung bis zur Klärung. Test AUS-08.
 
 **Manueller Wechsel auf D2 (Ablauf, Ziel ≤ 1 h):**
 1. Schreibstopp setzen.

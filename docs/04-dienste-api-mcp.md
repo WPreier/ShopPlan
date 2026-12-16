@@ -64,7 +64,7 @@ Eigener Prozess unter `pay.ppcshop.online`. Prüft je angebundenem Anbieter Herk
 
 | Thema | Umsetzung |
 |---|---|
-| Sitzung | Zufalls-ID 256 Bit, Cookie `__Host-ppc`, Secure, HttpOnly, SameSite=Strict, nur auf `konto.ppcshop.online`; Inhalt in PostgreSQL (`kurz.sitzung`); 30 min Leerlauf, max. 12 h |
+| Sitzung | Zufalls-ID 256 Bit, Cookie `__Host-ppc`, Secure, HttpOnly, SameSite=Strict, nur auf `konto.ppcshop.online`; Inhalt in PostgreSQL (`kurz.sitzung`); O-98: 2 min nach Abschied ohne Folgeanfrage, sonst 1 h ohne Lebenszeichen, max. 12 h |
 | CSRF | SameSite=Strict, Origin-Prüfung, Token in Formularen |
 | Anmeldung | **Passkey bevorzugt**; alternativ Passwort (Argon2id, Abgleich mit Liste geleakter Passwörter) plus TOTP; zehn Wiederherstellungscodes |
 | Kontosperre | steigende Wartezeit je Konto und je IP; Mail an Kunden |
@@ -102,7 +102,7 @@ Eigener Prozess unter `mcp.ppcshop.online`, Streamable HTTP, **ohne Anmeldung**.
 | `kompatibilitaet_pruefen` | passt Produkt A zu Produkt B bzw. zu einer Konfiguration |
 | `liefergebiet_pruefen` | PLZ: Zustellung, Paket oder nur Abholung |
 | `lieferprognose` | voraussichtlicher Liefertermin für Produkt und Menge |
-| `warenkorb_vorbereiten` | legt einen Warenkorb an und liefert einen Link `konto.ppcshop.online/warenkorb/{token}` (gültig 7 Tage). **Gekauft wird nur im Shop** mit allen Pflichtinformationen und dem Bestellbutton. |
+| `warenkorb_vorbereiten` | legt einen getrennten Bestelllisten-Entwurf ohne Reservierung an und liefert einen Link `konto.ppcshop.online/warenkorb/{token}` (gültig 7 Tage). Übernahme erst nach Berechtigungsprüfung, mit aktuellen Preisen in den Sitzungswarenkorb. **Gekauft wird nur im Shop** mit allen Pflichtinformationen und dem Bestellbutton. |
 | `ticket_uebergeben` | **Stub** für die Übergabe an das Ticketsystem; antwortet vorerst mit dem Kontaktweg ([11](11-support-nachverfolgung.md)) |
 
 Regeln:
@@ -112,3 +112,5 @@ Regeln:
 4. Testwerkzeuge gibt es nur in `ppc-test-mcp` auf Staging.
 
 Co-Autor: OpenAI Codex
+
+Bei Schreibstopp gilt [40](40-ausfallmodell-integritaet.md). Ohne dauerhaft bestätigten Eingang kein positives Webhook-Ergebnis. IF-11 nutzt den getrennten [M-Con-Vertrag](https://github.com/WPreier/PPCShop/blob/main/docs/schnittstellen/m-con.md).

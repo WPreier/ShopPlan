@@ -14,6 +14,8 @@ Die Freischaltungen ergänzen einander. Nach Phase 3 bleibt beim Direktkunden di
 
 ## Phase 1 · Einladung und Rechnung
 
+Vor Einladung Bestandsdaten nach [20](20-kundenkonto.md) und AP-14 abgleichen. H1/H2 vor AP-18 und vor Freigabe 1a, BaFG-Prüfung vor erstem relevanten Angebot.
+
 1. PPC legt den Kunden an oder wählt den vorhandenen Datensatz, prüft die Rechnungsadresse, legt das Zahlungsziel fest und gibt den Webzugang persönlich frei. Keine öffentliche Registrierung. Einladung einmalig, befristet und widerrufbar. Ein bloßer Link genügt nicht zum Bestellen.
 2. Kunde bestätigt Zugang nach [20](20-kundenkonto.md), meldet sich an, prüft Warenkorb und Lieferart und sieht „Kauf auf Rechnung“ mit Fälligkeit. PPC kann weiterhin im Auftrag eines Kunden ohne Webzugang erfassen.
 3. Der Kern prüft offene Forderungen, Sperren und Bestellgrenze. Nach Annahme folgt Lieferung nach den vereinbarten Bedingungen ohne vorherige Zahlung. Rechnung mit Zahlungsreferenz, Überweisung nach Rechnungsstellung, Bankabgleich, offener Posten und gegebenenfalls Mahnung bilden einen Vorgang. Ein EPC-QR auf der Rechnung ist keine zweite Kassenoption.
@@ -29,7 +31,7 @@ Firma registriert sich, bestätigt Kontakt und richtet die Anmeldung ein. Firmen
 |---|---|---|
 | Rechnung | Rechnungskauf freigegeben, Zahlungsziel und ggf. Skonto sichtbar | Bei Sperre nur andere zulässige Firmenwege anbieten |
 | Direktüberweisung | Vorkasse mit EPC-QR und eindeutiger Referenz, Versand nach zugeordnetem Eingang | Fehlbetrag oder unklarer Bezug zur Prüfung |
-| SEPA-Lastschrift | Gültiges Firmenmandat, freigegebener Einzug über die Bank, Vorabinformation und Fälligkeit dokumentiert | Widerrufenes Mandat sperrt Einzug, Rücklastschrift öffnet Forderung wieder |
+| SEPA-Lastschrift | Vor Aktivierung Verfahren gemäß O-110 und Bankvertrag bestätigen. Gültiges Firmenmandat, freigegebener Einzug über die Bank, Vorabinformation und Fälligkeit dokumentiert | Widerrufenes Mandat sperrt Einzug, Rücklastschrift öffnet Forderung wieder |
 | Kreditkarte über Stripe | Stripe-Zahlungsseite nur mit Karten (alle Kartenmarken, die Stripe für PPC freischaltet, z. B. Visa, Mastercard, American Express; für Firmen kein Klarna und kein PayPal), Betrag und Auftragsversion prüfen, bestätigte Zahlung abgleichen; **kein Online-Limit** für bestätigte Firmen, nur kumulierte Bestellgrenze | Abbruch erlaubt neuen Versuch erst nach Statusklärung |
 
 ## Phase 3 · Öffentlicher Verkauf

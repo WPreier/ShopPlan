@@ -16,10 +16,10 @@ Entwürfe entstehen im nächsten Schritt (V-12) und werden vor Start 1 von einer
 | R-06 | **Datenschutzerklärung** | Verantwortlicher, Zwecke, Rechtsgrundlagen, Empfänger, Fristen, Rechte, Beschwerde, keine Cookies außer Sitzung, Logs | Art 13 DSGVO, § 165 TKG |
 | R-07 | **Versand und Lieferung** | Liefergebiet, Zustellgebiet (2,5 Stunden Fahrzeit ab Kunden-PLZ), **Zustellstaffel** (ab 100 € bis 30 min, ab 200 € bis 60 min, ab 500 € bis 2,5 h frei, sonst 50 €/h), Berechnung der Fahrzeit, keine Zustellkosten bei Abnahmevertrag, Nahbereich auf Anfrage, Paketpreise, Abholung, Abstellgenehmigung, Lieferprognose | § 4 FAGG |
 | R-08 | **Zahlung und Rabatte** | Zahlarten, Rabatte je Zahlart (keine Aufschläge), Skonto, SEPA-Lastschrift und Vorabinformation | § 4 FAGG, ZaDiG |
-| R-09 | **Gewährleistung und Garantie** | harmonisierter Hinweis, Unterschied zur Herstellergarantie, Defekt-Gutschrift + 10 % als freiwillige Leistung | VGG, RL 2024/825, DVO 2025/1960 |
+| R-09 | **Gewährleistung und Garantie** | harmonisierter Hinweis, Unterschied zur Herstellergarantie, [Verlängerung nach Verbesserung](https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20011654&Paragraf=10) samt Vertragsdatum prüfen, Defekt-Gutschrift + 10 % als freiwillige Leistung | VGG, RL 2024/825, DVO 2025/1960 |
 | R-10 | **Rücknahme, Altgeräte, Batterien, Datenlöschung** | kostenlose Rücknahme, Sammelstellen, Datenlöschung (Handys, Tablets, Peripherie kostenlos; PCs, Notebooks, Server, NAS 105 € netto je Datenträger; Entsorgung ab 10 kg 50 € netto, O-35) | EAG-VO, Batterienverordnung |
 | R-11 | **Streitbeilegung** | Internet Ombudsstelle, Bereitschaft zur Teilnahme; **kein** Link auf die OS-Plattform | AStG, VO 2024/3228 |
-| R-12 | **Erklärung zur Barrierefreiheit** | Stand, Ausnahmen, Kontakt; freiwillig, weil PPC Kleinstunternehmen ist | BaFG (O-27, geklärt) |
+| R-12 | **Erklärung zur Barrierefreiheit** | Stand, Ausnahmen, Kontakt; getrennte Prüfung für Shopdienst und Verbraucherprodukte vor erstem Angebot | BaFG (O-27, V-09/V-28 offen) |
 | R-13 | **Produktsicherheit und Rückrufe** | Kontakt für Meldungen, Hinweise zu Rückrufen | GPSR |
 | R-14 | **Hinweis KI** | wo KI eingesetzt wird (Suche, Begleittexte zu Angeboten und Freigaben, Mail-Bestellungen, Mailvorlagen, Zubehör, Kompatibilität; später Telefon und WhatsApp), lokal betrieben, Kennzeichnung | Art 50 KI-VO |
 | R-16 | **Regeln für Bewertungen** | wer bewerten darf (nur Käufer), wie die Echtheit geprüft wird, was gelöscht wird, keine Gegenleistung | UWG idF EmpCo, Anhang Z 23b/23c |
@@ -85,4 +85,10 @@ Für den Start und die Detailplanung gibt es passende, kostenlose Vorlagen der W
 | Einrichtung, Programmierung | **AGB Programmierleistungen (B2B)** mit Zusatz Sicherheitslösungen | [agb-it-programmierdienstleistungen-b2b.pdf](https://wko.at/oe/agb/agb-it-programmierdienstleistungen-b2b.pdf) | für Einrichtung und Dienstleistungen nach Aufwand |
 | R-25 AVV | Muster der Datenschutzbehörde bzw. WKO-Muster zur Auftragsverarbeitung | [dsb.gv.at](https://www.dsb.gv.at), WKO | beim Schreiben aktuell prüfen |
 
-**Vorgehen:** Vorlagen beschaffen (V-23), je Vorlage eine Abweichungsliste zu diesem Plan (z. B. Zahlart-Rabatte statt Aufschläge, Erstattung nur aufs Konto, Bestellgrenze, Zustellstaffel, Kundenguthaben, Pakete nur für Firmen, keine Gastbestellung), daraus die eigenen Texte, dann Prüfung (V-09).
+**Vorgehen:** Vorlagen beschaffen (V-23), je Vorlage eine Abweichungsliste zu diesem Plan (z. B. Zahlart-Rabatte statt Aufschläge, Erstattung über das ursprüngliche Zahlungsmittel oder gesondert vereinbarte kostenfreie Alternative, Bestellgrenze, Zustellstaffel, Kundenguthaben, Pakete nur für Firmen, keine Gastbestellung), daraus die eigenen Texte, dann Prüfung (V-09).
+
+## Ergänzung für V-09
+
+Bei Preisermäßigungen für Sachgüter den vorherigen niedrigsten Preis im einschlägigen Vertriebskanal nach [§ 9a PrAG](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10007216) für den relevanten Zeitraum (grundsätzlich 30 Tage) auch außerhalb von Gutscheinen prüfen. Ausnahmen und verkürzte Angebotsdauer getrennt testen. R-01, R-16, R-21 und R-23 je Leistung auf Vermittlung bzw. Hosting fremder Inhalte und anwendbare DSA-Pflichten prüfen. Keine pauschale Gleichsetzung von Eigenhandel, Hosting und Colocation. Rechtsprüfung und freigegebene Textfassung vor Aktivierung dokumentieren.
+
+Co-Autor: OpenAI Codex

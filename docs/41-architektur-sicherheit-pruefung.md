@@ -26,7 +26,7 @@ Ein **Softwaremodul** ist nicht dasselbe wie ein **Netzwerkdienst**. Der Rust-Wo
 
 **Eingang (RV-010):** Die frühere Regel „jeder Dienst terminiert TLS selbst“ (Kap. 02, Grundsatz 2) gilt nicht mehr. Seit O-60 ist sedat der einzige Eingang. Dienste dahinter haben **keine aus dem Internet erreichbaren Ports**; sie hören nur im internen Netz und prüfen die HMAC-Signatur jeder Anfrage. `sedat-kern` ist **kein lokaler Klon**, sondern ein **versioniertes gemeinsames Rust-Crate** aus dem sedat-Repository (Git-Tag, SemVer, `cargo-deny`, Sicherheitsmeldungen über `cargo-audit`). Eine Sicherheitskorrektur kommt damit mit einem Versionssprung in alle Dienste.
 
-**Redis (entschieden 7.12.2026, O-80):** Zum Start **ohne Redis**. PostgreSQL übernimmt Sitzungen, Warenkörbe, kurzlebige Tokens, ALTCHA-Nonces, Hintergrundaufträge und Sperren (Tabellen mit Ablaufzeit, Aufräumlauf jede Minute; Sitzungen als `UNLOGGED`-Tabelle). Rate-Limits macht sedat selbst. Den Preis-Cache hält ppc-core im Speicher und leert ihn über `LISTEN/NOTIFY`. Redis oder Valkey kommen erst, wenn eine Messung einen Vorteil zeigt. Das spart einen Dienst mit eigener Konfiguration, Sicherung und Ausfallbehandlung.
+**Redis (entschieden 7.12.2026, O-80):** Zum Start **ohne Redis**. PostgreSQL übernimmt Sitzungen, Warenkörbe, kurzlebige Tokens, ALTCHA-Nonces, Hintergrundaufträge und Sperren (Tabellen mit Ablaufzeit, Aufräumlauf jede Minute; Sitzungen als `UNLOGGED`-Tabelle). IP- und Routenlimits setzt sedat, Kontolimits setzt ppc-core gemäß O-86. Den Preis-Cache hält ppc-core im Speicher und leert ihn über `LISTEN/NOTIFY`. Redis oder Valkey kommen erst, wenn eine Messung einen Vorteil zeigt. Das spart einen Dienst mit eigener Konfiguration, Sicherung und Ausfallbehandlung.
 
 ## 2. QR-Codes: zwei Referenzarten (RV-006)
 
@@ -198,3 +198,5 @@ Ein Eintrag im Rechtsregister beweist nicht, dass die Anforderung im Code umgese
 | Newsletter, Bewertungen | Rechtsgrundlage auch für Bewertungsaufforderungen (§ 174 TKG 2021) |
 | Gewährleistung | freiwillige Gutschriften (z. B. 10 % bei Defekt) von gesetzlichen Ansprüchen abgrenzen |
 | Lizenzen | **nur eigene** Texte unter CC0; fremde Produktbilder, Herstellerunterlagen und AGB-Vorlagen behalten ihre Lizenz und werden gekennzeichnet |
+
+Co-Autor: OpenAI Codex

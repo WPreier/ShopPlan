@@ -44,7 +44,7 @@ Ereignisse: VERTRAG_BEGONNEN, VERTRAG_GEAENDERT, VERTRAG_VERLAENGERT, VERTRAG_GE
 | Leistungszeitraum | je Position auf der Rechnung |
 | Anteilige Beträge | bei Beginn, Änderung oder Ende innerhalb der Periode, tagesgenau |
 | Nutzungsabhängiges | im Nachhinein mit den erfassten Werten |
-| Zahlung | Nur je Kundengruppe zugelassene Wege gemäß [53](53-vertriebsphasen.md); SEPA-Lastschrift bleibt Standard bei Verträgen (Firmen B2B-Mandat, Private CORE-Mandat), dazu Überweisung. Wiederkehrende Einzüge nur mit passender Vereinbarung und technischer Freigabe. Jede neue Bestellung erneut prüfen. |
+| Zahlung | Nur je Kundengruppe zugelassene Wege gemäß [53](53-vertriebsphasen.md); SEPA-Lastschrift bleibt Standard bei Verträgen (Firmen mit Mandat nach O-110, Private CORE-Mandat), dazu Überweisung. Wiederkehrende Einzüge nur mit passender Vereinbarung und technischer Freigabe. Jede neue Bestellung erneut prüfen. |
 | Vorabinformation | Mail vor dem Einzug ([08](08-zahlung.md)) |
 | Steuer | Leistungsort nach Regeltabelle; OSS bei elektronischen Dienstleistungen an Privat im EU-Ausland ([12](12-buchfuehrung-bmd.md)) |
 | Wertsicherung | Anpassung nach Index zum vereinbarten Zeitpunkt, angekündigt mit Frist; VERTRAG_GEAENDERT |

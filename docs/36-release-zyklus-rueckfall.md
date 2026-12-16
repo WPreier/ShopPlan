@@ -2,7 +2,7 @@
 
 > **Verbindlich (seit 1.0.5):** Die Mindestprüfung richtet sich nach dem **berührten Bereich**, nicht nach der Versionsnummer; auch Sofort-Fixes an Preis, Zahlung, Anmeldung, Journal, Schema oder Kryptografie brauchen mehr als Einheitentests. Rückfalltest nach Risiko. Nach einem Software-Rückfall wird **nie** eine ältere Datenbanksicherung eingespielt. Unbekannte Ereignisse darf eine ältere Version nur überspringen, wenn sie als `nur_information` markiert sind. Zu jeder Version werden Konfiguration und Schema-Version aufbewahrt ([41](41-architektur-sicherheit-pruefung.md), Abschnitt 6 und 7; [40](40-ausfallmodell-integritaet.md)).
 
-**Vorgabe (7.12.2026):** Fehler, die den Betrieb verhindern oder behindern, werden unverzüglich behoben. Unwichtige Fehler (Tippfehler und dergleichen) und Erweiterungen kommen höchstens einmal im Monat. Wünsche und Änderungen nach Bedarf, voraussichtlich selten. Eine Fehlerbehebung muss nur die Einheiten-Basistests bestehen, ohne Gesamttest; erst wenn dabei Probleme auftreten, die auf andere Teile hinweisen, folgt ein Gesamttest. Bei jedem Systemupdate muss ein Rückfall auf die vorherige Version möglich sein. Das wird bei jedem Major-Upgrade und auf Wunsch des Entwicklers einmal getestet.
+**Vorgabe (7.12.2026):** Fehler, die den Betrieb verhindern oder behindern, werden unverzüglich behoben. Unwichtige Fehler (Tippfehler und dergleichen) und Erweiterungen kommen höchstens einmal im Monat. Wünsche und Änderungen nach Bedarf, voraussichtlich selten. Bei Fehlerbehebungen bestimmt der berührte Bereich die zusätzlichen Prüfungen. Die Basistests allein genügen bei den oben genannten kritischen Bereichen nicht.
 
 Diese Regeln ersetzen für die Auslieferung die bisherigen Regeln „Gesamttest vor jedem Rollout“ und „Rauchtest nach jeder Änderung als Sperre“ ([26](26-gesamttest.md), [31](31-schnittstellentests-risiko.md)). Der Rauchtest läuft weiter automatisch, ist aber bei Fehlerbehebungen keine Sperre mehr (siehe unten).
 
@@ -10,8 +10,8 @@ Diese Regeln ersetzen für die Auslieferung die bisherigen Regeln „Gesamttest 
 
 | Klasse | Beispiele | Takt | Versionsnummer | Pflichttests vor der Auslieferung |
 |---|---|---|---|---|
-| **K1 Betrieb verhindert** | Kasse geht nicht, Zahlung wird nicht verbucht, Journal stockt, Seiten nicht erreichbar, Sicherheitslücke | **sofort**, auch nachts und am Wochenende | Patch + 1 (z. B. 1.4.2 → 1.4.3) | Einheiten-Basistests des geänderten Crates |
-| **K2 Betrieb behindert** | eine Zahlart fällt aus, falsche Lieferprognose, Admin-Funktion fehlerhaft, Mail fehlt | **unverzüglich**, spätestens am nächsten Werktag | Patch + 1 | Einheiten-Basistests des geänderten Crates |
+| **K1 Betrieb verhindert** | Kasse geht nicht, Zahlung wird nicht verbucht, Journal stockt, Seiten nicht erreichbar, Sicherheitslücke | **sofort**, auch nachts und am Wochenende | Patch + 1 (z. B. 1.4.2 → 1.4.3) | Basistests plus Mindestprüfung des betroffenen Bereichs |
+| **K2 Betrieb behindert** | eine Zahlart fällt aus, falsche Lieferprognose, Admin-Funktion fehlerhaft, Mail fehlt | **unverzüglich**, spätestens am nächsten Werktag | Patch + 1 | Basistests plus Mindestprüfung des betroffenen Bereichs |
 | **K3 unwichtig** | Tippfehler, Darstellung, Formulierung, kleine Unschönheit | gesammelt im **Monats-Release** | Minor + 1 (z. B. 1.4.3 → 1.5.0) | Monats-Release-Prüfung (siehe unten) |
 | **E Erweiterung** | neue Funktion, neues Feld, neuer Bericht | gesammelt im **Monats-Release**, höchstens einmal im Monat | Minor + 1 | Monats-Release-Prüfung |
 | **W Wunsch, Änderung** | geänderte Regel, neue Zahlart, neues Plugin, Umbau | **nach Bedarf**, voraussichtlich selten | Minor + 1, bei Bruch der Schnittstellen oder des Datenmodells **Major + 1** | Gesamttest; bei Major zusätzlich Rückfalltest |
@@ -62,7 +62,7 @@ Bei jedem Systemupdate muss das Zurückgehen auf die vorherige Version möglich 
 ## Ablauf einer Fehlerbehebung (K1/K2)
 
 1. Ticket mit Klasse, Fehlerbild, betroffenem Dienst.
-2. Fix im eigenen Zweig, Einheiten-Basistests grün, Release signiert (Patch + 1, CHANGELOG-Eintrag mit Wer/Was/Wann).
+2. Fix im eigenen Zweig, risikobasierte Mindesttests grün, Release signiert (Patch + 1, CHANGELOG-Eintrag mit Wer/Was/Wann).
 3. Auslieferung auf die Produktion mit dem Skript je Dienst ([16](16-betrieb.md)); die Vorversion bleibt liegen.
 4. Rauchtest läuft automatisch; aktive Proben und Statusseite zeigen das Ergebnis ([33](33-ueberwachung-statusseite.md)).
 5. Rot oder Hinweis auf andere Teile → sofortiger Rückfall, dann Gesamttest, dann erneute Auslieferung.

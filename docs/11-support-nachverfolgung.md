@@ -102,3 +102,7 @@ Das Konto zeigt je Bestellung und je Vertrag eine Zeitleiste aus den Journal-Ere
 | Ticketsystem | über die Schnittstelle, sobald vorhanden |
 
 Co-Autor: OpenAI Codex
+
+Für IF-11 gilt der [PPCShop-Vertrag mit M-Con](https://github.com/WPreier/PPCShop/blob/main/docs/schnittstellen/m-con.md). MAIL_ZUGESTELLT setzt einen gesonderten Nachweis voraus. Der Rückläuferweg ist bis zur Abnahme von AP-12 offen.
+
+RF-30: Bei endgültigem Status `geschlossen` oder 409 zuerst den aktuellen Zustand lesen. Bleibt die Fachaufgabe offen, für die nächste Ticketgeneration eine neue `shop_ref` dauerhaft speichern. Alle Wiederholungen dieser Generation verwenden dieselbe Referenz. Doppelte Abschlussmeldungen des Vorgängers lösen kein weiteres Ticket aus. Wie `hinfaellig` in der Statusantwort dargestellt wird, ist mit KMBHelp unter O-24 zu bestätigen.

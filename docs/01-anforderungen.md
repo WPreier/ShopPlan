@@ -147,6 +147,6 @@ Begründungen:
 | Testbarkeit | Testuhr, Testdoppel für alle Partner, keine Testfunktionen in Produktions-Builds |
 | Wartbarkeit | eine Person kann jede Komponente bauen, testen, ausliefern |
 | Offenheit | keine Geheimnisse, Kundendaten oder Zugangsdaten im Repository; alles andere öffentlich |
-| Barrierefreiheit | WCAG 2.2 AA als Ziel ([23](23-gestaltung.md)); nach BaFG keine Pflicht, weil PPC Kleinstunternehmen ist (unter 10 Beschäftigte, unter 2 Mio. € Jahresumsatz); freiwillig trotzdem umgesetzt |
+| Barrierefreiheit | WCAG 2.2 AA als Ziel ([23](23-gestaltung.md)); BaFG je Dienstleistung und Produkt nach O-27, V-09 und V-28 vor dem ersten betroffenen Angebot prüfen |
 
 Co-Autor: OpenAI Codex

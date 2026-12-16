@@ -2,6 +2,10 @@
 
 Ab Fassung 1.0.1 gilt: Jede Änderung, gleich von wem sie kommt (Wolfgang Preier oder weitere Prüfer), wird hier mit Wer, Was und Wann dokumentiert und bekommt die nächste Versionsnummer (Patch + 1).
 
+## 1.0.37 – 2026-12-16
+
+Co-Autor: OpenAI Codex. Vollständige Prüfung von Claude gegen 1.0.36 und PPCShop abgeglichen. Kapitel 56 dokumentiert H-1 bis N-6, zusätzliche Befunde und Freigabegrenzen. ADR-36 als Vorschlag, AP-15 bis AP-18, H1/H2, Übernahme, BaFG, CRA, Dienstadressen, Rückmeldungen, Sitzungen, Testregister und Anbieterverträge präzisiert. O-46 als entfallen nachgetragen. Keine Freigabe offener Fachentscheidungen.
+
 ## 1.0.36 – 2026-12-16
 
 Co-Autor: OpenAI Codex. Hinweise von Claude mit PPCShop, ShopTest, M-Con, sedat und seda abgeglichen. Hash-Vertrag v1 beibehalten, Belegabweichung dokumentiert. Kapitel 54 korrigiert, Kapitel 55 mit Technikvorschlag AP-10 und AP-11 bis AP-14 ergänzt. Mumo ausgeschlossen. Testquellen-Index eingeschränkt und zehn Abnahmefälle ergänzt. Keine Produktionsänderung.

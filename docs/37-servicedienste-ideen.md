@@ -20,12 +20,12 @@ Jeder Bericht endet deshalb mit dem Abschnitt „Was wir für Sie tun können“
 |---|---|
 | Gerätebestand | alle Geräte aus der Geräteakte: von PPC gekauft (automatisch, mit Seriennummer aus dem Journal) und **bestehende Anlagen und Fremdgeräte** (siehe „Bestandsanlagen erfassen“) |
 | Wartungsverträge | je Gerät: Vertrag vorhanden ja/nein, Anbieter, Laufzeit, Ende; Hinweis bei Ablauf in den nächsten 90 Tagen |
-| Update-Status je Gerät | **Grün**: Updates zugesagt für mehr als 12 Monate; **Orange**: Ende der Updates in den nächsten 12 Monaten; **Rot**: keine Sicherheitsupdates mehr oder unbekannt |
+| Update-Status je Gerät | **Grün**: Updates zugesagt für mehr als 12 Monate; **Orange**: Ende der Updates in den nächsten 12 Monaten; **Rot**: keine Sicherheitsupdates mehr, **Grau**: Stand unbekannt oder ungeprüft. Quelle und Prüfdatum anzeigen |
 | Quelle des Update-Endes | Herstellerangabe zum **Unterstützungszeitraum** (CRA Art 13: Hersteller müssen ihn ab 11.12.2027 angeben; bis dahin aus Herstellerseiten, Datenblättern und Lieferantenfeeds), Update-Zeitraum nach § 7 VGG, Betriebssystem-Lebenszyklus (z. B. Windows-Versionen, Firmware); jede Angabe mit **Quelle und Datum** |
 | Gewährleistung, Garantie | Ende je Gerät aus dem Journal und den Herstellerdaten |
 | Wartungshistorie | Tickets, Reparaturen, Updates durch PPC aus dem Journal |
 | Empfehlung | je Rot/Orange-Gerät ein passender Ersatz aus dem Sortiment mit Preis aus ppc-core; daraus ein **Angebotsentwurf** |
-| Zusammenfassung | Anzahl Grün/Orange/Rot, Kosten des empfohlenen Ersatzes, Veränderung zum Vorquartal; kurzer Text der lokalen KI (gekennzeichnet, Art 50 KI-VO), alle Zahlen aus den Daten, nie von der KI |
+| Zusammenfassung | Anzahl Grün/Orange/Rot/Grau, Kosten des empfohlenen Ersatzes, Veränderung zum Vorquartal; kurzer Text der lokalen KI (gekennzeichnet, Art 50 KI-VO), alle Zahlen aus den Daten, nie von der KI |
 
 ### Bestandsanlagen erfassen (Vorgabe 7.12.2026)
 
@@ -44,14 +44,14 @@ Zum Anlagenverzeichnis gehören auch die **Anlagen, die beim Kunden schon besteh
 **Wege der Erfassung:**
 1. Der Kunde trägt selbst im Konto ein, einzeln oder mehrere Geräte gleicher Art auf einmal.
 2. PPC erfasst bei einem Vor-Ort-Termin mit der Zustellseite (Seriennummer per Kamera, Foto des Typenschilds), auf Wunsch als Dienstleistung nach Aufwand (105 €/h).
-3. PPC übernimmt eine bestehende Liste des Kunden in der Admin-App (eine Liste zur Übernahme ist keine Bestellung, daher ist das kein Widerspruch zu „keine CSV-Bestellung“).
+3. PPC übernimmt eine bestehende Liste des Kunden in der Admin-App (getrennt vom CSV-Warenkorb nach O-84).
 
 Fremdgeräte stehen in der Geräteakte getrennt von den bei PPC gekauften Geräten („Fremdgerät, Angaben des Kunden“). Sie sind keine Buchungsdaten, kommen nicht ins Journal als Verkauf und werden auf Wunsch jederzeit gelöscht. Änderungen werden protokolliert (GERAET_ERFASST_DURCH_KUNDE, GERAET_GEAENDERT, GERAET_AUSGEMUSTERT).
 
 ### Ablauf
 
 1. Quartalslauf am ersten Werktag des Quartals (Einstellung); erzeugt je Abo-Kunde den Bericht mit ppc-docgen (Typst-Vorlage, PDF/A-3b).
-2. **Siegel:** Der Bericht wird vom Signierdienst `ppc-signer` gesiegelt (Ed25519 + ML-DSA-65, wie das Journal). Auf der letzten Seite stehen Hash und ein QR-Code zur **öffentlichen Prüfseite** (`offen.ppcshop.online/pruefen`). Das ist keine eigene PKI: geprüft wird gegen den öffentlich verlautbarten Schlüssel. Ein qualifiziertes elektronisches Siegel nach eIDAS eines Vertrauensdiensteanbieters ist als spätere Option offen (O-71).
+2. **Siegel:** Nach Fertigstellung des PDF wird der Dateihash in einem getrennten signierten Manifest nach Kapitel 40 ausgewiesen. Der Bericht enthält keinen eigenen Hash. O-71 bleibt offen.
 3. Bericht im Kundenkonto unter „Berichte“, Mail an die im Konto hinterlegten Empfänger (z. B. Geschäftsführung), Ereignis BERICHT_ERSTELLT.
 4. **Folgeaufträge:** Für Rot/Orange-Geräte entsteht ein **Angebotsentwurf**. Die Admin-App zeigt alle Entwürfe zur Prüfung; erst nach Freigabe durch PPC geht das Angebot an den Kunden (keine automatische Bestellung, keine automatische Mail mit Preis ohne Freigabe). Erinnerung an Gewährleistungsende und Update-Ende 90 Tage vorher.
 
@@ -132,3 +132,5 @@ Rund **drei Tage** in Woche 19 (zusammen mit SV-02): Werkzeugsatz für die KI, P
 | 21 | Anlagenverzeichnis und Zero-Touch-Nachbestellung → **Start 5** |
 
 Szenarien: DZ-01 bis DZ-06, ZT-01 bis ZT-05, KI-09 und KI-10 in [tests/szenarien.md](../tests/szenarien.md).
+
+Co-Autor: OpenAI Codex

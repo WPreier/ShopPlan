@@ -4,7 +4,7 @@ Co-Autor: OpenAI Codex · 16.12.2026 · Prüfung der Hinweise von Claude
 
 Geprüfte Ausgangsstände auf GitHub unter WPreier: ShopPlan b33abf8, PPCShop 19438d7, ShopTest 4688632, M-Con 66e6e14, sedat d1f7d41 und seda 06f97c3. Aussagen zum Code beziehen sich auf diese Stände. Welche Version produktiv läuft, ist separat festzustellen. Die Zahlungsentscheidung O-108 und die Vertriebsphasen aus [53](53-vertriebsphasen.md) bleiben bestehen.
 
-**Vorgabe von Wolfgang:** Mumo für den EU-Einsatz ausschließen, auch für Entwicklung, unabhängige KI-Prüfung, automatische Ersatzanbieter und Betrieb. Im geprüften Plan war keine Einbindung dieses Namens auffindbar. Kein pauschales rechtliches Urteil über den Anbieter. Für das unabhängige Review ein anderes zugelassenes Modell einsetzen. Wenn keines verfügbar ist, bleibt der betreffende Prüfschritt offen.
+**Vorgabe von Wolfgang:** Mumo für den EU-Einsatz ausschließen, auch für Entwicklung, unabhängige KI-Prüfung, automatische Ersatzanbieter und Betrieb. Im geprüften Plan war keine Einbindung dieses Namens auffindbar. Kein pauschales rechtliches Urteil über den Anbieter. Bei Einführung von O-112 für das unabhängige Review ein anderes zugelassenes Modell einsetzen. Wenn keines verfügbar ist, bleibt der betreffende Prüfschritt offen.
 
 ## AP-10 · Technik vor den nächsten Fachmodulen
 
@@ -17,6 +17,8 @@ Geprüfte Ausgangsstände auf GitHub unter WPreier: ShopPlan b33abf8, PPCShop 19
 | `ppc-db/src/migration.rs` prüft Nummer, Name und SHA-256 über `migration.protokoll` | Bestehenden Lauf als einzigen Schemaweg beibehalten, konkurrierende Starts ausschließen, ADMIN_AKTION und Wiederanlauf prüfen. Reservierte Migrationen 0009–0014 bleiben zugeordnet. Neue Nummern erst nach Abgleich vergeben. | TECH-03. Frische Datenbank, Upgrade, erneuter Lauf, geänderte Prüfsumme, Abbruch und paralleler Start. Daten und bisheriges Journal müssen erhalten bleiben. |
 
 Eine Anweisungsgrenze allein beweist keine begrenzte Dauer eines synchronen COMMIT. Zusätzlich den gesamten Aufruf überwachen, nach Fristablauf die betroffene Verbindung aus dem Verkehr nehmen und weitere Schreibaufträge bei erschöpfter Kapazität zurückweisen. Ein verlorenes Commit-Ergebnis bleibt **unklar**. Vor jedem erneuten Versuch über dieselbe Geschäfts-ID gegen den maßgeblichen Schreibknoten abgleichen. Replikation nicht automatisch herabstufen. Notbetrieb nur nach dem Verfahren aus [40](40-ausfallmodell-integritaet.md). Kein stilles Umschalten des Datenbanktreibers durch KI.
+
+**Umsetzung:** AP-10 misst und vergleicht Varianten. AP-8 übernimmt die freigegebenen DB-Grenzen vor Stufe 0. Die Kette bleibt bis O-109 unverändert.
 
 **Entscheidungsnachweis:** AP-10 als eigener PR mit Lastprofil, Messwerten, Fehlerbericht und Migrationsprobe. Wolfgang bestätigt O-12 und die Grenzwerte am geprüften Commit oder fordert eine Alternative an. Erst dann AP-5 und AP-6 umsetzen. AP-4 kann unabhängig spezifiziert werden.
 
@@ -51,6 +53,6 @@ Grundlage ist die [M-Con-API 0.2.8](https://github.com/WPreier/M-Con/blob/66e6e1
 
 ## Terminfolgen und Abschluss
 
-M0 umfasst die Technikfreigabe und Partnerzugänge. M1 benötigt die Warteschlange, geprüfte Belegwege und einen Importprobelauf. Vor M2 müssen AP-12 bis AP-14 samt Partnerabnahmen vollständig abgeschlossen sein. Richtwert für die zusätzliche Prüfung durch Wolfgang bei 16 planbaren Stunden pro Woche: AP-10 acht Stunden, AP-11 acht, AP-12 sechs, AP-13 acht, AP-14 zehn. Zusammen 40 Stunden oder zweieinhalb Wochen, soweit nicht bereits im Puffer berücksichtigt. Externe Wartezeit gesondert ausweisen. Juli und Oktober 2027 aus Kapitel 54 bleiben bedingte Szenarien.
+M0 umfasst die Technikfreigabe und Partnerzugänge. M1 benötigt die Warteschlange, geprüfte Belegwege und einen Importprobelauf. Vor M2 müssen H1, H2 und AP-12 bis AP-18 samt Partnerabnahmen vollständig abgeschlossen sein. Richtwert für die zusätzliche Prüfung durch Wolfgang bei 16 planbaren Stunden pro Woche: AP-10 acht Stunden, AP-11 acht, AP-12 sechs, AP-13 acht, AP-14 zehn. Zusammen 40 Stunden oder zweieinhalb Wochen, soweit nicht bereits im Puffer berücksichtigt. Externe Wartezeit gesondert ausweisen. Juli und Oktober 2027 aus Kapitel 54 bleiben bedingte Szenarien.
 
 Automatischer Endlauf: importierter Direktkunde → Einladung → Rechnungskauf → Beleg und Mail → Peppol für passenden Empfänger → Abgleich Bank und BuErf → Korrektur. Mit Abbruch nach externer Annahme wiederholen. Keine doppelte Rechnung, keine doppelte Übermittlung, keine doppelte Forderung. Nur Abweichungen melden. Keine manuelle Protokollpflicht.

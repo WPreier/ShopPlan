@@ -16,7 +16,7 @@ test('Nur eigenständige Testquellen und vollständige IDs zählen', t => {
     mkdirSync(dirname(file), { recursive: true })
     writeFileSync(file, text)
   }
-  put('src/lib.rs', id(1))
+  put('src/lib.rs', id(1) + '\n// Szenario ' + id(8) + '\n#[test]\nfn probe() {}')
   put('migrationen/001.sql', id(2))
   put('examples/demo.rs', id(3))
   put('target/tests/run.rs', id(4))
@@ -28,7 +28,7 @@ test('Nur eigenständige Testquellen und vollständige IDs zählen', t => {
     return JSON.parse(r.stdout)
   }
   const report = run()
-  assert.equal(report.summe.alle.referenziert, 2)
-  assert.deepEqual(report.faelle.filter(f => f.fundstellen.length).map(f => f.id).sort(), [id(6), id(7)])
-  assert.equal(run('--nur-fehlend').faelle.length, report.summe.alle.gesamt - 2)
+  assert.equal(report.summe.alle.referenziert, 3)
+  assert.deepEqual(report.faelle.filter(f => f.fundstellen.length).map(f => f.id).sort(), [id(6), id(7), id(8)])
+  assert.equal(run('--nur-fehlend').faelle.length, report.summe.alle.gesamt - 3)
 })

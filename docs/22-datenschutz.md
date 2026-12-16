@@ -7,7 +7,7 @@
 1. Nur notwendige Daten; Personendaten getrennt vom Journal (Pseudonym `customer_ref`).
 2. Keine Weitergabe an Dritte außer zur Vertragserfüllung (Zahlung, Paketdienst) und an die Steuerberatung.
 3. Keine Cookies außer der Sitzung, keine Statistikdienste Dritter, Schriften selbst gehostet.
-4. Die KI bekommt keine Personendaten.
+4. Die optionale lokale KI verarbeitet erforderliche Inhalte von Kundenanfragen und Mails nach Kapitel 34 und 41. Keine Kundendaten im Vektorspeicher oder Training.
 
 ## Verzeichnis der Verarbeitungstätigkeiten (Art 30 DSGVO)
 
@@ -61,7 +61,7 @@ Auskunft als Download im Konto, Berichtigung im Konto, Löschung des ganzen Kont
 
 ## Datenschutz-Folgenabschätzung
 
-Prüfung in Woche 0: Es gibt keine umfangreiche Verarbeitung besonderer Kategorien, kein Profiling, keine systematische Überwachung. Voraussichtlich ist keine Folgenabschätzung nötig; das Ergebnis wird dokumentiert. Der Standort bei der Übergabe wird nur im Moment der Bestätigung gespeichert.
+Vor jeder Standortverarbeitung in Stufe 3 DSFA nach V-30 und arbeitsrechtliche Klärung O-54 abschließen. Während der Tour erzeugte Standortpunkte und Übergabenachweise getrennt beurteilen. Ohne Freigabe keine Standorterfassung.
 
 ## Datenpanne
 

@@ -7,7 +7,7 @@
 // Beispiel: node tests/abdeckung.mjs ../PPCShop ../ShopTest --nur-fehlend
 //
 // Nur Verweise in Testquellen. Kein Ausführungs- oder Freigabenachweis.
-// Exit 1 bei fehlenden A-Verweisen. Inline-Tests in Produktivdateien bleiben außen vor.
+// Exit 1 bei fehlenden A-Verweisen. Inline-Tests benötigen eine explizite Szenariozeile am Testattribut.
 import { readFileSync, readdirSync } from 'node:fs'
 import { join, extname, basename, resolve } from 'node:path'
 
@@ -18,13 +18,9 @@ for (const zeile of quelle.split('\n')) {
   const spalten = zeile.split('|').slice(1, -1).map(s => s.trim())
   const [kennung, prioritaet, ablauf] = spalten
   if (['ID', 'Nr.'].includes(kennung) || /^-+$/.test(kennung) || !/^[ABC]$/.test(prioritaet ?? '')) continue
-  const ids = kennung === 'RAU-01 bis RAU-24'
-    ? Array.from({ length: 24 }, (_, i) => 'RAU-' + String(i + 1).padStart(2, '0'))
-    : [kennung]
-  for (const id of ids) {
-    if (!/^[A-Z]+-\d+[a-z]?$/.test(id) || faelle.has(id)) throw Error('Ungültige oder doppelte ID ' + id)
-    faelle.set(id, { id, prioritaet, ablauf, fundstellen: [] })
-  }
+  const id = kennung
+  if (!/^[A-Z]+-\d+[a-z]?$/.test(id) || faelle.has(id)) throw Error('Ungültige oder doppelte ID ' + id)
+  faelle.set(id, { id, prioritaet, ablauf, fundstellen: [] })
 }
 
 const args = process.argv.slice(2)
@@ -46,10 +42,15 @@ function durchsuchen (pfad, inTests = false) {
       durchsuchen(voll, inTests || testOrdner.has(name))
       continue
     }
-    if (!info.isFile() || !endungen.has(extname(name)) || name === 'abdeckung.mjs') continue
+    if (!info.isFile() || !endungen.has(extname(name)) || ['abdeckung.mjs', 'abdeckung.test.mjs', 'konsistenz.mjs'].includes(name)) continue
     const testDatei = /(?:^test[_-]|[._-](?:test|spec|tests)\.[^.]+$)/.test(name)
-    if (!inTests && !testDatei) continue
-    for (const id of new Set(readFileSync(voll, 'utf8').match(muster) ?? [])) {
+    const ciTest = basename(pfad) === 'ci' && /(?:pruefen|check|test).*\.sh$/.test(name)
+    if (!inTests && !testDatei && !ciTest && extname(name) !== '.rs') continue
+    const text = readFileSync(voll, 'utf8')
+    // Keine beliebigen Produktivkommentare. Nur explizite Marker vor Rust-Tests.
+    const quelle = inTests || testDatei || ciTest ? text
+      : [...text.matchAll(/^[ \t]*\/\/[ \t]*Szenario(?:en)?[ :]+([^\r\n]+)\r?\n[ \t]*#\[(?:tokio::)?test(?:\([^\]]*\))?\]/gm)].map(m => m[1]).join('\n')
+    for (const id of new Set(quelle.match(muster) ?? [])) {
       const fall = faelle.get(id)
       if (fall && !fall.fundstellen.includes(voll)) fall.fundstellen.push(voll)
     }
@@ -73,4 +74,4 @@ else {
   for (const [k, v] of Object.entries(bericht.summe)) console.log(`${k}: ${v.referenziert} von ${v.gesamt} referenziert`)
   for (const f of bericht.faelle) console.log(`${f.fundstellen.length ? 'VERWEIS' : 'FEHLT '} ${f.id} (${f.prioritaet}) ${f.ablauf}`)
 }
-process.exit(bericht.summe.A.referenziert === bericht.summe.A.gesamt ? 0 : 1)
+process.exitCode = bericht.summe.A.referenziert === bericht.summe.A.gesamt ? 0 : 1

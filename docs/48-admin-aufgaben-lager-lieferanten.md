@@ -257,7 +257,7 @@ Pakete: Fällt ein Bestandteil eines Pakets aus, betrifft das die ganze Paketzei
 | RF-27 | Lieferant antwortet 24 h nicht, Abgleich „unklar“ | offener Punkt „dringend“ mit IT-Ticket, kein Wechsel, keine Doppelbestellung |
 | RF-28 | Freier Bestand fällt unter Mindestlager | ein offener Punkt mit Mengen- und Lieferantenvorschlag, Ticket angelegt; zweites Unterschreiten aktualisiert denselben Punkt |
 | RF-29 | Artikel „extern genügt“, alle Lieferanten melden 0 | Kasse zeigt „derzeit nicht bestellbar“ (K-07) |
-| RF-30 | Ticket im Ticketsystem geschlossen, im Shop nicht entschieden | Punkt bleibt offen, Ticket wird wieder geöffnet |
+| RF-30 | Ticket im Ticketsystem geschlossen, im Shop nicht entschieden | Punkt bleibt offen. Nur vorgemerkten Abschluss zurücknehmen. Bei endgültigem Abschluss (409) genau ein Folgeticket mit neuer stabiler shop_ref und Bezug zum Vorgänger anlegen |
 | RF-31 | Preisfreigabe ausstehend, Mindestaufschlag unterschritten | Artikel „vorübergehend nicht bestellbar“ bis zur Freigabe (O-94) |
 | RF-32 | Kein Lieferant mehr, Admin entscheidet 2 Werktage nicht | Priorität kritisch nach 1 Werktag, Mail an Wolfgang; nach 2 Werktagen Verzögerungs-Mail an den Kunden; keine Stornierung |
 | RF-33 | Admin erledigt einen offenen Punkt | IT-Ticket automatisch geschlossen und „erledigt“; IT-Ticket-ID mit Link bei der Admin-Aktion, in der Auftragsakte und im Journal |
@@ -287,3 +287,5 @@ Modulwoche 4 (Katalog, Import, Preis) für Kategorien, Lagerregel, Auswahlregel 
 | §5 Ablehnung, Wechsel | – | Woche 9 und virtueller Distributor (AP-9) |
 
 Abweichungen vom Datenmodell in §6: Die offenen Punkte stehen in `aufgabe.punkt` (mit Zähler `aufgabe.zaehler` für die Nummer). Eine eigene Tabelle `aufgabe.admin_aktion` gibt es bisher nicht: `journal.admin_aktion` (PPCShop 0.2.1) hält Stufe, Bestätigung und IT-Ticket-ID jeder Admin-Aktion, der Bezug zum offenen Punkt läuft über die IT-Ticket-ID und die Journal-Ereignisse. Ob die Admin-API (AP-3) eine eigene Verknüpfung braucht, wird dort entschieden.
+
+Co-Autor: OpenAI Codex
