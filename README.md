@@ -2,9 +2,9 @@
 
 Planung, Spezifikation und Dokumentation von **PPCShop**, dem selbst gebauten Webshop von PPC (Pilgersdorf) für IT-Komplettsysteme, Peripherie, Hosting und eigene Software-Abos.
 
-**Aktuelle Fassung: 1.0.32 vom 16. Dezember 2026** (in Prüfung; jede Änderung bekommt eine neue Versionsnummer und einen Eintrag im [CHANGELOG](CHANGELOG.md))
+**Aktuelle Fassung: 1.0.33 vom 16. Dezember 2026** (in Prüfung; jede Änderung bekommt eine neue Versionsnummer und einen Eintrag im [CHANGELOG](CHANGELOG.md))
 
-[Risiken und CRA](docs/51-abnahme.md) · [Beratung, Rollenproben und Termine](docs/52-beratung-terminplan.md)
+[Risiken und CRA](docs/51-abnahme.md) · [Rollenproben, automatischer Gesamttest und Termine](docs/52-beratung-terminplan.md)
 
 ## Kurz gesagt
 
@@ -13,7 +13,7 @@ Planung, Spezifikation und Dokumentation von **PPCShop**, dem selbst gebauten We
 - **Daten:** **PostgreSQL** als einzige Quelle der Wahrheit, mit synchronem Bereitschaftsknoten und geprüftem Ausfallmodell ([40](docs/40-ausfallmodell-integritaet.md)); **kein Redis** zum Start (entschieden O-80). Drei Datenklassen mit eindeutigen Lösch- und Aufbewahrungsregeln ([39](docs/39-datenklassen-loeschung.md)).
 - **Journal:** unveränderlich, mit genauem Hash-Vertrag und täglichem Merkle-Baum; Schreibweg über eine geschützte Datenbankfunktion in derselben Transaktion (entschieden O-79); Siegel vom getrennten **Signierdienst** (Ed25519 + ML-DSA-65), öffentlich prüfbar.
 - **Sicherheit:** **keine eigene PKI**: Let's-Encrypt-Zertifikate, Passkeys bei Personen, private Geheimnisse zwischen Diensten. Kein VPN.
-- **[Vertriebsphasen und Zahlung](docs/53-vertriebsphasen.md)** · Phase 1 nur persönlich freigeschaltete Direktkunden auf Rechnung. Phase 2 zusätzlich angemeldete Firmen mit Rechnung, Direktüberweisung, SEPA-Lastschrift und Visa über mPAY24. Phase 3 zusätzlich Laufkundschaft und Privatkunden mit Stripe, Klarna und PayPal, anfangs bis einschließlich 1.000 € brutto je Bestellung.
+- **[Vertriebsphasen und Zahlung](docs/53-vertriebsphasen.md)** · Phase 1 nur persönlich freigeschaltete Direktkunden auf Rechnung. Phase 2 zusätzlich angemeldete Firmen mit Rechnung, Direktüberweisung, SEPA-Lastschrift und Kreditkarte über mPAY24. Phase 3 zusätzlich Laufkundschaft und Privatkunden mit Direktüberweisung und SEPA-Lastschrift ohne Online-Limit sowie Karte, Klarna und PayPal über Stripe bis einschließlich 1.000 € brutto je Bestellung.
 - **Verträge:** Software-Abos, Hosting als Dienstleistung, Colocation und Managed Service (keine Miete, kein Leasing), selbst abgerechnet; EU-OSS.
 - **Belege:** PDF/A-3b mit Typst-Vorlagen und **eingebetteter E-Rechnung** (Factur-X, ebInterface 6.1) ab Start, Peppol über ecosio; monatliches **BuErf-Paket** an die Steuerberatung (BMD NTCS).
 - **Kunden-App:** Handy-Apps für iPhone und Android **auf später verschoben** (Planung in [25](docs/25-kunden-app.md) bleibt); für Windows und Mac eine installierbare Web-App (entschieden).

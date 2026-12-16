@@ -12,7 +12,7 @@
 | **Karte, eps, Apple Pay, Google Pay** | über den Zahlungsanbieter Stripe; der Kunde zahlt auf dessen Seite | alle |
 | **Guthaben** | Geld, das PPC dem Kunden schuldet, z. B. nach einer Rückgabe | alle |
 
-Bargeld und PayPal gibt es nicht. Für Zahlarten darf PPC nur **Rabatte** geben, keine **Aufschläge** (§ 56 Abs 3 [AT-ZADIG]). Deshalb steht zum Beispiel auf der Produktseite: „mit Überweisung 8,30 € günstiger“.
+Bargeld gibt es nicht. PayPal, Klarna und Karte laufen über Stripe, anfangs bis 1.000 € brutto je Bestellung; Überweisung und Lastschrift ohne diese Grenze. Für Zahlarten darf PPC nur **Rabatte** geben, keine **Aufschläge** (§ 56 Abs 3 [AT-ZADIG]). Deshalb steht zum Beispiel auf der Produktseite: „mit Überweisung 8,30 € günstiger“.
 
 ## Warum PPC nie Kartendaten sieht
 

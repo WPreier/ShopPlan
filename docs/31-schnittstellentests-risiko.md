@@ -27,7 +27,7 @@ Eine Abkürzung („nur das Geänderte testen“) gibt es beim Rauchtest nicht; 
 | Nr. | Schnittstelle | Simulator ohne Partner | Prüfung ausgehend | Prüfung eingehend | Manueller Schritt |
 |---|---|---|---|---|---|
 | IF-01 | **Stripe** (Apple Pay, Google Pay) | `stripe-sim`: REST wie Stripe, Webhooks mit echter Signatur über Test-Geheimnis; zusätzlich Stripe-Testmodus | Betrag, Währung, Idempotenz-Schlüssel, Metadaten | Webhook gültig, doppelt, falsch signiert, zu alt; Zahlung erfolgreich, abgelehnt, 3-D Secure, Rückbuchung | Apple Pay auf echtem Gerät einmal je Release |
-| IF-02 | **mPAY24** (Visa, Phase 2) | `mpay24-sim`: SOAP wie mPAY24, PayPage als Testseite; zusätzlich mPAY24-Testsystem | XML gegen WSDL, Betrag, Bestellnummer, Prüfsumme | Benachrichtigung bestätigt, abgelehnt, abgebrochen, doppelt; Visa-Rückleitung | Visa im Testsystem |
+| IF-02 | **mPAY24** (Kreditkarten, Phase 2) | `mpay24-sim`: SOAP wie mPAY24, PayPage als Testseite; zusätzlich mPAY24-Testsystem | XML gegen WSDL, Betrag, Bestellnummer, Prüfsumme | Benachrichtigung bestätigt, abgelehnt, abgebrochen, doppelt; Karten-Rückleitung | Visa und Mastercard im Testsystem |
 | IF-03 | **Bank / EBICS** (Sparkasse) | **virtuelle Bank `ebics-sim`** (Abschnitt „Virtuelle Bank und virtueller Paketdienst“, O-87): EBICS 3.0 mit Testschlüsseln, nimmt pain.001/pain.008 an, liefert camt.053/054, Rücklastschriften (pacs.004-Gründe); bis 2027 auch der Dateiweg über George | pain-Dateien gegen Schema und Regeln (IBAN, Mandat, Fälligkeit, Summen) | camt-Abgleich: Zahlung zugeordnet, Teilzahlung, Überzahlung, unbekannt, Rücklastschrift | INI-Brief einmalig; echter Kontoauszugsabruf (HAC/BTD) wöchentlich ohne Auftrag |
 | IF-04 | **SEPA-Lastschrift** | wie IF-03 | Vorabinformation verschickt, Frist eingehalten | Rücklastschrift → Mahnstufe, Sperre | – |
 | IF-05 | **Peppol über ecosio** | `peppol-sim`: Schnittstelle wie die ecosio-API, prüft UBL gegen EN 16931 und Peppol BIS 3.0 (Schematron) | UBL valide, Empfänger-ID, Prüfsummen | Zustellbestätigung, Ablehnung (Message Level Response), Eingangsrechnung eines Lieferanten | Testteilnehmer bei ecosio (V-14) |
@@ -52,8 +52,8 @@ Eine Abkürzung („nur das Geänderte testen“) gibt es beim Rauchtest nicht; 
 | IF-24 | **Zeit** (NTS) | Testuhr | – | Abweichung > 1 s → Alarm | – |
 | IF-25 | **Schwachstellen-Feeds** (OSV, EUVD, KEV, EPSS, Hersteller-CSAF) | `feed-sim` mit gespeicherten Feeds und eingeschleusten Einträgen | Abrufzeiten, Spiegel | neuer Eintrag trifft eine Komponente → Treffer, Alarm, VEX-Entwurf ([46](46-lieferkette-sicherheitsnachweise.md)) | – |
 | IF-26 | **Meldewege** (ENISA-Plattform, Datenschutzbehörde, Safety Business Gateway, Verpackungs- und EAG-Meldungen) | Formular-Export als Datei; Prüfung der Pflichtfelder und Fristen | Inhalt vollständig, Frist eingehalten | Bestätigung wird manuell erfasst | Absenden immer manuell (Stufe 3) |
-| IF-27 | Klarna | Simulator und Testkonto | Auftrag, Betrag, Grenzwert | Status, Doppelmeldung, Abbruch, Erstattung | Abrechnung prüfen |
-| IF-28 | PayPal | Simulator und Testkonto | Auftrag, Betrag, Grenzwert | Status, Doppelmeldung, Abbruch, Erstattung | Abrechnung prüfen |
+| IF-27 | Klarna über Stripe | Stripe-Testmodus | Auftrag, Betrag, Grenzwert | Status, Doppelmeldung, Abbruch, Erstattung | Abrechnung prüfen |
+| IF-28 | PayPal über Stripe | Stripe-Testmodus | Auftrag, Betrag, Grenzwert | Status, Doppelmeldung, Abbruch, Erstattung | Abrechnung prüfen |
 
 ## Virtuelle Bank und virtueller Paketdienst (O-87, neu 1.0.10)
 

@@ -30,7 +30,7 @@ Das Repository kann ich auf Wunsch privat anlegen; das zugehörige Projekt richt
 | **Admin** | Admin-API und Admin-MCP direkt; die WPF-Oberfläche über UI Automation (FlaUI) auf einer Windows-VM; Passkey-Bestätigung über einen Test-Authenticator | ja; Windows Hello im Test durch Test-Passkey ersetzt |
 | **Produkt** | Feed-Simulator eines Distributors mit Testartikeln, Preisänderungen, Fehlern | selbst bauen |
 | **Paket** | Paketdienst-Simulator (Etikett, Sendungsnummer, Status); Etikettendrucker als virtueller Drucker, der PNG und PDF ablegt; das QR-Etikett wird aus dem Bild gelesen | selbst bauen |
-| **Zahlung** | Stripe-Testmodus, Simulator-Plugin `pay-sim` mit Testzugängen für mPAY24, Klarna und PayPal, **EBICS-Simulator** (nimmt pain.001 und pain.008 an, erzeugt camt.053/054 und Rücklastschriften) | Testsysteme der Anbieter ja; EBICS-Simulator selbst bauen |
+| **Zahlung** | Stripe-Testmodus, Simulator-Plugin `pay-sim`, mPAY24-Testsystem, Klarna und PayPal im Stripe-Testmodus, **EBICS-Simulator** (nimmt pain.001 und pain.008 an, erzeugt camt.053/054 und Rücklastschriften) | Testsysteme der Anbieter ja; EBICS-Simulator selbst bauen |
 | **Mail** | Mailpit als Postfach, Prüfung von Text, Links und PDF-Anhängen | ja |
 | **Zeit** | Testuhr in Staging (Fristen, Mahnungen, Abos) | ja (Plan) |
 | **Steuerberatung** | BuErf-Brücke im Prüfmodus | ja (Plan) |

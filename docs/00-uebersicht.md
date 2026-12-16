@@ -1,10 +1,12 @@
 # 00 Übersicht
 
-Fassung 1.0.32 · Stand 16. Dezember 2026 · ersetzt 1.0.31
+Fassung 1.0.33 · Stand 16. Dezember 2026 · in Prüfung durch Wolfgang Preier · ersetzt 1.0.32
 
-> **Vertriebsphasen** · Phase 1 nur persönlich freigeschaltete Direktkunden auf Rechnung. Phase 2 zusätzlich angemeldete Firmen mit Rechnung, Direktüberweisung, SEPA-Lastschrift und Visa über mPAY24. Phase 3 zusätzlich Laufkundschaft und Privatkunden mit Stripe, Klarna und PayPal, anfangs bis einschließlich 1.000 € brutto je Bestellung. Siehe [53](53-vertriebsphasen.md).
+> **Vertriebsphasen** · Phase 1 nur persönlich freigeschaltete Direktkunden auf Rechnung. Phase 2 zusätzlich angemeldete Firmen mit Rechnung, Direktüberweisung, SEPA-Lastschrift und Kreditkarte über mPAY24. Phase 3 zusätzlich Laufkundschaft und Privatkunden mit Direktüberweisung und SEPA-Lastschrift ohne Online-Limit sowie Karte, Klarna und PayPal über Stripe bis einschließlich 1.000 € brutto je Bestellung. Siehe [53](53-vertriebsphasen.md).
 
-> **1.0.31** · [Betriebsprüfung](51-abnahme.md) und [Terminplan mit Rollenproben](52-beratung-terminplan.md) zur Entscheidung.
+> **1.0.33** · Private zahlen auch per Überweisung und SEPA-Lastschrift ohne Online-Limit; Kreditkarten in Phase 2 über mPAY24; Karte, Klarna und PayPal über Stripe; automatischer Gesamttest statt Handprotokollen ([52](52-beratung-terminplan.md)); Vorbilder und Chat-Pilot als Idee X-11 ([43](43-erweiterungskatalog.md)).
+
+> **1.0.31** · [Betriebsprüfung](51-abnahme.md) und [Terminplan mit automatischen Rollenproben](52-beratung-terminplan.md) zur Entscheidung.
 
 > **Fassung 1.0.30 (16.12.2026), Plan auf Stand PPCShop 0.8.1:** Kap. [12](12-buchfuehrung-bmd.md) Belege gebaut (`ppc-docgen`, PDF/A-3b, ebInterface 6.1 und Factur-X eingebettet, Peppol-UBL), Kap. [13](13-administration.md) Admin-API Kern gebaut (`ppc-admin`), Kap. [17](17-umsetzungsplan.md) Woche 3 und Kern von Woche 5 fertig, Kap. [06](06-journal.md) neue Ereignistypen, Kap. [23](23-gestaltung.md) Gestaltung der Belege. Wolfgangs Bestätigung vom 16.12.2026 eingetragen: zehn Auslegungen der Belege und A-ADM-01 bis A-ADM-07.
 >
@@ -90,7 +92,7 @@ Grundlage sind das [Review 0.0.1](../review/shopplan-review.md) und die Entschei
 | Admin | WPF „wie CurdCMS“ | **WPF, strikt getrennt über Admin-API und Admin-MCP**; vier Admin-Stufen, kritische Aktionen mit Transaktionsbestätigung (entschieden O-82) | O-82, 7.12.2026 |
 | Zustellseite | PWA mit Offline-Betrieb und Gerätezertifikat | **Webseite im Browser, nur online, ohne lokale Daten**; Anmeldung per Passkey; Übergabe per **QR-Code** und Unterschrift des Empfängers oder **Abstellen mit Foto** | Vorgabe |
 | seda | 0.3 mit Laden bei Bedarf | **seda unverändert (0.2.4)**, ohne Laden bei Bedarf und ohne Erweiterungen; zwei seda-Instanzen (Seiten unter `www.ppcshop.online`, Medien unter `medien.ppcshop.online`), alles im Arbeitsspeicher, Edge-VM rund 32 GB (siehe [03](03-webseiten-seda.md)) | Review E-13, Mengengerüst |
-| Zahlung | Stripe + Mollie | Phase 1 nur persönlich freigeschaltete Direktkunden auf Rechnung. Phase 2 zusätzlich angemeldete Firmen mit Rechnung, Direktüberweisung, SEPA-Lastschrift und Visa über mPAY24. Phase 3 zusätzlich Laufkundschaft und Privatkunden mit Stripe, Klarna und PayPal, anfangs bis einschließlich 1.000 € brutto je Bestellung. | Vorgabe 16.12.2026 |
+| Zahlung | Stripe + Mollie | Phase 1 nur persönlich freigeschaltete Direktkunden auf Rechnung. Phase 2 zusätzlich angemeldete Firmen mit Rechnung, Direktüberweisung, SEPA-Lastschrift und Kreditkarte über mPAY24. Phase 3 zusätzlich Laufkundschaft und Privatkunden mit Direktüberweisung und SEPA-Lastschrift ohne Online-Limit sowie Karte, Klarna und PayPal über Stripe bis einschließlich 1.000 € brutto je Bestellung. | Vorgabe 16.12.2026 |
 | Zahlart-Rabatte | je Zahlart | **je Zahlart, Artikel, Artikelgruppe und Kunde**, überall angezeigt | Vorgabe |
 | Mahnwesen, Sperre | nicht geplant | **Mahnstufen, Verzugszinsen, Kundensperre, Leistungssperre** | Vorgabe |
 | Abos und Hosting | Stichwort | **eigenes Kapitel [19](19-abos-hosting.md)**: Hosting als Dienstleistung, Colocation, Abos | Vorgabe |
@@ -183,6 +185,9 @@ Grundlage sind das [Review 0.0.1](../review/shopplan-review.md) und die Entschei
 | [48 Admin-Aufgaben, Mindestlager, Lieferantenwahl](48-admin-aufgaben-lager-lieferanten.md) | Seite „Offene Punkte“ mit Ticket für jede Admin-Entscheidung; Lagerregel je Artikel und Lager (Mindestlager oder „extern genügt“); Lieferantenkategorien bevorzugt, nur wenn nötig, vermeiden; automatischer Lieferantenwechsel; „kein Lieferant mehr“ mit Kundenmitteilung; Tests RF-22 bis RF-31 (neu 1.0.18) |
 | [49 Siegeldienste: Verträge und eigenes Angebot](49-siegeldienste-vertraege.md) | Verträge SD-01 Signierdienst, SD-02 qualifizierter Zeitstempel (V-39), SD-03 WORM (V-08), provisorisch akzeptiert von den ShopTest-Simulatoren; Vorschläge für eigene Siegeldienste und Repositories (O-102) (neu 1.0.21) |
 | [50 CRADiPa im PPCShop](50-cradipa-anbindung.md) | Anbindung von CRADiPa über Schnittstellen statt Doppelentwicklung: Zuständigkeiten, entfallende Planteile, Verträge SD-04 bis SD-09 (Produktdaten, Packplatz/EPR, Überwachung, Web, Siegel, MCP), Befunde CR-01 bis CR-05 (neu 1.0.25) |
+| [51 Abnahme](51-abnahme.md) | Vom fertigen Modul zum nachweisbar betriebenen Shop: Befunde nach Freigaberisiko, CRA-Rollen je Produktart, Proben P-01 bis P-04 (1.0.31) |
+| [52 Rollenproben, automatischer Gesamttest und Termine](52-beratung-terminplan.md) | automatische Rollenproben auf Staging, Abdeckungsbericht statt Handprotokollen, Terminvorschlag (1.0.31, geändert 1.0.33) |
+| [53 Vertriebsphasen](53-vertriebsphasen.md) | drei Phasen: Direktkunden auf Rechnung, Firmen, öffentlicher Privatshop; Zahlarten und Online-Limit je Phase (1.0.32, ergänzt 1.0.33) |
 | [Recht](../recht/README.md) | Rechtsregister |
 | [BMD](../bmd/buerf-spezifikation.md) | BuErf-Spezifikation und [Brücke](../bmd/bruecke/README.md) |
 

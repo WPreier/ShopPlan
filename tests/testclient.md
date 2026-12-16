@@ -15,7 +15,7 @@ Beide laufen **nur gegen Staging oder lokal**. Die Ziel-URL wird beim Start gege
 |---|---|
 | Kunde | Registrierung, E-Mail-Bestätigung (über Mailpit), TOTP aus hinterlegtem Testgeheimnis, Passkey über virtuellen Authenticator, Sitzung mit Cookie und CSRF-Token |
 | Shop | Suche, Produktseite laden und Pflichtangaben prüfen, Warenkorb, Kasse, Bestellung, Konto, Widerrufsbutton, Rückgabe, Ticket |
-| Zahlung | Stripe-Testmodus, Simulator-Plugin `pay-sim` mit Testzugängen für mPAY24, Klarna und PayPal und EBICS-Simulator (Lastschrift, Rücklastschrift): Zahlung abschließen, ablehnen, 3-D Secure, Webhook auslösen; EPC-QR-Zahlung als camt.054 erzeugen |
+| Zahlung | Stripe-Testmodus, Simulator-Plugin `pay-sim`, mPAY24-Testsystem, Klarna und PayPal im Stripe-Testmodus und EBICS-Simulator (Lastschrift, Rücklastschrift): Zahlung abschließen, ablehnen, 3-D Secure, Webhook auslösen; EPC-QR-Zahlung als camt.054 erzeugen |
 | Postfach | Mailpit-API: Mails eines Empfängers lesen, Anhänge prüfen (PDF/A, Inhalt), Links folgen |
 | Zustellung | Zustell-API mit Test-Passkey (virtueller Authenticator): Tour abrufen, Scan, QR-Übergabe mit Empfängerunterschrift, Abstellen mit Foto |
 | Admin | Admin-API mit Testgerät und Testschlüsseln: Preisfreigabe, Kundenfreigabe, Storno, Monatsabschluss |

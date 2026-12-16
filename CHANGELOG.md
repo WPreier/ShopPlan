@@ -2,6 +2,18 @@
 
 Ab Fassung 1.0.1 gilt: Jede Änderung, gleich von wem sie kommt (Wolfgang Preier oder weitere Prüfer), wird hier mit Wer, Was und Wann dokumentiert und bekommt die nächste Versionsnummer (Patch + 1).
 
+## 1.0.33 – 2026-12-16
+
+Wer: Claude im Auftrag von Wolfgang Preier (Antworten vom 16.12.2026, 17:10 auf die Prüfung der Codex-Überarbeitung). Was:
+
+* **Private zahlen** in Phase 3 per Direktüberweisung und SEPA-Lastschrift (CORE) **ohne Online-Limit**, dazu Karte, Klarna und PayPal mit 1.000 € brutto je Bestellung (Kap. 53, 08, 01, 19, buch/06; neue Tests PH-17, PH-18).
+* **Kreditkarte statt nur Visa** in Phase 2: alle Kartenmarken, die mPAY24 für PPC freischaltet (Kap. 53, 08, 02, 17, 18, 31, Tests).
+* **Karte, Klarna und PayPal laufen über Stripe** mit einem Plugin `pay-stripe` (Kap. 53, 02, 08, 17, 22, 26, 31, 33). Neue offene Punkte O-107 (Klarna-Varianten und Verfügbarkeit über Stripe in AT) und O-108 (Karten in Phase 2 eventuell auch über Stripe).
+* **Automatischer Gesamttest statt Prüfprotokollen von Hand** (Kap. 52): jede Szenario-ID hat einen automatischen Test, Bericht an Wolfgang nur bei Abweichung. `tests/protokoll.mjs` ersetzt durch `tests/abdeckung.mjs` (Abdeckungsbericht über PPCShop und ShopTest).
+* **Vorbilder und Chat-Pilot P-05** aus Kap. 52 als Idee **X-11** in den Erweiterungskatalog (Kap. 43), frühestens nach Phase 3.
+* **CRA-Meldeweg P-01** nicht sofort, sondern bis spätestens 11.12.2027 (Entscheidung Wolfgang, Kap. 17, 51, 52).
+* Kleinere Abweichungen behoben: Siegeldienste aus dem Terminplan Jänner/Februar 2027 entfernt (Anbindung später), Kap. 51 bis 53 in die Kapitelübersicht, Stand der Umsetzung auf PPCShop 0.8.3, alte Reste „Stripe zuerst“ und „kein PayPal“ entfernt.
+
 ## 1.0.32 – 2026-12-16
 
 Vorgabe von Wolfgang Preier. Co-Autor: OpenAI Codex. Kapitel 53 legt drei Vertriebsphasen und die eigenständige Online-Grenze fest. Zugang, Zahlungen, Partner, Terminplan und Testkatalog angepasst. Keine Produktivschaltung.

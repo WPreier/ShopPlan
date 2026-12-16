@@ -10,6 +10,7 @@ Ziel: **Jede Funktion, jede API und jedes MCP-Werkzeug wird automatisch geprüft
 |---|---|
 | `README.md` | dieses Konzept |
 | [`szenarien.md`](szenarien.md) | Katalog aller Ende-zu-Ende-Szenarien mit IDs, Erwartung und Rechtsbezug |
+| [`abdeckung.mjs`](abdeckung.mjs) | Abdeckungsbericht: welche Szenario-IDs haben einen automatischen Test in PPCShop und ShopTest (`node tests/abdeckung.mjs ../PPCShop ../ShopTest --nur-fehlend`); ersetzt die Handprotokolle (Vorgabe 16.12.2026) |
 | [`testclient.md`](testclient.md) | Entwurf von `ppc-testclient` (CLI) und `ppc-test-mcp` (Werkzeuge für KI-Agenten) |
 | [`ki-pruefprompt.md`](ki-pruefprompt.md) | Prompt, mit dem ein KI-Agent alle Aspekte des Shops prüft |
 
@@ -36,7 +37,7 @@ Ziel: **Jede Funktion, jede API und jedes MCP-Werkzeug wird automatisch geprüft
 | Umgebung | Zweck | Besonderheiten |
 |---|---|---|
 | lokal | Entwicklung | Container für PostgreSQL, Mailpit; Zahlungsanbieter als Stub |
-| Staging | alle automatischen Tests, KI-Prüfung | eigene VMs, Daten anonymisiert; Stripe-**Testmodus**, Simulator-Plugin `pay-sim`, mit Testzugängen für mPAY24, Klarna und PayPal, EBICS-Testzugang bzw. EBICS-Simulator; Testuhr aktiv |
+| Staging | alle automatischen Tests, KI-Prüfung | eigene VMs, Daten anonymisiert; Stripe-**Testmodus**, Simulator-Plugin `pay-sim`, mPAY24-Testsystem, Klarna und PayPal im Stripe-Testmodus, EBICS-Testzugang bzw. EBICS-Simulator; Testuhr aktiv |
 | Produktion | Betrieb | nur lesende Prüfungen (Erreichbarkeit, Zertifikat, Siegel vorhanden); **keine** Testkäufe |
 
 ## Testdoppel für externe Partner

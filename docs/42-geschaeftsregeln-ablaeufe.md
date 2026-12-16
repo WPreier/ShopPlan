@@ -1,6 +1,6 @@
 # 42 Geschäftsregeln und Abläufe (Korrekturen 1.0.5)
 
-Vorrang für Zahlarten und Phasen hat [53](53-vertriebsphasen.md). Die kumulierte Kundenfreigabe kann die Online-Grenze von 1.000 € brutto für Stripe, Klarna und PayPal nicht aufheben.
+Vorrang für Zahlarten und Phasen hat [53](53-vertriebsphasen.md). Die kumulierte Kundenfreigabe kann die Online-Grenze von 1.000 € brutto für Karte, Klarna und PayPal über Stripe nicht aufheben.
 
 > **Abläufe mit Rückfällen (1.0.14):** Abbruch, Zeitüberschreitung, Fehler und ordnungsgemäßer Abschluss stehen in [47](47-ablaeufe-rueckfaelle.md) (alle, besonders A-05 und A-06).
 
