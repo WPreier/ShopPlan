@@ -36,7 +36,7 @@ Eine Abkürzung („nur das Geänderte testen“) gibt es beim Rauchtest nicht; 
 | IF-08 | **Paketdienst** | **virtueller Paketdienst `paket-sim`** (Abschnitt „Virtuelle Bank und virtueller Paketdienst“, O-87): Etikett (PDF 4×6", ZPL), Sendungsnummer, Statusereignisse, Webhooks, Retouren, Fehlerfälle | Gewicht, Maße, Adresse | Statusfolge, verloren, Rücksendung | erstes echtes Etikett bei Vertragsbeginn |
 | IF-09 | **Distributoren-Feeds** | `feed-sim` je Format (CSV, XML, EDIFACT, REST, SFTP) | Abrufzeiten, Anmeldung | neue Artikel, Preisänderung, kaputte Datei, leere Datei, Dublette | – |
 | IF-10 | **Crawler-Quellen** | gespeicherte Testseiten | `robots.txt` beachtet, Abstand eingehalten | Preis erkannt, Seite geändert → Warnung statt falscher Preis | Prüfung neuer Quellen vor Freigabe |
-| IF-11 | **Mail** (M-Con, SMTP) | Mailpit | Absender, DKIM, Text, Links, Anhänge | Zustellfehler (Bounce) → Status im Konto | – |
+| IF-11 | **Mail** (M-Con, SMTP) | M-Con-Testinstanz und Mailpit gemäß [55](55-technik-phase-1.md) | HMAC v2, Idempotenz, Absender, DKIM, Text, Links, Anhänge | Statusabfrage, signierte Ereignisse, blockierte Nachricht, getrennte Zustellbestätigung | – |
 | IF-12 | **Push** (APNs, FCM) | Push-Simulator; `simctl push`, Emulator | Inhalt ohne Personendaten | Token ungültig → abgemeldet | Push auf echtem Gerät je Release |
 | IF-13 | **Ticketsystem** | Stub mit gleicher Schnittstelle | Übergabe vollständig | Rückmeldung Ticketnummer | – |
 | IF-14 | **Steuerberatung / BMD** (BuErf) | BuErf-Brücke im Prüfmodus | Paket signiert, Summen stimmen, Schema | Prüfbericht der Brücke | Testimport bei der Steuerberatung (V-01) |

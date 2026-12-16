@@ -507,7 +507,7 @@ Beide Freigaben sind **getrennt**: Die Firmenfreigabe schützt den Kunden vor ei
 
 ### A-18 Widerruf (Rücktritt nach FAGG)
 
-**Schritte:** Widerrufsbutton „Vertrag widerrufen“ im Fuß jeder Seite, ohne Anmeldung, oder Mail, Telefon, Brief → Formular (Name, Bestell- oder Vertragsnummer, Mail) → „Widerruf bestätigen“ → sofortige Eingangsbestätigung mit PDF (§ 13a FAGG) → RUECKTRITT_ERKLAERT → A-19 Rücknahme und A-20 Erstattung.
+**Schritte:** Widerrufsbutton „Vertrag widerrufen“ im Fuß jeder Seite, ohne Anmeldung, oder Mail, Telefon, Brief → Formular (Name, Bestell- oder Vertragsnummer, Mail) → keine Kontodaten oder Änderung des Zahlungswegs → „Widerruf bestätigen“ → sofortige Eingangsbestätigung mit PDF (§ 13a FAGG) → RUECKTRITT_ERKLAERT → A-19 Rücknahme und A-20 Erstattung.
 
 | Rückfall | Was passiert |
 |---|---|

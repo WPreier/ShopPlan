@@ -43,7 +43,7 @@ Bei jedem Systemupdate muss das Zurückgehen auf die vorherige Version möglich 
 | **Konfiguration** | versioniert im Repository, je Version eine eigene Datei; `--validate` vor dem Umschalten |
 | **Datenbank** | Regel **„erweitern, dann aufräumen“** (expand/contract): eine Version darf nur **hinzufügen** (neue Tabellen, Spalten mit Vorgabewert, neue Indizes). Entfernen, Umbenennen oder Bedeutungsänderung erst in einer **späteren** Version, wenn die vorherige Version das alte Feld nicht mehr braucht. Damit läuft die Vorversion mit dem neuen Schema weiter. Jede Migration hat zusätzlich ein geprüftes **Rückwärtsskript**. |
 | **Vor jeder Migration** | Proxmox-Snapshot der Datenbank-VM und `pg_dump` des betroffenen Schemas; das WAL-Archiv läuft ohnehin ([27](27-skalierung-nm.md)) |
-| **Journal** | Das Journal wird **nie** zurückgesetzt. Ereignisse haben eine Schema-Version. Jede Version muss **unbekannte, neuere Ereignistypen und Felder lesen und unverändert lassen** können (vorwärtsverträglich). Nach einem Rückfall schreibt die Vorversion einfach weiter; die Hash-Kette bleibt geschlossen. |
+| **Journal** | Originalbytes unverändert erhalten. Nach Rückfall nur explizit als `nur_information` markierte unbekannte Typen überspringen. Bei unbekannter fachlicher Wirkung Start verweigern und kompatible Ausgleichsversion verwenden ([40](40-ausfallmodell-integritaet.md)). Keine destruktive Rückwärtsmigration im laufenden Betrieb. |
 | **Seiten** | ppc-sitegen erzeugt Generationen; seda kann auf die vorige Generation zurückschalten (bereits vorgesehen, [03](03-webseiten-seda.md)) |
 | **Plugins** (Zahlung u. a.) | eigene Versionsnummer; das Plugin-Protokoll ist versioniert, die Zahlungs-API spricht immer die aktuelle und die vorige Protokollversion ([08](08-zahlung.md)) |
 | **Admin-App** | MSIX/ClickOnce mit der Vorversion als Rückfall; die Admin-API bleibt eine Version abwärtskompatibel |
@@ -75,3 +75,5 @@ Die Software (PPCShop) zählt eigene Versionen nach **Major.Minor.Patch**, getre
 ## Szenarien
 
 REL-01 bis REL-06 in [tests/szenarien.md](../tests/szenarien.md).
+
+Co-Autor: OpenAI Codex

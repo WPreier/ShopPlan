@@ -11,7 +11,7 @@
 | O-07 | ~~Buchung und USt des 10-%-Zuschlags~~ **entschieden 6.12.2026:** 10 % vom Bruttopreis inkl. USt, die USt trägt PPC; Steuerberatung legt nur das Konto fest | Steuerberatung (Konto) | V-01 |
 | O-08 | Werkverkehr bei eigener Zustellung ins Ausland | WKO | V-05 |
 | O-09 | WORM-Speicher: **8.12.2026: derzeit kein Anbieter, kommt später.** Vor der Abnahme von Stufe 0 nötig (D4, Kap. 40); Zwischenlösung bis dahin siehe Kap. 40 | Wolfgang Preier | vor Stufe 0 |
-| O-12 | ~~Rust-Treiber~~ **entschieden 6.12.2026: `tokio-postgres`** (mit `deadpool-postgres`, Migrationen mit `refinery`) | – | erledigt |
+| O-12 | **Erneut zu entscheiden vor AP-5 und AP-6.** Am 6.12.2026 waren tokio-postgres, deadpool-postgres und refinery gewählt. Gebaut sind synchroner Client und eigener Migrationslauf. Empfehlung und Abnahme AP-10 siehe [55](55-technik-phase-1.md). | Wolfgang Preier | offen |
 | O-13 | ~~Windows-TLS hybrid?~~ **entschieden 6.12.2026:** zuerst immer PQC, Rückfall auf klassisch eingebaut und gezählt, bis alle Gegenstellen umgestellt sind ([14](14-sicherheit-pqc.md)); Test der Windows-Seite in Woche 1. **Stand 1.0.9:** Windows 11 24H2/25H2 kann X25519MLKEM768 seit 26.5.2026, muss aber per Gruppenrichtlinie eingeschaltet werden (Kap. 14) | Test Woche 1 | – |
 | O-14 | EBICS bei der Sparkasse: Auftragsarten, Kosten je Lastschrift; **organisiert Wolfgang Preier 2027** | Wolfgang Preier | 2027 |
 | O-15 | Paketdienst und Schnittstelle; **organisiert Wolfgang Preier 2027** | Wolfgang Preier | 2027 |

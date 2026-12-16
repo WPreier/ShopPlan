@@ -163,7 +163,7 @@ Jedes Szenario hat eine ID, eine Priorität (A = muss vor Start grün sein, B = 
 | RUE-07 | A | Gutschrift wegen Defekt | GUTHABEN_ZUGANG, Rücküberweisung per pain.001 mit Name und IBAN, Freigabe per Passkey, GUTHABEN_AUSZAHLUNG | Plan |
 | RUE-08a | B | Kunde lässt Guthaben stehen und verwendet es in der Kasse, Rest per Karte | korrekte Salden, keine Barauszahlung | Plan |
 | RUE-08 | B | Altgerät bei Neukauf zurücknehmen | Rücknahme in der Zustellseite erfasst | EAG-VO |
-| RUE-09 | A | Widerruf ohne Anmeldung | Seite „Vertrag widerrufen“, Bestellnummer und Mail, „Widerruf bestätigen“, Eingangsbestätigung | § 13a FAGG |
+| RUE-09 | A | Rücktritt ohne Anmeldung mit zusätzlichen IBAN-Feldern versuchen, regulär bestätigen | Bankfelder werden nicht übernommen, Rücktritt sofort quittiert, Erstattungsweg unverändert, Änderung nur separat mit Passkey | § 13a FAGG |
 | RUE-10 | B | Datenlöschung und Entsorgung | Gerät: kostenlos, Löschprotokoll; PC: nach Aufwand mit Angebot; Nachweis im Konto | Plan, EAG-VO |
 
 ## Support (SUP)
@@ -607,3 +607,18 @@ Je Variante ein eigener automatischer Lauf ([52](../docs/52-beratung-terminplan.
 | PH-18 | A | Privatkunde zahlt 1.400 € brutto per SEPA-Lastschrift (CORE), danach Rücklastschrift | Einzug mit gültigem Mandat und Vorabinformation; Rücklastschrift öffnet die Forderung wieder und sperrt Lastschrift bis zur Klärung |
 | RAU-27 | A | IF-27 Klarna über Stripe im Testmodus | Auftrag, Status, Abbruch, Doppelnachricht und Erstattung abgestimmt |
 | RAU-28 | A | IF-28 PayPal über Stripe im Testmodus | Auftrag, Status, Abbruch, Doppelnachricht und Erstattung abgestimmt |
+
+## Technik und Direktkundenstart nach [Kapitel 55](../docs/55-technik-phase-1.md)
+
+| ID | P | Ablauf | Erwartung |
+|---|---|---|
+| TECH-01 | A | Verbindungsaufbau verzögern, Pool bzw. Arbeitsplätze belegen, Sperre halten | Zeitgrenzen je Profil greifen, Kapazität erholt sich, normale Anfragen bleiben begrenzt |
+| TECH-02 | A | D2 fällt im Commit aus, Rückmeldung fehlt, Dienst startet neu | Unklarer Vorgang über Geschäfts-ID abgeglichen, keine Doppelbuchung oder automatische Herabstufung |
+| TECH-03 | A | Migration frisch, erneut, parallel, mit geänderter Prüfsumme und nach Abbruch starten | Einmalige Ausführung, Konflikt stoppt, Daten und Historie bleiben erhalten |
+| HSH-01 | A | 20 v1-Vektoren und alte Belegprobe prüfen, Cent-Text gegen Zahl tauschen, neues Schema lesen | Alte Hashes unverändert, Typwechsel erkannt, neuer Beleg mit Cent-Text getrennt versioniert |
+| JOB-01 | A | Fachtransaktion abbrechen, danach erfolgreich buchen und Worker nach Übernahme stoppen | Kein Auftrag bei Abbruch, nach Ablauf genau eine externe Wirkung |
+| JOB-02 | A | Partner antwortet dauerhaft fehlerhaft, nach Korrektur neu freigeben | Begrenzte Versuche, offene Aufgabe, protokollierte Wiederaufnahme ohne Duplikat |
+| MAIL-01 | A | M-Con 202 received und blocked, 200 bei Wiederholung, 409 bei Konflikt, doppelte und verspätete Webhooks | Zustände getrennt, kein Zweitversand, sent allein erzeugt keine Zustellbestätigung |
+| PEP-01 | A | Peppol-Antwort geht verloren, Status nachholen, Ablehnung und doppelte Eingangsrechnung simulieren | Kein Zweitversand, Ablehnung sichtbar, BuErf enthält Rechnung einmal |
+| ALT-01 | A | Kunden mit gleicher Mail, gesperrtem Konto und offenen Posten zweimal importieren | Keine automatische Zusammenlegung, keine neuen Rechte, Summen und Salden stimmen |
+| ALT-02 | A | Import mit Differenz abbrechen, korrigieren, freigeben und erst dann einladen | Kein Versand im Probelauf, unveränderte Altdaten, genau eine autorisierte Einladung |

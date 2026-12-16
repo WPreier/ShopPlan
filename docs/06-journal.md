@@ -13,7 +13,7 @@ Die Speicherung ist chronologisch und exakt. Die Anwendung hat keine Möglichkei
 
 | Feld | Inhalt |
 |---|---|
-| `seq` | lückenlos fortlaufend, von ppc-ledger unter Sperre vergeben |
+| `seq` | lückenlos fortlaufend, von `journal.buchen()` unter Sperre vergeben |
 | `event_id` | UUID |
 | `recorded_at` | Serverzeit UTC (NTS-synchronisiert) |
 | `business_date` | fachliches Datum |
@@ -22,7 +22,7 @@ Die Speicherung ist chronologisch und exakt. Die Anwendung hat keine Möglichkei
 | `actor`, `device_id` | Person oder System, Gerät |
 | `vorgang_id` | Klammer über einen Geschäftsfall |
 | `lot_id`, `unit_id` | Chargennummer des Herstellers bzw. Lieferanten; fehlt sie, eine Ersatzcharge aus **Lieferant + Eingangszeitpunkt (Datum und Uhrzeit, sekundengenau) + Lieferschein**; dazu die Seriennummer |
-| `payload` | kanonisches JSON (RFC 8785), Beträge in Cent als Ganzzahl, jeder Kosten- und Rabattbestandteil einzeln |
+| `payload` | kanonisches JSON (RFC 8785), Beträge als Zeichenketten mit ganzen Cent, z. B. `"12990"` für 129,90 € ([40](40-ausfallmodell-integritaet.md), bestehende Belegabweichung siehe [55](55-technik-phase-1.md)), jeder Kosten- und Rabattbestandteil einzeln |
 | `refs_event_id` | Original bei Storno und Korrektur |
 | `doc_sha256` | Hashes der zugehörigen Belege |
 | `prev_hash`, `hash` | Verkettung |
@@ -64,7 +64,7 @@ Das Letzte ist auch für die Produkthaftung wichtig: Der Händler haftet, wenn e
 
 **Entschieden 7.12.2026 (O-79, Wolfgang Preier; ersetzt E-01 A):** ppc-core schreibt das Journal-Ereignis **in derselben Transaktion** wie den Geschäftsvorgang, über die geschützte Funktion `journal.buchen(antrag)`:
 
-1. Eigentümer der Funktion und der Journaltabellen ist die Rolle `ppc_ledger` (`SECURITY DEFINER`, fester `search_path`). `ppc_core` hat nur `EXECUTE`, kein `INSERT`, `UPDATE` oder `DELETE`. Die Rechtetrennung bleibt erhalten.
+1. Eigentümer der Tabelle `journal.ereignis` ist `ppc_migrate`, Eigentümer der Funktion ist `ppc_ledger` (`SECURITY DEFINER`, fester `search_path`). `ppc_core` hat nur `EXECUTE`, kein `INSERT`, `UPDATE` oder `DELETE`. Die Rechtetrennung bleibt erhalten.
 2. Die Funktion prüft Typ und Schema-Version, vergibt `seq` unter Sperre (`pg_advisory_xact_lock`), rechnet den Hash nach dem Hash-Vertrag ([40](40-ausfallmodell-integritaet.md)) und schreibt das Ereignis.
 3. Scheitert das Journal, scheitert der ganze Vorgang. Einen Zustand „Vorgang gespeichert, Journal fehlt“ gibt es nicht; der frühere Postausgang (`postausgang.antrag`) und die synchrone Quittung entfallen.
 4. Eindeutigkeit über die Antrags-UUID; eine Wiederholung derselben Anfrage erzeugt kein zweites Ereignis.
@@ -74,7 +74,7 @@ Das Letzte ist auch für die Produkthaftung wichtig: Der Händler haftet, wenn e
 
 ![Schutz des Journals](../diagramme/06_journal_integritaet.png)
 
-**Ebene 1: Rechte und Trigger in PostgreSQL.**
+**Ebene 1: Rechte und Trigger in PostgreSQL.** Der folgende historische Testaufbau illustriert die Schutzidee. Maßgeblich für den produktiven Schreibweg sind O-79 und PPCShop `migrationen/0001_journal.sql`.
 
 ```sql
 -- Einrichtung läuft selbst als protokollierte Migration
@@ -166,7 +166,7 @@ Dasselbe gilt für `journal.siegel`, `journal.export` und `journal.admin_aktion`
 
 Nicht verhindern lässt sich, dass ein Superuser die Trigger abschaltet oder das Schema `schutz` samt Event-Triggern entfernt. Im Test gelang `DROP SCHEMA schutz CASCADE` als Superuser. Solche Eingriffe erkennt Ebene 3 (siehe „Grenzen“). Deshalb wird der Superuser-Zugang im Alltag nicht verwendet.
 
-**Ebene 2: Hash-Kette.** Jedes Ereignis speichert den Hash seines Vorgängers. Der eigene Hash ist SHA-256 über den Vorgänger-Hash und die kanonischen Bytes des Inhalts. ppc-ledger vergibt `seq` unter Sperre in einer Transaktion: keine Lücken, keine Verzweigungen.
+**Ebene 2: Hash-Kette.** Jedes Ereignis speichert den Hash seines Vorgängers. Der eigene Hash ist SHA-256 über die exakte Bytefolge aus [40](40-ausfallmodell-integritaet.md), einschließlich `prev_hash` und `payload_kanon`. Die Funktion `journal.buchen()` vergibt `seq` unter Sperre in einer Transaktion: keine Lücken, keine Verzweigungen.
 
 **Ebene 3: Siegel und externe Ablage.** Täglich und bei jedem Monatsexport entsteht ein Siegel. Es enthält:
 - den Ereignisbereich und den letzten Hash
@@ -239,3 +239,5 @@ Folgende Werte sind Sichten, die jederzeit neu aufbaubar sind:
 - Bestände, offene Posten, Kundenguthaben
 - Ertrag je Einheit
 - Gewährleistungsfristen je Einheit
+
+Co-Autor: OpenAI Codex

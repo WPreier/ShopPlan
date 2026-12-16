@@ -64,7 +64,7 @@ Ein lokaler Assistent darf Antworten vorschlagen (Lieferzeit, Rückgabe, Kompati
 
 ## Mails
 
-Alle Mails gehen über M-Con. **Texte und Anhänge erzeugt ppc-core** (askama für den Text, ppc-docgen für PDFs) und übergibt sie fertig über die HMAC-API. M-Con bleibt unverändert; Anhänge kann es bereits.
+Alle Mails gehen über M-Con. Der Shopvertrag mit HMAC v2, Idempotenz, Statusabgleich und Webhook steht in [55](55-technik-phase-1.md) (AP-12). **Texte und Anhänge erzeugt ppc-core** (askama für den Text, ppc-docgen für PDFs) und übergibt sie fertig über die HMAC-API. M-Con bleibt unverändert; Anhänge kann es bereits.
 
 | Mail | Auslöser | Anhang |
 |---|---|---|
@@ -100,3 +100,5 @@ Das Konto zeigt je Bestellung und je Vertrag eine Zeitleiste aus den Journal-Ere
 | Lieferant | mit Feed bzw. DESADV |
 | Paketdienst | alle 2 Stunden bzw. Webhook |
 | Ticketsystem | über die Schnittstelle, sobald vorhanden |
+
+Co-Autor: OpenAI Codex

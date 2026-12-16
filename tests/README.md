@@ -1,5 +1,7 @@
 # Testkonzept PPCShop
 
+Der Index erkennt eigenständige Testdateien und Testverzeichnisse, auch Verweise in Kommentaren. Inline-Tests in Produktivdateien bleiben bewusst außen vor. Ganze IDs sind erforderlich, Bereiche werden im Quelltext nicht aufgefächert. JSON-Schlüssel `referenziert` ersetzt `automatisiert`. Exit 1 bedeutet fehlende A-Verweise. Ein erfolgreicher Indexlauf ersetzt keinen CI-Testbericht. Regression mit `node tests/abdeckung.test.mjs`.
+
 Stand 5.12.2026
 
 Ziel: **Jede Funktion, jede API und jedes MCP-Werkzeug wird automatisch geprüft**, vom einzelnen Rechenschritt bis zum vollständigen Ablauf Suche → Kauf → Zahlung → Zustellung → Rückgabe → Gutschrift → Buchhaltungsexport. Zusätzlich prüft ein KI-Agent den Shop wie ein Kunde und wie ein Prüfer und meldet Abweichungen. Die externe Sicherheitsprüfung führt PPC selbst durch. Die automatischen Tests liefern ihr die Grundlage.
@@ -10,7 +12,7 @@ Ziel: **Jede Funktion, jede API und jedes MCP-Werkzeug wird automatisch geprüft
 |---|---|
 | `README.md` | dieses Konzept |
 | [`szenarien.md`](szenarien.md) | Katalog aller Ende-zu-Ende-Szenarien mit IDs, Erwartung und Rechtsbezug |
-| [`abdeckung.mjs`](abdeckung.mjs) | Abdeckungsbericht: welche Szenario-IDs haben einen automatischen Test in PPCShop und ShopTest (`node tests/abdeckung.mjs ../PPCShop ../ShopTest --nur-fehlend`); ersetzt die Handprotokolle (Vorgabe 16.12.2026) |
+| [`abdeckung.mjs`](abdeckung.mjs) | Testquellen-Index für PPCShop und ShopTest, keine Aussage zum Testerfolg (`node tests/abdeckung.mjs ../PPCShop ../ShopTest --nur-fehlend`); ersetzt die Handprotokolle (Vorgabe 16.12.2026) |
 | [`testclient.md`](testclient.md) | Entwurf von `ppc-testclient` (CLI) und `ppc-test-mcp` (Werkzeuge für KI-Agenten) |
 | [`ki-pruefprompt.md`](ki-pruefprompt.md) | Prompt, mit dem ein KI-Agent alle Aspekte des Shops prüft |
 
