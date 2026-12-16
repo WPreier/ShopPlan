@@ -4,29 +4,28 @@
 
 ## Grundsätze
 
-1. Firmen und Direktkunden zahlen nach Freigabe auf Rechnung, per SEPA-Lastschrift oder online. Privatkunden zahlen vor der Lieferung.
-2. Kein Bargeld, kein PayPal.
+1. Phase 1 nur persönlich freigeschaltete Direktkunden auf Rechnung. Phase 2 zusätzlich angemeldete Firmen mit Rechnung, Direktüberweisung, SEPA-Lastschrift und Visa über mPAY24. Phase 3 zusätzlich Laufkundschaft und Privatkunden mit Stripe, Klarna und PayPal, anfangs bis einschließlich 1.000 € brutto je Bestellung.
+2. Kein Bargeld. Die Freigabematrix in [53](53-vertriebsphasen.md) gilt auch bei Wiederholung und Anbieterwechsel.
 3. Je Zahlart sind nur **Rabatte** erlaubt, keine Aufschläge (§ 56 Abs 3 ZaDiG 2018).
 4. Kartendaten berühren PPC nie: die Zahlungsdienstleister zeigen ihre gehosteten Zahlungsseiten.
-5. Online-Zahlungen laufen über die **Zahlungs-API `ppc-pay`** (Rust) mit einem **Plugin je Zahlungsdienstleister** (Vorgabe 7.12.2026, siehe unten). Anbieter lassen sich je Zahlart umschalten.
+5. Online-Zahlungen laufen über die **Zahlungs-API `ppc-pay`** (Rust) mit einem **Plugin je Zahlungsdienstleister** (Vorgabe 7.12.2026, siehe unten). Die Zuordnung darf nur innerhalb der freigegebenen Zahlungswege geändert werden.
 
-## Zahlarten (Vorgabe 6.12.2026)
+## Zahlarten nach Vertriebsphase (16.12.2026)
 
 | Zahlart | Weg | Für | Kosten (Listenpreise, vor Vertrag prüfen) |
 |---|---|---|---|
-| **Direktüberweisung** mit EPC-QR-Code (auch Echtzeitüberweisung) | direkt auf das eigene Konto, Abgleich über EBICS | Vorkasse, Rechnung | nur Kontoführung |
-| **SEPA-Lastschrift** mit Mandat (CORE für Privat, B2B für Firmen) | direkt über EBICS (pain.008), ohne Zahlungsdienstleister | Abos, Hosting, freigegebene Firmen, auf Wunsch Einzelkäufe | Bankspesen je Einzug laut Sparkasse (O-14) |
-| auf Rechnung | Direktüberweisung oder Lastschrift | freigegebene Firmen und Direktkunden | – |
-| **Karte, eps, Apple Pay, Google Pay** | **Stripe** (Plugin `pay-stripe`), zum Start einziger Online-Anbieter | Privat und Firma | Standard-EWR-Karten 1,5 % + 0,25 €; eps laut Stripe-Preisliste |
-| Karte und eps (später Wero) | **mPAY24** (Plugin `pay-mpay24`), **erst später und nur bei Bedarf** | Privat und Firma | laut Angebot (O-22) |
-| Kundenguthaben | intern, auch kombiniert mit einer zweiten Zahlart | alle | keine |
+| Rechnung | Bankeingang mit Zahlungsreferenz nach Rechnungsstellung | Phase 1 Direktkunden, Phase 2 freigegebene Firmen | Kontoführung |
+| Direktüberweisung | Vorkasse mit EPC-QR und Bankabgleich | Phase 2 Firmen | Kontoführung |
+| SEPA-Lastschrift | Firmenmandat und pain.008 direkt über Bank | Phase 2 Firmen | O-14 |
+| Visa | mPAY24 | Phase 2 Firmen | O-22 |
+| Stripe, Klarna, PayPal | je freigeschaltetem Zahlungsweg | Phase 3 Laufkundschaft und Private bis inkl. 1.000 € brutto | V-02 |
+| Kundenguthaben | interne Forderung bzw. Auszahlung, keine eigenständige neue Kassenoption | in Phase 1 keine Verrechnung, später nur im Rahmen der zugelassenen Wege | keine |
 
-Welche Zahlart über welchen Anbieter läuft, ist eine Einstellung in `ppc-pay`. **Geändert 7.12.2026:** Zuerst wird nur **Stripe** angebunden und übernimmt alle Online-Zahlarten. mPAY24 folgt erst, wenn Stripe funktioniert und noch Bedarf besteht (O-48 wieder offen). Mollie, PayPal und Kauf auf Raten gibt es nicht.
+Das Online-Limit gilt für den gesamten Auftrag einschließlich Steuer und Versand nach Rabatten, vor Guthaben. Oberhalb von 100.000 Cent sind alle drei Wege gesperrt. Keine Aufteilung oder manuelle Ausnahme. Die nachstehende Freigabe betrifft ausschließlich die kumulierte Bestellgrenze.
 
 ## Bestellgrenze je Kunde
 
 Jeder Kunde hat eine **Bestellgrenze** (Standard **1.000 € brutto, kumuliert über offene Bestellungen, offene Forderungen und neuen Warenkorb**, [42](42-geschaeftsregeln-ablaeufe.md); je Kunde in der Admin-App änderbar). Bis zur Grenze bestellt der Kunde frei. Darüber wird die Bestellung angenommen, aber erst nach **Freigabe durch PPC** bestätigt und bezahlt bzw. geliefert (BESTELLFREIGABE_ANGEFORDERT, _ERTEILT, _ABGELEHNT). Der Kunde sieht das schon im Warenkorb („über 1.000 €: Freigabe nötig, Antwort in der Regel binnen eines Werktags“). Die Freigabe gibt PPC mit Passkey in der Admin-App; abgelehnte Bestellungen werden kostenlos storniert. Zusätzlich gilt eine **Höchstmenge je Artikel** und Kunde, wo es nötig ist (z. B. knappe Ware).
-
 
 ## Zahlungs-API und Plugins (Vorgabe 7.12.2026)
 
@@ -47,12 +46,12 @@ Jeder Kunde hat eine **Bestellgrenze** (Standard **1.000 € brutto, kumuliert �
 7. Das Protokoll ist versioniert; `ppc-pay` spricht immer die aktuelle und die vorige Version (Rückfall, [36](36-release-zyklus-rueckfall.md)).
 
 **Reihenfolge:**
-1. **Zuerst Stripe** (Plugin `pay-stripe` in Rust, REST). Stripe übernimmt zum Start **alle Online-Zahlarten**: Karten, eps, Apple Pay, Google Pay (welche Stripe in Österreich aktuell anbietet, wird mit V-02 geprüft).
-2. **mPAY24 erst, wenn Stripe läuft und noch Bedarf besteht** (Plugin `pay-mpay24`, voraussichtlich C#). Falls Unzer bis dahin eine REST-Schnittstelle anbietet oder Stripe den Bedarf deckt, entfällt das Plugin (O-48 neu offen).
+1. Phase 1 benötigt keinen Onlineanbieter. Phase 2 beginnt mit Visa über `pay-mpay24`, parallel zu den Bankwegen.
+2. Phase 3 bindet Stripe, Klarna und PayPal an. Freischaltung nach Einzelabnahme einschließlich Erstattung und Abgleich.
 
-Ablauf und Webhooks bleiben wie unten beschrieben; „Stripe“ steht dort für jedes Plugin.
+Der Stripe-Ablauf unten ist ein Beispiel. Technische Details und Statusübergänge für jeden Anbieter separat prüfen.
 
-### mPAY24 (später, nur bei Bedarf)
+### mPAY24 für Visa in Phase 2
 
 - Anbieter: mPAY24 GmbH, heute Teil von Unzer (Dokumentation „Unzer Austria (mPAY24)“). Unterstützt laut Dokumentation Visa, Mastercard, Maestro, eps, Lastschrift, Wero und weitere Verfahren.
 - Anbindung: Weiterleitung auf die mPAY24-Zahlungsseite (PayPage) als ganze Seite, kein iframe. Die Schnittstelle ist SOAP-basiert; sie wird **nicht** in Rust gebaut, sondern als Plugin `pay-mpay24` (voraussichtlich C#).
@@ -120,7 +119,7 @@ Verzugszinsen: Firmen 9,2 %-Punkte über dem Basiszinssatz (§ 456 UGB), Privat 
 
 | Sperre | Wirkung |
 |---|---|
-| Rechnungskauf gesperrt | neue Bestellungen nur gegen Vorkasse oder Karte |
+| Rechnungskauf gesperrt | Phase 1 keine Bestellung, in Phase 2 nur verbleibende zulässige Wege |
 | Bestellsperre | keine neuen Bestellungen; Konto, Belege und Widerruf bleiben erreichbar |
 | Leistungssperre (Abo, Hosting) | Dienst wird nach Vorankündigung (Frist laut Vertrag, z. B. 7 Tage) gesperrt; Daten bleiben erhalten; Colocation: Zugang und Netz gesperrt, Strom bleibt ([19](19-abos-hosting.md)) |
 
@@ -135,19 +134,21 @@ Sperren setzt ppc-core automatisch nach Regel oder PPC manuell; jede Sperre und 
 
 ## Erstattungen und Auszahlungen
 
-**Vorgabe (6.12.2026):** Es gibt ein **Kundenguthaben**. Es entsteht z. B. aus einer Rücksendung, einem Rücktritt oder einer Gutschrift (GUTHABEN_ZUGANG). **Normalerweise wird es auf das Bankkonto des Kunden zurücküberwiesen** (SEPA über pain.001, Freigabe mit Passkey, GUTHABEN_AUSZAHLUNG). Will der Kunde es stehen lassen, kann er es in der Kasse verwenden (GUTHABEN_VERWENDUNG). **Korrektur 1.0.5:** Die frühere Regel „keine Erstattung über mPAY24 oder Stripe“ entfällt. Rücküberweisung ist der bevorzugte Weg, wenn sie zulässig und vereinbart ist; sonst wird über den ursprünglichen Anbieter erstattet. Das Guthaben ist nie Voraussetzung für eine gesetzliche Rückzahlung ([42](42-geschaeftsregeln-ablaeufe.md), Abschnitt 1).
+**Vorgabe (6.12.2026):** Es gibt ein **Kundenguthaben**. Es entsteht z. B. aus einer Rücksendung, einem Rücktritt oder einer Gutschrift (GUTHABEN_ZUGANG). **Normalerweise wird es auf das Bankkonto des Kunden zurücküberwiesen** (SEPA über pain.001, Freigabe mit Passkey, GUTHABEN_AUSZAHLUNG). Ab Phase 2 kann Guthaben nur im Rahmen der freigegebenen Wege angerechnet werden (GUTHABEN_VERWENDUNG). **Korrektur 1.0.5:** Die frühere Regel „keine Erstattung über mPAY24 oder Stripe“ entfällt. Rücküberweisung ist der bevorzugte Weg, wenn sie zulässig und vereinbart ist; sonst wird über den ursprünglichen Anbieter erstattet. Das Guthaben ist nie Voraussetzung für eine gesetzliche Rückzahlung ([42](42-geschaeftsregeln-ablaeufe.md), Abschnitt 1).
 
 | Fall | Umsetzung |
 |---|---|
 | Kunde hat per Überweisung oder Lastschrift gezahlt | Rücküberweisung auf das Konto, von dem bzw. auf das gezahlt wurde; gleiches Zahlungsmittel, § 14 FAGG erfüllt |
 | Firmenkunde, gleich welche Zahlart | Rücküberweisung auf das im Konto hinterlegte Firmenkonto |
-| **Privatkunde hat mit Karte, Wallet oder eps gezahlt** | § 14 Abs 1 FAGG verlangt bei einem Rücktritt dasselbe Zahlungsmittel, außer es wird **ausdrücklich etwas anderes vereinbart** und dem Kunden entstehen keine Kosten. Deshalb: Bei der Rücktrittserklärung bzw. beim Rückgabeantrag gibt der Kunde seine IBAN an und bestätigt ausdrücklich „Erstattung auf mein Bankkonto“ (ERSTATTUNGSWEG_VEREINBART). Wählt er das nicht, erstattet PPC über Stripe auf das ursprüngliche Zahlungsmittel (`erstattung_anlegen`); O-49 ist damit erledigt. |
+| **Privatkunde hat mit Stripe, Klarna oder PayPal gezahlt** | § 14 Abs 1 FAGG verlangt bei einem Rücktritt dasselbe Zahlungsmittel, außer es wird **ausdrücklich etwas anderes vereinbart** und dem Kunden entstehen keine Kosten. Deshalb: Bei der Rücktrittserklärung bzw. beim Rückgabeantrag gibt der Kunde seine IBAN an und bestätigt ausdrücklich „Erstattung auf mein Bankkonto“ (ERSTATTUNGSWEG_VEREINBART). Wählt er das nicht, erstattet PPC über den tatsächlich verwendeten Anbieter auf das ursprüngliche Zahlungsmittel (`erstattung_anlegen`); O-49 ist damit erledigt. |
 | Frist | Rücktritt: spätestens 14 Tage nach Eingang der Erklärung (§ 14 FAGG); sonst laut AGB |
 | IBAN-Prüfung | Name und IBAN werden vor der Auszahlung geprüft (Empfängerüberprüfung der Bank, sofern über EBICS verfügbar) |
 | Guthaben | verfällt nicht, nie bar, jederzeit kostenlos auszahlbar; im Konto mit allen Bewegungen sichtbar |
 
 ## Sicherheit
 
-1. Stripe-Schlüssel (Restricted Keys), mPAY24-Zugangsdaten und EBICS-Schlüssel nur auf der App-VM als systemd-Credentials bzw. verschlüsselte Dateien.
+1. Zugangsdaten aller vier Anbieter und der Bank getrennt auf der App-VM als systemd-Credentials bzw. verschlüsselte Dateien halten.
 2. Webhook-Eingang nur über `ppc-payhook`; Signatur- und Statusprüfung.
-3. Getrennte Testkonten (Stripe-Testmodus, mPAY24-Testsystem, EBICS-Testzugang bzw. Simulator) für Staging.
+3. Je Anbieter getrennte Testkonten und Banktestzugang bzw. Simulator für Staging.
+
+Co-Autor: OpenAI Codex

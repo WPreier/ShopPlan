@@ -6,7 +6,7 @@ Basis sind ShopPlan 1.0.30 (25e7b29) und PPCShop 0.8.1 (d85b878). Geprüft wurde
 
 ## Entscheidung für den ersten Umsatz
 
-Zuerst einen bestehenden österreichischen Firmenkunden mit einem freigegebenen Lagerartikel von der Anfrage bis zum abgestimmten Buchungssatz bedienen. Einmal mit fehlerhafter Lieferung und Korrektur wiederholen. Darauf erst Privatkunden und weitere Länder aufsetzen. Das begrenzt gleichzeitig offene Zahlungs-, Steuer-, Sprach- und Produktpflichten. Länder schaltet Wolfgang einzeln frei. Für private Bestellungen bleiben Firmenpakete gesperrt.
+Zuerst einen persönlich freigeschalteten österreichischen Direktkunden im Webshop auf Rechnung von der Anfrage bis zum abgestimmten Buchungssatz bedienen. Einmal mit fehlerhafter Lieferung und Korrektur wiederholen. Danach Firmenanmeldung und schließlich öffentlicher Verkauf nach [53](53-vertriebsphasen.md). Länder schaltet Wolfgang einzeln frei. Für private Bestellungen bleiben Firmenpakete gesperrt.
 
 Beibehalten werden der modulare Kern, PostgreSQL, das getrennte Siegel, CRADiPa als Produktakte und die Simulatoren. Der Engpass ist der Übergang zwischen diesen Teilen. Beispiel: Ein korrekt gesiegelter Beleg belegt weder die richtige Steuerentscheidung noch die tatsächliche Zustellung. Pro Vorgang müssen Angebot, Entscheidung, externe Bestätigung und wirtschaftlicher Endzustand zusammen prüfbar sein.
 

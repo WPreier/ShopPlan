@@ -8,9 +8,9 @@
 |---|---|---|
 | Privat | keine UID | Verbraucherregeln ([01](01-anforderungen.md)) |
 | Firma | UID geprüft (Stufe 2) oder von PPC als Firma freigegeben (z. B. ohne UID: Kleinunternehmer, Verein) | Unternehmerregeln; Nettopreise zuerst; Rechnungskauf nach Freigabe |
-| Direktkunde | ohne Online-Konto, von PPC angelegt | kann später ein Online-Konto bekommen; die Historie bleibt erhalten |
+| Direktkunde | Von PPC ausgewählt, geschlossener Zugang ab Phase 1 | Persönliche Einladung und bestätigtes Konto für Webkauf, alternativ PPC-Erfassung ohne Webkonto. Nur Rechnung. Historie bleibt bei späterer Firmenzuordnung erhalten. |
 
-Der Shop zeigt beiden dieselbe Oberfläche. Unterschiede entstehen nur durch die Regeln im Hintergrund.
+Phase 1 nur per persönlicher Freigabe, ab Phase 2 Firmenregistrierung und Anmeldung, ab Phase 3 öffentliche Privatkundenregistrierung einschließlich Laufkundschaft. Siehe [53](53-vertriebsphasen.md). Unterschiede entstehen nur durch die Regeln im Hintergrund.
 
 **Bestellen nur mit bestätigtem Konto (SV-01, 6.12.2026):** Privat per Admin, WhatsApp oder KI-Anruf; Firma per Admin, WhatsApp oder UID. Die Wege werden genau so angezeigt ([35](35-verkauf-firmenfunktionen.md)).
 
@@ -68,3 +68,4 @@ Die Geräteakte entsteht aus dem Journal (Einheit, Seriennummer, Verkauf, Überg
 - **Inaktive Konten:** nach 3 Jahren ohne Anmeldung, Bestellung und Vertrag eine Mail, nach weiteren 60 Tagen wie ein Löschantrag; Abnahmevertrag ausgenommen.
 - Ein **Löschregister** verhindert, dass eine Wiederherstellung aus einer Sicherung ein gelöschtes Konto zurückbringt.
 
+Co-Autor: OpenAI Codex

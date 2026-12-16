@@ -1,5 +1,7 @@
 # 47 Abläufe und Rückfälle (Katalog aller Workflows)
 
+Die in A-09 gezeigte Stripe-Variante ist ein Beispiel für Phase 3. Für Zugänge, alternative Zahlarten und Grenzwerte gilt [53](53-vertriebsphasen.md). Bei jedem erneuten Versuch neu prüfen, Fristen und Erstattungen anbieterbezogen behandeln.
+
 > **Neu in 1.0.14 (Vorgabe Wolfgang Preier, 9.12.2026, 00:10):** Jeder Ablauf im Shop wird hier mit seinem **Rückfall** beschrieben: was passiert, wenn der Kunde abbricht, wenn eine Zeit abläuft, wenn ein Fehler auftritt, und wie der Ablauf **ordnungsgemäß abgeschlossen** wird. Die Kasse (A-05) ist das ausführlichste Beispiel, weil sich dort alle Regeln treffen. Die anderen Kapitel beschreiben *was* ein Ablauf tut; dieses Kapitel beschreibt *wie er sauber endet*. Wo sich ein Kapitel und dieses Kapitel widersprechen, gilt dieses Kapitel; der Widerspruch ist ein Fehler und wird in der nächsten Fassung behoben.
 
 ![Übersicht der Abläufe](../diagramme/12_ablaeufe_uebersicht.png)
@@ -80,7 +82,7 @@ Diese Regeln gelten immer. Bei den einzelnen Abläufen steht nur noch, was davon
 | A-06 | Bestellung annehmen | Bestellbutton | Auftrag angenommen oder erloschen | [42](42-geschaeftsregeln-ablaeufe.md) | [16](../diagramme/16_bestellung_zustaende.png) |
 | A-07 | Firmenfreigabe (Budget) | Budget überschritten oder Budget 0 | freigegeben oder abgelehnt | [35](35-verkauf-firmenfunktionen.md) | [18](../diagramme/18_freigaben.png) |
 | A-08 | PPC-Bestellfreigabe (Bestellgrenze) | kumulierte Grenze überschritten | freigegeben oder abgelehnt | [08](08-zahlung.md) | [18](../diagramme/18_freigaben.png) |
-| A-09 | Online-Zahlung (Stripe) | Bestellung mit Karte, eps, Wallet | Zahlung eingegangen | [08](08-zahlung.md) | [17](../diagramme/17_zahlung_online.png) |
+| A-09 | Online-Zahlung gemäß [53](53-vertriebsphasen.md) | Visa über mPAY24 oder Stripe, Klarna, PayPal je Phase | Zahlung eingegangen | [08](08-zahlung.md) | [17](../diagramme/17_zahlung_online.png) |
 | A-10 | Überweisung, Vorkasse und Rechnung | Bestellung mit Überweisung | Zahlung gutgeschrieben | [08](08-zahlung.md) | [17](../diagramme/17_zahlung_online.png) |
 | A-11 | SEPA-Lastschrift (Mandat, Einzug, Rücklastschrift) | Mandat, fällige Forderung | Einzug gutgeschrieben | [08](08-zahlung.md) | – |
 | A-12 | Kundenguthaben | Gutschrift, Überzahlung | ausgezahlt oder verrechnet | [10](10-rueckgaben-guthaben.md) | [19](../diagramme/19_rueckgabe_erstattung.png) |
@@ -233,9 +235,9 @@ Jeder Schritt liefert eines von fünf Ergebnissen:
 | K-14 | **Lieferkosten** neu berechnet (Paket 25 € + 10 €/kg; Fahrzeit über der Freigrenze 50 €/h je angefangene 15 min) | [09](09-lieferung.md) | Bestätigung nötig, wenn höher |
 | K-15 | **Lieferfenster und Betriebszeiten:** gewählter Termin noch frei | [35](35-verkauf-firmenfunktionen.md) | Bestätigung (neuer Termin wählen) |
 | K-16 | **Steuer:** Leistungsort, UID gültig (Stufe 2), OSS-Satz des Lieferlands | [12](12-buchfuehrung-bmd.md) | Bestätigung nötig, wenn sich der Bruttobetrag ändert |
-| K-17 | **Zahlarten:** erlaubt für Kunde und Betrag (Rechnung nur nach Freigabe, Lastschrift nur mit gültigem Mandat), **Zahlart-Rabatt** neu | [08](08-zahlung.md) | Bestätigung nötig, wenn die gewählte Zahlart wegfällt oder der Rabatt sich ändert |
+| K-17 | **Zahlarten:** nach [53](53-vertriebsphasen.md) für Phase, Kundengruppe und Bruttoauftragswert zugelassen, bei Stripe, Klarna und PayPal anfangs maximal 100.000 Cent auch bei Sofortannahme (Rechnung nur nach Freigabe, Lastschrift nur mit gültigem Mandat), **Zahlart-Rabatt** neu | [08](08-zahlung.md) | Bestätigung nötig, wenn die gewählte Zahlart wegfällt oder der Rabatt sich ändert |
 | K-18 | **Budget der Firma** (Budget 0, je Mitarbeiter, je Firma und Monat) | [35](35-verkauf-firmenfunktionen.md), A-07 | Umleitung „Firmenfreigabe nötig“ |
-| K-19 | **Bestellgrenze von PPC** kumuliert (offene Bestellungen + offene Forderungen + dieser Kassenstand, Standard 1.000 €); **entfällt bei Kunden mit Sofortannahme** (O-92) | [08](08-zahlung.md), [42](42-geschaeftsregeln-ablaeufe.md), A-08 | Umleitung „Freigabe durch PPC nötig“ |
+| K-19 | **Bestellgrenze von PPC** kumuliert (offene Bestellungen + offene Forderungen + dieser Kassenstand, Standard 1.000 €); **entfällt bei Kunden mit Sofortannahme** (O-92), K-17 bleibt zwingend | [08](08-zahlung.md), [42](42-geschaeftsregeln-ablaeufe.md), A-08 | Umleitung „Freigabe durch PPC nötig“ |
 | K-20 | **Pflichtinformationen vollständig:** AGB, Rücktrittsbelehrung (Privat), Vertragsunterlagen für Abo und Hosting, Zustimmung zum vorzeitigen Beginn (§ 18 FAGG) wo nötig | [24](24-rechtstexte.md), [19](19-abos-hosting.md) | Bestätigung nötig (Häkchen) |
 
 **Wichtig bei Preissenkungen:** Ein niedrigerer Artikelpreis ist nicht immer günstiger für den Kunden. Fällt der Warenwert dadurch unter 100 €, wechselt die Lieferart von „Zustellung frei“ auf „Paket 25 € + 10 €/kg“ (K-12, K-14), und der Gesamtbetrag kann **steigen**. Deshalb entscheidet nicht der einzelne Preis, sondern der **Gesamtbetrag und jede einzelne Kostenzeile**: Steigt irgendeine Zeile oder der Gesamtbetrag, braucht es eine Bestätigung; sinkt alles, genügt ein Hinweis.
@@ -298,7 +300,7 @@ Erst wenn kein Schritt mehr „Bestätigung nötig“ oder „Hindernis“ melde
 4. **Reservierungen** anlegen, jede mit Ablaufzeit (G-04): eigener Bestand, Gutscheinwert, Aktionscode-Nutzung, Budgetanteil, Lieferfenster.
 5. Journal: BESTELLUNG_EINGEGANGEN (mit Prüfsumme des Kassenstands), bei Umleitung zusätzlich FIRMENFREIGABE_ANGEFORDERT bzw. BESTELLFREIGABE_ANGEFORDERT.
 6. Eingangsbestätigung als Mitteilung vormerken (A-28). Bei Online-Zahlung: Zahlungsvorgang `beabsichtigt` vormerken (A-09).
-7. Commit. Erst danach wird die Zahlungsseite bei Stripe angelegt bzw. der EPC-QR-Code angezeigt.
+7. Commit. Erst danach den freigegebenen Zahlungsweg starten. Bei Rechnung kein Zahlungsvorgang an der Kasse.
 
 Die Eingangsbestätigung ist **noch keine Annahme** ([42](42-geschaeftsregeln-ablaeufe.md), Abschnitt 5). Die Annahme (AUFTRAG_ANGENOMMEN) folgt in A-06.
 
@@ -711,3 +713,5 @@ Jeder Rückfall in diesem Kapitel bekommt mindestens ein Testszenario in [tests/
 | O-92 | Annahme erst nach Zahlung bzw. Freigabe | **entschieden 9.12.2026:** ja; zusätzlich Kunden mit **Sofortannahme** (normale Kasse mit AGB, ARA-Hinweis, elektronischer Zustellung, dann sofortige automatische Annahme auf Rechnung oder SEPA-Einzug) |
 | O-93 | Preis während der Freigabe | **entschieden 9.12.2026:** Preis wird mit dem Bestellbutton festgeschrieben und ändert sich bis zur Freigabe nicht mehr |
 | O-94 | „Vorübergehend nicht bestellbar“, wenn der Mindestaufschlag unterschritten ist und die Preisfreigabe aussteht (A-26) | **entschieden 9.12.2026:** ja; alle Admin-Entscheidungen als offene Punkte mit Ticket ([48](48-admin-aufgaben-lager-lieferanten.md)) |
+
+Co-Autor: OpenAI Codex

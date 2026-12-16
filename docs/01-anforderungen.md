@@ -42,7 +42,7 @@ Daraus abgeleitet:
 | Eigene Software | IT-Helpdesk, Webserver, Windows-CMS, CMS-Templates, KI-Agent-Hosting | Abo ([19](19-abos-hosting.md)) |
 | Dienstleistungen | Einrichtung, Vor-Ort-Service, Datenlöschung, Entsorgung | Stunden- oder Pauschalpreis |
 
-Keine Einzelteile als Marktplatz, kein Bargeld, kein PayPal.
+Keine Einzelteile als Marktplatz, kein Bargeld. Zahlarten nur gemäß [53](53-vertriebsphasen.md).
 
 ## Privatkunde und Firmenkunde
 
@@ -61,19 +61,21 @@ Im Shop sehen beide fast dasselbe. Rechtlich und steuerlich gibt es aber Untersc
 
 ## Kunden-, Steuer- und Lieferregeln
 
+Je Land und Produkt gilt die Schnittmenge aus den folgenden Beschränkungen und [53](53-vertriebsphasen.md). Bei persönlich freigeschalteten Direktkunden gilt für die Zahlung ausschließlich die Direktkundenzeile. Die steuerliche und verbraucherrechtliche Einstufung bleibt erhalten.
+
 | Fall | Umsatzsteuer | Lieferung | Versandkosten | Zahlung |
 |---|---|---|---|---|
-| Privat AT, im Zustellgebiet, ab 100 € netto | 20 %, brutto | Zustellung durch PPC oder Abholung | laut Zustellstaffel ([09](09-lieferung.md)): ab 100 € frei bis 30 min, ab 200 € bis 60 min, ab 500 € bis 2,5 h, darüber 50 €/h | online oder Überweisung vor Lieferung |
-| Privat AT, unter 100 € netto oder außerhalb des Zustellgebiets | 20 %, brutto | **ausnahmslos Paket** oder Abholung (Ausnahme Nahbereich, siehe unten) | 25 € + 10 €/kg je Paket | online oder Überweisung vor Lieferung |
-| Firma AT | 20 %, netto ausgewiesen | wie Privat AT | wie Privat AT | auf Rechnung mit Skonto nach Freigabe, SEPA-Lastschrift, sonst online |
-| Direktkunde (bekannt, ohne Online-Konto) | wie Firma oder Privat | wie oben | wie oben | auf Rechnung, Bestellung legt PPC an |
+| Privat AT, im Zustellgebiet, ab 100 € netto | 20 %, brutto | Zustellung durch PPC oder Abholung | laut Zustellstaffel ([09](09-lieferung.md)): ab 100 € frei bis 30 min, ab 200 € bis 60 min, ab 500 € bis 2,5 h, darüber 50 €/h | Phase 3 nach Kapitel 53 |
+| Privat AT, unter 100 € netto oder außerhalb des Zustellgebiets | 20 %, brutto | **ausnahmslos Paket** oder Abholung (Ausnahme Nahbereich, siehe unten) | 25 € + 10 €/kg je Paket | Phase 3 nach Kapitel 53 |
+| Firma AT | 20 %, netto ausgewiesen | wie Privat AT | wie Privat AT | Phase 2 nach Anmeldung gemäß [53](53-vertriebsphasen.md) |
+| Direktkunde (persönlich freigeschaltet) | wie Firma oder Privat | wie oben | wie oben | ab Phase 1 nur Rechnung, Webshop oder PPC-Erfassung |
 | Firma EU mit UID Stufe 2, im Zustellgebiet, ab 100 € netto | steuerfreie ig Lieferung | nur Zustellung durch PPC, Einzelfreigabe | laut Zustellstaffel | Rechnung nach Freigabe oder Vorkasse |
 | Firma EU, unter 100 € netto | nicht lieferbar (keine Pakete ins EU-Ausland, keine Abholung) | – | – | – |
 | Firma EU, Dienstleistung, Abo, Hosting | Reverse Charge | – | – | Rechnung, SEPA-Lastschrift (B2B) |
 | Firma EU ohne gültige UID | wie Privatkunde | wie Privatkunde | wie Privatkunde | online vor Lieferung |
 | Firma EU, Abholung | keine Belieferung | nicht angeboten | – | – |
 | Privat mit Wohnsitz im EU-Ausland, Ware | 20 %, brutto | Abholung oder Lieferadresse in AT | wie AT | online vor Lieferung |
-| Privat mit Wohnsitz im EU-Ausland, Abo oder Hosting | Steuer des Wohnsitzlandes über OSS, sobald die Schwelle überschritten ist ([12](12-buchfuehrung-bmd.md)) | – | – | online, SEPA-Lastschrift |
+| Privat mit Wohnsitz im EU-Ausland, Abo oder Hosting | Steuer des Wohnsitzlandes über OSS, sobald die Schwelle überschritten ist ([12](12-buchfuehrung-bmd.md)) | – | – | Phase 3 nach Kapitel 53 |
 
 Begründungen:
 1. **EU-Firmen holen nicht ab**, weil sonst der Nachweis fehlt, dass die Ware Österreich verlassen hat.
@@ -110,7 +112,8 @@ Begründungen:
 | F-17 | Administration als Windows-App, die nur über Admin-API und Admin-MCP arbeitet. |
 | F-18 | Importmodule und Crawler als Linux-Binaries in Rust; kein Python, kein PHP. |
 | F-19 | Alle Verbindungen mit hybridem, post-quanten-sicherem Schlüsselaustausch; Siegel hybrid signiert. |
-| F-20 | Zahlung per Direktüberweisung (EPC-QR), SEPA-Lastschrift (EBICS ab 2027, bis dahin Dateiaustausch, O-87), Stripe (Karte, eps, Wallets) über die Zahlungs-API mit Plugins, später ggf. mPAY24, Kundenguthaben, Rechnung. |
+| F-20 | Phase 1 nur persönlich freigeschaltete Direktkunden auf Rechnung. Phase 2 zusätzlich angemeldete Firmen mit Rechnung, Direktüberweisung, SEPA-Lastschrift und Visa über mPAY24. Phase 3 zusätzlich Laufkundschaft und Privatkunden mit Stripe, Klarna und PayPal, anfangs bis einschließlich 1.000 € brutto je Bestellung. Maßgeblich ist [53](53-vertriebsphasen.md). |
+| F-20a | Harte Online-Grenze für die drei Wege der Phase 3 zusätzlich zu F-11a, keine Ausnahme durch Kundenfreigabe. |
 | F-21 | Tickets im externen Ticketsystem, verknüpft mit Kunde, Bestellung und Gerät; Sendungs- und Auftragsverfolgung im Konto. |
 | F-22 | MCP-Schnittstelle (anonym) für Suche, Produktinformation, Vergleich, Liefergebiet, Kompatibilität und Vorbereitung eines Warenkorbs. |
 | F-23 | Jede Funktion, jede API und jedes MCP-Werkzeug ist automatisch testbar. |
@@ -145,3 +148,5 @@ Begründungen:
 | Wartbarkeit | eine Person kann jede Komponente bauen, testen, ausliefern |
 | Offenheit | keine Geheimnisse, Kundendaten oder Zugangsdaten im Repository; alles andere öffentlich |
 | Barrierefreiheit | WCAG 2.2 AA als Ziel ([23](23-gestaltung.md)); nach BaFG keine Pflicht, weil PPC Kleinstunternehmen ist (unter 10 Beschäftigte, unter 2 Mio. € Jahresumsatz); freiwillig trotzdem umgesetzt |
+
+Co-Autor: OpenAI Codex

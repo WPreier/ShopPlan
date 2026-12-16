@@ -30,7 +30,7 @@ Das Repository kann ich auf Wunsch privat anlegen; das zugehörige Projekt richt
 | **Admin** | Admin-API und Admin-MCP direkt; die WPF-Oberfläche über UI Automation (FlaUI) auf einer Windows-VM; Passkey-Bestätigung über einen Test-Authenticator | ja; Windows Hello im Test durch Test-Passkey ersetzt |
 | **Produkt** | Feed-Simulator eines Distributors mit Testartikeln, Preisänderungen, Fehlern | selbst bauen |
 | **Paket** | Paketdienst-Simulator (Etikett, Sendungsnummer, Status); Etikettendrucker als virtueller Drucker, der PNG und PDF ablegt; das QR-Etikett wird aus dem Bild gelesen | selbst bauen |
-| **Zahlung** | Stripe-Testmodus, Simulator-Plugin `pay-sim` (später mPAY24-Testsystem), **EBICS-Simulator** (nimmt pain.001 und pain.008 an, erzeugt camt.053/054 und Rücklastschriften) | Testsysteme der Anbieter ja; EBICS-Simulator selbst bauen |
+| **Zahlung** | Stripe-Testmodus, Simulator-Plugin `pay-sim` mit Testzugängen für mPAY24, Klarna und PayPal, **EBICS-Simulator** (nimmt pain.001 und pain.008 an, erzeugt camt.053/054 und Rücklastschriften) | Testsysteme der Anbieter ja; EBICS-Simulator selbst bauen |
 | **Mail** | Mailpit als Postfach, Prüfung von Text, Links und PDF-Anhängen | ja |
 | **Zeit** | Testuhr in Staging (Fristen, Mahnungen, Abos) | ja (Plan) |
 | **Steuerberatung** | BuErf-Brücke im Prüfmodus | ja (Plan) |
@@ -45,8 +45,8 @@ Ein Lauf beginnt mit einer leeren, frisch aufgesetzten Staging-Umgebung und ende
 1. **Aufbau:** Staging aus dem zu prüfenden Stand bauen; Simulatoren starten; Testuhr auf einen festen Tag.
 2. **Produkt:** Feed-Simulator liefert neue Artikel; Import, Kalkulation (Gestehungspreis mit Zoll, Transport, Paketsteuer), Veröffentlichung; Seiten in seda prüfen.
 3. **Wareneingang:** virtueller Admin bucht den Eingang, Kontrolle mit einem Schaden, Entscheidung B-Ware.
-4. **Kunden:** ein Privatkunde (Browser), ein Firmenkunde mit zwei Benutzern (Android), ein Privatkunde (iPhone); Registrierung mit Passkey, Double-Opt-in.
-5. **Kauf:** je Kunde eine Bestellung mit anderer Zahlart (Karte, eps und Apple Pay über Stripe, Überweisung über EBICS-Simulator, Lastschrift); eine Bestellung über 1.000 € mit Freigabe durch den Admin.
+4. **Kunden:** Phase 1 eingeladener Direktkunde im Browser, Phase 2 Firma mit zwei Benutzern, Phase 3 Laufkunde und Privatkunde. Zugang je Phase prüfen, mobile Browser vor nativen Apps.
+5. **Kauf:** pro Phase jeden erlaubten Zahlungsweg und einen verbotenen Weg über UI und API prüfen. Rechnung über 1.000 € mit Kundenfreigabe und harte Online-Grenze ohne Ausnahme getrennt nach PH-01 bis PH-16 prüfen.
 6. **Lieferung:** Paket packen, QR-Etikett drucken und lesen; Zustellfahrt mit abgespielter GPS-Route; Kunde bekommt den Alarm „15 Minuten“; Übergabe einmal mit Unterschrift am Zusteller-Handy, einmal durch Scan des Kunden, einmal Abstellen mit Foto; Paketversand über den Paketdienst-Simulator.
 7. **Nachher:** Rücktritt über den Widerrufsbutton, Guthaben und Rücküberweisung; Defekt mit RMA; Mahnlauf mit Sperre; Abo-Verlängerung.
 8. **Abschluss:** Monatsabschluss, BuErf-Paket, Prüfung durch die Brücke; Journal mit ppc-verify; öffentliches Siegel.
@@ -83,3 +83,5 @@ Ein Lauf beginnt mit einer leeren, frisch aufgesetzten Staging-Umgebung und ende
 | 17 bis 21 | Android-Emulator und iOS-Simulator, GPS-Routen, virtuelle Kamera |
 
 Damit läuft der Gesamttest ab Start 0 für alles, was es schon gibt, und wächst mit.
+
+Co-Autor: OpenAI Codex

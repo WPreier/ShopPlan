@@ -109,7 +109,7 @@ Die optionale **BuErf-Brücke** bleibt ein eigenes Projekt ([bmd/bruecke](../bmd
 | Gutschriften, Rechnungskorrekturen | GU |
 | Guthabenbewegungen (Zugang, Verwendung, Auszahlung) | ST |
 | Eingangsrechnungen, Spesen, Entsorgung | ER |
-| Stripe: Zahlungen, Gebühren, Auszahlungen (Verrechnungskonto) | ST/ER |
+| Je Anbieter getrennte Zahlungen, Gebühren, Erstattungen und Auszahlungen (Verrechnungskonto, BMD-Symbole mit V-01 klären) | ST/ER |
 | SEPA-Lastschriften und Rücklastschriften | aus camt.053 der Bank (Steuerberatung) |
 | Hosting-Hardware: Zugang, Abgang (Anlagevermögen) | Liste für die Steuerberatung |
 
@@ -144,7 +144,7 @@ Für jede steuerfreie ig Lieferung und jede Reverse-Charge-Leistung an EU-Firmen
 | Punkt | Inhalt |
 |---|---|
 | Importmodell | Spaltennamen, Kodierung, Soll/Haben-Konvention, Textlänge |
-| Kontenplan | Erlöse 20 %, ig Lieferung, Reverse Charge, OSS je Land, Wareneinsatz, Hosting, Colocation, Zahlungsanbieter (Stripe, mPAY24), Kundenguthaben, Kulanz, Entsorgung, Mahnspesen, Verzugszinsen |
+| Kontenplan | Erlöse 20 %, ig Lieferung, Reverse Charge, OSS je Land, Wareneinsatz, Hosting, Colocation, Zahlungsanbieter (mPAY24, Stripe, Klarna, PayPal), Kundenguthaben, Kulanz, Entsorgung, Mahnspesen, Verzugszinsen |
 | Steuercodes | Inland, ig Lieferung, Reverse Charge, OSS, Vorsteuer |
 | Buchungssymbole | AR, GU, ER, ST oder die Kürzel von der Steuerberatung |
 | Personenkonten | Nummernkreise, Übernahme bestehender Kunden (O-40) |
@@ -155,3 +155,5 @@ Für jede steuerfreie ig Lieferung und jede Reverse-Charge-Leistung an EU-Firmen
 | OSS | Registrierung, Meldeweg (O-39) |
 
 Ein fehlerfreier Testimport eines Probemonats ist Voraussetzung für Start 1.
+
+Co-Autor: OpenAI Codex

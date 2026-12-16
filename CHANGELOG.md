@@ -2,6 +2,10 @@
 
 Ab Fassung 1.0.1 gilt: Jede Änderung, gleich von wem sie kommt (Wolfgang Preier oder weitere Prüfer), wird hier mit Wer, Was und Wann dokumentiert und bekommt die nächste Versionsnummer (Patch + 1).
 
+## 1.0.32 – 2026-12-16
+
+Vorgabe von Wolfgang Preier. Co-Autor: OpenAI Codex. Kapitel 53 legt drei Vertriebsphasen und die eigenständige Online-Grenze fest. Zugang, Zahlungen, Partner, Terminplan und Testkatalog angepasst. Keine Produktivschaltung.
+
 ## 1.0.31 – 2026-12-16
 
 Co-Autor: OpenAI Codex im Auftrag von Wolfgang Preier. Kapitel 51 und 52 ergänzen CRA-Rollen, Betriebsrisiken, internationalen Vergleich, Chatpilot, Abnahmen und Terminvorschlag. Kapitel 10 und Tests an Kapitel 42 angeglichen. SD-06 präzisiert. tests/protokoll.mjs erzeugt leere Prüfprotokolle.
