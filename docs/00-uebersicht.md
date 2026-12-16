@@ -1,6 +1,8 @@
 # 00 Übersicht
 
-Fassung 1.0.34 · Stand 16. Dezember 2026 · in Prüfung durch Wolfgang Preier · ersetzt 1.0.33
+Fassung 1.0.35 · Stand 16. Dezember 2026 · in Prüfung durch Wolfgang Preier · ersetzt 1.0.34
+
+> **1.0.35** · [Tiefenprüfung, weltweiter Benchmark und KI-Terminplan](54-tiefenpruefung-benchmark-ki-plan.md) (Google Antigravity): Architektur- und Betriebssicherheitsbefunde (A-01 bis A-08), CRA-/Compliance-Befunde (C-01 bis C-06 inkl. IBAN-Sicherung im Widerrufsbutton, BaFG-Trennung Eigenbau-PC vs. Shop, BattVO 18.02.2027), Kapitel-Widersprüche, weltweiter Benchmark (Shopify Plus, Shopware 6, Medusa 2.0, Saleor/commercetools, Adobe/Oro, Digitec/Thomann/Amazon Business, Stripe ACP), Solo-AI-Review-Governance (3-Stufen-Gate + Cross-Model-Review) und 2-Szenarien-Terminplan; Erweiterungskatalog X-12 bis X-15 ([43](43-erweiterungskatalog.md)); mPAY24-Altlast in [15](15-tests.md) bereinigt.
 
 > **Vertriebsphasen** · Phase 1 nur persönlich freigeschaltete Direktkunden auf Rechnung. Phase 2 zusätzlich angemeldete Firmen mit Rechnung, Direktüberweisung, SEPA-Lastschrift und Kreditkarte über Stripe. Phase 3 zusätzlich Laufkundschaft und Privatkunden mit Direktüberweisung und SEPA-Lastschrift ohne Online-Limit sowie Karte, Klarna und PayPal über Stripe bis einschließlich 1.000 € brutto je Bestellung. Siehe [53](53-vertriebsphasen.md).
 
@@ -188,7 +190,8 @@ Grundlage sind das [Review 0.0.1](../review/shopplan-review.md) und die Entschei
 | [51 Abnahme](51-abnahme.md) | Vom fertigen Modul zum nachweisbar betriebenen Shop: Befunde nach Freigaberisiko, CRA-Rollen je Produktart, Proben P-01 bis P-04 (1.0.31) |
 | [52 Rollenproben, automatischer Gesamttest und Termine](52-beratung-terminplan.md) | automatische Rollenproben auf Staging, Abdeckungsbericht statt Handprotokollen, Terminvorschlag (1.0.31, geändert 1.0.33) |
 | [53 Vertriebsphasen](53-vertriebsphasen.md) | drei Phasen: Direktkunden auf Rechnung, Firmen, öffentlicher Privatshop; Zahlarten und Online-Limit je Phase (1.0.32, ergänzt 1.0.33) |
+| [54 Tiefenprüfung, Benchmark und KI-Terminplan](54-tiefenpruefung-benchmark-ki-plan.md) | kapitelübergreifende Schwachstellenanalyse (Architektur, Sicherheit, CRA, Widersprüche), UX-/Admin-Hebel, weltweiter Benchmark führender Shopsysteme, Solo-AI-Review-Governance und 2-Szenarien-Terminplan (1.0.35) |
 | [Recht](../recht/README.md) | Rechtsregister |
 | [BMD](../bmd/buerf-spezifikation.md) | BuErf-Spezifikation und [Brücke](../bmd/bruecke/README.md) |
 
-Co-Autor: OpenAI Codex
+Co-Autoren: OpenAI Codex, Google Antigravity (Gemini)

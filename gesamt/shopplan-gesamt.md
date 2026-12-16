@@ -1,4 +1,4 @@
-# ShopPlan 1.0.34 – Gesamtdokument
+# ShopPlan 1.0.35 – Gesamtdokument
 
 Automatisch erzeugt mit `gesamt/erzeugen.sh` aus den Einzeldateien dieses Repositorys. Maßgeblich sind die Einzeldateien; bei Abweichung gilt die Einzeldatei. Links zeigen auf die Einzeldateien im Repository.
 
@@ -6,9 +6,9 @@ Automatisch erzeugt mit `gesamt/erzeugen.sh` aus den Einzeldateien dieses Reposi
 
 Planung, Spezifikation und Dokumentation von **PPCShop**, dem selbst gebauten Webshop von PPC (Pilgersdorf) für IT-Komplettsysteme, Peripherie, Hosting und eigene Software-Abos.
 
-**Aktuelle Fassung: 1.0.34 vom 16. Dezember 2026** (in Prüfung; jede Änderung bekommt eine neue Versionsnummer und einen Eintrag im [CHANGELOG](../CHANGELOG.md))
+**Aktuelle Fassung: 1.0.35 vom 16. Dezember 2026** (in Prüfung; jede Änderung bekommt eine neue Versionsnummer und einen Eintrag im [CHANGELOG](../CHANGELOG.md))
 
-[Risiken und CRA](../docs/51-abnahme.md) · [Rollenproben, automatischer Gesamttest und Termine](../docs/52-beratung-terminplan.md)
+[Risiken und CRA](../docs/51-abnahme.md) · [Rollenproben, automatischer Gesamttest und Termine](../docs/52-beratung-terminplan.md) · [Tiefenprüfung, Benchmark und KI-Terminplan](../docs/54-tiefenpruefung-benchmark-ki-plan.md)
 
 ### Kurz gesagt
 
@@ -43,7 +43,7 @@ Planung, Spezifikation und Dokumentation von **PPCShop**, dem selbst gebauten We
 
 | Ordner | Inhalt |
 |---|---|
-| [`docs/`](../docs/00-uebersicht.md) | Architektur und Umsetzungsplan in 47 Kapiteln, Einstieg: [00 Übersicht](../docs/00-uebersicht.md) |
+| [`docs/`](../docs/00-uebersicht.md) | Architektur und Umsetzungsplan in 55 Kapiteln (00 bis 54), Einstieg: [00 Übersicht](../docs/00-uebersicht.md) |
 | [`recht/`](../recht/README.md) | Rechtsregister mit allen Pflichten, Quellenliste, Download-Skripte für die Originaltexte (EUR-Lex, RIS) |
 | [`bmd/`](../bmd/buerf-spezifikation.md) | BuErf-Spezifikation für die Steuerberatung und Entwurf der [BuErf-Brücke](../bmd/bruecke/README.md) |
 | [`tests/`](../tests/README.md) | Testkonzept, [Szenarienkatalog](../tests/szenarien.md), [Testclient und Test-MCP](../tests/testclient.md), [KI-Prüfprompt](../tests/ki-pruefprompt.md) |
@@ -87,11 +87,13 @@ Die Texte sind bereits heruntergeladen und liegen im Drive-Ordner ShopPlan unter
 
 Die rechtlichen Abschnitte ordnen Pflichten der technischen Umsetzung zu und ersetzen keine Rechtsberatung.
 
-Co-Autor: OpenAI Codex
+Co-Autoren: OpenAI Codex, Google Antigravity (Gemini)
 
 ## 00 Übersicht
 
-Fassung 1.0.34 · Stand 16. Dezember 2026 · in Prüfung durch Wolfgang Preier · ersetzt 1.0.33
+Fassung 1.0.35 · Stand 16. Dezember 2026 · in Prüfung durch Wolfgang Preier · ersetzt 1.0.34
+
+> **1.0.35** · [Tiefenprüfung, weltweiter Benchmark und KI-Terminplan](../docs/54-tiefenpruefung-benchmark-ki-plan.md) (Google Antigravity): Architektur- und Betriebssicherheitsbefunde (A-01 bis A-08), CRA-/Compliance-Befunde (C-01 bis C-06 inkl. IBAN-Sicherung im Widerrufsbutton, BaFG-Trennung Eigenbau-PC vs. Shop, BattVO 18.02.2027), Kapitel-Widersprüche, weltweiter Benchmark (Shopify Plus, Shopware 6, Medusa 2.0, Saleor/commercetools, Adobe/Oro, Digitec/Thomann/Amazon Business, Stripe ACP), Solo-AI-Review-Governance (3-Stufen-Gate + Cross-Model-Review) und 2-Szenarien-Terminplan; Erweiterungskatalog X-12 bis X-15 ([43](../docs/43-erweiterungskatalog.md)); mPAY24-Altlast in [15](../docs/15-tests.md) bereinigt.
 
 > **Vertriebsphasen** · Phase 1 nur persönlich freigeschaltete Direktkunden auf Rechnung. Phase 2 zusätzlich angemeldete Firmen mit Rechnung, Direktüberweisung, SEPA-Lastschrift und Kreditkarte über Stripe. Phase 3 zusätzlich Laufkundschaft und Privatkunden mit Direktüberweisung und SEPA-Lastschrift ohne Online-Limit sowie Karte, Klarna und PayPal über Stripe bis einschließlich 1.000 € brutto je Bestellung. Siehe [53](../docs/53-vertriebsphasen.md).
 
@@ -279,10 +281,11 @@ Grundlage sind das [Review 0.0.1](../review/shopplan-review.md) und die Entschei
 | [51 Abnahme](../docs/51-abnahme.md) | Vom fertigen Modul zum nachweisbar betriebenen Shop: Befunde nach Freigaberisiko, CRA-Rollen je Produktart, Proben P-01 bis P-04 (1.0.31) |
 | [52 Rollenproben, automatischer Gesamttest und Termine](../docs/52-beratung-terminplan.md) | automatische Rollenproben auf Staging, Abdeckungsbericht statt Handprotokollen, Terminvorschlag (1.0.31, geändert 1.0.33) |
 | [53 Vertriebsphasen](../docs/53-vertriebsphasen.md) | drei Phasen: Direktkunden auf Rechnung, Firmen, öffentlicher Privatshop; Zahlarten und Online-Limit je Phase (1.0.32, ergänzt 1.0.33) |
+| [54 Tiefenprüfung, Benchmark und KI-Terminplan](../docs/54-tiefenpruefung-benchmark-ki-plan.md) | kapitelübergreifende Schwachstellenanalyse (Architektur, Sicherheit, CRA, Widersprüche), UX-/Admin-Hebel, weltweiter Benchmark führender Shopsysteme, Solo-AI-Review-Governance und 2-Szenarien-Terminplan (1.0.35) |
 | [Recht](../recht/README.md) | Rechtsregister |
 | [BMD](../bmd/buerf-spezifikation.md) | BuErf-Spezifikation und [Brücke](../bmd/bruecke/README.md) |
 
-Co-Autor: OpenAI Codex
+Co-Autoren: OpenAI Codex, Google Antigravity (Gemini)
 
 ## 01 Anforderungen
 
@@ -2198,9 +2201,11 @@ Neu in 0.5.4: **Rauchtest aller Funktionen nach jeder Änderung** und Simulatore
 
 Neu in 0.5.3: **vollautomatischer Gesamttest** mit virtuellen Systemen vor jedem Rollout, siehe [26](../docs/26-gesamttest.md); Skalierung SKA-01 bis SKA-06 ([27](../docs/27-skalierung-nm.md)); Zustellung LIE-11 bis LIE-18; Wareneingang LIE-04a; Bestellgrenze ZAH-14, ZAH-15.
 
-Neu in 0.5.2: Kunden-App (APP-01 bis APP-09), mPAY24 (ZAH-12, ZAH-13), Erstattung aufs Konto (RUE-03, RUE-06, RUE-07).
+Neu in 0.5.2: Kunden-App (APP-01 bis APP-09), ~~mPAY24 (ZAH-12, ZAH-13)~~ *(entfallen mit O-108 in 1.0.34; Kreditkarten für Firmen und Private über Stripe)*, Erstattung aufs Konto (RUE-03, RUE-06, RUE-07; angepasst an O-49).
 
 Neue Szenariogruppen in 0.5.0: Verträge (VER), Mahnwesen (MAH), SEPA (SEP), OSS (OSS), Pakete (PAK), Kompatibilität (KOM), Marktpreise (MKT), Alarme und Newsletter (ALA), Übergabe per QR-Code (LIE-08 bis LIE-10), öffentliche Siegel (JOU-05), E-Rechnung (BEL-06, BEL-07).
+
+Co-Autor: Google Antigravity (Gemini)
 
 ## 16 Betrieb
 
@@ -2296,7 +2301,7 @@ Anlauf und Herunterfahren, Notbetrieb „Shop geschlossen“ und Nur-Lese-Betrie
 
 ![Umsetzungsplan](../diagramme/07_umsetzungsplan.png)
 
-Aktuelle Kapazitätsplanung und Partnerabhängigkeiten siehe [52](../docs/52-beratung-terminplan.md). Die Meldebereitschaft [P-01](../docs/51-abnahme.md) für bereits vertriebene Produkte wird bis spätestens 11.12.2027 hergestellt; eine Sofortmaßnahme gibt es nicht (Entscheidung Wolfgang Preier 16.12.2026, Risiko bewusst getragen).
+Aktuelle Kapazitätsplanung, KI-Review-Governance und Partnerabhängigkeiten siehe [52](../docs/52-beratung-terminplan.md) und [54](../docs/54-tiefenpruefung-benchmark-ki-plan.md). Die Meldebereitschaft [P-01](../docs/51-abnahme.md) für bereits vertriebene Produkte wird bis spätestens 11.12.2027 hergestellt; eine Sofortmaßnahme gibt es nicht (Entscheidung Wolfgang Preier 16.12.2026, Risiko bewusst getragen).
 
 **Vertriebsfreigaben gemäß [53](../docs/53-vertriebsphasen.md)** · Phase 1 nur persönlich freigeschaltete Direktkunden auf Rechnung. Phase 2 zusätzlich angemeldete Firmen mit Rechnung, Direktüberweisung, SEPA-Lastschrift und Kreditkarte über Stripe. Phase 3 zusätzlich Laufkundschaft und Privatkunden mit Direktüberweisung und SEPA-Lastschrift ohne Online-Limit sowie Karte, Klarna und PayPal über Stripe bis einschließlich 1.000 € brutto je Bestellung. Ältere Verweise auf Stufe 1 meinen die geschlossene Freigabe ab 1a, Firmenfunktionen folgen in 1b. Stufe 2 entspricht Phase 3.
 
@@ -2456,7 +2461,7 @@ Außerhalb der Wochen schon gebaut: CRADiPa-Anbindung SD-04, SD-07, SD-08 (`ppc-
 
 **Bestätigt von Wolfgang Preier am 16.12.2026:** alle zehn Auslegungen der Belege aus PPCShop 0.8.0 ([12](../docs/12-buchfuehrung-bmd.md), [23](../docs/23-gestaltung.md)) und die Auslegungen A-ADM-01 bis A-ADM-07 der Admin-API aus 0.7.0 ([13](../docs/13-administration.md)). Arbeitspakete: AP-0, AP-1, AP-2 und AP-3 erledigt; als Nächstes AP-5 und AP-4.
 
-Co-Autor: OpenAI Codex
+Co-Autoren: OpenAI Codex, Google Antigravity (Gemini)
 
 ## 18 Offene Punkte
 
@@ -5062,6 +5067,10 @@ Neu in 1.0.5 (Prüfung RV-061 bis RV-068). Ideen, die **nicht** zum Start gehör
 | X-09 | **Hochrisiko-KI im Sortiment** (neu 1.0.11): Händler- bzw. Einführerpflichten nach Art 23, 24 KI-VO (CE nach KI-VO, Konformitätserklärung, Gebrauchsanweisung und Registrierung prüfen, Lagerung, Meldung an Anbieter und Behörde) | Sortiment mit Zutritts-, Personal- oder Bonitätssoftware | Herstellerakte, KI-Akte ([44](../docs/44-herstellerpflichten-konformitaet.md) Abschnitt 8), H-11 | 1 Woche |
 | X-10 | **OCI-Punchout und cXML** (SV-07, „später“, Vorgabe 8.12.2026): Firmenkunden bestellen aus ihrem eigenen Einkaufssystem (SAP, Coupa u. a.); Shop als Punchout-Katalog, Warenkorb zurück ins Einkaufssystem, Bestellung per cXML oder OCI | große Firmenkunden mit Einkaufssystem | Firmenkonto, Freigaben, API (O-31) | 2–3 Wochen je Standard, Anbindung je Kunde 1–3 Tage |
 | X-11 | **Ideen aus internationalen Vorbildern und Chat-Beratung** (Codex, 1.0.31): QR zu Aufgaben, Antwortvorschläge, Vergleichsdialog, Beratungsraum, B2B-Freigabeketten, Retourenansicht, Chat-Pilot P-05; **frühestens nach Phase 3** (Vorgabe 16.12.2026), Abschnitt unten |
+| X-12 | **Agentic Commerce (Stripe ACP + `ppc-mcp`)** (1.0.35, [54](../docs/54-tiefenpruefung-benchmark-ki-plan.md)): Offene Brücke zwischen `ppc-mcp` und dem Agentic Commerce Protocol (ACP, Apache-2.0) mit Stripe Shared Payment Tokens für externe KI-Einkaufsagenten ohne Preis-/Compliance-Kontrollverlust | Zukunftssicherheit für KI-gestützten Einkauf ab 2027+ | `ppc-mcp`, `pay-stripe` (O-108) | 1–2 Wochen |
+| X-13 | **ESD-Software-Lizenzen & Hersteller-CarePacks** (1.0.35, [54](../docs/54-tiefenpruefung-benchmark-ki-plan.md)): Digitaler Lizenzschlüssel-Pool mit sicherer Key-Anzeige, §-18-FAGG-Abrufprotokoll, Ablauf-Erinnerung sowie Zuordnung von Hersteller-Garantieerweiterungen (3J/5J NBD, Keep Your Drive) zur Seriennummer | Hohe Marge ohne Logistikaufwand; schließt Lücke im IT-Sortiment | Geräteakte ([20](../docs/20-kundenkonto.md)), Katalog | 1–2 Wochen |
+| X-14 | **„Passt zu meinen Geräten“-Badge & parametrische IT-Filter** (1.0.35, [54](../docs/54-tiefenpruefung-benchmark-ki-plan.md)): Kategoriespezifische Facettenfilter (RAM, CPU, Anschlüsse, Lagerstand) aus `jsonb`-Merkmalen und automatischer Abgleich von Zubehör/Toner/Docks mit der eigenen Geräteakte | Starkes IT-Alleinstellungsmerkmal nach Vorbild Digitec/Thomann | `ppc-kompat` ([07](../docs/07-import-preis.md)), Geräteakte ([20](../docs/20-kundenkonto.md)) | 1–2 Wochen |
+| X-15 | **B2B-Vorabaustausch & Leihgeräte bei RMA** (1.0.35, [54](../docs/54-tiefenpruefung-benchmark-ki-plan.md)): Sofortiger Versand eines Ersatz- oder Leihgeräts bei B2B-Defekt mit automatischer Seriennummern-Nachführung in Geräteakte und Anlagenverzeichnis | Minimiert Ausfallzeit bei Geschäftskunden; stärkt Servicebindung | Lager, RMA ([10](../docs/10-rueckgaben-guthaben.md)), Geräteakte | 1 Woche |
 
 ### X-11 Ideen aus internationalen Vorbildern und Chat-Beratung (nach dem Privatshop)
 
@@ -5092,7 +5101,9 @@ Auswahl international etablierter Shops und Plattformen nach passendem Ablauf. K
 
 **Entscheidung nach vier Wochen Pilot.** Mit vorherigen vier Wochen vergleichen, Fallzahlen ausweisen. Ziel mindestens 20 % weniger aktive Bearbeitungszeit pro gelöstem Fall, keine höhere Wiederöffnungsquote binnen sieben Tagen, keine fremden Daten, unbestätigten Aktionen oder erfundenen Preis-/Kompatibilitätszusagen. Bei weniger als 30 vergleichbaren Fällen verlängern. Bei einem kritischen Fehler Bot abschalten, Gespräch an Menschen übergeben und betroffene Fälle prüfen.
 
-**Empfohlene Reihenfolge:** X-08 (schützt vor Fehlern in den eigenen Regeln), X-02, X-01, X-04, danach nach Nachfrage.
+**Empfohlene Reihenfolge:** X-08 (schützt vor Fehlern in den eigenen Regeln), X-14 (hoher IT-Nutzen auf vorhandenen Daten), X-02, X-01, X-04 (vorziehbar für Kleinpakete/Zero-Touch), danach nach Nachfrage.
+
+Co-Autor: Google Antigravity (Gemini)
 
 ## 44 Herstellerpflichten und Produktkonformität
 
@@ -6974,7 +6985,7 @@ Vier getrennte Zustände führen. Auftrag kann angenommen, Zahlung unklar, Liefe
 
 ## 52 Rollenproben, automatischer Gesamttest und Termine
 
-Co-Autoren: OpenAI Codex (1.0.31), Claude (1.0.33) · 16.12.2026 · Vorschlag zu [17](../docs/17-umsetzungsplan.md) und [51](../docs/51-abnahme.md)
+Co-Autoren: OpenAI Codex (1.0.31), Claude (1.0.33), Google Antigravity (Gemini) (1.0.35) · 16.12.2026 · Vorschlag zu [17](../docs/17-umsetzungsplan.md), [51](../docs/51-abnahme.md) und [54](../docs/54-tiefenpruefung-benchmark-ki-plan.md)
 
 > **Geändert 1.0.33 (Vorgabe Wolfgang Preier, 16.12.2026):** Die sechs internationalen Vorbilder und der Chat-Pilot P-05 stehen jetzt als Idee **X-11** im [Erweiterungskatalog](../docs/43-erweiterungskatalog.md), frühestens nach Phase 3 (öffentlicher Privatshop). Prüfprotokolle werden nicht von Hand ausgefüllt: Der automatische Gesamttest ([26](../docs/26-gesamttest.md)) prüft alle Szenarien selbst und berichtet nur Abweichungen.
 
@@ -7023,6 +7034,14 @@ Annahme ab 04.01.2027 pro Woche 20 Stunden von Wolfgang für Prüfung und Freiga
 78 Kalenderwochen einschließlich sechs Wochen Reserve gegenüber dem bisherigen Richtwert von 48 Modulplanwochen. Kein zugesagter Liefertermin. Für den öffentlichen Start sind zehn zusätzliche Wochen veranschlagt. Bei 16 planbaren Stunden je Arbeitswoche ergeben sich bis dahin 896 Stunden in 56 Arbeitswochen zuzüglich sechs Pufferwochen. Bei nur zehn Stunden pro Woche und gleicher Reservequote verdoppelt sich die kapazitätsgebundene Dauer. Externe Wartezeit zusätzlich rechnen, soweit sie den kritischen Pfad trifft. Gesetzliche Termine bleiben fest.
 
 Die frühere Kapazitätsprobe für manuelle Erstproben (rund 150 Stunden) entfällt mit dem automatischen Gesamttest. Die Termine dieser Tabelle stammen aus der Annahme manueller Abnahme und werden nach den ersten vier Wochen automatischer Läufe (Ende Jänner 2027) neu gerechnet. Jeden Freitag zeigt der Abdeckungsbericht, wie viele A-Fälle der nächsten Phase noch fehlen; bei Überlauf zuerst Komfortfunktionen verschieben.
+
+#### Ergänzung 1.0.35 · Steuerung bei 100 % KI-Coding und einer prüfenden Person
+
+Die vertiefte Prüfung dieses Ablauf- und Terminplans in [54 Abschnitt 4](../docs/54-tiefenpruefung-benchmark-ki-plan.md) ergänzt drei verbindliche Leitplanken:
+
+1. **Dreistufiges Risiko-Review-Gate gegen Selbstprüfungs-Bias:** Da Code und Tests von KI geschrieben werden, durchlaufen Standard-PRs (Stufe B) ein unabhängiges Cross-Model-Review; sicherheits- und finanzkritische PRs (Stufe C: `SECURITY DEFINER`, Krypto, Zahlung, Auth/Admin-Stufen, Migrationen, CRA-Meldeweg) gehen einzeln durch Wolfgangs Tiefenprüfung.
+2. **Zusätzliche Fixtermine und Infrastruktur-Puffer:** Der **BattVO-Stichtag 18.02.2027** (Entnehmbarkeit / Batteriepass) und die CRA-Scope-Klärung (O-43) sind im Vorlauf Q1 2027 fest einzutakten. Wegen offener Woche-1/2-Infrastruktur in `PPCShop/docs/stufe-0.md` (Staging, D2, WORM, TSA) ist für Stufe 0 realistischerweise +3 Wochen Puffer (Ende April 2027 bei 20 h/Woche) einzuplanen; ein zweites Szenario für **10–12 h/Woche** im laufenden IT-Alltag steht in [54 Abschnitt 4.4](../docs/54-tiefenpruefung-benchmark-ki-plan.md).
+3. **Vertrags- und Hotfix-Absicherung:** OpenAPI→C#-Codegenerierung gegen Rust/WPF-Drift sowie ein verpflichtender Pre-Deploy-Smoke-Test (< 2 min) auch für K1/K2-Hotfixes vor jedem produktiven Rollout.
 
 ## 53 Vertriebsphasen und Zahlungsfreigabe
 
@@ -7088,6 +7107,161 @@ Für Web, Admin, App, API und MCP gilt dieselbe Entscheidung im Kern. Beim Laden
 Je Anbieter (Bank, Stripe) getrennte Zugangsdaten, Testumgebung, Zahlungsreferenzen, Gebühren, Auszahlungen und Erstattungen abgleichen. Auch bei deaktivierten Neukäufen müssen alte Rückmeldungen und Rückzahlungen funktionieren. Für jeden freigegebenen Weg Erfolg, Abbruch, Doppelnachricht, Zeitüberschreitung und Rückabwicklung bis ins BMD-Testkonto prüfen. Beim Rückfall nur neue Käufe der betroffenen Phase sperren. Belege, Support, Rücktritt, Forderungen und Erstattungen bleiben verfügbar.
 
 Die [Rollenproben](../docs/52-beratung-terminplan.md) gelten je Phase. Die Fälle PH-01 bis PH-18 im [Testkatalog](../tests/szenarien.md) ergänzen die bestehenden Zahlungsfälle. Für jede Kombination aus Rolle und Zahlungsweg läuft ein eigener automatischer Test. Vor jeder Erweiterung alle früheren Phasen erneut testen.
+
+## 54 Tiefenprüfung: Schwachstellen, weltweiter Benchmark und KI-Terminplan
+
+Co-Autor: Google Antigravity (Gemini) · 16.12.2026 · Gesamtanalyse zu ShopPlan 1.0.34 (`19edcfb`) und PPCShop 0.8.4 (`7280d42`)
+
+Dieses Kapitel fasst eine vollständige, kapitelübergreifende Prüfung aller 54 Kapitel von ShopPlan sowie des Umsetzungsstands in PPCShop zusammen. Es ergänzt [51 Abnahme](../docs/51-abnahme.md) und [52 Rollenproben, automatischer Gesamttest und Termine](../docs/52-beratung-terminplan.md) um vier Schwerpunkte:
+
+1. **Architektur-, Sicherheits- und Compliance-Schwachstellen** (inkl. Kapitel-Widersprüche, die bei KI-Codegenerierung zu Fehlimplementierungen führen).
+2. **Verbesserungen für Bedienbarkeit (UX), IT-Fachprozesse und 1-Personen-Betrieb**.
+3. **Weltweiter Benchmark führender und entstehender Shopsysteme** (EU und global) mit konkreten Ableitungen für PPCShop.
+4. **Kontrolle und Neujustierung des Ablauf- und Terminplans** unter der Voraussetzung **100 % KI-Coding + 1 Solo-Entwickler für Prüfung und Freigabe**.
+
+> **Hinweis zu bestehenden Entscheidungen:** Bereits getroffene Vorgaben von Wolfgang Preier (z. B. Vertriebsphasen in [53](../docs/53-vertriebsphasen.md), O-108 Stripe für alle Karten, O-80 kein Redis, Verschiebung P-01 bis 11.12.2027) bleiben unangetastet. Änderungen daran sind ausdrücklich als **Entscheidungsvorschlag** gekennzeichnet.
+
+---
+
+### 1. Kritische Schwachstellen für Betriebssicherheit, Sicherheit und CRA
+
+#### 1.1 Architektur und Datenbankbetrieb ([05](../docs/05-daten-postgresql.md), [06](../docs/06-journal.md), [27](../docs/27-skalierung-nm.md), [28](../docs/28-eingang-sedat-cluster.md), [40](../docs/40-ausfallmodell-integritaet.md))
+
+| Nr. | Risiko | Konkreter Befund | Empfohlene Lösung |
+|---|---|---|---|
+| **A-01** | **Globaler Schreib-Flaschenhals & Deadlocks in `journal.buchen()`** | `pg_advisory_xact_lock` bleibt bis zum Transaktionsende (`COMMIT`) aktiv. Da fast 100 Ereignistypen – inkl. hochfrequenter Preislisten- und Reservierungsereignisse – über dieselbe Hash-Kette laufen, serialisieren Batch-Imports die Kasse; unterschiedliche Sperr-Reihenfolgen erzeugen Deadlocks. | **Finanz-Journal von Audit-Log trennen:** Nur BAO-/Compliance-relevante Ereignisse (Auftrag, Beleg, Zahlung, Lagerbewegung, Siegel, Admin-Aktion) gehen durch `journal.buchen()`. Hochfrequente Info-Ereignisse wandern in `audit.ereignis` ohne globalen Lock. **Late Locking:** `journal.buchen()` stets als letztes Statement unmittelbar vor `COMMIT`. |
+| **A-02** | **Hängende Commits & Henne-Ei-Problem bei D2-Ausfall** | Bei `synchronous_commit = on` blockiert PostgreSQL bei Ausfall von D2 jeden `COMMIT` unbegrenzt. Der Verbindungspool läuft voll, bevor die 60-s-Schwelle greift. Zudem hängt das Umschalten auf Einzelbetrieb selbst, wenn vorher eine `ADMIN_AKTION` ins Journal gebucht werden soll. | Harte Timeouts verpflichtend setzen: `lock_timeout = '3s'`, `statement_timeout = '15s'`, `idle_in_transaction_session_timeout = '10s'`. Health-Watcher prüft `pg_stat_replication` alle 5 s und aktiviert bei > 30 s Verlust den App-Schreibstopp. Notfallskript schaltet zuerst `synchronous_standby_names = ''` + `pg_reload_conf()` und bucht die `ADMIN_AKTION` direkt danach. |
+| **A-03** | **Webhooks während Schreibstopp** | [40](../docs/40-ausfallmodell-integritaet.md) will Zahlungs-Webhooks im Schreibstopp „annehmen und speichern“, obwohl `ppc-payhook` zustandslos ist und PostgreSQL im Schreibstopp steht. | Im Schreibstopp sauber **HTTP 503 Service Unavailable** zurückgeben. Stripe und moderne Partner wiederholen Webhooks nativ mit exponentiellem Backoff – kein lokaler Puffer, kein Datenverlustrisiko. |
+| **A-04** | **Unvollständiger Hash-Vertrag & Betragsformat-Konflikt** | [06](../docs/06-journal.md) speichert Beträge in Cent als Ganzzahl, [40](../docs/40-ausfallmodell-integritaet.md) fordert Zeichenketten (`"12990"`). Zudem fehlen Spalten wie `actor`, `business_date`, `lot_id`, `unit_id`, `refs_event_id` und `doc_sha256` im gehashten Byte-Strom von Kap. 40 und wären gegen DB-Superuser-Manipulation ungeschützt. | Betragsformat eindeutig auf **Ganzzahl (Eurocent)** in [06](../docs/06-journal.md) und [40](../docs/40-ausfallmodell-integritaet.md) festlegen (passend zu Rust `i64` / Clippy-Verbot `float_arithmetic`). Alle prüfrelevanten Metadaten explizit in `payload_kanon` oder den gehashten Header aufnehmen. |
+| **A-05** | **OOM-Risiko auf Edge-VM (`seda-medien`) & fehlende `sedat`-Funktionen** | `seda-medien` hält 5–12 GB im RAM (beim Reload kurzzeitig bis 28 GiB) auf einer 32-GB-VM zusammen mit allen Edge-Diensten. `sedat` 0.2.10 fehlt zudem Per-Route-Rate-Limit (Büro-NAT vs. Login/MCP-Schutz), HTTP-Komprimierung (gzip/Brotli) und Keep-Alive zu `seda` (`TIME_WAIT`-Risiko). | Rate-Limit je Route in `sedat` nachrüsten (streng für Login/Passkey/MCP/Webhook, großzügig für Katalog). Medien-Auslieferung über statischen File-Server mit OS-Page-Cache/Range/gzip entlasten (spart ~25 GB RAM) oder Komprimierung in `sedat` aktivieren. |
+| **A-06** | **Job-Queue ohne Backoff & Dead-Letter-Queue (DLQ)** | `SELECT ... FOR UPDATE SKIP LOCKED` ([27](../docs/27-skalierung-nm.md)) deckt keine hängenden Worker oder dauerhaft scheiternde Poison-Pill-Jobs ab. | Pflichtspalten `attempts`, `max_attempts`, `next_run_at` (Exponential Backoff), `locked_until` (Stuck-Job-Recovery) und DLQ mit Sichtbarkeit auf „Offene Punkte“ ([48](../docs/48-admin-aufgaben-lager-lieferanten.md)). |
+| **A-07** | **Unterschätzte Kritikalität von `ppc-signer` & Cold-Standby-Zustand** | [49](../docs/49-siegeldienste-vertraege.md) SD-01 stuft `ppc-signer` als „einmal täglich nötig“ ein, doch [03](../docs/03-webseiten-seda.md) signiert damit auch jedes Seiten-Manifest (alle 5 min bei Preisänderung). Zudem fehlt das Verfahren zur Übernahme des letzten Siegel-Zählers auf die kalte Reserve-VM. | Manifest-Signatur vom täglichen Finanz-Siegel entkoppeln (getrennter Schlüssel/Dienst oder Caching). Synchronisations- und Übergabeprotokoll für die kalte Reserve-VM in [49](../docs/49-siegeldienste-vertraege.md) ergänzen. |
+| **A-08** | **Fehlende durchgängige Correlation-ID & Rollback-Falle** | Request-IDs aus `sedat` werden nicht verpflichtend bis `ppc-core`, `M-Con`, `ppc-pay` und Journal durchgereicht. Zudem können `DOWN`-Migrationsskripte ([36](../docs/36-release-zyklus-rueckfall.md)) Produktionsdaten zerstören; neue Ereignistypen blockieren den Start der Vorversion ([40](../docs/40-ausfallmodell-integritaet.md)). | Durchgängige `X-Request-Id` / `correlation_id` über alle Schichten. Bei Software-Rollback **niemals** destruktive `DOWN`-Skripte auf Produktivdaten ausführen (strenges Expand/Contract); Vorversionen müssen unbekannte neue Ereignistypen protokolliert tolerieren statt den Start zu verweigern. |
+
+#### 1.2 Sicherheit, CRA und EU-Compliance ([10](../docs/10-rueckgaben-guthaben.md), [24](../docs/24-rechtstexte.md), [39](../docs/39-datenklassen-loeschung.md), [44](../docs/44-herstellerpflichten-konformitaet.md), [46](../docs/46-lieferkette-sicherheitsnachweise.md), [50](../docs/50-cradipa-anbindung.md))
+
+| Nr. | Priorität | Befund | Konkrete Maßnahme |
+|---|---|---|---|
+| **C-01** | **KRITISCH** | **Unauthentifizierter Widerrufsbutton + IBAN-Eingabe ([08](../docs/08-zahlung.md), [10](../docs/10-rueckgaben-guthaben.md), [47](../docs/47-ablaeufe-rueckfaelle.md) A-18):** Der Widerrufsbutton ist ohne Anmeldung erreichbar. Wer dort ohne Authentifizierung eine IBAN angeben darf, öffnet ein Missbrauchs- und Umleitungsrisiko bei bekannter/erratener Bestellnummer. | Rücktrittserklärung bleibt ohne Login möglich (§ 13a FAGG), **IBAN-Eingabe jedoch ausschließlich nach Passkey-Anmeldung oder über signierten Bestätigungslink** an die ursprüngliche Bestell-E-Mail (Abgleich Kontoinhaber = Besteller). |
+| **C-02** | **KRITISCH** | **CRA Art. 14 Meldepflicht (seit 11.09.2026 aktiv) & Vertragslücke SD-06:** Die bewusste Entscheidung, P-01 erst bis 11.12.2027 aufzubauen, trägt für bereits auf dem Markt befindliche Produkte mit digitalen Elementen (PDE) ein unmittelbares Rechtsrisiko. Zudem fehlt in SD-06 ([50](../docs/50-cradipa-anbindung.md)) der 1-Monats-Abschlussbericht für schwerwiegende Vorfälle (Art. 14 Abs. 3 CRA), und die 24h-Frühwarnfrist läuft auch am Wochenende ohne Vertretung. | Bestehendes Produktportfolio sofort inventarisieren (O-43: klare Trennung PDE vs. reines Webshop-Backend/SaaS). Minimaler manueller Notfall-Meldeweg + benannte Vertretung vor dem ersten PDE-Verkauf dokumentieren; SD-06 vor 11.12.2027 um `final_incident_1m` erweitern. |
+| **C-03** | **HOCH** | **BaFG / EAA Kleinstunternehmen-Ausnahme gilt NICHT für Eigenbau-PCs:** [18](../docs/18-offene-punkte.md) O-27 und [24](../docs/24-rechtstexte.md) R-12 stufen Barrierefreiheit pauschal als freiwillig ein. Nach § 3 Abs. 4 BaFG / Art. 4 Abs. 5 EAA gilt die Ausnahme nur für Dienstleistungen (Online-Shop), **nicht für Produkte** (Eigenbau-PCs mit Betriebssystem). | R-12 und Modellfreigabe H-01 ([44](../docs/44-herstellerpflichten-konformitaet.md)) klar trennen: Shop-Dienstleistung freiwillig (trotzdem WCAG 2.1 AA getestet), Eigenbau-PCs mit OS zwingend BaFG-konform inkl. CE-Erklärung. |
+| **C-04** | **HOCH** | **BattVO-Stichtag 18.02.2027 & WEEE/AWG-Offenpunkte:** In wenigen Wochen greifen Entnehmbarkeit von Gerätebatterien (Art. 11 BattVO) und Batteriepass (> 2 kWh, z. B. größere USVs). Zudem sind O-74 (Auslandsbezug / austro mechana) und O-76 (§ 24a AWG Sammler-Erlaubnis für entgeltliche Entsorgung) offen. | BattVO-Prüfung als festen Meilenstein vor dem 18.02.2027 in den Terminplan aufnehmen; EPR-Ländersperre analog zu PPWR P-05 auch für WEEE und Batterien absichern. |
+| **C-05** | **HOCH** | **5 Jahre CRA-Support / 10 Jahre Updates für Drittkomponenten & Notified-Body-Risiko (Klasse I):** Bei Eigenbau-Geräten liefern Mainboard-/BMC-/SSD-Hersteller oft nur 2–3 Jahre Firmware-Updates und selten CSAF/VEX-Feeds. Für Eigenbau-Firewalls/Router (CRA Klasse I) droht ohne harmonisierte Normen bis 11.12.2027 eine teure Baumusterprüfung durch eine benannte Stelle. | Nur Business-Komponenten mit verbindlicher 5-Jahres-Firmware-Zusage (oder Open-Source-Firmware) für Eigenbau-Serien freigeben. Eigenbau-Firewalls/Router kritisch auf Klasse-I-Kosten prüfen (ggf. als zertifizierte Hersteller-Appliance zukaufen statt Eigenbau-Herstellerrolle zu übernehmen). |
+| **C-06** | **MITTEL** | **Unvollständige Fristen in [39](../docs/39-datenklassen-loeschung.md), fehlende R2R/DSA/Omnibus-Texte in [24](../docs/24-rechtstexte.md) & Tooling-Fragmentierung:** Kap. 39 fehlen GPSR-Beschwerdeverzeichnis (max. 5 Jahre!), CRA-/CE-Akte (10 Jahre), PPWR (5/10 Jahre), KI-Protokolle (6 Monate) und 30-Tage-Audit-Logs. In Kap. 24 fehlen Right-to-Repair (+12 Monate Gewährleistung bei Reparatur, R-09), DSA-Pflichten (R-01, R-16, R-21/23) und die 30-Tage-Preishistorie (§ 9a PrAG) außerhalb von Gutscheinen. Zudem konkurrieren `sicherheitsbericht.sh`, `ppc-vuln` und SOVECA, und `security.txt` `Expires:` fehlt im Pflichtenkalender. | Fristentabelle in Kap. 39 vervollständigen; Kap. 24 vor V-09 um R2R, DSA und § 9a PrAG ergänzen; ein einziges Schwachstellen-Werkzeug (Empfehlung: `ci/sicherheitsbericht.sh` + CRADiPa/SOVECA-Export, kein separates `ppc-vuln`) festlegen; `security.txt`-Verlängerung in den Pflichtenkalender ([46](../docs/46-lieferkette-sicherheitsnachweise.md)) aufnehmen; KI-Code-Lizenzprüfung in Kap. 46 definieren. |
+
+#### 1.3 Bereinigung von Kapitel-Widersprüchen (verhindert KI-Fehlimplementierungen)
+
+Wenn KI-Agenten einzelne Kapitel als Spezifikation lesen, erzeugen Altlasten widersprüchlichen Code. Folgende Konflikte sollten vor dem jeweiligen Arbeitspaket bereinigt werden:
+
+1. **Journal-Schreibweg:** Altlasten „Postausgang“ / „Journal-Quittung durch `ppc-ledger`“ in [04](../docs/04-dienste-api-mcp.md), [06](../docs/06-journal.md), [27](../docs/27-skalierung-nm.md), [36](../docs/36-release-zyklus-rueckfall.md) und [41](../docs/41-architektur-sicherheit-pruefung.md) zugunsten von `journal.buchen()` (O-79) entfernen; Eigentümer `ppc_ledger` vs. `ppc_migrate` (`ppc_migration`) vereinheitlichen.
+2. **Anlagenverzeichnis ([37](../docs/37-servicedienste-ideen.md) vs. [42](../docs/42-geschaeftsregeln-ablaeufe.md) §10):** Kap. 37 im Haupttext auf 4 Status (Grün/Orange/Rot/Grau) umstellen, Hash aus dem PDF entfernen (getrenntes signiertes Manifest) und überholten Verweis „keine CSV-Bestellung“ (O-84) korrigieren.
+3. **Feed-Alterung ([07](../docs/07-import-preis.md) vs. [47](../docs/47-ablaeufe-rueckfaelle.md) A-25 vs. [48](../docs/48-admin-aufgaben-lager-lieferanten.md)):** `2× Intervall` bei stündlichem Feed sperrt das gesamte externe Sortiment nach nur 2 h Ausfall. Einheitliche Regel empfohlen: *Warnung nach 2× Intervall (mind. 6 h), Bestellsperre erst nach 24 h (bzw. 48 h am Wochenende)*.
+4. **Lokale KI & Datenschutz ([07](../docs/07-import-preis.md), [22](../docs/22-datenschutz.md) vs. [34](../docs/34-ki-lokal.md)):** Widerspruch „KI bekommt keine Personendaten“ auflösen (tatsächlich verarbeitet sie Kundenmails/Anfragen lokal); veralteten Satz „keine DSFA nötig“ in [22](../docs/22-datenschutz.md) zugunsten von V-30 (5-Minuten-GPS) streichen.
+5. **USt-Rundung ([07](../docs/07-import-preis.md) vs. [12](../docs/12-buchfuehrung-bmd.md)):** Starre Formel `Netto = Brutto ÷ 1,20` für EU-OSS und Reverse Charge parametrisieren (klar definieren, ob Netto- oder Bruttopreis führend ist).
+6. **Sitzungs-/Code-Timeouts & Preis-Cache ([04](../docs/04-dienste-api-mcp.md), [05](../docs/05-daten-postgresql.md), [41](../docs/41-architektur-sicherheit-pruefung.md)):** Sitzungs-Leerlauf (30 min vs. 1 h/2 min), Übergabecode-TTL (15 min vs. 10 min) und Preis-Cache (`UNLOGGED` vs. In-Memory + `LISTEN/NOTIFY`) eindeutig festziehen.
+7. **mPAY24- & App-Altlasten:** Verbliebene mPAY24-Nennungen in [02](../docs/02-architektur.md) (ADR-33), [15](../docs/15-tests.md) (in 1.0.35 bereinigt), [32](../docs/32-selbstangriff-sicherheit.md) und `PPCShop/docs/abnahme.md` (in 1.0.35 bereinigt) sowie veraltete Zustell-App-Geräteschlüssel in [31](../docs/31-schnittstellentests-risiko.md)/[32](../docs/32-selbstangriff-sicherheit.md) und Erstattungs-Altlast in [24](../docs/24-rechtstexte.md) (O-49) bereinigen.
+8. **Monitoring-Takt ([31](../docs/31-schnittstellentests-risiko.md) vs. [33](../docs/33-ueberwachung-statusseite.md)):** 5-Minuten-Takt gegen < 10 min Laufzeit entkoppeln (leichte Health-Proben alle 2–5 min; tiefer Rauchtest stündlich; externe Partner-APIs nur passiv über echte Fehlerquoten statt 288 Testcalls/Tag überwachen; `cradipa-edge` und `ppc-ki` ins Monitoring aufnehmen).
+
+---
+
+### 2. Verbesserungen für Bedienbarkeit (UX), IT-Workflows und 1-Personen-Betrieb
+
+#### 2.1 Conversion- und Bedienbarkeits-Hebel (Entscheidungsvorschläge)
+
+1. **Persistenter Warenkorb für angemeldete Kunden ([47](../docs/47-ablaeufe-rueckfaelle.md) A-04, [05](../docs/05-daten-postgresql.md)):** Das Löschen des Warenkorbs 2 Minuten nach Tab-Schließen (oder nach Failover durch `UNLOGGED`-Sitzungen) widerspricht dem B2B-Einkaufsalltag (morgens zusammenstellen, nachmittags nach Rücksprache bestellen). *Vorschlag:* Warenkorb an `kunde_id` in einer normalen Tabelle 30 Tage speichern; Preise und Verfügbarkeit werden beim Öffnen der Kasse ohnehin neu berechnet (K-03), Reservierungen entstehen erst beim Bestellbutton.
+2. **Marktnahe Kleinpaket-Staffel & Vorziehen von X-04 ([09](../docs/09-lieferung.md), [37](../docs/37-servicedienste-ideen.md), [43](../docs/43-erweiterungskatalog.md)):** 25 € + 10 €/kg unter 100 € netto macht Zubehör und Zero-Touch-Toner-Nachbestellungen ohne Abnahmevertrag unwirtschaftlich. *Vorschlag:* Gestaffelte Kleinpaket-Pauschale (z. B. bis 2 kg / 5 kg) oder Sammelzustellung am regionalen Zustelltag (X-04).
+3. **B2B-Opt-out für Vor-Ort-Einrichtung ([35](../docs/35-verkauf-firmenfunktionen.md) SV-17):** Firmen mit eigener IT-Abteilung (Intune/Autopilot/MDM) kaufen Standard-Hardware oft ohne Vor-Ort-Setup. *Vorschlag:* Option „Nur Hardware (eigene IT)“ für freigeschaltete Firmenkonten.
+4. **Sofort-PDF für unverbindliche Listenpreis-Angebote > 1.000 € ([35](../docs/35-verkauf-firmenfunktionen.md) SV-02, [37](../docs/37-servicedienste-ideen.md)):** Da fast jeder Business-PC/Server > 1.000 € kostet, bremst die manuelle Freigabepflicht den Angebots-Konfigurator aus. *Vorschlag:* Freibleibende Richtangebote zum regulären Listenpreis (Mindestmarge erfüllt, keine Sonderwünsche) automatisch sofort senden; Admin-Freigabe erst bei Rabattwunsch, Sondertext oder > 5.000 €.
+5. **Onboarding-Reibung reduzieren ([35](../docs/35-verkauf-firmenfunktionen.md) SV-01):** Bei VIES-Stufe-2-Abweichungen (Schreibweise „GmbH“ vs. „Ges.m.b.H.“) Bestellung „unter Vorbehalt“ annehmen statt den Bestellbutton zu sperren. In Phase 3 (Private) bei 3DS2-Stripe-Zahlung Kontobestätigung über den Zahlungsnachweis ermöglichen. Einmal-Wiederherstellungscodes beim Passkey-Onboarding ausgeben.
+6. **Fehlende Fach-Edge-Cases schließen:**
+   - **Split-Zahlung (Kundenguthaben + Stripe/Überweisung)** explizit in [47](../docs/47-ablaeufe-rueckfaelle.md) A-05/A-09/A-20 modellieren (Reservierung, Freigabe nach 30 min, Rückerstattungs-Reihenfolge).
+   - **„Nahbereich auf Anfrage“** ([09](../docs/09-lieferung.md)) in Prüfkette K-12–K-15 und Aufgabenkatalog ([48](../docs/48-admin-aufgaben-lager-lieferanten.md)) ergänzen.
+   - **Zustellseite im Browser ([09](../docs/09-lieferung.md)):** Verschlüsselter Kurzzeit-Offline-Puffer (nur für die laufende Tour) für Funklöcher/Serverräume.
+   - **EU-B2B-Abos ([19](../docs/19-abos-hosting.md)):** Automatische quartalsweise UID-Wiederholungsprüfung für Reverse Charge; Dunning-Retry + Self-Service-Zahlungsmittelwechsel bei fehlgeschlagenem Einzug.
+   - **Geräteakte ([20](../docs/20-kundenkonto.md)):** Automatische +12-Monate-Gewährleistungsverlängerung nach RMA-Verbesserung (§ 10 Abs. 2a VGG); eigenes Feld `rechnungs_email` für abweichende Buchhaltungsadressen.
+
+#### 2.2 Entlastung im 1-Personen-Betrieb (Admin-Effizienz)
+
+1. **Sammel-Freigaben & Sammel-Tickets ([48](../docs/48-admin-aufgaben-lager-lieferanten.md)):** Statt für jede Preisfreigabe und jeden automatischen Lieferantenwechsel ein einzelnes IT-Ticket zu erzeugen: Bulk-Freigabe in der Admin-App, tägliche Sammel-Tickets (z. B. „Preisfreigaben 16.12.2026“) und reine Info-Protokollierung bei erfolgreichem Lieferantenwechsel innerhalb Kategorie 1 (ohne Terminverlust, Marge ≥ 5 %).
+2. **Distributor-Bestellbündelung (Cut-off-Batching):** Einzelbestellungen bis z. B. 15:00 Uhr je Distributor bündeln (spart Mindermengenzuschläge und Wareneingangs-Aufwand; Eilaufträge sofort).
+3. **Stufe 3 statt Stufe 4 bei Rückzahlung auf die Original-Zahlungsquelle ([13](../docs/13-administration.md), [42](../docs/42-geschaeftsregeln-ablaeufe.md)):** Erstattungen > 1.000 € zurück auf dieselbe Stripe-Zahlung oder dieselbe ursprüngliche Kunden-IBAN über **Stufe 3** (sofort mit Hardware-Key) erlauben; **Stufe 4** (24 h + Zweitgerät) auf abweichende/neue IBANs und eigene Bankdaten beschränken.
+4. **Architektur-Verschlankung (spart massiv Betriebs- und Wartungszeit):**
+   - **Valhalla-Routing-VM streichen:** PLZ-Fahrzeitmatrix vierteljährlich als Batch-Job rechnen und als statische Tabelle in PostgreSQL laden (spart 1 dauerhafte VM mit 32 GB Build-RAM).
+   - **`ppc-sealservice` ([49](../docs/49-siegeldienste-vertraege.md)) bis nach Phase 2 einfrieren**, um das Einzelentwickler-Budget auf den produktiven Shop zu konzentrieren.
+   - **Prozess-Konsolidierung:** Interne Dienste als Crates im modularen Monolithen `ppc-core` (mit Worker-Subkommandos) betreiben; harte Prozessgrenzen auf echte Sicherheitszonen (`sedat`, `ppc-payhook`, `ppc-mcp`, `ppc-signer`) begrenzen.
+
+---
+
+### 3. Weltweiter Benchmark führender und entstehender Shopsysteme
+
+Über die sechs Fallbeispiele aus Idee X-11 ([43](../docs/43-erweiterungskatalog.md)) hinaus zeigt der Vergleich mit den weltweit führenden und modernsten Commerce-Plattformen (Stand Ende 2026), wo PPCShop bereits überlegen ist (CRA-Transparenz, PQC-TLS, kryptografisches Journal, lokale DSGVO-KI, E-Rechnung ab Start) und welche bewährten Muster gezielt übernommen werden sollten:
+
+| Plattform / Vorbild | Weltweite Stärke (2025/2026) | Konkreter Nutzen für PPCShop | Einordnung |
+|---|---|---|---|
+| **Shopify Plus** (Global SaaS-Marktführer) | **Checkout Extensibility**, **Shopify Flow** (ereignisgesteuerte Regeln), native **B2B Company Profiles** und **Storefront MCP / Agentic Commerce** | Einheitliches B2B/B2C-Konto mit klarem Kontextwechsel (bereits in [53](../docs/53-vertriebsphasen.md)), konfigurierbare Freigabe-/Alarm-Regeln ohne Code-Deployment, Vorbereitung auf **Agentic Commerce**. | Teilweise vorhanden; Regel-Konfiguration & Agentic-Bridge ergänzen |
+| **Shopware 6** (DACH/EU-Standard) | **Rule Builder & Flow Builder**, starke DACH-Rechtssicherheit, **B2B Suite** (Angebots-Workflows, Kostenstellen, Schnellbestellung), Datensouveränität | Parametrische Preis-/Versand-/Freigaberegeln sauber datengetrieben statt hartcodiert; schneller B2B-Warenkorb-Upload (O-84) und teilbare Firmen-Warenkörbe. | Hoher Nutzen für Phase 2 & Stufe 4 |
+| **Medusa.js 2.0** (Führendes modernes OSS-Framework) | **Durable Execution / Saga-Workflow-Engine**: Mehrstufige Commerce-Abläufe (Reservieren → Zahlung → ERP/Beleg → Versand) mit automatischer Kompensation bei Fehler | Macht die 36 Rückfall-Abläufe aus [47](../docs/47-ablaeufe-rueckfaelle.md) in Rust strukturell wartbar: statt verteilter `if/else`-Fehlerpfade definierte, idempotente Workflow-Schritte mit expliziter Kompensationsfunktion und Zustands-Persistenz in PostgreSQL. | **Sehr hoher Architektur-Hebel** (Phase 1/2) |
+| **Saleor & commercetools** (Global API-first / MACH) | Strikt typisierte **Contract-First-APIs**, entkoppelte Event-Webhooks, Multi-Warehouse-Allokation | **OpenAPI-Codegenerierung** (`utoipa` in Rust → generierter C#-Client für die WPF-Admin-App), um Schema-Drift zwischen KI-generiertem Backend und Frontend auszuschließen. | **Sofort vor AP-6 einführen** |
+| **Adobe Commerce / OroCommerce** (Enterprise B2B) | Granulare **Firmenhierarchien**, Requisition Lists, **Quote-to-Order** mit Versions-Diff, abweichende Buchhaltungs-Kontakte | Abweichende `rechnungs_email` je Firma/Kostenstelle, geteilter Firmen-Warenkorb vor Freigabe, klare Diff-Ansicht bei Angebots-/Preisänderungen. | Geringer Aufwand, hoher B2B-Nutzen |
+| **Digitec Galaxus, Thomann & Amazon Business** (IT-/Technik-UX-Benchmarks) | **Parametrische Facettenfilter** (RAM, CPU, Anschlüsse, sofort ab Lager), **Content-/Community-Trust** (transparente Garantie-/Rücksendequoten), **Self-Service-RMA-Tracking**, **Quick-Order-Pads** | PPCShop hat die technischen Merkmale bereits als `jsonb` (`ppc-kompat`) und die Kunden-Geräte in der Geräteakte ([20](../docs/20-kundenkonto.md)) → **„Passt zu meinen Geräten“-Badge** + parametrische Filter + frühes RMA-Status-Tracking im Konto + **`endoflife.date`-API** für das Anlagenverzeichnis. | **Stärkstes IT-Alleinstellungsmerkmal** |
+| **Agentic Commerce 2026+ (Stripe ACP & MCP)** | Offener **Agentic Commerce Protocol (ACP)**-Standard (Stripe + OpenAI, Apache 2.0) mit **Shared Payment Tokens (SPT)** für KI-gestützte Einkaufsagenten | PPCShop setzt bereits auf **Stripe** (O-108) und **`ppc-mcp`** ([04](../docs/04-dienste-api-mcp.md)). Eine spätere ACP-Brücke auf `ppc-mcp` + `pay-stripe` macht PPCShop ohne Lock-in zukunftssicher für externe Einkaufsagenten (aufgenommen als **X-12** in [43](../docs/43-erweiterungskatalog.md)). | Zukunftsoption nach Phase 3 (X-12) |
+
+**Was PPCShop bewusst NICHT von Großsystemen übernimmt:** Kein Microservice-Zoo (Kubernetes, Kafka, Elasticsearch, Redis), keine unkontrollierte Drittanbieter-Plugin-Hölle (CRA-Lieferkettenrisiko!), kein Cloud-Lock-in und keine Weitergabe von Kundendaten an externe KI-Dienste.
+
+---
+
+### 4. Kontrolle des Ablauf- und Terminplans (100 % KI-Coding, 1 Solo-Reviewer)
+
+#### 4.1 Das Kernrisiko bei 100 % KI-Coding mit einem Prüfer
+
+Der bestehende Plan ([17](../docs/17-umsetzungsplan.md), [52](../docs/52-beratung-terminplan.md)) erkennt richtig, dass **nicht das Schreiben von Code, sondern Integration, Partnerabnahmen und Prüfung der Engpass sind**. Bei 100 % KI-Codegenerierung entstehen jedoch drei spezifische Risiken, die in [52](../docs/52-beratung-terminplan.md) noch nicht abgesichert sind:
+
+1. **Selbstprüfungs-Bias („KI prüft eigene KI“):** Wenn derselbe KI-Agent Code *und* Tests schreibt und Wolfgang nur bei roten Tests einen Bericht erhält (`abnahme.md`), bleiben geteilte Fehlannahmen (z. B. fehlende Autorisierungsprüfung, falsche Steuerregel, Race Condition) bei grüner CI unsichtbar.
+2. **Review-Ermüdung & Flaschenhals:** KI erzeugt in wenigen Stunden tausende Zeilen Rust/SQL/C#. Ein einzelner Entwickler mit 20 h/Woche kann diese Menge nicht gleichmäßig tief prüfen – ohne Risikoklassifizierung rutschen kritische Fehler durch oder der Rückstau stoppt den Fortschritt.
+3. **Multi-Agent- & Cross-Language-Drift:** Bei paralleler Arbeit mehrerer KI-Systeme (PPCShop in Rust/C#, CRADiPa, ShopTest) und fehlender Code-Generierung für Verträge (Rust ↔ C#, PPCShop ↔ CRADiPa) entstehen Integrationsfehler erst spät (wie CR-01, CR-02, CR-08 in [50](../docs/50-cradipa-anbindung.md) gezeigt haben).
+
+#### 4.2 Verbindliches Solo-AI-Governance-Modell (4 Regeln für jeden PR)
+
+1. **Dreistufiges Risiko-Review-Gate:**
+   - **Stufe A (CI-Gate, Stichprobe):** Dokumentation, Texte, Formatierung, reine Testerweiterungen ohne Produktivcode.
+   - **Stufe B (Cross-Model-Review + Abweichungsbericht):** Standard-CRUD, Templates, Feed-Parser, Katalog-Ansichten. **Zweites, unabhängiges KI-Modell** prüft den PR gegen Spezifikation, Sicherheit und Edge Cases; Wolfgang prüft nur die offenen Befunde und das Testergebnis.
+   - **Stufe C (Pflicht-Tiefenreview Wolfgang + Cross-Model + Vertragstest):** `SECURITY DEFINER`-SQL, Migrationen, Krypto/Signierdienst/Journal, Zahlung/Erstattung/BMD, Auth/Passkeys/Admin-Stufen, `sedat`-Regeln, CRA-Meldeweg. Maximal **ein** Stufe-C-PR gleichzeitig in Abnahme.
+2. **Contract-First gegen KI-Drift:** OpenAPI-Schema aus `ppc-core` (`utoipa`) generiert automatisch den C#-Admin-Client; SQL-Queries laufen verpflichtend in der CI gegen echtes PostgreSQL 18 (oder `sqlx`-Prüfung); bidirektionale Contract-Tests mit CRADiPa laufen bei jedem PR.
+3. **Pre-Deploy-Smoke-Test auch für K1/K2-Hotfixes:** Kein KI-generierter Hotfix darf nur mit isolierten Crate-Unit-Tests in Produktion ([36](../docs/36-release-zyklus-rueckfall.md) nachschärfen). Ein automatischer Smoke-Test (< 2 min mit PostgreSQL + Simulatoren) läuft zwingend *vor* dem Rollout, weil Fehlbuchungen im append-only-Journal nicht rückgängig zu machen sind.
+4. **Harte PR-Größenbegrenzung:** KI-PRs auf max. ~400–600 geänderte Produktivzeilen (ohne generierten Code/Tests) begrenzen, jeweils exakt an ein Arbeitspaket und konkrete Szenario-IDs gebunden.
+
+#### 4.3 Kritische Prüfung des Terminplans aus [52](../docs/52-beratung-terminplan.md)
+
+Die 78 Kalenderwochen in [52](../docs/52-beratung-terminplan.md) (Januar 2027 – Juni 2028) sind methodisch solide, weisen aber **vier konkrete Schwachstellen** auf:
+
+1. **Verdeckter Rückstand in Stufe 0 (`PPCShop/docs/stufe-0.md`):** In Woche 1–2 sind zentrale Betriebsgrundlagen noch offen (Staging, D2-Bereitschaftsknoten, `sedat-kern`, `ppc-probe`, SLSA/signierte Releases, echter WORM O-09, echter TSA V-39, Migrationen als `ADMIN_AKTION`). Gleichzeitig sollen in nur **8 Wochen (04.01.–26.02.2027)** AP-4, AP-5, AP-6, AP-7 *plus* Infrastruktur erledigt werden. **Bewertung:** Bei 20 h/Woche nur haltbar, wenn WORM (O-09), Steuerberatung (O-01) und Infrastruktur sofort entkoppelt werden – sonst rutscht Stufe 0 um 4–6 Wochen.
+2. **Fehlende gesetzliche Fixtermine im Zeitstrahl:** Der **BattVO-Stichtag 18.02.2027** (Entnehmbarkeit / Batteriepass) fehlt komplett; die bereits aktive **CRA-Meldepflicht (seit 11.09.2026)** muss als explizite Scope-Prüfung (O-43) schon im Januar 2027 geklärt sein.
+3. **Kapazitäts-Realismus (20 h vs. 10–12 h/Woche):** Im laufenden Tagesgeschäft eines IT-Einzelunternehmens sind dauerhaft 20 h/Woche über 18 Monate ohne Einbrüche (Kundennotfälle, Jahresabschluss, Urlaub) sehr ambitioniert. Bereits ab Phase 1 (Juni 2027) frisst der laufende Shop-Betrieb 3–5 h/Woche der Prüfzeit auf.
+4. **Einsparpotenzial durch Fokus (10–14 Wochen Gewinn):** Durch (a) Einfrieren von `ppc-sealservice` bis nach Phase 2, (b) Streichen der Valhalla-Dauer-VM, (c) Cross-Model-Review (halbiert Routine-Reviewzeit bei Stufe-B-PRs) und (d) automatischen Gesamttest (spart ~150 h Handprotokolle) lässt sich der kritische Pfad stabilisieren.
+
+#### 4.4 Empfohlener nachjustierter Ziel-Korridor (2 Szenarien)
+
+| Meilenstein | Inhalt & harte Voraussetzungen | Szenario A: **20 h/Woche** (optimiert mit Cross-Model-Review & Fokus) | Szenario B: **10–12 h/Woche** (realistischer IT-Alltag) |
+|---|---|---|---|
+| **M0 · Vorlauf & Rechts-Scope** | O-01 (BMD), O-09 (WORM-Zwischenlösung), O-43 (CRA-Scope), V-02 (Stripe), V-14 (ecosio), **BattVO-Prüfung (Stichtag 18.02.2027)** | **bis 28.02.2027** | **bis 28.02.2027** (gesetzl. Termin fix) |
+| **M1 · Stufe 0 (Intern)** | AP-4 bis AP-9, Staging, D2-Failover, D3-Restore + DSG-05, BMD-Testimport fehlerfrei, Saga-/Job-Queue-Basis, OpenAPI→C# | **Ende April 2027** *(statt 09.04. – +3 W. realistischer Infrastruktur-Puffer)* | **Ende Juni 2027** |
+| **M2 · Phase 1 (Direktkunden AT)** | Geschlossener Webshop, Einladung, Rechnung, E-Rechnung/ecosio, Bankabgleich, Rückabwicklung, CRADiPa-Blocker CR-01/02/08 behoben | **Juli 2027** *(statt 18.06.)* | **Oktober 2027** |
+| **M3 · CRA-Vollkonformität & Phase 2 (Firmen)** | Firmenanmeldung, Rechnung/Überweisung/SEPA/Stripe-Karte, **CRA-Akten + Meldeweg P-01 mit Vertretung + SD-06 komplett VOR 11.12.2027** | **November 2027** *(CRA-Stichtag 11.12.2027 sicher eingehalten)* | **CRA-Gate bis 30.11.2027 fix**; Phase 2 ggf. **Q1 2028** |
+| **M4 · Phase 3 (Öffentlicher Shop)** | Privatkunden, Stripe (Karte/Klarna/PayPal ≤ 1.000 €), Überweisung/SEPA, Widerrufsbutton (sichere IBAN!), BaFG-Check, Selbstangriff Kap. 32 | **März 2028** | **Q3 2028** |
+| **M5 · Stufe 3–5 (Logistik, lokale KI, Services)** | Zustellseite (mit Tour-Offline-Puffer), lokale KI-RAG, Firmenbudgets/Abos, Anlagenverzeichnis (`endoflife.date`), Zero-Touch, Erweiterungskatalog | **Q2–Q3 2028** | **Q4 2028 – Q1 2029** |
+
+**Steuerungsregel (Freitags-Check):** Jeden Freitag werden genau drei Kennzahlen gemessen: (1) geschlossene A-Szenario-IDs laut `tests/abdeckung.mjs`, (2) durchschnittliche menschliche Review-Zeit je PR (Ziel: < 45 min bei Stufe B, < 3 h bei Stufe C) und (3) Nacharbeitsquote durch KI-Fehler. Überschreitet die Nacharbeitsquote 25 % oder bleiben mehr als 2 PRs in der Abnahme liegen, wird die KI-Generierung pausiert, bis der Rückstau abgebaut und die Ursache als automatischer Vertragstest verankert ist.
+
+---
+
+### 5. Priorisierte Entscheidungsliste für Wolfgang Preier
+
+1. **Sofort (Sicherheit & Recht):** C-01 (IBAN im Widerrufsbutton absichern), C-02 (O-43 CRA-Portfolio einstufen + SD-06 planen), C-03 (BaFG-Trennung Eigenbau-PC vs. Shop), C-04 (BattVO 18.02.2027 prüfen).
+2. **Vor Stufe 0 (Betriebssicherheit):** A-01 bis A-06 (Journal/Audit-Trennung, DB-Timeouts, D2-Notfallskript, HTTP 503 bei Webhooks, Hash-Vertrag bereinigen, DLQ) sowie OpenAPI→C# und Cross-Model-Review-Gate aktivieren.
+3. **Vor Phase 1/2 (Umfang & UX):** Valhalla-VM streichen (Batch-Tabelle), `ppc-sealservice` bis nach Phase 2 einfrieren, persistenten Warenkorb, Sammel-Freigaben/Cut-off-Batching und Stufe-3-Original-Erstattungen freigeben.
+4. **Differenzierung (Phase 2/3 & Stufe 4):** Parametrische IT-Filter + „Passt zu meinen Geräten“, gestaffelte Kleinpaket-Pauschale (X-04 vorziehen), automatische Listenpreis-Angebote > 1.000 €, `endoflife.date`-Anbindung.
+
+Co-Autor: Google Antigravity (Gemini)
 
 ## Neuheiten: Verfahren für Förderanträge (Förder-Baukasten)
 
@@ -10696,6 +10870,23 @@ Erst nach deiner Entscheidung werden die Punkte in den Plan übernommen (dann Fa
 ## Änderungen
 
 Ab Fassung 1.0.1 gilt: Jede Änderung, gleich von wem sie kommt (Wolfgang Preier oder weitere Prüfer), wird hier mit Wer, Was und Wann dokumentiert und bekommt die nächste Versionsnummer (Patch + 1).
+
+### 1.0.35 – 2026-12-16
+
+Wer: Google Antigravity (Gemini) im Auftrag von Wolfgang Preier (Tiefenprüfung von ShopPlan 1.0.34 und PPCShop 0.8.4). Was:
+
+* **Neues Kapitel [54 Tiefenprüfung: Schwachstellen, weltweiter Benchmark und KI-Terminplan](../docs/54-tiefenpruefung-benchmark-ki-plan.md):**
+  * **Betriebssicherheit & Architektur (A-01 bis A-08):** Journal-/Audit-Trennung gegen globalen Schreib-Lock, DB-Timeouts & D2-Notfallskript gegen hängende Commits, HTTP 503 bei Webhooks im Schreibstopp, Hash-Vertrag-Bereinigung (Kap. 06 vs. 40), `seda-medien`-RAM-Entlastung & `sedat` Per-Route-Rate-Limit, Job-Queue mit Backoff/DLQ, Entkopplung `ppc-signer` Manifest vs. Tagessiegel, durchgängige Correlation-ID & sicheres Expand/Contract-Rollback.
+  * **Sicherheit, CRA & EU-Compliance (C-01 bis C-06):** IBAN-Eingabe im unauthentifizierten Widerrufsbutton absichern, CRA Art.-14-Meldepflicht (seit 11.09.2026) & SD-06-Lücke (`final_incident_1m`), BaFG-/EAA-Trennung (Eigenbau-PCs mit OS nicht von Kleinstunternehmen-Ausnahme gedeckt), BattVO-Stichtag 18.02.2027, 5a/10a-Firmware- & Klasse-I-Notified-Body-Risiko, fehlende Fristen in Kap. 39 sowie R2R/DSA/Omnibus-Lücken in Kap. 24; vollständige Liste bereinigungsbedürftiger Kapitel-Widersprüche.
+  * **UX, IT-Workflows & 1-Personen-Betrieb:** Persistenter Warenkorb (`kunde_id`), Kleinpaket-Staffel / X-04, B2B-IT-Opt-out für Vor-Ort-Einrichtung, automatische unverbindliche Listenpreis-Angebote > 1.000 €, Split-Zahlung & Nahbereich in Kap. 47/48, Offline-Tour-Puffer in der Zustellseite, Sammel-Freigaben/Cut-off-Batching, Stufe-3-Original-Erstattungen, Verschlankung (Valhalla-Batch statt Dauer-VM, `ppc-sealservice` bis nach Phase 2 einfrieren).
+  * **Weltweiter Benchmark:** Strukturierte Ableitungen aus Shopify Plus, Shopware 6, Medusa.js 2.0 (Saga/Durable Execution), Saleor/commercetools (Contract-First OpenAPI→C#), Adobe/OroCommerce, Digitec Galaxus/Thomann/Amazon Business und Agentic Commerce (Stripe ACP + `ppc-mcp`).
+  * **KI-Ablauf- und Terminplan (100 % KI-Coding, 1 Solo-Reviewer):** 3-Stufen-Risiko-Review-Gate mit Cross-Model-Review gegen Selbstprüfungs-Bias, Pre-Deploy-Smoke-Test auch für K1/K2, BattVO-Fixtermin 18.02.2027, realistischer Infrastruktur-Puffer für Stufe 0 und 2-Szenarien-Terminplan (20 h/Woche vs. 10–12 h/Woche).
+* **Kap. [52](../docs/52-beratung-terminplan.md) & [17](../docs/17-umsetzungsplan.md):** Solo-AI-Governance, BattVO-Meilenstein und Verweis auf Kap. 54 ergänzt.
+* **Kap. [43](../docs/43-erweiterungskatalog.md):** Erweiterungen X-12 (Agentic Commerce / Stripe ACP), X-13 (ESD-Lizenzen & CarePacks), X-14 („Passt zu meinen Geräten“ & parametrische IT-Filter) und X-15 (B2B-Vorabaustausch & Leihgeräte) aufgenommen.
+* **Kap. [15](../docs/15-tests.md):** Veralteten mPAY24-Eintrag (O-108) bereinigt.
+* **README.md, Kap. [00](../docs/00-uebersicht.md) & `gesamt/shopplan-gesamt.md`:** Auf Fassung 1.0.35 aktualisiert und Gesamtdokument neu erzeugt.
+
+Co-Autor: Google Antigravity (Gemini)
 
 ### 1.0.34 – 2026-12-16
 
