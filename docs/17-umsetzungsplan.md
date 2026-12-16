@@ -4,6 +4,8 @@
 
 Aktuelle Kapazitätsplanung und Partnerabhängigkeiten siehe [52](52-beratung-terminplan.md). Für bereits vertriebene Produkte die Meldebereitschaft [P-01](51-abnahme.md) sofort prüfen.
 
+**Vertriebsfreigaben gemäß [53](53-vertriebsphasen.md)** · Phase 1 nur persönlich freigeschaltete Direktkunden auf Rechnung. Phase 2 zusätzlich angemeldete Firmen mit Rechnung, Direktüberweisung, SEPA-Lastschrift und Visa über mPAY24. Phase 3 zusätzlich Laufkundschaft und Privatkunden mit Stripe, Klarna und PayPal, anfangs bis einschließlich 1.000 € brutto je Bestellung. Ältere Verweise auf Stufe 1 meinen die geschlossene Freigabe ab 1a, Firmenfunktionen folgen in 1b. Stufe 2 entspricht Phase 3.
+
 ## Arbeitsweise
 
 Der Code wird mit KI-Werkzeugen (Cursor, Claude, ChatGPT) geschrieben; Programmieren und Gestalten geschieht online, die KI im Betrieb des Shops bleibt lokal ([34](34-ki-lokal.md)). Ein Modul durchläuft in **einer Woche** Code, Einheiten- und Modultests, Praxistest auf Staging und Prüfung auf Sicherheitsfehler. Gegenüber 0.4.1 ist der Umfang deutlich größer (Verträge, SEPA, OSS, Pakete, Marktpreise, Marketing, Belegvorlagen, seda 0.3). Daraus werden **16 Modulwochen** plus eine Abstimmungswoche, dazu die Wochen 17 bis 21 für Zustellung im Browser, KI, Firmenfunktionen und Servicedienste. **Die Handy-Apps sind auf später verschoben** (Vorgabe 7.12.2026, [25](25-kunden-app.md)); ihre vier Wochen kommen erst nach Start 5 und nur bei Bedarf. Weil seda unverändert bleibt, entfällt die seda-Arbeit in Woche 7. Erfahrungswert aus dem Review: Mit Puffer ist eher mit dem Anderthalbfachen zu rechnen.
@@ -15,8 +17,8 @@ Was keine KI verkürzt, sind Antworten und Freigaben von Partnern. Die Vorlaufpu
 | Nr. | Partner | Was | benötigt für |
 |---|---|---|---|
 | V-01 | Steuerberatung | Importmodell, Kontenplan, Steuercodes, Übergabeweg, Testmandant (O-01, O-05, O-07) | Woche 6, Start 0 |
-| V-02 | Stripe | Konto, Identitätsprüfung, Testzugang; prüfen, welche Zahlarten (Karte, eps, Apple Pay, Google Pay) Stripe für PPC in Österreich freischaltet | Woche 12 |
-| V-03 | mPAY24, hobex | Vergleichsangebote (O-22), **erst wenn Stripe läuft und noch Bedarf besteht** | später |
+| V-02 | Stripe, Klarna, PayPal | Je Anbieter Identitätsprüfung, Vertrag, Testkonto, Rückmeldungen, Abrechnung und Erstattung klären | vor Phase 3 |
+| V-03 | mPAY24 | Visa-Vertrag, Testzugang und Abrechnung (O-22), unabhängig von Apps und Stripe | vor Phase 2 |
 | V-04 | Sparkasse | EBICS-Vertrag (camt.053/054, pain.001, pain.008), INI-Brief, Konditionen Lastschrift (O-14); **erst 2027**, bis dahin Dateiaustausch über George (O-87) | 2027 |
 | V-05 | WKO | PPWR, Werkverkehr, ARGE Versandhandel, Verpackungslizenz, § 18 FAGG (O-03, O-04, O-08, O-19, O-23) | Start 1 und 2 |
 | V-06 | Paketdienst | Vertrag und Schnittstelle (O-15); **Schnittstelle erst 2027**, bis dahin Geschäftskundenportal (O-87); Vertrag vor Stufe 2 | Vertrag vor Stufe 2, Schnittstelle 2027 |
@@ -51,8 +53,9 @@ Die Prüfung von 1.0.4 (RV-011) hält den Zeitplan für zu optimistisch. Das sti
 | Stufe | Inhalt | Abnahmekriterien (Auszug) |
 |---|---|---|
 | **0 Fundament und interne Auftragsabwicklung** | Datenmodell, Journal, Preise, Belege, BMD, Sicherung und Wiederherstellung | Hash-Vektoren bestanden (Kap. 40); Testimport bei der Steuerberatung fehlerfrei; Wechsel auf D2 und Wiederherstellung aus D3 je einmal geübt; Löschregister nachgespielt (DSG-05) |
-| **1 Geschlossener Firmenkundenshop** | bestehende Kunden, Angebote, Rechnung, Überweisung, Kundenakte, persönliche Lieferung | E-Rechnung über ecosio an die Steuerberatung angenommen (T3); Admin-Stufen 3 und 4 getestet; Rechtstexte Firma geprüft |
-| **2 Öffentlicher Webshop** | Stripe, Privatkunden, Pflichtangaben, Rücktritt, **Erstattung**, Sicherheitsabnahme | echte Zahlung und Erstattung über Stripe (T3); Widerrufsbutton; Selbstangriff (Kap. 32) mit Status „getestet“; BaFG-Rolle geklärt |
+| **1a · Phase 1 Direktkunden** | Geschlossener Webshop, persönliche Freigabe, nur Rechnung, Kundenakte, persönliche Lieferung | Rechnung bis BMD, E-Rechnung über ecosio (T3), Admin-Stufen 3 und 4, alle für zugelassene Kunden nötigen Rechtstexte, Rückabwicklung und Sicherheitsprüfung |
+| **1b · Phase 2 Firmen** | Registrierung, Anmeldung, Rechnung, Direktüberweisung, SEPA-Lastschrift, Visa über mPAY24 | Firmenprüfung, Bank und mPAY24 mit Zahlung und Rückabwicklung (T3), Phase 1 erneut geprüft |
+| **2 · Phase 3 öffentlicher Webshop** | Laufkundschaft und Privatkunden, Stripe, Klarna, PayPal, Limit gemäß [53](53-vertriebsphasen.md) | Je Anbieter Zahlung und Erstattung (T3), Grenztests, Widerrufsbutton, Kap. 32 getestet, BaFG-Rolle geklärt, Phasen 1 und 2 erneut geprüft |
 | **3 Logistik und Automation** | QR-Etiketten (zwei Referenzarten), Zustellseite, Routen, Lieferstatus, Lieferantenimporte | DSFA Standort (V-30); gedrucktes Etikett gescannt (ETI-05); Übergabecode in drei Browsern |
 | **4 Firmenfunktionen und lokale KI** | Budgets, Freigaben, Listen, Abos, Konfigurator, Assistenz | KI-Prüfsatz mit strukturierter Prüfung bestanden; Shop läuft mit abgeschalteter KI vollständig |
 | **5 Erweiterte Servicedienste** | Anlagenverzeichnis, Nachbestellung, danach Erweiterungskatalog ([43](43-erweiterungskatalog.md)) | Prüfpaket mit lokalem Prüfprogramm; Bedingungen R-46 veröffentlicht |
@@ -104,9 +107,9 @@ Die alten Startnummern 0 bis 5 entsprechen diesen Stufen. Die Wochenangaben „n
 | 7 | Seiten | seda 0.2.4 einrichten (zwei Instanzen), externe Status-VM und `status.ppcshop.online`, ppc-sitegen, ppc-pubd, Layout-Vertrag, Produkt- und Paket-Template mit Pflichtblöcken, Medien (Bilder, 3D), Inhalte aus Markdown | KAT-01 bis KAT-09, SED-01 bis SED-05 |
 | 8 | Konto | ppc-edge mit sedat-kern bzw. hinter sedat-dienste (O-60), Passkeys, Firmen und Firmenbenutzer, Kundenakte, Widerruf ohne Anmeldung, DSGVO, ALTCHA; **Kontobestätigung** (Admin, WhatsApp, UID; KI-Anruf später), mehrere Lieferadressen und Packstationen (SV-01, SV-23) | KON-01 bis KON-12, SEC-02, SEC-03 |
 | 9 | Kasse | Warenkorb, Kasse, Pflichtinformationen, Zahlart-Rabatte, Lieferprognose, Kompatibilitätswarnung, UID Stufe 2, Bestellbutton, Bestätigung; Geräte nur komplett mit Einrichtung und Lieferung vor Ort (SV-17), Servicezeiten und Betriebsurlaub (SV-21); **Kassenstand mit Prüfsumme, Prüfkette K-01 bis K-20, Änderungsdialog, Fristenlauf und Reservierungen mit Ablaufzeit** ([47](47-ablaeufe-rueckfaelle.md)) Seit 1.0.18: Lieferantenwechsel bei Ablehnung, „kein Lieferant mehr“ mit Kundenmitteilung (RF-22 bis RF-31). | KAS-01 bis KAS-16, RUE-01 |
-| 10 | Lieferung | Zustell-API, Paketseite und QR-Etikett mit Pinguin, **Zustellseite im Browser** (Grundfunktionen), Signierseite, **Zustellstaffel mit PLZ-Fahrzeittabelle und Anzeige im Konto**, Abstellen mit Foto, Touren, Lieferstörungen, Wareneingangskontrolle | LIE-01 bis LIE-05, LIE-08 bis LIE-10 → **Start 1: Firmen- und Direktkunden auf Rechnung** |
+| 10 | Lieferung | Zustell-API, Paketseite und QR-Etikett mit Pinguin, **Zustellseite im Browser** (Grundfunktionen), Signierseite, **Zustellstaffel mit PLZ-Fahrzeittabelle und Anzeige im Konto**, Abstellen mit Foto, Touren, Lieferstörungen, Wareneingangskontrolle | LIE-01 bis LIE-05, LIE-08 bis LIE-10 → **Start 1a: Direktkunden ausschließlich auf Rechnung** |
 | 11 | Verträge | Abos, Hosting, Colocation, Abrechnungslauf, SEPA-Mandate, pain.008, Rücklastschriften, Mahnwesen, Kunden- und Leistungssperre | VER-01 bis VER-08, SEP-01 bis SEP-04, MAH-01 bis MAH-04 |
-| 12 | Online-Zahlung | **Zahlungs-API `ppc-pay` mit Plugin-Protokoll**, Plugin `pay-stripe`, Simulator-Plugin, ppc-payhook, Erstattungen nur per pain.001 mit vereinbartem Erstattungsweg, Rückbuchungen | ZAH-01 bis ZAH-06, ZAH-10, ZAH-11 |
+| 12 | Online-Zahlung | 12a vor Phase 2 · ppc-pay, pay-mpay24 für Visa, payhook und Simulator. 12b vor Phase 3 · Stripe, Klarna, PayPal, harte Bruttogrenze. Jeweils Abgleich, Erstattungen gemäß Kapitel 42 und Rückbuchungen. | ZAH und PH je Zahlungsweg |
 | 13 | Rückgaben, Support | Widerruf-Ablauf, Rückgabe, Entsorgung, Datenlöschung, Gutschrift mit Auszahlung, RMA, Ticketsystem-Stub, Zeitleiste | RUE-01 bis RUE-10, SUP-01 bis SUP-03, LIE-07 → **Start 2: Privatkunden online** |
 | 14 | Marketing | Newsletter und Alarme mit Double-Opt-in, Preisvergleich-Feeds, Sitemap, strukturierte Daten, ppc-stats; installierbare Web-App für Windows und Mac (O-51) | ALA-01 bis ALA-06, MKT-01 |
 | 15 | Pakete, Marktpreise | Paket-Editor vollständig, automatische Auspreisung, ppc-crawl mit ersten Quellen, Marktpreise in der Admin-App, Kompatibilität in Shop und Paket-Editor | PAK-01 bis PAK-04, MKT-02, MKT-03, KOM-02 |
@@ -118,13 +121,13 @@ Die alten Startnummern 0 bis 5 entsprechen diesen Stufen. Die Wochenangaben „n
 | 19 | Firmen und Angebote | **Angebotsanfrage aus dem Warenkorb ohne Anmeldung** mit PDF und KI-Mail, **KI-Angebots-Konfigurator** ([37](37-servicedienste-ideen.md)), **Merk- und Bestelllisten** mit Nummer, **Budgets und Freigaben** (Freigaberecht je Account hinterlegt und im Konto angezeigt; Entscheider, Kunden-Admin und PPC-Admin gleichgestellt), **Mail-Bestellung** per KI als Warenkorb-Entwurf (SV-02 bis SV-05); Vergleichslisten (SV-11) nur Daten, Anzeige in der nächsten Version | VK-01 bis VK-10, KI-06 bis KI-10 |
 | 20 | Verkaufshilfen | **Gutscheine und Aktionscodes**, **Bewertungen mit 1 bis 5 Pinguinen**, **Zubehör und Zusatzleistungen im gemeinsamen Block „passt dazu“** (Admin und KI, SV-10 = SV-17), Lagerbericht und Abwertung für das eine Lager; Lagerwahl und Inventur je Lager erst mit dem zweiten Lager (Umlagerung mit Transit ist seit PPCShop 0.6.0 gebaut) ([38](38-mehrere-laeger-aufwand.md)) (SV-08, SV-10, SV-12, SV-16, SV-17) | VK-11 bis VK-28, LAG-03 bis LAG-05 (LAG-01, LAG-02, LAG-06 erst mit dem zweiten Lager) → **Start 4: Verkaufs- und Firmenfunktionen** |
 | 21 | Servicedienste | **Anlagenverzeichnis** (Geräte-Erfassung durch den Kunden, Unterstützungsende mit Quelle, Quartalsbericht PDF/A mit Siegel und Prüfseite, Angebotsentwürfe), **Zero-Touch-Nachbestellung** (Codes, mobile Bestellseite, Etikett) ([37](37-servicedienste-ideen.md)) | DZ-01 bis DZ-06, ZT-01 bis ZT-05 → **Start 5: Servicedienste** |
-| später | Handy-Apps | iPhone- und Android-App nach [25](25-kunden-app.md), rund 4 Wochen, nur bei Bedarf; mPAY24-Plugin nur bei Bedarf | APP-01 bis APP-09 |
+| später | Handy-Apps | iPhone- und Android-App nach [25](25-kunden-app.md), rund 4 Wochen, nur bei Bedarf | APP-01 bis APP-09 |
 
 **Start 0** (nach Woche 6): Direktkunden werden in der Admin-App erfasst, Rechnungen und E-Rechnungen kommen aus dem System, das Journal läuft mit Siegeln, der erste BuErf-Monat geht an die Steuerberatung. Kein öffentlicher Shop.
 
-**Start 1** (nach Woche 10) setzt voraus: Testimport bei der Steuerberatung fehlerfrei, Rechtstexte geprüft, Verpackungslizenz geklärt, **Modulwochen H1 und H2 abgeschlossen, Registrierungen gültig (V-43), Eigenbau-Modelle nach H-01 freigegeben (V-42)**.
+**Start 1a** (nach Woche 10) setzt voraus: Testimport bei der Steuerberatung fehlerfrei, Rechtstexte geprüft, Verpackungslizenz geklärt, **Modulwochen H1 und H2 abgeschlossen, Registrierungen gültig (V-43), Eigenbau-Modelle nach H-01 freigegeben (V-42)**.
 
-**Start 2** (nach Woche 13) setzt zusätzlich voraus: Stripe freigeschaltet, Widerrufsbutton und Erstattung getestet.
+**Start 1b** nach Modul 11 und 12a setzt die Firmenprüfung und alle vier Firmenzahlarten voraus. **Start 2** nach 12b und 13 öffnet Phase 3 erst nach Zahlung, Rückabwicklung und Grenzproben für alle drei Anbieter. Relevante Teile aus Modul 13 für Rücktritt, Support und Korrekturen bereits vor dem ersten betroffenen Verkauf vorziehen.
 
 **Jeder Start, jeder Monats-Release und jeder Umbau** setzt einen vollständig erfolgreichen Gesamttest voraus ([26](26-gesamttest.md)). **Fehlerbehebungen** (Betrieb verhindert oder behindert) gehen sofort mit den Einheiten-Basistests hinaus; ein Gesamttest folgt nur bei Hinweis auf andere Teile. Jedes Update lässt den Rückfall auf die Vorversion zu ([36](36-release-zyklus-rueckfall.md)). Vor Start 0 wird der Rückfall einmal getestet (REL-01 bis REL-06).
 

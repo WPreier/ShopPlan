@@ -17,7 +17,7 @@ Auswahl international etablierter Shops und Plattformen nach passendem Ablauf. K
 
 ## P-05 · Chat als Zugang zum bestehenden Vorgang
 
-**Pilot ab Stufe 1.** Neben dem Vergleich „Frage zu diesen Artikeln“ anbieten. Gast wählt, welche Artikel und technische Angaben er teilt. Kein automatischer Zugriff auf Verlauf oder Bestellungen. Vor dem Senden Vorschau und Antwortzeit anzeigen. Außerhalb der Bürozeit ehrliche asynchrone Anfrage mit Empfangsnummer. AP-4 übergibt eine pseudonyme Referenz an den Ticketdienst aus [11](11-support-nachverfolgung.md). Bleibt dessen Quittung aus, bleibt die Anfrage in der lokalen Warteschlange und der Kunde sieht den Eingang. Ein erneuter Versuch erzeugt kein zweites Ticket.
+**Beratung ab Phase 1 für eingeladene Kunden, für öffentliche Gäste ab Phase 3.** Neben dem Vergleich „Frage zu diesen Artikeln“ anbieten. Gast wählt, welche Artikel und technische Angaben er teilt. Kein automatischer Zugriff auf Verlauf oder Bestellungen. Vor dem Senden Vorschau und Antwortzeit anzeigen. Außerhalb der Bürozeit ehrliche asynchrone Anfrage mit Empfangsnummer. AP-4 übergibt eine pseudonyme Referenz an den Ticketdienst aus [11](11-support-nachverfolgung.md). Bleibt dessen Quittung aus, bleibt die Anfrage in der lokalen Warteschlange und der Kunde sieht den Eingang. Ein erneuter Versuch erzeugt kein zweites Ticket.
 
 **Berater.** Arbeitsliste nach Frist und Risiko, mit Zuständigem, letzter Nachricht, offener Frage und nächstem Termin. Bei Übernahme automatische Antworten für diesen Fall pausieren. Antwort enthält vergleichbare Karten mit Bruttopreis, Lieferfenster, Supportende, Kompatibilitätsgrund und Quelle. Revision vor Übernahme in die Kasse neu prüfen. Änderungen einzeln erklären und bestätigen lassen. Bestellung, Zahlung, Storno und Rücktritt bleiben direkt erreichbar. Die Rücktrittserklärung im Gespräch sofort zur Bearbeitung markieren und ursprünglichen Eingang sichern.
 
@@ -56,16 +56,17 @@ Annahme ab 04.01.2027 pro Woche 20 Stunden von Wolfgang für Prüfung und Freiga
 
 | Zeitraum | Lieferumfang und Abhängigkeit | Entscheidung am Ende |
 |---|---|---|
-| 16.–31.12.2026 | P-01 sofort, V-01/02/09/10/14/44 starten, Partnertermine und Vertretung klären | Meldungen auch ohne Shop möglich, offene Rechtsfragen terminiert |
+| 16.–31.12.2026 | P-01 sofort, V-01/02/03/04/09/10/14/44 starten, Partnertermine und Vertretung klären | Meldungen auch ohne Shop möglich, offene Rechtsfragen terminiert |
 | 04.01.–26.02.2027 · 8 Wochen | AP-5 und AP-4 in getrennten PRs, dann AP-6, AP-7 vorbereiten. Testmandant, TLS, echte Siegeldienste, Wiederherstellung parallel | Interner Durchlauf mit Auftrag, Ticket, Beleg, Bankabgleich und D3-Probe |
 | 01.03.–09.04. · 6 Wochen | AP-7 abschließen, AP-8/9 gemäß freigegebenem Zuschnitt einplanen. BuErf nach O-01/O-25, Staging, D2-Wechsel | Stufe 0 nur mit abgenommenem BMD-Import und Wiederanlauf |
-| 12.04.–18.06. · 10 Wochen | Geschlossener AT-Firmenpilot, ecosio, Rechnung, persönliche Lieferung, menschlicher Chat | Stufe 1 nach realer E-Rechnung und kompletter Korrekturprobe |
-| 21.06.–24.09. · 14 Wochen | Privatkunden AT, Stripe, Rücktritt, Support, Barrierefreiheit, Produktpflichten, SD-05/06 und unabhängige Sicherheitsprüfung | Stufe 2 frühestens 24.09. nach echter Zahlung und Erstattung, Rechts- und Betriebsfreigabe |
-| 27.09.–19.11. · 8 Wochen | Versandautomation, Retouren, Standorte, Rückruf, CRA-Akten und Nachprüfung aller aktiven Varianten | Stufe 3. Fehlende Akte sperrt betroffene Angebote vor dem 11.12.2027. |
+| 12.04.–18.06.2027 · 10 Wochen | Geschlossener AT-Webshop, Einladungen, Rechnung und Bankabgleich, ecosio, Rücktritt, Korrekturprobe und Support | **Phase 1 am 18.06.2027** nach Freigabe 1a |
+| 21.06.–24.09.2027 · 14 Wochen | Firmenregistrierung, Anmeldung, Rechnung, Direktüberweisung, SEPA und Visa über mPAY24 | **Phase 2 am 24.09.2027** nach Freigabe 1b |
+| 27.09.–19.11.2027 · 8 Wochen | Versandautomation und Rückruf vorbereiten, CRA-Akten und Nachprüfung aller aktiven Varianten | Fehlende Akte sperrt betroffene Angebote vor dem 11.12.2027. Stufe 3 erst nach Stufe 2 aktivieren. |
 | 22.11.–31.12. · 6 Wochen | Puffer für Nacharbeit, Partner, eingeschränkten Feiertagsbetrieb und CRA-Stichtag | Keine neuen Länder während offener Pflichtfälle |
-| 03.01.–25.02.2028 · 8 Wochen | Firmenbudgets, Abos, Konfigurator und lokale Assistenz einzeln freischalten | Stufe 4 nur nach Abschaltprobe |
-| 28.02.–21.04.2028 · 8 Wochen | Anlagen, Nachbestellungen und Servicepaket. Weitere EU-Länder einzeln nach P-04 | Stufe 5 nach Prüfpaket und Servicebedingungen |
+| 03.01.–10.03.2028 · 10 Wochen | Laufkundschaft und Private, Stripe, Klarna, PayPal, Bruttogrenze, Barrierefreiheit, Erstattung und Sicherheitsabnahme | **Phase 3 am 10.03.2028** nach Freigabe 2. Anschließend Stufe 3 nach Logistikprobe. |
+| 13.03.–05.05.2028 · 8 Wochen | Firmenbudgets, Abos, Konfigurator und lokale Assistenz einzeln freischalten | Stufe 4 nur nach Abschaltprobe |
+| 08.05.–30.06.2028 · 8 Wochen | Anlagen, Nachbestellungen und Servicepaket. Weitere EU-Länder einzeln nach P-04 | Stufe 5 nach Prüfpaket und Servicebedingungen |
 
-68 Kalenderwochen einschließlich sechs Wochen Reserve gegenüber dem bisherigen Richtwert von 48 Modulplanwochen. Kein zugesagter Liefertermin. 38 Wochen bis zum öffentlichen Pilot ergeben 608 geplante Stunden ohne Reserve. Bei nur zehn Stunden pro Woche und gleicher Reservequote verdoppelt sich die kapazitätsgebundene Dauer. Externe Wartezeit zusätzlich rechnen, soweit sie den kritischen Pfad trifft. Gesetzliche Termine bleiben fest.
+78 Kalenderwochen einschließlich sechs Wochen Reserve gegenüber dem bisherigen Richtwert von 48 Modulplanwochen. Kein zugesagter Liefertermin. Für den öffentlichen Start sind zehn zusätzliche Wochen veranschlagt. Bei 16 planbaren Stunden je Arbeitswoche ergeben sich bis dahin 896 Stunden in 56 Arbeitswochen zuzüglich sechs Pufferwochen. Bei nur zehn Stunden pro Woche und gleicher Reservequote verdoppelt sich die kapazitätsgebundene Dauer. Externe Wartezeit zusätzlich rechnen, soweit sie den kritischen Pfad trifft. Gesetzliche Termine bleiben fest.
 
 Kapazitätsprobe für die ursprünglichen 451 Einzelfälle bei angenommenen 20 Minuten je manueller Erstprobe ergibt rund 150 Stunden oder 25 Wochen mit sechs Abnahmestunden. Fehlerwiederholungen, weitere Varianten und Partnertermine kommen hinzu. Daher ab Januar wöchentlich testen. Jeden Freitag Reststunden durch verfügbare Wochenstunden teilen, spätesten Partnertermin berücksichtigen und bei Überlauf zuerst Komfortfunktionen verschieben.

@@ -36,7 +36,7 @@ Ziel: **Jede Funktion, jede API und jedes MCP-Werkzeug wird automatisch geprüft
 | Umgebung | Zweck | Besonderheiten |
 |---|---|---|
 | lokal | Entwicklung | Container für PostgreSQL, Mailpit; Zahlungsanbieter als Stub |
-| Staging | alle automatischen Tests, KI-Prüfung | eigene VMs, Daten anonymisiert; Stripe-**Testmodus**, Simulator-Plugin `pay-sim`, später mPAY24-Testsystem, EBICS-Testzugang bzw. EBICS-Simulator; Testuhr aktiv |
+| Staging | alle automatischen Tests, KI-Prüfung | eigene VMs, Daten anonymisiert; Stripe-**Testmodus**, Simulator-Plugin `pay-sim`, mit Testzugängen für mPAY24, Klarna und PayPal, EBICS-Testzugang bzw. EBICS-Simulator; Testuhr aktiv |
 | Produktion | Betrieb | nur lesende Prüfungen (Erreichbarkeit, Zertifikat, Siegel vorhanden); **keine** Testkäufe |
 
 ## Testdoppel für externe Partner
@@ -77,3 +77,5 @@ Alle Dienste beziehen die Zeit über eine Schnittstelle `Uhr`. In Staging-Builds
 - Abdeckung je Rust-Crate über `cargo llvm-cov`. Ziel: 80 % für ppc-core, 95 % für Kalkulation, Steuer, Journal und Belegnummern.
 - Anteil der Szenarien aus `szenarien.md`, die automatisch laufen. Ziel: 100 % der Priorität A, 90 % insgesamt.
 - Zeit vom Fehlerbericht der KI-Prüfung bis zum reproduzierenden Test.
+
+Co-Autor: OpenAI Codex

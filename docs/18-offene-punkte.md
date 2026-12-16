@@ -19,7 +19,7 @@
 | O-19 | ~~Rücktrittsausnahme für Pakete~~ **entschieden 6.12.2026:** Pakete nur für Firmen, dafür kein Rücktrittsrecht | – | erledigt |
 | O-20 | ~~„200 km“: Luftlinie oder Straße~~ **geklärt 6.12.2026:** rund 200 Straßenkilometer oder 2,5 Stunden durchschnittliche Fahrzeit; Zustellung ab 100 € netto; Nahbereich 30 km bzw. 30 Minuten auf Anfrage | – | erledigt |
 | O-21 | ~~Qualifizierter Zeitstempel~~ **entschieden 8.12.2026: ja**, wie bei einer Registrierkasse: Tagessiegel zusätzlich mit qualifiziertem eIDAS-Zeitstempel eines Vertrauensdiensteanbieters (V-39) | – | erledigt |
-| O-22 | Angebot und Vertrag mPAY24 (eps, Karten, Wero, Gebühren, Testsystem): **erst nötig, wenn Stripe läuft und noch Bedarf besteht** (O-48, Vorgabe 7.12.2026) | mPAY24 | später |
+| O-22 | Vertrag, Visa-Freischaltung, Testzugang und Abrechnung vor Firmenstart | mPAY24 | Phase 2 |
 | O-23 | ARGE Elektroaltgeräte Versandhandel | WKO | V-05 |
 | O-24 | Schnittstelle zum externen Ticketsystem: **Vorschlag 8.12.2026** in Kap. 11 (Abschnitt „Ticketschnittstelle“); Wolfgang setzt sie im Ticketsystem selbst um | Wolfgang Preier | vor Stufe 1 |
 | O-25 | BMD: Import auslösbar? Rückmeldung maschinell? Brücke auf dem BMD-Server? | BMD, Steuerberatung | V-01 |
@@ -44,7 +44,7 @@
 | O-44 | ~~Open-Source-Lizenz~~ **entschieden 6.12.2026: Apache-2.0 für Code, CC0 für Dokumentation, CRA-Seite und Rechtshinweise**; Lizenzdateien angelegt | – | erledigt |
 | O-45 | ~~Leasing an Firmen~~ entfällt (kein Leasing, O-38) | – | – |
 | O-47 | ~~HSTS und Sicherheits-Header für `www` und `medien`~~ **erledigt 6.12.2026**: sedat 0.2.1 bis 0.2.4 | – | erledigt |
-| O-48 | Aufteilung der Zahlarten: zuerst nur Stripe; mPAY24-Plugin **8.12.2026: Inhalt des späteren App-Pakets** bzw. erst bei Bedarf | Wolfgang Preier | später, mit der App |
+| O-48 | **Reihenfolge entschieden 16.12.2026** gemäß [53](53-vertriebsphasen.md). Vertragliche Anbindung und Testkonten für Stripe, Klarna und PayPal klären. | Wolfgang Preier | vor Phase 3 |
 | O-49 | ~~Rücktritt nach Kartenzahlung ohne Zustimmung zur Überweisung~~ **erledigt 1.0.5:** Erstattung dann über den ursprünglichen Anbieter; jedes Plugin kann erstatten ([42](42-geschaeftsregeln-ablaeufe.md)); Formulierung der Vereinbarung R-41 bleibt bei der Rechtsprüfung | Rechtsprüfung | V-09 |
 | O-50 | ~~Technik der Kunden-App~~ **entschieden 6.12.2026: SwiftUI und Jetpack Compose**, angebunden über API bzw. MCP und damit austauschbar | – | erledigt |
 | O-51 | ~~Windows und Mac~~ **entschieden 6.12.2026: installierbare Web-App** | – | erledigt |
@@ -105,3 +105,5 @@
 | O-106 | ~~Teile von Kap. 44 bis 46 an CRADiPa abgeben~~ **entschieden 10.12.2026, 01:50 (Wolfgang Preier):** ja, wie in [50](50-cradipa-anbindung.md) Abschnitt 2 | – | erledigt |
 
 Entfallen gegenüber 0.4.1: O-10 (Hosting bei Malama, das Rechenzentrum stellt PPC selbst), O-11, O-16, O-17 (Barcode-Erkennung, jetzt eingebundene Bibliothek).
+
+Co-Autor: OpenAI Codex

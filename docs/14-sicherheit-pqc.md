@@ -39,7 +39,7 @@ Siegel, Manifeste, Releases und BuErf-Pakete signiert `ppc-signer` mit eigenen S
 | Admin-PC (Windows, .NET 10) → `admin` | X25519MLKEM768: Windows 11 24H2/25H2 kann die hybride Gruppe in Schannel seit dem Update vom 26.5.2026 (KB5089573), **standardmäßig aus**; auf allen Admin-PCs per Gruppenrichtlinie „ECC Curve Order“ bzw. `Enable-TlsEccCurve` einschalten (nicht mit dem alten FIPS-Modus vereinbar) | X25519 | Test in Modulwoche 1; sobald alle Admin-PCs hybrid aushandeln, Rückfall für `admin` abschalten |
 | Dienst → Dienst (beide Seiten eigen) | X25519MLKEM768 | – | **kein Rückfall**: beide Seiten sind eigener Code |
 | PostgreSQL | X25519MLKEM768 (OpenSSL 3.5) | X25519 | nur bis zur Umstellung der Client-Bibliothek; Datum im Betriebshandbuch |
-| Bank (EBICS), Stripe, mPAY24, ecosio, Paketdienst | was der Partner anbietet, hybrid bevorzugt | klassisch | erlaubt, der Partner bestimmt; Kennzahl je Partner |
+| Bank (EBICS), mPAY24, Stripe, Klarna, PayPal, ecosio, Paketdienst | was der Partner anbietet, hybrid bevorzugt | klassisch | erlaubt, der Partner bestimmt; Kennzahl je Partner |
 | Siegel, Manifeste, Releases | Ed25519 **und** ML-DSA-65 | – | kein Rückfall, beide Signaturen Pflicht |
 
 Ein Rückfall wird nie still hingenommen: Die Statusseite zeigt intern Orange, wenn eine Verbindung, die schon hybrid lief, plötzlich klassisch aushandelt (möglicher Herabstufungsangriff).
@@ -85,3 +85,5 @@ PPC ist Hersteller der eigenen Software. Dass der Shop Open Source ist, ändert 
 ## Sicherheitsprüfung
 
 Die Sicherheitsprüfung führt PPC selbst durch, vor jedem Start und nach großen Änderungen. Grundlage sind die automatischen Tests ([15](15-tests.md)): Fuzzing, Vertragstests mit ungültigen Eingaben, Sicherheitsszenarien SEC-01 bis SEC-08. Weil der Code öffentlich ist, können auch Dritte prüfen. Der Plan für den **Selbstangriff** und die **Sicherheitsbewertung je Angreifer** steht in [32](32-selbstangriff-sicherheit.md); die öffentliche CRA-Seite in [29](29-transparenz-cra.md).
+
+Co-Autor: OpenAI Codex

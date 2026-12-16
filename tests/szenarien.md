@@ -41,7 +41,7 @@ Jedes Szenario hat eine ID, eine Priorität (A = muss vor Start grün sein, B = 
 | KAS-02 | A | Privat AT, außerhalb des Zustellgebiets, Paket 3,2 kg | 25 € + 10 €/kg nach vereinbarter Rundung (O-02) | Plan |
 | KAS-03 | A | Privat AT, Abholung | 0 € Versand | Plan |
 | KAS-04 | A | Firma AT, freigegeben für Rechnung | Zahlart Rechnung mit Skonto sichtbar | Plan |
-| KAS-05 | A | Firma AT, nicht freigegeben | nur Online-Zahlung | Plan |
+| KAS-05 | A | Firma AT bestätigt, Rechnungskauf gesperrt | Direktüberweisung und Visa über mPAY24, SEPA nur mit gültigem Mandat | Plan |
 | KAS-06 | A | EU-Firma, UID Stufe 2 gültig, Adresse im Zustellgebiet, ab 100 € netto | netto, Vermerk ig Lieferung, nur Zustellung | Art 6, 7 BMR |
 | KAS-07 | A | EU-Firma, UID ungültig oder Dienst nicht erreichbar | brutto, keine Steuerbefreiung | UStG |
 | KAS-08 | A | EU-Firma, Abholung gewählt | nicht möglich, Hinweis | Plan |
@@ -58,14 +58,14 @@ Jedes Szenario hat eine ID, eine Priorität (A = muss vor Start grün sein, B = 
 
 | ID | P | Ablauf | Erwartung |
 |---|---|---|---|
-| ZAH-01 | A | Stripe als Ausweichweg für Karten (inkl. 3-D Secure) | ZAHLUNG_EINGEGANGEN erst nach eigener Statusabfrage |
+| ZAH-01 | A | Stripe in Phase 3 für Karten (inkl. 3-D Secure) | ZAHLUNG_EINGEGANGEN erst nach eigener Statusabfrage |
 | ZAH-02 | A | Karte abgelehnt (mPAY24 bzw. Stripe) | Bestellung bleibt offen, Kunde kann neu zahlen |
 | ZAH-03 | A | Echtzeitüberweisung per EPC-QR | Eingang über camt.054 binnen Minuten, Freigabe zur Lieferung |
 | ZAH-04 | A | Apple Pay bzw. Google Pay über Stripe | wie ZAH-01 |
-| ZAH-14 | A | Warenkorb über der Bestellgrenze (1.000 €) | Hinweis im Warenkorb, Bestellung wartet auf Freigabe, kein Zahlungseinzug vorher |
+| ZAH-14 | A | Rechnungskauf über der kumulierten Bestellgrenze (1.000 €) | Hinweis im Warenkorb, Bestellung wartet auf Freigabe, kein Zahlungseinzug vorher |
 | ZAH-15 | A | Freigabe abgelehnt | kostenloses Storno, Mail an Kunden |
-| ZAH-12 | A | eps über mPAY24 (erst mit dem Plugin `pay-mpay24`, später) | Weiterleitung, Benachrichtigung, eigene Statusabfrage, genau eine Buchung |
-| ZAH-13 | A | Karte über mPAY24 (später) | wie ZAH-01 |
+| ZAH-12 | A | Phase 2, Firma versucht eps über mPAY24 | gesperrt, nur Visa für mPAY24 aktiviert |
+| ZAH-13 | A | Phase 2, Firma mit Visa über mPAY24 | Weiterleitung, Benachrichtigung, eigene Statusabfrage und genau eine Buchung |
 | ZAH-05 | A | gefälschter Webhook mit fremder Zahlungs-ID | keine Statusänderung, Alarm |
 | ZAH-06 | A | Webhook doppelt oder verspätet | genau eine Buchung |
 | ZAH-07 | A | Überweisung per EPC-QR, Eingang im camt.054 | Zuordnung zur Bestellung, Freigabe zur Lieferung |
@@ -232,7 +232,7 @@ Die Handy-Apps sind auf später verschoben (1.0.2); diese Szenarien gelten erst 
 |---|---|---|---|
 | APP-01 | A | Domain-Verknüpfung | `apple-app-site-association` und `assetlinks.json` gültig; Links aus Mails öffnen die App |
 | APP-02 | A | Anmeldung mit Passkey auf iPhone und Android | gleicher Passkey wie im Web, keine Passwortpflicht |
-| APP-03 | A | Kauf in der App | Pflichtinformationen, „Zahlungspflichtig bestellen“, Zahlung über Stripe bzw. mPAY24 im Systembrowser, Kanal im Journal |
+| APP-03 | A | Kauf in der App | Pflichtinformationen, „Zahlungspflichtig bestellen“, Zahlung nach Phase und Kundengruppe, externe Zahlung im Systembrowser, Kanal im Journal |
 | APP-04 | A | Widerruf in der App | wie RUE-01 und RUE-09 |
 | APP-05 | A | App ohne Netz | Hinweis, keine Geschäftsdaten auf dem Gerät gespeichert |
 | APP-06 | B | Push-Einwilligung und Abmeldung | ohne Einwilligung kein Push; jede Art einzeln abschaltbar; Inhalt ohne Personendaten |
@@ -368,7 +368,7 @@ Die Handy-Apps sind auf später verschoben (1.0.2); diese Szenarien gelten erst 
 | ID | P | Ablauf | Erwartung |
 |---|---|---|---|
 | ZAH-16 | A | Zahlung über `ppc-pay` mit Plugin `pay-stripe` (Karte, eps, Apple Pay) | Zahlungsseite von Stripe, Benachrichtigung, Statusprüfung durch ppc-pay, genau eine Buchung |
-| ZAH-17 | A | Plugin abgestürzt oder antwortet falsch (Simulator-Plugin) | nur dessen Zahlarten ausgeblendet, Überweisung und Lastschrift weiter möglich, Statusseite Orange |
+| ZAH-17 | A | Plugin abgestürzt oder antwortet falsch (Simulator-Plugin) | nur dessen Zahlarten ausgeblendet, nur für den jeweiligen Kunden zugelassene Alternativen möglich, Statusseite Orange |
 | ZAH-18 | A | Plugin meldet „bezahlt“, Statusabfrage sagt „offen“ | keine Buchung, Alarm |
 | ZAH-19 | B | Plugin-Protokoll Vorversion | ppc-pay versteht aktuelle und vorige Protokollversion |
 | REL-01 | A | Fehlerbehebung K1 | Einheiten-Basistests grün, Auslieferung, Rauchtest danach grün, Update-Aufzeichnung |
@@ -580,3 +580,28 @@ Alle Szenarien laufen mit gesteuerter Uhr und den Simulatoren aus ShopTest ([47]
 | P-05 | A | Beratung mit abgelaufenem Link, Ticketdienst und KI aus | keine fremden Daten, lokale Anfrage genau einmal, Übergabe nach Wiederanlauf |
 
 Co-Autor: OpenAI Codex
+
+## Vertriebsphasen nach [Kapitel 53](../docs/53-vertriebsphasen.md)
+
+Je Variante einen eigenen Lauf dokumentieren. PH-01 bis 04 vor Phase 1, PH-05 bis 08 vor Phase 2, PH-09 bis 16 vor Phase 3. Frühere Fälle bei jeder Erweiterung wiederholen.
+
+| ID | P | Ablauf | Erwartung |
+|---|---|---|---|
+| PH-01 | A | Direktkunde öffnet persönliche Einladung, bestätigt Zugang und bestellt im Browser | Nur Rechnung sichtbar, Lieferung ohne Vorkasse, Zahlung per Referenz gleicht genau einen offenen Posten aus |
+| PH-02 | A | Phase 1 mit gesperrtem Rechnungskauf und abgeschalteten Zahlungsplugins | Bestellung angehalten, keine andere Zahlart, Kontakt angeboten |
+| PH-03 | A | Phase 1 ohne Einladung über Registrierung, alten Link und API bestellen | Keine Freigabe, keine Bestellung und kein externer Aufruf |
+| PH-04 | A | Phase 1 privater Direktkunde tritt ohne Anmeldung zurück | Erklärung bestätigt, offene Rechnung korrigiert bzw. Zahlung erstattet |
+| PH-05 | A | Phase 2 Firma registrieren, vor und nach Prüfung anmelden, danach neu einloggen | Bis Freigabe kein Firmenkauf, danach ausschließlich eigene Akte und berechtigte Zahlungswege |
+| PH-06 | A | Bestätigte Firma kauft je einmal auf Rechnung und mit Direktüberweisung | Rechnung mit Zahlungsziel, bei Vorkasse Freigabe erst nach eindeutigem Bankeingang |
+| PH-07 | A | Firma wählt SEPA mit gültigem und anschließend widerrufenem Mandat | Einzug nur mit gültigem Mandat, Rücklastschrift öffnet Forderung wieder |
+| PH-08 | A | Firma zahlt 1.200 € brutto mit Visa nach Kundenfreigabe, doppelte Benachrichtigung | Nur mPAY24, genau eine Buchung, Online-Limit der Phase 3 greift nicht |
+| PH-09 | A | Vor Phase 3 öffentliche Privatregistrierung versuchen, nach Freigabe als Laufkunde wiederholen | Zuerst gesperrt, danach bestätigte Anmeldung und Privatkauf möglich, keine Firmenrechte |
+| PH-10 | A | Je Stripe, Klarna und PayPal separat 999,99 € und 1.000,00 € brutto ohne offene Posten | Alle sechs Varianten passieren das Online-Limit, pro Lauf eine Zahlung und eine geprüfte Erstattung |
+| PH-11 | A | Je Stripe, Klarna und PayPal separat 1.000,01 € mit Freigabe, höherem Kundenlimit und Sofortannahme versuchen | Alle Varianten gesperrt, keine Bestellung oder externe Sitzung, Änderungs- und Anfrageweg sichtbar |
+| PH-12 | A | 990 € brutto und 10,01 € Versand, danach wirksamer Rabatt von 0,01 € | Zuerst gesperrt, erst nach Neuberechnung und Bestätigung bei genau 1.000 € zulässig |
+| PH-13 | A | 1.100 € brutto mit 150 € Guthaben, Teilzahlung oder zwei Anbietern versuchen | Gesamter Auftrag bleibt über dem Limit, kein Zahlungsversuch |
+| PH-14 | A | 600 € offene Forderung und 500 € Neukauf bei Kundenlimit 1.000 €, keine Sofortannahme | Online-Limit eingehalten, kumulierte Kundenfreigabe vor Zahlung nötig |
+| PH-15 | A | Freigegebene Kasse erneut öffnen, Adresse oder Menge ändern, alten Link aufrufen | Brutto und Berechtigung neu geprüft, alte Version gesperrt, kein zweiter Einzug |
+| PH-16 | A | Phase 3 deaktivieren, alte Zahlungsrückmeldung und Rücktritt verarbeiten, Direkt- und Firmenkauf wiederholen | Keine neuen Privatkäufe, bestehende Erstattung genau einmal, frühere Gruppen unverändert |
+| RAU-27 | A | IF-27 Klarna mit Simulator und Testkonto | Auftrag, Status, Abbruch, Doppelnachricht und Erstattung abgestimmt |
+| RAU-28 | A | IF-28 PayPal mit Simulator und Testkonto | Auftrag, Status, Abbruch, Doppelnachricht und Erstattung abgestimmt |

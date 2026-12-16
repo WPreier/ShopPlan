@@ -6,7 +6,7 @@ Ursprüngliche Vorgabe (6.12.2026): Der Shop bekommt eine **native Kunden-App f�
 
 ## Inhalt des späteren App-Pakets (8.12.2026)
 
-Zum App-Paket gehören laut Wolfgang Preier auch: die **signierte MCP-Bestellschnittstelle für Firmen** (O-31), das **mPAY24-Plugin**, falls dann noch Bedarf besteht (O-48), der reguläre Store-Eintrag (O-52) und der **Mac mini** für den iOS-Simulator (O-57).
+Zum App-Paket gehören laut Wolfgang Preier auch: die **signierte MCP-Bestellschnittstelle für Firmen** (O-31), der reguläre Store-Eintrag (O-52) und der **Mac mini** für den iOS-Simulator (O-57).
 
 ## Zweck
 
@@ -15,7 +15,7 @@ Die App ist ein zweiter Zugang zum selben Shop. Sie nutzt dieselben Schnittstell
 | Bereich | Inhalt |
 |---|---|
 | Katalog | Suche, Filter, Produkt- und Paketseiten mit Bildern, 3D-Ansicht (AR Quick Look auf dem iPhone, Scene Viewer auf Android), Lieferprognose, Rabatt je Zahlart |
-| Warenkorb und Kasse | wie im Web: Pflichtinformationen, „Zahlungspflichtig bestellen“, Zahlung über die Seiten von Stripe bzw. mPAY24 oder per Überweisung mit EPC-QR |
+| Warenkorb und Kasse | wie im Web: Pflichtinformationen, „Zahlungspflichtig bestellen“, Zahlungswege und Limit gemäß [53](53-vertriebsphasen.md) |
 | Konto | Bestellungen, Belege (PDF), Verträge, Geräte mit Seriennummern, Tickets, Mandate, Einstellungen, Newsletter und Alarme |
 | Geräte | Seriennummer oder Barcode mit der Kamera scannen: Gerät zuordnen, Zubehör und kompatible Teile finden, Ticket zu genau diesem Gerät anlegen |
 | Benachrichtigungen | Push nur mit Einwilligung: Lieferstatus, Zustellung heute, Preis- und Verfügbarkeitsalarm, Zahlungserinnerung; jede Art einzeln abschaltbar |
@@ -64,7 +64,7 @@ Die Vorgabe lautet „nativ“. Es gibt vier sinnvolle Wege:
 |---|---|
 | Kosten | Apple Developer Program 99 US-$ pro Jahr; Google Play einmalig 25 US-$ |
 | Konto als Firma | Apple verlangt für Firmenkonten eine D-U-N-S-Nummer; als Einzelunternehmen geht auch ein Konto auf den Namen, dann steht „Wolfgang Preier“ als Anbieter im Store. Google verlangt für neue private Konten vor der Veröffentlichung einen geschlossenen Test mit mindestens 12 Testern über 14 Tage; Firmenkonten nicht. Empfehlung: beide als Organisation anlegen (V-17). |
-| Bezahlen | Physische Waren und Dienstleistungen außerhalb der App dürfen mit eigenen Zahlungswegen bezahlt werden (Apple-Richtlinie 3.1.3(e)); Stripe, mPAY24 und Überweisung sind erlaubt |
+| Bezahlen | Physische Waren und Dienstleistungen außerhalb der App dürfen mit eigenen Zahlungswegen bezahlt werden (Apple-Richtlinie 3.1.3(e)); vor App-Freigabe Store-Vorgaben für die Wege aus [53](53-vertriebsphasen.md) prüfen |
 | Software-Abos und digitale Leistungen | Für digitale Inhalte, die in der App genutzt werden, verlangt Apple In-App-Kauf. PPC-Software und Hosting werden außerhalb der App genutzt. Um jedes Risiko bei der Prüfung zu vermeiden, zeigt die App Verträge nur an; abgeschlossen werden sie im Web (Prüfung der Regeln mit V-17). |
 | Datenschutzangaben | „App Privacy“ bei Apple und „Data safety“ bei Google müssen zur Datenschutzerklärung passen ([22](22-datenschutz.md)) |
 | Prüfung | jede Version durchläuft die Prüfung von Apple und Google; Zeit dafür im Plan |
@@ -100,3 +100,5 @@ Ursprünglich geplant, jetzt **nach Start 5 und nur bei Bedarf** (rund 4 Wochen)
 | 20 | Push, Scan von Seriennummern, QR-Übergabe, Barrierefreiheit, Store-Einreichung | APP-06 bis APP-09 |
 
 Die installierbare Web-App für Windows und Mac entsteht in Woche 14.
+
+Co-Autor: OpenAI Codex

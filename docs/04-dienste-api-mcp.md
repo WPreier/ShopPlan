@@ -35,7 +35,7 @@ Alle unter `konto.ppcshop.online`.
 
 | Modul | Pfad | Zweck |
 |---|---|---|
-| konto | `POST /registrieren` | Konto anlegen, E-Mail bestätigen, Passkey oder zweiten Faktor einrichten (Pflicht) |
+| konto | `POST /registrieren` | Zugang gemäß [53](53-vertriebsphasen.md) prüfen, Konto anlegen, E-Mail bestätigen, Passkey oder zweiten Faktor einrichten (Pflicht) |
 | | `POST /anmelden`, `/anmelden/passkey`, `/mfa` | Passkey, oder Passwort + TOTP |
 | | `GET /konto` und Unterseiten | Kundenakte ([20](20-kundenkonto.md)) |
 | | `/konto/benutzer` | Firmenbenutzer und Rollen |
@@ -58,7 +58,7 @@ Alle unter `konto.ppcshop.online`.
 
 ## ppc-payhook
 
-Eigener Prozess unter `pay.ppcshop.online`. Nimmt nur Webhooks von Stripe an, prüft die Signatur und fragt den Status bei Stripe nach, bevor ppc-core eine Zahlung verbucht. Rate-Limit, Größenlimit, keine weiteren Pfade.
+Eigener Prozess unter `pay.ppcshop.online`. Prüft je angebundenem Anbieter Herkunft und Signatur nach dessen Vertrag. Vor Buchung fragt ppc-pay den Status beim zugehörigen Anbieter nach. Rate-Limit, Größenlimit, nur freigegebene Rückmeldepfade. Die Phasensperre für neue Zahlungen unterbricht keine alten Rückmeldungen.
 
 ## Sitzungen und Anmeldung
 
@@ -69,7 +69,7 @@ Eigener Prozess unter `pay.ppcshop.online`. Nimmt nur Webhooks von Stripe an, pr
 | Anmeldung | **Passkey bevorzugt**; alternativ Passwort (Argon2id, Abgleich mit Liste geleakter Passwörter) plus TOTP; zehn Wiederherstellungscodes |
 | Kontosperre | steigende Wartezeit je Konto und je IP; Mail an Kunden |
 | Cookies | nur das Sitzungscookie nach Anmeldung. Es ist technisch notwendig und braucht keine Einwilligung (§ 165 Abs 3 TKG 2021). Der Hinweis darauf steht bei jeder Anmeldung. Kein Banner. |
-| Direktkunden | ohne Online-Konto; Bestellungen legt PPC in der Admin-App an |
+| Direktkunden | PPC lädt persönlich zum Rechnungskauf ein. Alternativ erfasst PPC den Auftrag in der Admin-App. |
 
 ## Kasse im Detail
 
@@ -110,3 +110,5 @@ Regeln:
 2. Rate-Limits je IP; große Antworten werden seitenweise geliefert.
 3. **Später:** Bestellschnittstelle für Firmenkunden über einen **eigenen, signierten MCP-Zugang** (Anfrage mit Firmenschlüssel signiert, Freigabe je Firma). Nicht Teil von Start 1 und 2 (O-31).
 4. Testwerkzeuge gibt es nur in `ppc-test-mcp` auf Staging.
+
+Co-Autor: OpenAI Codex

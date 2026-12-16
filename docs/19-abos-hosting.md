@@ -44,7 +44,7 @@ Ereignisse: VERTRAG_BEGONNEN, VERTRAG_GEAENDERT, VERTRAG_VERLAENGERT, VERTRAG_GE
 | Leistungszeitraum | je Position auf der Rechnung |
 | Anteilige Beträge | bei Beginn, Änderung oder Ende innerhalb der Periode, tagesgenau |
 | Nutzungsabhängiges | im Nachhinein mit den erfassten Werten |
-| Zahlung | SEPA-Lastschrift (Standard bei Verträgen), Überweisung mit Rabatt, Karte (Stripe, nur Abo) |
+| Zahlung | Nur je Kundengruppe zugelassene Wege gemäß [53](53-vertriebsphasen.md). Wiederkehrende Einzüge nur mit passender Vereinbarung und technischer Freigabe. Jede neue Bestellung erneut prüfen. |
 | Vorabinformation | Mail vor dem Einzug ([08](08-zahlung.md)) |
 | Steuer | Leistungsort nach Regeltabelle; OSS bei elektronischen Dienstleistungen an Privat im EU-Ausland ([12](12-buchfuehrung-bmd.md)) |
 | Wertsicherung | Anpassung nach Index zum vereinbarten Zeitpunkt, angekündigt mit Frist; VERTRAG_GEAENDERT |
@@ -75,3 +75,5 @@ Ereignisse: VERTRAG_BEGONNEN, VERTRAG_GEAENDERT, VERTRAG_VERLAENGERT, VERTRAG_GE
 | Geräteakte | Colocation-Geräte des Kunden erscheinen in der Kundenakte ([20](20-kundenkonto.md)) |
 | Buchhaltung | Hosting-Hardware ist Anlagevermögen von PPC (normale Anlagenbuchhaltung, keine Miet- oder Leasingverträge) |
 | Eigene Software | CRA-Pflichten, Update-Zusage je Produkt ([14](14-sicherheit-pqc.md)) |
+
+Co-Autor: OpenAI Codex
