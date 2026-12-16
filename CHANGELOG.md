@@ -2,6 +2,10 @@
 
 Ab Fassung 1.0.1 gilt: Jede Änderung, gleich von wem sie kommt (Wolfgang Preier oder weitere Prüfer), wird hier mit Wer, Was und Wann dokumentiert und bekommt die nächste Versionsnummer (Patch + 1).
 
+## 1.0.36 – 2026-12-16
+
+Co-Autor: OpenAI Codex. Hinweise von Claude mit PPCShop, ShopTest, M-Con, sedat und seda abgeglichen. Hash-Vertrag v1 beibehalten, Belegabweichung dokumentiert. Kapitel 54 korrigiert, Kapitel 55 mit Technikvorschlag AP-10 und AP-11 bis AP-14 ergänzt. Mumo ausgeschlossen. Testquellen-Index eingeschränkt und zehn Abnahmefälle ergänzt. Keine Produktionsänderung.
+
 ## 1.0.35 – 2026-12-16
 
 Wer: Google Antigravity (Gemini) im Auftrag von Wolfgang Preier (Tiefenprüfung von ShopPlan 1.0.34 und PPCShop 0.8.4). Was:

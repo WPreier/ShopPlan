@@ -54,7 +54,7 @@ Wolfgang Preier hat die gewünschten Änderungen selbst eingebaut (Meldung 8.12.
 | Nr. | Funktion | Stand 0.2.10 |
 |---|---|---|
 | – | mehrere Instanzen (`sedat@…`), Angriffssperren (fail2ban-ähnlich), geteilte Sperrliste über Datei mit HMAC; gemeinsames `/run/sedat` bleibt bei Neustarts erhalten | **vorhanden** (0.2.5, 0.2.6, 9fda529) |
-| S-01 | Limits je Route | **vorhanden** (0.2.7, 0.2.9): `max_body_bytes`, `max_response_body_bytes` (0 = unbegrenzt für Ströme), `request_timeout_secs`, `response_timeout_secs`, `response_idle_timeout_secs` je Pfad. **Nicht enthalten:** Rate-Limit je Route; es gibt nur das globale Limit je IP (siehe O-86) |
+| S-01 | Limits je Route | **vorhanden** (0.2.7, 0.2.9): `max_body_bytes`, `max_response_body_bytes` (0 = unbegrenzt für Ströme), `request_timeout_secs`, `response_timeout_secs`, `response_idle_timeout_secs` je Pfad. In 0.2.10 nur globales IP-Limit. Seit 0.2.11 zusätzlich `rate_limit_per_ip` und `rate_limit_burst` je Route. Version und aktive Konfiguration vor Einsatz prüfen |
 | S-02 | lange Antworten je Route | **vorhanden** (0.2.7, 0.2.9): Höchstdauer und Leerlaufgrenze je Pfad; Server-Sent Events und Streamable HTTP werden nicht mehr von der Körpergrenze der Anfrage abgeschnitten |
 | S-03 | Upstream-Pools | **vorhanden** (0.2.10): `upstreams = […]` mit `upstream_policy` `first`, `rr` oder `random`. **Abweichung vom Plan:** kein Gewicht und kein Verfahren „wenigste offene Anfragen“; für PPC zum Start ohne Bedeutung (ein bis zwei Knoten je Dienst) |
 | S-04 | Gesundheitsprüfung | **vorhanden** (0.2.10): aktive Prüfung je Mitglied (`tcp`, `head` oder `get`, Abstand und Zeitlimit einstellbar); kranke Mitglieder werden übersprungen, alle krank → 503; Kennzahl `sedat_upstream_up`, Admin-Befehl `upstreams`. **Abweichung:** keine passive Prüfung (Fehler im Betrieb nehmen ein Mitglied nicht sofort heraus); die Wiederholung (S-05) fängt das für GET und HEAD ab |
@@ -127,3 +127,5 @@ Ein „Lastverteiler vor sedat“ (HAProxy o. Ä.) ist damit nicht nötig.
 | Lizenz | OSM-Daten unter ODbL: Quellenangabe „© OpenStreetMap-Mitwirkende“ in App und Paketseite |
 
 Szenarien: EIN-01 bis EIN-06 in [tests/szenarien.md](../tests/szenarien.md).
+
+Co-Autor: OpenAI Codex

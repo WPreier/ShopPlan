@@ -154,12 +154,16 @@ Gebaut wird im Repository PPCShop; den Stand je Woche führt dort `docs/stufe-0.
 | 5 Admin-App | Kern fertig | `ppc-admin`: Passkey-Anmeldung, vier Admin-Stufen, Sitzungen, Vorgänge der Stufe 4, nur Büronetz (0.7.0, AP-3, [13](13-administration.md)) | TLS vor dem Dienst, MDS3-Prüfung, Fachendpunkte (AP-6), Ticket-Client (AP-4), Admin-MCP, Windows-App |
 | 6 Buchführung, Bank | offen | – | `ppc-bank` (AP-7); `ppc-buerf` wartet auf O-01/O-25; Kunden und Aufträge auf Rechnung als Datenmodell vorab (AP-5) |
 
-Seit 0.8.1 nur Pflege: 0.8.2 CI-Job Belege über Google-Spiegel von Maven Central; 0.8.3 Doku (Abnahmeaufträge auf automatischen Test und Vertriebsphasen umgestellt); 0.8.4 Doku (Firmen-Kreditkarten über Stripe). Automatische Abdeckung der Szenarien laut `tests/abdeckung.mjs`: 23 von 406 A-Fällen ([52](52-beratung-terminplan.md)).
+Seit 0.8.1 nur Pflege: 0.8.2 CI-Job Belege über Google-Spiegel von Maven Central; 0.8.3 Doku (Abnahmeaufträge auf automatischen Test und Vertriebsphasen umgestellt); 0.8.4 Doku (Firmen-Kreditkarten über Stripe). Testquellen und tatsächliche Testläufe werden getrennt ausgewertet ([52](52-beratung-terminplan.md)).
 
 Außerhalb der Wochen schon gebaut: CRADiPa-Anbindung SD-04, SD-07, SD-08 (`ppc-cradipa`, 0.4.0/0.4.1, [50](50-cradipa-anbindung.md)).
 
 **Bestätigt von Wolfgang Preier am 11.12.2026 (Auslegungen aus PPCShop 0.6.0):** Netzteil-Prüfung mit 75 W Grundlast und 20 % Reserve ([07](07-import-preis.md)); Lieferspanne x + 2 Tage bis zur Lieferprognose in Woche 9 ([07](07-import-preis.md)); offener Punkt „Mindestlager unterschritten“ nur, wenn frei + offen bestellt unter dem Mindestlager liegt ([48](48-admin-aufgaben-lager-lieferanten.md) §3.3). Am selben Tag freigegeben: die Arbeitspakete AP-0 bis AP-9 für die nächsten Schritte, je Paket ein Pull Request; Migrationsnummern 0009 bis 0014 sind den Paketen fest zugeordnet.
 
-**Bestätigt von Wolfgang Preier am 16.12.2026:** alle zehn Auslegungen der Belege aus PPCShop 0.8.0 ([12](12-buchfuehrung-bmd.md), [23](23-gestaltung.md)) und die Auslegungen A-ADM-01 bis A-ADM-07 der Admin-API aus 0.7.0 ([13](13-administration.md)). Arbeitspakete: AP-0, AP-1, AP-2 und AP-3 erledigt; als Nächstes AP-5 und AP-4.
+**Bestätigt von Wolfgang Preier am 16.12.2026:** alle zehn Auslegungen der Belege aus PPCShop 0.8.0 ([12](12-buchfuehrung-bmd.md), [23](23-gestaltung.md)) und die Auslegungen A-ADM-01 bis A-ADM-07 der Admin-API aus 0.7.0 ([13](13-administration.md)). Arbeitspakete: AP-0, AP-1, AP-2 und AP-3 erledigt; damals als Nächstes AP-5 und AP-4.
+
+## Nachtrag 1.0.36 · Reihenfolge vor Phase 1
+
+Zuerst AP-10 gemäß [55](55-technik-phase-1.md) entscheiden. Danach AP-5 und darauf AP-6. AP-4 separat. AP-11 (Warteschlange) vor AP-12 (M-Con) und AP-13 (Peppol). AP-14 (Bestandskunden) auf Basis von AP-5. Keine Phase-1-Freigabe ohne erfolgreiche Endprobe einschließlich Rückabwicklung und Partnernachweisen.
 
 Co-Autoren: OpenAI Codex, Google Antigravity (Gemini)

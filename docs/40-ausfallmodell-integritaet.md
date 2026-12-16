@@ -115,7 +115,7 @@ u16 BE + UTF-8   geschaefts_ref (Belegnummer oder Vorgangsnummer, leer erlaubt)
 u32 BE + Bytes   payload_kanon (JSON nach RFC 8785, UTF-8)
 ```
 
-Regeln für den Inhalt: Beträge als ganze Cent in Zeichenketten (`"12990"`), Mengen als Zeichenketten, keine Gleitkommazahlen, Zeitpunkte als RFC-3339-Zeichenketten in UTC, keine Klartext-Personendaten (Kap. 39). Eine Testdatei `journal/vektoren-v1.json` mit 20 Ereignissen und erwarteten Hashes gehört ins Repository; ppc-core, ppc-ledger, ppc-verify und das Prüfprogramm für Kunden müssen sie alle bestehen.
+Die Hash-Rahmung v1 bleibt unverändert. Bestehende Beleg-Nutzdaten und neue Schemaversionen getrennt behandeln, siehe [55](55-technik-phase-1.md). Regeln für den Inhalt: Beträge als ganze Cent in Zeichenketten (`"12990"`), Mengen als Zeichenketten, keine Gleitkommazahlen, Zeitpunkte als RFC-3339-Zeichenketten in UTC, keine Klartext-Personendaten (Kap. 39). Eine Testdatei `journal/vektoren-v1.json` mit 20 Ereignissen und erwarteten Hashes gehört ins Repository; ppc-core, ppc-ledger, ppc-verify und das Prüfprogramm für Kunden müssen sie alle bestehen.
 
 **Rückfall und unbekannte Ereignisse:** Eine ältere Programmversion darf einen unbekannten Ereignistyp nur dann überspringen, wenn der Typ im Typenverzeichnis als `nur_information` markiert ist. Ändert ein Typ Bestände, Forderungen oder Guthaben, verweigert die ältere Version den Start; dann ist ein Rückfall nur mit einer Ausgleichsversion möglich (Kap. 36).
 
@@ -152,3 +152,4 @@ Ein PDF/A-Validator allein sagt nichts über richtige Beträge oder Steuer.
 
 ## Offen
 
+Co-Autor: OpenAI Codex

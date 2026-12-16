@@ -1,6 +1,8 @@
 # 00 Übersicht
 
-Fassung 1.0.35 · Stand 16. Dezember 2026 · in Prüfung durch Wolfgang Preier · ersetzt 1.0.34
+Fassung 1.0.36 · Stand 16. Dezember 2026 · in Prüfung durch Wolfgang Preier · ersetzt 1.0.35
+
+> **1.0.36** · [55](55-technik-phase-1.md) korrigiert die Befunde A-04, A-05, A-08 und C-01 aus Kapitel 54. AP-10 vor AP-5 und AP-6 entscheiden. AP-11 bis AP-14 für Phase 1 einplanen.
 
 > **1.0.35** · [Tiefenprüfung, weltweiter Benchmark und KI-Terminplan](54-tiefenpruefung-benchmark-ki-plan.md) (Google Antigravity): Architektur- und Betriebssicherheitsbefunde (A-01 bis A-08), CRA-/Compliance-Befunde (C-01 bis C-06 inkl. IBAN-Sicherung im Widerrufsbutton, BaFG-Trennung Eigenbau-PC vs. Shop, BattVO 18.02.2027), Kapitel-Widersprüche, weltweiter Benchmark (Shopify Plus, Shopware 6, Medusa 2.0, Saleor/commercetools, Adobe/Oro, Digitec/Thomann/Amazon Business, Stripe ACP), Solo-AI-Review-Governance (3-Stufen-Gate + Cross-Model-Review) und 2-Szenarien-Terminplan; Erweiterungskatalog X-12 bis X-15 ([43](43-erweiterungskatalog.md)); mPAY24-Altlast in [15](15-tests.md) bereinigt.
 

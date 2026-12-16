@@ -1,4 +1,4 @@
-// Abdeckungsbericht: welche Szenarien aus tests/szenarien.md sind automatisch getestet?
+// Testquellen-Index, Co-Autor: OpenAI Codex (1.0.36)
 // Claude, 16.12.2026, Vorgabe Wolfgang Preier: keine Prüfprotokolle von Hand, der
 // automatische Gesamttest prüft alles selbst und berichtet nur Abweichungen.
 // Ersetzt tests/protokoll.mjs (Codex, 1.0.31).
@@ -6,11 +6,10 @@
 // Aufruf:  node tests/abdeckung.mjs <Verzeichnis> [<Verzeichnis> ...] [--nur-fehlend] [--json]
 // Beispiel: node tests/abdeckung.mjs ../PPCShop ../ShopTest --nur-fehlend
 //
-// Ein Szenario gilt als automatisiert, wenn seine ID (z. B. ZAH-13) in einer Testquelle
-// der angegebenen Repositories vorkommt (*.rs, *.sh, *.mjs, *.js, *.ts, *.py, *.sql, *.java).
-// Rückgabewert 0, wenn alle A-Szenarien abgedeckt sind, sonst 1 (für CI-Berichte).
-import { readFileSync, readdirSync, statSync } from 'node:fs'
-import { join, extname } from 'node:path'
+// Nur Verweise in Testquellen. Kein Ausführungs- oder Freigabenachweis.
+// Exit 1 bei fehlenden A-Verweisen. Inline-Tests in Produktivdateien bleiben außen vor.
+import { readFileSync, readdirSync } from 'node:fs'
+import { join, extname, basename, resolve } from 'node:path'
 
 const quelle = readFileSync(new URL('./szenarien.md', import.meta.url), 'utf8').replaceAll('\r\n', '\n')
 const faelle = new Map()
@@ -35,38 +34,43 @@ const wurzeln = args.filter(a => !a.startsWith('--'))
 if (!wurzeln.length) throw Error('Aufruf: node tests/abdeckung.mjs <Verzeichnis> ... [--nur-fehlend] [--json]')
 
 const endungen = new Set(['.rs', '.sh', '.mjs', '.js', '.ts', '.py', '.sql', '.java'])
-const auslassen = new Set(['.git', 'target', 'node_modules'])
-const muster = /\b[A-Z]+-\d+[a-z]?\b/g
-function durchsuchen (pfad) {
-  for (const name of readdirSync(pfad)) {
-    if (auslassen.has(name)) continue
+const auslassen = new Set(['.git', 'target', 'node_modules', 'dist', 'build', 'vendor', 'examples', 'fixtures', 'migrationen', 'migrations'])
+const muster = /(?<![\p{L}\p{N}_-])[A-Z]+-\d+[a-z]?(?![\p{L}\p{N}_-])/gu
+const testOrdner = new Set(['tests', 'test', '__tests__', 'e2e'])
+function durchsuchen (pfad, inTests = false) {
+  for (const info of readdirSync(pfad, { withFileTypes: true })) {
+    const name = info.name
+    if (auslassen.has(name) || name.startsWith('GitHub-Stand ') || info.isSymbolicLink()) continue
     const voll = join(pfad, name)
-    const info = statSync(voll)
-    if (info.isDirectory()) durchsuchen(voll)
-    else if (endungen.has(extname(name))) {
-      const text = readFileSync(voll, 'utf8')
-      for (const treffer of new Set(text.match(muster) ?? [])) {
-        const fall = faelle.get(treffer)
-        if (fall && !fall.fundstellen.includes(voll)) fall.fundstellen.push(voll)
-      }
+    if (info.isDirectory()) {
+      durchsuchen(voll, inTests || testOrdner.has(name))
+      continue
+    }
+    if (!info.isFile() || !endungen.has(extname(name)) || name === 'abdeckung.mjs') continue
+    const testDatei = /(?:^test[_-]|[._-](?:test|spec|tests)\.[^.]+$)/.test(name)
+    if (!inTests && !testDatei) continue
+    for (const id of new Set(readFileSync(voll, 'utf8').match(muster) ?? [])) {
+      const fall = faelle.get(id)
+      if (fall && !fall.fundstellen.includes(voll)) fall.fundstellen.push(voll)
     }
   }
 }
-for (const w of wurzeln) durchsuchen(w)
+for (const w of wurzeln) durchsuchen(w, testOrdner.has(basename(resolve(w))))
 
 const alle = [...faelle.values()]
 const zaehlen = p => {
   const teil = alle.filter(f => !p || f.prioritaet === p)
-  return { gesamt: teil.length, automatisiert: teil.filter(f => f.fundstellen.length).length }
+  return { gesamt: teil.length, referenziert: teil.filter(f => f.fundstellen.length).length }
 }
 const bericht = {
   katalog: 'tests/szenarien.md',
+  messung: 'ID-Verweise in Testquellen, kein Testlauf',
   summe: { alle: zaehlen(), A: zaehlen('A'), B: zaehlen('B'), C: zaehlen('C') },
   faelle: alle.filter(f => !nurFehlend || !f.fundstellen.length)
 }
 if (alsJson) console.log(JSON.stringify(bericht, null, 2))
 else {
-  for (const [k, v] of Object.entries(bericht.summe)) console.log(`${k}: ${v.automatisiert} von ${v.gesamt} automatisiert`)
-  for (const f of bericht.faelle) console.log(`${f.fundstellen.length ? 'ok    ' : 'FEHLT '} ${f.id} (${f.prioritaet}) ${f.ablauf}`)
+  for (const [k, v] of Object.entries(bericht.summe)) console.log(`${k}: ${v.referenziert} von ${v.gesamt} referenziert`)
+  for (const f of bericht.faelle) console.log(`${f.fundstellen.length ? 'VERWEIS' : 'FEHLT '} ${f.id} (${f.prioritaet}) ${f.ablauf}`)
 }
-process.exit(bericht.summe.A.automatisiert === bericht.summe.A.gesamt ? 0 : 1)
+process.exit(bericht.summe.A.referenziert === bericht.summe.A.gesamt ? 0 : 1)

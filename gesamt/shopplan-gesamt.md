@@ -1,4 +1,4 @@
-# ShopPlan 1.0.35 – Gesamtdokument
+# ShopPlan 1.0.36 – Gesamtdokument
 
 Automatisch erzeugt mit `gesamt/erzeugen.sh` aus den Einzeldateien dieses Repositorys. Maßgeblich sind die Einzeldateien; bei Abweichung gilt die Einzeldatei. Links zeigen auf die Einzeldateien im Repository.
 
@@ -6,9 +6,9 @@ Automatisch erzeugt mit `gesamt/erzeugen.sh` aus den Einzeldateien dieses Reposi
 
 Planung, Spezifikation und Dokumentation von **PPCShop**, dem selbst gebauten Webshop von PPC (Pilgersdorf) für IT-Komplettsysteme, Peripherie, Hosting und eigene Software-Abos.
 
-**Aktuelle Fassung: 1.0.35 vom 16. Dezember 2026** (in Prüfung; jede Änderung bekommt eine neue Versionsnummer und einen Eintrag im [CHANGELOG](../CHANGELOG.md))
+**Aktuelle Fassung: 1.0.36 vom 16. Dezember 2026** (in Prüfung; jede Änderung bekommt eine neue Versionsnummer und einen Eintrag im [CHANGELOG](../CHANGELOG.md))
 
-[Risiken und CRA](../docs/51-abnahme.md) · [Rollenproben, automatischer Gesamttest und Termine](../docs/52-beratung-terminplan.md) · [Tiefenprüfung, Benchmark und KI-Terminplan](../docs/54-tiefenpruefung-benchmark-ki-plan.md)
+[Technikentscheidung und Arbeitspakete der Phase 1](../docs/55-technik-phase-1.md) · [Risiken und CRA](../docs/51-abnahme.md) · [Rollenproben, automatischer Gesamttest und Termine](../docs/52-beratung-terminplan.md) · [Tiefenprüfung, Benchmark und KI-Terminplan](../docs/54-tiefenpruefung-benchmark-ki-plan.md)
 
 ### Kurz gesagt
 
@@ -91,7 +91,9 @@ Co-Autoren: OpenAI Codex, Google Antigravity (Gemini)
 
 ## 00 Übersicht
 
-Fassung 1.0.35 · Stand 16. Dezember 2026 · in Prüfung durch Wolfgang Preier · ersetzt 1.0.34
+Fassung 1.0.36 · Stand 16. Dezember 2026 · in Prüfung durch Wolfgang Preier · ersetzt 1.0.35
+
+> **1.0.36** · [55](../docs/55-technik-phase-1.md) korrigiert die Befunde A-04, A-05, A-08 und C-01 aus Kapitel 54. AP-10 vor AP-5 und AP-6 entscheiden. AP-11 bis AP-14 für Phase 1 einplanen.
 
 > **1.0.35** · [Tiefenprüfung, weltweiter Benchmark und KI-Terminplan](../docs/54-tiefenpruefung-benchmark-ki-plan.md) (Google Antigravity): Architektur- und Betriebssicherheitsbefunde (A-01 bis A-08), CRA-/Compliance-Befunde (C-01 bis C-06 inkl. IBAN-Sicherung im Widerrufsbutton, BaFG-Trennung Eigenbau-PC vs. Shop, BattVO 18.02.2027), Kapitel-Widersprüche, weltweiter Benchmark (Shopify Plus, Shopware 6, Medusa 2.0, Saleor/commercetools, Adobe/Oro, Digitec/Thomann/Amazon Business, Stripe ACP), Solo-AI-Review-Governance (3-Stufen-Gate + Cross-Model-Review) und 2-Szenarien-Terminplan; Erweiterungskatalog X-12 bis X-15 ([43](../docs/43-erweiterungskatalog.md)); mPAY24-Altlast in [15](../docs/15-tests.md) bereinigt.
 
@@ -871,7 +873,7 @@ Co-Autor: OpenAI Codex
 
 ### Warum PostgreSQL
 
-Begründung siehe Fassung 0.4 (Archiv). Kurz: Open Source ohne Grenzen, ausgereifte Rust-Treiber (gewählt: **`tokio-postgres`** mit `deadpool-postgres` als Verbindungspool und `refinery` für Migrationen, O-12; Abfragen werden in Tests gegen das echte Schema geprüft), eingebaute Wiederherstellung auf jeden Zeitpunkt, bewährter Journal-Schutz über Rechte und Trigger. Die Integrität des Journals ist zusätzlich **unabhängig vom Datenbankprodukt** prüfbar ([06](../docs/06-journal.md)).
+Begründung siehe Fassung 0.4 (Archiv). Kurz: Open Source ohne Grenzen, ausgereifte Rust-Treiber (O-12 ursprünglich asynchron geplant, gebaut mit synchronem `postgres` und eigenem Migrationslauf, Entscheidung vor AP-5 und AP-6 siehe [55](../docs/55-technik-phase-1.md); Abfragen werden in Tests gegen das echte Schema geprüft), eingebaute Wiederherstellung auf jeden Zeitpunkt, bewährter Journal-Schutz über Rechte und Trigger. Die Integrität des Journals ist zusätzlich **unabhängig vom Datenbankprodukt** prüfbar ([06](../docs/06-journal.md)).
 
 ### Version und Betrieb
 
@@ -932,6 +934,8 @@ Rollen:
 
 Rate-Limits je IP und je Route macht sedat ([28](../docs/28-eingang-sedat-cluster.md)); Rate-Limits je Konto (Anmeldung, Bestellgrenze) zählt ppc-core in PostgreSQL. Ein Aufräumlauf löscht abgelaufene Zeilen jede Minute.
 
+Co-Autor: OpenAI Codex
+
 ## 06 Unveränderliches Transaktionsjournal
 
 ### Anforderung
@@ -947,7 +951,7 @@ Die Speicherung ist chronologisch und exakt. Die Anwendung hat keine Möglichkei
 
 | Feld | Inhalt |
 |---|---|
-| `seq` | lückenlos fortlaufend, von ppc-ledger unter Sperre vergeben |
+| `seq` | lückenlos fortlaufend, von `journal.buchen()` unter Sperre vergeben |
 | `event_id` | UUID |
 | `recorded_at` | Serverzeit UTC (NTS-synchronisiert) |
 | `business_date` | fachliches Datum |
@@ -956,7 +960,7 @@ Die Speicherung ist chronologisch und exakt. Die Anwendung hat keine Möglichkei
 | `actor`, `device_id` | Person oder System, Gerät |
 | `vorgang_id` | Klammer über einen Geschäftsfall |
 | `lot_id`, `unit_id` | Chargennummer des Herstellers bzw. Lieferanten; fehlt sie, eine Ersatzcharge aus **Lieferant + Eingangszeitpunkt (Datum und Uhrzeit, sekundengenau) + Lieferschein**; dazu die Seriennummer |
-| `payload` | kanonisches JSON (RFC 8785), Beträge in Cent als Ganzzahl, jeder Kosten- und Rabattbestandteil einzeln |
+| `payload` | kanonisches JSON (RFC 8785), Beträge als Zeichenketten mit ganzen Cent, z. B. `"12990"` für 129,90 € ([40](../docs/40-ausfallmodell-integritaet.md), bestehende Belegabweichung siehe [55](../docs/55-technik-phase-1.md)), jeder Kosten- und Rabattbestandteil einzeln |
 | `refs_event_id` | Original bei Storno und Korrektur |
 | `doc_sha256` | Hashes der zugehörigen Belege |
 | `prev_hash`, `hash` | Verkettung |
@@ -998,7 +1002,7 @@ Das Letzte ist auch für die Produkthaftung wichtig: Der Händler haftet, wenn e
 
 **Entschieden 7.12.2026 (O-79, Wolfgang Preier; ersetzt E-01 A):** ppc-core schreibt das Journal-Ereignis **in derselben Transaktion** wie den Geschäftsvorgang, über die geschützte Funktion `journal.buchen(antrag)`:
 
-1. Eigentümer der Funktion und der Journaltabellen ist die Rolle `ppc_ledger` (`SECURITY DEFINER`, fester `search_path`). `ppc_core` hat nur `EXECUTE`, kein `INSERT`, `UPDATE` oder `DELETE`. Die Rechtetrennung bleibt erhalten.
+1. Eigentümer der Tabelle `journal.ereignis` ist `ppc_migrate`, Eigentümer der Funktion ist `ppc_ledger` (`SECURITY DEFINER`, fester `search_path`). `ppc_core` hat nur `EXECUTE`, kein `INSERT`, `UPDATE` oder `DELETE`. Die Rechtetrennung bleibt erhalten.
 2. Die Funktion prüft Typ und Schema-Version, vergibt `seq` unter Sperre (`pg_advisory_xact_lock`), rechnet den Hash nach dem Hash-Vertrag ([40](../docs/40-ausfallmodell-integritaet.md)) und schreibt das Ereignis.
 3. Scheitert das Journal, scheitert der ganze Vorgang. Einen Zustand „Vorgang gespeichert, Journal fehlt“ gibt es nicht; der frühere Postausgang (`postausgang.antrag`) und die synchrone Quittung entfallen.
 4. Eindeutigkeit über die Antrags-UUID; eine Wiederholung derselben Anfrage erzeugt kein zweites Ereignis.
@@ -1008,7 +1012,7 @@ Das Letzte ist auch für die Produkthaftung wichtig: Der Händler haftet, wenn e
 
 ![Schutz des Journals](../diagramme/06_journal_integritaet.png)
 
-**Ebene 1: Rechte und Trigger in PostgreSQL.**
+**Ebene 1: Rechte und Trigger in PostgreSQL.** Der folgende historische Testaufbau illustriert die Schutzidee. Maßgeblich für den produktiven Schreibweg sind O-79 und PPCShop `migrationen/0001_journal.sql`.
 
 ```sql
 -- Einrichtung läuft selbst als protokollierte Migration
@@ -1100,7 +1104,7 @@ Dasselbe gilt für `journal.siegel`, `journal.export` und `journal.admin_aktion`
 
 Nicht verhindern lässt sich, dass ein Superuser die Trigger abschaltet oder das Schema `schutz` samt Event-Triggern entfernt. Im Test gelang `DROP SCHEMA schutz CASCADE` als Superuser. Solche Eingriffe erkennt Ebene 3 (siehe „Grenzen“). Deshalb wird der Superuser-Zugang im Alltag nicht verwendet.
 
-**Ebene 2: Hash-Kette.** Jedes Ereignis speichert den Hash seines Vorgängers. Der eigene Hash ist SHA-256 über den Vorgänger-Hash und die kanonischen Bytes des Inhalts. ppc-ledger vergibt `seq` unter Sperre in einer Transaktion: keine Lücken, keine Verzweigungen.
+**Ebene 2: Hash-Kette.** Jedes Ereignis speichert den Hash seines Vorgängers. Der eigene Hash ist SHA-256 über die exakte Bytefolge aus [40](../docs/40-ausfallmodell-integritaet.md), einschließlich `prev_hash` und `payload_kanon`. Die Funktion `journal.buchen()` vergibt `seq` unter Sperre in einer Transaktion: keine Lücken, keine Verzweigungen.
 
 **Ebene 3: Siegel und externe Ablage.** Täglich und bei jedem Monatsexport entsteht ein Siegel. Es enthält:
 - den Ereignisbereich und den letzten Hash
@@ -1173,6 +1177,8 @@ Folgende Werte sind Sichten, die jederzeit neu aufbaubar sind:
 - Bestände, offene Posten, Kundenguthaben
 - Ertrag je Einheit
 - Gewährleistungsfristen je Einheit
+
+Co-Autor: OpenAI Codex
 
 ## 07 Katalog, Import, Preis, Pakete und Marktpreise
 
@@ -1487,7 +1493,7 @@ Sperren setzt ppc-core automatisch nach Regel oder PPC manuell; jede Sperre und 
 |---|---|
 | Kunde hat per Überweisung oder Lastschrift gezahlt | Rücküberweisung auf das Konto, von dem bzw. auf das gezahlt wurde; gleiches Zahlungsmittel, § 14 FAGG erfüllt |
 | Firmenkunde, gleich welche Zahlart | Rücküberweisung auf das im Konto hinterlegte Firmenkonto |
-| **Privatkunde hat mit Karte, Klarna oder PayPal (über Stripe) gezahlt** | § 14 Abs 1 FAGG verlangt bei einem Rücktritt dasselbe Zahlungsmittel, außer es wird **ausdrücklich etwas anderes vereinbart** und dem Kunden entstehen keine Kosten. Deshalb: Bei der Rücktrittserklärung bzw. beim Rückgabeantrag gibt der Kunde seine IBAN an und bestätigt ausdrücklich „Erstattung auf mein Bankkonto“ (ERSTATTUNGSWEG_VEREINBART). Wählt er das nicht, erstattet PPC über den tatsächlich verwendeten Anbieter auf das ursprüngliche Zahlungsmittel (`erstattung_anlegen`); O-49 ist damit erledigt. |
+| **Privatkunde hat mit Karte, Klarna oder PayPal (über Stripe) gezahlt** | § 14 Abs 1 FAGG verlangt bei einem Rücktritt dasselbe Zahlungsmittel, außer es wird **ausdrücklich etwas anderes vereinbart** und dem Kunden entstehen keine Kosten. Deshalb: Nur in einem separaten, per Passkey bestätigten Vorgang nach dem Rücktritt gibt der Kunde bei gewünschtem Wechsel auf Überweisung seine IBAN an und bestätigt ausdrücklich „Erstattung auf mein Bankkonto“ (ERSTATTUNGSWEG_VEREINBART). Wählt er das nicht, erstattet PPC über den tatsächlich verwendeten Anbieter auf das ursprüngliche Zahlungsmittel (`erstattung_anlegen`); O-49 ist damit erledigt. |
 | Frist | Rücktritt: spätestens 14 Tage nach Eingang der Erklärung (§ 14 FAGG); sonst laut AGB |
 | IBAN-Prüfung | Name und IBAN werden vor der Auszahlung geprüft (Empfängerüberprüfung der Bank, sofern über EBICS verfügbar) |
 | Guthaben | verfällt nicht, nie bar, jederzeit kostenlos auszahlbar; im Konto mit allen Bewegungen sichtbar |
@@ -1684,7 +1690,7 @@ ppc-core bildet aus offenen Lieferungen Touren je Tag, nach PLZ-Gebiet und Zeitf
 
 ### Rechtliche Leitplanken
 
-1. **Widerrufsbutton:** Ab 1.10.2026 (Verträge ab diesem Tag) gibt es auf jeder Seite im Fuß die Schaltfläche **„Vertrag widerrufen“**. Sie ist **ohne Anmeldung** erreichbar. Das Formular fragt Name, Bestell- oder Vertragsnummer und E-Mail ab und wird mit **„Widerruf bestätigen“** abgeschickt. Die Eingangsbestätigung geht sofort per Mail mit PDF hinaus (§ 13a FAGG). RUECKTRITT_ERKLAERT. Rücktritte per Mail, Telefon oder Brief werden genauso erfasst.
+1. **Widerrufsbutton:** Ab 1.10.2026 (Verträge ab diesem Tag) gibt es auf jeder Seite im Fuß die Schaltfläche **„Vertrag widerrufen“**. Sie ist **ohne Anmeldung** erreichbar. Das Formular fragt ausschließlich Name, Bestell- oder Vertragsnummer und E-Mail ab, akzeptiert keine IBAN und ändert keinen Erstattungsweg und wird mit **„Widerruf bestätigen“** abgeschickt. Die Eingangsbestätigung geht sofort per Mail mit PDF hinaus (§ 13a FAGG). RUECKTRITT_ERKLAERT. Rücktritte per Mail, Telefon oder Brief werden genauso erfasst.
 2. **Erstattung bei Verbraucherrücktritt:** Unverzüglich, spätestens binnen 14 Tagen ab Eingang, grundsätzlich mit demselben Zahlungsmittel. Nur ausdrücklich vereinbarte kostenfreie Alternative, kein Pflichtguthaben. Beim vollständigen Rücktritt Kosten der günstigsten angebotenen Standardlieferung einbeziehen. Bei Waren zulässiges Zurückbehalten bis Rückerhalt oder Versandnachweis prüfen, sofern PPC die Abholung nicht angeboten hat (§ 14 FAGG).
 3. **Gewährleistung:** Die Defekt-Gutschrift mit 10 % ist freiwillig. Die gesetzlichen Rechte bleiben unberührt; ab 1.10.2026 verlängert eine Verbesserung die Gewährleistung einmal um ein Jahr (§ 10 Abs 2a VGG).
 4. **Pakete** (Laptop-, Arbeitsplatz-, NAS-, Server-Pakete) gibt es **nur für Firmen** (O-19, 6.12.2026); für Firmen gilt kein gesetzliches Rücktrittsrecht. Privatkunden sehen Pakete nicht als bestellbar.
@@ -1812,7 +1818,7 @@ Ein lokaler Assistent darf Antworten vorschlagen (Lieferzeit, Rückgabe, Kompati
 
 ### Mails
 
-Alle Mails gehen über M-Con. **Texte und Anhänge erzeugt ppc-core** (askama für den Text, ppc-docgen für PDFs) und übergibt sie fertig über die HMAC-API. M-Con bleibt unverändert; Anhänge kann es bereits.
+Alle Mails gehen über M-Con. Der Shopvertrag mit HMAC v2, Idempotenz, Statusabgleich und Webhook steht in [55](../docs/55-technik-phase-1.md) (AP-12). **Texte und Anhänge erzeugt ppc-core** (askama für den Text, ppc-docgen für PDFs) und übergibt sie fertig über die HMAC-API. M-Con bleibt unverändert; Anhänge kann es bereits.
 
 | Mail | Auslöser | Anhang |
 |---|---|---|
@@ -1848,6 +1854,8 @@ Das Konto zeigt je Bestellung und je Vertrag eine Zeitleiste aus den Journal-Ere
 | Lieferant | mit Feed bzw. DESADV |
 | Paketdienst | alle 2 Stunden bzw. Webhook |
 | Ticketsystem | über die Schnittstelle, sobald vorhanden |
+
+Co-Autor: OpenAI Codex
 
 ## 12 Buchführung, BMD, Belege, E-Rechnung und OSS
 
@@ -2236,7 +2244,7 @@ Der Shop braucht darin:
 2. **Ein Shell-Skript je Dienst**: Signatur prüfen, kopieren, `--validate`, Neustart, Gesundheitsprüfung, bei Fehler Rückschalten.
 3. **Admin-App** als signiertes MSIX-Paket.
 4. **Shop-Seiten, Inhalte und Zustellseite** über ppc-sitegen und ppc-pubd als signierte Generation.
-5. **Datenbankänderungen** nur über versionierte Migrationen (`refinery`, passend zu `tokio-postgres`, O-12) mit `ppc_migrate`, protokolliert als ADMIN_AKTION.
+5. **Datenbankänderungen** nur über versionierte Migrationen (Ist-Stand `ppc-db`, erneute Entscheidung zu O-12 nach [55](../docs/55-technik-phase-1.md)) mit `ppc_migrate`, protokolliert als ADMIN_AKTION.
 6. **Reihenfolge:** Auslieferung nach Produktion erst, wenn auf Staging die Testebenen 5 bis 7 grün sind; Fehlerbehebungen nach den Regeln in [36](../docs/36-release-zyklus-rueckfall.md).
 7. **Rückfall:** die letzten drei Versionen je Dienst bleiben auf der VM (`/opt/ppc/<dienst>/<version>/`, Verweis `current`); Migrationen nur „erweitern, dann aufräumen“ mit Rückwärtsskript; Proxmox-Snapshot vor jeder Migration und jedem Betriebssystem-Update ([36](../docs/36-release-zyklus-rueckfall.md)).
 8. **Open Source:** Code, Dokumentation und Releases öffentlich (Apache-2.0 und CC0, O-44); Geheimnisse und Konfiguration der Produktion nie.
@@ -2296,6 +2304,8 @@ Aktive Proben, Rauchtest in der Produktion und die öffentliche Statusseite steh
 ### Betriebshandbuch (entsteht mit den Modulen)
 
 Anlauf und Herunterfahren, Notbetrieb „Shop geschlossen“ und Nur-Lese-Betrieb, Wiederanlauf aus dem Nichts, Schlüsselwechsel (ppc-signer, EBICS, HMAC), Wiederherstellung, Rückschalten einer Seiten-Generation, Journal-Alarm, CRA-Meldung, Datenschutzvorfall (72 Stunden), Monatsabschluss, Übergabe an die Steuerberatung, OSS-Quartal, Inventur, Leistungssperre und Entsperrung.
+
+Co-Autor: OpenAI Codex
 
 ## 17 Umsetzungsplan
 
@@ -2453,13 +2463,17 @@ Gebaut wird im Repository PPCShop; den Stand je Woche führt dort `docs/stufe-0.
 | 5 Admin-App | Kern fertig | `ppc-admin`: Passkey-Anmeldung, vier Admin-Stufen, Sitzungen, Vorgänge der Stufe 4, nur Büronetz (0.7.0, AP-3, [13](../docs/13-administration.md)) | TLS vor dem Dienst, MDS3-Prüfung, Fachendpunkte (AP-6), Ticket-Client (AP-4), Admin-MCP, Windows-App |
 | 6 Buchführung, Bank | offen | – | `ppc-bank` (AP-7); `ppc-buerf` wartet auf O-01/O-25; Kunden und Aufträge auf Rechnung als Datenmodell vorab (AP-5) |
 
-Seit 0.8.1 nur Pflege: 0.8.2 CI-Job Belege über Google-Spiegel von Maven Central; 0.8.3 Doku (Abnahmeaufträge auf automatischen Test und Vertriebsphasen umgestellt); 0.8.4 Doku (Firmen-Kreditkarten über Stripe). Automatische Abdeckung der Szenarien laut `tests/abdeckung.mjs`: 23 von 406 A-Fällen ([52](../docs/52-beratung-terminplan.md)).
+Seit 0.8.1 nur Pflege: 0.8.2 CI-Job Belege über Google-Spiegel von Maven Central; 0.8.3 Doku (Abnahmeaufträge auf automatischen Test und Vertriebsphasen umgestellt); 0.8.4 Doku (Firmen-Kreditkarten über Stripe). Testquellen und tatsächliche Testläufe werden getrennt ausgewertet ([52](../docs/52-beratung-terminplan.md)).
 
 Außerhalb der Wochen schon gebaut: CRADiPa-Anbindung SD-04, SD-07, SD-08 (`ppc-cradipa`, 0.4.0/0.4.1, [50](../docs/50-cradipa-anbindung.md)).
 
 **Bestätigt von Wolfgang Preier am 11.12.2026 (Auslegungen aus PPCShop 0.6.0):** Netzteil-Prüfung mit 75 W Grundlast und 20 % Reserve ([07](../docs/07-import-preis.md)); Lieferspanne x + 2 Tage bis zur Lieferprognose in Woche 9 ([07](../docs/07-import-preis.md)); offener Punkt „Mindestlager unterschritten“ nur, wenn frei + offen bestellt unter dem Mindestlager liegt ([48](../docs/48-admin-aufgaben-lager-lieferanten.md) §3.3). Am selben Tag freigegeben: die Arbeitspakete AP-0 bis AP-9 für die nächsten Schritte, je Paket ein Pull Request; Migrationsnummern 0009 bis 0014 sind den Paketen fest zugeordnet.
 
-**Bestätigt von Wolfgang Preier am 16.12.2026:** alle zehn Auslegungen der Belege aus PPCShop 0.8.0 ([12](../docs/12-buchfuehrung-bmd.md), [23](../docs/23-gestaltung.md)) und die Auslegungen A-ADM-01 bis A-ADM-07 der Admin-API aus 0.7.0 ([13](../docs/13-administration.md)). Arbeitspakete: AP-0, AP-1, AP-2 und AP-3 erledigt; als Nächstes AP-5 und AP-4.
+**Bestätigt von Wolfgang Preier am 16.12.2026:** alle zehn Auslegungen der Belege aus PPCShop 0.8.0 ([12](../docs/12-buchfuehrung-bmd.md), [23](../docs/23-gestaltung.md)) und die Auslegungen A-ADM-01 bis A-ADM-07 der Admin-API aus 0.7.0 ([13](../docs/13-administration.md)). Arbeitspakete: AP-0, AP-1, AP-2 und AP-3 erledigt; damals als Nächstes AP-5 und AP-4.
+
+### Nachtrag 1.0.36 · Reihenfolge vor Phase 1
+
+Zuerst AP-10 gemäß [55](../docs/55-technik-phase-1.md) entscheiden. Danach AP-5 und darauf AP-6. AP-4 separat. AP-11 (Warteschlange) vor AP-12 (M-Con) und AP-13 (Peppol). AP-14 (Bestandskunden) auf Basis von AP-5. Keine Phase-1-Freigabe ohne erfolgreiche Endprobe einschließlich Rückabwicklung und Partnernachweisen.
 
 Co-Autoren: OpenAI Codex, Google Antigravity (Gemini)
 
@@ -2476,7 +2490,7 @@ Co-Autoren: OpenAI Codex, Google Antigravity (Gemini)
 | O-07 | ~~Buchung und USt des 10-%-Zuschlags~~ **entschieden 6.12.2026:** 10 % vom Bruttopreis inkl. USt, die USt trägt PPC; Steuerberatung legt nur das Konto fest | Steuerberatung (Konto) | V-01 |
 | O-08 | Werkverkehr bei eigener Zustellung ins Ausland | WKO | V-05 |
 | O-09 | WORM-Speicher: **8.12.2026: derzeit kein Anbieter, kommt später.** Vor der Abnahme von Stufe 0 nötig (D4, Kap. 40); Zwischenlösung bis dahin siehe Kap. 40 | Wolfgang Preier | vor Stufe 0 |
-| O-12 | ~~Rust-Treiber~~ **entschieden 6.12.2026: `tokio-postgres`** (mit `deadpool-postgres`, Migrationen mit `refinery`) | – | erledigt |
+| O-12 | **Erneut zu entscheiden vor AP-5 und AP-6.** Am 6.12.2026 waren tokio-postgres, deadpool-postgres und refinery gewählt. Gebaut sind synchroner Client und eigener Migrationslauf. Empfehlung und Abnahme AP-10 siehe [55](../docs/55-technik-phase-1.md). | Wolfgang Preier | offen |
 | O-13 | ~~Windows-TLS hybrid?~~ **entschieden 6.12.2026:** zuerst immer PQC, Rückfall auf klassisch eingebaut und gezählt, bis alle Gegenstellen umgestellt sind ([14](../docs/14-sicherheit-pqc.md)); Test der Windows-Seite in Woche 1. **Stand 1.0.9:** Windows 11 24H2/25H2 kann X25519MLKEM768 seit 26.5.2026, muss aber per Gruppenrichtlinie eingeschaltet werden (Kap. 14) | Test Woche 1 | – |
 | O-14 | EBICS bei der Sparkasse: Auftragsarten, Kosten je Lastschrift; **organisiert Wolfgang Preier 2027** | Wolfgang Preier | 2027 |
 | O-15 | Paketdienst und Schnittstelle; **organisiert Wolfgang Preier 2027** | Wolfgang Preier | 2027 |
@@ -3340,7 +3354,7 @@ Wolfgang Preier hat die gewünschten Änderungen selbst eingebaut (Meldung 8.12.
 | Nr. | Funktion | Stand 0.2.10 |
 |---|---|---|
 | – | mehrere Instanzen (`sedat@…`), Angriffssperren (fail2ban-ähnlich), geteilte Sperrliste über Datei mit HMAC; gemeinsames `/run/sedat` bleibt bei Neustarts erhalten | **vorhanden** (0.2.5, 0.2.6, 9fda529) |
-| S-01 | Limits je Route | **vorhanden** (0.2.7, 0.2.9): `max_body_bytes`, `max_response_body_bytes` (0 = unbegrenzt für Ströme), `request_timeout_secs`, `response_timeout_secs`, `response_idle_timeout_secs` je Pfad. **Nicht enthalten:** Rate-Limit je Route; es gibt nur das globale Limit je IP (siehe O-86) |
+| S-01 | Limits je Route | **vorhanden** (0.2.7, 0.2.9): `max_body_bytes`, `max_response_body_bytes` (0 = unbegrenzt für Ströme), `request_timeout_secs`, `response_timeout_secs`, `response_idle_timeout_secs` je Pfad. In 0.2.10 nur globales IP-Limit. Seit 0.2.11 zusätzlich `rate_limit_per_ip` und `rate_limit_burst` je Route. Version und aktive Konfiguration vor Einsatz prüfen |
 | S-02 | lange Antworten je Route | **vorhanden** (0.2.7, 0.2.9): Höchstdauer und Leerlaufgrenze je Pfad; Server-Sent Events und Streamable HTTP werden nicht mehr von der Körpergrenze der Anfrage abgeschnitten |
 | S-03 | Upstream-Pools | **vorhanden** (0.2.10): `upstreams = […]` mit `upstream_policy` `first`, `rr` oder `random`. **Abweichung vom Plan:** kein Gewicht und kein Verfahren „wenigste offene Anfragen“; für PPC zum Start ohne Bedeutung (ein bis zwei Knoten je Dienst) |
 | S-04 | Gesundheitsprüfung | **vorhanden** (0.2.10): aktive Prüfung je Mitglied (`tcp`, `head` oder `get`, Abstand und Zeitlimit einstellbar); kranke Mitglieder werden übersprungen, alle krank → 503; Kennzahl `sedat_upstream_up`, Admin-Befehl `upstreams`. **Abweichung:** keine passive Prüfung (Fehler im Betrieb nehmen ein Mitglied nicht sofort heraus); die Wiederholung (S-05) fängt das für GET und HEAD ab |
@@ -3413,6 +3427,8 @@ Ein „Lastverteiler vor sedat“ (HAProxy o. Ä.) ist damit nicht nötig.
 | Lizenz | OSM-Daten unter ODbL: Quellenangabe „© OpenStreetMap-Mitwirkende“ in App und Paketseite |
 
 Szenarien: EIN-01 bis EIN-06 in [tests/szenarien.md](../tests/szenarien.md).
+
+Co-Autor: OpenAI Codex
 
 ## 29 Öffentliche Transparenz- und CRA-Seite, Lizenz
 
@@ -3594,7 +3610,7 @@ Eine Abkürzung („nur das Geänderte testen“) gibt es beim Rauchtest nicht; 
 | IF-08 | **Paketdienst** | **virtueller Paketdienst `paket-sim`** (Abschnitt „Virtuelle Bank und virtueller Paketdienst“, O-87): Etikett (PDF 4×6", ZPL), Sendungsnummer, Statusereignisse, Webhooks, Retouren, Fehlerfälle | Gewicht, Maße, Adresse | Statusfolge, verloren, Rücksendung | erstes echtes Etikett bei Vertragsbeginn |
 | IF-09 | **Distributoren-Feeds** | `feed-sim` je Format (CSV, XML, EDIFACT, REST, SFTP) | Abrufzeiten, Anmeldung | neue Artikel, Preisänderung, kaputte Datei, leere Datei, Dublette | – |
 | IF-10 | **Crawler-Quellen** | gespeicherte Testseiten | `robots.txt` beachtet, Abstand eingehalten | Preis erkannt, Seite geändert → Warnung statt falscher Preis | Prüfung neuer Quellen vor Freigabe |
-| IF-11 | **Mail** (M-Con, SMTP) | Mailpit | Absender, DKIM, Text, Links, Anhänge | Zustellfehler (Bounce) → Status im Konto | – |
+| IF-11 | **Mail** (M-Con, SMTP) | M-Con-Testinstanz und Mailpit gemäß [55](../docs/55-technik-phase-1.md) | HMAC v2, Idempotenz, Absender, DKIM, Text, Links, Anhänge | Statusabfrage, signierte Ereignisse, blockierte Nachricht, getrennte Zustellbestätigung | – |
 | IF-12 | **Push** (APNs, FCM) | Push-Simulator; `simctl push`, Emulator | Inhalt ohne Personendaten | Token ungültig → abgemeldet | Push auf echtem Gerät je Release |
 | IF-13 | **Ticketsystem** | Stub mit gleicher Schnittstelle | Übergabe vollständig | Rückmeldung Ticketnummer | – |
 | IF-14 | **Steuerberatung / BMD** (BuErf) | BuErf-Brücke im Prüfmodus | Paket signiert, Summen stimmen, Schema | Prüfbericht der Brücke | Testimport bei der Steuerberatung (V-01) |
@@ -3894,6 +3910,8 @@ Co-Autor: OpenAI Codex
 
 ## 34 KI im Shop: lokales Modell, Suche, Agenten
 
+**EU-Einsatz:** Mumo ist nach Vorgabe von Wolfgang für Entwicklung, Modellprüfung, Betrieb und Ausweichwege ausgeschlossen. Siehe [55](../docs/55-technik-phase-1.md).
+
 > **Verbindlich (seit 1.0.5):** Die KI ist **optional** und nie Voraussetzung eines Geschäftsablaufs. Ergebnisse, die zu Bestellungen oder Angeboten führen, sind strukturiert (Artikel-IDs, Mengen) und werden von ppc-core geprüft. RAG nur für geänderte Inhalte (Inhalts-Hash); Preise, Bestände und Kundendaten nur über Werkzeuge. Die KI verarbeitet Personendaten aus Mails; Datenschutzmodell und Schutz gegen Prompt-Injection in [41](../docs/41-architektur-sicherheit-pruefung.md), Abschnitt 10.
 
 **Vorgaben (6.12.2026, Entscheidungen zu SV-02, SV-03, SV-05, SV-10, SV-13, SV-20, SV-21):** Die Suche läuft mit KI-Unterstützung über ein **lokales Modell mit ollama** (Beispiel von Wolfgang: ein Qwen-Modell der Größe um 27 B oder ähnlich) mit einer **täglich aktualisierten RAG** über alle Informationen. Ein **lokaler KI-Agent** schreibt Angebote als PDF mit freundlicher Mail, Freigabe-Mails an Vorgesetzte, Mailvorlagen, liest Bestellungen per Mail und wertet das Kaufverhalten für Zubehör-Vorschläge aus. Telefon und WhatsApp mit KI-Agent folgen später.
@@ -3960,6 +3978,8 @@ Preise und Verfügbarkeit im Index dienen nur dem Finden. Angezeigt wird immer d
 | Ausfall | KI-VM aus: Suche, Angebote und Mails laufen mit Standardvorlagen weiter |
 
 Szenarien: KI-01 bis KI-08 in [tests/szenarien.md](../tests/szenarien.md).
+
+Co-Autor: OpenAI Codex
 
 ## 35 Verkaufs- und Firmenfunktionen (Entscheidungen zu SV-01 bis SV-24)
 
@@ -4193,7 +4213,7 @@ Bei jedem Systemupdate muss das Zurückgehen auf die vorherige Version möglich 
 | **Konfiguration** | versioniert im Repository, je Version eine eigene Datei; `--validate` vor dem Umschalten |
 | **Datenbank** | Regel **„erweitern, dann aufräumen“** (expand/contract): eine Version darf nur **hinzufügen** (neue Tabellen, Spalten mit Vorgabewert, neue Indizes). Entfernen, Umbenennen oder Bedeutungsänderung erst in einer **späteren** Version, wenn die vorherige Version das alte Feld nicht mehr braucht. Damit läuft die Vorversion mit dem neuen Schema weiter. Jede Migration hat zusätzlich ein geprüftes **Rückwärtsskript**. |
 | **Vor jeder Migration** | Proxmox-Snapshot der Datenbank-VM und `pg_dump` des betroffenen Schemas; das WAL-Archiv läuft ohnehin ([27](../docs/27-skalierung-nm.md)) |
-| **Journal** | Das Journal wird **nie** zurückgesetzt. Ereignisse haben eine Schema-Version. Jede Version muss **unbekannte, neuere Ereignistypen und Felder lesen und unverändert lassen** können (vorwärtsverträglich). Nach einem Rückfall schreibt die Vorversion einfach weiter; die Hash-Kette bleibt geschlossen. |
+| **Journal** | Originalbytes unverändert erhalten. Nach Rückfall nur explizit als `nur_information` markierte unbekannte Typen überspringen. Bei unbekannter fachlicher Wirkung Start verweigern und kompatible Ausgleichsversion verwenden ([40](../docs/40-ausfallmodell-integritaet.md)). Keine destruktive Rückwärtsmigration im laufenden Betrieb. |
 | **Seiten** | ppc-sitegen erzeugt Generationen; seda kann auf die vorige Generation zurückschalten (bereits vorgesehen, [03](../docs/03-webseiten-seda.md)) |
 | **Plugins** (Zahlung u. a.) | eigene Versionsnummer; das Plugin-Protokoll ist versioniert, die Zahlungs-API spricht immer die aktuelle und die vorige Protokollversion ([08](../docs/08-zahlung.md)) |
 | **Admin-App** | MSIX/ClickOnce mit der Vorversion als Rückfall; die Admin-API bleibt eine Version abwärtskompatibel |
@@ -4225,6 +4245,8 @@ Die Software (PPCShop) zählt eigene Versionen nach **Major.Minor.Patch**, getre
 ### Szenarien
 
 REL-01 bis REL-06 in [tests/szenarien.md](../tests/szenarien.md).
+
+Co-Autor: OpenAI Codex
 
 ## 37 Servicedienste: Anlagenverzeichnis, Zero-Touch-Nachbestellung, KI-Angebots-Konfigurator
 
@@ -4630,7 +4652,7 @@ u16 BE + UTF-8   geschaefts_ref (Belegnummer oder Vorgangsnummer, leer erlaubt)
 u32 BE + Bytes   payload_kanon (JSON nach RFC 8785, UTF-8)
 ```
 
-Regeln für den Inhalt: Beträge als ganze Cent in Zeichenketten (`"12990"`), Mengen als Zeichenketten, keine Gleitkommazahlen, Zeitpunkte als RFC-3339-Zeichenketten in UTC, keine Klartext-Personendaten (Kap. 39). Eine Testdatei `journal/vektoren-v1.json` mit 20 Ereignissen und erwarteten Hashes gehört ins Repository; ppc-core, ppc-ledger, ppc-verify und das Prüfprogramm für Kunden müssen sie alle bestehen.
+Die Hash-Rahmung v1 bleibt unverändert. Bestehende Beleg-Nutzdaten und neue Schemaversionen getrennt behandeln, siehe [55](../docs/55-technik-phase-1.md). Regeln für den Inhalt: Beträge als ganze Cent in Zeichenketten (`"12990"`), Mengen als Zeichenketten, keine Gleitkommazahlen, Zeitpunkte als RFC-3339-Zeichenketten in UTC, keine Klartext-Personendaten (Kap. 39). Eine Testdatei `journal/vektoren-v1.json` mit 20 Ereignissen und erwarteten Hashes gehört ins Repository; ppc-core, ppc-ledger, ppc-verify und das Prüfprogramm für Kunden müssen sie alle bestehen.
 
 **Rückfall und unbekannte Ereignisse:** Eine ältere Programmversion darf einen unbekannten Ereignistyp nur dann überspringen, wenn der Typ im Typenverzeichnis als `nur_information` markiert ist. Ändert ein Typ Bestände, Forderungen oder Guthaben, verweigert die ältere Version den Start; dann ist ein Rückfall nur mit einer Ausgleichsversion möglich (Kap. 36).
 
@@ -4667,6 +4689,7 @@ Ein PDF/A-Validator allein sagt nichts über richtige Beträge oder Steuer.
 
 ### Offen
 
+Co-Autor: OpenAI Codex
 
 ## 41 Architektur, Sicherheit und Prüfung (Korrekturen 1.0.5)
 
@@ -6100,7 +6123,7 @@ Beide Freigaben sind **getrennt**: Die Firmenfreigabe schützt den Kunden vor ei
 
 #### A-18 Widerruf (Rücktritt nach FAGG)
 
-**Schritte:** Widerrufsbutton „Vertrag widerrufen“ im Fuß jeder Seite, ohne Anmeldung, oder Mail, Telefon, Brief → Formular (Name, Bestell- oder Vertragsnummer, Mail) → „Widerruf bestätigen“ → sofortige Eingangsbestätigung mit PDF (§ 13a FAGG) → RUECKTRITT_ERKLAERT → A-19 Rücknahme und A-20 Erstattung.
+**Schritte:** Widerrufsbutton „Vertrag widerrufen“ im Fuß jeder Seite, ohne Anmeldung, oder Mail, Telefon, Brief → Formular (Name, Bestell- oder Vertragsnummer, Mail) → keine Kontodaten oder Änderung des Zahlungswegs → „Widerruf bestätigen“ → sofortige Eingangsbestätigung mit PDF (§ 13a FAGG) → RUECKTRITT_ERKLAERT → A-19 Rücknahme und A-20 Erstattung.
 
 | Rückfall | Was passiert |
 |---|---|
@@ -7008,13 +7031,15 @@ Jeden kundenbezogenen Weg automatisch mit Tastaturbedienung, Fokusprüfung, axe-
 
 **Vorgabe Wolfgang Preier (16.12.2026):** Prüfprotokolle werden nicht von Hand ausgefüllt. Ein automatischer Test prüft alles selbst und meldet sich nur, wenn etwas nicht passt.
 
-1. **Jedes Szenario hat einen automatischen Test.** Jede ID aus [dem Katalog](../tests/szenarien.md) steht im zugehörigen Test in PPCShop (Modul- und Datenbanktests) oder ShopTest (Gesamtablauf, Simulatoren). Ein PR mit neuer Funktion bringt die Tests für ihre IDs mit; fehlende Fälle werden vor der Umsetzung im Katalog ergänzt. Für jeden Weg Erfolg, Abbruch, unberechtigte Rolle, Wiederholung, Ausfall und Wiederaufnahme.
-2. **Abdeckung wird gemessen, nicht geschätzt.** `node tests/abdeckung.mjs ../PPCShop ../ShopTest` zeigt je ID, ob ein automatischer Test existiert; `--nur-fehlend` listet die Lücken. Stand 16.12.2026: 26 von 476 Fällen, 23 von 406 A-Fällen (die übrigen gehören zu noch nicht gebauten Modulen).
+1. **Ziel für die jeweilige Freigabe ist ein automatischer Test je Szenario.** Jede ID aus [dem Katalog](../tests/szenarien.md) steht im zugehörigen Test in PPCShop (Modul- und Datenbanktests) oder ShopTest (Gesamtablauf, Simulatoren). Ein PR mit neuer Funktion bringt die Tests für ihre IDs mit; fehlende Fälle werden vor der Umsetzung im Katalog ergänzt. Für jeden Weg Erfolg, Abbruch, unberechtigte Rolle, Wiederholung, Ausfall und Wiederaufnahme.
+2. **Testverweise und Testergebnisse trennen.** `node tests/abdeckung.mjs ../PPCShop ../ShopTest` zählt ausschließlich ID-Verweise in separaten Testquellen. Auf dem Katalog 1.0.35 findet der korrigierte Index 22 von 476 IDs, davon 19 von 406 A-IDs. BEL-08 stand nur im UBL-Produktivcode, ADM-02/03 waren Teile von A-ADM-02/03, P-01 kam aus einem Beispielgenerator. Mit zehn zusätzlichen A-Fällen in 1.0.36 sind es 22 von 486 und 19 von 416. Stände siehe [55](../docs/55-technik-phase-1.md). Ein Treffer, auch in einem Testkommentar, belegt keine erfolgreiche Ausführung. Dafür zählt nur der CI-Lauf zur betreffenden ID und Build-Version.
 3. **Lauf.** Bei jedem PR die betroffenen Tests (CI), jede Nacht und vor jeder Freigabe der volle Gesamttest gegen Staging. Ergebnis als maschinenlesbarer Bericht mit Build-ID, Plan- und Code-Commit; Belege ohne Geheimnisse, Referenzen statt Kundendaten.
 4. **Bericht an Wolfgang nur bei Abweichung.** Grün: keine Nachricht, nur Eintrag auf der Statusseite ([33](../docs/33-ueberwachung-statusseite.md)). Rot oder neue Lücke bei einer aktiven Funktion: ein Ticket bzw. eine Mail mit ID, erwartetem und beobachtetem Ergebnis, Bildschirmfoto bzw. Log und dem verursachenden Commit. Fehler führt zu reproduzierbarem Regressionstest, Korrektur und erneutem Lauf.
 5. **Menschlich bleibt nur, was kein Test ersetzen kann:** echte Zahlungen und Partnerquittungen mit Kleinbeträgen (T3), die Freigabeentscheidung selbst und Stichproben vor Phase 3. Inaktive Funktionen sind serverseitig gesperrt; die Sperre ist selbst ein automatischer Test.
 
 ### Terminplan für eine freigebende Person
+
+Die folgende ursprüngliche Zeitrechnung wird durch die Szenarien in Kapitel 54 und die Abhängigkeiten aus [55](../docs/55-technik-phase-1.md) ergänzt. AP-10 geht AP-5 und AP-6 vor. Die älteren Termine sind Vergleichswerte.
 
 Annahme ab 04.01.2027 pro Woche 20 Stunden von Wolfgang für Prüfung und Freigabe. Davon 8 Stunden fachliche und technische Durchsicht, 6 Stunden Durchsicht der Abweichungsberichte und echte Partnerproben, 2 Stunden Partner, 4 Stunden Reserve. KI schreibt Code, Migrationen, Tests, Dokumentation und Rückfallanleitung. Maximal ein riskanter PR in Abnahme, ein weiterer in Vorbereitung. Sollwerte nach vier Wochen anhand tatsächlich abgenommener Fälle und Nacharbeit neu rechnen.
 
@@ -7130,19 +7155,19 @@ Dieses Kapitel fasst eine vollständige, kapitelübergreifende Prüfung aller 54
 | Nr. | Risiko | Konkreter Befund | Empfohlene Lösung |
 |---|---|---|---|
 | **A-01** | **Globaler Schreib-Flaschenhals & Deadlocks in `journal.buchen()`** | `pg_advisory_xact_lock` bleibt bis zum Transaktionsende (`COMMIT`) aktiv. Da fast 100 Ereignistypen – inkl. hochfrequenter Preislisten- und Reservierungsereignisse – über dieselbe Hash-Kette laufen, serialisieren Batch-Imports die Kasse; unterschiedliche Sperr-Reihenfolgen erzeugen Deadlocks. | **Finanz-Journal von Audit-Log trennen:** Nur BAO-/Compliance-relevante Ereignisse (Auftrag, Beleg, Zahlung, Lagerbewegung, Siegel, Admin-Aktion) gehen durch `journal.buchen()`. Hochfrequente Info-Ereignisse wandern in `audit.ereignis` ohne globalen Lock. **Late Locking:** `journal.buchen()` stets als letztes Statement unmittelbar vor `COMMIT`. |
-| **A-02** | **Hängende Commits & Henne-Ei-Problem bei D2-Ausfall** | Bei `synchronous_commit = on` blockiert PostgreSQL bei Ausfall von D2 jeden `COMMIT` unbegrenzt. Der Verbindungspool läuft voll, bevor die 60-s-Schwelle greift. Zudem hängt das Umschalten auf Einzelbetrieb selbst, wenn vorher eine `ADMIN_AKTION` ins Journal gebucht werden soll. | Harte Timeouts verpflichtend setzen: `lock_timeout = '3s'`, `statement_timeout = '15s'`, `idle_in_transaction_session_timeout = '10s'`. Health-Watcher prüft `pg_stat_replication` alle 5 s und aktiviert bei > 30 s Verlust den App-Schreibstopp. Notfallskript schaltet zuerst `synchronous_standby_names = ''` + `pg_reload_conf()` und bucht die `ADMIN_AKTION` direkt danach. |
+| **A-02** | **D2-Ausfall und unklare Commits** | Im geprüften synchronen Client fehlen erzwungene DB-Zeitgrenzen. Ein begrenzter Pool ist nicht nachgewiesen. | AP-10 aus [55](../docs/55-technik-phase-1.md) vor AP-5 und AP-6 prüfen. Bei unklarem Ergebnis abgleichen, keine automatische Wiederholung oder Lockerung der Replikation. |
 | **A-03** | **Webhooks während Schreibstopp** | [40](../docs/40-ausfallmodell-integritaet.md) will Zahlungs-Webhooks im Schreibstopp „annehmen und speichern“, obwohl `ppc-payhook` zustandslos ist und PostgreSQL im Schreibstopp steht. | Im Schreibstopp sauber **HTTP 503 Service Unavailable** zurückgeben. Stripe und moderne Partner wiederholen Webhooks nativ mit exponentiellem Backoff – kein lokaler Puffer, kein Datenverlustrisiko. |
-| **A-04** | **Unvollständiger Hash-Vertrag & Betragsformat-Konflikt** | [06](../docs/06-journal.md) speichert Beträge in Cent als Ganzzahl, [40](../docs/40-ausfallmodell-integritaet.md) fordert Zeichenketten (`"12990"`). Zudem fehlen Spalten wie `actor`, `business_date`, `lot_id`, `unit_id`, `refs_event_id` und `doc_sha256` im gehashten Byte-Strom von Kap. 40 und wären gegen DB-Superuser-Manipulation ungeschützt. | Betragsformat eindeutig auf **Ganzzahl (Eurocent)** in [06](../docs/06-journal.md) und [40](../docs/40-ausfallmodell-integritaet.md) festlegen (passend zu Rust `i64` / Clippy-Verbot `float_arithmetic`). Alle prüfrelevanten Metadaten explizit in `payload_kanon` oder den gehashten Header aufnehmen. |
-| **A-05** | **OOM-Risiko auf Edge-VM (`seda-medien`) & fehlende `sedat`-Funktionen** | `seda-medien` hält 5–12 GB im RAM (beim Reload kurzzeitig bis 28 GiB) auf einer 32-GB-VM zusammen mit allen Edge-Diensten. `sedat` 0.2.10 fehlt zudem Per-Route-Rate-Limit (Büro-NAT vs. Login/MCP-Schutz), HTTP-Komprimierung (gzip/Brotli) und Keep-Alive zu `seda` (`TIME_WAIT`-Risiko). | Rate-Limit je Route in `sedat` nachrüsten (streng für Login/Passkey/MCP/Webhook, großzügig für Katalog). Medien-Auslieferung über statischen File-Server mit OS-Page-Cache/Range/gzip entlasten (spart ~25 GB RAM) oder Komprimierung in `sedat` aktivieren. |
+| **A-04** | **Hash-Vertrag v1 beibehalten** | Kapitel 06 war falsch. Kapitel 40, Katalog und Vektoren verwenden Cent-Text. Der Belegschreiber setzt vier Cent-Felder als JSON-Zahlen. Tabellenspalten außerhalb der Hash-Eingabe sind nur bei zusätzlicher Bindung überprüfbar. | Keine Umstellung auf Ganzzahlen. Bestehende Bytes und Vektoren erhalten. Belegschema und Bindung der Metadaten je Typ prüfen, siehe [55](../docs/55-technik-phase-1.md). |
+| **A-05** | **Stand und Lastmessung am Eingang** | [sedat 0.2.11](https://github.com/WPreier/sedat/blob/d1f7d41/CHANGELOG.md) führte Ratenbegrenzung je Route ein. Stand 0.3.1 enthält sie. Der aktive Stand ist zu prüfen. Die Mediengröße allein belegt keinen Speicherausfall. | Version und Konfiguration erfassen, getrennte Limits unter Last prüfen. Beim Reload Spitzenspeicher und Latenz messen, Komprimierung und Verbindungswiederverwendung je Strecke testen. Erst bei verfehlten Zielen umbauen. |
 | **A-06** | **Job-Queue ohne Backoff & Dead-Letter-Queue (DLQ)** | `SELECT ... FOR UPDATE SKIP LOCKED` ([27](../docs/27-skalierung-nm.md)) deckt keine hängenden Worker oder dauerhaft scheiternde Poison-Pill-Jobs ab. | Pflichtspalten `attempts`, `max_attempts`, `next_run_at` (Exponential Backoff), `locked_until` (Stuck-Job-Recovery) und DLQ mit Sichtbarkeit auf „Offene Punkte“ ([48](../docs/48-admin-aufgaben-lager-lieferanten.md)). |
 | **A-07** | **Unterschätzte Kritikalität von `ppc-signer` & Cold-Standby-Zustand** | [49](../docs/49-siegeldienste-vertraege.md) SD-01 stuft `ppc-signer` als „einmal täglich nötig“ ein, doch [03](../docs/03-webseiten-seda.md) signiert damit auch jedes Seiten-Manifest (alle 5 min bei Preisänderung). Zudem fehlt das Verfahren zur Übernahme des letzten Siegel-Zählers auf die kalte Reserve-VM. | Manifest-Signatur vom täglichen Finanz-Siegel entkoppeln (getrennter Schlüssel/Dienst oder Caching). Synchronisations- und Übergabeprotokoll für die kalte Reserve-VM in [49](../docs/49-siegeldienste-vertraege.md) ergänzen. |
-| **A-08** | **Fehlende durchgängige Correlation-ID & Rollback-Falle** | Request-IDs aus `sedat` werden nicht verpflichtend bis `ppc-core`, `M-Con`, `ppc-pay` und Journal durchgereicht. Zudem können `DOWN`-Migrationsskripte ([36](../docs/36-release-zyklus-rueckfall.md)) Produktionsdaten zerstören; neue Ereignistypen blockieren den Start der Vorversion ([40](../docs/40-ausfallmodell-integritaet.md)). | Durchgängige `X-Request-Id` / `correlation_id` über alle Schichten. Bei Software-Rollback **niemals** destruktive `DOWN`-Skripte auf Produktivdaten ausführen (strenges Expand/Contract); Vorversionen müssen unbekannte neue Ereignistypen protokolliert tolerieren statt den Start zu verweigern. |
+| **A-08** | **Rückfall und Nachverfolgung getrennt prüfen** | [36](../docs/36-release-zyklus-rueckfall.md) und [40](../docs/40-ausfallmodell-integritaet.md) schützen bereits vor inkompatiblen Ereignissen. Der Startabbruch ist beabsichtigt. | Unbekannte Typen ausschließlich mit Kennzeichnung `nur_information` überspringen, sonst Start sperren. Kompatible Ausgleichsversion und Vorwärtskorrektur testen. Durchgängige Vorgangsreferenz über Partnergrenzen gesondert nachweisen. |
 
 #### 1.2 Sicherheit, CRA und EU-Compliance ([10](../docs/10-rueckgaben-guthaben.md), [24](../docs/24-rechtstexte.md), [39](../docs/39-datenklassen-loeschung.md), [44](../docs/44-herstellerpflichten-konformitaet.md), [46](../docs/46-lieferkette-sicherheitsnachweise.md), [50](../docs/50-cradipa-anbindung.md))
 
 | Nr. | Priorität | Befund | Konkrete Maßnahme |
 |---|---|---|---|
-| **C-01** | **KRITISCH** | **Unauthentifizierter Widerrufsbutton + IBAN-Eingabe ([08](../docs/08-zahlung.md), [10](../docs/10-rueckgaben-guthaben.md), [47](../docs/47-ablaeufe-rueckfaelle.md) A-18):** Der Widerrufsbutton ist ohne Anmeldung erreichbar. Wer dort ohne Authentifizierung eine IBAN angeben darf, öffnet ein Missbrauchs- und Umleitungsrisiko bei bekannter/erratener Bestellnummer. | Rücktrittserklärung bleibt ohne Login möglich (§ 13a FAGG), **IBAN-Eingabe jedoch ausschließlich nach Passkey-Anmeldung oder über signierten Bestätigungslink** an die ursprüngliche Bestell-E-Mail (Abgleich Kontoinhaber = Besteller). |
+| **C-01** | **Klarstellung** | Der öffentliche Rücktritt in [10](../docs/10-rueckgaben-guthaben.md) und [47](../docs/47-ablaeufe-rueckfaelle.md) A-18 enthält keine IBAN. Kapitel 08 war missverständlich. Eine bestehende Umleitung ist nicht nachgewiesen. | Rücktritt ohne Anmeldung sofort erfassen. Abweichenden Erstattungsweg ausschließlich im getrennten authentifizierten Vorgang vereinbaren. Test RUE-09 um unveränderte Bankverbindung ergänzen. |
 | **C-02** | **KRITISCH** | **CRA Art. 14 Meldepflicht (seit 11.09.2026 aktiv) & Vertragslücke SD-06:** Die bewusste Entscheidung, P-01 erst bis 11.12.2027 aufzubauen, trägt für bereits auf dem Markt befindliche Produkte mit digitalen Elementen (PDE) ein unmittelbares Rechtsrisiko. Zudem fehlt in SD-06 ([50](../docs/50-cradipa-anbindung.md)) der 1-Monats-Abschlussbericht für schwerwiegende Vorfälle (Art. 14 Abs. 3 CRA), und die 24h-Frühwarnfrist läuft auch am Wochenende ohne Vertretung. | Bestehendes Produktportfolio sofort inventarisieren (O-43: klare Trennung PDE vs. reines Webshop-Backend/SaaS). Minimaler manueller Notfall-Meldeweg + benannte Vertretung vor dem ersten PDE-Verkauf dokumentieren; SD-06 vor 11.12.2027 um `final_incident_1m` erweitern. |
 | **C-03** | **HOCH** | **BaFG / EAA Kleinstunternehmen-Ausnahme gilt NICHT für Eigenbau-PCs:** [18](../docs/18-offene-punkte.md) O-27 und [24](../docs/24-rechtstexte.md) R-12 stufen Barrierefreiheit pauschal als freiwillig ein. Nach § 3 Abs. 4 BaFG / Art. 4 Abs. 5 EAA gilt die Ausnahme nur für Dienstleistungen (Online-Shop), **nicht für Produkte** (Eigenbau-PCs mit Betriebssystem). | R-12 und Modellfreigabe H-01 ([44](../docs/44-herstellerpflichten-konformitaet.md)) klar trennen: Shop-Dienstleistung freiwillig (trotzdem WCAG 2.1 AA getestet), Eigenbau-PCs mit OS zwingend BaFG-konform inkl. CE-Erklärung. |
 | **C-04** | **HOCH** | **BattVO-Stichtag 18.02.2027 & WEEE/AWG-Offenpunkte:** In wenigen Wochen greifen Entnehmbarkeit von Gerätebatterien (Art. 11 BattVO) und Batteriepass (> 2 kWh, z. B. größere USVs). Zudem sind O-74 (Auslandsbezug / austro mechana) und O-76 (§ 24a AWG Sammler-Erlaubnis für entgeltliche Entsorgung) offen. | BattVO-Prüfung als festen Meilenstein vor dem 18.02.2027 in den Terminplan aufnehmen; EPR-Ländersperre analog zu PPWR P-05 auch für WEEE und Batterien absichern. |
@@ -7226,7 +7251,7 @@ Der bestehende Plan ([17](../docs/17-umsetzungsplan.md), [52](../docs/52-beratun
    - **Stufe A (CI-Gate, Stichprobe):** Dokumentation, Texte, Formatierung, reine Testerweiterungen ohne Produktivcode.
    - **Stufe B (Cross-Model-Review + Abweichungsbericht):** Standard-CRUD, Templates, Feed-Parser, Katalog-Ansichten. **Zweites, unabhängiges KI-Modell** prüft den PR gegen Spezifikation, Sicherheit und Edge Cases; Wolfgang prüft nur die offenen Befunde und das Testergebnis.
    - **Stufe C (Pflicht-Tiefenreview Wolfgang + Cross-Model + Vertragstest):** `SECURITY DEFINER`-SQL, Migrationen, Krypto/Signierdienst/Journal, Zahlung/Erstattung/BMD, Auth/Passkeys/Admin-Stufen, `sedat`-Regeln, CRA-Meldeweg. Maximal **ein** Stufe-C-PR gleichzeitig in Abnahme.
-2. **Contract-First gegen KI-Drift:** OpenAPI-Schema aus `ppc-core` (`utoipa`) generiert automatisch den C#-Admin-Client; SQL-Queries laufen verpflichtend in der CI gegen echtes PostgreSQL 18 (oder `sqlx`-Prüfung); bidirektionale Contract-Tests mit CRADiPa laufen bei jedem PR.
+2. **Contract-First gegen KI-Drift:** OpenAPI-Schema aus `ppc-core` (`utoipa`) generiert automatisch den C#-Admin-Client; SQL-Queries laufen verpflichtend in der CI gegen echtes PostgreSQL 18 mit der in AP-10 bestätigten Technik; bidirektionale Contract-Tests mit CRADiPa laufen bei jedem PR.
 3. **Pre-Deploy-Smoke-Test auch für K1/K2-Hotfixes:** Kein KI-generierter Hotfix darf nur mit isolierten Crate-Unit-Tests in Produktion ([36](../docs/36-release-zyklus-rueckfall.md) nachschärfen). Ein automatischer Smoke-Test (< 2 min mit PostgreSQL + Simulatoren) läuft zwingend *vor* dem Rollout, weil Fehlbuchungen im append-only-Journal nicht rückgängig zu machen sind.
 4. **Harte PR-Größenbegrenzung:** KI-PRs auf max. ~400–600 geänderte Produktivzeilen (ohne generierten Code/Tests) begrenzen, jeweils exakt an ein Arbeitspaket und konkrete Szenario-IDs gebunden.
 
@@ -7244,24 +7269,83 @@ Die 78 Kalenderwochen in [52](../docs/52-beratung-terminplan.md) (Januar 2027 �
 | Meilenstein | Inhalt & harte Voraussetzungen | Szenario A: **20 h/Woche** (optimiert mit Cross-Model-Review & Fokus) | Szenario B: **10–12 h/Woche** (realistischer IT-Alltag) |
 |---|---|---|---|
 | **M0 · Vorlauf & Rechts-Scope** | O-01 (BMD), O-09 (WORM-Zwischenlösung), O-43 (CRA-Scope), V-02 (Stripe), V-14 (ecosio), **BattVO-Prüfung (Stichtag 18.02.2027)** | **bis 28.02.2027** | **bis 28.02.2027** (gesetzl. Termin fix) |
-| **M1 · Stufe 0 (Intern)** | AP-4 bis AP-9, Staging, D2-Failover, D3-Restore + DSG-05, BMD-Testimport fehlerfrei, Saga-/Job-Queue-Basis, OpenAPI→C# | **Ende April 2027** *(statt 09.04. – +3 W. realistischer Infrastruktur-Puffer)* | **Ende Juni 2027** |
-| **M2 · Phase 1 (Direktkunden AT)** | Geschlossener Webshop, Einladung, Rechnung, E-Rechnung/ecosio, Bankabgleich, Rückabwicklung, CRADiPa-Blocker CR-01/02/08 behoben | **Juli 2027** *(statt 18.06.)* | **Oktober 2027** |
+| **M1 · Stufe 0 (Intern)** | AP-10 vor AP-5 und AP-6, AP-4 bis AP-9, AP-11 und Probeläufe AP-12 bis AP-14 gemäß [55](../docs/55-technik-phase-1.md), Staging, D2-Failover, D3-Restore + DSG-05, BMD-Testimport fehlerfrei, Saga-/Job-Queue-Basis, OpenAPI→C# | **Ende April 2027** *(statt 09.04. – +3 W. realistischer Infrastruktur-Puffer)* | **Ende Juni 2027** |
+| **M2 · Phase 1 (Direktkunden AT)** | AP-12 bis AP-14 abgenommen, geschlossener Webshop, Einladung, Rechnung, E-Rechnung/ecosio, Bankabgleich, Rückabwicklung, CRADiPa-Blocker CR-01/02/08 behoben | **Juli 2027** *(statt 18.06.)* | **Oktober 2027** |
 | **M3 · CRA-Vollkonformität & Phase 2 (Firmen)** | Firmenanmeldung, Rechnung/Überweisung/SEPA/Stripe-Karte, **CRA-Akten + Meldeweg P-01 mit Vertretung + SD-06 komplett VOR 11.12.2027** | **November 2027** *(CRA-Stichtag 11.12.2027 sicher eingehalten)* | **CRA-Gate bis 30.11.2027 fix**; Phase 2 ggf. **Q1 2028** |
 | **M4 · Phase 3 (Öffentlicher Shop)** | Privatkunden, Stripe (Karte/Klarna/PayPal ≤ 1.000 €), Überweisung/SEPA, Widerrufsbutton (sichere IBAN!), BaFG-Check, Selbstangriff Kap. 32 | **März 2028** | **Q3 2028** |
 | **M5 · Stufe 3–5 (Logistik, lokale KI, Services)** | Zustellseite (mit Tour-Offline-Puffer), lokale KI-RAG, Firmenbudgets/Abos, Anlagenverzeichnis (`endoflife.date`), Zero-Touch, Erweiterungskatalog | **Q2–Q3 2028** | **Q4 2028 – Q1 2029** |
 
-**Steuerungsregel (Freitags-Check):** Jeden Freitag werden genau drei Kennzahlen gemessen: (1) geschlossene A-Szenario-IDs laut `tests/abdeckung.mjs`, (2) durchschnittliche menschliche Review-Zeit je PR (Ziel: < 45 min bei Stufe B, < 3 h bei Stufe C) und (3) Nacharbeitsquote durch KI-Fehler. Überschreitet die Nacharbeitsquote 25 % oder bleiben mehr als 2 PRs in der Abnahme liegen, wird die KI-Generierung pausiert, bis der Rückstau abgebaut und die Ursache als automatischer Vertragstest verankert ist.
+**Steuerungsregel (Freitags-Check):** Jeden Freitag werden genau drei Kennzahlen gemessen: (1) erfolgreich ausgeführte A-Fälle laut CI je Build, Testquellenverweise separat, (2) durchschnittliche menschliche Review-Zeit je PR (Ziel: < 45 min bei Stufe B, < 3 h bei Stufe C) und (3) Nacharbeitsquote durch KI-Fehler. Überschreitet die Nacharbeitsquote 25 % oder bleiben mehr als 2 PRs in der Abnahme liegen, wird die KI-Generierung pausiert, bis der Rückstau abgebaut und die Ursache als automatischer Vertragstest verankert ist.
 
 ---
 
 ### 5. Priorisierte Entscheidungsliste für Wolfgang Preier
 
-1. **Sofort (Sicherheit & Recht):** C-01 (IBAN im Widerrufsbutton absichern), C-02 (O-43 CRA-Portfolio einstufen + SD-06 planen), C-03 (BaFG-Trennung Eigenbau-PC vs. Shop), C-04 (BattVO 18.02.2027 prüfen).
-2. **Vor Stufe 0 (Betriebssicherheit):** A-01 bis A-06 (Journal/Audit-Trennung, DB-Timeouts, D2-Notfallskript, HTTP 503 bei Webhooks, Hash-Vertrag bereinigen, DLQ) sowie OpenAPI→C# und Cross-Model-Review-Gate aktivieren.
+1. **Sofort (Sicherheit & Recht):** C-01 (Trennung von Rücktritt und Kontodaten prüfen), C-02 (O-43 CRA-Portfolio einstufen + SD-06 planen), C-03 (BaFG-Trennung Eigenbau-PC vs. Shop), C-04 (BattVO 18.02.2027 prüfen).
+2. **Vor Stufe 0 (Betriebssicherheit):** A-01 bis A-06 (Journal/Audit-Trennung, DB-Timeouts, D2-Notfallskript, HTTP 503 bei Webhooks, Hash-Vertrag v1 erhalten, DLQ) sowie OpenAPI→C# und Cross-Model-Review-Gate aktivieren.
 3. **Vor Phase 1/2 (Umfang & UX):** Valhalla-VM streichen (Batch-Tabelle), `ppc-sealservice` bis nach Phase 2 einfrieren, persistenten Warenkorb, Sammel-Freigaben/Cut-off-Batching und Stufe-3-Original-Erstattungen freigeben.
 4. **Differenzierung (Phase 2/3 & Stufe 4):** Parametrische IT-Filter + „Passt zu meinen Geräten“, gestaffelte Kleinpaket-Pauschale (X-04 vorziehen), automatische Listenpreis-Angebote > 1.000 €, `endoflife.date`-Anbindung.
 
 Co-Autor: Google Antigravity (Gemini)
+
+Co-Autor: OpenAI Codex
+
+## 55 Technikentscheidung vor AP-5 und AP-6 und fehlende Arbeitspakete der Phase 1
+
+Co-Autor: OpenAI Codex · 16.12.2026 · Prüfung der Hinweise von Claude
+
+Geprüfte Ausgangsstände auf GitHub unter WPreier: ShopPlan b33abf8, PPCShop 19438d7, ShopTest 4688632, M-Con 66e6e14, sedat d1f7d41 und seda 06f97c3. Aussagen zum Code beziehen sich auf diese Stände. Welche Version produktiv läuft, ist separat festzustellen. Die Zahlungsentscheidung O-108 und die Vertriebsphasen aus [53](../docs/53-vertriebsphasen.md) bleiben bestehen.
+
+**Vorgabe von Wolfgang:** Mumo für den EU-Einsatz ausschließen, auch für Entwicklung, unabhängige KI-Prüfung, automatische Ersatzanbieter und Betrieb. Im geprüften Plan war keine Einbindung dieses Namens auffindbar. Kein pauschales rechtliches Urteil über den Anbieter. Für das unabhängige Review ein anderes zugelassenes Modell einsetzen. Wenn keines verfügbar ist, bleibt der betreffende Prüfschritt offen.
+
+### AP-10 · Technik vor den nächsten Fachmodulen
+
+**Entscheidungsvorschlag zur Freigabe durch Wolfgang, ersetzt O-12 erst nach Zustimmung.** Den synchronen Kern zunächst behalten und vor AP-5 und AP-6 begrenzen und messen. Keine parallele Einführung eines zweiten Migrationstreibers. Alternativ den betroffenen Dienst auf asynchrones I/O umstellen, falls die Lastprobe trotz begrenzter Parallelität scheitert. Eine solche Umstellung braucht eine eigene Entscheidung mit Migrations- und Rückfalltest.
+
+| Befund in PPCShop | Geplanter Schritt | Automatische Abnahme |
+|---|---|---|
+| Synchroner PostgreSQL-Client in `crates/ppc-db/src/verbindung.rs`, keine dort fest erzwungenen DB-Zeitgrenzen | Für normale Geschäftsvorgänge Startwerte für Verbindungsaufbau 5 s, Warten auf freie Verbindung 2 s, Sperrwartezeit 3 s, SQL-Anweisung 15 s, Leerlauf in Transaktion 10 s. Für Migrationen und Exporte eigenes begrenztes Profil. Effektive Werte je Verbindungsweg prüfen. | TECH-01 und TECH-02. Hängenden Verbindungsaufbau, belegte Verbindungen, Sperre und D2-Verlust getrennt simulieren. |
+| `ppc-admin/src/main.rs` startet tiny_http, auch der Signierdienst nutzt tiny_http | Vorläufig intern weiterverwenden. Vor AP-6 begrenzte Warteschlange und Zahl gleichzeitig arbeitender Threads, Größen- und Zeitgrenzen, TLS am vorgesehenen Eingang nachweisen. Keine Datenbankverbindung während externer Partneraufrufe halten. | Gleichzeitig langsame Anfragen und normale Aufträge ausführen. Nach Sättigung kontrollierte Ablehnung mit 503, nach Entlastung Erholung ohne Neustart. Keine verlorenen bestätigten Vorgänge. |
+| `ppc-db/src/migration.rs` prüft Nummer, Name und SHA-256 über `migration.protokoll` | Bestehenden Lauf als einzigen Schemaweg beibehalten, konkurrierende Starts ausschließen, ADMIN_AKTION und Wiederanlauf prüfen. Reservierte Migrationen 0009–0014 bleiben zugeordnet. Neue Nummern erst nach Abgleich vergeben. | TECH-03. Frische Datenbank, Upgrade, erneuter Lauf, geänderte Prüfsumme, Abbruch und paralleler Start. Daten und bisheriges Journal müssen erhalten bleiben. |
+
+Eine Anweisungsgrenze allein beweist keine begrenzte Dauer eines synchronen COMMIT. Zusätzlich den gesamten Aufruf überwachen, nach Fristablauf die betroffene Verbindung aus dem Verkehr nehmen und weitere Schreibaufträge bei erschöpfter Kapazität zurückweisen. Ein verlorenes Commit-Ergebnis bleibt **unklar**. Vor jedem erneuten Versuch über dieselbe Geschäfts-ID gegen den maßgeblichen Schreibknoten abgleichen. Replikation nicht automatisch herabstufen. Notbetrieb nur nach dem Verfahren aus [40](../docs/40-ausfallmodell-integritaet.md). Kein stilles Umschalten des Datenbanktreibers durch KI.
+
+**Entscheidungsnachweis:** AP-10 als eigener PR mit Lastprofil, Messwerten, Fehlerbericht und Migrationsprobe. Wolfgang bestätigt O-12 und die Grenzwerte am geprüften Commit oder fordert eine Alternative an. Erst dann AP-5 und AP-6 umsetzen. AP-4 kann unabhängig spezifiziert werden.
+
+### Hash-Vertrag v1 bleibt unverändert
+
+[Kapitel 40](../docs/40-ausfallmodell-integritaet.md) bestimmt die Bytes. Intern in ganzen Cent rechnen. Für neue kanonische Nutzdaten Beträge als dezimale Cent-Zeichenketten ohne Währung und Tausendertrennung ausgeben. Beispiel für 129,90 € ist `"12990"`. Ein Wechsel des JSON-Typs verändert die Bytes und damit den Hash. Bestehende Ereignisse niemals neu serialisieren, nachträglich ergänzen oder umschreiben.
+
+* Katalog: `crates/ppc-katalog/src/db.rs` verwendet `cent_text`. Die 20 festen Vektoren aus `journal/vektoren-v1.json` bleiben unverändert.
+* Ausnahme: `crates/ppc-docgen/src/ablage.rs` setzt für das Belegereignis mit Schemaversion 1 die Felder `netto_cent`, `steuer_cent`, `brutto_cent` und `zahlbar_cent` unmittelbar aus den i64-Summen in JSON ein. Das sind Zahlen. Vor einer Korrektur tatsächliche gespeicherte Varianten je Typ inventarisieren. Alte Leser und Prüfer mit Originalbytes testen. Für neue Belegereignisse erst kompatible Leser, Typenregister und neue Nutzdaten-Schemaversion bereitstellen, dann den Schreiber umstellen. Die Hash-Rahmung v1 bleibt gleich.
+* `crates/ppc-journal/src/hash.rs` und `migrationen/0001_journal.sql` hashen den definierten Header einschließlich Geschäftsreferenz und die kanonischen Nutzdaten. Zusätzliche Tabellenspalten sind nicht allein durch ihre Existenz geschützt. Je Typ festhalten, welche Angaben in den Nutzdaten gebunden sind. Bei Belegen sind z. B. Dateihashes in `dateien` enthalten. Abweichende redundante Spalten durch Vergleich erkennen. Fehlende Bindungen für neue Ereignisse versioniert ergänzen. Änderungen am binären Header erfordern einen eigenen Vertragswechsel.
+* HSH-01 ergänzt die Regression. Altbestände bleiben aus den gespeicherten Bytes überprüfbar. Die 20 Referenzfälle, eine alte Belegprobe und eine neue Belegprobe sind getrennte Nachweise.
+
+### Vier Arbeitspakete bis zum Direktkundenstart
+
+| Paket | Voraussetzung und Aufgabe | Freigabekriterium |
+|---|---|---|
+| **AP-11 · Warteschlange** | Nach AP-10. Geschäftsänderung, Journal und externer Versandauftrag in einer PostgreSQL-Transaktion. Eindeutiger Schlüssel je Zweck und Revision. Worker übernimmt kurz mit Sperre und befristetem Bearbeitungsrecht, sendet außerhalb der Transaktion. | JOB-01/02. Wiederholungen mit wachsendem Abstand, Versuchslimit, nächstem Termin, Fehlergrund und Ablaufzeit. Unklaren Versand zuerst abgleichen. Dauerfehler in „Offene Punkte“, erneute Freigabe protokollieren. Kein zweiter Journal-Schreibweg. |
+| **AP-12 · Mail über M-Con** | Nach AP-11 und Belegkern AP-2. Bestätigung, Rechnung, Korrektur und Rücktritt mit passender Vorlage und Anhängen versenden. Papierausnahme getrennt führen. | BEL-03 bis BEL-05 und MAIL-01. Belegversion, Anhang, Empfängerzuordnung, Status und Mailhash stimmen. Fehler sind sichtbar und wiederaufnehmbar. |
+| **AP-13 · Peppol über ecosio** | AP-2, AP-11, V-14. Testteilnehmer und Vertragsversion festlegen. Validierte UBL-Datei, Teilnehmerkennung, Dokument-ID, Hash und externe Nachrichten-ID verbinden. Eingangsrechnung deduplizieren und an BuErf übergeben. | BEL-07/08 und PEP-01. Annahme durch Vermittler, Zustellung und fachliche Ablehnung unterscheiden. Bei fehlender Antwort Status abfragen. Testnetz-Quittung und vereinbarte T3-Abnahme vor Freigabe. UBL allein reicht nicht. |
+| **AP-14 · Bestandskunden** | Nach AP-5, vor Freigabe über AP-6. O-40 mit Steuerberatung klären. Feldzuordnung für Alt-ID, Adresse, Kundentyp, offene Posten, Zahlungsziel und Sperren. Probelauf in isoliertem Bereich. Zweifelhafte Dubletten einzeln klären. | ALT-01/02. Soll- und Ist-Anzahl, Beträge pro Währung und offene Posten je Kunde abstimmen. Wiederholung ohne Duplikate. Keine Passwörter, Mandate oder neuen Online-Rechte ungeprüft übernehmen. Einladung erst nach persönlicher Freigabe. |
+
+Import zunächst ohne Versand und Buchungen proben. Bei Differenzen Freigabe stoppen. Bereits verbuchte Posten über nachvollziehbare Gegenbuchung berichtigen. Bereits bestehende Kundenkonten und Belege bleiben erhalten. Abbruch vor Freigabe verwirft nur die isolierte Importcharge.
+
+#### Schnittstellenvertrag für AP-12
+
+Grundlage ist die [M-Con-API 0.2.8](https://github.com/WPreier/M-Con/blob/66e6e14/docs/API.md). M-Con besitzt eine eigene Zustellwarteschlange. PPCShop verantwortet den Auftrag bis zur bestätigten Übergabe und verfolgt danach den Status. Keine konkurrierenden automatischen Neuversendungen.
+
+1. `POST /v1/messages` mit zugelassenem Absender, einem Empfänger, Betreff, Text und optional HTML. Anhänge mit `filename`, `content_type` und `content_base64`. Vor dem Einreihen Größen, Empfänger und Belegrevision prüfen. Nur Referenzen und Hashes im Journal, Versandinhalt nach Kapitel 39 behandeln.
+2. HMAC v2 nach der verlinkten API mit `X-MCon-Key`, `X-MCon-Timestamp`, `X-MCon-Nonce` und `X-MCon-Signature`. Je Versuch neue Nonce und Signatur. Bei Wiederholung identischer Body und gleicher `Idempotency-Key`. Neue Revision bekommt neuen Schlüssel. Vertragstest prüft die exakt signierten Bytes gegen M-Con.
+3. HTTP 202 mit `received` bedeutet Eingang. Bei `blocked` Aufgabe anlegen. HTTP 200 bei Wiederholung der ursprünglichen Anfrage abgleichen, bei 409 stoppen und Konflikt prüfen. `id`, `content_sha256` und gegebenenfalls `deduped` auswerten. Kein Versandnachweis allein durch HTTP-Erfolg.
+4. Signierten Webhook v2 für `accepted`, `sent`, `blocked`, `dead` und `cancelled` idempotent verarbeiten. Bei Lücken per `GET /v1/messages/{id}` abgleichen. Späte Meldungen dürfen den bestätigten Stand nicht zurücksetzen. `sent` belegt die Übergabe an den Versandweg. MAIL_ZUGESTELLT nur mit gesondertem Nachweis des Empfängerservers. Ohne diesen bleibt die Zustellung unbestätigt.
+
+### Terminfolgen und Abschluss
+
+M0 umfasst die Technikfreigabe und Partnerzugänge. M1 benötigt die Warteschlange, geprüfte Belegwege und einen Importprobelauf. Vor M2 müssen AP-12 bis AP-14 samt Partnerabnahmen vollständig abgeschlossen sein. Richtwert für die zusätzliche Prüfung durch Wolfgang bei 16 planbaren Stunden pro Woche: AP-10 acht Stunden, AP-11 acht, AP-12 sechs, AP-13 acht, AP-14 zehn. Zusammen 40 Stunden oder zweieinhalb Wochen, soweit nicht bereits im Puffer berücksichtigt. Externe Wartezeit gesondert ausweisen. Juli und Oktober 2027 aus Kapitel 54 bleiben bedingte Szenarien.
+
+Automatischer Endlauf: importierter Direktkunde → Einladung → Rechnungskauf → Beleg und Mail → Peppol für passenden Empfänger → Abgleich Bank und BuErf → Korrektur. Mit Abbruch nach externer Annahme wiederholen. Keine doppelte Rechnung, keine doppelte Übermittlung, keine doppelte Forderung. Nur Abweichungen melden. Keine manuelle Protokollpflicht.
 
 ## Neuheiten: Verfahren für Förderanträge (Förder-Baukasten)
 
@@ -10870,6 +10954,10 @@ Erst nach deiner Entscheidung werden die Punkte in den Plan übernommen (dann Fa
 ## Änderungen
 
 Ab Fassung 1.0.1 gilt: Jede Änderung, gleich von wem sie kommt (Wolfgang Preier oder weitere Prüfer), wird hier mit Wer, Was und Wann dokumentiert und bekommt die nächste Versionsnummer (Patch + 1).
+
+### 1.0.36 – 2026-12-16
+
+Co-Autor: OpenAI Codex. Hinweise von Claude mit PPCShop, ShopTest, M-Con, sedat und seda abgeglichen. Hash-Vertrag v1 beibehalten, Belegabweichung dokumentiert. Kapitel 54 korrigiert, Kapitel 55 mit Technikvorschlag AP-10 und AP-11 bis AP-14 ergänzt. Mumo ausgeschlossen. Testquellen-Index eingeschränkt und zehn Abnahmefälle ergänzt. Keine Produktionsänderung.
 
 ### 1.0.35 – 2026-12-16
 
