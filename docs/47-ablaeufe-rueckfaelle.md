@@ -82,7 +82,7 @@ Diese Regeln gelten immer. Bei den einzelnen Abläufen steht nur noch, was davon
 | A-06 | Bestellung annehmen | Bestellbutton | Auftrag angenommen oder erloschen | [42](42-geschaeftsregeln-ablaeufe.md) | [16](../diagramme/16_bestellung_zustaende.png) |
 | A-07 | Firmenfreigabe (Budget) | Budget überschritten oder Budget 0 | freigegeben oder abgelehnt | [35](35-verkauf-firmenfunktionen.md) | [18](../diagramme/18_freigaben.png) |
 | A-08 | PPC-Bestellfreigabe (Bestellgrenze) | kumulierte Grenze überschritten | freigegeben oder abgelehnt | [08](08-zahlung.md) | [18](../diagramme/18_freigaben.png) |
-| A-09 | Online-Zahlung gemäß [53](53-vertriebsphasen.md) | Kreditkarte über mPAY24 oder Karte, Klarna, PayPal über Stripe je Phase | Zahlung eingegangen | [08](08-zahlung.md) | [17](../diagramme/17_zahlung_online.png) |
+| A-09 | Online-Zahlung gemäß [53](53-vertriebsphasen.md) | Kreditkarte (Firmen) oder Karte, Klarna, PayPal (Private) über Stripe je Phase | Zahlung eingegangen | [08](08-zahlung.md) | [17](../diagramme/17_zahlung_online.png) |
 | A-10 | Überweisung, Vorkasse und Rechnung | Bestellung mit Überweisung | Zahlung gutgeschrieben | [08](08-zahlung.md) | [17](../diagramme/17_zahlung_online.png) |
 | A-11 | SEPA-Lastschrift (Mandat, Einzug, Rücklastschrift) | Mandat, fällige Forderung | Einzug gutgeschrieben | [08](08-zahlung.md) | – |
 | A-12 | Kundenguthaben | Gutschrift, Überzahlung | ausgezahlt oder verrechnet | [10](10-rueckgaben-guthaben.md) | [19](../diagramme/19_rueckgabe_erstattung.png) |

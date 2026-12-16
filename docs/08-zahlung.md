@@ -4,7 +4,7 @@
 
 ## Grundsätze
 
-1. Phase 1 nur persönlich freigeschaltete Direktkunden auf Rechnung. Phase 2 zusätzlich angemeldete Firmen mit Rechnung, Direktüberweisung, SEPA-Lastschrift und Kreditkarte über mPAY24. Phase 3 zusätzlich Laufkundschaft und Privatkunden mit Direktüberweisung und SEPA-Lastschrift ohne Online-Limit sowie Karte, Klarna und PayPal über Stripe bis einschließlich 1.000 € brutto je Bestellung.
+1. Phase 1 nur persönlich freigeschaltete Direktkunden auf Rechnung. Phase 2 zusätzlich angemeldete Firmen mit Rechnung, Direktüberweisung, SEPA-Lastschrift und Kreditkarte über Stripe. Phase 3 zusätzlich Laufkundschaft und Privatkunden mit Direktüberweisung und SEPA-Lastschrift ohne Online-Limit sowie Karte, Klarna und PayPal über Stripe bis einschließlich 1.000 € brutto je Bestellung.
 2. Kein Bargeld. Die Freigabematrix in [53](53-vertriebsphasen.md) gilt auch bei Wiederholung und Anbieterwechsel.
 3. Je Zahlart sind nur **Rabatte** erlaubt, keine Aufschläge (§ 56 Abs 3 ZaDiG 2018).
 4. Kartendaten berühren PPC nie: die Zahlungsdienstleister zeigen ihre gehosteten Zahlungsseiten.
@@ -17,7 +17,7 @@
 | Rechnung | Bankeingang mit Zahlungsreferenz nach Rechnungsstellung | Phase 1 Direktkunden, Phase 2 freigegebene Firmen | Kontoführung |
 | Direktüberweisung | Vorkasse mit EPC-QR und Bankabgleich | Phase 2 Firmen | Kontoführung |
 | SEPA-Lastschrift | Firmenmandat und pain.008 direkt über Bank | Phase 2 Firmen | O-14 |
-| Kreditkarte (alle Marken, die mPAY24 für PPC freischaltet) | mPAY24 | Phase 2 Firmen | O-22 |
+| Kreditkarte (alle Marken, die Stripe für PPC freischaltet) | **Stripe** (`pay-stripe`) | Phase 2 Firmen, ohne Online-Limit | V-02, O-108 |
 | Direktüberweisung, SEPA-Lastschrift (CORE) | wie bei Firmen, Mandat des Kunden | Phase 3 Laufkundschaft und Private, ohne Online-Limit | O-14 |
 | Karte, Klarna, PayPal | **Stripe** (ein Plugin `pay-stripe`) | Phase 3 Laufkundschaft und Private bis inkl. 1.000 € brutto | V-02, O-107 |
 | Kundenguthaben | interne Forderung bzw. Auszahlung, keine eigenständige neue Kassenoption | in Phase 1 keine Verrechnung, später nur im Rahmen der zugelassenen Wege | keine |
@@ -47,12 +47,14 @@ Jeder Kunde hat eine **Bestellgrenze** (Standard **1.000 € brutto, kumuliert �
 7. Das Protokoll ist versioniert; `ppc-pay` spricht immer die aktuelle und die vorige Version (Rückfall, [36](36-release-zyklus-rueckfall.md)).
 
 **Reihenfolge:**
-1. Phase 1 benötigt keinen Onlineanbieter. Phase 2 beginnt mit Kreditkarten über `pay-mpay24`, parallel zu den Bankwegen.
-2. Phase 3 bindet Stripe an (`pay-stripe`), das Karte, Klarna und PayPal abwickelt (Entscheidung 16.12.2026). Freischaltung je Methode nach Abnahme einschließlich Erstattung und Abgleich.
+1. Phase 1 benötigt keinen Onlineanbieter. Phase 2 beginnt mit Kreditkarten über `pay-stripe`, parallel zu den Bankwegen (O-108: kein mPAY24).
+2. Phase 3 schaltet im selben Plugin Karte, Klarna und PayPal für Private frei (Entscheidung 16.12.2026). Freischaltung je Methode nach Abnahme einschließlich Erstattung und Abgleich.
 
 Der Stripe-Ablauf unten ist ein Beispiel. Technische Details und Statusübergänge für jeden Anbieter separat prüfen.
 
-### mPAY24 für Kreditkarten in Phase 2
+### mPAY24 (entfällt, Entscheidung 16.12.2026, O-108)
+
+Kreditkarten laufen in allen Phasen über Stripe. Die folgenden Angaben bleiben nur als Rückfall stehen, falls Stripe für PPC nicht verfügbar ist.
 
 - Anbieter: mPAY24 GmbH, heute Teil von Unzer (Dokumentation „Unzer Austria (mPAY24)“). Unterstützt laut Dokumentation Visa, Mastercard, Maestro, eps, Lastschrift, Wero und weitere Verfahren.
 - Anbindung: Weiterleitung auf die mPAY24-Zahlungsseite (PayPage) als ganze Seite, kein iframe. Die Schnittstelle ist SOAP-basiert; sie wird **nicht** in Rust gebaut, sondern als Plugin `pay-mpay24` (voraussichtlich C#).
@@ -131,7 +133,7 @@ Sperren setzt ppc-core automatisch nach Regel oder PPC manuell; jede Sperre und 
 | Fall | Ablauf |
 |---|---|
 | Rücklastschrift (SEPA) | Rechnung wieder offen, Bankspesen als Forderung (bei Verschulden), Mail an Kunden, Mandat wird nach zwei Rücklastschriften gesperrt; RUECKLASTSCHRIFT |
-| Karten-Rückbuchung (Stripe Dispute bzw. Chargeback über mPAY24) | Belege (Bestellung, Übergabenachweis, Mails) aus dem Journal automatisch zusammenstellen und in der Admin-App einreichen; Frist überwachen; RUECKBUCHUNG_KARTE |
+| Karten-Rückbuchung (Stripe Dispute) | Belege (Bestellung, Übergabenachweis, Mails) aus dem Journal automatisch zusammenstellen und in der Admin-App einreichen; Frist überwachen; RUECKBUCHUNG_KARTE |
 
 ## Erstattungen und Auszahlungen
 
@@ -148,7 +150,7 @@ Sperren setzt ppc-core automatisch nach Regel oder PPC manuell; jede Sperre und 
 
 ## Sicherheit
 
-1. Zugangsdaten von mPAY24, Stripe und der Bank getrennt auf der App-VM als systemd-Credentials bzw. verschlüsselte Dateien halten.
+1. Zugangsdaten von Stripe und der Bank getrennt auf der App-VM als systemd-Credentials bzw. verschlüsselte Dateien halten.
 2. Webhook-Eingang nur über `ppc-payhook`; Signatur- und Statusprüfung.
 3. Je Anbieter getrennte Testkonten und Banktestzugang bzw. Simulator für Staging.
 

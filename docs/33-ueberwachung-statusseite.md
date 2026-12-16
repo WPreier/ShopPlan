@@ -22,7 +22,7 @@
 | Suche und Filter | Antwort < 1 s | langsam | Fehler |
 | Anmelden und Konto | Probe-Konto meldet sich an | langsam | Fehler |
 | Bestellen | Probe-Bestellung bis zur Bestellübersicht | Freigaben verzögert | Fehler |
-| Je freigeschaltetem Anbieter (mPAY24, Stripe mit Karte, Klarna, PayPal) | Verbindung und Testaufruf ok | langsam, Anbieter meldet Störung | nicht möglich |
+| Je freigeschaltetem Weg (Stripe mit Karte, Klarna, PayPal) | Verbindung und Testaufruf ok | langsam, Anbieter meldet Störung | nicht möglich |
 | Apple Pay, Google Pay (Stripe) | wie oben | wie oben | wie oben |
 | Überweisung und Lastschrift (Bank) | letzter Kontoauszug < 26 h, EBICS erreichbar | Abruf verspätet | EBICS seit > 2 Tagen gestört |
 | Rechnungen und E-Rechnung | Beleg erzeugt, Peppol (ecosio) erreichbar | Peppol verzögert | Belegerzeugung gestört |
@@ -50,7 +50,7 @@
 | Sicherung | Alter der letzten Sicherung, letzter Wiederherstellungstest | täglich |
 | Lokale Sicherung | Alter der letzten Spiegelung ([30](30-lokale-sicherung.md)) | täglich |
 | Mail | Rundlauf: M-Con sendet, Probe-Postfach empfängt | 15 min |
-| Partner | mPAY24, Stripe, ecosio, Paketdienst, FinanzOnline: Erreichbarkeit und ein lesender Testaufruf | 5 min |
+| Partner | Stripe, ecosio, Paketdienst, FinanzOnline: Erreichbarkeit und ein lesender Testaufruf | 5 min |
 | Bank | EBICS-Abruf ohne Auftrag | täglich |
 | Feeds, Crawler | letzter erfolgreicher Lauf je Quelle | je Lauf |
 | Routendienst | Testroute Pilgersdorf → Oberpullendorf | 5 min |

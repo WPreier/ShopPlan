@@ -20,7 +20,7 @@
 | `ppc-edge` | ein Programm mit Modulen: Konto, Warenkorb, Kasse, Suche, Preise/Lager, Widerruf, Rückgabe, Alarme, Newsletter, Zustellung, Signierseite für Empfänger | Rust, je Modul eigener Listener möglich | neu |
 | `ppc-payhook` | Webhooks bzw. Benachrichtigungen der Zahlungsdienstleister; eigener Prozess, reicht an `ppc-pay` weiter | Rust | neu |
 | `ppc-pay` | **Zahlungs-API**: einzige Schnittstelle von ppc-core zu Online-Zahlungen; spricht über Unix-Socket und JSON mit je einem Plugin pro Zahlungsdienstleister ([08](08-zahlung.md)) | Rust | neu, Vorgabe 7.12.2026 |
-| Zahlungs-Plugins | Phase 2 `pay-mpay24` für Kreditkarten, Phase 3 `pay-stripe` für Karte, Klarna und PayPal, `pay-sim` für Tests. Je Prozess eigene Berechtigungen. |
+| Zahlungs-Plugins | `pay-stripe` für Firmen-Kreditkarten (Phase 2) sowie Karte, Klarna und PayPal (Phase 3); kein mPAY24 (O-108), `pay-sim` für Tests. Je Prozess eigene Berechtigungen. |
 | `ppc-mcp` | öffentlicher MCP-Server, anonym; eigener Prozess | Rust | neu |
 | `ppc-pubd` | nimmt signierte Seiten-Generationen an, schaltet um, löst seda-Reload aus | Rust | neu |
 | tannbru | Kontaktformular mit ALTCHA, Übergabe an M-Con | Go | vorhanden (Nachfolger von ppc-contact) |
@@ -147,8 +147,7 @@ Nicht verwendet: Python, PHP.
 | Preisportale, Mitbewerber | HTTPS (öffentliche Seiten, offizielle Schnittstellen bevorzugt) | ppc-crawl ([07](07-import-preis.md)) |
 | Preisvergleich (Geizhals, idealo, Google Merchant) | Feed-Dateien | ppc-sitegen |
 | Stripe | REST-API, Webhook | Plugin `pay-stripe`, ppc-pay, ppc-payhook |
-| mPAY24 (Phase 2, Kreditkarten) | SOAP, Benachrichtigung | Plugin `pay-mpay24`, ppc-pay, ppc-payhook |
-| Stripe mit Karte, Klarna und PayPal (Phase 3) | REST, Webhooks, Statusabfrage | Plugin `pay-stripe`, ppc-pay, ppc-payhook |
+| Stripe mit Karte (ab Phase 2), Klarna und PayPal (Phase 3) | REST, Webhooks, Statusabfrage | Plugin `pay-stripe`, ppc-pay, ppc-payhook |
 | Bank (Sparkasse, später weitere) | EBICS 3.0: camt.053/054, pain.001, pain.008 | ppc-bank |
 | FinanzOnline / VIES | Webservice / REST | UID Stufe 2, OSS-Meldedaten |
 | Paketdienst AT | REST | Etikett, Sendungsverfolgung (O-15) |

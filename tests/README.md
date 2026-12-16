@@ -37,7 +37,7 @@ Ziel: **Jede Funktion, jede API und jedes MCP-Werkzeug wird automatisch geprüft
 | Umgebung | Zweck | Besonderheiten |
 |---|---|---|
 | lokal | Entwicklung | Container für PostgreSQL, Mailpit; Zahlungsanbieter als Stub |
-| Staging | alle automatischen Tests, KI-Prüfung | eigene VMs, Daten anonymisiert; Stripe-**Testmodus**, Simulator-Plugin `pay-sim`, mPAY24-Testsystem, Klarna und PayPal im Stripe-Testmodus, EBICS-Testzugang bzw. EBICS-Simulator; Testuhr aktiv |
+| Staging | alle automatischen Tests, KI-Prüfung | eigene VMs, Daten anonymisiert; Stripe-**Testmodus**, Simulator-Plugin `pay-sim`, Karte, Klarna und PayPal im Stripe-Testmodus, EBICS-Testzugang bzw. EBICS-Simulator; Testuhr aktiv |
 | Produktion | Betrieb | nur lesende Prüfungen (Erreichbarkeit, Zertifikat, Siegel vorhanden); **keine** Testkäufe |
 
 ## Testdoppel für externe Partner

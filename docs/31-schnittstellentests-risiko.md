@@ -27,7 +27,7 @@ Eine Abkürzung („nur das Geänderte testen“) gibt es beim Rauchtest nicht; 
 | Nr. | Schnittstelle | Simulator ohne Partner | Prüfung ausgehend | Prüfung eingehend | Manueller Schritt |
 |---|---|---|---|---|---|
 | IF-01 | **Stripe** (Apple Pay, Google Pay) | `stripe-sim`: REST wie Stripe, Webhooks mit echter Signatur über Test-Geheimnis; zusätzlich Stripe-Testmodus | Betrag, Währung, Idempotenz-Schlüssel, Metadaten | Webhook gültig, doppelt, falsch signiert, zu alt; Zahlung erfolgreich, abgelehnt, 3-D Secure, Rückbuchung | Apple Pay auf echtem Gerät einmal je Release |
-| IF-02 | **mPAY24** (Kreditkarten, Phase 2) | `mpay24-sim`: SOAP wie mPAY24, PayPage als Testseite; zusätzlich mPAY24-Testsystem | XML gegen WSDL, Betrag, Bestellnummer, Prüfsumme | Benachrichtigung bestätigt, abgelehnt, abgebrochen, doppelt; Karten-Rückleitung | Visa und Mastercard im Testsystem |
+| IF-02 | ~~mPAY24~~ **entfällt (O-108)**; nur falls Stripe als Rückfall ersetzt werden muss | `mpay24-sim`: SOAP wie mPAY24, PayPage als Testseite; zusätzlich mPAY24-Testsystem | XML gegen WSDL, Betrag, Bestellnummer, Prüfsumme | Benachrichtigung bestätigt, abgelehnt, abgebrochen, doppelt; Karten-Rückleitung | Visa und Mastercard im Testsystem |
 | IF-03 | **Bank / EBICS** (Sparkasse) | **virtuelle Bank `ebics-sim`** (Abschnitt „Virtuelle Bank und virtueller Paketdienst“, O-87): EBICS 3.0 mit Testschlüsseln, nimmt pain.001/pain.008 an, liefert camt.053/054, Rücklastschriften (pacs.004-Gründe); bis 2027 auch der Dateiweg über George | pain-Dateien gegen Schema und Regeln (IBAN, Mandat, Fälligkeit, Summen) | camt-Abgleich: Zahlung zugeordnet, Teilzahlung, Überzahlung, unbekannt, Rücklastschrift | INI-Brief einmalig; echter Kontoauszugsabruf (HAC/BTD) wöchentlich ohne Auftrag |
 | IF-04 | **SEPA-Lastschrift** | wie IF-03 | Vorabinformation verschickt, Frist eingehalten | Rücklastschrift → Mahnstufe, Sperre | – |
 | IF-05 | **Peppol über ecosio** | `peppol-sim`: Schnittstelle wie die ecosio-API, prüft UBL gegen EN 16931 und Peppol BIS 3.0 (Schematron) | UBL valide, Empfänger-ID, Prüfsummen | Zustellbestätigung, Ablehnung (Message Level Response), Eingangsrechnung eines Lieferanten | Testteilnehmer bei ecosio (V-14) |
@@ -112,7 +112,7 @@ Bewertung: **Eintritt** und **Auswirkung** je 1 (gering) bis 5 (sehr hoch), Risi
 
 | Schnittstelle | Schutzbedarf | Hauptgefahr | E | A | Risiko | Maßnahmen | Restrisiko |
 |---|---|---|---|---|---|---|---|
-| mPAY24, Stripe, Klarna, PayPal | S4 | gefälschte Zahlungsbestätigung; doppelte Buchung | 3 | 5 | 15 | Signaturprüfung, Zeitfenster, Idempotenz, Abgleich mit der Abfrage beim Anbieter vor Versand | 4 (niedrig) |
+| Stripe (Karte, Klarna, PayPal) | S4 | gefälschte Zahlungsbestätigung; doppelte Buchung | 3 | 5 | 15 | Signaturprüfung, Zeitfenster, Idempotenz, Abgleich mit der Abfrage beim Anbieter vor Versand | 4 (niedrig) |
 | Bank / EBICS | S4 | falscher Empfänger bei Erstattung; manipulierte Datei | 2 | 5 | 10 | Erstattung nur auf hinterlegtes Konto, Freigabe mit Passkey, Grenzwerte, EBICS-Signatur, Empfängerüberprüfung (VoP) | 3 |
 | SEPA-Lastschrift | S4 | Einzug ohne Mandat | 2 | 4 | 8 | Mandat im Journal, Vorabinformation, Prüfung vor pain.008 | 2 |
 | Peppol / E-Rechnung | S3 | falsche Rechnung an falschen Empfänger | 2 | 4 | 8 | Empfänger-ID aus Kundenakte, Schematron-Prüfung, Zustellbestätigung | 2 |

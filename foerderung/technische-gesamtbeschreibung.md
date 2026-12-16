@@ -72,7 +72,7 @@ Die vollständige Tabelle steht in [Kap. 02](../docs/02-architektur.md). Hier di
 | Browser | WebAuthn Level 3 / Passkeys, inklusive PRF-Erweiterung | Anmeldung ohne Passwort, Zusteller-Passwortsafe | [20](../docs/20-kundenkonto.md), [09](../docs/09-lieferung.md) |
 | Let's Encrypt | ACME (RFC 8555) mit DNS-01 und ARI | Zertifikate für alle Namen | [28](../docs/28-eingang-sedat-cluster.md) |
 | Bank | ISO 20022 (camt.053/054, pain.001/002/008), EBICS 3.0 ab 2027 | Kontoauszüge, Lastschrift, Erstattung | [08](../docs/08-zahlung.md) |
-| Zahlungsdienst | REST + Webhooks (mPAY24 für Firmen, Stripe für Private) | Kreditkarte, Karte, Klarna, PayPal | [08](../docs/08-zahlung.md) |
+| Zahlungsdienst | REST + Webhooks (Stripe für Firmen und Private) | Kreditkarte, Karte, Klarna, PayPal | [08](../docs/08-zahlung.md) |
 | E-Rechnung | EN 16931: Peppol UBL über ecosio, Factur-X/CII und ebInterface 6.1 eingebettet in PDF/A-3b | Rechnungen an Firmen und Bund | [12](../docs/12-buchfuehrung-bmd.md) |
 | Paketdienst | REST mit OAuth, Idempotency-Key, Webhooks | Sendung, Etikett, Status, Retoure | [09](../docs/09-lieferung.md) |
 | Distributoren | CSV, XML, REST je Lieferant | Preise und Bestände bis 10-mal am Tag | [07](../docs/07-import-preis.md) |
