@@ -19,7 +19,7 @@
 | O-19 | ~~Rücktrittsausnahme für Pakete~~ **entschieden 6.12.2026:** Pakete nur für Firmen, dafür kein Rücktrittsrecht | – | erledigt |
 | O-20 | ~~„200 km“: Luftlinie oder Straße~~ **geklärt 6.12.2026:** rund 200 Straßenkilometer oder 2,5 Stunden durchschnittliche Fahrzeit; Zustellung ab 100 € netto; Nahbereich 30 km bzw. 30 Minuten auf Anfrage | – | erledigt |
 | O-21 | ~~Qualifizierter Zeitstempel~~ **entschieden 8.12.2026: ja**, wie bei einer Registrierkasse: Tagessiegel zusätzlich mit qualifiziertem eIDAS-Zeitstempel eines Vertrauensdiensteanbieters (V-39) | – | erledigt |
-| O-22 | Vertrag, Freischaltung der Kreditkarten, Testzugang und Abrechnung vor Firmenstart | mPAY24 | Phase 2 |
+| O-22 | ~~mPAY24-Vertrag~~ **entfällt 16.12.2026** (O-108: Kreditkarten über Stripe) | – | erledigt |
 | O-23 | ARGE Elektroaltgeräte Versandhandel | WKO | V-05 |
 | O-24 | Schnittstelle zum externen Ticketsystem: **Vorschlag 8.12.2026** in Kap. 11 (Abschnitt „Ticketschnittstelle“); Wolfgang setzt sie im Ticketsystem selbst um | Wolfgang Preier | vor Stufe 1 |
 | O-25 | BMD: Import auslösbar? Rückmeldung maschinell? Brücke auf dem BMD-Server? | BMD, Steuerberatung | V-01 |
@@ -104,7 +104,7 @@
 | O-105 | ~~Ablage des Vertrags PPCShop ↔ CRADiPa~~ **entschieden 10.12.2026, 01:50 (Wolfgang Preier):** PPCShop `docs/schnittstellen/cradipa.md`, CRADiPa verweist darauf | – | erledigt |
 | O-106 | ~~Teile von Kap. 44 bis 46 an CRADiPa abgeben~~ **entschieden 10.12.2026, 01:50 (Wolfgang Preier):** ja, wie in [50](50-cradipa-anbindung.md) Abschnitt 2 | – | erledigt |
 | O-107 | Welche Klarna-Varianten (sofort, 30 Tage, Raten) und ob PayPal schaltet Stripe für PPC in Österreich frei? Ratenkauf war bisher ausgeschlossen; PPC trägt bei Klarna kein Kreditrisiko ([53](53-vertriebsphasen.md)) | Wolfgang Preier, V-02 | vor Phase 3 |
-| O-108 | Kreditkarten in Phase 2 über mPAY24 (Vorgabe 16.12.2026) oder ebenfalls über Stripe, dann ein Kartenanbieter für alle Phasen und kein mPAY24-Vertrag | Wolfgang Preier | vor Phase 2 |
+| O-108 | ~~Kreditkarten in Phase 2 über mPAY24 oder Stripe~~ **entschieden 16.12.2026, 17:40 (Wolfgang Preier): auch Firmen-Karten über Stripe**, ein Kartenanbieter für alle Phasen, kein mPAY24 | – | erledigt |
 
 Entfallen gegenüber 0.4.1: O-10 (Hosting bei Malama, das Rechenzentrum stellt PPC selbst), O-11, O-16, O-17 (Barcode-Erkennung, jetzt eingebundene Bibliothek).
 

@@ -41,7 +41,7 @@ Jedes Szenario hat eine ID, eine Priorität (A = muss vor Start grün sein, B = 
 | KAS-02 | A | Privat AT, außerhalb des Zustellgebiets, Paket 3,2 kg | 25 € + 10 €/kg nach vereinbarter Rundung (O-02) | Plan |
 | KAS-03 | A | Privat AT, Abholung | 0 € Versand | Plan |
 | KAS-04 | A | Firma AT, freigegeben für Rechnung | Zahlart Rechnung mit Skonto sichtbar | Plan |
-| KAS-05 | A | Firma AT bestätigt, Rechnungskauf gesperrt | Direktüberweisung und Kreditkarte über mPAY24, SEPA nur mit gültigem Mandat | Plan |
+| KAS-05 | A | Firma AT bestätigt, Rechnungskauf gesperrt | Direktüberweisung und Kreditkarte über Stripe, SEPA nur mit gültigem Mandat | Plan |
 | KAS-06 | A | EU-Firma, UID Stufe 2 gültig, Adresse im Zustellgebiet, ab 100 € netto | netto, Vermerk ig Lieferung, nur Zustellung | Art 6, 7 BMR |
 | KAS-07 | A | EU-Firma, UID ungültig oder Dienst nicht erreichbar | brutto, keine Steuerbefreiung | UStG |
 | KAS-08 | A | EU-Firma, Abholung gewählt | nicht möglich, Hinweis | Plan |
@@ -59,13 +59,13 @@ Jedes Szenario hat eine ID, eine Priorität (A = muss vor Start grün sein, B = 
 | ID | P | Ablauf | Erwartung |
 |---|---|---|---|
 | ZAH-01 | A | Stripe in Phase 3 für Karten (inkl. 3-D Secure) | ZAHLUNG_EINGEGANGEN erst nach eigener Statusabfrage |
-| ZAH-02 | A | Karte abgelehnt (mPAY24 bzw. Stripe) | Bestellung bleibt offen, Kunde kann neu zahlen |
+| ZAH-02 | A | Karte abgelehnt (Stripe) | Bestellung bleibt offen, Kunde kann neu zahlen |
 | ZAH-03 | A | Echtzeitüberweisung per EPC-QR | Eingang über camt.054 binnen Minuten, Freigabe zur Lieferung |
 | ZAH-04 | A | Apple Pay bzw. Google Pay über Stripe | wie ZAH-01 |
 | ZAH-14 | A | Rechnungskauf über der kumulierten Bestellgrenze (1.000 €) | Hinweis im Warenkorb, Bestellung wartet auf Freigabe, kein Zahlungseinzug vorher |
 | ZAH-15 | A | Freigabe abgelehnt | kostenloses Storno, Mail an Kunden |
-| ZAH-12 | A | Phase 2, Firma versucht eps über mPAY24 | gesperrt, bei mPAY24 nur Kreditkarten aktiviert |
-| ZAH-13 | A | Phase 2, Firma mit Kreditkarte (Visa und Mastercard) über mPAY24 | Weiterleitung, Benachrichtigung, eigene Statusabfrage und genau eine Buchung |
+| ZAH-12 | A | Phase 2, Firma versucht Klarna oder PayPal über Stripe | gesperrt, für Firmen nur Kreditkarten aktiviert |
+| ZAH-13 | A | Phase 2, Firma mit Kreditkarte (Visa und Mastercard) über Stripe | Weiterleitung, Benachrichtigung, eigene Statusabfrage und genau eine Buchung |
 | ZAH-05 | A | gefälschter Webhook mit fremder Zahlungs-ID | keine Statusänderung, Alarm |
 | ZAH-06 | A | Webhook doppelt oder verspätet | genau eine Buchung |
 | ZAH-07 | A | Überweisung per EPC-QR, Eingang im camt.054 | Zuordnung zur Bestellung, Freigabe zur Lieferung |
@@ -594,7 +594,7 @@ Je Variante ein eigener automatischer Lauf ([52](../docs/52-beratung-terminplan.
 | PH-05 | A | Phase 2 Firma registrieren, vor und nach Prüfung anmelden, danach neu einloggen | Bis Freigabe kein Firmenkauf, danach ausschließlich eigene Akte und berechtigte Zahlungswege |
 | PH-06 | A | Bestätigte Firma kauft je einmal auf Rechnung und mit Direktüberweisung | Rechnung mit Zahlungsziel, bei Vorkasse Freigabe erst nach eindeutigem Bankeingang |
 | PH-07 | A | Firma wählt SEPA mit gültigem und anschließend widerrufenem Mandat | Einzug nur mit gültigem Mandat, Rücklastschrift öffnet Forderung wieder |
-| PH-08 | A | Firma zahlt 1.200 € brutto mit Kreditkarte nach Kundenfreigabe, doppelte Benachrichtigung | Nur mPAY24, genau eine Buchung, Online-Limit der Phase 3 greift nicht |
+| PH-08 | A | Firma zahlt 1.200 € brutto mit Kreditkarte nach Kundenfreigabe, doppelte Benachrichtigung | Stripe nur mit Karte, genau eine Buchung, Online-Limit der Phase 3 greift für Firmen nicht |
 | PH-09 | A | Vor Phase 3 öffentliche Privatregistrierung versuchen, nach Freigabe als Laufkunde wiederholen | Zuerst gesperrt, danach bestätigte Anmeldung und Privatkauf möglich, keine Firmenrechte |
 | PH-10 | A | Je Karte, Klarna und PayPal über Stripe separat 999,99 € und 1.000,00 € brutto ohne offene Posten | Alle sechs Varianten passieren das Online-Limit, pro Lauf eine Zahlung und eine geprüfte Erstattung |
 | PH-11 | A | Je Karte, Klarna und PayPal über Stripe separat 1.000,01 € mit Freigabe, höherem Kundenlimit und Sofortannahme versuchen | Alle Varianten gesperrt, keine Bestellung oder externe Sitzung; Direktüberweisung, SEPA-Lastschrift, Änderungs- und Anfrageweg sichtbar |

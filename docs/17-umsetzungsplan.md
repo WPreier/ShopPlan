@@ -4,7 +4,7 @@
 
 Aktuelle Kapazitätsplanung und Partnerabhängigkeiten siehe [52](52-beratung-terminplan.md). Die Meldebereitschaft [P-01](51-abnahme.md) für bereits vertriebene Produkte wird bis spätestens 11.12.2027 hergestellt; eine Sofortmaßnahme gibt es nicht (Entscheidung Wolfgang Preier 16.12.2026, Risiko bewusst getragen).
 
-**Vertriebsfreigaben gemäß [53](53-vertriebsphasen.md)** · Phase 1 nur persönlich freigeschaltete Direktkunden auf Rechnung. Phase 2 zusätzlich angemeldete Firmen mit Rechnung, Direktüberweisung, SEPA-Lastschrift und Kreditkarte über mPAY24. Phase 3 zusätzlich Laufkundschaft und Privatkunden mit Direktüberweisung und SEPA-Lastschrift ohne Online-Limit sowie Karte, Klarna und PayPal über Stripe bis einschließlich 1.000 € brutto je Bestellung. Ältere Verweise auf Stufe 1 meinen die geschlossene Freigabe ab 1a, Firmenfunktionen folgen in 1b. Stufe 2 entspricht Phase 3.
+**Vertriebsfreigaben gemäß [53](53-vertriebsphasen.md)** · Phase 1 nur persönlich freigeschaltete Direktkunden auf Rechnung. Phase 2 zusätzlich angemeldete Firmen mit Rechnung, Direktüberweisung, SEPA-Lastschrift und Kreditkarte über Stripe. Phase 3 zusätzlich Laufkundschaft und Privatkunden mit Direktüberweisung und SEPA-Lastschrift ohne Online-Limit sowie Karte, Klarna und PayPal über Stripe bis einschließlich 1.000 € brutto je Bestellung. Ältere Verweise auf Stufe 1 meinen die geschlossene Freigabe ab 1a, Firmenfunktionen folgen in 1b. Stufe 2 entspricht Phase 3.
 
 ## Arbeitsweise
 
@@ -17,8 +17,8 @@ Was keine KI verkürzt, sind Antworten und Freigaben von Partnern. Die Vorlaufpu
 | Nr. | Partner | Was | benötigt für |
 |---|---|---|---|
 | V-01 | Steuerberatung | Importmodell, Kontenplan, Steuercodes, Übergabeweg, Testmandant (O-01, O-05, O-07) | Woche 6, Start 0 |
-| V-02 | Stripe (Karte, Klarna, PayPal) | Identitätsprüfung, Vertrag, Testkonto; klären, ob Stripe für PPC in Österreich Klarna und PayPal freischaltet und welche Klarna-Varianten (O-107); Rückmeldungen, Abrechnung und Erstattung | vor Phase 3 |
-| V-03 | mPAY24 | Kreditkarten-Vertrag, Testzugang und Abrechnung (O-22), unabhängig von Apps und Stripe | vor Phase 2 |
+| V-02 | Stripe (Karte für Firmen ab Phase 2; Klarna, PayPal ab Phase 3) | Identitätsprüfung, Vertrag, Testkonto; klären, ob Stripe für PPC in Österreich Klarna und PayPal freischaltet und welche Klarna-Varianten (O-107); Rückmeldungen, Abrechnung und Erstattung | vor Phase 2 |
+| V-03 | ~~mPAY24~~ | entfällt: Kreditkarten auch für Firmen über Stripe (O-108, 16.12.2026); V-02 muss deshalb schon vor Phase 2 erledigt sein | – |
 | V-04 | Sparkasse | EBICS-Vertrag (camt.053/054, pain.001, pain.008), INI-Brief, Konditionen Lastschrift (O-14); **erst 2027**, bis dahin Dateiaustausch über George (O-87) | 2027 |
 | V-05 | WKO | PPWR, Werkverkehr, ARGE Versandhandel, Verpackungslizenz, § 18 FAGG (O-03, O-04, O-08, O-19, O-23) | Start 1 und 2 |
 | V-06 | Paketdienst | Vertrag und Schnittstelle (O-15); **Schnittstelle erst 2027**, bis dahin Geschäftskundenportal (O-87); Vertrag vor Stufe 2 | Vertrag vor Stufe 2, Schnittstelle 2027 |
@@ -54,7 +54,7 @@ Die Prüfung von 1.0.4 (RV-011) hält den Zeitplan für zu optimistisch. Das sti
 |---|---|---|
 | **0 Fundament und interne Auftragsabwicklung** | Datenmodell, Journal, Preise, Belege, BMD, Sicherung und Wiederherstellung | Hash-Vektoren bestanden (Kap. 40); Testimport bei der Steuerberatung fehlerfrei; Wechsel auf D2 und Wiederherstellung aus D3 je einmal geübt; Löschregister nachgespielt (DSG-05) |
 | **1a · Phase 1 Direktkunden** | Geschlossener Webshop, persönliche Freigabe, nur Rechnung, Kundenakte, persönliche Lieferung | Rechnung bis BMD, E-Rechnung über ecosio (T3), Admin-Stufen 3 und 4, alle für zugelassene Kunden nötigen Rechtstexte, Rückabwicklung und Sicherheitsprüfung |
-| **1b · Phase 2 Firmen** | Registrierung, Anmeldung, Rechnung, Direktüberweisung, SEPA-Lastschrift, Kreditkarte über mPAY24 | Firmenprüfung, Bank und mPAY24 mit Zahlung und Rückabwicklung (T3), Phase 1 erneut geprüft |
+| **1b · Phase 2 Firmen** | Registrierung, Anmeldung, Rechnung, Direktüberweisung, SEPA-Lastschrift, Kreditkarte über Stripe | Firmenprüfung, Bank und Stripe mit Zahlung und Rückabwicklung (T3), Phase 1 erneut geprüft |
 | **2 · Phase 3 öffentlicher Webshop** | Laufkundschaft und Privatkunden, Direktüberweisung, SEPA-Lastschrift, Karte, Klarna und PayPal über Stripe, Limit gemäß [53](53-vertriebsphasen.md) | Je Zahlungsweg Zahlung und Erstattung (T3), Grenztests, Widerrufsbutton, Kap. 32 getestet, BaFG-Rolle geklärt, Phasen 1 und 2 erneut geprüft |
 | **3 Logistik und Automation** | QR-Etiketten (zwei Referenzarten), Zustellseite, Routen, Lieferstatus, Lieferantenimporte | DSFA Standort (V-30); gedrucktes Etikett gescannt (ETI-05); Übergabecode in drei Browsern |
 | **4 Firmenfunktionen und lokale KI** | Budgets, Freigaben, Listen, Abos, Konfigurator, Assistenz | KI-Prüfsatz mit strukturierter Prüfung bestanden; Shop läuft mit abgeschalteter KI vollständig |
@@ -109,7 +109,7 @@ Die alten Startnummern 0 bis 5 entsprechen diesen Stufen. Die Wochenangaben „n
 | 9 | Kasse | Warenkorb, Kasse, Pflichtinformationen, Zahlart-Rabatte, Lieferprognose, Kompatibilitätswarnung, UID Stufe 2, Bestellbutton, Bestätigung; Geräte nur komplett mit Einrichtung und Lieferung vor Ort (SV-17), Servicezeiten und Betriebsurlaub (SV-21); **Kassenstand mit Prüfsumme, Prüfkette K-01 bis K-20, Änderungsdialog, Fristenlauf und Reservierungen mit Ablaufzeit** ([47](47-ablaeufe-rueckfaelle.md)) Seit 1.0.18: Lieferantenwechsel bei Ablehnung, „kein Lieferant mehr“ mit Kundenmitteilung (RF-22 bis RF-31). | KAS-01 bis KAS-16, RUE-01 |
 | 10 | Lieferung | Zustell-API, Paketseite und QR-Etikett mit Pinguin, **Zustellseite im Browser** (Grundfunktionen), Signierseite, **Zustellstaffel mit PLZ-Fahrzeittabelle und Anzeige im Konto**, Abstellen mit Foto, Touren, Lieferstörungen, Wareneingangskontrolle | LIE-01 bis LIE-05, LIE-08 bis LIE-10 → **Start 1a: Direktkunden ausschließlich auf Rechnung** |
 | 11 | Verträge | Abos, Hosting, Colocation, Abrechnungslauf, SEPA-Mandate, pain.008, Rücklastschriften, Mahnwesen, Kunden- und Leistungssperre | VER-01 bis VER-08, SEP-01 bis SEP-04, MAH-01 bis MAH-04 |
-| 12 | Online-Zahlung | 12a vor Phase 2 · ppc-pay, pay-mpay24 für Kreditkarten, payhook und Simulator. 12b vor Phase 3 · pay-stripe für Karte, Klarna und PayPal, harte Bruttogrenze, Überweisung und SEPA-CORE für Private. Jeweils Abgleich, Erstattungen gemäß Kapitel 42 und Rückbuchungen. | ZAH und PH je Zahlungsweg |
+| 12 | Online-Zahlung | 12a vor Phase 2 · ppc-pay, pay-stripe für Firmen-Kreditkarten, payhook und Simulator. 12b vor Phase 3 · im selben Plugin Karte, Klarna und PayPal für Private, harte Bruttogrenze, Überweisung und SEPA-CORE für Private. Jeweils Abgleich, Erstattungen gemäß Kapitel 42 und Rückbuchungen. | ZAH und PH je Zahlungsweg |
 | 13 | Rückgaben, Support | Widerruf-Ablauf, Rückgabe, Entsorgung, Datenlöschung, Gutschrift mit Auszahlung, RMA, Ticketsystem-Stub, Zeitleiste | RUE-01 bis RUE-10, SUP-01 bis SUP-03, LIE-07 → **Start 2: Privatkunden online** |
 | 14 | Marketing | Newsletter und Alarme mit Double-Opt-in, Preisvergleich-Feeds, Sitemap, strukturierte Daten, ppc-stats; installierbare Web-App für Windows und Mac (O-51) | ALA-01 bis ALA-06, MKT-01 |
 | 15 | Pakete, Marktpreise | Paket-Editor vollständig, automatische Auspreisung, ppc-crawl mit ersten Quellen, Marktpreise in der Admin-App, Kompatibilität in Shop und Paket-Editor | PAK-01 bis PAK-04, MKT-02, MKT-03, KOM-02 |
@@ -141,7 +141,7 @@ Die Wochen 18 bis 21 können vor Woche 17 gezogen werden, wenn Verkaufsfunktione
 
 Verzögern sich Vorlaufpunkte, verschieben sich nur die Starttermine.
 
-## Stand der Umsetzung (1.0.33, PPCShop 0.8.3, 16.12.2026)
+## Stand der Umsetzung (1.0.34, PPCShop 0.8.4, 16.12.2026)
 
 Gebaut wird im Repository PPCShop; den Stand je Woche führt dort `docs/stufe-0.md`. Die Reihenfolge weicht ab: Woche 4 wurde vor Woche 3 gebaut, der Kern von Woche 5 (Admin-API) parallel zu Woche 3.
 
@@ -154,7 +154,7 @@ Gebaut wird im Repository PPCShop; den Stand je Woche führt dort `docs/stufe-0.
 | 5 Admin-App | Kern fertig | `ppc-admin`: Passkey-Anmeldung, vier Admin-Stufen, Sitzungen, Vorgänge der Stufe 4, nur Büronetz (0.7.0, AP-3, [13](13-administration.md)) | TLS vor dem Dienst, MDS3-Prüfung, Fachendpunkte (AP-6), Ticket-Client (AP-4), Admin-MCP, Windows-App |
 | 6 Buchführung, Bank | offen | – | `ppc-bank` (AP-7); `ppc-buerf` wartet auf O-01/O-25; Kunden und Aufträge auf Rechnung als Datenmodell vorab (AP-5) |
 
-Seit 0.8.1 nur Pflege: 0.8.2 CI-Job Belege über Google-Spiegel von Maven Central; 0.8.3 Doku (Abnahmeaufträge auf automatischen Test und Vertriebsphasen umgestellt). Automatische Abdeckung der Szenarien laut `tests/abdeckung.mjs`: 23 von 406 A-Fällen ([52](52-beratung-terminplan.md)).
+Seit 0.8.1 nur Pflege: 0.8.2 CI-Job Belege über Google-Spiegel von Maven Central; 0.8.3 Doku (Abnahmeaufträge auf automatischen Test und Vertriebsphasen umgestellt); 0.8.4 Doku (Firmen-Kreditkarten über Stripe). Automatische Abdeckung der Szenarien laut `tests/abdeckung.mjs`: 23 von 406 A-Fällen ([52](52-beratung-terminplan.md)).
 
 Außerhalb der Wochen schon gebaut: CRADiPa-Anbindung SD-04, SD-07, SD-08 (`ppc-cradipa`, 0.4.0/0.4.1, [50](50-cradipa-anbindung.md)).
 

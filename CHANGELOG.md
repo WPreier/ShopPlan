@@ -2,6 +2,10 @@
 
 Ab Fassung 1.0.1 gilt: Jede Änderung, gleich von wem sie kommt (Wolfgang Preier oder weitere Prüfer), wird hier mit Wer, Was und Wann dokumentiert und bekommt die nächste Versionsnummer (Patch + 1).
 
+## 1.0.34 – 2026-12-16
+
+Wer: Claude im Auftrag von Wolfgang Preier (Entscheidung O-108 per Karte, 16.12.2026, 17:40). Was: Auch Firmen zahlen in Phase 2 mit Kreditkarte über Stripe; mPAY24 entfällt (O-22, V-03 erledigt), V-02 Stripe schon vor Phase 2. Kap. 00, 01, 02, 08, 12, 14, 17, 18, 22, 26, 31, 33, 47, 52, 53, Tests KAS-05, ZAH-02, ZAH-12, ZAH-13, PH-08. Firmen-Karten ohne Online-Limit, nur kumulierte Bestellgrenze.
+
 ## 1.0.33 – 2026-12-16
 
 Wer: Claude im Auftrag von Wolfgang Preier (Antworten vom 16.12.2026, 17:10 auf die Prüfung der Codex-Überarbeitung). Was:
