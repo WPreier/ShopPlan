@@ -150,3 +150,11 @@ Reihenfolge: D1 und D2 beginnen sofort, im Wechsel mit Stufe 0 des Shops, weil s
 * ISO 7064 MOD 97-10 wie bei der IBAN (Zahlungsreferenz): PPCShop `docs/zahlungsreferenz.md`
 
 Co-Autor: OpenAI Codex
+
+## SD-10 · Interner Zugang zu PPC-Seals · 17.12.2026
+
+[Adapter und Testanleitung in PPCShop 0.8.7](https://github.com/WPreier/PPCShop/blob/main/docs/schnittstellen/README.md) nach [API v1 des Siegeldienstes](https://github.com/WPreier/ppc-sealservice/blob/main/docs/api.md). Dieser Stand aktualisiert den Vorschlag zu D1. Der externe Dienst ist noch in Entwicklung. SD-01 signiert lokal, SD-10 soll künftig einen Hash in das separate Transparenzlog einreichen. Eine Annahmequittung erfüllt keine CRA-Meldepflicht und ersetzt weder WORM noch Zeitstempel.
+
+Für Shoplab nur den isolierten Test verwenden. Die interne Schnittstelle benötigt keinen öffentlich erreichbaren Endpunkt. GET /v1/gesund prüft die Bereitschaft. POST /v1/hashes liefert die Zuordnung zu Log und Index. GET /v1/nachweis/{hash} kann zunächst 425 ergeben. Jeder signierte Versuch verwendet eine neue Nonce. Der Shop hält Nachweise bis zur kryptografischen Verifikation getrennt von bestätigten Siegeln.
+
+Vor der Anbindung an seals.ppc.at einen eigenen Testmandanten und geschützte Schlüsselablage vorbereiten. HTTPS-Transport, begrenzte Wiederholungen in AP-11, Mandantentrennung, Nachweisprüfung einschließlich beider Signaturen und eine freigegebene Partnerprobe sind offen. Keine selbsttätige Echtaktivierung durch Konfigurationsfehler oder Ausfall des Mocks.

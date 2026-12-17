@@ -637,6 +637,8 @@ Je Variante ein eigener automatischer Lauf ([52](../docs/52-beratung-terminplan.
 | TECH-01 | A | Verbindungsaufbau verzögern, Pool bzw. Arbeitsplätze belegen, Sperre halten | Zeitgrenzen je Profil greifen, Kapazität erholt sich, normale Anfragen bleiben begrenzt |
 | TECH-02 | A | D2 fällt im Commit aus, Rückmeldung fehlt, Dienst startet neu | Unklarer Vorgang über Geschäfts-ID abgeglichen, keine Doppelbuchung oder automatische Herabstufung |
 | TECH-03 | A | Migration frisch, erneut, parallel, mit geänderter Prüfsumme und nach Abbruch starten | Einmalige Ausführung, Konflikt stoppt, Daten und Historie bleiben erhalten |
+| SEAL-01 | A | Mock für SD-10 prüfen und denselben Hash zweimal einreichen | Signatur und neue Nonce geprüft, gleiche Zuordnung, kein Netzwerkzugriff |
+| SEAL-02 | A | 425, 429, 503, falscher Schlüssel, fremder Mandant und Transportausfall | Wartehinweis erhalten, Fehler getrennt, kein Nachweis als gültig markiert |
 | HSH-01 | A | 20 v1-Vektoren und alte Belegprobe prüfen, Cent-Text gegen Zahl tauschen, neues Schema lesen | Alte Hashes unverändert, Typwechsel erkannt, neuer Beleg mit Cent-Text getrennt versioniert |
 | JOB-01 | A | Fachtransaktion abbrechen, danach erfolgreich buchen und Worker nach Übernahme stoppen | Kein Auftrag bei Abbruch, nach Ablauf genau eine externe Wirkung |
 | JOB-02 | A | Partner antwortet dauerhaft fehlerhaft, nach Korrektur neu freigeben | Begrenzte Versuche, offene Aufgabe, protokollierte Wiederaufnahme ohne Duplikat |

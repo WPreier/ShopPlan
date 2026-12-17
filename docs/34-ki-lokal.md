@@ -1,6 +1,6 @@
 # 34 KI im Shop: lokales Modell, Suche, Agenten
 
-**EU-Einsatz:** Mumo ist nach Vorgabe von Wolfgang für Entwicklung, Modellprüfung, Betrieb und Ausweichwege ausgeschlossen. Siehe [55](55-technik-phase-1.md).
+**EU-Einsatz:** Mumo darf eingesetzt werden, sobald die App in Europa verfügbar und für den jeweiligen Einsatz erlaubt ist. Siehe [55](55-technik-phase-1.md).
 
 > **Verbindlich (seit 1.0.5):** Die KI ist **optional** und nie Voraussetzung eines Geschäftsablaufs. Ergebnisse, die zu Bestellungen oder Angeboten führen, sind strukturiert (Artikel-IDs, Mengen) und werden von ppc-core geprüft. RAG nur für geänderte Inhalte (Inhalts-Hash); Preise, Bestände und Kundendaten nur über Werkzeuge. Die KI verarbeitet Personendaten aus Mails; Datenschutzmodell und Schutz gegen Prompt-Injection in [41](41-architektur-sicherheit-pruefung.md), Abschnitt 10.
 
