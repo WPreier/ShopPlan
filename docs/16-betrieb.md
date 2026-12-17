@@ -19,7 +19,7 @@ Der Shop braucht darin:
 | Daten (D1) | PostgreSQL Schreibknoten | 4 vCPU, 16 GB RAM, 200 GB |
 | Daten (D2) | PostgreSQL synchroner Bereitschaftsknoten, anderer Proxmox-Cluster im anderen Raum (O-81) | wie D1 |
 | Staging | Kopie mit anonymisierten Daten | kleiner |
-| WORM | Objektspeicher mit Object Lock im Compliance-Modus (O-09) | wächst mit den Belegen |
+| WORM | MinIO lokal und Kopie bei EU-Anbieter mit Object Lock Compliance für sieben Jahre (O-09) | wächst mit den Belegen |
 
 ## Auslieferung
 
@@ -27,7 +27,7 @@ Der Shop braucht darin:
 2. **Ein Shell-Skript je Dienst**: Signatur prüfen, kopieren, `--validate`, Neustart, Gesundheitsprüfung, bei Fehler Rückschalten.
 3. **Admin-App** als signiertes MSIX-Paket.
 4. **Shop-Seiten, Inhalte und Zustellseite** über ppc-sitegen und ppc-pubd als signierte Generation.
-5. **Datenbankänderungen** nur über versionierte Migrationen (Ist-Stand `ppc-db`, erneute Entscheidung zu O-12 nach [55](55-technik-phase-1.md)) mit `ppc_migrate`, protokolliert als ADMIN_AKTION.
+5. **Datenbankänderungen** nur über versionierte Migrationen (Ist-Stand `ppc-db`, O-12 entschieden nach [55](55-technik-phase-1.md)) mit `ppc_migrate`, protokolliert als ADMIN_AKTION.
 6. **Reihenfolge:** Auslieferung nach Produktion erst, wenn auf Staging die Testebenen 5 bis 7 grün sind; Fehlerbehebungen nach den Regeln in [36](36-release-zyklus-rueckfall.md).
 7. **Rückfall:** die letzten drei Versionen je Dienst bleiben auf der VM (`/opt/ppc/<dienst>/<version>/`, Verweis `current`); Migrationen nur „erweitern, dann aufräumen“ mit Rückwärtsskript; Proxmox-Snapshot vor jeder Migration und jedem Betriebssystem-Update ([36](36-release-zyklus-rueckfall.md)).
 8. **Open Source:** Code, Dokumentation und Releases öffentlich (Apache-2.0 und CC0, O-44); Geheimnisse und Konfiguration der Produktion nie.

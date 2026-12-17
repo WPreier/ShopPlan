@@ -56,3 +56,28 @@ for (const root of [plan, shop]) {
   console.log(root, files.length, 'Textdateien,', links, 'relative Dateiverweise')
 }
 console.log(tests.length, 'Szenarien,', schnittstellen.length - 1, 'aktive IF-Nummern,', ereignisse.length, 'SQL-Typen in Kapitel 06. Keine Aussage über Testausführung.')
+// CSV-01: statische Prüfung der einfachen, einzeiligen Muster v1.
+// Die produktiven Parser prüfen zusätzlich Quoting, Feldtypen und Profilregeln.
+const index = read(join(shop, 'docs/ap10.md'))
+const muster = join(shop, 'docs/vorlagen')
+const profile = readdirSync(muster).filter(f => f.endsWith('-v1.csv'))
+for (const name of ['kunden','adressen','artikel','lieferanten','preisliste','inventur','lagerbestand','vertraege','offene-posten','zahlungen']) {
+  assert(profile.includes(name + '-v1.csv'), name)
+}
+for (const name of profile) {
+  assert(index.includes('(vorlagen/' + name + ')'), name)
+  const csv = read(join(muster, name))
+  assert(csv.startsWith('\uFEFF'), name)
+  const zeilen = csv.slice(1).trimEnd().split('\n')
+  assert.equal(zeilen.length, 2, name)
+  const [kopf, satz] = zeilen.map(z => z.split(';'))
+  assert.equal(kopf.length, satz.length, name)
+  assert.equal(new Set(kopf).size, kopf.length, name)
+  assert(kopf.every(k => /^[a-z][a-z0-9_]*$/i.test(k)), name)
+  assert(satz.every(v => !/^\s*[=+@-]/.test(v)), name)
+  if (name === 'kunden-v1.csv') {
+    assert(satz[kopf.indexOf('email')].endsWith('.invalid'))
+    assert.equal(satz[kopf.indexOf('gesperrt')], 'ja')
+  }
+}
+console.log(profile.length + ' CSV-Muster v1 strukturell geprüft.')

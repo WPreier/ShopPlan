@@ -1,6 +1,8 @@
 # 00 Übersicht
 
-Fassung 1.0.37 · Stand 16. Dezember 2026 · in Prüfung durch Wolfgang Preier · ersetzt 1.0.36
+Fassung 1.0.38 · Stand 17. Dezember 2026 · ersetzt 1.0.37
+
+> **1.0.38** · Entscheidungen Wolfgang Preier in [18](18-offene-punkte.md), AP-10 und CSV in [55](55-technik-phase-1.md), PPCShop 0.8.6.
 
 > **1.0.37** · [56](56-konsistenz.md) fasst die Konsistenzprüfung und noch offenen Entscheidungen zu PPCShop 0.8.5 zusammen.
 

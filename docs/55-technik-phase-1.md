@@ -2,13 +2,13 @@
 
 Co-Autor: OpenAI Codex · 16.12.2026 · Prüfung der Hinweise von Claude
 
-Geprüfte Ausgangsstände auf GitHub unter WPreier: ShopPlan b33abf8, PPCShop 19438d7, ShopTest 4688632, M-Con 66e6e14, sedat d1f7d41 und seda 06f97c3. Aussagen zum Code beziehen sich auf diese Stände. Welche Version produktiv läuft, ist separat festzustellen. Die Zahlungsentscheidung O-108 und die Vertriebsphasen aus [53](53-vertriebsphasen.md) bleiben bestehen.
+Geprüfte Ausgangsstände auf GitHub unter WPreier: ShopPlan b33abf8, PPCShop 19438d7, ShopTest 4688632, M-Con 66e6e14, sedat d1f7d41 und seda 06f97c3. Diese Ausgangsbefunde sind historisch. Der AP-10-Nachtrag vom 17.12.2026 betrifft 0.8.6. Welche Version produktiv läuft, ist separat festzustellen. Die Zahlungsentscheidung O-108 und die Vertriebsphasen aus [53](53-vertriebsphasen.md) bleiben bestehen.
 
 **Vorgabe von Wolfgang:** Mumo für den EU-Einsatz ausschließen, auch für Entwicklung, unabhängige KI-Prüfung, automatische Ersatzanbieter und Betrieb. Im geprüften Plan war keine Einbindung dieses Namens auffindbar. Kein pauschales rechtliches Urteil über den Anbieter. Bei Einführung von O-112 für das unabhängige Review ein anderes zugelassenes Modell einsetzen. Wenn keines verfügbar ist, bleibt der betreffende Prüfschritt offen.
 
 ## AP-10 · Technik vor den nächsten Fachmodulen
 
-**Entscheidungsvorschlag zur Freigabe durch Wolfgang, ersetzt O-12 erst nach Zustimmung.** Den synchronen Kern zunächst behalten und vor AP-5 und AP-6 begrenzen und messen. Keine parallele Einführung eines zweiten Migrationstreibers. Alternativ den betroffenen Dienst auf asynchrones I/O umstellen, falls die Lastprobe trotz begrenzter Parallelität scheitert. Eine solche Umstellung braucht eine eigene Entscheidung mit Migrations- und Rückfalltest.
+**Entschieden durch Wolfgang Preier am 17.12.2026.** H-2 kombiniert asynchrone Frontpages und Besucheranfragen mit einem synchronen Kern für Buchung, Journal und Belege. Ein fester Pool je Prozess begrenzt die Arbeit. Für alle Instanzen zusammen Verbindungen einschließlich Reserve für Betrieb und Migration budgetieren. Eigener Migrationslauf bleibt. Die folgende Tabelle beschreibt den Ausgangsstand vor 0.8.6.
 
 | Befund in PPCShop | Geplanter Schritt | Automatische Abnahme |
 |---|---|---|
@@ -20,7 +20,7 @@ Eine Anweisungsgrenze allein beweist keine begrenzte Dauer eines synchronen COMM
 
 **Umsetzung:** AP-10 misst und vergleicht Varianten. AP-8 übernimmt die freigegebenen DB-Grenzen vor Stufe 0. Die Kette bleibt bis O-109 unverändert.
 
-**Entscheidungsnachweis:** AP-10 als eigener PR mit Lastprofil, Messwerten, Fehlerbericht und Migrationsprobe. Wolfgang bestätigt O-12 und die Grenzwerte am geprüften Commit oder fordert eine Alternative an. Erst dann AP-5 und AP-6 umsetzen. AP-4 kann unabhängig spezifiziert werden.
+**Nachweisstand PPCShop 0.8.6** · [AP-10](https://github.com/WPreier/PPCShop/blob/main/docs/ap10.md). Tokio-Übergabe, acht Kernthreads und 20 Warteplätze als Startwerte. Höchstens zwei Sekunden bis Arbeitsbeginn und 30 Sekunden bis zur Antwort. PostgreSQL-Startoptionen und HTTP-Grenzen einschließlich fünf Sekunden Verbindungsaufbau. Kein Freibrief für blockierte Threads. DNS, TLS-Rückfall, mehrere Hosts und D2-Verlust unter Gesamtuhr prüfen. Für AP-5 und AP-6 bleiben Last- und Fehlerbericht, Migrationsprobe und Wolfgangs Freigabe der Betriebsgrenzen erforderlich. AP-4 kann unabhängig spezifiziert werden.
 
 ## Hash-Vertrag v1 bleibt unverändert
 
@@ -38,7 +38,7 @@ Eine Anweisungsgrenze allein beweist keine begrenzte Dauer eines synchronen COMM
 | **AP-11 · Warteschlange** | Nach AP-10. Geschäftsänderung, Journal und externer Versandauftrag in einer PostgreSQL-Transaktion. Eindeutiger Schlüssel je Zweck und Revision. Worker übernimmt kurz mit Sperre und befristetem Bearbeitungsrecht, sendet außerhalb der Transaktion. | JOB-01/02. Wiederholungen mit wachsendem Abstand, Versuchslimit, nächstem Termin, Fehlergrund und Ablaufzeit. Unklaren Versand zuerst abgleichen. Dauerfehler in „Offene Punkte“, erneute Freigabe protokollieren. Kein zweiter Journal-Schreibweg. |
 | **AP-12 · Mail über M-Con** | Nach AP-11 und Belegkern AP-2. Bestätigung, Rechnung, Korrektur und Rücktritt mit passender Vorlage und Anhängen versenden. Papierausnahme getrennt führen. | BEL-03 bis BEL-05 und MAIL-01. Belegversion, Anhang, Empfängerzuordnung, Status und Mailhash stimmen. Fehler sind sichtbar und wiederaufnehmbar. |
 | **AP-13 · Peppol über ecosio** | AP-2, AP-11, V-14. Testteilnehmer und Vertragsversion festlegen. Validierte UBL-Datei, Teilnehmerkennung, Dokument-ID, Hash und externe Nachrichten-ID verbinden. Eingangsrechnung deduplizieren und an BuErf übergeben. | BEL-07/08 und PEP-01. Annahme durch Vermittler, Zustellung und fachliche Ablehnung unterscheiden. Bei fehlender Antwort Status abfragen. Testnetz-Quittung und vereinbarte T3-Abnahme vor Freigabe. UBL allein reicht nicht. |
-| **AP-14 · Bestandskunden** | Nach AP-5, vor Freigabe über AP-6. O-40 mit Steuerberatung klären. Feldzuordnung für Alt-ID, Adresse, Kundentyp, offene Posten, Zahlungsziel und Sperren. Probelauf in isoliertem Bereich. Zweifelhafte Dubletten einzeln klären. | ALT-01/02. Soll- und Ist-Anzahl, Beträge pro Währung und offene Posten je Kunde abstimmen. Wiederholung ohne Duplikate. Keine Passwörter, Mandate oder neuen Online-Rechte ungeprüft übernehmen. Einladung erst nach persönlicher Freigabe. |
+| **AP-14 · Bestandskunden** | Nach AP-5, vor Freigabe über AP-6. Bestandskunden per CSV mit Muster übernehmen. O-40 mit Steuerberatung klären. Feldzuordnung für Alt-ID, Adresse, Kundentyp, offene Posten, Zahlungsziel und Sperren. Probelauf in isoliertem Bereich. Zweifelhafte Dubletten einzeln klären. | ALT-01/02. Soll- und Ist-Anzahl, Beträge pro Währung und offene Posten je Kunde abstimmen. Wiederholung ohne Duplikate. Keine Passwörter, Mandate oder neuen Online-Rechte ungeprüft übernehmen. Einladung erst nach persönlicher Freigabe. |
 
 Import zunächst ohne Versand und Buchungen proben. Bei Differenzen Freigabe stoppen. Bereits verbuchte Posten über nachvollziehbare Gegenbuchung berichtigen. Bereits bestehende Kundenkonten und Belege bleiben erhalten. Abbruch vor Freigabe verwirft nur die isolierte Importcharge.
 
@@ -56,3 +56,12 @@ Grundlage ist die [M-Con-API 0.2.8](https://github.com/WPreier/M-Con/blob/66e6e1
 M0 umfasst die Technikfreigabe und Partnerzugänge. M1 benötigt die Warteschlange, geprüfte Belegwege und einen Importprobelauf. Vor M2 müssen H1, H2 und AP-12 bis AP-18 samt Partnerabnahmen vollständig abgeschlossen sein. Richtwert für die zusätzliche Prüfung durch Wolfgang bei 16 planbaren Stunden pro Woche: AP-10 acht Stunden, AP-11 acht, AP-12 sechs, AP-13 acht, AP-14 zehn. Zusammen 40 Stunden oder zweieinhalb Wochen, soweit nicht bereits im Puffer berücksichtigt. Externe Wartezeit gesondert ausweisen. Juli und Oktober 2027 aus Kapitel 54 bleiben bedingte Szenarien.
 
 Automatischer Endlauf: importierter Direktkunde → Einladung → Rechnungskauf → Beleg und Mail → Peppol für passenden Empfänger → Abgleich Bank und BuErf → Korrektur. Mit Abbruch nach externer Annahme wiederholen. Keine doppelte Rechnung, keine doppelte Übermittlung, keine doppelte Forderung. Nur Abweichungen melden. Keine manuelle Protokollpflicht.
+
+## CSV und Dummy-Export für jeden Import · O-40
+
+[Vorlagen v1 in PPCShop](https://github.com/WPreier/PPCShop/tree/main/docs/vorlagen) enthalten Kunden, Adressen, Artikel, Lieferanten, Preislisten, Lagerbestand, Inventur, offene Posten, Verträge und Zahlungen. Aktuell prüft der vorhandene Preislistenparser sein Muster. Die weiteren Dateien sind Vorgaben für die Importentwicklung.
+
+1. Im jeweiligen Importdialog vor dem Upload „Muster herunterladen“ anbieten. Profil und Version wählen. Aus genau dem Schema des Importers eine Datei mit Kopfzeile und synthetischer Zeile sowie auf Wunsch nur den Kopf erzeugen. Keine Echtdaten. Auch neue Schnittstellen und Lieferantenprofile benötigen ein Muster im echten Eingabeformat einschließlich XML und anderer Standardformate.
+2. Anwender liest das Muster in sein Quellprogramm ein, ordnet Feldnamen zu und exportiert Daten. CSV v1 nutzt UTF-8 mit optionaler BOM beim Lesen, Semikolon, doppelte Anführungszeichen und verdoppelte innere Anführungszeichen. Kennungen als Text, Datum JJJJ-MM-TT, Beträge in Cent als Ziffernfolge, Ausnahmen wie EK im Profil benennen. Leere Felder nie still in Null umdeuten.
+3. Vorschau ohne Änderung. Zuordnung je Quelle und Version speichern. Pflichtfelder, Typ, doppelte Überschriften, unbekannte Spalten, Dubletten und Tabellenformeln prüfen. Fehler mit Zeile und Feld ausgeben. Mandate, Zugänge oder Kreditfreigaben nicht aus einem Muster ableiten. Musterkennungen und unveränderte Musterdatei für den Echtlauf sperren.
+4. Freigegebene Charge über Quell-ID, Versionsstand und Prüfsumme abgleichen. Bestandskunden vor abhängigen Daten laden. Inventur als Zählung zur Differenzprüfung behandeln, keine zweite Bestandsbuchung. Bei Wiederholung, Abbruch oder geänderter Feldliste keine stillen Teilimporte. Abnahme je Profil mit Muster im Testbetrieb, Umlauten, führenden Nullen, eingebettetem Trennzeichen, Pflichtfeldfehler und doppeltem Lauf. Fehlendes Muster blockiert die Freigabe.

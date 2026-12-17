@@ -2,7 +2,7 @@
 
 ## Warum PostgreSQL
 
-Begründung siehe Fassung 0.4 (Archiv). Kurz: Open Source ohne Grenzen, ausgereifte Rust-Treiber (O-12 ursprünglich asynchron geplant, gebaut mit synchronem `postgres` und eigenem Migrationslauf, Entscheidung vor AP-5 und AP-6 siehe [55](55-technik-phase-1.md); Abfragen werden in Tests gegen das echte Schema geprüft), eingebaute Wiederherstellung auf jeden Zeitpunkt, bewährter Journal-Schutz über Rechte und Trigger. Die Integrität des Journals ist zusätzlich **unabhängig vom Datenbankprodukt** prüfbar ([06](06-journal.md)).
+Begründung siehe Fassung 0.4 (Archiv). Kurz: Open Source ohne Grenzen, ausgereifte Rust-Treiber (O-12 ursprünglich asynchron geplant, gebaut mit synchronem `postgres` und eigenem Migrationslauf, Hybridbetrieb beschlossen am 17.12.2026, siehe [55](55-technik-phase-1.md); Abfragen werden in Tests gegen das echte Schema geprüft), eingebaute Wiederherstellung auf jeden Zeitpunkt, bewährter Journal-Schutz über Rechte und Trigger. Die Integrität des Journals ist zusätzlich **unabhängig vom Datenbankprodukt** prüfbar ([06](06-journal.md)).
 
 ## Version und Betrieb
 

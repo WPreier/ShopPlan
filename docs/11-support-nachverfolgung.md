@@ -30,7 +30,7 @@ Die Gegenseite im IT-Ticketsystem ist seit 9.12.2026 gebaut (Fassung 1.0.20 dies
 
 Ein Ticket kommt immer in derselben Form zurück: `ticket_id` (Form `JJ-NNNN`, z. B. `26-0091`), `nummer`, `shop_ref`, `status` (`offen`, `in_arbeit`, `inaktiv`, `abgelaufen`, `erledigt`, `geschlossen`), `prioritaet`, `kategorie`, `betreff`, `link`, `erstellt`, `geaendert`, `geschlossen`, `neu`. Der Shop speichert `ticket_id` und `link` an der Admin-Aktion und zeigt den Link „IT-Ticket <ticket_id>“ (Kap. 48 Abschnitt 2.3). Der Link führt auf die Ticketseite für Mitarbeiter, nicht für Kunden.
 
-`erledigt` und `hinfaellig` merken den Abschluss vor; das Ticketsystem schließt und archiviert vorgemerkte Tickets am nächsten Werktag um 23:00 Uhr. Für den Shop gilt das Ticket ab der Vormerkung als erledigt.
+`erledigt` und `hinfaellig` merken den Abschluss vor; das Ticketsystem schließt und archiviert vorgemerkte Tickets am nächsten Werktag um 23:00 Uhr. Beide Befehle ergeben in der Antwort `erledigt`. Den Unterschied aus dem eigenen Entscheidungsprotokoll lesen. Erst `geschlossen` ist endgültig.
 
 **Ticketsystem → Shop** (Webhook an `https://konto.ppcshop.online/hooks/tickets`, hinter sedat, signiert mit dem zweiten Schlüssel). Körper `{ id, event, zeit, daten }`; `daten` enthält `ticket_id`, `shop_ref` und je nach Ereignis `status`, `vorher`, `fazit` oder `text`:
 
@@ -105,4 +105,10 @@ Co-Autor: OpenAI Codex
 
 Für IF-11 gilt der [PPCShop-Vertrag mit M-Con](https://github.com/WPreier/PPCShop/blob/main/docs/schnittstellen/m-con.md). MAIL_ZUGESTELLT setzt einen gesonderten Nachweis voraus. Der Rückläuferweg ist bis zur Abnahme von AP-12 offen.
 
-RF-30: Bei endgültigem Status `geschlossen` oder 409 zuerst den aktuellen Zustand lesen. Bleibt die Fachaufgabe offen, für die nächste Ticketgeneration eine neue `shop_ref` dauerhaft speichern. Alle Wiederholungen dieser Generation verwenden dieselbe Referenz. Doppelte Abschlussmeldungen des Vorgängers lösen kein weiteres Ticket aus. Wie `hinfaellig` in der Statusantwort dargestellt wird, ist mit KMBHelp unter O-24 zu bestätigen.
+RF-30: Bei endgültigem Status `geschlossen` oder 409 zuerst den aktuellen Zustand lesen. Bleibt die Fachaufgabe offen, für die nächste Ticketgeneration eine neue `shop_ref` dauerhaft speichern. Alle Wiederholungen dieser Generation verwenden dieselbe Referenz. Doppelte Abschlussmeldungen des Vorgängers lösen kein weiteres Ticket aus. Der Shop speichert den Entscheidungsgrund selbst.
+
+## O-24 · Vertragsabgleich 17.12.2026
+
+Geprüft an [KMBHelp Schnittstellen](https://github.com/WPreier/KMBHelp/blob/1a70eaa2c5c91f7c951a3e85cb6b93fbb80b5d77/docs/schnittstellen.md) und [Statusabbildung im Code](https://github.com/WPreier/KMBHelp/blob/1a70eaa2c5c91f7c951a3e85cb6b93fbb80b5d77/apps/api/src/partner-shop.ts). Für den Partnerzugang PARTNER_SHOP_SECRET und PARTNER_SHOP_IP_ALLOWLIST prüfen. Für den Rückweg PARTNER_SHOP_WEBHOOK_URL und PARTNER_SHOP_WEBHOOK_SECRET setzen. Fehlt die Rückwegkonfiguration, sammelt der Worker keine Ereignisse. Eigene Shop-Änderungen werden nicht zurückgemeldet. Antwort sofort speichern, nach Unterbrechung GET je Ticket abgleichen. Fehlende Rückfragen separat im Helpdesk prüfen.
+
+Abnahme mit Testkunde und eindeutiger Referenz. Health prüfen, Anlage nach verlorener Antwort mit gleicher Referenz und neuer Nonce wiederholen (201, dann 200 und neu=false). GET und Kundenliste vergleichen. Kommentar nach unklarer Antwort nicht blind doppeln. Beide Abschlussgründe, Rücknahme, Archivierung, 409, neue Generation und doppelte Webhook-ID prüfen. Webhook erst nach dauerhafter Verarbeitung quittieren. GET auf fremdes Ticket muss 404 ergeben. DELETE am Testkunden entfernt den Kundenbezug. Die Freigabe erfordert einen realen Test beider Richtungen.

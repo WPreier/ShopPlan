@@ -37,12 +37,12 @@ Annahme ab 04.01.2027 pro Woche 20 Stunden von Wolfgang für Prüfung und Freiga
 
 | Zeitraum | Lieferumfang und Abhängigkeit | Entscheidung am Ende |
 |---|---|---|
-| 16.–31.12.2026 | V-01/02/04/09/10/14/28/39/44 starten, O-43 und Handmeldeweg sofort prüfen, Partnertermine klären | Offene Rechtsfragen terminiert |
+| 16.–31.12.2026 | V-01/02/04/09/10/14/28/39/44 starten, O-43 prüfen, Meldebereitschaft erledigt (O-115), Partnertermine klären | Offene Rechtsfragen terminiert |
 | 04.01.–26.02.2027 · 8 Wochen | AP-10 vor AP-5 und AP-6, AP-4 separat, AP-11 vorbereiten, AP-7 vorbereiten. Testmandant, TLS, Wiederherstellung parallel (Siegeldienst-Anbindung später, Vorgabe 10.12.2026) | Interner Durchlauf mit Auftrag, Ticket, Beleg, Bankabgleich und D3-Probe |
 | 01.03.–09.04. · 6 Wochen | AP-7 abschließen, AP-8/9, AP-11, Vorlauf AP-12 bis AP-16 sowie H1/H2 einplanen. BuErf nach O-01/O-25, Staging, D2-Wechsel | Stufe 0 nur mit abgenommenem BMD-Import und Wiederanlauf |
 | 12.04.–18.06.2027 · 10 Wochen | AP-12 bis AP-17, H1 und H2 vor AP-18 abschließen. Geschlossener AT-Webshop, Einladungen, Rechnung und Bankabgleich, ecosio, Rücktritt, Korrekturprobe und Support | Ursprüngliches Ziel 18.06.2027 überholt. Neuer Korridor Juli bzw. Oktober gemäß Kapitel 54, abhängig von Abnahme 1a |
 | 21.06.–24.09.2027 · 14 Wochen | Firmenregistrierung, Anmeldung, Rechnung, Direktüberweisung, SEPA und Kreditkarte über Stripe | **Phase 2 am 24.09.2027** nach Freigabe 1b |
-| 27.09.–19.11.2027 · 8 Wochen | Versandautomation und Rückruf vorbereiten, CRA-Akten, Meldeweg P-01 mit Vertretung und Nachprüfung aller aktiven Varianten | Fehlende Akte sperrt betroffene Angebote vor dem 11.12.2027. Stufe 3 erst nach Stufe 2 aktivieren. |
+| 27.09.–19.11.2027 · 8 Wochen | Versandautomation und Rückruf vorbereiten, CRA-Akten, technische Wiederholungsprobe P-01 mit Vertretung und Nachprüfung aller aktiven Varianten | Fehlende Akte sperrt betroffene Angebote vor dem 11.12.2027. Stufe 3 erst nach Stufe 2 aktivieren. |
 | 22.11.–31.12. · 6 Wochen | Puffer für Nacharbeit, Partner, eingeschränkten Feiertagsbetrieb und CRA-Stichtag | Keine neuen Länder während offener Pflichtfälle |
 | 03.01.–10.03.2028 · 10 Wochen | Laufkundschaft und Private, Überweisung, SEPA-CORE, Karte, Klarna und PayPal über Stripe, Bruttogrenze, Barrierefreiheit, Erstattung und Sicherheitsabnahme | **Phase 3 am 10.03.2028** nach Freigabe 2. Anschließend Stufe 3 nach Logistikprobe. |
 | 13.03.–05.05.2028 · 8 Wochen | Firmenbudgets, Abos, Konfigurator und lokale Assistenz einzeln freischalten | Stufe 4 nur nach Abschaltprobe |

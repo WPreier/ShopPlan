@@ -10,8 +10,8 @@
 | O-06 | Ablauf der Entsorgung ohne Abholung | intern, WKO | – |
 | O-07 | ~~Buchung und USt des 10-%-Zuschlags~~ **entschieden 6.12.2026:** 10 % vom Bruttopreis inkl. USt, die USt trägt PPC; Steuerberatung legt nur das Konto fest | Steuerberatung (Konto) | V-01 |
 | O-08 | Werkverkehr bei eigener Zustellung ins Ausland | WKO | V-05 |
-| O-09 | WORM-Speicher: **8.12.2026: derzeit kein Anbieter, kommt später.** D4-Funktionsnachweis vor Stufe 0 nötig. Zwischenlösung gemäß Kapitel 40 nur mit geprüfter Objektsperre, Wiederherstellung und dokumentierter Abnahme | Wolfgang Preier | vor Stufe 0 |
-| O-12 | **Erneut zu entscheiden vor AP-5 und AP-6.** Am 6.12.2026 waren tokio-postgres, deadpool-postgres und refinery gewählt. Gebaut sind synchroner Client und eigener Migrationslauf. Empfehlung und Abnahme AP-10 siehe [55](55-technik-phase-1.md). | Wolfgang Preier | offen |
+| O-09 | **Architektur entschieden 17.12.2026.** MinIO lokal plus EU-Kopie mit Object Lock Compliance für sieben Jahre. Offen sind Anbieter, Region, Vertrag und D4-Abnahme gemäß Kap. 40. | Wolfgang | vor Stufe 0 |
+| O-12 | **Entschieden 17.12.2026.** H-2 hybrid gemäß ADR-36. AP-10 prüft die Grenzen, der eigene Migrationslauf bleibt. | Wolfgang Preier | entschieden |
 | O-13 | ~~Windows-TLS hybrid?~~ **entschieden 6.12.2026:** zuerst immer PQC, Rückfall auf klassisch eingebaut und gezählt, bis alle Gegenstellen umgestellt sind ([14](14-sicherheit-pqc.md)); Test der Windows-Seite in Woche 1. **Stand 1.0.9:** Windows 11 24H2/25H2 kann X25519MLKEM768 seit 26.5.2026, muss aber per Gruppenrichtlinie eingeschaltet werden (Kap. 14) | Test Woche 1 | – |
 | O-14 | EBICS bei der Sparkasse: Auftragsarten, Kosten je Lastschrift; **organisiert Wolfgang Preier 2027** | Wolfgang Preier | 2027 |
 | O-15 | Paketdienst und Schnittstelle; **organisiert Wolfgang Preier 2027** | Wolfgang Preier | 2027 |
@@ -21,7 +21,7 @@
 | O-21 | ~~Qualifizierter Zeitstempel~~ **entschieden 8.12.2026: ja**, wie bei einer Registrierkasse: Tagessiegel zusätzlich mit qualifiziertem eIDAS-Zeitstempel eines Vertrauensdiensteanbieters (V-39) | – | erledigt |
 | O-22 | ~~mPAY24-Vertrag~~ **entfällt 16.12.2026** (O-108: Kreditkarten über Stripe) | – | erledigt |
 | O-23 | ARGE Elektroaltgeräte Versandhandel | WKO | V-05 |
-| O-24 | Schnittstelle zum externen Ticketsystem: **Vorschlag 8.12.2026** in Kap. 11 (Abschnitt „Ticketschnittstelle“); Wolfgang setzt sie im Ticketsystem selbst um | Wolfgang Preier | vor Stufe 1 |
+| O-24 | KMBHelp-Vertrag geprüft am 17.12.2026, Kap. 11. Offen sind Shopadapter, Schlüssel, erlaubte IPs, Rückkanal und gemeinsamer Abnahmelauf. | Wolfgang | vor Stufe 1 |
 | O-25 | BMD: Import auslösbar? Rückmeldung maschinell? Brücke auf dem BMD-Server? | BMD, Steuerberatung | V-01 |
 | O-26 | ~~Eigenes Repository für die BuErf-Brücke~~ **erledigt 6.12.2026:** Repository `PPCBuErf` angelegt | – | erledigt |
 | O-27 | **Rechtsprüfung offen.** Umsatzangabe pro Jahr bestätigt. Kleinstunternehmensstatus, Shopdienst und Verbraucherprodukte getrennt beurteilen. | Wolfgang, V-09/V-28 | vor erstem relevanten Angebot |
@@ -37,7 +37,7 @@
 | O-37 | ~~Peppol-Zugangspunkt~~ **entschieden 6.12.2026: ecosio** mit API-Anbindung; offen nur Angebot, API-Beschreibung, Testzugang | ecosio | V-14 |
 | O-38 | ~~Mietgeräte und Leasing~~ **entschieden 6.12.2026:** Miete und Leasing werden nicht angeboten | – | erledigt |
 | O-39 | OSS: Registrierung, Meldeweg, Quelle der Steuersätze | Steuerberatung | V-11 |
-| O-40 | Übernahme bestehender Kunden, Nummernkreise, offene Posten, laufende Verträge. **9.12.2026:** Belegnummern 6-stellig und numerische Zahlungsreferenz festgelegt (Kap. 08); Bestätigung durch die Steuerberatung offen | Steuerberatung, intern | V-11 |
+| O-40 | Übernahme bestehender Kunden per CSV mit Dummy-Export je Import (17.12.2026), Nummernkreise, offene Posten, laufende Verträge. **9.12.2026:** Belegnummern 6-stellig und numerische Zahlungsreferenz festgelegt (Kap. 08); Bestätigung durch die Steuerberatung offen | Steuerberatung, intern | V-11 |
 | O-41 | ~~Code-Signing~~ **entschieden 6.12.2026: DigiCert oder GlobalSign** (OV-Zertifikat, Schlüssel auf Token bzw. Cloud-HSM); Anbieter nach Angebot | intern | V-16 |
 | O-42 | entfällt (kein VPN, Vorgabe 6.12.2026) | – | – |
 | O-43 | CRA-Umfang je Eigenprodukt, Software, Bezugsweg und bereits vertriebener Variante. Bestandsrisiko sofort prüfen, Termin für dokumentierte Ersteinstufung vorgeschlagen. | Wolfgang, WKO, V-09 | sofort beginnen, Ziel 31.12.2026 |
@@ -112,7 +112,7 @@
 | O-112 | Zusätzliches Modellreview, OpenAPI-Generierung, kurzer Vorabtest und X-12 bis X-15 einzeln freigeben oder verwerfen. | Wolfgang | vor Einführung |
 | O-113 | Über 1.000 € Rückzahlung auf Originalquelle weiterhin Stufe 4. Ausnahme Stufe 3 nur als Vorschlag. | Wolfgang | vor AP-6 |
 | O-114 | Nur Passkeys für Kunden in Phase 1? Bis zur Änderung gilt Kapitel 20. | Wolfgang | vor AP-16 |
-| O-115 | Manuelle Meldebereitschaft mit Vertretung sofort absichern. Termin für technische P-01-Automation getrennt bestätigen. | Wolfgang | sofort |
+| O-115 | **CRA-Meldebereitschaft erledigt.** Entscheidung Wolfgang Preier vom 17.12.2026 ersetzt den Aufschub vom 16.12.2026. Kein Nachweis einer Einzelmeldung oder einer bestandenen technischen Probe. O-43 und SD-06 separat. | Wolfgang Preier | erledigt |
 
 Entfallen gegenüber 0.4.1: O-10 (Hosting bei Malama, das Rechenzentrum stellt PPC selbst), O-11, O-16, O-17 (Barcode-Erkennung, jetzt eingebundene Bibliothek).
 

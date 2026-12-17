@@ -38,10 +38,10 @@ Eine Abkürzung („nur das Geänderte testen“) gibt es beim Rauchtest nicht; 
 | IF-10 | **Crawler-Quellen** | gespeicherte Testseiten | `robots.txt` beachtet, Abstand eingehalten | Preis erkannt, Seite geändert → Warnung statt falscher Preis | Prüfung neuer Quellen vor Freigabe |
 | IF-11 | **Mail** (M-Con, SMTP) | M-Con-Testinstanz und Mailpit gemäß [55](55-technik-phase-1.md) | HMAC v2, Idempotenz, Absender, DKIM, Text, Links, Anhänge | Statusabfrage, signierte Ereignisse, blockierte Nachricht, getrennte Zustellbestätigung | – |
 | IF-12 | **Push** (APNs, FCM) | Push-Simulator; `simctl push`, Emulator | Inhalt ohne Personendaten | Token ungültig → abgemeldet | Push auf echtem Gerät je Release |
-| IF-13 | **Ticketsystem** | Stub mit gleicher Schnittstelle | Übergabe mit stabiler shop_ref | Ticketnummer, Doppelmeldung, 409 und Folgeticket gemäß RF-30 | – |
+| IF-13 | **Ticketsystem** | Stub und KMBHelp-Partnerzugang | Übergabe mit stabiler shop_ref | Ticketnummer, Doppelmeldung, 409 und Folgeticket gemäß RF-30 | – |
 | IF-14 | **Steuerberatung / BMD** (BuErf) | BuErf-Brücke im Prüfmodus | Paket signiert, Summen stimmen, Schema | Prüfbericht der Brücke | Testimport bei der Steuerberatung (V-01) |
 | IF-15 | **Let's Encrypt / DNS** | Pebble (Test-ACME) und eigener Test-DNS | Anfragen, DNS-01-Einträge | Zertifikat, Ablauf, ARI-Erneuerung, Fehler | – |
-| IF-16 | **WORM-Speicher** | MinIO mit Object Lock im Testbetrieb | Objekt mit Sperrfrist | Löschen schlägt fehl (muss!) | – |
+| IF-16 | **WORM-Speicher** | MinIO und getrenntes EU-Testziel | Kopie nach Ausfall nachholen | Version, Hash und Sperre geprüft, Löschen und Verkürzen abgelehnt | EU-Wiederherstellung mit Anbieter |
 | IF-17 | **Routendienst** (Valhalla) | Valhalla mit Testdaten Burgenland | Anfrageformat über `RoutePlanner` | Fahrzeit plausibel, Ausfall → Rückfallschätzung | – |
 | IF-18 | **Etikettendrucker** DYMO LabelWriter 5XL | virtueller Drucker (PNG/PDF), QR wird aus dem Bild gelesen | Größe, Auflösung 300 dpi, Inhalt des QR | Drucker offline, Etiketten leer → Meldung in der Admin-App | Probedruck je Release auf dem echten Drucker |
 | IF-19 | **Apps** (iOS, Android, installierbare Web-App) | Simulator, Emulator, Playwright | Anfragen an `konto` | Anmeldung, Kauf, Zustellrolle | Store-Prüfung nicht simulierbar |

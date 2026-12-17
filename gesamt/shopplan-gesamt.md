@@ -1,4 +1,4 @@
-# ShopPlan 1.0.37 – Gesamtdokument
+# ShopPlan 1.0.38 – Gesamtdokument
 
 Automatisch erzeugt mit `gesamt/erzeugen.sh` aus den Einzeldateien dieses Repositorys. Maßgeblich sind die Einzeldateien; bei Abweichung gilt die Einzeldatei. Links zeigen auf die Einzeldateien im Repository.
 
@@ -6,7 +6,7 @@ Automatisch erzeugt mit `gesamt/erzeugen.sh` aus den Einzeldateien dieses Reposi
 
 Planung, Spezifikation und Dokumentation von **PPCShop**, dem selbst gebauten Webshop von PPC (Pilgersdorf) für IT-Komplettsysteme, Peripherie, Hosting und eigene Software-Abos.
 
-**Aktuelle Fassung: 1.0.37 vom 16. Dezember 2026** (in Prüfung; jede Änderung bekommt eine neue Versionsnummer und einen Eintrag im [CHANGELOG](../CHANGELOG.md))
+**Aktuelle Fassung: 1.0.38 vom 17. Dezember 2026** (in Prüfung; jede Änderung bekommt eine neue Versionsnummer und einen Eintrag im [CHANGELOG](../CHANGELOG.md))
 
 [Prüfergebnis, offene Entscheidungen und Startbedingungen](../docs/56-konsistenz.md) · [Technikentscheidung und Arbeitspakete der Phase 1](../docs/55-technik-phase-1.md) · [Risiken und CRA](../docs/51-abnahme.md) · [Rollenproben, automatischer Gesamttest und Termine](../docs/52-beratung-terminplan.md) · [Tiefenprüfung, Benchmark und KI-Terminplan](../docs/54-tiefenpruefung-benchmark-ki-plan.md)
 
@@ -91,7 +91,9 @@ Co-Autoren: OpenAI Codex, Google Antigravity (Gemini)
 
 ## 00 Übersicht
 
-Fassung 1.0.37 · Stand 16. Dezember 2026 · in Prüfung durch Wolfgang Preier · ersetzt 1.0.36
+Fassung 1.0.38 · Stand 17. Dezember 2026 · ersetzt 1.0.37
+
+> **1.0.38** · Entscheidungen Wolfgang Preier in [18](../docs/18-offene-punkte.md), AP-10 und CSV in [55](../docs/55-technik-phase-1.md), PPCShop 0.8.6.
 
 > **1.0.37** · [56](../docs/56-konsistenz.md) fasst die Konsistenzprüfung und noch offenen Entscheidungen zu PPCShop 0.8.5 zusammen.
 
@@ -570,7 +572,7 @@ Die Edge-VM hat weder Datenbankzugang noch Geheimnisse der Kerndienste außer de
 | ADR-33 | Zahlung zweigeteilt: Zahlungs-API in Rust, Plugins je Anbieter in beliebiger Sprache über ein versioniertes lokales Protokoll ([08](../docs/08-zahlung.md)) | Stripe gemäß O-108, Anbieterwechsel ohne Änderung am Kern |
 | ADR-34 | Release-Zyklus nach Fehlerklassen; jedes Update mit Rückfall auf die Vorversion (expand/contract, vorwärtsverträgliches Journal) ([36](../docs/36-release-zyklus-rueckfall.md)) | Vorgabe 7.12.2026 |
 | ADR-35 | Zustellung und QR-Seiten nur im Browser, keine Handy-App zum Start ([09](../docs/09-lieferung.md)) | Vorgabe 7.12.2026 |
-| ADR-36 | **Entwurf, O-12 offen.** Bestehenden synchronen Kern und ppc-db-Migrationen zunächst erhalten. Vor AP-5 und AP-6 begrenzten Verbindungspool gegen asynchronen Webzugang unter gleicher Last bewerten. | AP-10, Mess- und Entscheidungskriterien in [56](../docs/56-konsistenz.md) |
+| ADR-36 | **Entschieden 17.12.2026, Wolfgang Preier.** Asynchrone Frontpages und Besucherzugriffe, synchroner Kern für Buchung, Journal und Belege. Fester Pool, begrenzte Warteschlange und harte Zeitgrenzen für Datenbank und Dienste. Migration ausschließlich über ppc-db. | AP-10, Messkriterien in [56](../docs/56-konsistenz.md) |
 | ADR-20 | Verworfen: Shopware, Odoo, WooCommerce, Shopify, nopCommerce, MS SQL Server, jede Art von VPN im Shop (das Büro-VPN für den Admin-Fernzugang gehört nicht zum Shop, O-30), eigene PKI, Offline-Zustellseite, CurdCMS-Einbindung, Gastbestellung, CSV-Bestellung per Mail (CSV-Upload in den eigenen Warenkorb ist erlaubt, O-84), Streckengeschäft, Marktplätze, Miete und Leasing | siehe Fassungen 0.2 bis 0.4.1 und Review |
 
 ### Programmiersprachen
@@ -884,7 +886,7 @@ Bei Schreibstopp gilt [40](../docs/40-ausfallmodell-integritaet.md). Ohne dauerh
 
 ### Warum PostgreSQL
 
-Begründung siehe Fassung 0.4 (Archiv). Kurz: Open Source ohne Grenzen, ausgereifte Rust-Treiber (O-12 ursprünglich asynchron geplant, gebaut mit synchronem `postgres` und eigenem Migrationslauf, Entscheidung vor AP-5 und AP-6 siehe [55](../docs/55-technik-phase-1.md); Abfragen werden in Tests gegen das echte Schema geprüft), eingebaute Wiederherstellung auf jeden Zeitpunkt, bewährter Journal-Schutz über Rechte und Trigger. Die Integrität des Journals ist zusätzlich **unabhängig vom Datenbankprodukt** prüfbar ([06](../docs/06-journal.md)).
+Begründung siehe Fassung 0.4 (Archiv). Kurz: Open Source ohne Grenzen, ausgereifte Rust-Treiber (O-12 ursprünglich asynchron geplant, gebaut mit synchronem `postgres` und eigenem Migrationslauf, Hybridbetrieb beschlossen am 17.12.2026, siehe [55](../docs/55-technik-phase-1.md); Abfragen werden in Tests gegen das echte Schema geprüft), eingebaute Wiederherstellung auf jeden Zeitpunkt, bewährter Journal-Schutz über Rechte und Trigger. Die Integrität des Journals ist zusätzlich **unabhängig vom Datenbankprodukt** prüfbar ([06](../docs/06-journal.md)).
 
 ### Version und Betrieb
 
@@ -1799,7 +1801,7 @@ Die Gegenseite im IT-Ticketsystem ist seit 9.12.2026 gebaut (Fassung 1.0.20 dies
 
 Ein Ticket kommt immer in derselben Form zurück: `ticket_id` (Form `JJ-NNNN`, z. B. `26-0091`), `nummer`, `shop_ref`, `status` (`offen`, `in_arbeit`, `inaktiv`, `abgelaufen`, `erledigt`, `geschlossen`), `prioritaet`, `kategorie`, `betreff`, `link`, `erstellt`, `geaendert`, `geschlossen`, `neu`. Der Shop speichert `ticket_id` und `link` an der Admin-Aktion und zeigt den Link „IT-Ticket <ticket_id>“ (Kap. 48 Abschnitt 2.3). Der Link führt auf die Ticketseite für Mitarbeiter, nicht für Kunden.
 
-`erledigt` und `hinfaellig` merken den Abschluss vor; das Ticketsystem schließt und archiviert vorgemerkte Tickets am nächsten Werktag um 23:00 Uhr. Für den Shop gilt das Ticket ab der Vormerkung als erledigt.
+`erledigt` und `hinfaellig` merken den Abschluss vor; das Ticketsystem schließt und archiviert vorgemerkte Tickets am nächsten Werktag um 23:00 Uhr. Beide Befehle ergeben in der Antwort `erledigt`. Den Unterschied aus dem eigenen Entscheidungsprotokoll lesen. Erst `geschlossen` ist endgültig.
 
 **Ticketsystem → Shop** (Webhook an `https://konto.ppcshop.online/hooks/tickets`, hinter sedat, signiert mit dem zweiten Schlüssel). Körper `{ id, event, zeit, daten }`; `daten` enthält `ticket_id`, `shop_ref` und je nach Ereignis `status`, `vorher`, `fazit` oder `text`:
 
@@ -1874,7 +1876,13 @@ Co-Autor: OpenAI Codex
 
 Für IF-11 gilt der [PPCShop-Vertrag mit M-Con](https://github.com/WPreier/PPCShop/blob/main/docs/schnittstellen/m-con.md). MAIL_ZUGESTELLT setzt einen gesonderten Nachweis voraus. Der Rückläuferweg ist bis zur Abnahme von AP-12 offen.
 
-RF-30: Bei endgültigem Status `geschlossen` oder 409 zuerst den aktuellen Zustand lesen. Bleibt die Fachaufgabe offen, für die nächste Ticketgeneration eine neue `shop_ref` dauerhaft speichern. Alle Wiederholungen dieser Generation verwenden dieselbe Referenz. Doppelte Abschlussmeldungen des Vorgängers lösen kein weiteres Ticket aus. Wie `hinfaellig` in der Statusantwort dargestellt wird, ist mit KMBHelp unter O-24 zu bestätigen.
+RF-30: Bei endgültigem Status `geschlossen` oder 409 zuerst den aktuellen Zustand lesen. Bleibt die Fachaufgabe offen, für die nächste Ticketgeneration eine neue `shop_ref` dauerhaft speichern. Alle Wiederholungen dieser Generation verwenden dieselbe Referenz. Doppelte Abschlussmeldungen des Vorgängers lösen kein weiteres Ticket aus. Der Shop speichert den Entscheidungsgrund selbst.
+
+### O-24 · Vertragsabgleich 17.12.2026
+
+Geprüft an [KMBHelp Schnittstellen](https://github.com/WPreier/KMBHelp/blob/1a70eaa2c5c91f7c951a3e85cb6b93fbb80b5d77/docs/schnittstellen.md) und [Statusabbildung im Code](https://github.com/WPreier/KMBHelp/blob/1a70eaa2c5c91f7c951a3e85cb6b93fbb80b5d77/apps/api/src/partner-shop.ts). Für den Partnerzugang PARTNER_SHOP_SECRET und PARTNER_SHOP_IP_ALLOWLIST prüfen. Für den Rückweg PARTNER_SHOP_WEBHOOK_URL und PARTNER_SHOP_WEBHOOK_SECRET setzen. Fehlt die Rückwegkonfiguration, sammelt der Worker keine Ereignisse. Eigene Shop-Änderungen werden nicht zurückgemeldet. Antwort sofort speichern, nach Unterbrechung GET je Ticket abgleichen. Fehlende Rückfragen separat im Helpdesk prüfen.
+
+Abnahme mit Testkunde und eindeutiger Referenz. Health prüfen, Anlage nach verlorener Antwort mit gleicher Referenz und neuer Nonce wiederholen (201, dann 200 und neu=false). GET und Kundenliste vergleichen. Kommentar nach unklarer Antwort nicht blind doppeln. Beide Abschlussgründe, Rücknahme, Archivierung, 409, neue Generation und doppelte Webhook-ID prüfen. Webhook erst nach dauerhafter Verarbeitung quittieren. GET auf fremdes Ticket muss 404 ergeben. DELETE am Testkunden entfernt den Kundenbezug. Die Freigabe erfordert einen realen Test beider Richtungen.
 
 ## 12 Buchführung, BMD, Belege, E-Rechnung und OSS
 
@@ -2255,7 +2263,7 @@ Der Shop braucht darin:
 | Daten (D1) | PostgreSQL Schreibknoten | 4 vCPU, 16 GB RAM, 200 GB |
 | Daten (D2) | PostgreSQL synchroner Bereitschaftsknoten, anderer Proxmox-Cluster im anderen Raum (O-81) | wie D1 |
 | Staging | Kopie mit anonymisierten Daten | kleiner |
-| WORM | Objektspeicher mit Object Lock im Compliance-Modus (O-09) | wächst mit den Belegen |
+| WORM | MinIO lokal und Kopie bei EU-Anbieter mit Object Lock Compliance für sieben Jahre (O-09) | wächst mit den Belegen |
 
 ### Auslieferung
 
@@ -2263,7 +2271,7 @@ Der Shop braucht darin:
 2. **Ein Shell-Skript je Dienst**: Signatur prüfen, kopieren, `--validate`, Neustart, Gesundheitsprüfung, bei Fehler Rückschalten.
 3. **Admin-App** als signiertes MSIX-Paket.
 4. **Shop-Seiten, Inhalte und Zustellseite** über ppc-sitegen und ppc-pubd als signierte Generation.
-5. **Datenbankänderungen** nur über versionierte Migrationen (Ist-Stand `ppc-db`, erneute Entscheidung zu O-12 nach [55](../docs/55-technik-phase-1.md)) mit `ppc_migrate`, protokolliert als ADMIN_AKTION.
+5. **Datenbankänderungen** nur über versionierte Migrationen (Ist-Stand `ppc-db`, O-12 entschieden nach [55](../docs/55-technik-phase-1.md)) mit `ppc_migrate`, protokolliert als ADMIN_AKTION.
 6. **Reihenfolge:** Auslieferung nach Produktion erst, wenn auf Staging die Testebenen 5 bis 7 grün sind; Fehlerbehebungen nach den Regeln in [36](../docs/36-release-zyklus-rueckfall.md).
 7. **Rückfall:** die letzten drei Versionen je Dienst bleiben auf der VM (`/opt/ppc/<dienst>/<version>/`, Verweis `current`); Migrationen nur „erweitern, dann aufräumen“ mit Rückwärtsskript; Proxmox-Snapshot vor jeder Migration und jedem Betriebssystem-Update ([36](../docs/36-release-zyklus-rueckfall.md)).
 8. **Open Source:** Code, Dokumentation und Releases öffentlich (Apache-2.0 und CC0, O-44); Geheimnisse und Konfiguration der Produktion nie.
@@ -2345,7 +2353,7 @@ Keine geheimen Zugangsdaten ins Verzeichnis. Ein Port allein belegt weder TLS no
 
 ![Umsetzungsplan](../diagramme/07_umsetzungsplan.png)
 
-Aktuelle Kapazitätsplanung, KI-Review-Governance und Partnerabhängigkeiten siehe [52](../docs/52-beratung-terminplan.md) und [54](../docs/54-tiefenpruefung-benchmark-ki-plan.md). Die Meldebereitschaft [P-01](../docs/51-abnahme.md) für bereits vertriebene Produkte wird bis spätestens 11.12.2027 hergestellt; eine Sofortmaßnahme gibt es nicht (Entscheidung Wolfgang Preier 16.12.2026, Risiko bewusst getragen).
+Aktuelle Kapazitätsplanung, KI-Review-Governance und Partnerabhängigkeiten siehe [52](../docs/52-beratung-terminplan.md) und [54](../docs/54-tiefenpruefung-benchmark-ki-plan.md). CRA-Meldebereitschaft von Wolfgang Preier am 17.12.2026 als erledigt bestätigt. Technische Probe [P-01](../docs/51-abnahme.md) und O-43 separat führen.
 
 **Vertriebsfreigaben gemäß [53](../docs/53-vertriebsphasen.md)** · Phase 1 nur persönlich freigeschaltete Direktkunden auf Rechnung. Phase 2 zusätzlich angemeldete Firmen mit Rechnung, Direktüberweisung, SEPA-Lastschrift und Kreditkarte über Stripe. Phase 3 zusätzlich Laufkundschaft und Privatkunden mit Direktüberweisung und SEPA-Lastschrift ohne Online-Limit sowie Karte, Klarna und PayPal über Stripe bis einschließlich 1.000 € brutto je Bestellung. Ältere Verweise auf Stufe 1 meinen die geschlossene Freigabe ab 1a, Firmenfunktionen folgen in 1b. Stufe 2 entspricht Phase 3.
 
@@ -2366,7 +2374,7 @@ Was keine KI verkürzt, sind Antworten und Freigaben von Partnern. Die Vorlaufpu
 | V-05 | WKO | PPWR, Werkverkehr, ARGE Versandhandel, Verpackungslizenz, § 18 FAGG (O-03, O-04, O-08, O-19, O-23) | Start 1 und 2 |
 | V-06 | Paketdienst | Vertrag und Schnittstelle (O-15); **Schnittstelle erst 2027**, bis dahin Geschäftskundenportal (O-87); Vertrag vor Stufe 2 | Vertrag vor Stufe 2, Schnittstelle 2027 |
 | V-07 | FinanzOnline | Webservice-Benutzer für UID-Abfrage; OSS-Registrierung vorbereiten | Woche 9 |
-| V-08 | Objektspeicher | WORM mit Object Lock (O-09): Zwischenlösung als eigener Objektspeicher mit Objektsperre auf den externen Servern (Kap. 40), endgültiger Anbieter später; Anforderungen als Vertrag SD-03 ([49](../docs/49-siegeldienste-vertraege.md)), provisorisch akzeptiert vom Simulator `worm-sim` | Woche 2 (Zwischenlösung) |
+| V-08 | Objektspeicher | MinIO lokal, externe Kopie bei einem EU-Anbieter mit Object Lock Compliance, sieben Jahre. SD-03 und Wiederherstellung an beiden Zielen nachweisen. | vor Stufe 0 |
 | V-09 | Rechtsprüfung | Entwürfe aus [24](../docs/24-rechtstexte.md) prüfen lassen; Abgleich des Rechtsregisters mit den Originaltexten | Start 1 |
 | V-10 | Distributoren | Zugänge und Formate (PPC selbst) | Woche 4 |
 | V-11 | Steuerberatung | OSS, Inventurbewertung, Übernahme bestehender Kunden (O-39, O-40) | Woche 6, Woche 11 |
@@ -2507,13 +2515,13 @@ Außerhalb der Wochen schon gebaut: CRADiPa-Anbindung SD-04, SD-07, SD-08 (`ppc-
 
 ### Nachtrag 1.0.36 · Reihenfolge vor Phase 1
 
-Zuerst AP-10 gemäß [55](../docs/55-technik-phase-1.md) entscheiden. Danach AP-5 und darauf AP-6. AP-4 separat. AP-11 (Warteschlange) vor AP-12 (M-Con) und AP-13 (Peppol). AP-14 (Bestandskunden) auf Basis von AP-5. Keine Phase-1-Freigabe ohne erfolgreiche Endprobe einschließlich Rückabwicklung und Partnernachweisen.
+Zuerst den beschlossenen Hybridbetrieb in AP-10 gemäß [55](../docs/55-technik-phase-1.md) prüfen. Danach AP-5 und darauf AP-6. AP-4 separat. AP-11 (Warteschlange) vor AP-12 (M-Con) und AP-13 (Peppol). AP-14 (Bestandskunden) auf Basis von AP-5. Keine Phase-1-Freigabe ohne erfolgreiche Endprobe einschließlich Rückabwicklung und Partnernachweisen.
 
 Co-Autoren: OpenAI Codex, Google Antigravity (Gemini)
 
 ### Arbeitspakete vor dem ersten Webauftrag
 
-AP-10 ist die Entscheidung vor AP-5 und AP-6. Die DB-Zeitgrenzen aus dem Versuch gehen in AP-8, die Lieferantenalterung in AP-9. Die Nummern bezeichnen Arbeitspakete und keine feste Ausführungsreihenfolge. [55](../docs/55-technik-phase-1.md) und [56](../docs/56-konsistenz.md) regeln Abhängigkeiten und Abnahmen.
+AP-10 ist der technische Nachweis vor AP-5 und AP-6. Die DB-Zeitgrenzen aus dem Versuch gehen in AP-8, die Lieferantenalterung in AP-9. Die Nummern bezeichnen Arbeitspakete und keine feste Ausführungsreihenfolge. [55](../docs/55-technik-phase-1.md) und [56](../docs/56-konsistenz.md) regeln Abhängigkeiten und Abnahmen.
 
 | Paket | Umfang | Voraussetzung und Test |
 |---|---|---|
@@ -2536,8 +2544,8 @@ AP-12 umfasst auch A-ADM-07 (zweite Adresse) und die Bestätigungen aus R-35. Te
 | O-06 | Ablauf der Entsorgung ohne Abholung | intern, WKO | – |
 | O-07 | ~~Buchung und USt des 10-%-Zuschlags~~ **entschieden 6.12.2026:** 10 % vom Bruttopreis inkl. USt, die USt trägt PPC; Steuerberatung legt nur das Konto fest | Steuerberatung (Konto) | V-01 |
 | O-08 | Werkverkehr bei eigener Zustellung ins Ausland | WKO | V-05 |
-| O-09 | WORM-Speicher: **8.12.2026: derzeit kein Anbieter, kommt später.** D4-Funktionsnachweis vor Stufe 0 nötig. Zwischenlösung gemäß Kapitel 40 nur mit geprüfter Objektsperre, Wiederherstellung und dokumentierter Abnahme | Wolfgang Preier | vor Stufe 0 |
-| O-12 | **Erneut zu entscheiden vor AP-5 und AP-6.** Am 6.12.2026 waren tokio-postgres, deadpool-postgres und refinery gewählt. Gebaut sind synchroner Client und eigener Migrationslauf. Empfehlung und Abnahme AP-10 siehe [55](../docs/55-technik-phase-1.md). | Wolfgang Preier | offen |
+| O-09 | **Architektur entschieden 17.12.2026.** MinIO lokal plus EU-Kopie mit Object Lock Compliance für sieben Jahre. Offen sind Anbieter, Region, Vertrag und D4-Abnahme gemäß Kap. 40. | Wolfgang | vor Stufe 0 |
+| O-12 | **Entschieden 17.12.2026.** H-2 hybrid gemäß ADR-36. AP-10 prüft die Grenzen, der eigene Migrationslauf bleibt. | Wolfgang Preier | entschieden |
 | O-13 | ~~Windows-TLS hybrid?~~ **entschieden 6.12.2026:** zuerst immer PQC, Rückfall auf klassisch eingebaut und gezählt, bis alle Gegenstellen umgestellt sind ([14](../docs/14-sicherheit-pqc.md)); Test der Windows-Seite in Woche 1. **Stand 1.0.9:** Windows 11 24H2/25H2 kann X25519MLKEM768 seit 26.5.2026, muss aber per Gruppenrichtlinie eingeschaltet werden (Kap. 14) | Test Woche 1 | – |
 | O-14 | EBICS bei der Sparkasse: Auftragsarten, Kosten je Lastschrift; **organisiert Wolfgang Preier 2027** | Wolfgang Preier | 2027 |
 | O-15 | Paketdienst und Schnittstelle; **organisiert Wolfgang Preier 2027** | Wolfgang Preier | 2027 |
@@ -2547,7 +2555,7 @@ AP-12 umfasst auch A-ADM-07 (zweite Adresse) und die Bestätigungen aus R-35. Te
 | O-21 | ~~Qualifizierter Zeitstempel~~ **entschieden 8.12.2026: ja**, wie bei einer Registrierkasse: Tagessiegel zusätzlich mit qualifiziertem eIDAS-Zeitstempel eines Vertrauensdiensteanbieters (V-39) | – | erledigt |
 | O-22 | ~~mPAY24-Vertrag~~ **entfällt 16.12.2026** (O-108: Kreditkarten über Stripe) | – | erledigt |
 | O-23 | ARGE Elektroaltgeräte Versandhandel | WKO | V-05 |
-| O-24 | Schnittstelle zum externen Ticketsystem: **Vorschlag 8.12.2026** in Kap. 11 (Abschnitt „Ticketschnittstelle“); Wolfgang setzt sie im Ticketsystem selbst um | Wolfgang Preier | vor Stufe 1 |
+| O-24 | KMBHelp-Vertrag geprüft am 17.12.2026, Kap. 11. Offen sind Shopadapter, Schlüssel, erlaubte IPs, Rückkanal und gemeinsamer Abnahmelauf. | Wolfgang | vor Stufe 1 |
 | O-25 | BMD: Import auslösbar? Rückmeldung maschinell? Brücke auf dem BMD-Server? | BMD, Steuerberatung | V-01 |
 | O-26 | ~~Eigenes Repository für die BuErf-Brücke~~ **erledigt 6.12.2026:** Repository `PPCBuErf` angelegt | – | erledigt |
 | O-27 | **Rechtsprüfung offen.** Umsatzangabe pro Jahr bestätigt. Kleinstunternehmensstatus, Shopdienst und Verbraucherprodukte getrennt beurteilen. | Wolfgang, V-09/V-28 | vor erstem relevanten Angebot |
@@ -2563,7 +2571,7 @@ AP-12 umfasst auch A-ADM-07 (zweite Adresse) und die Bestätigungen aus R-35. Te
 | O-37 | ~~Peppol-Zugangspunkt~~ **entschieden 6.12.2026: ecosio** mit API-Anbindung; offen nur Angebot, API-Beschreibung, Testzugang | ecosio | V-14 |
 | O-38 | ~~Mietgeräte und Leasing~~ **entschieden 6.12.2026:** Miete und Leasing werden nicht angeboten | – | erledigt |
 | O-39 | OSS: Registrierung, Meldeweg, Quelle der Steuersätze | Steuerberatung | V-11 |
-| O-40 | Übernahme bestehender Kunden, Nummernkreise, offene Posten, laufende Verträge. **9.12.2026:** Belegnummern 6-stellig und numerische Zahlungsreferenz festgelegt (Kap. 08); Bestätigung durch die Steuerberatung offen | Steuerberatung, intern | V-11 |
+| O-40 | Übernahme bestehender Kunden per CSV mit Dummy-Export je Import (17.12.2026), Nummernkreise, offene Posten, laufende Verträge. **9.12.2026:** Belegnummern 6-stellig und numerische Zahlungsreferenz festgelegt (Kap. 08); Bestätigung durch die Steuerberatung offen | Steuerberatung, intern | V-11 |
 | O-41 | ~~Code-Signing~~ **entschieden 6.12.2026: DigiCert oder GlobalSign** (OV-Zertifikat, Schlüssel auf Token bzw. Cloud-HSM); Anbieter nach Angebot | intern | V-16 |
 | O-42 | entfällt (kein VPN, Vorgabe 6.12.2026) | – | – |
 | O-43 | CRA-Umfang je Eigenprodukt, Software, Bezugsweg und bereits vertriebener Variante. Bestandsrisiko sofort prüfen, Termin für dokumentierte Ersteinstufung vorgeschlagen. | Wolfgang, WKO, V-09 | sofort beginnen, Ziel 31.12.2026 |
@@ -2638,7 +2646,7 @@ AP-12 umfasst auch A-ADM-07 (zweite Adresse) und die Bestätigungen aus R-35. Te
 | O-112 | Zusätzliches Modellreview, OpenAPI-Generierung, kurzer Vorabtest und X-12 bis X-15 einzeln freigeben oder verwerfen. | Wolfgang | vor Einführung |
 | O-113 | Über 1.000 € Rückzahlung auf Originalquelle weiterhin Stufe 4. Ausnahme Stufe 3 nur als Vorschlag. | Wolfgang | vor AP-6 |
 | O-114 | Nur Passkeys für Kunden in Phase 1? Bis zur Änderung gilt Kapitel 20. | Wolfgang | vor AP-16 |
-| O-115 | Manuelle Meldebereitschaft mit Vertretung sofort absichern. Termin für technische P-01-Automation getrennt bestätigen. | Wolfgang | sofort |
+| O-115 | **CRA-Meldebereitschaft erledigt.** Entscheidung Wolfgang Preier vom 17.12.2026 ersetzt den Aufschub vom 16.12.2026. Kein Nachweis einer Einzelmeldung oder einer bestandenen technischen Probe. O-43 und SD-06 separat. | Wolfgang Preier | erledigt |
 
 Entfallen gegenüber 0.4.1: O-10 (Hosting bei Malama, das Rechenzentrum stellt PPC selbst), O-11, O-16, O-17 (Barcode-Erkennung, jetzt eingebundene Bibliothek).
 
@@ -2798,7 +2806,7 @@ Co-Autor: OpenAI Codex
 
 ### Übernahme der Direktkunden · AP-14
 
-O-40 ist vor dem ersten Echtdatenlauf zu klären. Quellsystem und verantwortliche Person je Datenbestand, Exportformat, Stichtag, Nummernkreise und Abstimmung mit der Steuerberatung festhalten. Alt-Kundennummer dauerhaft eindeutig auf die Shop-ID abbilden. Offene Posten mit Wertstellung, Währung und Restbetrag sowie laufende Verträge mit nächstem Abrechnungstag und letztem fakturierten Zeitraum separat zuordnen. Doppelte Fakturierung an der Zeitgrenze ausschließen.
+O-40 ist vor dem ersten Echtdatenlauf zu klären. Quellsystem und verantwortliche Person je Datenbestand, CSV-Feldzuordnung gemäß Kapitel 55, Stichtag, Nummernkreise und Abstimmung mit der Steuerberatung festhalten. Alt-Kundennummer dauerhaft eindeutig auf die Shop-ID abbilden. Offene Posten mit Wertstellung, Währung und Restbetrag sowie laufende Verträge mit nächstem Abrechnungstag und letztem fakturierten Zeitraum separat zuordnen. Doppelte Fakturierung an der Zeitgrenze ausschließen.
 
 Erst Probelauf mit synthetischen Daten, dann kontrollierte Stichtagsübernahme einschließlich zwischenzeitlicher Änderungen. Differenzen vor Freigabe klären. Keine Einladung vor bestätigter Identität und Abstimmung der Summen. Kein automatischer Versand von Altbelegen. ALT-01 bis ALT-03 prüfen Abbruch und Wiederanlauf. Siehe [55](../docs/55-technik-phase-1.md).
 
@@ -3687,10 +3695,10 @@ Eine Abkürzung („nur das Geänderte testen“) gibt es beim Rauchtest nicht; 
 | IF-10 | **Crawler-Quellen** | gespeicherte Testseiten | `robots.txt` beachtet, Abstand eingehalten | Preis erkannt, Seite geändert → Warnung statt falscher Preis | Prüfung neuer Quellen vor Freigabe |
 | IF-11 | **Mail** (M-Con, SMTP) | M-Con-Testinstanz und Mailpit gemäß [55](../docs/55-technik-phase-1.md) | HMAC v2, Idempotenz, Absender, DKIM, Text, Links, Anhänge | Statusabfrage, signierte Ereignisse, blockierte Nachricht, getrennte Zustellbestätigung | – |
 | IF-12 | **Push** (APNs, FCM) | Push-Simulator; `simctl push`, Emulator | Inhalt ohne Personendaten | Token ungültig → abgemeldet | Push auf echtem Gerät je Release |
-| IF-13 | **Ticketsystem** | Stub mit gleicher Schnittstelle | Übergabe mit stabiler shop_ref | Ticketnummer, Doppelmeldung, 409 und Folgeticket gemäß RF-30 | – |
+| IF-13 | **Ticketsystem** | Stub und KMBHelp-Partnerzugang | Übergabe mit stabiler shop_ref | Ticketnummer, Doppelmeldung, 409 und Folgeticket gemäß RF-30 | – |
 | IF-14 | **Steuerberatung / BMD** (BuErf) | BuErf-Brücke im Prüfmodus | Paket signiert, Summen stimmen, Schema | Prüfbericht der Brücke | Testimport bei der Steuerberatung (V-01) |
 | IF-15 | **Let's Encrypt / DNS** | Pebble (Test-ACME) und eigener Test-DNS | Anfragen, DNS-01-Einträge | Zertifikat, Ablauf, ARI-Erneuerung, Fehler | – |
-| IF-16 | **WORM-Speicher** | MinIO mit Object Lock im Testbetrieb | Objekt mit Sperrfrist | Löschen schlägt fehl (muss!) | – |
+| IF-16 | **WORM-Speicher** | MinIO und getrenntes EU-Testziel | Kopie nach Ausfall nachholen | Version, Hash und Sperre geprüft, Löschen und Verkürzen abgelehnt | EU-Wiederherstellung mit Anbieter |
 | IF-17 | **Routendienst** (Valhalla) | Valhalla mit Testdaten Burgenland | Anfrageformat über `RoutePlanner` | Fahrzeit plausibel, Ausfall → Rückfallschätzung | – |
 | IF-18 | **Etikettendrucker** DYMO LabelWriter 5XL | virtueller Drucker (PNG/PDF), QR wird aus dem Bild gelesen | Größe, Auflösung 300 dpi, Inhalt des QR | Drucker offline, Etiketten leer → Meldung in der Admin-App | Probedruck je Release auf dem echten Drucker |
 | IF-19 | **Apps** (iOS, Android, installierbare Web-App) | Simulator, Emulator, Playwright | Anfragen an `konto` | Anmeldung, Kauf, Zustellrolle | Store-Prüfung nicht simulierbar |
@@ -4653,7 +4661,7 @@ Neu in 1.0.5 (Prüfung RV-002, RV-003, RV-004, RV-013 bis RV-017). Dieses Kapite
 | D3 | WAL- und Sicherungsarchiv (`pgBackRest`-Repository) **außerhalb des Rechenzentrums**, mit Objektsperre, in einer **eigenen Administrationsdomäne** (eigene Zugangsdaten, nicht mit dem RZ-Admin-Konto löschbar) |
 | D4 | WORM-Speicher für Belege, Siegel und Löschregister |
 
-**Entschieden 8.12.2026 (O-81):** D2 steht auf einem **anderen Proxmox-Cluster in einem anderen Raum**, verbunden über eine **doppelte, ausfallsichere 100-Gbit/s-LWL-Leitung**; die synchrone Replikation kostet damit kaum Antwortzeit. D3 liegt in einer **Administrationsdomäne außerhalb**. D4 (WORM): derzeit kein Anbieter (O-09, kommt später); bis dahin übernimmt ein eigener Objektspeicher mit Objektsperre im Compliance-Modus auf den externen Servern von PPC (O-63) diese Rolle, damit Stufe 0 abgenommen werden kann.
+**Entschieden 8.12.2026 (O-81):** D2 steht auf einem **anderen Proxmox-Cluster in einem anderen Raum**, verbunden über eine **doppelte, ausfallsichere 100-Gbit/s-LWL-Leitung**; die synchrone Replikation kostet damit kaum Antwortzeit. D3 liegt in einer **Administrationsdomäne außerhalb**. D4 folgt der Entscheidung vom 17.12.2026 unten.
 
 ### Ausfallmodell
 
@@ -4780,6 +4788,12 @@ Ein PDF/A-Validator allein sagt nichts über richtige Beträge oder Steuer.
 ### Offen
 
 Co-Autor: OpenAI Codex
+
+### D4 · Zwei Speicherorte ab Stufe 0
+
+Wolfgang Preier, 17.12.2026. Zuerst lokal in MinIO schreiben und Hash sowie Version sichern. Danach über einen dauerhaft protokollierten Auftrag dieselbe Version bei einem EU-Anbieter mit Object Lock im Modus COMPLIANCE ablegen. Sieben Jahre ab Ablage als Mindestfrist festlegen. Spätere Fristenden aus der Belegklasse, Jahresende oder einer Aufbewahrungssperre haben Vorrang. Pro Objekt beide Versionskennungen, SHA-256, Modus und tatsächliches Fristende erfassen.
+
+Lokaler Erfolg bedeutet „Kopie ausstehend“. Erst nach unabhängigem Lesen und Abgleich von Inhalt, Version und Sperre extern „archiviert“ setzen. Bei Ausfall Rückstand und ältestes Objekt überwachen, alarmieren und nach Wiederkehr idempotent nachholen. Nach unklarer Antwort zuerst vorhandene Kopie prüfen. Keine doppelte Belegausstellung. Bei Verlust von MinIO aus der EU-Version in eine leere Umgebung wiederherstellen und gegen Journal und Siegel prüfen. Abnahme verlangt gescheiterten Lösch- und Verkürzungsversuch an Testobjekten, Ausfallprobe und Wiederherstellung. Anbieter, EU-Region und getrennte Zugänge vorab bestätigen.
 
 ## 41 Architektur, Sicherheit und Prüfung (Korrekturen 1.0.5)
 
@@ -6484,7 +6498,7 @@ Jeder offene Punkt erzeugt über die Ticketschnittstelle ([11](../docs/11-suppor
 - `POST /tickets` mit `shop_ref` = Nummer des offenen Punkts (Idempotenz: kein doppeltes Ticket), Kategorie „Admin-Entscheidung“, Priorität wie oben, Bezug, Frist und Link auf die Admin-Seite. Personendaten nur so weit nötig (Kundennummer statt Name, wo möglich).
 - Die Antwort enthält die **IT-Ticket-ID**. Der Shop speichert sie beim offenen Punkt **und bei jeder Admin-Aktion**, die zu diesem Punkt gehört (Tabelle `aufgabe.admin_aktion`, im Journal im Feld `ticket_id` von ADMIN_AKTION bzw. AUFGABE_ABGESCHLOSSEN). Überall, wo die Aktion angezeigt wird (offene Punkte, Auftragsakte, Kundenakte, Verlauf, Journal-Ansicht), steht ein Link **„IT-Ticket &lt;ID&gt;“** ins Ticketsystem.
 - Ändert sich der Punkt (Frist, Priorität), schreibt der Shop einen Kommentar ins Ticket.
-- **Wird die Tätigkeit im Shop-Admin erledigt, schließt der Shop das Ticket automatisch** und kennzeichnet es als **erledigt**, mit Entscheidung, Admin und Zeitpunkt als Abschlusskommentar (in einem Aufruf `PATCH /tickets/{id}` mit Status `erledigt` und `kommentar`, Kap. 11). Wird der Punkt „hinfällig“, wird das Ticket ebenfalls geschlossen (Status `hinfaellig`), mit dem Grund. Meldet das Ticketsystem eine Rückfrage (`ticket.antwort`) oder einen Abschluss ohne Entscheidung im Shop, bleibt der offene Punkt offen und das Ticket wird mit `offen` wieder geöffnet, solange es nicht endgültig geschlossen ist; sonst legt der Shop ein neues Ticket an.
+- **Wird die Tätigkeit im Shop-Admin erledigt, merkt der Shop den Abschluss vor** und kennzeichnet es als **erledigt**, mit Entscheidung, Admin und Zeitpunkt als Abschlusskommentar (in einem Aufruf `PATCH /tickets/{id}` mit Status `erledigt` und `kommentar`, Kap. 11). Wird der Punkt „hinfällig“, wird der Abschluss ebenfalls vorgemerkt (Befehl `hinfaellig`, Antwort `erledigt`), mit dem Grund. Meldet das Ticketsystem eine Rückfrage (`ticket.antwort`) oder einen Abschluss ohne Entscheidung im Shop, bleibt der offene Punkt offen und das Ticket wird mit `offen` wieder geöffnet, solange es nicht endgültig geschlossen ist; sonst legt der Shop ein neues Ticket an.
 - Admin-Aktionen ohne offenen Punkt (z. B. eine spontane Preisänderung) bekommen auf Wunsch ein Ticket; die Admin-App fragt „IT-Ticket anlegen?“, Standard ja ab Admin-Stufe 2.
 - **Entschieden wird immer im Shop**, weil nur dort Admin-Stufe, Passkey und Journal greifen. Schließt jemand das Ticket im Ticketsystem, ohne im Shop zu entscheiden, bleibt der offene Punkt offen und der Shop öffnet das Ticket wieder mit dem Hinweis „Entscheidung im Shop fehlt“.
 - Ist das Ticketsystem nicht erreichbar, steht der Punkt trotzdem sofort auf der Seite; das Ticket wird aus der Warteschlange nachgereicht (Kap. 11, Ausfall).
@@ -6740,7 +6754,7 @@ Das Tagessiegel des Journals (Kap. 06) braucht drei Dienste: den **Signierdienst
 |---|---|---|---|---|
 | SD-01 | Signierdienst Protokoll v1 | `ppc-signer dienst` auf der Signier-VM (eigener Betrieb) | `signier-sim` (ShopTest 0.2.0) | PPCShop `docs/schnittstellen/signierdienst.md` |
 | SD-02 | Zeitstempel RFC 3161 | qualifizierter Vertrauensdiensteanbieter (V-39) | `tsa-sim` (ShopTest 0.2.0) | PPCShop `docs/schnittstellen/zeitstempel.md` |
-| SD-03 | WORM-Ablage S3 Object Lock | Objektspeicher mit Object Lock (V-08, O-09) | `worm-sim` (ShopTest 0.2.0) | PPCShop `docs/schnittstellen/worm.md` |
+| SD-03 | WORM-Ablage S3 Object Lock | MinIO lokal und EU-Kopie mit Object Lock Compliance, sieben Jahre gemäß Kap. 40 (V-08, O-09) | `worm-sim` (ShopTest 0.2.0) | PPCShop `docs/schnittstellen/worm.md` |
 
 Nachweis beider Seiten: PPCShop `ci/sim-test.sh` (läuft in der CI). Der Test siegelt über den Simulator, holt den Zeitstempel, legt im WORM ab und prüft alles mit `ppc-verify`, einem getrennt geschriebenen Prüfprogramm mit anderer Krypto-Bibliothek. Danach spielt er drei Störungen durch: falsche Signatur, Zeitstempel mit fremdem Schlüssel, vergessene Sperre. Jede muss erkannt werden, und es darf nichts gespeichert werden, was nicht stimmt.
 
@@ -6777,10 +6791,10 @@ Der Signierdienst ist ein eigener Dienst von PPC. Die Vereinbarung gilt zwischen
 |---|---|
 | Schnittstelle | S3-kompatibel, Signature Version 4, Pfadstil |
 | Sperre | Object Lock im Modus **COMPLIANCE** (auch der Kontoinhaber kann nicht löschen), Versionierung an |
-| Frist | bis zum Beginn des 8. Kalenderjahres nach dem Siegeljahr (7 volle Folgejahre, § 132 BAO) |
+| Frist | mindestens sieben Jahre ab Ablage und mindestens bis zum Beginn des 8. Kalenderjahres nach dem Siegeljahr (7 volle Folgejahre, § 132 BAO) |
 | Rechte des Shops | schreiben und lesen, **nicht** löschen, keine Umgehung der Sperre |
 | Prüfung durch PPC | vorher HEAD (nie überschreiben), nachher HEAD (Sperre und Frist kontrolliert); Prüfsumme SHA-256 |
-| Ort | EU; Zwischenlösung auf den eigenen externen Servern (Kap. 40) |
+| Ort | MinIO lokal und Kopie bei einem EU-Anbieter in der EU (Kap. 40) |
 
 ### 5 Vorschläge: Siegeldienste selbst anbieten
 
@@ -6796,7 +6810,7 @@ Die drei Dienste sind fast fertig gebaut. Viele kleine Firmen haben dasselbe Pro
 #### 5.2 Stufe B: WORM-Archiv auf eigenen Servern
 
 * **Was:** Object-Lock-Speicher auf den PPC-Servern als Hosting-Leistung (Kap. 19), mit der Prüfung nach SD-03 und monatlichem Prüfbericht.
-* **Aufwand:** etwa 3 Modulwochen nach der Zwischenlösung O-09 (Betrieb, Überwachung, zweiter Standort).
+* **Aufwand:** etwa 3 Modulwochen nach der D4-Abnahme O-09 (Betrieb, Überwachung, zweiter Standort).
 
 #### 5.3 Stufe C: qualifizierter Vertrauensdienst (nur zur Prüfung)
 
@@ -6878,6 +6892,8 @@ Reihenfolge: D1 und D2 beginnen sofort, im Wechsel mit Stufe 0 des Shops, weil s
 * [TRILLIAN] Trillian: https://github.com/google/trillian
 * [OTS-DRAFT] IETF-Entwurf draft-fassbender-scitt-time-anchor (Bitcoin-Anchored Temporal Proof): https://datatracker.ietf.org/doc/draft-fassbender-scitt-time-anchor/
 * ISO 7064 MOD 97-10 wie bei der IBAN (Zahlungsreferenz): PPCShop `docs/zahlungsreferenz.md`
+
+Co-Autor: OpenAI Codex
 
 ## 50 CRADiPa im PPCShop: Anbindung über Schnittstellen statt Doppelentwicklung
 
@@ -7065,7 +7081,7 @@ Beibehalten werden der modulare Kern, PostgreSQL, das getrennte Siegel, CRADiPa 
 
 | Priorität und Fundstelle | Konkreter Ausfall | Änderung und Beweis vor Freigabe |
 |---|---|---|
-| Bis 11.12.2027 (Entscheidung Wolfgang Preier 16.12.2026: keine Sofortmaßnahme, Risiko bewusst getragen) · 17 V-44, 46 SW-04, 50 SD-06 | Stufe 2 kommt für bereits vertriebene eigene Produkte zu spät. Der dokumentierte Entwurf kennt nur final_report14d. Ein Unfall allein entscheidet keine CRA-Meldepflicht. | Bestehendes Portfolio sofort einstufen. Zwei getrennte Uhren, unabhängiger Meldeweg und Wochenendprobe P-01 unten. |
+| Meldebereitschaft erledigt am 17.12.2026 · 17 V-44, 46 SW-04, 50 SD-06 | Stufe 2 kommt für bereits vertriebene eigene Produkte zu spät. Der dokumentierte Entwurf kennt nur final_report14d. Ein Unfall allein entscheidet keine CRA-Meldepflicht. | Bestehendes Portfolio sofort einstufen. Zwei getrennte Uhren, unabhängiger Meldeweg und Wochenendprobe P-01 unten. |
 | Vor Stufe 0 · 40 F3, AUS-04 | Der WAL-Wechsel nach 60 s sagt nichts über den erfolgreichen Transport nach D3. Eine Lücke im Archiv kann die Wiederherstellung stoppen. | Jede 15 s Testmarke unter Last, letzte lückenlos extern bestätigte Position messen. Über 45 s warnen, bei 60 s Zielverletzung melden, schreibende Kasse kontrolliert anhalten. Bereits entstandene Lücke ausweisen. Restore mit absichtlich verzögertem Archiv, Uhr und letztem wiedergefundenem Commit protokollieren. [PostgreSQL](https://www.postgresql.org/docs/current/continuous-archiving.html) |
 | Vor Stufe 0 · 06, 39, 40, 49 | Nach Restore kann eine gelöschte Adresse wieder sichtbar oder eine bereits versandte Rechnung nochmals zugestellt werden. | D3 isoliert starten, Versand und Jobs aus. Löschregister aus D4 nachspielen, externe IDs und WORM-Hashes abgleichen, ungeklärte Fälle in Aufgabenliste. Erst nach DSG-05 und AUS-04 Verkehr freigeben. |
 | Vor Stufe 1 · 13, 17, PPCShop docs/admin-api.md | Stufe 4 benötigt Zweitgerät und 24 h. Ein alleiniger Betreiber kann bei Schlüsselverlust gleichzeitig Kundenservice und Meldungen verlieren. | Reservegerät und getrennt verwahrten registrierten Schlüssel prüfen. Sperrprobe mit Uhr, ohne Verkürzung der Wartezeit. Für Meldungen gesondert bevollmächtigte Vertretung oder dokumentierte Bereitschaft mit unabhängiger Erreichbarkeit vereinbaren. Keine KI-Freigabe. |
@@ -7087,7 +7103,7 @@ Maßgeblich sind [CRA Art. 2, 3, 13–14, 19–22, 32, 69 und 71](https://eur-le
 | PPC-PC, eigener Client, Eigenmarke oder wesentliche Änderung | Herstellerrolle einschließlich Art. 21/22 bewerten | Zweck, Klasse nach Funktion und Anhängen III/IV, zulässiges Verfahren nach Art. 32, ggf. externe Stelle früh buchen. Risikoakte, Komponenten und SBOM, Anhang I, Tests, Updatekanal, Anhang VII, EU-Erklärung und Kennzeichnung vor Freigabe. |
 | Passiver Schreibtisch ohne digitale Elemente | CRA außerhalb des Anwendungsbereichs begründen | Verbraucherprodukt nach [GPSR Art. 19](https://eur-lex.europa.eu/eli/reg/2023/988/oj/deu) prüfen, Hersteller, ggf. EU-Verantwortlichen, Bild, Identifikation und Warnungen anzeigen. Verpackung und Landespflichten separat. |
 
-Art. 14 gilt für betroffene Hersteller seit 11.09.2026 auch für erfasste ältere Produkte; Wolfgang Preier hat am 16.12.2026 entschieden, den Meldeweg erst bis 11.12.2027 aufzubauen. Allgemeine Anwendung ab 11.12.2027, Übergang nach Art. 69 je Inverkehrbringen und wesentlicher Änderung prüfen. Einkauf, Lagerzugang und Verkaufsdatum sind getrennte Ereignisse. Eine Produktfamilie allein belegt den Zeitpunkt des Inverkehrbringens einer Einheit nicht.
+Art. 14 gilt für betroffene Hersteller seit 11.09.2026 auch für erfasste ältere Produkte; Wolfgang Preier hat die Meldebereitschaft am 17.12.2026 als erledigt bestätigt (O-115). Allgemeine Anwendung ab 11.12.2027, Übergang nach Art. 69 je Inverkehrbringen und wesentlicher Änderung prüfen. Einkauf, Lagerzugang und Verkaufsdatum sind getrennte Ereignisse. Eine Produktfamilie allein belegt den Zeitpunkt des Inverkehrbringens einer Einheit nicht.
 
 Für Hersteller die erwartete Nutzung und Abhängigkeiten begründen. Grundsätzlich mindestens fünf Jahre Unterstützung, bei kürzer erwarteter Nutzung deren Dauer, bei langlebigen Produkten längeren Bedarf prüfen. Sicherheitsupdates ab Veröffentlichung mindestens zehn Jahre oder für den verbleibenden längeren Unterstützungszeitraum verfügbar halten. Jährlich ein altes Update abrufen, Integrität und Anleitung prüfen. Lieferantenende vor PPC-Zusage löst Ersatz-, Wartungs- oder Sperrentscheidung aus. Updatepflichten aus dem Kaufvertrag gesondert führen.
 
@@ -7151,12 +7167,12 @@ Annahme ab 04.01.2027 pro Woche 20 Stunden von Wolfgang für Prüfung und Freiga
 
 | Zeitraum | Lieferumfang und Abhängigkeit | Entscheidung am Ende |
 |---|---|---|
-| 16.–31.12.2026 | V-01/02/04/09/10/14/28/39/44 starten, O-43 und Handmeldeweg sofort prüfen, Partnertermine klären | Offene Rechtsfragen terminiert |
+| 16.–31.12.2026 | V-01/02/04/09/10/14/28/39/44 starten, O-43 prüfen, Meldebereitschaft erledigt (O-115), Partnertermine klären | Offene Rechtsfragen terminiert |
 | 04.01.–26.02.2027 · 8 Wochen | AP-10 vor AP-5 und AP-6, AP-4 separat, AP-11 vorbereiten, AP-7 vorbereiten. Testmandant, TLS, Wiederherstellung parallel (Siegeldienst-Anbindung später, Vorgabe 10.12.2026) | Interner Durchlauf mit Auftrag, Ticket, Beleg, Bankabgleich und D3-Probe |
 | 01.03.–09.04. · 6 Wochen | AP-7 abschließen, AP-8/9, AP-11, Vorlauf AP-12 bis AP-16 sowie H1/H2 einplanen. BuErf nach O-01/O-25, Staging, D2-Wechsel | Stufe 0 nur mit abgenommenem BMD-Import und Wiederanlauf |
 | 12.04.–18.06.2027 · 10 Wochen | AP-12 bis AP-17, H1 und H2 vor AP-18 abschließen. Geschlossener AT-Webshop, Einladungen, Rechnung und Bankabgleich, ecosio, Rücktritt, Korrekturprobe und Support | Ursprüngliches Ziel 18.06.2027 überholt. Neuer Korridor Juli bzw. Oktober gemäß Kapitel 54, abhängig von Abnahme 1a |
 | 21.06.–24.09.2027 · 14 Wochen | Firmenregistrierung, Anmeldung, Rechnung, Direktüberweisung, SEPA und Kreditkarte über Stripe | **Phase 2 am 24.09.2027** nach Freigabe 1b |
-| 27.09.–19.11.2027 · 8 Wochen | Versandautomation und Rückruf vorbereiten, CRA-Akten, Meldeweg P-01 mit Vertretung und Nachprüfung aller aktiven Varianten | Fehlende Akte sperrt betroffene Angebote vor dem 11.12.2027. Stufe 3 erst nach Stufe 2 aktivieren. |
+| 27.09.–19.11.2027 · 8 Wochen | Versandautomation und Rückruf vorbereiten, CRA-Akten, technische Wiederholungsprobe P-01 mit Vertretung und Nachprüfung aller aktiven Varianten | Fehlende Akte sperrt betroffene Angebote vor dem 11.12.2027. Stufe 3 erst nach Stufe 2 aktivieren. |
 | 22.11.–31.12. · 6 Wochen | Puffer für Nacharbeit, Partner, eingeschränkten Feiertagsbetrieb und CRA-Stichtag | Keine neuen Länder während offener Pflichtfälle |
 | 03.01.–10.03.2028 · 10 Wochen | Laufkundschaft und Private, Überweisung, SEPA-CORE, Karte, Klarna und PayPal über Stripe, Bruttogrenze, Barrierefreiheit, Erstattung und Sicherheitsabnahme | **Phase 3 am 10.03.2028** nach Freigabe 2. Anschließend Stufe 3 nach Logistikprobe. |
 | 13.03.–05.05.2028 · 8 Wochen | Firmenbudgets, Abos, Konfigurator und lokale Assistenz einzeln freischalten | Stufe 4 nur nach Abschaltprobe |
@@ -7252,7 +7268,7 @@ Dieses Kapitel fasst eine vollständige, kapitelübergreifende Prüfung aller 54
 3. **Weltweiter Benchmark führender und entstehender Shopsysteme** (EU und global) mit konkreten Ableitungen für PPCShop.
 4. **Kontrolle und Neujustierung des Ablauf- und Terminplans** unter der Voraussetzung **100 % KI-Coding + 1 Solo-Entwickler für Prüfung und Freigabe**.
 
-> **Hinweis zu bestehenden Entscheidungen:** Bereits getroffene Vorgaben von Wolfgang Preier (z. B. Vertriebsphasen in [53](../docs/53-vertriebsphasen.md), O-108 Stripe für alle Karten, O-80 kein Redis, Verschiebung P-01 bis 11.12.2027) bleiben unangetastet. Änderungen daran sind ausdrücklich als **Entscheidungsvorschlag** gekennzeichnet.
+> **Hinweis zu bestehenden Entscheidungen:** Bereits getroffene Vorgaben von Wolfgang Preier (z. B. Vertriebsphasen in [53](../docs/53-vertriebsphasen.md), O-108 Stripe für alle Karten, O-80 kein Redis, O-115 Meldebereitschaft erledigt am 17.12.2026) bleiben unangetastet. Änderungen daran sind ausdrücklich als **Entscheidungsvorschlag** gekennzeichnet.
 
 ---
 
@@ -7263,7 +7279,7 @@ Dieses Kapitel fasst eine vollständige, kapitelübergreifende Prüfung aller 54
 | Nr. | Risiko | Konkreter Befund | Empfohlene Lösung |
 |---|---|---|---|
 | **A-01** | **Gemeinsame Schreibsperre** | Migration 0001 serialisiert die Vergabe über eine Transaktionssperre. Eine Störung der Kasse unter Last ist zu messen. | AP-10 prüft Kasse während Feedimport, Reservierung und D2-Ausfall. Sperrzeiten, Durchsatz, p95/p99 und Abbrüche berichten. Keine Trennung der Kette ohne O-109. |
-| **A-02** | **D2-Ausfall und unklare Commits** | Im geprüften synchronen Client fehlen erzwungene DB-Zeitgrenzen. Ein begrenzter Pool ist nicht nachgewiesen. | AP-10 aus [55](../docs/55-technik-phase-1.md) vor AP-5 und AP-6 prüfen. Bei unklarem Ergebnis abgleichen, keine automatische Wiederholung oder Lockerung der Replikation. |
+| **A-02** | **D2-Ausfall und unklare Commits** | 0.8.6 ergänzt Zeitgrenzen und den begrenzten Pool. Der D2-Ausfall im laufenden Commit bleibt gesondert nachzuweisen. | AP-10 aus [55](../docs/55-technik-phase-1.md) vor AP-5 und AP-6 prüfen. Bei unklarem Ergebnis abgleichen, keine automatische Wiederholung oder Lockerung der Replikation. |
 | **A-03** | **Webhook im Schreibstopp** | Ohne dauerhaften Eingang ist eine positive Quittung falsch. | HTTP 503, Wiederanlauf und Anbieterabgleich nach Kapitel 40. Wiederholungen allein garantieren keine Vollständigkeit. |
 | **A-04** | **Hash-Vertrag v1 beibehalten** | Kapitel 06 war falsch. Kapitel 40, Katalog und Vektoren verwenden Cent-Text. Der Belegschreiber setzt vier Cent-Felder als JSON-Zahlen. Tabellenspalten außerhalb der Hash-Eingabe sind nur bei zusätzlicher Bindung überprüfbar. | Keine Umstellung auf Ganzzahlen. Bestehende Bytes und Vektoren erhalten. Belegschema und Bindung der Metadaten je Typ prüfen, siehe [55](../docs/55-technik-phase-1.md). |
 | **A-05** | **Stand und Lastmessung am Eingang** | [sedat 0.2.11](https://github.com/WPreier/sedat/blob/d1f7d41/CHANGELOG.md) führte Ratenbegrenzung je Route ein. Stand 0.3.1 enthält sie. Der aktive Stand ist zu prüfen. Die Mediengröße allein belegt keinen Speicherausfall. | Version und Konfiguration erfassen, getrennte Limits unter Last prüfen. Beim Reload Spitzenspeicher und Latenz messen, Komprimierung und Verbindungswiederverwendung je Strecke testen. Erst bei verfehlten Zielen umbauen. |
@@ -7276,7 +7292,7 @@ Dieses Kapitel fasst eine vollständige, kapitelübergreifende Prüfung aller 54
 | Nr. | Priorität | Befund | Konkrete Maßnahme |
 |---|---|---|---|
 | **C-01** | **Klarstellung** | Der öffentliche Rücktritt in [10](../docs/10-rueckgaben-guthaben.md) und [47](../docs/47-ablaeufe-rueckfaelle.md) A-18 enthält keine IBAN. Kapitel 08 war missverständlich. Eine bestehende Umleitung ist nicht nachgewiesen. | Rücktritt ohne Anmeldung sofort erfassen. Abweichenden Erstattungsweg ausschließlich im getrennten authentifizierten Vorgang vereinbaren. Test RUE-09 um unveränderte Bankverbindung ergänzen. |
-| **C-02** | **KRITISCH** | **CRA Art. 14 Meldepflicht (seit 11.09.2026 aktiv) & Vertragslücke SD-06:** Die bewusste Entscheidung, P-01 erst bis 11.12.2027 aufzubauen, trägt für bereits auf dem Markt befindliche Produkte mit digitalen Elementen (PDE) ein unmittelbares Rechtsrisiko. Zudem fehlt in SD-06 ([50](../docs/50-cradipa-anbindung.md)) der 1-Monats-Abschlussbericht für schwerwiegende Vorfälle (Art. 14 Abs. 3 CRA), und die 24h-Frühwarnfrist läuft auch am Wochenende ohne Vertretung. | Bestehendes Produktportfolio sofort inventarisieren (O-43: klare Trennung PDE vs. reines Webshop-Backend/SaaS). Manuellen Notfall-Meldeweg und benannte Vertretung sofort auch für Bestandsprodukte klären; SD-06 vor 11.12.2027 um `final_incident_1m` erweitern. |
+| **C-02** | **KRITISCH** | **CRA Art. 14 Meldepflicht (seit 11.09.2026 aktiv) & Vertragslücke SD-06:** O-115 ist laut Wolfgang Preier seit 17.12.2026 erledigt. Weiterhin fehlt in SD-06 ([50](../docs/50-cradipa-anbindung.md)) der 1-Monats-Abschlussbericht für schwerwiegende Vorfälle (Art. 14 Abs. 3 CRA), und die 24h-Frühwarnfrist läuft auch am Wochenende ohne Vertretung. | Bestehendes Produktportfolio sofort inventarisieren (O-43: klare Trennung PDE vs. reines Webshop-Backend/SaaS). SD-06 vor 11.12.2027 um `final_incident_1m` erweitern. |
 | **C-03** | **HOCH** | Die [Ausnahme für Kleinstunternehmen](https://sozialministeriumservice.gv.at/Marktueberwachung_digitale_Barrierefreiheit/Informationen_fuer_Unternehmen/Ausnahme_Kleinstunternehmen/Ausnahmen-fuer-Kleinstunternehmen.de.html) betrifft Dienstleistungen. Erfasste Verbraucherprodukte sind getrennt zu prüfen. | O-27 offen, V-09/V-28 und H-01 vor dem ersten betroffenen Angebot, auch in Phase 1. |
 | **C-04** | **HOCH** | [Batterieverordnung Art. 11, 77 und 96](https://eur-lex.europa.eu/eli/reg/2023/1542/oj/deu) je Kategorie und Rolle prüfen. Batteriepass betrifft ab 18.02.2027 LV-Batterien, Industriebatterien über 2 kWh und Elektrofahrzeugbatterien. | Entnehmbarkeit und Austauschbarkeit samt Ausnahmen getrennt vom Batteriepass vor dem Stichtag klären. O-74 und O-76 bleiben offen. |
 | **C-05** | **HOCH** | Unterstützungsdauer der Komponenten gegen die eigene Verpflichtung prüfen. Nach [CRA Anhang III und Art. 32](https://eur-lex.europa.eu/eli/reg/2024/2847/oj/deu) sind Router und Firewalls bei entsprechender Kernfunktion unterschiedlich eingestuft. | Router Klasse I, Firewalls Klasse II. Je Variante Verfahren und externe Bewertung prüfen. Keine pauschale Modul-A-Freigabe oder feste Fünfjahresannahme. |
@@ -7376,10 +7392,10 @@ Die 78 Kalenderwochen in [52](../docs/52-beratung-terminplan.md) (Januar 2027 �
 
 | Meilenstein | Inhalt & harte Voraussetzungen | Szenario A: **20 h/Woche** (optimiert mit Cross-Model-Review & Fokus) | Szenario B: **10–12 h/Woche** (realistischer IT-Alltag) |
 |---|---|---|---|
-| **M0 · Vorlauf & Rechts-Scope** | O-01 (BMD), O-09 (WORM-Zwischenlösung), O-43 (CRA-Scope), V-02 (Stripe), V-14 (ecosio), **BattVO-Prüfung (Stichtag 18.02.2027)** | **O-43 sofort, Batterien vor 18.02.2027**, Rest bis 28.02. | **gleiche Fachfristen** |
+| **M0 · Vorlauf & Rechts-Scope** | O-01 (BMD), O-09 (WORM mit EU-Kopie), O-43 (CRA-Scope), V-02 (Stripe), V-14 (ecosio), **BattVO-Prüfung (Stichtag 18.02.2027)** | **O-43 sofort, Batterien vor 18.02.2027**, Rest bis 28.02. | **gleiche Fachfristen** |
 | **M1 · Stufe 0 (Intern)** | AP-10 vor AP-5 und AP-6, AP-4 bis AP-9, AP-11 und Probeläufe AP-12 bis AP-14 gemäß [55](../docs/55-technik-phase-1.md), Staging, D2-Failover, D3-Restore + DSG-05, BMD-Testimport fehlerfrei, Warteschlange, OpenAPI→C# nur nach O-112 | **Ende April 2027** *(statt 09.04. – +3 W. realistischer Infrastruktur-Puffer)* | **Ende Juni 2027** |
 | **M2 · Phase 1 (Direktkunden AT)** | AP-12 bis AP-18 und H1/H2 abgenommen, geschlossener Webshop, Einladung, Rechnung, E-Rechnung/ecosio, Bankabgleich, Rückabwicklung, CRADiPa-Blocker CR-01/02/08 behoben | **Juli 2027** *(statt 18.06.)* | **Oktober 2027** |
-| **M3 · CRA-Vollkonformität & Phase 2 (Firmen)** | Firmenanmeldung, Rechnung/Überweisung/SEPA/Stripe-Karte, **CRA-Akten + Meldeweg P-01 mit Vertretung + SD-06 komplett VOR 11.12.2027** | **November 2027** *(CRA-Stichtag 11.12.2027 sicher eingehalten)* | **CRA-Gate bis 30.11.2027 fix**; Phase 2 ggf. **Q1 2028** |
+| **M3 · CRA-Vollkonformität & Phase 2 (Firmen)** | Firmenanmeldung, Rechnung/Überweisung/SEPA/Stripe-Karte, **CRA-Akten + technische Probe P-01 mit Vertretung + SD-06 komplett VOR 11.12.2027** | **November 2027** *(Ziel vor dem 11.12.2027)* | **CRA-Gate bis 30.11.2027 fix**; Phase 2 ggf. **Q1 2028** |
 | **M4 · Phase 3 (Öffentlicher Shop)** | Privatkunden, Stripe (Karte/Klarna/PayPal ≤ 1.000 €), Überweisung/SEPA, Widerrufsbutton (sichere IBAN!), BaFG-Check, Selbstangriff Kap. 32 | **März 2028** | **Q3 2028** |
 | **M5 · Stufe 3–5 (Logistik, lokale KI, Services)** | Zustellseite (mit Tour-Offline-Puffer), lokale KI-RAG, Firmenbudgets/Abos, Anlagenverzeichnis (`endoflife.date`), Zero-Touch, Erweiterungskatalog | **Q2–Q3 2028** | **Q4 2028 – Q1 2029** |
 
@@ -7402,13 +7418,13 @@ Co-Autor: OpenAI Codex
 
 Co-Autor: OpenAI Codex · 16.12.2026 · Prüfung der Hinweise von Claude
 
-Geprüfte Ausgangsstände auf GitHub unter WPreier: ShopPlan b33abf8, PPCShop 19438d7, ShopTest 4688632, M-Con 66e6e14, sedat d1f7d41 und seda 06f97c3. Aussagen zum Code beziehen sich auf diese Stände. Welche Version produktiv läuft, ist separat festzustellen. Die Zahlungsentscheidung O-108 und die Vertriebsphasen aus [53](../docs/53-vertriebsphasen.md) bleiben bestehen.
+Geprüfte Ausgangsstände auf GitHub unter WPreier: ShopPlan b33abf8, PPCShop 19438d7, ShopTest 4688632, M-Con 66e6e14, sedat d1f7d41 und seda 06f97c3. Diese Ausgangsbefunde sind historisch. Der AP-10-Nachtrag vom 17.12.2026 betrifft 0.8.6. Welche Version produktiv läuft, ist separat festzustellen. Die Zahlungsentscheidung O-108 und die Vertriebsphasen aus [53](../docs/53-vertriebsphasen.md) bleiben bestehen.
 
 **Vorgabe von Wolfgang:** Mumo für den EU-Einsatz ausschließen, auch für Entwicklung, unabhängige KI-Prüfung, automatische Ersatzanbieter und Betrieb. Im geprüften Plan war keine Einbindung dieses Namens auffindbar. Kein pauschales rechtliches Urteil über den Anbieter. Bei Einführung von O-112 für das unabhängige Review ein anderes zugelassenes Modell einsetzen. Wenn keines verfügbar ist, bleibt der betreffende Prüfschritt offen.
 
 ### AP-10 · Technik vor den nächsten Fachmodulen
 
-**Entscheidungsvorschlag zur Freigabe durch Wolfgang, ersetzt O-12 erst nach Zustimmung.** Den synchronen Kern zunächst behalten und vor AP-5 und AP-6 begrenzen und messen. Keine parallele Einführung eines zweiten Migrationstreibers. Alternativ den betroffenen Dienst auf asynchrones I/O umstellen, falls die Lastprobe trotz begrenzter Parallelität scheitert. Eine solche Umstellung braucht eine eigene Entscheidung mit Migrations- und Rückfalltest.
+**Entschieden durch Wolfgang Preier am 17.12.2026.** H-2 kombiniert asynchrone Frontpages und Besucheranfragen mit einem synchronen Kern für Buchung, Journal und Belege. Ein fester Pool je Prozess begrenzt die Arbeit. Für alle Instanzen zusammen Verbindungen einschließlich Reserve für Betrieb und Migration budgetieren. Eigener Migrationslauf bleibt. Die folgende Tabelle beschreibt den Ausgangsstand vor 0.8.6.
 
 | Befund in PPCShop | Geplanter Schritt | Automatische Abnahme |
 |---|---|---|
@@ -7420,7 +7436,7 @@ Eine Anweisungsgrenze allein beweist keine begrenzte Dauer eines synchronen COMM
 
 **Umsetzung:** AP-10 misst und vergleicht Varianten. AP-8 übernimmt die freigegebenen DB-Grenzen vor Stufe 0. Die Kette bleibt bis O-109 unverändert.
 
-**Entscheidungsnachweis:** AP-10 als eigener PR mit Lastprofil, Messwerten, Fehlerbericht und Migrationsprobe. Wolfgang bestätigt O-12 und die Grenzwerte am geprüften Commit oder fordert eine Alternative an. Erst dann AP-5 und AP-6 umsetzen. AP-4 kann unabhängig spezifiziert werden.
+**Nachweisstand PPCShop 0.8.6** · [AP-10](https://github.com/WPreier/PPCShop/blob/main/docs/ap10.md). Tokio-Übergabe, acht Kernthreads und 20 Warteplätze als Startwerte. Höchstens zwei Sekunden bis Arbeitsbeginn und 30 Sekunden bis zur Antwort. PostgreSQL-Startoptionen und HTTP-Grenzen einschließlich fünf Sekunden Verbindungsaufbau. Kein Freibrief für blockierte Threads. DNS, TLS-Rückfall, mehrere Hosts und D2-Verlust unter Gesamtuhr prüfen. Für AP-5 und AP-6 bleiben Last- und Fehlerbericht, Migrationsprobe und Wolfgangs Freigabe der Betriebsgrenzen erforderlich. AP-4 kann unabhängig spezifiziert werden.
 
 ### Hash-Vertrag v1 bleibt unverändert
 
@@ -7438,7 +7454,7 @@ Eine Anweisungsgrenze allein beweist keine begrenzte Dauer eines synchronen COMM
 | **AP-11 · Warteschlange** | Nach AP-10. Geschäftsänderung, Journal und externer Versandauftrag in einer PostgreSQL-Transaktion. Eindeutiger Schlüssel je Zweck und Revision. Worker übernimmt kurz mit Sperre und befristetem Bearbeitungsrecht, sendet außerhalb der Transaktion. | JOB-01/02. Wiederholungen mit wachsendem Abstand, Versuchslimit, nächstem Termin, Fehlergrund und Ablaufzeit. Unklaren Versand zuerst abgleichen. Dauerfehler in „Offene Punkte“, erneute Freigabe protokollieren. Kein zweiter Journal-Schreibweg. |
 | **AP-12 · Mail über M-Con** | Nach AP-11 und Belegkern AP-2. Bestätigung, Rechnung, Korrektur und Rücktritt mit passender Vorlage und Anhängen versenden. Papierausnahme getrennt führen. | BEL-03 bis BEL-05 und MAIL-01. Belegversion, Anhang, Empfängerzuordnung, Status und Mailhash stimmen. Fehler sind sichtbar und wiederaufnehmbar. |
 | **AP-13 · Peppol über ecosio** | AP-2, AP-11, V-14. Testteilnehmer und Vertragsversion festlegen. Validierte UBL-Datei, Teilnehmerkennung, Dokument-ID, Hash und externe Nachrichten-ID verbinden. Eingangsrechnung deduplizieren und an BuErf übergeben. | BEL-07/08 und PEP-01. Annahme durch Vermittler, Zustellung und fachliche Ablehnung unterscheiden. Bei fehlender Antwort Status abfragen. Testnetz-Quittung und vereinbarte T3-Abnahme vor Freigabe. UBL allein reicht nicht. |
-| **AP-14 · Bestandskunden** | Nach AP-5, vor Freigabe über AP-6. O-40 mit Steuerberatung klären. Feldzuordnung für Alt-ID, Adresse, Kundentyp, offene Posten, Zahlungsziel und Sperren. Probelauf in isoliertem Bereich. Zweifelhafte Dubletten einzeln klären. | ALT-01/02. Soll- und Ist-Anzahl, Beträge pro Währung und offene Posten je Kunde abstimmen. Wiederholung ohne Duplikate. Keine Passwörter, Mandate oder neuen Online-Rechte ungeprüft übernehmen. Einladung erst nach persönlicher Freigabe. |
+| **AP-14 · Bestandskunden** | Nach AP-5, vor Freigabe über AP-6. Bestandskunden per CSV mit Muster übernehmen. O-40 mit Steuerberatung klären. Feldzuordnung für Alt-ID, Adresse, Kundentyp, offene Posten, Zahlungsziel und Sperren. Probelauf in isoliertem Bereich. Zweifelhafte Dubletten einzeln klären. | ALT-01/02. Soll- und Ist-Anzahl, Beträge pro Währung und offene Posten je Kunde abstimmen. Wiederholung ohne Duplikate. Keine Passwörter, Mandate oder neuen Online-Rechte ungeprüft übernehmen. Einladung erst nach persönlicher Freigabe. |
 
 Import zunächst ohne Versand und Buchungen proben. Bei Differenzen Freigabe stoppen. Bereits verbuchte Posten über nachvollziehbare Gegenbuchung berichtigen. Bereits bestehende Kundenkonten und Belege bleiben erhalten. Abbruch vor Freigabe verwirft nur die isolierte Importcharge.
 
@@ -7457,13 +7473,22 @@ M0 umfasst die Technikfreigabe und Partnerzugänge. M1 benötigt die Warteschlan
 
 Automatischer Endlauf: importierter Direktkunde → Einladung → Rechnungskauf → Beleg und Mail → Peppol für passenden Empfänger → Abgleich Bank und BuErf → Korrektur. Mit Abbruch nach externer Annahme wiederholen. Keine doppelte Rechnung, keine doppelte Übermittlung, keine doppelte Forderung. Nur Abweichungen melden. Keine manuelle Protokollpflicht.
 
+### CSV und Dummy-Export für jeden Import · O-40
+
+[Vorlagen v1 in PPCShop](https://github.com/WPreier/PPCShop/tree/main/docs/vorlagen) enthalten Kunden, Adressen, Artikel, Lieferanten, Preislisten, Lagerbestand, Inventur, offene Posten, Verträge und Zahlungen. Aktuell prüft der vorhandene Preislistenparser sein Muster. Die weiteren Dateien sind Vorgaben für die Importentwicklung.
+
+1. Im jeweiligen Importdialog vor dem Upload „Muster herunterladen“ anbieten. Profil und Version wählen. Aus genau dem Schema des Importers eine Datei mit Kopfzeile und synthetischer Zeile sowie auf Wunsch nur den Kopf erzeugen. Keine Echtdaten. Auch neue Schnittstellen und Lieferantenprofile benötigen ein Muster im echten Eingabeformat einschließlich XML und anderer Standardformate.
+2. Anwender liest das Muster in sein Quellprogramm ein, ordnet Feldnamen zu und exportiert Daten. CSV v1 nutzt UTF-8 mit optionaler BOM beim Lesen, Semikolon, doppelte Anführungszeichen und verdoppelte innere Anführungszeichen. Kennungen als Text, Datum JJJJ-MM-TT, Beträge in Cent als Ziffernfolge, Ausnahmen wie EK im Profil benennen. Leere Felder nie still in Null umdeuten.
+3. Vorschau ohne Änderung. Zuordnung je Quelle und Version speichern. Pflichtfelder, Typ, doppelte Überschriften, unbekannte Spalten, Dubletten und Tabellenformeln prüfen. Fehler mit Zeile und Feld ausgeben. Mandate, Zugänge oder Kreditfreigaben nicht aus einem Muster ableiten. Musterkennungen und unveränderte Musterdatei für den Echtlauf sperren.
+4. Freigegebene Charge über Quell-ID, Versionsstand und Prüfsumme abgleichen. Bestandskunden vor abhängigen Daten laden. Inventur als Zählung zur Differenzprüfung behandeln, keine zweite Bestandsbuchung. Bei Wiederholung, Abbruch oder geänderter Feldliste keine stillen Teilimporte. Abnahme je Profil mit Muster im Testbetrieb, Umlauten, führenden Nullen, eingebettetem Trennzeichen, Pflichtfeldfehler und doppeltem Lauf. Fehlendes Muster blockiert die Freigabe.
+
 ## 56 Konsistenzprüfung und offene Entscheidungen vor dem Direktkundenstart
 
-Co-Autor: OpenAI Codex · 16.12.2026 · ShopPlan 1.0.37 und PPCShop 0.8.5
+Co-Autor: OpenAI Codex · 17.12.2026 · ShopPlan 1.0.38 und PPCShop 0.8.6
 
 ### Empfehlung für die nächste Freigabe
 
-Zuerst O-12 mit einem begrenzten Vergleich entscheiden, parallel O-40 und die externen Partnerzugänge klären. Der erste Direktkunde braucht eine funktionierende Einladung, Rechnung, Versandbestätigung, Lieferung und Korrektur. Ein erzeugtes PDF oder ein bestandener Komponententest allein reicht dafür nicht.
+Zuerst O-12 im Lastversuch prüfen, parallel O-40 und die externen Partnerzugänge klären. Der erste Direktkunde braucht eine funktionierende Einladung, Rechnung, Versandbestätigung, Lieferung und Korrektur. Ein erzeugtes PDF oder ein bestandener Komponententest allein reicht dafür nicht.
 
 Grundlage war die vollständige Prüfung von Claude zu b33abf8 und 19438d7. Abgleich gegen ShopPlan 8f45a6a und PPCShop 19438d7 einschließlich der Korrekturen aus [55](../docs/55-technik-phase-1.md). [17](../docs/17-umsetzungsplan.md) beschreibt die Abhängigkeiten, [18](../docs/18-offene-punkte.md) ist das Entscheidungsregister. Aktive Vertriebsregeln stehen in [53](../docs/53-vertriebsphasen.md). Historische Reviews, Buchtexte, Diagramme und Förderunterlagen dienen als Kontext und erteilen keine neueren Freigaben.
 
@@ -7472,11 +7497,11 @@ Grundlage war die vollständige Prüfung von Claude zu b33abf8 und 19438d7. Abgl
 | Befund | Korrektur und noch erforderlicher Nachweis |
 |---|---|
 | H-1 · Hash-Vertrag | Kapitel 06/40/54/55 behalten v1. Cent als Text für neue Nutzdaten. Der Belegschreiber verwendet vier Zahlenfelder. HSH-01 muss alte und neue Schemafassungen prüfen. Keine Neuerzeugung alter Hashes. |
-| H-2 · Technik | ADR-36 in Kapitel 02 ist offen. Vor AP-5 und AP-6 soll Wolfgang entscheiden, ob der synchrone Kern mit begrenztem Pool ausreicht oder der Webpfad asynchron wird. Migrationen vorläufig über ppc-db, keine zwei konkurrierenden Läufe. |
+| H-2 · Technik | ADR-36 entschieden am 17.12.2026. Asynchroner Webpfad mit begrenztem synchronem Kern für Buchung, Journal und Belege. Die Messung dient der Dimensionierung. |
 | H-3 · Datenbank | AP-10 liefert den Vergleich, AP-8 setzt bestätigte Zeitgrenzen um. O-109 bleibt offen. Der globale Lock allein beweist weder einen Deadlock noch die Notwendigkeit eines zweiten Journals. |
 | H-4 · Vollständigkeit | AP-11 bis AP-14 aus Kapitel 55, AP-15 bis AP-18 aus Kapitel 17. H1 und H2 vor AP-18 und vor Stufe 1a. A-ADM-07 und R-35 in AP-12. Älteres Datum 18.06.2027 ist kein Freigabeversprechen. |
 | H-5 · Mail | [Vertrag IF-11](https://github.com/WPreier/PPCShop/blob/main/docs/schnittstellen/m-con.md) und RAU-11 ergänzen AP-12. Noch offen sind reale Konfiguration, Empfänger-Rückläuferkanal und Endprobe. Mailpit ist SMTP-Ziel hinter M-Con. |
-| H-6 · Übernahme | AP-14 und ALT-01 bis ALT-03 berücksichtigen Kundennummern, offene Posten und Vertragsstände. Quelle, Exportformat, Datenstand und Nummernkreise bleiben unter O-40 offen. |
+| H-6 · Übernahme | AP-14 und ALT-01 bis ALT-03 berücksichtigen Kundennummern, offene Posten und Vertragsstände. CSV und Dummy-Export sind entschieden. Quelle, Feldzuordnung, Datenstand und Nummernkreise bleiben unter O-40 offen. |
 
 #### Vergleich für ADR-36
 
@@ -7494,7 +7519,7 @@ Gleicher Datenbestand und gleiche Hardware für beide Varianten. 200 gleichzeiti
 | M-6 | O-110 mit Bank klären. Bis zur Freigabe keine Firmenlastschrift aktivieren. CORE für private Kunden aus Phase 3 ist davon unabhängig. |
 | M-7 | O-111 vor AP-9. Vorschlag bei stündlichem Feed ab sechs Stunden warnen, ab 24 Stunden den betroffenen externen Bestand sperren. Eigener bestätigter Bestand bleibt verfügbar. Für längere Intervalle, Wochenenden und Wiederfreigabe nach gültigem Abruf Lieferantenregel vereinbaren. Keine Festlegung durch die KI. |
 | M-8 | O-27 neu geöffnet, V-09/V-28 und H-01 vor erstem betroffenen Angebot. Die [Ausnahme für Kleinstunternehmen](https://sozialministeriumservice.gv.at/Marktueberwachung_digitale_Barrierefreiheit/Informationen_fuer_Unternehmen/Ausnahme_Kleinstunternehmen/Ausnahmen-fuer-Kleinstunternehmen.de.html) für Dienste ersetzt keine Prüfung von [Produkten im Anwendungsbereich des BaFG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40254362/NOR40254362.pdf). |
-| M-9 | O-43 sofort für bereits vertriebene Varianten beginnen, erste dokumentierte Einstufung bis 31.12.2026 vorgeschlagen. O-115 betrifft Handablauf und Vertretung. [Art. 14 und 69 CRA](https://eur-lex.europa.eu/eli/reg/2024/2847/oj/deu) und [Meldebeginn 11.09.2026](https://digital-strategy.ec.europa.eu/en/policies/cra-reporting) sind von der späteren technischen Automatisierung unabhängig. Eine interne Risikoentscheidung verschiebt keine gesetzliche Frist. |
+| M-9 | O-43 sofort für bereits vertriebene Varianten beginnen, erste dokumentierte Einstufung bis 31.12.2026 vorgeschlagen. O-115 laut Wolfgang Preier am 17.12.2026 erledigt. [Art. 14 und 69 CRA](https://eur-lex.europa.eu/eli/reg/2024/2847/oj/deu) und [Meldebeginn 11.09.2026](https://digital-strategy.ec.europa.eu/en/policies/cra-reporting) sind von der späteren technischen Automatisierung unabhängig. Eine interne Risikoentscheidung verschiebt keine gesetzliche Frist. |
 | M-10 | O-112 trennt Zusatzreview, Clientgenerierung, Kurztest und X-12 bis X-15 von bereits beschlossenen Anforderungen. Mumo bleibt ausgeschlossen. Keine Freigabe dieser Vorschläge allein durch Aufnahme in den Plan. |
 | M-11 | Weiterhin Stufe 4 bei Erstattungen über 1.000 €. Stufe 3 für die Originalquelle ist nur ein Vorschlag. O-113 vor AP-6 klären. Zahlungsgrenze der Privatkasse und Freigabe einer Erstattung sind zwei verschiedene Prüfungen. |
 
@@ -7509,14 +7534,14 @@ Gleicher Datenbestand und gleiche Hardware für beide Varianten. 200 gleichzeiti
 | N-5 | O-114 offen. Bisherige Anmeldung mit Passkey oder Passwort und TOTP bleibt, solange kein engerer Zugang beschlossen ist. |
 | N-6 | O-46 laut historischem CHANGELOG bewusst entfernt. Jetzt als entfallen reserviert. |
 
-**Zusätzlich gefunden:** RF-30 hatte bei endgültig geschlossenem Ticket ein unmögliches Wiederöffnen erwartet. Kapitel 11, 48 und Testkatalog unterscheiden jetzt Vormerkung und endgültigen Abschluss. Die Bedeutung von hinfaellig in der Rückmeldung muss KMBHelp bestätigen. Kapitel 05 verwendet für den Übergabecode dieselben zehn Minuten wie ETI-07. Kapitel 07 vermeidet eine starre 20-Prozent-Rückrechnung. Kapitel 22 und 39 unterscheiden lokale Kundenanfragen und technische KI-Daten. Kapitel 37 hat vier Gerätezustände und ein getrenntes Manifest. Kapitel 44 und 54 trennen Router und Firewall nach CRA-Kernfunktion. Die zehn Rückwärtsskripte 0001–0010 enthalten Abbruchbedingungen. Diese statische Feststellung ersetzt keinen Rückfalltest.
+**Zusätzlich gefunden:** RF-30 hatte bei endgültig geschlossenem Ticket ein unmögliches Wiederöffnen erwartet. Kapitel 11, 48 und Testkatalog unterscheiden jetzt Vormerkung und endgültigen Abschluss. KMBHelp bestätigt im Code für hinfaellig die Rückmeldung erledigt. Kapitel 05 verwendet für den Übergabecode dieselben zehn Minuten wie ETI-07. Kapitel 07 vermeidet eine starre 20-Prozent-Rückrechnung. Kapitel 22 und 39 unterscheiden lokale Kundenanfragen und technische KI-Daten. Kapitel 37 hat vier Gerätezustände und ein getrenntes Manifest. Kapitel 44 und 54 trennen Router und Firewall nach CRA-Kernfunktion. Die zehn Rückwärtsskripte 0001–0010 enthalten Abbruchbedingungen. Diese statische Feststellung ersetzt keinen Rückfalltest.
 
 ### Unbeantwortete Punkte nach Zuständigkeit
 
 | Bis wann | Zuständig und erforderlicher Nachweis |
 |---|---|
-| Vor Stufe 0 | Steuerberatung O-01/O-25 Testimport und Rückmeldung. Wolfgang O-09/V-08 wirksame D4-Lösung nach Kapitel 40 mit Abnahme der Zwischenlösung oder Anbieter. V-39 realer Zeitstempel. TLS für Admin und Signierdienst, D2-Wechsel und D3-Wiederaufbau nachweisen. |
-| Vor betroffener Funktion in Phase 1 | O-24 Ticketvertrag, V-10 Lieferantenzugänge, O-40 Datenquelle und Nummernkreise, O-27/V-28 Verbraucherprodukte, O-18 Speicher unter Reload, O-35 Löschverfahren, V-14 Peppol. O-43 und O-115 wegen Altprodukten unabhängig vom Shopstart. |
+| Vor Stufe 0 | Steuerberatung O-01/O-25 Testimport und Rückmeldung. Wolfgang O-09/V-08 wirksame D4-Lösung nach Kapitel 40 mit MinIO und geprüfter EU-Kopie. V-39 realer Zeitstempel. TLS für Admin und Signierdienst, D2-Wechsel und D3-Wiederaufbau nachweisen. |
+| Vor betroffener Funktion in Phase 1 | O-24 gemeinsamer Tickettest, V-10 Lieferantenzugänge, O-40 Datenquelle und Nummernkreise, O-27/V-28 Verbraucherprodukte, O-18 Speicher unter Reload, O-35 Löschverfahren, V-14 Peppol. O-43 und O-115 wegen Altprodukten unabhängig vom Shopstart. |
 | Steuerberatung | O-05 Papieroriginale, O-39 OSS, O-40, O-67 Gutscheine, O-75 Zahlungswege und Registrierkassenprüfung. |
 | WKO und Rechtsprüfung | O-03/04 Verpackung, O-06/76 Entsorgung, O-08 Werkverkehr, O-23/74 Elektrogeräte und Auslandsbezug, O-43 CRA. Keine pauschale Länderfreigabe. |
 | Vor Erweiterung | O-14/110 Bank, O-15/56 Paketdienst, O-90 Pfand, O-107 tatsächlich freigeschaltete Klarna-Varianten und PayPal, O-54/V-30 vor Standortbetrieb. |
@@ -7526,7 +7551,24 @@ Gleicher Datenbestand und gleiche Hardware für beide Varianten. 200 gleichzeiti
 
 Maschineller Abgleich der versionierten Markdown-Dokumente, DOT-Quellen, TXT- und TSV-Dateien in beiden Repositories. Referenzen auf Dateien werden lokal auf Existenz geprüft. Fachlich vertieft wurden die betroffenen Kapitel, Verträge, Tests, Migrationen und Codepfade. Bildinhalte, externe Webseiten, historische Pakete und Fördertexte wurden nicht einzeln fachlich neu abgenommen. Die Datei plan/arbeitspakete.md lag in den beiden geprüften Hauptzweigen nicht vor. Kapitel 17, 55 und 56 bilden deshalb den überprüfbaren Bezug.
 
-Wiederholbar mit `node tests/konsistenz.mjs ../PPCShop` aus ShopPlan. Der Test prüft unter anderem die Referenz aller SQL-Ereignistypen in Kapitel 06, IF/RAU-Zuordnung, SIC-Referenzen und Nummernlücken im O-Register. `node tests/abdeckung.test.mjs` prüft den Index. Der Durchlauf gegen PPCShop und ShopTest 4688632 fand 22 von 499 IDs in Testquellen, darunter 19 von 429 A-Fällen. Diese Zahlen sind keine Aussage zur Anzahl bestandener Tests. Keine produktiven Meldungen, Zahlungen, Kundenimporte oder Partnerabnahmen durchgeführt.
+Wiederholbar mit `node tests/konsistenz.mjs ../PPCShop` aus ShopPlan. Der Test prüft unter anderem die Referenz aller SQL-Ereignistypen in Kapitel 06, IF/RAU-Zuordnung, SIC-Referenzen und Nummernlücken im O-Register. `node tests/abdeckung.test.mjs` prüft den Index. Der frühere Durchlauf in 1.0.37 gegen PPCShop und ShopTest 4688632 fand 22 von 499 IDs in Testquellen, darunter 19 von 429 A-Fällen. Diese Zahlen sind keine Aussage zur Anzahl bestandener Tests. Keine produktiven Meldungen, Zahlungen, Kundenimporte oder Partnerabnahmen durchgeführt.
+
+### AP-10 · Messung vom 17.12.2026
+
+[CI-Lauf zu PPCShop 015fb1d](https://github.com/WPreier/PPCShop/actions/runs/49954831210). Reproduzierbar mit ci/db-test.sh, Test webpfad_vergleich. Je Variante 200 simulierte Lesevorgänge zu zwei Millisekunden und 20 parallele BESTELLUNG_EINGEGANGEN auf einer frischen PostgreSQL-Datenbank. Gemeinsamer Start. Vergleich mit acht geteilten Plätzen, anschließend asynchrone Leser außerhalb des Kernpools. Je Variante genau 20 verschiedene bestätigte IDs mit vollständiger Übereinstimmung im Journal und gültiger Hashkette.
+
+| PostgreSQL und Variante | Gesamt ms | p95 ms | p99 ms | p95 bis Buchungsstart ms |
+|---|---:|---:|---:|---:|
+| 16 gemeinsam | 582 | 427 | 574 | 412 |
+| 16 hybrid | 440 | 247 | 421 | 313 |
+| 18 gemeinsam | 546 | 440 | 502 | 433 |
+| 18 hybrid | 437 | 239 | 417 | 307 |
+
+Die 16 Warteplätze im [ersten Lastversuch mit korrektem ID-Abgleich](https://github.com/WPreier/PPCShop/actions/runs/49954570142/job/153974466696) konnten beim Start einzelne Aufträge abweisen. Jetzt nehmen 20 Warteplätze den gesamten Stoß auf, höchstens acht Threads führen Aufträge aus. Der Überlasttest trennt abgewiesene Arbeit vom unklaren Ausgang nach Arbeitsbeginn. Ein zweiter Migrationslauf scheitert unter gehaltener Sperre kontrolliert und kann nach Rollback wieder anlaufen.
+
+Einzelmessungen im CI-System ohne HTTP-Frontend, Warenkorb, Zahlung oder echte Besucher. Der Mischwert p95 ist keine Checkout-Latenz. Der Test verwendet direkte Testverbindungen. TLS und wirksame Serverfristen werden separat geprüft. Offene Abnahme aus Abschnitt „Vergleich für ADR-36“ einschließlich D2-Unterbrechung, Feedlast, echter Belegung und Ressourcenmessung bleibt bestehen. Kein Beschluss zur Journalaufteilung.
+
+Aktualisierter Index mit PPCShop 015fb1d und ShopTest 4688632. 24 von 501 Szenarien in Testquellen referenziert, davon 21 von 431 A-Fällen. Die Strukturprüfung in tests/konsistenz.mjs kontrolliert zusätzlich die zehn CSV-Muster, ihre Verlinkung, Feldanzahl und synthetische Kundenwerte. Komplette Importabläufe sind noch nicht nachgewiesen.
 
 ## Neuheiten: Verfahren für Förderanträge (Förder-Baukasten)
 
@@ -11135,6 +11177,10 @@ Erst nach deiner Entscheidung werden die Punkte in den Plan übernommen (dann Fa
 ## Änderungen
 
 Ab Fassung 1.0.1 gilt: Jede Änderung, gleich von wem sie kommt (Wolfgang Preier oder weitere Prüfer), wird hier mit Wer, Was und Wann dokumentiert und bekommt die nächste Versionsnummer (Patch + 1).
+
+### 1.0.38 – 2026-12-17
+
+Wolfgang Preier, Co-Autor: OpenAI Codex. H-2 und O-12 entschieden. AP-10 mit PPCShop 0.8.6 begonnen. CSV-Übernahme und Muster für jeden Import, Meldebereitschaft erledigt, zweistufiges WORM festgelegt und KMBHelp gegen Dokumentation und Code abgeglichen.
 
 ### 1.0.37 – 2026-12-16
 
