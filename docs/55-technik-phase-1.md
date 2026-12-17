@@ -4,7 +4,7 @@ Co-Autor: OpenAI Codex · 16.12.2026 · Prüfung der Hinweise von Claude
 
 Geprüfte Ausgangsstände auf GitHub unter WPreier: ShopPlan b33abf8, PPCShop 19438d7, ShopTest 4688632, M-Con 66e6e14, sedat d1f7d41 und seda 06f97c3. Diese Ausgangsbefunde sind historisch. Der AP-10-Nachtrag vom 17.12.2026 betrifft 0.8.6. Welche Version produktiv läuft, ist separat festzustellen. Die Zahlungsentscheidung O-108 und die Vertriebsphasen aus [53](53-vertriebsphasen.md) bleiben bestehen.
 
-**Vorgabe von Wolfgang:** Mumo für den EU-Einsatz ausschließen, auch für Entwicklung, unabhängige KI-Prüfung, automatische Ersatzanbieter und Betrieb. Im geprüften Plan war keine Einbindung dieses Namens auffindbar. Kein pauschales rechtliches Urteil über den Anbieter. Bei Einführung von O-112 für das unabhängige Review ein anderes zugelassenes Modell einsetzen. Wenn keines verfügbar ist, bleibt der betreffende Prüfschritt offen.
+**Entscheidung Wolfgang Preier, 17.12.2026.** Mumo darf eingesetzt werden, sobald die App in Europa verfügbar und für den jeweiligen Einsatz erlaubt ist. Das gilt für Entwicklung, unabhängige Modellprüfung, Betrieb und automatische Ausweichwege. Vor Aktivierung beide Voraussetzungen prüfen.
 
 ## AP-10 · Technik vor den nächsten Fachmodulen
 

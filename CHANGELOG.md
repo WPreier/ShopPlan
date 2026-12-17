@@ -2,6 +2,10 @@
 
 Ab Fassung 1.0.1 gilt: Jede Änderung, gleich von wem sie kommt (Wolfgang Preier oder weitere Prüfer), wird hier mit Wer, Was und Wann dokumentiert und bekommt die nächste Versionsnummer (Patch + 1).
 
+## 1.0.39 – 2026-12-17
+
+Wolfgang Preier, Co-Autor: OpenAI Codex. SD-10 und SEAL-01/02 für PPCShop 0.8.7 dokumentiert. Der frühere Mumo-Ausschluss entfällt. Mumo darf eingesetzt werden, sobald die App in Europa verfügbar und für den jeweiligen Einsatz erlaubt ist.
+
 ## 1.0.38 – 2026-12-17
 
 Wolfgang Preier, Co-Autor: OpenAI Codex. H-2 und O-12 entschieden. AP-10 mit PPCShop 0.8.6 begonnen. CSV-Übernahme und Muster für jeden Import, Meldebereitschaft erledigt, zweistufiges WORM festgelegt und KMBHelp gegen Dokumentation und Code abgeglichen.

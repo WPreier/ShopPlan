@@ -1,4 +1,4 @@
-# ShopPlan 1.0.38 – Gesamtdokument
+# ShopPlan 1.0.39 – Gesamtdokument
 
 Automatisch erzeugt mit `gesamt/erzeugen.sh` aus den Einzeldateien dieses Repositorys. Maßgeblich sind die Einzeldateien; bei Abweichung gilt die Einzeldatei. Links zeigen auf die Einzeldateien im Repository.
 
@@ -6,7 +6,7 @@ Automatisch erzeugt mit `gesamt/erzeugen.sh` aus den Einzeldateien dieses Reposi
 
 Planung, Spezifikation und Dokumentation von **PPCShop**, dem selbst gebauten Webshop von PPC (Pilgersdorf) für IT-Komplettsysteme, Peripherie, Hosting und eigene Software-Abos.
 
-**Aktuelle Fassung: 1.0.38 vom 17. Dezember 2026** (in Prüfung; jede Änderung bekommt eine neue Versionsnummer und einen Eintrag im [CHANGELOG](../CHANGELOG.md))
+**Aktuelle Fassung: 1.0.39 vom 17. Dezember 2026** (in Prüfung; jede Änderung bekommt eine neue Versionsnummer und einen Eintrag im [CHANGELOG](../CHANGELOG.md))
 
 [Prüfergebnis, offene Entscheidungen und Startbedingungen](../docs/56-konsistenz.md) · [Technikentscheidung und Arbeitspakete der Phase 1](../docs/55-technik-phase-1.md) · [Risiken und CRA](../docs/51-abnahme.md) · [Rollenproben, automatischer Gesamttest und Termine](../docs/52-beratung-terminplan.md) · [Tiefenprüfung, Benchmark und KI-Terminplan](../docs/54-tiefenpruefung-benchmark-ki-plan.md)
 
@@ -91,7 +91,9 @@ Co-Autoren: OpenAI Codex, Google Antigravity (Gemini)
 
 ## 00 Übersicht
 
-Fassung 1.0.38 · Stand 17. Dezember 2026 · ersetzt 1.0.37
+Fassung 1.0.39 · Stand 17. Dezember 2026 · ersetzt 1.0.38
+
+> **1.0.39** · Mumo bedingt zugelassen gemäß Kapitel 55. PPCShop 0.8.7 ergänzt den Mock für PPC-Seals gemäß Kapitel 49.
 
 > **1.0.38** · Entscheidungen Wolfgang Preier in [18](../docs/18-offene-punkte.md), AP-10 und CSV in [55](../docs/55-technik-phase-1.md), PPCShop 0.8.6.
 
@@ -3997,7 +3999,7 @@ Co-Autor: OpenAI Codex
 
 ## 34 KI im Shop: lokales Modell, Suche, Agenten
 
-**EU-Einsatz:** Mumo ist nach Vorgabe von Wolfgang für Entwicklung, Modellprüfung, Betrieb und Ausweichwege ausgeschlossen. Siehe [55](../docs/55-technik-phase-1.md).
+**EU-Einsatz:** Mumo darf eingesetzt werden, sobald die App in Europa verfügbar und für den jeweiligen Einsatz erlaubt ist. Siehe [55](../docs/55-technik-phase-1.md).
 
 > **Verbindlich (seit 1.0.5):** Die KI ist **optional** und nie Voraussetzung eines Geschäftsablaufs. Ergebnisse, die zu Bestellungen oder Angeboten führen, sind strukturiert (Artikel-IDs, Mengen) und werden von ppc-core geprüft. RAG nur für geänderte Inhalte (Inhalts-Hash); Preise, Bestände und Kundendaten nur über Werkzeuge. Die KI verarbeitet Personendaten aus Mails; Datenschutzmodell und Schutz gegen Prompt-Injection in [41](../docs/41-architektur-sicherheit-pruefung.md), Abschnitt 10.
 
@@ -6895,6 +6897,14 @@ Reihenfolge: D1 und D2 beginnen sofort, im Wechsel mit Stufe 0 des Shops, weil s
 
 Co-Autor: OpenAI Codex
 
+### SD-10 · Interner Zugang zu PPC-Seals · 17.12.2026
+
+[Adapter und Testanleitung in PPCShop 0.8.7](https://github.com/WPreier/PPCShop/blob/main/docs/schnittstellen/README.md) nach [API v1 des Siegeldienstes](https://github.com/WPreier/ppc-sealservice/blob/main/docs/api.md). Dieser Stand aktualisiert den Vorschlag zu D1. Der externe Dienst ist noch in Entwicklung. SD-01 signiert lokal, SD-10 soll künftig einen Hash in das separate Transparenzlog einreichen. Eine Annahmequittung erfüllt keine CRA-Meldepflicht und ersetzt weder WORM noch Zeitstempel.
+
+Für Shoplab nur den isolierten Test verwenden. Die interne Schnittstelle benötigt keinen öffentlich erreichbaren Endpunkt. GET /v1/gesund prüft die Bereitschaft. POST /v1/hashes liefert die Zuordnung zu Log und Index. GET /v1/nachweis/{hash} kann zunächst 425 ergeben. Jeder signierte Versuch verwendet eine neue Nonce. Der Shop hält Nachweise bis zur kryptografischen Verifikation getrennt von bestätigten Siegeln.
+
+Vor der Anbindung an seals.ppc.at einen eigenen Testmandanten und geschützte Schlüsselablage vorbereiten. HTTPS-Transport, begrenzte Wiederholungen in AP-11, Mandantentrennung, Nachweisprüfung einschließlich beider Signaturen und eine freigegebene Partnerprobe sind offen. Keine selbsttätige Echtaktivierung durch Konfigurationsfehler oder Ausfall des Mocks.
+
 ## 50 CRADiPa im PPCShop: Anbindung über Schnittstellen statt Doppelentwicklung
 
 Fassung 1.0.27 · neu am 10.12.2026 (1.0.25), abgestimmt mit dem Memo von Antigravity (1.0.26), Umsetzungsstand (1.0.27), nach Auftrag von Wolfgang Preier (10.12.2026, 01:34 Uhr): „Prüfe, wie CRADiPa per Schnittstelle in den PPCShop eingebaut werden kann, damit keine Doppelentwicklung stattfinden muss. Im PPCShop API-, MCP- und Web-Schnittstellen für alle Aufgaben, die CRADiPa erfüllen muss, inklusive Siegel und Siegel-Repository.“
@@ -7420,7 +7430,7 @@ Co-Autor: OpenAI Codex · 16.12.2026 · Prüfung der Hinweise von Claude
 
 Geprüfte Ausgangsstände auf GitHub unter WPreier: ShopPlan b33abf8, PPCShop 19438d7, ShopTest 4688632, M-Con 66e6e14, sedat d1f7d41 und seda 06f97c3. Diese Ausgangsbefunde sind historisch. Der AP-10-Nachtrag vom 17.12.2026 betrifft 0.8.6. Welche Version produktiv läuft, ist separat festzustellen. Die Zahlungsentscheidung O-108 und die Vertriebsphasen aus [53](../docs/53-vertriebsphasen.md) bleiben bestehen.
 
-**Vorgabe von Wolfgang:** Mumo für den EU-Einsatz ausschließen, auch für Entwicklung, unabhängige KI-Prüfung, automatische Ersatzanbieter und Betrieb. Im geprüften Plan war keine Einbindung dieses Namens auffindbar. Kein pauschales rechtliches Urteil über den Anbieter. Bei Einführung von O-112 für das unabhängige Review ein anderes zugelassenes Modell einsetzen. Wenn keines verfügbar ist, bleibt der betreffende Prüfschritt offen.
+**Entscheidung Wolfgang Preier, 17.12.2026.** Mumo darf eingesetzt werden, sobald die App in Europa verfügbar und für den jeweiligen Einsatz erlaubt ist. Das gilt für Entwicklung, unabhängige Modellprüfung, Betrieb und automatische Ausweichwege. Vor Aktivierung beide Voraussetzungen prüfen.
 
 ### AP-10 · Technik vor den nächsten Fachmodulen
 
@@ -7520,7 +7530,7 @@ Gleicher Datenbestand und gleiche Hardware für beide Varianten. 200 gleichzeiti
 | M-7 | O-111 vor AP-9. Vorschlag bei stündlichem Feed ab sechs Stunden warnen, ab 24 Stunden den betroffenen externen Bestand sperren. Eigener bestätigter Bestand bleibt verfügbar. Für längere Intervalle, Wochenenden und Wiederfreigabe nach gültigem Abruf Lieferantenregel vereinbaren. Keine Festlegung durch die KI. |
 | M-8 | O-27 neu geöffnet, V-09/V-28 und H-01 vor erstem betroffenen Angebot. Die [Ausnahme für Kleinstunternehmen](https://sozialministeriumservice.gv.at/Marktueberwachung_digitale_Barrierefreiheit/Informationen_fuer_Unternehmen/Ausnahme_Kleinstunternehmen/Ausnahmen-fuer-Kleinstunternehmen.de.html) für Dienste ersetzt keine Prüfung von [Produkten im Anwendungsbereich des BaFG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40254362/NOR40254362.pdf). |
 | M-9 | O-43 sofort für bereits vertriebene Varianten beginnen, erste dokumentierte Einstufung bis 31.12.2026 vorgeschlagen. O-115 laut Wolfgang Preier am 17.12.2026 erledigt. [Art. 14 und 69 CRA](https://eur-lex.europa.eu/eli/reg/2024/2847/oj/deu) und [Meldebeginn 11.09.2026](https://digital-strategy.ec.europa.eu/en/policies/cra-reporting) sind von der späteren technischen Automatisierung unabhängig. Eine interne Risikoentscheidung verschiebt keine gesetzliche Frist. |
-| M-10 | O-112 trennt Zusatzreview, Clientgenerierung, Kurztest und X-12 bis X-15 von bereits beschlossenen Anforderungen. Mumo bleibt ausgeschlossen. Keine Freigabe dieser Vorschläge allein durch Aufnahme in den Plan. |
+| M-10 | O-112 trennt Zusatzreview, Clientgenerierung, Kurztest und X-12 bis X-15 von bereits beschlossenen Anforderungen. Mumo darf eingesetzt werden, sobald die App in Europa verfügbar und für den jeweiligen Einsatz erlaubt ist. Keine Freigabe dieser Vorschläge allein durch Aufnahme in den Plan. |
 | M-11 | Weiterhin Stufe 4 bei Erstattungen über 1.000 €. Stufe 3 für die Originalquelle ist nur ein Vorschlag. O-113 vor AP-6 klären. Zahlungsgrenze der Privatkasse und Freigabe einer Erstattung sind zwei verschiedene Prüfungen. |
 
 ### Weitere Befunde
@@ -11177,6 +11187,10 @@ Erst nach deiner Entscheidung werden die Punkte in den Plan übernommen (dann Fa
 ## Änderungen
 
 Ab Fassung 1.0.1 gilt: Jede Änderung, gleich von wem sie kommt (Wolfgang Preier oder weitere Prüfer), wird hier mit Wer, Was und Wann dokumentiert und bekommt die nächste Versionsnummer (Patch + 1).
+
+### 1.0.39 – 2026-12-17
+
+Wolfgang Preier, Co-Autor: OpenAI Codex. SD-10 und SEAL-01/02 für PPCShop 0.8.7 dokumentiert. Der frühere Mumo-Ausschluss entfällt. Mumo darf eingesetzt werden, sobald die App in Europa verfügbar und für den jeweiligen Einsatz erlaubt ist.
 
 ### 1.0.38 – 2026-12-17
 

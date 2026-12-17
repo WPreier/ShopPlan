@@ -1,6 +1,8 @@
 # 00 Übersicht
 
-Fassung 1.0.38 · Stand 17. Dezember 2026 · ersetzt 1.0.37
+Fassung 1.0.39 · Stand 17. Dezember 2026 · ersetzt 1.0.38
+
+> **1.0.39** · Mumo bedingt zugelassen gemäß Kapitel 55. PPCShop 0.8.7 ergänzt den Mock für PPC-Seals gemäß Kapitel 49.
 
 > **1.0.38** · Entscheidungen Wolfgang Preier in [18](18-offene-punkte.md), AP-10 und CSV in [55](55-technik-phase-1.md), PPCShop 0.8.6.
 
