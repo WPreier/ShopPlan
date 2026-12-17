@@ -2,6 +2,10 @@
 
 Ab Fassung 1.0.1 gilt: Jede Änderung, gleich von wem sie kommt (Wolfgang Preier oder weitere Prüfer), wird hier mit Wer, Was und Wann dokumentiert und bekommt die nächste Versionsnummer (Patch + 1).
 
+## 1.0.38 – 2026-12-17
+
+Wolfgang Preier, Co-Autor: OpenAI Codex. H-2 und O-12 entschieden. AP-10 mit PPCShop 0.8.6 begonnen. CSV-Übernahme und Muster für jeden Import, Meldebereitschaft erledigt, zweistufiges WORM festgelegt und KMBHelp gegen Dokumentation und Code abgeglichen.
+
 ## 1.0.37 – 2026-12-16
 
 Co-Autor: OpenAI Codex. Vollständige Prüfung von Claude gegen 1.0.36 und PPCShop abgeglichen. Kapitel 56 dokumentiert H-1 bis N-6, zusätzliche Befunde und Freigabegrenzen. ADR-36 als Vorschlag, AP-15 bis AP-18, H1/H2, Übernahme, BaFG, CRA, Dienstadressen, Rückmeldungen, Sitzungen, Testregister und Anbieterverträge präzisiert. O-46 als entfallen nachgetragen. Keine Freigabe offener Fachentscheidungen.

@@ -2,7 +2,7 @@
 
 ![Umsetzungsplan](../diagramme/07_umsetzungsplan.png)
 
-Aktuelle Kapazitätsplanung, KI-Review-Governance und Partnerabhängigkeiten siehe [52](52-beratung-terminplan.md) und [54](54-tiefenpruefung-benchmark-ki-plan.md). Die Meldebereitschaft [P-01](51-abnahme.md) für bereits vertriebene Produkte wird bis spätestens 11.12.2027 hergestellt; eine Sofortmaßnahme gibt es nicht (Entscheidung Wolfgang Preier 16.12.2026, Risiko bewusst getragen).
+Aktuelle Kapazitätsplanung, KI-Review-Governance und Partnerabhängigkeiten siehe [52](52-beratung-terminplan.md) und [54](54-tiefenpruefung-benchmark-ki-plan.md). CRA-Meldebereitschaft von Wolfgang Preier am 17.12.2026 als erledigt bestätigt. Technische Probe [P-01](51-abnahme.md) und O-43 separat führen.
 
 **Vertriebsfreigaben gemäß [53](53-vertriebsphasen.md)** · Phase 1 nur persönlich freigeschaltete Direktkunden auf Rechnung. Phase 2 zusätzlich angemeldete Firmen mit Rechnung, Direktüberweisung, SEPA-Lastschrift und Kreditkarte über Stripe. Phase 3 zusätzlich Laufkundschaft und Privatkunden mit Direktüberweisung und SEPA-Lastschrift ohne Online-Limit sowie Karte, Klarna und PayPal über Stripe bis einschließlich 1.000 € brutto je Bestellung. Ältere Verweise auf Stufe 1 meinen die geschlossene Freigabe ab 1a, Firmenfunktionen folgen in 1b. Stufe 2 entspricht Phase 3.
 
@@ -23,7 +23,7 @@ Was keine KI verkürzt, sind Antworten und Freigaben von Partnern. Die Vorlaufpu
 | V-05 | WKO | PPWR, Werkverkehr, ARGE Versandhandel, Verpackungslizenz, § 18 FAGG (O-03, O-04, O-08, O-19, O-23) | Start 1 und 2 |
 | V-06 | Paketdienst | Vertrag und Schnittstelle (O-15); **Schnittstelle erst 2027**, bis dahin Geschäftskundenportal (O-87); Vertrag vor Stufe 2 | Vertrag vor Stufe 2, Schnittstelle 2027 |
 | V-07 | FinanzOnline | Webservice-Benutzer für UID-Abfrage; OSS-Registrierung vorbereiten | Woche 9 |
-| V-08 | Objektspeicher | WORM mit Object Lock (O-09): Zwischenlösung als eigener Objektspeicher mit Objektsperre auf den externen Servern (Kap. 40), endgültiger Anbieter später; Anforderungen als Vertrag SD-03 ([49](49-siegeldienste-vertraege.md)), provisorisch akzeptiert vom Simulator `worm-sim` | Woche 2 (Zwischenlösung) |
+| V-08 | Objektspeicher | MinIO lokal, externe Kopie bei einem EU-Anbieter mit Object Lock Compliance, sieben Jahre. SD-03 und Wiederherstellung an beiden Zielen nachweisen. | vor Stufe 0 |
 | V-09 | Rechtsprüfung | Entwürfe aus [24](24-rechtstexte.md) prüfen lassen; Abgleich des Rechtsregisters mit den Originaltexten | Start 1 |
 | V-10 | Distributoren | Zugänge und Formate (PPC selbst) | Woche 4 |
 | V-11 | Steuerberatung | OSS, Inventurbewertung, Übernahme bestehender Kunden (O-39, O-40) | Woche 6, Woche 11 |
@@ -164,13 +164,13 @@ Außerhalb der Wochen schon gebaut: CRADiPa-Anbindung SD-04, SD-07, SD-08 (`ppc-
 
 ## Nachtrag 1.0.36 · Reihenfolge vor Phase 1
 
-Zuerst AP-10 gemäß [55](55-technik-phase-1.md) entscheiden. Danach AP-5 und darauf AP-6. AP-4 separat. AP-11 (Warteschlange) vor AP-12 (M-Con) und AP-13 (Peppol). AP-14 (Bestandskunden) auf Basis von AP-5. Keine Phase-1-Freigabe ohne erfolgreiche Endprobe einschließlich Rückabwicklung und Partnernachweisen.
+Zuerst den beschlossenen Hybridbetrieb in AP-10 gemäß [55](55-technik-phase-1.md) prüfen. Danach AP-5 und darauf AP-6. AP-4 separat. AP-11 (Warteschlange) vor AP-12 (M-Con) und AP-13 (Peppol). AP-14 (Bestandskunden) auf Basis von AP-5. Keine Phase-1-Freigabe ohne erfolgreiche Endprobe einschließlich Rückabwicklung und Partnernachweisen.
 
 Co-Autoren: OpenAI Codex, Google Antigravity (Gemini)
 
 ## Arbeitspakete vor dem ersten Webauftrag
 
-AP-10 ist die Entscheidung vor AP-5 und AP-6. Die DB-Zeitgrenzen aus dem Versuch gehen in AP-8, die Lieferantenalterung in AP-9. Die Nummern bezeichnen Arbeitspakete und keine feste Ausführungsreihenfolge. [55](55-technik-phase-1.md) und [56](56-konsistenz.md) regeln Abhängigkeiten und Abnahmen.
+AP-10 ist der technische Nachweis vor AP-5 und AP-6. Die DB-Zeitgrenzen aus dem Versuch gehen in AP-8, die Lieferantenalterung in AP-9. Die Nummern bezeichnen Arbeitspakete und keine feste Ausführungsreihenfolge. [55](55-technik-phase-1.md) und [56](56-konsistenz.md) regeln Abhängigkeiten und Abnahmen.
 
 | Paket | Umfang | Voraussetzung und Test |
 |---|---|---|

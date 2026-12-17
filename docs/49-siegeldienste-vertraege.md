@@ -10,7 +10,7 @@ Das Tagessiegel des Journals (Kap. 06) braucht drei Dienste: den **Signierdienst
 |---|---|---|---|---|
 | SD-01 | Signierdienst Protokoll v1 | `ppc-signer dienst` auf der Signier-VM (eigener Betrieb) | `signier-sim` (ShopTest 0.2.0) | PPCShop `docs/schnittstellen/signierdienst.md` |
 | SD-02 | Zeitstempel RFC 3161 | qualifizierter Vertrauensdiensteanbieter (V-39) | `tsa-sim` (ShopTest 0.2.0) | PPCShop `docs/schnittstellen/zeitstempel.md` |
-| SD-03 | WORM-Ablage S3 Object Lock | Objektspeicher mit Object Lock (V-08, O-09) | `worm-sim` (ShopTest 0.2.0) | PPCShop `docs/schnittstellen/worm.md` |
+| SD-03 | WORM-Ablage S3 Object Lock | MinIO lokal und EU-Kopie mit Object Lock Compliance, sieben Jahre gemäß Kap. 40 (V-08, O-09) | `worm-sim` (ShopTest 0.2.0) | PPCShop `docs/schnittstellen/worm.md` |
 
 Nachweis beider Seiten: PPCShop `ci/sim-test.sh` (läuft in der CI). Der Test siegelt über den Simulator, holt den Zeitstempel, legt im WORM ab und prüft alles mit `ppc-verify`, einem getrennt geschriebenen Prüfprogramm mit anderer Krypto-Bibliothek. Danach spielt er drei Störungen durch: falsche Signatur, Zeitstempel mit fremdem Schlüssel, vergessene Sperre. Jede muss erkannt werden, und es darf nichts gespeichert werden, was nicht stimmt.
 
@@ -47,10 +47,10 @@ Der Signierdienst ist ein eigener Dienst von PPC. Die Vereinbarung gilt zwischen
 |---|---|
 | Schnittstelle | S3-kompatibel, Signature Version 4, Pfadstil |
 | Sperre | Object Lock im Modus **COMPLIANCE** (auch der Kontoinhaber kann nicht löschen), Versionierung an |
-| Frist | bis zum Beginn des 8. Kalenderjahres nach dem Siegeljahr (7 volle Folgejahre, § 132 BAO) |
+| Frist | mindestens sieben Jahre ab Ablage und mindestens bis zum Beginn des 8. Kalenderjahres nach dem Siegeljahr (7 volle Folgejahre, § 132 BAO) |
 | Rechte des Shops | schreiben und lesen, **nicht** löschen, keine Umgehung der Sperre |
 | Prüfung durch PPC | vorher HEAD (nie überschreiben), nachher HEAD (Sperre und Frist kontrolliert); Prüfsumme SHA-256 |
-| Ort | EU; Zwischenlösung auf den eigenen externen Servern (Kap. 40) |
+| Ort | MinIO lokal und Kopie bei einem EU-Anbieter in der EU (Kap. 40) |
 
 ## 5 Vorschläge: Siegeldienste selbst anbieten
 
@@ -66,7 +66,7 @@ Die drei Dienste sind fast fertig gebaut. Viele kleine Firmen haben dasselbe Pro
 ### 5.2 Stufe B: WORM-Archiv auf eigenen Servern
 
 * **Was:** Object-Lock-Speicher auf den PPC-Servern als Hosting-Leistung (Kap. 19), mit der Prüfung nach SD-03 und monatlichem Prüfbericht.
-* **Aufwand:** etwa 3 Modulwochen nach der Zwischenlösung O-09 (Betrieb, Überwachung, zweiter Standort).
+* **Aufwand:** etwa 3 Modulwochen nach der D4-Abnahme O-09 (Betrieb, Überwachung, zweiter Standort).
 
 ### 5.3 Stufe C: qualifizierter Vertrauensdienst (nur zur Prüfung)
 
@@ -148,3 +148,5 @@ Reihenfolge: D1 und D2 beginnen sofort, im Wechsel mit Stufe 0 des Shops, weil s
 * [TRILLIAN] Trillian: https://github.com/google/trillian
 * [OTS-DRAFT] IETF-Entwurf draft-fassbender-scitt-time-anchor (Bitcoin-Anchored Temporal Proof): https://datatracker.ietf.org/doc/draft-fassbender-scitt-time-anchor/
 * ISO 7064 MOD 97-10 wie bei der IBAN (Zahlungsreferenz): PPCShop `docs/zahlungsreferenz.md`
+
+Co-Autor: OpenAI Codex

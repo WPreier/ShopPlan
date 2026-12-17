@@ -124,7 +124,7 @@ Die Edge-VM hat weder Datenbankzugang noch Geheimnisse der Kerndienste außer de
 | ADR-33 | Zahlung zweigeteilt: Zahlungs-API in Rust, Plugins je Anbieter in beliebiger Sprache über ein versioniertes lokales Protokoll ([08](08-zahlung.md)) | Stripe gemäß O-108, Anbieterwechsel ohne Änderung am Kern |
 | ADR-34 | Release-Zyklus nach Fehlerklassen; jedes Update mit Rückfall auf die Vorversion (expand/contract, vorwärtsverträgliches Journal) ([36](36-release-zyklus-rueckfall.md)) | Vorgabe 7.12.2026 |
 | ADR-35 | Zustellung und QR-Seiten nur im Browser, keine Handy-App zum Start ([09](09-lieferung.md)) | Vorgabe 7.12.2026 |
-| ADR-36 | **Entwurf, O-12 offen.** Bestehenden synchronen Kern und ppc-db-Migrationen zunächst erhalten. Vor AP-5 und AP-6 begrenzten Verbindungspool gegen asynchronen Webzugang unter gleicher Last bewerten. | AP-10, Mess- und Entscheidungskriterien in [56](56-konsistenz.md) |
+| ADR-36 | **Entschieden 17.12.2026, Wolfgang Preier.** Asynchrone Frontpages und Besucherzugriffe, synchroner Kern für Buchung, Journal und Belege. Fester Pool, begrenzte Warteschlange und harte Zeitgrenzen für Datenbank und Dienste. Migration ausschließlich über ppc-db. | AP-10, Messkriterien in [56](56-konsistenz.md) |
 | ADR-20 | Verworfen: Shopware, Odoo, WooCommerce, Shopify, nopCommerce, MS SQL Server, jede Art von VPN im Shop (das Büro-VPN für den Admin-Fernzugang gehört nicht zum Shop, O-30), eigene PKI, Offline-Zustellseite, CurdCMS-Einbindung, Gastbestellung, CSV-Bestellung per Mail (CSV-Upload in den eigenen Warenkorb ist erlaubt, O-84), Streckengeschäft, Marktplätze, Miete und Leasing | siehe Fassungen 0.2 bis 0.4.1 und Review |
 
 ## Programmiersprachen

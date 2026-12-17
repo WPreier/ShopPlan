@@ -306,7 +306,7 @@ Die Handy-Apps sind auf später verschoben (1.0.2); diese Szenarien gelten erst 
 | RAU-13 | A | IF-13 **Ticketsystem** · Probe gemäß [31](../docs/31-schnittstellentests-risiko.md) | Übergabe mit stabiler shop_ref / Ticketnummer, Doppelmeldung, 409 und Folgeticket gemäß RF-30 |
 | RAU-14 | A | IF-14 **Steuerberatung / BMD** (BuErf) · Probe gemäß [31](../docs/31-schnittstellentests-risiko.md) | Paket signiert, Summen stimmen, Schema / Prüfbericht der Brücke |
 | RAU-15 | A | IF-15 **Let's Encrypt / DNS** · Probe gemäß [31](../docs/31-schnittstellentests-risiko.md) | Anfragen, DNS-01-Einträge / Zertifikat, Ablauf, ARI-Erneuerung, Fehler |
-| RAU-16 | A | IF-16 **WORM-Speicher** · Probe gemäß [31](../docs/31-schnittstellentests-risiko.md) | Objekt mit Sperrfrist / Löschen schlägt fehl (muss!) |
+| RAU-16 | A | IF-16 **WORM-Speicher** · Probe gemäß [31](../docs/31-schnittstellentests-risiko.md) | MinIO verfügbar, EU-Kopie unterbrochen und nachgeholt. COMPLIANCE mindestens sieben Jahre, Löschung und Verkürzung abgelehnt, Wiederherstellung aus externer Version geprüft |
 | RAU-17 | A | IF-17 **Routendienst** (Valhalla) · Probe gemäß [31](../docs/31-schnittstellentests-risiko.md) | Anfrageformat über `RoutePlanner` / Fahrzeit plausibel, Ausfall → Rückfallschätzung |
 | RAU-18 | A | IF-18 **Etikettendrucker** DYMO LabelWriter 5XL · Probe gemäß [31](../docs/31-schnittstellentests-risiko.md) | Größe, Auflösung 300 dpi, Inhalt des QR / Drucker offline, Etiketten leer → Meldung in der Admin-App |
 | RAU-19 | A | IF-19 **Apps** (iOS, Android, installierbare Web-App) · Probe gemäß [31](../docs/31-schnittstellentests-risiko.md) | Anfragen an `konto` / Anmeldung, Kauf, Zustellrolle |
@@ -586,7 +586,7 @@ Alle Szenarien laufen mit gesteuerter Uhr und den Simulatoren aus ShopTest ([47]
 | RF-27 | A | Lieferant antwortet 24 h nicht, Abgleich „unklar“ (A-13) | offener Punkt „dringend“ mit IT-Ticket, kein Wechsel, keine Doppelbestellung |
 | RF-28 | A | Freier Bestand fällt unter Mindestlager | ein offener Punkt mit Vorschlag, Ticket angelegt; zweites Unterschreiten aktualisiert denselben Punkt |
 | RF-29 | A | Artikel „extern genügt“, alle Lieferanten melden 0 (K-07) | „derzeit nicht bestellbar“ |
-| RF-30 | A | Ticket im Ticketsystem geschlossen, im Shop nicht entschieden | Punkt bleibt offen. Nur vorgemerkten Abschluss zurücknehmen. Bei endgültigem Abschluss (409) genau ein Folgeticket mit neuer stabiler shop_ref und Bezug zum Vorgänger anlegen |
+| RF-30 | A | Ticket im Ticketsystem geschlossen, im Shop nicht entschieden | Punkt bleibt offen. Auch hinfaellig ergibt zunächst erledigt. Nur vorgemerkten Abschluss zurücknehmen. Bei endgültigem Abschluss (409) genau ein Folgeticket mit neuer stabiler shop_ref und Bezug zum Vorgänger anlegen |
 | RF-31 | A | Preisfreigabe ausstehend, Mindestaufschlag unterschritten (A-26) | Artikel „vorübergehend nicht bestellbar“ bis zur Freigabe (O-94) |
 | RF-32 | A | Kein Lieferant mehr, Admin entscheidet 2 Werktage nicht | kritisch nach 1 Werktag, Mail an Wolfgang; nach 2 Werktagen Verzögerungs-Mail an den Kunden; keine Stornierung |
 | RF-33 | A | Admin erledigt einen offenen Punkt | IT-Ticket automatisch geschlossen und „erledigt“; IT-Ticket-ID mit Link bei Admin-Aktion, Auftragsakte und Journal |
@@ -661,5 +661,7 @@ Je Variante ein eigener automatischer Lauf ([52](../docs/52-beratung-terminplan.
 | SIC-10 | A | Erhöhte Admin-Rechte bei 14:59 und nach 15 Minuten prüfen | Berechtigung erlischt trotz laufender Sitzung, erneute Freigabe erforderlich |
 | SIC-12 | A | Vertretung übt zweiten Zugang mit separatem Übungsschlüssel | Berechtigter Zugriff und Widerruf protokolliert, kein Zugriff mit zurückgezogenem Schlüssel |
 | ALT-03 | A | Laufenden Vertrag mit bereits verrechnetem Zeitraum zum Stichtag importieren | Nächste Rechnung beginnt erst im offenen Zeitraum, keine Doppelbuchung |
+| CSV-01 | A | Anwender lädt Dummy-Export je Importprofil, liest ihn im Quellprogramm ein und ordnet die Felder zu | Kopf und synthetischer Satz zum Parser passend, keine Echtwerte, Vorschau ohne Buchung, Fehler bei fehlender Pflichtspalte |
+| CSV-02 | A | Import zweimal, einmal mit falscher Version und einmal ohne Berechtigung versuchen | Keine Doppelbuchung, kein Rechtegewinn, versionsfremde Felder und falsche Rolle abgewiesen, Zählung nur zur Abstimmung |
 | AUS-08 | A | Webhook im Schreibstopp, danach Wiederholung und Abgleich einer fehlenden Nachricht | 503 ohne dauerhaften Eingang, nach Wiederanlauf genau eine Buchung je ID |
 | KORB-01 | A | Abschied, Folgeanfrage, fehlendes Lebenszeichen, absolute Frist und separaten Entwurf testen | O-98 beendet den Korb, Entwurfslink endet nach sieben Tagen, aktuelle Preise bei Übernahme |

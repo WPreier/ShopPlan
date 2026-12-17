@@ -26,7 +26,7 @@ Neu in 1.0.5 (Prüfung RV-002, RV-003, RV-004, RV-013 bis RV-017). Dieses Kapite
 | D3 | WAL- und Sicherungsarchiv (`pgBackRest`-Repository) **außerhalb des Rechenzentrums**, mit Objektsperre, in einer **eigenen Administrationsdomäne** (eigene Zugangsdaten, nicht mit dem RZ-Admin-Konto löschbar) |
 | D4 | WORM-Speicher für Belege, Siegel und Löschregister |
 
-**Entschieden 8.12.2026 (O-81):** D2 steht auf einem **anderen Proxmox-Cluster in einem anderen Raum**, verbunden über eine **doppelte, ausfallsichere 100-Gbit/s-LWL-Leitung**; die synchrone Replikation kostet damit kaum Antwortzeit. D3 liegt in einer **Administrationsdomäne außerhalb**. D4 (WORM): derzeit kein Anbieter (O-09, kommt später); bis dahin übernimmt ein eigener Objektspeicher mit Objektsperre im Compliance-Modus auf den externen Servern von PPC (O-63) diese Rolle, damit Stufe 0 abgenommen werden kann.
+**Entschieden 8.12.2026 (O-81):** D2 steht auf einem **anderen Proxmox-Cluster in einem anderen Raum**, verbunden über eine **doppelte, ausfallsichere 100-Gbit/s-LWL-Leitung**; die synchrone Replikation kostet damit kaum Antwortzeit. D3 liegt in einer **Administrationsdomäne außerhalb**. D4 folgt der Entscheidung vom 17.12.2026 unten.
 
 ## Ausfallmodell
 
@@ -153,3 +153,9 @@ Ein PDF/A-Validator allein sagt nichts über richtige Beträge oder Steuer.
 ## Offen
 
 Co-Autor: OpenAI Codex
+
+## D4 · Zwei Speicherorte ab Stufe 0
+
+Wolfgang Preier, 17.12.2026. Zuerst lokal in MinIO schreiben und Hash sowie Version sichern. Danach über einen dauerhaft protokollierten Auftrag dieselbe Version bei einem EU-Anbieter mit Object Lock im Modus COMPLIANCE ablegen. Sieben Jahre ab Ablage als Mindestfrist festlegen. Spätere Fristenden aus der Belegklasse, Jahresende oder einer Aufbewahrungssperre haben Vorrang. Pro Objekt beide Versionskennungen, SHA-256, Modus und tatsächliches Fristende erfassen.
+
+Lokaler Erfolg bedeutet „Kopie ausstehend“. Erst nach unabhängigem Lesen und Abgleich von Inhalt, Version und Sperre extern „archiviert“ setzen. Bei Ausfall Rückstand und ältestes Objekt überwachen, alarmieren und nach Wiederkehr idempotent nachholen. Nach unklarer Antwort zuerst vorhandene Kopie prüfen. Keine doppelte Belegausstellung. Bei Verlust von MinIO aus der EU-Version in eine leere Umgebung wiederherstellen und gegen Journal und Siegel prüfen. Abnahme verlangt gescheiterten Lösch- und Verkürzungsversuch an Testobjekten, Ausfallprobe und Wiederherstellung. Anbieter, EU-Region und getrennte Zugänge vorab bestätigen.
