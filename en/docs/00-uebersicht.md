@@ -2,7 +2,7 @@
 
 # 00 Overview
 
-Version 1.0.42 · Status 20. December 2026 · replaced 1.0.41
+Version 1.0.43 · Status 20. December 2026 · replaced 1.0.42
 
 > **1.0.40** · [Shoplab](https://github.com/WPreier/PPCShop/blob/main/docs/shoplab.md) with PPCShop 0.8.8. Level and open decreases in Chapter 56.
 
@@ -210,4 +210,4 @@ Co-authors: OpenAI Codex, Google Antigravity (Gemini)
 
 ## Decision of 20.12.2026 · Co-author OpenAI Codex
 
-Access management is restricted to the local server console. This decision supersedes the earlier level 3 and 4 web approvals for accounts and passkeys. The browser may bind a passkey only with a single-use code issued by the console. The CLI rejects SSH sessions. Three consecutive failed sign-ins trigger a ten-minute lock. The tenth lock requires manual intervention and queues an email and a helpdesk ticket. See the [operator guide](https://github.com/WPreier/PPCShop/blob/main/en/docs/console.md). The old access management workflow below is historical. Other business approvals remain separate.
+Administrators manage access interactively on the server, locally or through an SSH terminal. An authorized switch to the service account is required. The browser may bind a passkey only with a single-use code issued by the console. Three consecutive failed sign-ins trigger a ten-minute lock. The tenth lock requires manual intervention and queues an email and a helpdesk ticket. See the [operator guide](https://github.com/WPreier/PPCShop/blob/main/en/docs/console.md). Previous web approvals for accounts and passkeys are historical. Other business approvals remain separate.

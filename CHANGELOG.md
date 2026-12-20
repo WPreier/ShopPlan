@@ -2,6 +2,10 @@
 
 Ab Fassung 1.0.1 gilt: Jede Änderung, gleich von wem sie kommt (Wolfgang Preier oder weitere Prüfer), wird hier mit Wer, Was und Wann dokumentiert und bekommt die nächste Versionsnummer (Patch + 1).
 
+## 1.0.43 – 2026-12-20
+
+Co-Autor OpenAI Codex. Interaktive Administration per SSH oder vor Ort, PPC-Kunde 02 und SMTP-Lebenszeichen.
+
 ## 1.0.42 – 2026-12-20
 
 OpenAI Codex. Englische Zugangsregel präzisiert, Markdown-Links korrigiert und Sprachpaarprüfung ergänzt.

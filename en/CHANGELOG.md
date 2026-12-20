@@ -4,6 +4,10 @@
 
 From version 1.0.1 on: Any change, no matter who it comes from (Wolfgang Preier or other examiner), is documented here with Who, What and When and gets the next version number (Patch + 1).
 
+## 1.0.43 – 2026-12-20
+
+Co-author OpenAI Codex. Interactive administration over SSH or local terminals, PPC customer 02 and SMTP heartbeat.
+
 ## 1.0.42 – 2026-12-20
 
 OpenAI Codex. Clarified the access policy, corrected Markdown links and added a language coverage check.

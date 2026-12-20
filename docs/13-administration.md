@@ -2,7 +2,7 @@
 
 ## Entscheidung vom 20.12.2026 · Co-Autor OpenAI Codex
 
-Diese Regel ersetzt für die Zugangsverwaltung die bisherigen Webfreigaben der Stufen 3 und 4. Konten und Passkeys werden an der lokalen Serverkonsole verwaltet. Nur die Bindung eines vorher genehmigten Passkeys per Einmalcode bleibt im Browser möglich. Die Verwaltung über SSH ist in der CLI gesperrt. Die dritte Fehlanmeldung sperrt zehn Minuten. Die zehnte Sperre bleibt bis zur manuellen Freigabe bestehen und erzeugt eine Mail- und Ticketaufgabe. [Betriebsanleitung](https://github.com/WPreier/PPCShop/blob/main/docs/console.md). Der bisherige Ablauf ist historisch. Die übrigen Fachfreigaben bleiben getrennt zu behandeln.
+Administratoren verwalten Zugänge interaktiv an der Serverkonsole oder per SSH mit Terminal. Dafür ist der berechtigte Wechsel zum Dienstkonto erforderlich. Die Weboberfläche bleibt für die Kontenverwaltung schreibgeschützt. Nur die Bindung eines vorher genehmigten Passkeys per Einmalcode bleibt im Browser möglich. Die dritte Fehlanmeldung sperrt zehn Minuten. Die zehnte Sperre bleibt bis zur manuellen Freigabe bestehen und erzeugt eine Mail- und Ticketaufgabe. [Betriebsanleitung](https://github.com/WPreier/PPCShop/blob/main/docs/console.md). Ältere Webfreigaben für Konten und Passkeys sind historisch. Die übrigen Fachfreigaben bleiben getrennt zu behandeln.
 
 ## Aufbau
 

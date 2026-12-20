@@ -1,4 +1,4 @@
-# ShopPlan 1.0.42 – Gesamtdokument
+# ShopPlan 1.0.43 – Gesamtdokument
 
 Automatisch erzeugt mit `gesamt/erzeugen.sh` aus den Einzeldateien dieses Repositorys. Maßgeblich sind die Einzeldateien; bei Abweichung gilt die Einzeldatei. Links zeigen auf die Einzeldateien im Repository.
 
@@ -8,7 +8,7 @@ Automatisch erzeugt mit `gesamt/erzeugen.sh` aus den Einzeldateien dieses Reposi
 
 Planung, Spezifikation und Dokumentation von **PPCShop**, dem selbst gebauten Webshop von PPC (Pilgersdorf) für IT-Komplettsysteme, Peripherie, Hosting und eigene Software-Abos.
 
-**Aktuelle Fassung: 1.0.42 vom 20. Dezember 2026** (in Prüfung; jede Änderung bekommt eine neue Versionsnummer und einen Eintrag im [CHANGELOG](../CHANGELOG.md))
+**Aktuelle Fassung: 1.0.43 vom 20. Dezember 2026** (in Prüfung; jede Änderung bekommt eine neue Versionsnummer und einen Eintrag im [CHANGELOG](../CHANGELOG.md))
 
 [Prüfergebnis, offene Entscheidungen und Startbedingungen](../docs/56-konsistenz.md) · [Technikentscheidung und Arbeitspakete der Phase 1](../docs/55-technik-phase-1.md) · [Risiken und CRA](../docs/51-abnahme.md) · [Rollenproben, automatischer Gesamttest und Termine](../docs/52-beratung-terminplan.md) · [Tiefenprüfung, Benchmark und KI-Terminplan](../docs/54-tiefenpruefung-benchmark-ki-plan.md)
 
@@ -95,7 +95,7 @@ Deutsche und englische Dokumente gemeinsam pflegen. Sprachpaare mit `node tests/
 
 ## 00 Übersicht
 
-Fassung 1.0.42 · Stand 20. Dezember 2026 · ersetzt 1.0.41
+Fassung 1.0.43 · Stand 20. Dezember 2026 · ersetzt 1.0.42
 
 > **1.0.40** · [Shoplab](https://github.com/WPreier/PPCShop/blob/main/docs/shoplab.md) mit PPCShop 0.8.8. Stand und offene Abnahmen in Kapitel 56.
 
@@ -303,7 +303,7 @@ Co-Autoren: OpenAI Codex, Google Antigravity (Gemini)
 
 ### Entscheidung vom 20.12.2026 · Co-Autor OpenAI Codex
 
-Diese Regel ersetzt für die Zugangsverwaltung die bisherigen Webfreigaben der Stufen 3 und 4. Konten und Passkeys werden an der lokalen Serverkonsole verwaltet. Nur die Bindung eines vorher genehmigten Passkeys per Einmalcode bleibt im Browser möglich. Die Verwaltung über SSH ist in der CLI gesperrt. Die dritte Fehlanmeldung sperrt zehn Minuten. Die zehnte Sperre bleibt bis zur manuellen Freigabe bestehen und erzeugt eine Mail- und Ticketaufgabe. [Betriebsanleitung](https://github.com/WPreier/PPCShop/blob/main/docs/console.md). Der bisherige Ablauf ist historisch. Die übrigen Fachfreigaben bleiben getrennt zu behandeln.
+Administratoren verwalten Zugänge interaktiv an der Serverkonsole oder per SSH mit Terminal. Dafür ist der berechtigte Wechsel zum Dienstkonto erforderlich. Die Weboberfläche bleibt für die Kontenverwaltung schreibgeschützt. Nur die Bindung eines vorher genehmigten Passkeys per Einmalcode bleibt im Browser möglich. Die dritte Fehlanmeldung sperrt zehn Minuten. Die zehnte Sperre bleibt bis zur manuellen Freigabe bestehen und erzeugt eine Mail- und Ticketaufgabe. [Betriebsanleitung](https://github.com/WPreier/PPCShop/blob/main/docs/console.md). Ältere Webfreigaben für Konten und Passkeys sind historisch. Die übrigen Fachfreigaben bleiben getrennt zu behandeln.
 
 ## 01 Anforderungen
 
@@ -2060,7 +2060,7 @@ Co-Autor: OpenAI Codex
 
 ### Entscheidung vom 20.12.2026 · Co-Autor OpenAI Codex
 
-Diese Regel ersetzt für die Zugangsverwaltung die bisherigen Webfreigaben der Stufen 3 und 4. Konten und Passkeys werden an der lokalen Serverkonsole verwaltet. Nur die Bindung eines vorher genehmigten Passkeys per Einmalcode bleibt im Browser möglich. Die Verwaltung über SSH ist in der CLI gesperrt. Die dritte Fehlanmeldung sperrt zehn Minuten. Die zehnte Sperre bleibt bis zur manuellen Freigabe bestehen und erzeugt eine Mail- und Ticketaufgabe. [Betriebsanleitung](https://github.com/WPreier/PPCShop/blob/main/docs/console.md). Der bisherige Ablauf ist historisch. Die übrigen Fachfreigaben bleiben getrennt zu behandeln.
+Administratoren verwalten Zugänge interaktiv an der Serverkonsole oder per SSH mit Terminal. Dafür ist der berechtigte Wechsel zum Dienstkonto erforderlich. Die Weboberfläche bleibt für die Kontenverwaltung schreibgeschützt. Nur die Bindung eines vorher genehmigten Passkeys per Einmalcode bleibt im Browser möglich. Die dritte Fehlanmeldung sperrt zehn Minuten. Die zehnte Sperre bleibt bis zur manuellen Freigabe bestehen und erzeugt eine Mail- und Ticketaufgabe. [Betriebsanleitung](https://github.com/WPreier/PPCShop/blob/main/docs/console.md). Ältere Webfreigaben für Konten und Passkeys sind historisch. Die übrigen Fachfreigaben bleiben getrennt zu behandeln.
 
 ### Aufbau
 
@@ -4815,7 +4815,7 @@ Lokaler Erfolg bedeutet „Kopie ausstehend“. Erst nach unabhängigem Lesen un
 
 ### Entscheidung vom 20.12.2026 · Co-Autor OpenAI Codex
 
-Diese Regel ersetzt für die Zugangsverwaltung die bisherigen Webfreigaben der Stufen 3 und 4. Konten und Passkeys werden an der lokalen Serverkonsole verwaltet. Nur die Bindung eines vorher genehmigten Passkeys per Einmalcode bleibt im Browser möglich. Die Verwaltung über SSH ist in der CLI gesperrt. Die dritte Fehlanmeldung sperrt zehn Minuten. Die zehnte Sperre bleibt bis zur manuellen Freigabe bestehen und erzeugt eine Mail- und Ticketaufgabe. [Betriebsanleitung](https://github.com/WPreier/PPCShop/blob/main/docs/console.md). Der bisherige Ablauf ist historisch. Die übrigen Fachfreigaben bleiben getrennt zu behandeln.
+Administratoren verwalten Zugänge interaktiv an der Serverkonsole oder per SSH mit Terminal. Dafür ist der berechtigte Wechsel zum Dienstkonto erforderlich. Die Weboberfläche bleibt für die Kontenverwaltung schreibgeschützt. Nur die Bindung eines vorher genehmigten Passkeys per Einmalcode bleibt im Browser möglich. Die dritte Fehlanmeldung sperrt zehn Minuten. Die zehnte Sperre bleibt bis zur manuellen Freigabe bestehen und erzeugt eine Mail- und Ticketaufgabe. [Betriebsanleitung](https://github.com/WPreier/PPCShop/blob/main/docs/console.md). Ältere Webfreigaben für Konten und Passkeys sind historisch. Die übrigen Fachfreigaben bleiben getrennt zu behandeln.
 
 Neu in 1.0.5 (Prüfung RV-006 bis RV-012, RV-018 bis RV-030). Wo frühere Kapitel etwas anderes sagen, gilt dieses Kapitel. Die betroffenen Stellen in den alten Kapiteln verweisen hierher.
 
@@ -11211,6 +11211,10 @@ Erst nach deiner Entscheidung werden die Punkte in den Plan übernommen (dann Fa
 ## Änderungen
 
 Ab Fassung 1.0.1 gilt: Jede Änderung, gleich von wem sie kommt (Wolfgang Preier oder weitere Prüfer), wird hier mit Wer, Was und Wann dokumentiert und bekommt die nächste Versionsnummer (Patch + 1).
+
+### 1.0.43 – 2026-12-20
+
+Co-Autor OpenAI Codex. Interaktive Administration per SSH oder vor Ort, PPC-Kunde 02 und SMTP-Lebenszeichen.
 
 ### 1.0.42 – 2026-12-20
 
