@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
-# Lädt alle in quellen.tsv gelisteten Rechtstexte in deutscher Sprache herunter.
-#   EU: EUR-Lex, Amtsblattfassung als PDF (CELEX)
-#   AT: RIS, Bundesrecht konsolidiert, geltende Fassung als HTML (Gesetzesnummer)
+# Co-author: OpenAI Codex
+# Download all legal texts listed in source.tsv in German.
+#   EU: EUR-Lex, Official Journal version as PDF (CELEX) AT: RIS, Federal Law Consolidated, valid
+#   version as HTML (law number)
 # Ergebnis: recht/texte/<Kürzel>.<pdf|html> und recht/texte/MANIFEST.tsv mit SHA-256.
 # Aufruf: ./recht/herunterladen.sh            (aus dem Repository-Wurzelverzeichnis)
 #         ./recht/herunterladen.sh --erneut  lädt auch bereits vorhandene Dateien neu

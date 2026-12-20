@@ -1,5 +1,9 @@
 # 13 Administration (Windows-App)
 
+## Entscheidung vom 20.12.2026 · Co-Autor OpenAI Codex
+
+Diese Regel ersetzt für die Zugangsverwaltung die bisherigen Webfreigaben der Stufen 3 und 4. Konten und Passkeys werden an der lokalen Serverkonsole verwaltet. Nur die Bindung eines vorher genehmigten Passkeys per Einmalcode bleibt im Browser möglich. Die Verwaltung über SSH ist in der CLI gesperrt. Die dritte Fehlanmeldung sperrt zehn Minuten. Die zehnte Sperre bleibt bis zur manuellen Freigabe bestehen und erzeugt eine Mail- und Ticketaufgabe. [Betriebsanleitung](https://github.com/WPreier/PPCShop/blob/main/docs/console.md). Der bisherige Ablauf ist historisch. Die übrigen Fachfreigaben bleiben getrennt zu behandeln.
+
 ## Aufbau
 
 Die Admin-App ist eine Windows-Anwendung in WPF, C#, .NET 10 LTS, MVVM. Sie ist **strikt vom Kern getrennt**: Sie spricht **nur** mit der Admin-API und dem Admin-MCP von ppc-core. Auf dem Arbeitsplatz liegen keine Datenbank-Zugangsdaten und keine Geschäftslogik, nur Darstellung und Eingabe.

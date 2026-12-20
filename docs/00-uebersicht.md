@@ -1,6 +1,6 @@
 # 00 Übersicht
 
-Fassung 1.0.40 · Stand 20. Dezember 2026 · ersetzt 1.0.39
+Fassung 1.0.41 · Stand 20. Dezember 2026 · ersetzt 1.0.40
 
 > **1.0.40** · [Shoplab](https://github.com/WPreier/PPCShop/blob/main/docs/shoplab.md) mit PPCShop 0.8.8. Stand und offene Abnahmen in Kapitel 56.
 
@@ -205,3 +205,7 @@ Grundlage sind das [Review 0.0.1](../review/shopplan-review.md) und die Entschei
 | [BMD](../bmd/buerf-spezifikation.md) | BuErf-Spezifikation und [Brücke](../bmd/bruecke/README.md) |
 
 Co-Autoren: OpenAI Codex, Google Antigravity (Gemini)
+
+## Entscheidung vom 20.12.2026 · Co-Autor OpenAI Codex
+
+Diese Regel ersetzt für die Zugangsverwaltung die bisherigen Webfreigaben der Stufen 3 und 4. Konten und Passkeys werden an der lokalen Serverkonsole verwaltet. Nur die Bindung eines vorher genehmigten Passkeys per Einmalcode bleibt im Browser möglich. Die Verwaltung über SSH ist in der CLI gesperrt. Die dritte Fehlanmeldung sperrt zehn Minuten. Die zehnte Sperre bleibt bis zur manuellen Freigabe bestehen und erzeugt eine Mail- und Ticketaufgabe. [Betriebsanleitung](https://github.com/WPreier/PPCShop/blob/main/docs/console.md). Der bisherige Ablauf ist historisch. Die übrigen Fachfreigaben bleiben getrennt zu behandeln.

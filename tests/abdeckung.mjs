@@ -1,4 +1,4 @@
-// Testquellen-Index, Co-Autor: OpenAI Codex (1.0.36)
+// Test source index, co-author: OpenAI Codex (1.0.36)
 // Claude, 16.12.2026, Vorgabe Wolfgang Preier: keine Prüfprotokolle von Hand, der
 // automatische Gesamttest prüft alles selbst und berichtet nur Abweichungen.
 // Ersetzt tests/protokoll.mjs (Codex, 1.0.31).
@@ -6,8 +6,8 @@
 // Aufruf:  node tests/abdeckung.mjs <Verzeichnis> [<Verzeichnis> ...] [--nur-fehlend] [--json]
 // Beispiel: node tests/abdeckung.mjs ../PPCShop ../ShopTest --nur-fehlend
 //
-// Nur Verweise in Testquellen. Kein Ausführungs- oder Freigabenachweis.
-// Exit 1 bei fehlenden A-Verweisen. Inline-Tests benötigen eine explizite Szenariozeile am Testattribut.
+// Only references in test sources. No proof of execution or release. Exit 1 in case of missing
+// A-referrals. Inline tests require an explicit scenario line at the test attribute.
 import { readFileSync, readdirSync } from 'node:fs'
 import { join, extname, basename, resolve } from 'node:path'
 
@@ -47,7 +47,7 @@ function durchsuchen (pfad, inTests = false) {
     const ciTest = basename(pfad) === 'ci' && /(?:pruefen|check|test).*\.sh$/.test(name)
     if (!inTests && !testDatei && !ciTest && extname(name) !== '.rs') continue
     const text = readFileSync(voll, 'utf8')
-    // Keine beliebigen Produktivkommentare. Nur explizite Marker vor Rust-Tests.
+    // No any product comments. Only explicit markers before Rust tests.
     const quelle = inTests || testDatei || ciTest ? text
       : [...text.matchAll(/^[ \t]*\/\/[ \t]*Szenario(?:en)?[ :]+([^\r\n]+)\r?\n[ \t]*#\[(?:tokio::)?test(?:\([^\]]*\))?\]/gm)].map(m => m[1]).join('\n')
     for (const id of new Set(quelle.match(muster) ?? [])) {

@@ -1,15 +1,15 @@
+# Co-author: OpenAI Codex
 ﻿# Lädt alle in quellen.tsv gelisteten Rechtstexte in deutscher Sprache herunter.
-# Läuft mit Windows PowerShell 5.1 und PowerShell 7.
-#   EU: EUR-Lex, Amtsblattfassung als PDF (CELEX)
-#   AT: RIS, Bundesrecht konsolidiert, geltende Fassung als HTML (Gesetzesnummer)
+# Runs with Windows PowerShell 5.1 and PowerShell 7.
+#   EU: EUR-Lex, Official Journal version as PDF (CELEX) AT: RIS, Federal Law Consolidated, valid
+#   version as HTML (law number)
 # Ergebnis: recht\texte\<Kürzel>.<pdf|html> und recht\texte\MANIFEST.tsv mit SHA-256.
 #
-# Aufruf:   powershell -ExecutionPolicy Bypass -File .\recht\herunterladen.ps1
-#           ... -Erneut          lädt auch bereits vorhandene Dateien neu
+# Call: powershell -ExecutionPolicy Bypass -File .\recht\download.ps1
+#           ... -Reloads existing files
 #
-# Hinweis Google Drive / OneDrive: Der Sync-Client sperrt frisch geschriebene Dateien kurz.
-# Das Skript schreibt deshalb über Temp-Dateien, wiederholt gesperrte Dateizugriffe
-# und schreibt das Manifest nur einmal am Ende.
+# Note Google Drive / OneDrive: The sync client briefly locks newly written files. The script writes
+# about temp files, repeatedly locked file accesses and writes the manifest only once at the end.
 param([switch]$Erneut)
 
 $ErrorActionPreference = 'Stop'
@@ -23,8 +23,8 @@ $manifest = Join-Path $out 'MANIFEST.tsv'
 $stand    = Get-Date -Format 'yyyy-MM-dd'
 $ua       = 'PPCShop-Rechtstexte/1.1 (+https://github.com/WPreier/ShopPlan)'
 
-# Führt einen Dateizugriff aus und wiederholt ihn, solange die Datei von einem anderen
-# Prozess (Sync-Client, Virenscanner, Editor) gesperrt ist.
+# Runs a file access and repeats it as long as the file is locked by another process (Sync client,
+# virus scanner, editor).
 function Mit-Wiederholung([scriptblock]$Aktion, [string]$Was) {
     for ($i = 1; ; $i++) {
         try { return & $Aktion }
@@ -57,7 +57,7 @@ foreach ($zeile in Get-Content -Encoding UTF8 $src) {
     $teil = "$ziel.part"
     $http = 'vorhanden'
 
-    # 1. Herunterladen (nur wenn nötig) in eine Temp-Datei, dann umbenennen
+    # 1. Download (only if necessary) to a Temp file, then rename
     if ($Erneut -or -not (Test-Path $ziel) -or (Get-Item $ziel).Length -eq 0) {
         try {
             $r = Invoke-WebRequest -Uri $url -UserAgent $ua -OutFile $teil -PassThru -UseBasicParsing -TimeoutSec 120
@@ -73,7 +73,7 @@ foreach ($zeile in Get-Content -Encoding UTF8 $src) {
         }
     }
 
-    # 2. Prüfsumme bilden; ein Fehler hier löscht die heruntergeladene Datei nicht
+    # 2. Make checksum; an error here does not delete the downloaded file
     try {
         $hash  = (Mit-Wiederholung { Get-FileHash -Algorithm SHA256 -LiteralPath $ziel } $kuerzel).Hash.ToLower()
         $bytes = (Get-Item -LiteralPath $ziel).Length
@@ -86,7 +86,7 @@ foreach ($zeile in Get-Content -Encoding UTF8 $src) {
     }
 }
 
-# 3. Manifest einmal schreiben: erst Temp-Datei, dann ersetzen (UTF-8 ohne BOM)
+# 3. Write manifest once: first Temp file, then replace (UTF-8 without BOM)
 $tmp = "$manifest.part"
 [System.IO.File]::WriteAllLines($tmp, $zeilen, (New-Object System.Text.UTF8Encoding($false)))
 Mit-Wiederholung { Move-Item -Force -LiteralPath $tmp -Destination $manifest } 'MANIFEST.tsv'

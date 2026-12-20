@@ -1,4 +1,4 @@
-// Co-Autor: OpenAI Codex
+// Co-author: OpenAI Codex
 // Aufruf im ShopPlan: node tests/konsistenz.mjs ../PPCShop
 import { readFileSync, readdirSync, existsSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
@@ -56,8 +56,8 @@ for (const root of [plan, shop]) {
   console.log(root, files.length, 'Textdateien,', links, 'relative Dateiverweise')
 }
 console.log(tests.length, 'Szenarien,', schnittstellen.length - 1, 'aktive IF-Nummern,', ereignisse.length, 'SQL-Typen in Kapitel 06. Keine Aussage über Testausführung.')
-// CSV-01: statische Prüfung der einfachen, einzeiligen Muster v1.
-// Die produktiven Parser prüfen zusätzlich Quoting, Feldtypen und Profilregeln.
+// CSV-01: static test of simple single-line samples v1. The productive parser additionally checks
+// quoting, field types and profile rules.
 const index = read(join(shop, 'docs/ap10.md'))
 const muster = join(shop, 'docs/vorlagen')
 const profile = readdirSync(muster).filter(f => f.endsWith('-v1.csv'))

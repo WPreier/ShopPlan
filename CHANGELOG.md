@@ -2,6 +2,10 @@
 
 Ab Fassung 1.0.1 gilt: Jede Änderung, gleich von wem sie kommt (Wolfgang Preier oder weitere Prüfer), wird hier mit Wer, Was und Wann dokumentiert und bekommt die nächste Versionsnummer (Patch + 1).
 
+## 1.0.41 – 2026-12-20
+
+Wolfgang Preier und OpenAI Codex. Lokale Konsolenverwaltung und WebAuthn-Bindung, Sperren und Eskalation. Englische Fassung als maschineller Entwurf.
+
 ## 1.0.40 – 2026-12-20
 
 Co-Autor: OpenAI Codex. Shoplab mit Musterkatalog, TLS, Datenbankprobe und M-Con dokumentiert.

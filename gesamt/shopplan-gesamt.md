@@ -1,12 +1,14 @@
-# ShopPlan 1.0.40 – Gesamtdokument
+# ShopPlan 1.0.41 – Gesamtdokument
 
 Automatisch erzeugt mit `gesamt/erzeugen.sh` aus den Einzeldateien dieses Repositorys. Maßgeblich sind die Einzeldateien; bei Abweichung gilt die Einzeldatei. Links zeigen auf die Einzeldateien im Repository.
 
 ## ShopPlan
 
+[English](../en/README.md) · Co-Autor OpenAI Codex
+
 Planung, Spezifikation und Dokumentation von **PPCShop**, dem selbst gebauten Webshop von PPC (Pilgersdorf) für IT-Komplettsysteme, Peripherie, Hosting und eigene Software-Abos.
 
-**Aktuelle Fassung: 1.0.40 vom 20. Dezember 2026** (in Prüfung; jede Änderung bekommt eine neue Versionsnummer und einen Eintrag im [CHANGELOG](../CHANGELOG.md))
+**Aktuelle Fassung: 1.0.41 vom 20. Dezember 2026** (in Prüfung; jede Änderung bekommt eine neue Versionsnummer und einen Eintrag im [CHANGELOG](../CHANGELOG.md))
 
 [Prüfergebnis, offene Entscheidungen und Startbedingungen](../docs/56-konsistenz.md) · [Technikentscheidung und Arbeitspakete der Phase 1](../docs/55-technik-phase-1.md) · [Risiken und CRA](../docs/51-abnahme.md) · [Rollenproben, automatischer Gesamttest und Termine](../docs/52-beratung-terminplan.md) · [Tiefenprüfung, Benchmark und KI-Terminplan](../docs/54-tiefenpruefung-benchmark-ki-plan.md)
 
@@ -91,7 +93,7 @@ Co-Autoren: OpenAI Codex, Google Antigravity (Gemini)
 
 ## 00 Übersicht
 
-Fassung 1.0.40 · Stand 20. Dezember 2026 · ersetzt 1.0.39
+Fassung 1.0.41 · Stand 20. Dezember 2026 · ersetzt 1.0.40
 
 > **1.0.40** · [Shoplab](https://github.com/WPreier/PPCShop/blob/main/docs/shoplab.md) mit PPCShop 0.8.8. Stand und offene Abnahmen in Kapitel 56.
 
@@ -296,6 +298,10 @@ Grundlage sind das [Review 0.0.1](../review/shopplan-review.md) und die Entschei
 | [BMD](../bmd/buerf-spezifikation.md) | BuErf-Spezifikation und [Brücke](../bmd/bruecke/README.md) |
 
 Co-Autoren: OpenAI Codex, Google Antigravity (Gemini)
+
+### Entscheidung vom 20.12.2026 · Co-Autor OpenAI Codex
+
+Diese Regel ersetzt für die Zugangsverwaltung die bisherigen Webfreigaben der Stufen 3 und 4. Konten und Passkeys werden an der lokalen Serverkonsole verwaltet. Nur die Bindung eines vorher genehmigten Passkeys per Einmalcode bleibt im Browser möglich. Die Verwaltung über SSH ist in der CLI gesperrt. Die dritte Fehlanmeldung sperrt zehn Minuten. Die zehnte Sperre bleibt bis zur manuellen Freigabe bestehen und erzeugt eine Mail- und Ticketaufgabe. [Betriebsanleitung](https://github.com/WPreier/PPCShop/blob/main/docs/console.md). Der bisherige Ablauf ist historisch. Die übrigen Fachfreigaben bleiben getrennt zu behandeln.
 
 ## 01 Anforderungen
 
@@ -2049,6 +2055,10 @@ Ein fehlerfreier Testimport eines Probemonats ist Voraussetzung für Start 1.
 Co-Autor: OpenAI Codex
 
 ## 13 Administration (Windows-App)
+
+### Entscheidung vom 20.12.2026 · Co-Autor OpenAI Codex
+
+Diese Regel ersetzt für die Zugangsverwaltung die bisherigen Webfreigaben der Stufen 3 und 4. Konten und Passkeys werden an der lokalen Serverkonsole verwaltet. Nur die Bindung eines vorher genehmigten Passkeys per Einmalcode bleibt im Browser möglich. Die Verwaltung über SSH ist in der CLI gesperrt. Die dritte Fehlanmeldung sperrt zehn Minuten. Die zehnte Sperre bleibt bis zur manuellen Freigabe bestehen und erzeugt eine Mail- und Ticketaufgabe. [Betriebsanleitung](https://github.com/WPreier/PPCShop/blob/main/docs/console.md). Der bisherige Ablauf ist historisch. Die übrigen Fachfreigaben bleiben getrennt zu behandeln.
 
 ### Aufbau
 
@@ -4800,6 +4810,10 @@ Wolfgang Preier, 17.12.2026. Zuerst lokal in MinIO schreiben und Hash sowie Vers
 Lokaler Erfolg bedeutet „Kopie ausstehend“. Erst nach unabhängigem Lesen und Abgleich von Inhalt, Version und Sperre extern „archiviert“ setzen. Bei Ausfall Rückstand und ältestes Objekt überwachen, alarmieren und nach Wiederkehr idempotent nachholen. Nach unklarer Antwort zuerst vorhandene Kopie prüfen. Keine doppelte Belegausstellung. Bei Verlust von MinIO aus der EU-Version in eine leere Umgebung wiederherstellen und gegen Journal und Siegel prüfen. Abnahme verlangt gescheiterten Lösch- und Verkürzungsversuch an Testobjekten, Ausfallprobe und Wiederherstellung. Anbieter, EU-Region und getrennte Zugänge vorab bestätigen.
 
 ## 41 Architektur, Sicherheit und Prüfung (Korrekturen 1.0.5)
+
+### Entscheidung vom 20.12.2026 · Co-Autor OpenAI Codex
+
+Diese Regel ersetzt für die Zugangsverwaltung die bisherigen Webfreigaben der Stufen 3 und 4. Konten und Passkeys werden an der lokalen Serverkonsole verwaltet. Nur die Bindung eines vorher genehmigten Passkeys per Einmalcode bleibt im Browser möglich. Die Verwaltung über SSH ist in der CLI gesperrt. Die dritte Fehlanmeldung sperrt zehn Minuten. Die zehnte Sperre bleibt bis zur manuellen Freigabe bestehen und erzeugt eine Mail- und Ticketaufgabe. [Betriebsanleitung](https://github.com/WPreier/PPCShop/blob/main/docs/console.md). Der bisherige Ablauf ist historisch. Die übrigen Fachfreigaben bleiben getrennt zu behandeln.
 
 Neu in 1.0.5 (Prüfung RV-006 bis RV-012, RV-018 bis RV-030). Wo frühere Kapitel etwas anderes sagen, gilt dieses Kapitel. Die betroffenen Stellen in den alten Kapiteln verweisen hierher.
 
@@ -11195,6 +11209,10 @@ Erst nach deiner Entscheidung werden die Punkte in den Plan übernommen (dann Fa
 ## Änderungen
 
 Ab Fassung 1.0.1 gilt: Jede Änderung, gleich von wem sie kommt (Wolfgang Preier oder weitere Prüfer), wird hier mit Wer, Was und Wann dokumentiert und bekommt die nächste Versionsnummer (Patch + 1).
+
+### 1.0.41 – 2026-12-20
+
+Wolfgang Preier und OpenAI Codex. Lokale Konsolenverwaltung und WebAuthn-Bindung, Sperren und Eskalation. Englische Fassung als maschineller Entwurf.
 
 ### 1.0.40 – 2026-12-20
 

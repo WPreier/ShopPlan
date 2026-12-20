@@ -1,8 +1,10 @@
 # ShopPlan
 
+[English](en/README.md) · Co-Autor OpenAI Codex
+
 Planung, Spezifikation und Dokumentation von **PPCShop**, dem selbst gebauten Webshop von PPC (Pilgersdorf) für IT-Komplettsysteme, Peripherie, Hosting und eigene Software-Abos.
 
-**Aktuelle Fassung: 1.0.40 vom 20. Dezember 2026** (in Prüfung; jede Änderung bekommt eine neue Versionsnummer und einen Eintrag im [CHANGELOG](CHANGELOG.md))
+**Aktuelle Fassung: 1.0.41 vom 20. Dezember 2026** (in Prüfung; jede Änderung bekommt eine neue Versionsnummer und einen Eintrag im [CHANGELOG](CHANGELOG.md))
 
 [Prüfergebnis, offene Entscheidungen und Startbedingungen](docs/56-konsistenz.md) · [Technikentscheidung und Arbeitspakete der Phase 1](docs/55-technik-phase-1.md) · [Risiken und CRA](docs/51-abnahme.md) · [Rollenproben, automatischer Gesamttest und Termine](docs/52-beratung-terminplan.md) · [Tiefenprüfung, Benchmark und KI-Terminplan](docs/54-tiefenpruefung-benchmark-ki-plan.md)
 
