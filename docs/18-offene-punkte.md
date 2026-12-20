@@ -21,7 +21,7 @@
 | O-21 | ~~Qualifizierter Zeitstempel~~ **entschieden 8.12.2026: ja**, wie bei einer Registrierkasse: Tagessiegel zusätzlich mit qualifiziertem eIDAS-Zeitstempel eines Vertrauensdiensteanbieters (V-39) | – | erledigt |
 | O-22 | ~~mPAY24-Vertrag~~ **entfällt 16.12.2026** (O-108: Kreditkarten über Stripe) | – | erledigt |
 | O-23 | ARGE Elektroaltgeräte Versandhandel | WKO | V-05 |
-| O-24 | KMBHelp-Vertrag geprüft am 17.12.2026, Kap. 11. Offen sind Shopadapter, Schlüssel, erlaubte IPs, Rückkanal und gemeinsamer Abnahmelauf. | Wolfgang | vor Stufe 1 |
+| O-24 | **Offen, auf Wunsch von Wolfgang zurückgestellt (20.12.2026).** KMBHelp, PPC (02). Signierter Gesundheitstest von ShopLab erfolgreich (HTTP 200). Noch kein Testticket angelegt. Erst nach erneuter Freigabe den vollständigen Ablauf gemäß Kap. 11 prüfen: Anlage, Wiederholung ohne Duplikat, Abruf, Kommentar, Status und Rückkanal, Abschluss und Abgleich. | Wolfgang | vor Stufe 1 |
 | O-25 | BMD: Import auslösbar? Rückmeldung maschinell? Brücke auf dem BMD-Server? | BMD, Steuerberatung | V-01 |
 | O-26 | ~~Eigenes Repository für die BuErf-Brücke~~ **erledigt 6.12.2026:** Repository `PPCBuErf` angelegt | – | erledigt |
 | O-27 | **Rechtsprüfung offen.** Umsatzangabe pro Jahr bestätigt. Kleinstunternehmensstatus, Shopdienst und Verbraucherprodukte getrennt beurteilen. | Wolfgang, V-09/V-28 | vor erstem relevanten Angebot |

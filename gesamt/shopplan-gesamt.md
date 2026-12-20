@@ -1,4 +1,4 @@
-# ShopPlan 1.0.43 – Gesamtdokument
+# ShopPlan 1.0.44 – Gesamtdokument
 
 Automatisch erzeugt mit `gesamt/erzeugen.sh` aus den Einzeldateien dieses Repositorys. Maßgeblich sind die Einzeldateien; bei Abweichung gilt die Einzeldatei. Links zeigen auf die Einzeldateien im Repository.
 
@@ -8,7 +8,7 @@ Automatisch erzeugt mit `gesamt/erzeugen.sh` aus den Einzeldateien dieses Reposi
 
 Planung, Spezifikation und Dokumentation von **PPCShop**, dem selbst gebauten Webshop von PPC (Pilgersdorf) für IT-Komplettsysteme, Peripherie, Hosting und eigene Software-Abos.
 
-**Aktuelle Fassung: 1.0.43 vom 20. Dezember 2026** (in Prüfung; jede Änderung bekommt eine neue Versionsnummer und einen Eintrag im [CHANGELOG](../CHANGELOG.md))
+**Aktuelle Fassung: 1.0.44 vom 20. Dezember 2026** (in Prüfung; jede Änderung bekommt eine neue Versionsnummer und einen Eintrag im [CHANGELOG](../CHANGELOG.md))
 
 [Prüfergebnis, offene Entscheidungen und Startbedingungen](../docs/56-konsistenz.md) · [Technikentscheidung und Arbeitspakete der Phase 1](../docs/55-technik-phase-1.md) · [Risiken und CRA](../docs/51-abnahme.md) · [Rollenproben, automatischer Gesamttest und Termine](../docs/52-beratung-terminplan.md) · [Tiefenprüfung, Benchmark und KI-Terminplan](../docs/54-tiefenpruefung-benchmark-ki-plan.md)
 
@@ -95,7 +95,7 @@ Deutsche und englische Dokumente gemeinsam pflegen. Sprachpaare mit `node tests/
 
 ## 00 Übersicht
 
-Fassung 1.0.43 · Stand 20. Dezember 2026 · ersetzt 1.0.42
+Fassung 1.0.44 · Stand 20. Dezember 2026 · ersetzt 1.0.43
 
 > **1.0.40** · [Shoplab](https://github.com/WPreier/PPCShop/blob/main/docs/shoplab.md) mit PPCShop 0.8.8. Stand und offene Abnahmen in Kapitel 56.
 
@@ -2571,7 +2571,7 @@ AP-12 umfasst auch A-ADM-07 (zweite Adresse) und die Bestätigungen aus R-35. Te
 | O-21 | ~~Qualifizierter Zeitstempel~~ **entschieden 8.12.2026: ja**, wie bei einer Registrierkasse: Tagessiegel zusätzlich mit qualifiziertem eIDAS-Zeitstempel eines Vertrauensdiensteanbieters (V-39) | – | erledigt |
 | O-22 | ~~mPAY24-Vertrag~~ **entfällt 16.12.2026** (O-108: Kreditkarten über Stripe) | – | erledigt |
 | O-23 | ARGE Elektroaltgeräte Versandhandel | WKO | V-05 |
-| O-24 | KMBHelp-Vertrag geprüft am 17.12.2026, Kap. 11. Offen sind Shopadapter, Schlüssel, erlaubte IPs, Rückkanal und gemeinsamer Abnahmelauf. | Wolfgang | vor Stufe 1 |
+| O-24 | **Offen, auf Wunsch von Wolfgang zurückgestellt (20.12.2026).** KMBHelp, PPC (02). Signierter Gesundheitstest von ShopLab erfolgreich (HTTP 200). Noch kein Testticket angelegt. Erst nach erneuter Freigabe den vollständigen Ablauf gemäß Kap. 11 prüfen: Anlage, Wiederholung ohne Duplikat, Abruf, Kommentar, Status und Rückkanal, Abschluss und Abgleich. | Wolfgang | vor Stufe 1 |
 | O-25 | BMD: Import auslösbar? Rückmeldung maschinell? Brücke auf dem BMD-Server? | BMD, Steuerberatung | V-01 |
 | O-26 | ~~Eigenes Repository für die BuErf-Brücke~~ **erledigt 6.12.2026:** Repository `PPCBuErf` angelegt | – | erledigt |
 | O-27 | **Rechtsprüfung offen.** Umsatzangabe pro Jahr bestätigt. Kleinstunternehmensstatus, Shopdienst und Verbraucherprodukte getrennt beurteilen. | Wolfgang, V-09/V-28 | vor erstem relevanten Angebot |
@@ -11211,6 +11211,10 @@ Erst nach deiner Entscheidung werden die Punkte in den Plan übernommen (dann Fa
 ## Änderungen
 
 Ab Fassung 1.0.1 gilt: Jede Änderung, gleich von wem sie kommt (Wolfgang Preier oder weitere Prüfer), wird hier mit Wer, Was und Wann dokumentiert und bekommt die nächste Versionsnummer (Patch + 1).
+
+### 1.0.44 – 2026-12-20
+
+OpenAI Codex. O-24 bleibt offen. Signierter Gesundheitstest erfolgreich, Ticket-Abnahmelauf zurückgestellt.
 
 ### 1.0.43 – 2026-12-20
 

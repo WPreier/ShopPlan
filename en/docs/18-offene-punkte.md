@@ -23,7 +23,7 @@
 | O-21 | Qualified time stamp **decided 8.12.2026: yes**, as with a cash register: Daily seal additionally with qualified eIDAS timestamp of a trust service provider (V-39) | – | Done |
 | O-22 | ~~mPAY24 contract ~~~ **not applicable 16.12.2026** (O-108: Credit cards via Stripe) | – | Done |
 | O-23 | ARGE Electrical equipment Distributive trades | WKO | V-05 |
-| O-24 | The Commission has also examined the compatibility of the aid with the internal market. Shop adapters, keys, allowed IPs, return channel and joint acceptance run are open. | Wolfgang | before stage 1 |
+| O-24 | **Open, deferred at Wolfgang’s request on 20 December 2026.** KMBHelp, PPC (02). Signed health check from ShopLab passed (HTTP 200). No test ticket created. Wait for explicit approval before testing creation, retry without duplication, retrieval, comment, status and webhook, closure and reconciliation under chapter 11. | Wolfgang | before stage 1 |
 | O-25 | BMD: Import trigger? - Is it feedback machine? Bridge on the BMD server? | BMD, tax consultancy | V-01 |
 | O-26 | ~~Own repository for the BuErf bridge~~ **Done at 6.12.2026:** Repository `PPCBuErf` created | – | Done |
 | O-27 | **Legal review open.** The Commission has confirmed that the turnover is confirmed per year. The Commission has also taken a number of steps to ensure that the Commission's proposals are implemented in a way that is consistent with the objectives of the Single Act. | Wolfgang, V-09/V-28 | before first relevant offer |

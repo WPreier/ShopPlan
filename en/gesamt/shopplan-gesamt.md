@@ -1,6 +1,6 @@
 > English machine translation for review · Co-author OpenAI Codex · [German source](../../gesamt/shopplan-gesamt.md)
 
-# ShopPlan 1.0.43 – Complete document
+# ShopPlan 1.0.44 – Complete document
 
 Automatically generated with `gesamt/erzeugen.sh` from the single files of this repository. The individual files are decisive; in case of deviation, the single file applies. Show links to the single files in the repository.
 
@@ -10,7 +10,7 @@ Automatically generated with `gesamt/erzeugen.sh` from the single files of this 
 
 Planning, specification and documentation of **PPCShop**, the self-built webshop of PPC (Pilgersdorf) for IT complete systems, peripherals, hosting and own software subscriptions.
 
-**Current version: 1.0.43 of 20. December 2026** (in review; each change gets a new version number and an entry in [CHANGELOG](../CHANGELOG.md))
+**Current version: 1.0.44 of 20. December 2026** (in review; each change gets a new version number and an entry in [CHANGELOG](../CHANGELOG.md))
 
 [Test result, open decisions and start conditions](../docs/56-konsistenz.md) · [Technical decision and work packages of phase 1](../docs/55-technik-phase-1.md) · [Risikes and CRA](../docs/51-abnahme.md) · [roll samples, automatic total test and appointments](../docs/52-beratung-terminplan.md) · [Deep check, benchmark and AI schedule](../docs/54-tiefenpruefung-benchmark-ki-plan.md)
 
@@ -95,7 +95,7 @@ Co-authors: OpenAI Codex, Google Antigravity (Gemini)
 
 ## 00 Overview
 
-Version 1.0.43 · Status 20. December 2026 · replaced 1.0.42
+Version 1.0.44 · Status 20. December 2026 · replaced 1.0.43
 
 > **1.0.40** · [Shoplab](https://github.com/WPreier/PPCShop/blob/main/docs/shoplab.md) with PPCShop 0.8.8. Level and open decreases in Chapter 56.
 
@@ -2571,7 +2571,7 @@ AP-12 also includes A-ADM-07 (second address) and the confirmations from R-35. T
 | O-21 | Qualified time stamp **decided 8.12.2026: yes**, as with a cash register: Daily seal additionally with qualified eIDAS timestamp of a trust service provider (V-39) | – | Done |
 | O-22 | ~~mPAY24 contract ~~~ **not applicable 16.12.2026** (O-108: Credit cards via Stripe) | – | Done |
 | O-23 | ARGE Electrical equipment Distributive trades | WKO | V-05 |
-| O-24 | The Commission has also examined the compatibility of the aid with the internal market. Shop adapters, keys, allowed IPs, return channel and joint acceptance run are open. | Wolfgang | before stage 1 |
+| O-24 | **Open, deferred at Wolfgang’s request on 20 December 2026.** KMBHelp, PPC (02). Signed health check from ShopLab passed (HTTP 200). No test ticket created. Wait for explicit approval before testing creation, retry without duplication, retrieval, comment, status and webhook, closure and reconciliation under chapter 11. | Wolfgang | before stage 1 |
 | O-25 | BMD: Import trigger? - Is it feedback machine? Bridge on the BMD server? | BMD, tax consultancy | V-01 |
 | O-26 | ~~Own repository for the BuErf bridge~~ **Done at 6.12.2026:** Repository `PPCBuErf` created | – | Done |
 | O-27 | **Legal review open.** The Commission has confirmed that the turnover is confirmed per year. The Commission has also taken a number of steps to ensure that the Commission's proposals are implemented in a way that is consistent with the objectives of the Single Act. | Wolfgang, V-09/V-28 | before first relevant offer |
@@ -11211,6 +11211,10 @@ Only after your decision the points are included in the plan (then version 0.5.3
 ## Amendments
 
 From version 1.0.1 on: Any change, no matter who it comes from (Wolfgang Preier or other examiner), is documented here with Who, What and When and gets the next version number (Patch + 1).
+
+### 1.0.44 – 2026-12-20
+
+OpenAI Codex. O-24 remains open. Signed health check passed. Ticket lifecycle test deferred.
 
 ### 1.0.43 – 2026-12-20
 
