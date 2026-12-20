@@ -67,3 +67,22 @@ Automatic final run: imported direct customer → Invitation → Invoice purchas
 2. Users read the pattern into their source program, assign field names and export data. CSV v1 uses UTF-8 with optional BOM when reading, semicolon, double quotes and double internal quotes. Identifiers as text, date YYYY-MM-DD, amounts in cents as sequence of digits, exceptions as EK in profile named. Never reinterpret empty fields silently to zero.
 3. Preview without change. Save assignment per source and version. Check mandatory fields, type, double headings, unknown columns, duplicates and table formulas. Output error with line and field. Do not derive mandates, accesses or credit clearances from a pattern. Lock pattern identifiers and unchanged pattern file for real run.
 4. Match released batch via source ID, version state and checksum. Load existing customers before dependent data. Inventory as a census for difference check, no second inventory book. No silent partial imports if repeated, cancelled or changed field list. Deduction per profile with samples in test operation, umlauts, leading zeros, embedded separator, mandatory field errors and double run. Missing pattern blocks release.
+
+### Administration roadmap from 21 December 2026
+
+Co-author OpenAI Codex. Estimates include review by a single developer. They are planning ranges, not delivery commitments. Wolfgang authorizes production use separately after each step. Chapter 17 dependencies and M1 and M2 release criteria still apply.
+
+| Step | Scope | Acceptance evidence | Working days |
+|---|---|---|---:|
+| 1 · AP-11 | Transactional outbox, status view and manual release. Product drafts use a local test receiver. | JOB-01/02 with rollback, lost acknowledgement and competing workers. No duplicate effect. | 2–3 |
+| 2 · AP-12 | M-Con confirmations, invoices, corrections and withdrawals. Bind recipients and attachments to document revisions. | Simulate failure, reconcile delivery and verify evidence. The SMTP heartbeat does not test M-Con. | 2–3 |
+| 3 · Master data | Manufacturers, groups, products, variants, images, PDFs, suppliers, prices and margins. | Purchasing imports a price list, an operator checks margin and price, customers see approved items only. | 4–6 |
+| 4 · AP-14 | Existing customers, negotiated prices, terms, duplicate handling, CSV mapping and previews. | ALT-01/02 after AP-5 and O-40. Dry run and reconciliation before AP-6. | 3–5 |
+| 5 · Stock | Inventory, reservations, back orders and expiry. | Two customers compete for the last item. Only one reservation succeeds. | 3–5 |
+| 6 · Direct customers | Order, shipment, invoice, withdrawal, correction and open balances. | Approved accounts on invoice terms only. No public sign-up or online payment. | 5–8 |
+| 7 · AP-13 | Peppol via ecosio for incoming and outgoing invoices. | Verify PEP-01 and BEL-07/08 in the test network, including rejection and recovery. | 3–5 |
+| 8 · Role acceptance | Customer, prospect, supplier, warehouse, accounting and administrator. | Record browser steps, expected and actual results, journal references, recovery and open findings. | 5–7 |
+
+Allow 27–42 working days for these steps excluding partner delays, credentials and business decisions. This is not a launch date. Build the dashboard as order, revenue and task data become available. Verify service status, certificate expiry and searchable activity and error logs before operational acceptance. Test all views in German and English, light and dark, on narrow and wide screens. O-24 remains deferred.
+
+PPCShop 0.8.14 implements AP-11 for a local receiver. Real recipients still require their own adapters and reconciliation tests. [Operator guide](https://github.com/WPreier/PPCShop/blob/main/en/docs/ap11.md).

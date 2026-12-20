@@ -4,6 +4,10 @@
 
 From version 1.0.1 on: Any change, no matter who it comes from (Wolfgang Preier or other examiner), is documented here with Who, What and When and gets the next version number (Patch + 1).
 
+## 1.0.45 – 2026-12-21
+
+Co-author OpenAI Codex. Chapter 55 adds the administration roadmap, acceptance criteria and AP-11 lab status.
+
 ## 1.0.44 – 2026-12-20
 
 OpenAI Codex. O-24 remains open. Signed health check passed. Ticket lifecycle test deferred.

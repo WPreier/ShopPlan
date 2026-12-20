@@ -2,6 +2,10 @@
 
 Ab Fassung 1.0.1 gilt: Jede Änderung, gleich von wem sie kommt (Wolfgang Preier oder weitere Prüfer), wird hier mit Wer, Was und Wann dokumentiert und bekommt die nächste Versionsnummer (Patch + 1).
 
+## 1.0.45 – 2026-12-21
+
+Co-Autor OpenAI Codex. Kapitel 55 ergänzt Ausbauplan, Rollenabnahme und Teststand AP-11.
+
 ## 1.0.44 – 2026-12-20
 
 OpenAI Codex. O-24 bleibt offen. Signierter Gesundheitstest erfolgreich, Ticket-Abnahmelauf zurückgestellt.

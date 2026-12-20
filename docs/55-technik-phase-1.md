@@ -65,3 +65,22 @@ Automatischer Endlauf: importierter Direktkunde → Einladung → Rechnungskauf 
 2. Anwender liest das Muster in sein Quellprogramm ein, ordnet Feldnamen zu und exportiert Daten. CSV v1 nutzt UTF-8 mit optionaler BOM beim Lesen, Semikolon, doppelte Anführungszeichen und verdoppelte innere Anführungszeichen. Kennungen als Text, Datum JJJJ-MM-TT, Beträge in Cent als Ziffernfolge, Ausnahmen wie EK im Profil benennen. Leere Felder nie still in Null umdeuten.
 3. Vorschau ohne Änderung. Zuordnung je Quelle und Version speichern. Pflichtfelder, Typ, doppelte Überschriften, unbekannte Spalten, Dubletten und Tabellenformeln prüfen. Fehler mit Zeile und Feld ausgeben. Mandate, Zugänge oder Kreditfreigaben nicht aus einem Muster ableiten. Musterkennungen und unveränderte Musterdatei für den Echtlauf sperren.
 4. Freigegebene Charge über Quell-ID, Versionsstand und Prüfsumme abgleichen. Bestandskunden vor abhängigen Daten laden. Inventur als Zählung zur Differenzprüfung behandeln, keine zweite Bestandsbuchung. Bei Wiederholung, Abbruch oder geänderter Feldliste keine stillen Teilimporte. Abnahme je Profil mit Muster im Testbetrieb, Umlauten, führenden Nullen, eingebettetem Trennzeichen, Pflichtfeldfehler und doppeltem Lauf. Fehlendes Muster blockiert die Freigabe.
+
+### Ausbau der Administration und Reihenfolge ab 21.12.2026
+
+Co-Autor OpenAI Codex. Planung für eine Person zur Kontrolle und Freigabe. Die Zeitfenster sind geschätzte Arbeitstage einschließlich Durchsicht, keine verbindlichen Liefertermine. Nach jedem Abschnitt gibt Wolfgang die nächste produktive Nutzung separat frei. Abhängigkeiten aus Kapitel 17 und die Freigabekriterien für M1 und M2 bleiben bestehen.
+
+| Schritt | Umfang | Nachweis vor Freigabe | Tage |
+|---|---|---|---:|
+| 1 · AP-11 | Transaktionale Warteschlange, Statusansicht und erneute Freigabe. Erster Einsatz für Artikelentwürfe mit lokalem Testempfänger. | JOB-01/02 mit Abbruch, verlorener Antwort und konkurrierenden Workern. Keine doppelte Wirkung. | 2–3 |
+| 2 · AP-12 | M-Con für Bestätigung, Rechnung, Korrektur und Rücktritt. Anhänge und Empfänger an Belegrevision binden. | Simulierter Ausfall, Abgleich und Zustellnachweis. Das SMTP-Lebenszeichen ist kein M-Con-Test. | 2–3 |
+| 3 · Stammdaten | Hersteller, Warengruppen, Artikel, Varianten, Bilder, PDF, Lieferantenpreise und Kalkulation. | Einkauf importiert eine Preisliste, Administration prüft Preis und Mindestmarge, Kunde sieht nur Freigegebenes. | 4–6 |
+| 4 · AP-14 | Bestandskunden, individuelle Preise, Zahlungsziele und Dubletten. Feldzuordnung und Vorschau für alle CSV-Muster. | ALT-01/02 nach AP-5 und Klärung O-40. Probelauf und Abgleich vor AP-6. | 3–5 |
+| 5 · Lager | Inventur, Reservierung, Nachlieferung und Freigabe abgelaufener Reservierungen. | Zwei Kunden bestellen gleichzeitig den letzten Artikel. Nur eine Reservierung bleibt bestehen. | 3–5 |
+| 6 · Direktkunden | Bestellung, Lieferung, Rechnung, Rücktritt, Korrektur und offene Posten. | Nur zugelassene Direktkunden auf Rechnung. Keine öffentliche Selbstregistrierung oder Onlinezahlung. | 5–8 |
+| 7 · AP-13 | Peppol über ecosio mit Rechnungseingang und Ausgang. | PEP-01 und BEL-07/08 im Testnetz, Ablehnung und Wiederaufnahme prüfen. | 3–5 |
+| 8 · Rollenabnahme | Kunde, Interessent, Lieferant, Lager, Buchhaltung und Administrator. | Browserabläufe, Soll/Ist, Journalreferenz, Wiederanlauf und offene Befunde dokumentieren. | 5–7 |
+
+Damit ergeben sich 27–42 Arbeitstage für diese Ausbauschritte, ohne Wartezeit auf Partner, Schlüssel und fachliche Entscheidungen. Dies ist keine Zusage für den Gesamtstart. Dashboard, Bestellungen, Umsatz und offene Aufgaben wachsen mit den jeweiligen Fachdaten. Dienstzustände und Zertifikatsfristen sowie ein durchsuchbares Aktivitäts- und Fehlerprotokoll gehören zur Betriebsabnahme. Alle Ansichten sind deutsch und englisch, hell und dunkel, auf schmalen und breiten Bildschirmen zu prüfen. O-24 bleibt zurückgestellt.
+
+AP-11 ist in PPCShop 0.8.14 für den lokalen Testempfänger implementiert. Die Anbindung realer Empfänger einschließlich Statusabgleich bleibt eigene Abnahmearbeit. [Betriebsanleitung](https://github.com/WPreier/PPCShop/blob/main/docs/ap11.md).

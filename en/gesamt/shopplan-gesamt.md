@@ -1,6 +1,6 @@
 > English machine translation for review · Co-author OpenAI Codex · [German source](../../gesamt/shopplan-gesamt.md)
 
-# ShopPlan 1.0.44 – Complete document
+# ShopPlan 1.0.45 – Complete document
 
 Automatically generated with `gesamt/erzeugen.sh` from the single files of this repository. The individual files are decisive; in case of deviation, the single file applies. Show links to the single files in the repository.
 
@@ -10,7 +10,7 @@ Automatically generated with `gesamt/erzeugen.sh` from the single files of this 
 
 Planning, specification and documentation of **PPCShop**, the self-built webshop of PPC (Pilgersdorf) for IT complete systems, peripherals, hosting and own software subscriptions.
 
-**Current version: 1.0.44 of 20. December 2026** (in review; each change gets a new version number and an entry in [CHANGELOG](../CHANGELOG.md))
+**Current version: 1.0.45 of 21. December 2026** (in review; each change gets a new version number and an entry in [CHANGELOG](../CHANGELOG.md))
 
 [Test result, open decisions and start conditions](../docs/56-konsistenz.md) · [Technical decision and work packages of phase 1](../docs/55-technik-phase-1.md) · [Risikes and CRA](../docs/51-abnahme.md) · [roll samples, automatic total test and appointments](../docs/52-beratung-terminplan.md) · [Deep check, benchmark and AI schedule](../docs/54-tiefenpruefung-benchmark-ki-plan.md)
 
@@ -95,7 +95,7 @@ Co-authors: OpenAI Codex, Google Antigravity (Gemini)
 
 ## 00 Overview
 
-Version 1.0.44 · Status 20. December 2026 · replaced 1.0.43
+Version 1.0.45 · Status 21 December 2026 · replaced 1.0.44
 
 > **1.0.40** · [Shoplab](https://github.com/WPreier/PPCShop/blob/main/docs/shoplab.md) with PPCShop 0.8.8. Level and open decreases in Chapter 56.
 
@@ -7510,6 +7510,25 @@ Automatic final run: imported direct customer → Invitation → Invoice purchas
 3. Preview without change. Save assignment per source and version. Check mandatory fields, type, double headings, unknown columns, duplicates and table formulas. Output error with line and field. Do not derive mandates, accesses or credit clearances from a pattern. Lock pattern identifiers and unchanged pattern file for real run.
 4. Match released batch via source ID, version state and checksum. Load existing customers before dependent data. Inventory as a census for difference check, no second inventory book. No silent partial imports if repeated, cancelled or changed field list. Deduction per profile with samples in test operation, umlauts, leading zeros, embedded separator, mandatory field errors and double run. Missing pattern blocks release.
 
+#### Administration roadmap from 21 December 2026
+
+Co-author OpenAI Codex. Estimates include review by a single developer. They are planning ranges, not delivery commitments. Wolfgang authorizes production use separately after each step. Chapter 17 dependencies and M1 and M2 release criteria still apply.
+
+| Step | Scope | Acceptance evidence | Working days |
+|---|---|---|---:|
+| 1 · AP-11 | Transactional outbox, status view and manual release. Product drafts use a local test receiver. | JOB-01/02 with rollback, lost acknowledgement and competing workers. No duplicate effect. | 2–3 |
+| 2 · AP-12 | M-Con confirmations, invoices, corrections and withdrawals. Bind recipients and attachments to document revisions. | Simulate failure, reconcile delivery and verify evidence. The SMTP heartbeat does not test M-Con. | 2–3 |
+| 3 · Master data | Manufacturers, groups, products, variants, images, PDFs, suppliers, prices and margins. | Purchasing imports a price list, an operator checks margin and price, customers see approved items only. | 4–6 |
+| 4 · AP-14 | Existing customers, negotiated prices, terms, duplicate handling, CSV mapping and previews. | ALT-01/02 after AP-5 and O-40. Dry run and reconciliation before AP-6. | 3–5 |
+| 5 · Stock | Inventory, reservations, back orders and expiry. | Two customers compete for the last item. Only one reservation succeeds. | 3–5 |
+| 6 · Direct customers | Order, shipment, invoice, withdrawal, correction and open balances. | Approved accounts on invoice terms only. No public sign-up or online payment. | 5–8 |
+| 7 · AP-13 | Peppol via ecosio for incoming and outgoing invoices. | Verify PEP-01 and BEL-07/08 in the test network, including rejection and recovery. | 3–5 |
+| 8 · Role acceptance | Customer, prospect, supplier, warehouse, accounting and administrator. | Record browser steps, expected and actual results, journal references, recovery and open findings. | 5–7 |
+
+Allow 27–42 working days for these steps excluding partner delays, credentials and business decisions. This is not a launch date. Build the dashboard as order, revenue and task data become available. Verify service status, certificate expiry and searchable activity and error logs before operational acceptance. Test all views in German and English, light and dark, on narrow and wide screens. O-24 remains deferred.
+
+PPCShop 0.8.14 implements AP-11 for a local receiver. Real recipients still require their own adapters and reconciliation tests. [Operator guide](https://github.com/WPreier/PPCShop/blob/main/en/docs/ap11.md).
+
 ## 56 Consistency check and open decisions before starting direct customers
 
 Co-author: OpenAI Codex · 17.12.2026 · ShopPlan 1.0.38 and PPCShop 0.8.6
@@ -11211,6 +11230,10 @@ Only after your decision the points are included in the plan (then version 0.5.3
 ## Amendments
 
 From version 1.0.1 on: Any change, no matter who it comes from (Wolfgang Preier or other examiner), is documented here with Who, What and When and gets the next version number (Patch + 1).
+
+### 1.0.45 – 2026-12-21
+
+Co-author OpenAI Codex. Chapter 55 adds the administration roadmap, acceptance criteria and AP-11 lab status.
 
 ### 1.0.44 – 2026-12-20
 
