@@ -85,3 +85,9 @@ Die 16 Warteplätze im [ersten Lastversuch mit korrektem ID-Abgleich](https://gi
 Einzelmessungen im CI-System ohne HTTP-Frontend, Warenkorb, Zahlung oder echte Besucher. Der Mischwert p95 ist keine Checkout-Latenz. Der Test verwendet direkte Testverbindungen. TLS und wirksame Serverfristen werden separat geprüft. Offene Abnahme aus Abschnitt „Vergleich für ADR-36“ einschließlich D2-Unterbrechung, Feedlast, echter Belegung und Ressourcenmessung bleibt bestehen. Kein Beschluss zur Journalaufteilung.
 
 Aktualisierter Index mit PPCShop 015fb1d und ShopTest 4688632. 24 von 501 Szenarien in Testquellen referenziert, davon 21 von 431 A-Fällen. Die Strukturprüfung in tests/konsistenz.mjs kontrolliert zusätzlich die zehn CSV-Muster, ihre Verlinkung, Feldanzahl und synthetische Kundenwerte. Komplette Importabläufe sind noch nicht nachgewiesen.
+
+## Shoplab · 20.12.2026 · PPCShop 0.8.8
+
+SeDat liefert über Seda sechs Musterartikel aus. Der Browsertest prüft Suche, Filter, Sortierung, Mengen, Rechnungsvorschau und Abschluss bei 390 und 1366 Pixel Breite. Die Prüfung vom Arbeitsplatz über die öffentliche IP und den internen Port ersetzt keinen Test aus einem fremden Netz. Kein Auftragsdatensatz, keine Rechnung und keine Mail entstehen beim Abschluss.
+
+PostgreSQL 18 ist über einen privaten Socket angebunden. Zehn Migrationen und die Wiederherstellung im gleichen Cluster wurden geprüft. M-Con akzeptiert nur korrekt signierte Testaufträge mit X-MCon-Signature-Version 2 und verwirft die Testmail. Admin und M-Con bleiben intern. Offene Schritte sind die geschützte Passkey-Oberfläche, der echte Bestellablauf und die externe Sicherungsprobe. Zertifikat vor 20.03.2027 erneuern, Webhook zurückgestellt.

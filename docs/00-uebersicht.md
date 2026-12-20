@@ -1,6 +1,8 @@
 # 00 Übersicht
 
-Fassung 1.0.39 · Stand 17. Dezember 2026 · ersetzt 1.0.38
+Fassung 1.0.40 · Stand 20. Dezember 2026 · ersetzt 1.0.39
+
+> **1.0.40** · [Shoplab](https://github.com/WPreier/PPCShop/blob/main/docs/shoplab.md) mit PPCShop 0.8.8. Stand und offene Abnahmen in Kapitel 56.
 
 > **1.0.39** · Mumo bedingt zugelassen gemäß Kapitel 55. PPCShop 0.8.7 ergänzt den Mock für PPC-Seals gemäß Kapitel 49.
 

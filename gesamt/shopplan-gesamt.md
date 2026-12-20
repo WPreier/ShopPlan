@@ -1,4 +1,4 @@
-# ShopPlan 1.0.39 – Gesamtdokument
+# ShopPlan 1.0.40 – Gesamtdokument
 
 Automatisch erzeugt mit `gesamt/erzeugen.sh` aus den Einzeldateien dieses Repositorys. Maßgeblich sind die Einzeldateien; bei Abweichung gilt die Einzeldatei. Links zeigen auf die Einzeldateien im Repository.
 
@@ -6,7 +6,7 @@ Automatisch erzeugt mit `gesamt/erzeugen.sh` aus den Einzeldateien dieses Reposi
 
 Planung, Spezifikation und Dokumentation von **PPCShop**, dem selbst gebauten Webshop von PPC (Pilgersdorf) für IT-Komplettsysteme, Peripherie, Hosting und eigene Software-Abos.
 
-**Aktuelle Fassung: 1.0.39 vom 17. Dezember 2026** (in Prüfung; jede Änderung bekommt eine neue Versionsnummer und einen Eintrag im [CHANGELOG](../CHANGELOG.md))
+**Aktuelle Fassung: 1.0.40 vom 20. Dezember 2026** (in Prüfung; jede Änderung bekommt eine neue Versionsnummer und einen Eintrag im [CHANGELOG](../CHANGELOG.md))
 
 [Prüfergebnis, offene Entscheidungen und Startbedingungen](../docs/56-konsistenz.md) · [Technikentscheidung und Arbeitspakete der Phase 1](../docs/55-technik-phase-1.md) · [Risiken und CRA](../docs/51-abnahme.md) · [Rollenproben, automatischer Gesamttest und Termine](../docs/52-beratung-terminplan.md) · [Tiefenprüfung, Benchmark und KI-Terminplan](../docs/54-tiefenpruefung-benchmark-ki-plan.md)
 
@@ -91,7 +91,9 @@ Co-Autoren: OpenAI Codex, Google Antigravity (Gemini)
 
 ## 00 Übersicht
 
-Fassung 1.0.39 · Stand 17. Dezember 2026 · ersetzt 1.0.38
+Fassung 1.0.40 · Stand 20. Dezember 2026 · ersetzt 1.0.39
+
+> **1.0.40** · [Shoplab](https://github.com/WPreier/PPCShop/blob/main/docs/shoplab.md) mit PPCShop 0.8.8. Stand und offene Abnahmen in Kapitel 56.
 
 > **1.0.39** · Mumo bedingt zugelassen gemäß Kapitel 55. PPCShop 0.8.7 ergänzt den Mock für PPC-Seals gemäß Kapitel 49.
 
@@ -7580,6 +7582,12 @@ Einzelmessungen im CI-System ohne HTTP-Frontend, Warenkorb, Zahlung oder echte B
 
 Aktualisierter Index mit PPCShop 015fb1d und ShopTest 4688632. 24 von 501 Szenarien in Testquellen referenziert, davon 21 von 431 A-Fällen. Die Strukturprüfung in tests/konsistenz.mjs kontrolliert zusätzlich die zehn CSV-Muster, ihre Verlinkung, Feldanzahl und synthetische Kundenwerte. Komplette Importabläufe sind noch nicht nachgewiesen.
 
+### Shoplab · 20.12.2026 · PPCShop 0.8.8
+
+SeDat liefert über Seda sechs Musterartikel aus. Der Browsertest prüft Suche, Filter, Sortierung, Mengen, Rechnungsvorschau und Abschluss bei 390 und 1366 Pixel Breite. Die Prüfung vom Arbeitsplatz über die öffentliche IP und den internen Port ersetzt keinen Test aus einem fremden Netz. Kein Auftragsdatensatz, keine Rechnung und keine Mail entstehen beim Abschluss.
+
+PostgreSQL 18 ist über einen privaten Socket angebunden. Zehn Migrationen und die Wiederherstellung im gleichen Cluster wurden geprüft. M-Con akzeptiert nur korrekt signierte Testaufträge mit X-MCon-Signature-Version 2 und verwirft die Testmail. Admin und M-Con bleiben intern. Offene Schritte sind die geschützte Passkey-Oberfläche, der echte Bestellablauf und die externe Sicherungsprobe. Zertifikat vor 20.03.2027 erneuern, Webhook zurückgestellt.
+
 ## Neuheiten: Verfahren für Förderanträge (Förder-Baukasten)
 
 Stand: Plan 1.0.14, 9. Dezember 2026. Verantwortlich: Ing. Wolfgang Preier, Penguin Power Communication (PPC), Pilgersdorf.
@@ -11187,6 +11195,10 @@ Erst nach deiner Entscheidung werden die Punkte in den Plan übernommen (dann Fa
 ## Änderungen
 
 Ab Fassung 1.0.1 gilt: Jede Änderung, gleich von wem sie kommt (Wolfgang Preier oder weitere Prüfer), wird hier mit Wer, Was und Wann dokumentiert und bekommt die nächste Versionsnummer (Patch + 1).
+
+### 1.0.40 – 2026-12-20
+
+Co-Autor: OpenAI Codex. Shoplab mit Musterkatalog, TLS, Datenbankprobe und M-Con dokumentiert.
 
 ### 1.0.39 – 2026-12-17
 
