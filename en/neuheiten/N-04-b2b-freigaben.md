@@ -29,7 +29,7 @@ Large B2B platforms and purchasing systems know release workflows, often via pun
 7. **Deadlines:** Reminder after 2 working days, expiry after 14 days; dealer 2 working days.
 8. **Immediate acceptance** for trusted customers: normal cash register with all confirmations, then immediate automatic acceptance on account or SEPA withdrawal, without dealer approval.
 
-Graph: [Shares]](../../diagramme/18_freigaben.png).
+Graph: [Shares](../../diagramme/18_freigaben.png).
 
 ## 5. What's new about it
 

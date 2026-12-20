@@ -2,7 +2,7 @@
 
 # 31 Interface tests without partners, smoke test, risk and safety assessment
 
-> **Binding (since 1.0.5):** Each measure is now evaluated with "prevented / recognized / limited / audit / not reversible / status", a measure only reduces the risk when it is **tested** is. Three test levels per interface: simulation, partner test environment, controlled acceptance ([41]](41-architektur-sicherheit-pruefung.md), Sections 5 and 8).
+> **Binding (since 1.0.5):** Each measure is now evaluated with "prevented / recognized / limited / audit / not reversible / status", a measure only reduces the risk when it is **tested** is. Three test levels per interface: simulation, partner test environment, controlled acceptance ([41](41-architektur-sicherheit-pruefung.md), Sections 5 and 8).
 
 **Default (6.12.2026):** All external interfaces must also: **Without partner** The test can be tested. Each interface is equipped with a **Detailed and on-going examination of results** tested. Where necessary, manual intervention is allowed to complete the test. It may: **not** that a change in one place has no effect on other places. There must be at least one simplified test whether SEPA, Stripe, Apps, Database, Web, etc. work, or every change runs the complete test cycle.
 
@@ -12,14 +12,14 @@
 2. **Test in both directions:** Starting with this, the simulator checks what the shop sends (schema, mandatory fields, signature, amounts, order). In-depth, the simulator will provide answers, errors and feedback, and the test will check what the shop makes of it (journal, receipt, status, mail).
 3. **Recorded reality:** Every real answer from a partner from the test system is stored (without personal data) as a sample. The simulator responds with these patterns; if a partner changes its format, this is noticeable in the weekly partner smoke test.
 4. **Errors are part of the test:** each interface at least with time outrun, double delivery, false signature, incomplete response and late feedback.
-5. **No change is considered local.** Any change (code, configuration, dependency, database migration, operating system update, sedat or seda version, certificate, partner version) will resolve the **Smoke test of all functions** The Commission has not yet taken any action to ensure that the measures taken are implemented. **Since 1.0.2** If the fault is fixed (K1/K2) it is no longer a lock before delivery, but runs immediately afterwards; in red the relapse follows the pre-version ([36]](36-release-zyklus-rueckfall.md)).
+5. **No change is considered local.** Any change (code, configuration, dependency, database migration, operating system update, sedat or seda version, certificate, partner version) will resolve the **Smoke test of all functions** The Commission has not yet taken any action to ensure that the measures taken are implemented. **Since 1.0.2** If the fault is fixed (K1/K2) it is no longer a lock before delivery, but runs immediately afterwards; in red the relapse follows the pre-version ([36](36-release-zyklus-rueckfall.md)).
 
 ## Two stages
 
 | Stage | When | Contents | Duration (target) | Release |
 |---|---|---|---|---|
-| **Smoke test** | **after each change**, automatically on staging (for bug fixes K1/K2 after delivery, see [36]](36-release-zyklus-rueckfall.md)), additionally every 5 minutes in production as an active sample ([33](33-ueberwachung-statusseite.md)) | per interface **a** Run back and forth with check (table below), add web, account with passkey, search, shopping cart, write and read database, journal receipt, signage service, mail | under **10 minutes** | Change may remain on staging |
-| **Total test** | before each start, month release and conversion, every night, and in case of bug fixes only if reference is made to other parts ([36]](36-release-zyklus-rueckfall.md)) | complete sequence from [26](26-gesamttest.md) with all scenarios | less than 2 hours | Rollout allowed |
+| **Smoke test** | **after each change**, automatically on staging (for bug fixes K1/K2 after delivery, see [36](36-release-zyklus-rueckfall.md)), additionally every 5 minutes in production as an active sample ([33](33-ueberwachung-statusseite.md)) | per interface **a** Run back and forth with check (table below), add web, account with passkey, search, shopping cart, write and read database, journal receipt, signage service, mail | under **10 minutes** | Change may remain on staging |
+| **Total test** | before each start, month release and conversion, every night, and in case of bug fixes only if reference is made to other parts ([36](36-release-zyklus-rueckfall.md)) | complete sequence from [26](26-gesamttest.md) with all scenarios | less than 2 hours | Rollout allowed |
 | Partner smoke test | weekly and before each start | The same runs against the **Partner test systems**where they exist | less than 30 minutes | Note, no blocking reason; deviation will ticket |
 
 There is no abbreviation ("test the changed only") in the smoke test; it is cheap enough to run always. For fixes the rule from [36] applies since 1.0.2](36-release-zyklus-rueckfall.md): Unit basic tests before delivery, smoke test after delivery.

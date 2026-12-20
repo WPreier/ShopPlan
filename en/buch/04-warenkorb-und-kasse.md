@@ -40,7 +40,7 @@ If the customer clicks on "Order with payment obligation", the shop will charge 
 
 No one orders anything like that except he saw. This is also required by the law: shortly before ordering, the total price must be clearly visible with all costs, and the button must say that you have to pay ([AT-FAGG] § 8, [EU-VRRL] Art. 8).
 
-![Kasse]](../../diagramme/13_kasse_ablauf.png)
+![Kasse](../../diagramme/13_kasse_ablauf.png)
 
 ## When the price changes
 

@@ -11,7 +11,7 @@
 | Address | `www.ppcshop.online/offen/` (statically via sedat-web and seda), link "Openness and security" in the foot of each page and in the app |
 | Registration, cookies | none |
 | Source | List `oeffentlich/` in the repository PPCShop; ppc-sitegen creates the pages with each release |
-| GitHub | The same content is in the repository and is readable there without logging in; additionally in the local backup ([30]](30-lokale-sicherung.md)) |
+| GitHub | The same content is in the repository and is readable there without logging in; additionally in the local backup ([30](30-lokale-sicherung.md)) |
 | Content license | **CC0 1.0** (public limited liability), indicated on each page (O-44) |
 | Machine readable | each list additionally as JSON; update recording additionally as atom feed |
 | Signature | each version of the page is part of the signed page generation; the manifesto with Ed25519 and ML-DSA-65 is available |
@@ -24,14 +24,14 @@
 | **Products with digital elements** | List of all your own software products (shop services, installable web app, later PPC app iOS/Android, admin app, software subscriptions) with version, purpose, **Support period** (date until which security updates are guaranteed) | `oeffentlich/produkte.toml` |
 | **Report vulnerabilities** | Reporting path, encryption of the message (public key), response times, rules of coordinated disclosure, thanks | `SECURITY.md`, `/.well-known/security.txt` (RFC 9116) |
 | **Safety instructions** | any fixed vulnerability with date, affected versions, severity, remedy; machine readable as CSAF 2.0 | `oeffentlich/hinweise/` |
-| **SBOM** | Each release and product is signed as CycloneDX (JSON), plus VEX (OpenVEX, CSAF), SLSA origin and public part of the security file ([46]](46-lieferkette-sicherheitsnachweise.md)) | CI, `ppc-nachweis` |
+| **SBOM** | Each release and product is signed as CycloneDX (JSON), plus VEX (OpenVEX, CSAF), SLSA origin and public part of the security file ([46](46-lieferkette-sicherheitsnachweise.md)) | CI, `ppc-nachweis` |
 | **Update Record** | **any** Release of each product: date and time, version, changes, security relevance, checksum, signature, link to the Git stand; and any change in the configuration of the production that affects customers (e.g. The first is the TLS group, which is a group of TLS groups. | `CHANGELOG.md` per component, release protocol of ppc-pubd |
 | **Conformity** | as soon as necessary (from 11.12.2027): EU declaration of conformity per product, reference to technical documentation | `oeffentlich/konformitaet/` |
 | **Labelling and seals** | what every label in the shop means (CE, WEEE-Tonne, battery, energy label, charger pictogram, shelf life label), which seals PPC (journal tag seal, quality label), how to check it (ppc-verify) | `oeffentlich/kennzeichnung.md` |
 | **Journal seal** | all public day seals with test instructions ([06](06-journal.md)) | ppc-ledger |
 | **Legal basis** | **only references**: Short name, location, link to the original source (EUR-Lex with CELEX, RIS with legal number), state of call, SHA-256 of the retrieved text; no copy of the texts | `recht/quellen.tsv`, `texte/MANIFEST.tsv` |
 | **Own legal texts** | GTC, withdrawal notice, privacy policy etc. are in public in the shop anyway; here with all previous versions and date | `inhalte/recht/` |
-| **Cryptography** | the method used per compound, the proportion of classical relapsed compounds (from [14]](14-sicherheit-pqc.md)), public signature key | Key figures |
+| **Cryptography** | the method used per compound, the proportion of classical relapsed compounds (from [14](14-sicherheit-pqc.md)), public signature key | Key figures |
 | **Operating condition** | Link to the status page ([33](33-ueberwachung-statusseite.md)) | – |
 
 **Never in public:** Secrets, access data, internal addresses and computer names, personal data, contents of open (not yet fixed) vulnerabilities until coordinated publication.

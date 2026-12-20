@@ -36,11 +36,11 @@ Stand: 5. ==References== ==References====External links== This collection assign
 | 11.12.2027 | Cyber Resilience Act fully applicable | own software: security requirements, SBOM, conformity; dealer requirements for hardware |
 | 2027 | Let's Encrypt: Merkle Tree Certificates productive | Switch to post-quantity-secure certificates (sedat and sedat-kern) |
 | 12.09.2025 / 12.09.2026 | Data Regulation (Data Act): Information requirements for the sale of connected products; Design requirements for products placed on the market from 12.9.2026 | Mandatory block "Data access" for networked products from manufacturer specifications (O-64 test) |
-| 1.10.2026 | Right to repair (RL (EU) 2024/1799), implemented by the Goods Repair Directive Implementation Act (BGBl I 60/2026; KSchG, VGG, VBKG) | Extension of the guarantee by one year if the consumer chooses improvement ([10]](../docs/10-rueckgaben-guthaben.md)); European repair form (30 days binding) if PPC offers repairs; repair obligations only for manufacturers or replacement importers and distributors of certain product groups (V-41) |
+| 1.10.2026 | Right to repair (RL (EU) 2024/1799), implemented by the Goods Repair Directive Implementation Act (BGBl I 60/2026; KSchG, VGG, VBKG) | Extension of the guarantee by one year if the consumer chooses improvement ([10](../docs/10-rueckgaben-guthaben.md)); European repair form (30 days binding) if PPC offers repairs; repair obligations only for manufacturers or replacement importers and distributors of certain product groups (V-41) |
 | ongoing | Ecodesign Regulation (EU) 2024/1781: Prohibition of destruction of unsold goods shall not apply to micro and small enterprises; digital product passport per product group as soon as delegated acts apply | Product pass link per item |
 | ongoing | NIS-2 and Austrian implementation: PPC is not expected to be included as a micro-enterprise (computer centre services only from medium size) | The Commission has also taken the view that the measures in question are not compatible with the common market.](../docs/32-selbstangriff-sicherheit.md) are valid anyway |
 | ongoing | Digital Services Act: the shop is not a platform (no foreign dealers), only general obligations for brokerage services are considered | Test O-64 |
-| 01.10.2026 | **NISG 2026** (Austrian implementation of NIS-2) in force | PPC is not expected to be included as a micro-enterprise; many corporate clients do, and they pass on obligations to suppliers; basis for the Digital Twin subscription ([37]](../docs/37-servicedienste-ideen.md)) |
+| 01.10.2026 | **NISG 2026** (Austrian implementation of NIS-2) in force | PPC is not expected to be included as a micro-enterprise; many corporate clients do, and they pass on obligations to suppliers; basis for the Digital Twin subscription ([37](../docs/37-servicedienste-ideen.md)) |
 | 01.07.2030 | Structured E-bill for intra-Community B2B transactions (Vida) | Invoices to EU companies as EN 16931 (UBL via Peppol, embedded as Factur-X), issue within 10 days, notification in almost real time instead of summary notification; prepared from launch ([12](../docs/12-buchfuehrung-bmd.md)) |
 
 ## Obligations and implementation
@@ -55,7 +55,7 @@ The column "Implementation" refers to chapter in [`docs/`](../../docs).
 | New information from 27.9.2026: harmonised notice regarding the legal warranty, manufacturer's label for commercial durability warranty, software updates, repairability, as far as available from the manufacturer | Directive (EU) 2024/825, DVO (EU) 2025/1960, FAGG/KSchG idF VerbRÄG 2026 (BGBl I 59/2026, in force part 27.9., part 1.10.2026) | Mandatory blocks in the product template; fields in the catalogue ([03](../docs/03-webseiten-seda.md), [07](../docs/07-import-preis.md)) |
 | Order button clearly labeled | § 8 Abs 2 FAGG | "Ordering payment |
 | Input errors can be corrected before sending, confirm access | §§ 9–11 ECG | Summary with "Change, immediate receipt confirmation" |
-| Confirmation on permanent medium | § 7 Abs 3 FAGG | PDF/A with GTC, information, form about M-Con; .eml-Hash in the Journal ([11]](../docs/11-support-nachverfolgung.md)) |
+| Confirmation on permanent medium | § 7 Abs 3 FAGG | PDF/A with GTC, information, form about M-Con; .eml-Hash in the Journal ([11](../docs/11-support-nachverfolgung.md)) |
 | 14 days resignation, model instruction and model form | Sections 11–13 FAGG, Annex I | Legal texts, account, return process ([10](../docs/10-rueckgaben-guthaben.md)) |
 | Cancellation button (online withdrawal function) from 1.10.2026 | § 13a FAGG idF VerbRÄG 2026 (BGBl I 59/2026), RL (EU) 2023/2673 | Page "Revoking Contract" `konto.ppcshop.online` without registration, confirmation "Confirm a revocation", immediate confirmation of receipt by mail with date ([04](../docs/04-dienste-api-mcp.md), [10](../docs/10-rueckgaben-guthaben.md)) |
 | Reimbursement within 14 days, equal means of payment | § 14 FAGG | Refund only by bank transfer (pain.001 via EBICS), for card/eps with express agreement "Refund to my bank account" (R-41, O-49); balances only by express choice |
@@ -92,17 +92,17 @@ The column "Implementation" refers to chapter in [`docs/`](../../docs).
 | Product liability; Dealer is liable if he does not mention manufacturer or supplier | PHG, ab 9.12.2026 PHG 2026 (RL 2024/2853) | Journal stores supplier and charge per unit, information possible at any time |
 | Retention of electrical waste and waste batteries in distance sales, information in the shop | EAEC Regulation § 5, Battery Ordinance | Note in the shopping cart, return when delivery; check participation in the ARGE mail order |
 | Licensing packaging, PPWR conformity | Packaging Regulation 2014, Regulation (EU) 2025/40 | Licensing of shipping packages, packing collection, no packages to EU countries |
-| Disposal against flat rate (from 10 kg 50 €) and withdrawal beyond the legal dealer withdrawal: Obligations as waste owner or collector (recordings, if applicable. Permission under § 24a AWG), handover only to authorized collectors/handlers | AWG 2002, EAG-VO | Clearing the demarcation (O-76); handover-proof per device in the journal ([10]](../docs/10-rueckgaben-guthaben.md)) |
+| Disposal against flat rate (from 10 kg 50 €) and withdrawal beyond the legal dealer withdrawal: Obligations as waste owner or collector (recordings, if applicable. Permission under § 24a AWG), handover only to authorized collectors/handlers | AWG 2002, EAG-VO | Clearing the demarcation (O-76); handover-proof per device in the journal ([10](../docs/10-rueckgaben-guthaben.md)) |
 | Warranty, contract law in general (goods purchase and digital content directive implemented in the VGG; ABGB for companies and services) | RL (EU) 2019/771, RL (EU) 2019/770, VGG, ABGB §§ 922 ff | GTC R-02/R-03, deadlines per unit from the Journal |
-| **Manufacturer obligations when purchased from abroad** (new 1.0.2): who first places electrical appliances, batteries or packaged goods on the market in Austria is considered a manufacturer or manufacturer. Self-importer: registration in EDM, participation in a collection and recovery system, reports | EAEC Regulation, Battery Regulation, Packaging Regulation | per distributor, record whether it is registered in AT; otherwise, obligations for PPC (O-74, [USP]](https://www.usp.gv.at/themen/betrieb-und-umwelt/abfallrecht/weitere-informationen-abfallrecht/abfall-und-produktregelungen/elektroaltgeraete/elektroaltgeraete-hersteller-eigenimporteure-haendler.html)) |
-| **Storage media remuneration** (new 1.0.2): who first commercializes storage media (PCs, laptops, hard drives, mobile phones) in Austria, pays to austro mechana; other dealers are liable such as guarantor and payer; report quarterly | § 42b UrhG | for foreign origin, notification and payment by PPC; recovery possible on export and non-private use; field ‘SPV contain yes/no' per supplier (O-74, [WKO]](https://www.wko.at/handel/maschinen-technologie/urheberrecht-festplattenabgabe-speichermedienverguetung)) |
+| **Manufacturer obligations when purchased from abroad** (new 1.0.2): who first places electrical appliances, batteries or packaged goods on the market in Austria is considered a manufacturer or manufacturer. Self-importer: registration in EDM, participation in a collection and recovery system, reports | EAEC Regulation, Battery Regulation, Packaging Regulation | per distributor, record whether it is registered in AT; otherwise, obligations for PPC (O-74, [USP](https://www.usp.gv.at/themen/betrieb-und-umwelt/abfallrecht/weitere-informationen-abfallrecht/abfall-und-produktregelungen/elektroaltgeraete/elektroaltgeraete-hersteller-eigenimporteure-haendler.html)) |
+| **Storage media remuneration** (new 1.0.2): who first commercializes storage media (PCs, laptops, hard drives, mobile phones) in Austria, pays to austro mechana; other dealers are liable such as guarantor and payer; report quarterly | § 42b UrhG | for foreign origin, notification and payment by PPC; recovery possible on export and non-private use; field ‘SPV contain yes/no' per supplier (O-74, [WKO](https://www.wko.at/handel/maschinen-technologie/urheberrecht-festplattenabgabe-speichermedienverguetung)) |
 
 ### Tax, supporting documents, storage
 
 | Obligation | Basis | Transposition |
 |---|---|---|
 | Invoice characteristics, sequential number | § 11 UStG | ppc-core, number in the same transaction as the journal event |
-| Unchangeable, timely records | § 131 BAO, § 190 UGB | Journal ([06]](../docs/06-journal.md)) |
+| Unchangeable, timely records | § 131 BAO, § 190 UGB | Journal ([06](../docs/06-journal.md)) |
 | Storage 7 years, scans allowed | § 132 BAO, § 212 UGB | WORLD archive |
 | Intra-Community supply | Art 6, 7 Single Market Regulation UStG, Art 28 UStG (UID) | UID level 2, proof of delivery, invoice note, CM |
 | Structured E-bill for ig B2B from 1.7.2030 | RL (EU) 2025/516 | EN-16931 already available ([12](../docs/12-buchfuehrung-bmd.md)) |
@@ -112,7 +112,7 @@ The column "Implementation" refers to chapter in [`docs/`](../../docs).
 
 | Obligation | Basis | Transposition |
 |---|---|---|
-| Data protection, information, deletion, AV contracts | DSGVO, DSG | Pseudonym in the Journal, delete workflow, contracts with stripe, delivery services, archive ([22]](../docs/22-datenschutz.md)) |
+| Data protection, information, deletion, AV contracts | DSGVO, DSG | Pseudonym in the Journal, delete workflow, contracts with stripe, delivery services, archive ([22](../docs/22-datenschutz.md)) |
 | Cookies only with consent, except technically necessary | § 165 Abs 3 TKG 2021 | only session cookie, no banner necessary |
 | Reporting of active vulnerabilities in own software (24 h / 72 h / completion) since 11.9.2026; full obligations from 11.12.2027 | VO (EU) 2024/2847 (CRA) | Process in [14](../docs/14-sicherheit-pqc.md); SBOM, signed releases |
 | Note when interacting with AI | Art 50 KI-VO | Support Assistant is identified ([11](../docs/11-support-nachverfolgung.md)) |
@@ -143,7 +143,7 @@ Individual provisions from RIS (VGG § 7 and § 10, ZaDiG 2018, EAG-VO, Verpacku
 - ViDA
 - Energy label for displays
 
-The original texts are downloaded (58 files, Drive folder ShopPlan, `recht/texte`). **The comparison of each line above with the downloaded original texts is task in the preliminary point V-09** (see [Implementation plan]](../docs/17-umsetzungsplan.md)), the texts to be written from them are listed in [24 legal texts].](../docs/24-rechtstexte.md). Each change in the plan will be accompanied by this table.
+The original texts are downloaded (58 files, Drive folder ShopPlan, `recht/texte`). **The comparison of each line above with the downloaded original texts is task in the preliminary point V-09** (see [Implementation plan](../docs/17-umsetzungsplan.md)), the texts to be written from them are listed in [24 legal texts].](../docs/24-rechtstexte.md). Each change in the plan will be accompanied by this table.
 
 ## Balance (7.12.206)
 
@@ -158,6 +158,6 @@ Question by Wolfgang Preier (7.12.2026): Are all the existing legal texts incorp
 | Loaded on 8.12.2026 | Data Act, Right to repair, Ecodesign Regulation, NIS-2 Directive, DSA, NISG 2026 (20013065), Copyright Law, Freight Transport Act (10007643), AZG, ArbVG, AVRAG (O-64 completed) |
 | Not yet consolidated in RIS | Product Liability Act 2026 (implementation of Directive 2024/2853; draft in review until 12.11.2026, planned from 9.12.2026): after notification `AT-PHG` reload (V-40) |
 | Further clarification | Registration: Online payments and transfers are not likely to be affected; only if each card is collected on site (O-75, tax advice) |
-| No laws, but necessary | GTC templates of the WKO and FEEI ([24]](../docs/24-rechtstexte.md)), WKO leaflets on revocation button, EAG-VO and storage media remuneration |
+| No laws, but necessary | GTC templates of the WKO and FEEI ([24](../docs/24-rechtstexte.md)), WKO leaflets on revocation button, EAG-VO and storage media remuneration |
 
 After reloading (`herunterladen.sh` ==References== `.ps1`, "check" code with status "check" in RIS) this table is updated.

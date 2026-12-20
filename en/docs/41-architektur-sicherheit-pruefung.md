@@ -4,7 +4,7 @@
 
 ## Decision of 20.12.2026 · Co-author OpenAI Codex
 
-This rule replaces the previous web sharings of Levels 3 and 4. Accounts and passkeys are managed at the local server console. Only binding a previously approved passkey by one-time code remains possible in the browser. The administration via SSH is blocked in the CLI. Third misdemeanor locks ten minutes. The tenth lock remains until manual release and creates an email and ticket task. [Operating manual](https://github.com/WPreier/PPCShop/blob/main/docs/console.md). The course of events so far is historical. The other technical approvals remain to be treated separately.
+Access management is restricted to the local server console. This decision supersedes the earlier level 3 and 4 web approvals for accounts and passkeys. The browser may bind a passkey only with a single-use code issued by the console. The CLI rejects SSH sessions. Three consecutive failed sign-ins trigger a ten-minute lock. The tenth lock requires manual intervention and queues an email and a helpdesk ticket. See the [operator guide](https://github.com/WPreier/PPCShop/blob/main/en/docs/console.md). The old access management workflow below is historical. Other business approvals remain separate.
 
 New in 1.0.5 (test RV-006 to RV-012, RV-018 to RV-030). Where earlier chapters say otherwise, this chapter applies. The authorities concerned in the old chapters refer here.
 

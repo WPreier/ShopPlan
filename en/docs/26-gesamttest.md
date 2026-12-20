@@ -2,7 +2,7 @@
 
 # 26 Fully automatic complete test with virtual systems
 
-> **Binding (since 1.0.5):** When the full overall test is required, the test is based on Chapter 36 and the test is based on the range ([41]](41-architektur-sicherheit-pruefung.md), Section 7); before each start, it remains mandatory. Tests of mobile apps rest until the apps are built. External interfaces in addition in the test stages T2 and T3.
+> **Binding (since 1.0.5):** When the full overall test is required, the test is based on Chapter 36 and the test is based on the range ([41](41-architektur-sicherheit-pruefung.md), Section 7); before each start, it remains mandatory. Tests of mobile apps rest until the apps are built. External interfaces in addition in the test stages T2 and T3.
 
 **Default (6.12.2026):** All programs and apps must: **fully automatic in its entirety** The complete process with a virtual customer, admin, product, package and a virtual payment, as if they were real. The surfaces, Android and iPhone app are also tested on virtual systems. If there is no virtual test system for one part, the test is **suspended and documented**Until there is one, or PPC programs and checks one itself. **Each rollout of each change must pass the overall test at least once successfully.**
 
@@ -59,7 +59,7 @@ A run starts with an empty, freshly mounted staging environment and ends with a 
 
 | Rule | Contents |
 |---|---|
-| Release | No start, month release or conversion without a completely successful overall run for exactly this stand; the release in the admin app refers to the report. Fixed errors (K1/K2) only need it if you have a reference to other parts ([36]](36-release-zyklus-rueckfall.md)). |
+| Release | No start, month release or conversion without a completely successful overall run for exactly this stand; the release in the admin app refers to the report. Fixed errors (K1/K2) only need it if you have a reference to other parts ([36](36-release-zyklus-rueckfall.md)). |
 | Tests suspended | If a virtual system is missing, the test is **suspended** The Commission has been working on this subject since the end of the year. Tests suspended appear in each report above. |
 | No Disable | A failed test must not be switched off to get a release. |
 | Same IDs | The overall test uses the scenario IDs from [tests/scenarios.md](../tests/szenarien.md). |
@@ -74,7 +74,7 @@ A run starts with an empty, freshly mounted staging environment and ends with a 
 | Android emulator | Linux-VM with nested virtualization (KVM) in the Proxmox cluster |
 | WPF surface | Windows VM |
 | Control | a test leader (`ppc-testlauf`, Rust) in the repository `ShopTest`, the staging builds up, the processes start parallel and the report writes |
-| Trigger | every month release and conversion candidate, every night, relapse test for major versions ([36]](36-release-zyklus-rueckfall.md)) |
+| Trigger | every month release and conversion candidate, every night, relapse test for major versions ([36](36-release-zyklus-rueckfall.md)) |
 
 ## Schedule
 

@@ -101,7 +101,7 @@ The most common reason for rejection according to the FFG is **Underrated develo
 | AP7 | optional: AI-accompanying texts for releases and offers, numerical verification of the result | M6 (month 11): Test set passed | 120 |
 | | **Total** (excluding AP7: 1.440) | | **1.560** |
 
-The hourly values follow the plan: Module weeks × 2 ([Ch. 17]](../../docs/17-umsetzungsplan.md)).
+The hourly values follow the plan: Module weeks × 2 ([Ch. 17](../../docs/17-umsetzungsplan.md)).
 
 ## 4. Resources
 
@@ -159,10 +159,10 @@ Note: Counting at the FFG **Actual** Personnel costs according to cost guide, no
 
 ## 7. Supplements to the cost plan
 
-- **Demarcation to NLnet:** Journal with seals (NLnet A), supply chain tracking (NLnet B) and simulators (NLnet C) are **not** Part of this application; this project **uses** They. Each hour is assigned exactly to one application; the time recording is carried out by the AP-Kürzel and the application ([Technical description §11]](../technische-gesamtbeschreibung.md)).
+- **Demarcation to NLnet:** Journal with seals (NLnet A), supply chain tracking (NLnet B) and simulators (NLnet C) are **not** Part of this application; this project **uses** They. Each hour is assigned exactly to one application; the time recording is carried out by the AP-Kürzel and the application ([Technical description §11](../technische-gesamtbeschreibung.md)).
 - **Own benefits before start of project** (sedat, seda, plan) are not eligible and not included.
 - «In detail, justify the costs involved.»
 
 ## Sources
 
-[T-16], [T-29], [T-31], [T-32], [T-44], [T-45] in [source directory]](../../quellen/README.md).
+[T-16], [T-29], [T-31], [T-32], [T-44], [T-45] in [source directory](../../quellen/README.md).

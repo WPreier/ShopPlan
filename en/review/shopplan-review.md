@@ -522,10 +522,10 @@ Sections 1 to 9 show the status of the test from 5.12.2026 and remain unchanged.
 - MCP and APIs do not run over sedat, but as their own services; the substructure is a local clone of sedat parts (`sedat-kern`).
 - Delivery PWA only online, no local data; handover by QR code with signature of the recipient or parking with photo.
 - CurdCMS and other projects are not included (except for the external ticket system for tickets).
-- Customer account with all activities, purchases, receipts, tickets and devices with serial numbers, at least 7 years ([20]](../docs/20-kundenkonto.md)).
+- Customer account with all activities, purchases, receipts, tickets and devices with serial numbers, at least 7 years ([20](../docs/20-kundenkonto.md)).
 - Price comparison feeds and crawlers for market prices ([21](../docs/21-marketing.md), [07](../docs/07-import-preis.md); Packages of products with automatic pricing; compatibility check.
 - Public seals; the whole shop and documentary will be open source.
-- Newsletters and alarms with double opt-in, can be ordered at any time without a request; statistics from logs, no cookies except absolutely necessary ([22]](../docs/22-datenschutz.md)).
+- Newsletters and alarms with double opt-in, can be ordered at any time without a request; statistics from logs, no cookies except absolutely necessary ([22](../docs/22-datenschutz.md)).
 - Discounts per payment type, item, group and customer are visible everywhere; delivery forecast for product and shopping cart.
 - Data erasure and disposal: devices free of charge, PCs after effort.
 - Order interface for companies later via a signed MCP (O-31).
@@ -533,7 +533,7 @@ Sections 1 to 9 show the status of the test from 5.12.2026 and remain unchanged.
 
 ### 10.3 Answers to the information gaps
 
-Quantities, company data, customer mix (90 % companies), banks (EBICS, start with the savings bank), subscriptions and hosting, payment methods with non-payment lock and EU-OSS are available in [01]](../docs/01-anforderungen.md), [08](../docs/08-zahlung.md) and [19](../docs/19-abos-hosting.md) The The gaps L-01 to L-18 are planned in chapters 07 to 24. O-27 is clear: up to 100,000 € turnover per year (Wolfgang Preier, 6.12.2026).
+Quantities, company data, customer mix (90 % companies), banks (EBICS, start with the savings bank), subscriptions and hosting, payment methods with non-payment lock and EU-OSS are available in [01](../docs/01-anforderungen.md), [08](../docs/08-zahlung.md) and [19](../docs/19-abos-hosting.md) The The gaps L-01 to L-18 are planned in chapters 07 to 24. O-27 is clear: up to 100,000 € turnover per year (Wolfgang Preier, 6.12.2026).
 
 ## 11. Comparison with the common shop systems in Europe (starting from version 0.0.4)
 

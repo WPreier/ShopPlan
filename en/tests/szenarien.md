@@ -223,7 +223,7 @@ Each scenario has an ID, a priority (A = must be green before start, B = before 
 | SKA-02 | A | Service nodes do not respond, request is repeated on other nodes | exactly one order (idempotency) |
 | SKA-03 | A | Head of ppc-ledger fails during work | other node takes over within seconds, journal complete, ppc-verify green |
 | SKA-04 | A | 1,000 jobs in the queue, three service nodes | each order is done exactly once |
-| SKA-05 | B | Operating error deletes data (staging) | Recovery to the time before the error, ppc-verify green; no automatic switching ([40]](../docs/40-ausfallmodell-integritaet.md)) |
+| SKA-05 | B | Operating error deletes data (staging) | Recovery to the time before the error, ppc-verify green; no automatic switching ([40](../docs/40-ausfallmodell-integritaet.md)) |
 | SKA-06 | B | new generation of pages, an edge node not accessible | The remaining switch, the missing one is taken from the DNA until it equals |
 
 ## Customer app (APP), later
@@ -632,7 +632,7 @@ Each variant has its own automatic run ([52](../docs/52-beratung-terminplan.md))
 | RAU-27 | A | IF-27 Klarna about Stripe in test mode | Order, status, cancellation, double message and refund agreed |
 | RAU-28 | A | IF-28 PayPal via Stripe in test mode | Order, status, cancellation, double message and refund agreed |
 
-## Technology and direct customer start [Chapter 55]](../docs/55-technik-phase-1.md)
+## Technology and direct customer start [Chapter 55](../docs/55-technik-phase-1.md)
 
 | ID | P | Procedure | Expectation |
 |---|---|---|

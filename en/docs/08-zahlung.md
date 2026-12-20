@@ -78,8 +78,8 @@ Credit cards run across stripe in all phases. The following information will onl
 
 1. The cashier shall transfer: `ppc-pay` and the plugin `pay-stripe` a checkout session, the customer pays on the page of Stripe.
 2. Stripe reports via webhook `ppc-payhook`; the signature checks the plugin.
-3. `ppc-pay` asks about the status of Stripe's plugin before payment_ENGESANGES is made. Double webhooks prevent permanent clarity (`anbieter`, `ereignis_id`) in PostgreSQL ([40]](40-ausfallmodell-integritaet.md)).
-4. Refunds preferred as a transfer when agreed; otherwise via stripe to the original payment method (see below and [42]](42-geschaeftsregeln-ablaeufe.md)).
+3. `ppc-pay` asks about the status of Stripe's plugin before payment_ENGESANGES is made. Double webhooks prevent permanent clarity (`anbieter`, `ereignis_id`) in PostgreSQL ([40](40-ausfallmodell-integritaet.md)).
+4. Refunds preferred as a transfer when agreed; otherwise via stripe to the original payment method (see below and [42](42-geschaeftsregeln-ablaeufe.md)).
 5. Payouts and fees read ppc-core daily. Stripe is a separate account in the accounting.
 
 ## SEPA via EBICS
@@ -126,7 +126,7 @@ Interest on late payments: Companies 9.2 % points above the base rate (§ 456 UG
 |---|---|
 | Purchase of invoices blocked | Phase 1 no order, only remaining permissible routes in phase 2 |
 | Order lock | no new orders; account, receipts and revocation remain available |
-| Performance lock (Abo, hosting) | The service is provided after notice (deadline according to contract, e.g. 7 days); data are retained; colocation: access and grid is blocked, electricity remains ([19]](19-abos-hosting.md)) |
+| Performance lock (Abo, hosting) | The service is provided after notice (deadline according to contract, e.g. 7 days); data are retained; colocation: access and grid is blocked, electricity remains ([19](19-abos-hosting.md)) |
 
 Locking automatically sets ppc-core according to rule or PPC manually; each lock and unlock is a journal event with reason. After payment is received, the system will be automatically unlocked.
 

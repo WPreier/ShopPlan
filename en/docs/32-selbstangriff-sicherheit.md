@@ -13,7 +13,7 @@
 | **Restart** | within **24 hours**, Target 8 hours | Rebuild all VMs from scripts, signed binaries and backups; check with ppc-verify; exercise quarterly with stopwatch |
 | **Read-only operation** | at the touch of a button | Catalogue, account and receipts readable, no orders, no payments; for cases where write-ways are suspicious |
 
-The aim is to keep an attack at worst a shutdown with restart. **Correction 1.0.5:** That's a target, not a guarantee. Ein **Data outflow** cannot be reversed by a backup, and the values "with bulwark" below apply only when the measure **tested** is ([41]](41-architektur-sicherheit-pruefung.md)Section 5).
+The aim is to keep an attack at worst a shutdown with restart. **Correction 1.0.5:** That's a target, not a guarantee. Ein **Data outflow** cannot be reversed by a backup, and the values "with bulwark" below apply only when the measure **tested** is ([41](41-architektur-sicherheit-pruefung.md)Section 5).
 
 ## Rating by attacker
 
@@ -56,7 +56,7 @@ Scale as in [31](31-schnittstellentests-risiko.md): Entry (E) and effect (A) 1 t
 | **Objective** | Hard drives, admin PC, delivery phone, personal PC with local backup or backup data carrier steal or read; manipulate device in data center |
 | **Necessary** | Intrusion or unattended access |
 | **Without bulwark** | E 1, A 5 |
-| **Consignments** | Data carriers in the data center encrypted (Ceph with encryption in sleep state or LUKS); PCs with BitLocker, TPM and PIN; mobile phone with device lock, device keys in Secure Enclave and P.C. StrongBox, lock from the admin app; key of the signing service only encrypted, unlock when starting via Clevis/Tang (O-32); external backups encrypted ([30]](30-lokale-sicherung.md)) Theft of a device → Lock passkey and device keys in the admin app |
+| **Consignments** | Data carriers in the data center encrypted (Ceph with encryption in sleep state or LUKS); PCs with BitLocker, TPM and PIN; mobile phone with device lock, device keys in Secure Enclave and P.C. StrongBox, lock from the admin app; key of the signing service only encrypted, unlock when starting via Clevis/Tang (O-32); external backups encrypted ([30](30-lokale-sicherung.md)) Theft of a device → Lock passkey and device keys in the admin app |
 | **With bulwark** | E 1, A 2 |
 
 ### 5. External (attackers from the Internet)
@@ -116,7 +116,7 @@ The implementation in the data center is a matter of PPC (E-12); the plan only s
 | **each quarter** | **Attack day**: Each attacker from this list is played by hand (rolling order), including physical (office) and management access; then restart exercise with stopwatch | Staging, office, data center | Checklist in the repository |
 | **every year** | Third party examination (Community information on: `SECURITY.md`, optional external test) | – | – |
 
-Rules: Only reading and announcing attacks on production; each find will be a ticket with severity, time limit and test that will recognize it in the future; results (after correction) will appear on the transparency side ([29]](29-transparenz-cra.md)).
+Rules: Only reading and announcing attacks on production; each find will be a ticket with severity, time limit and test that will recognize it in the future; results (after correction) will appear on the transparency side ([29](29-transparenz-cra.md)).
 
 Scenarios: ANG-01 to ANG-10 in [tests/scenarios.md](../tests/szenarien.md).
 

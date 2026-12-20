@@ -2,9 +2,9 @@
 
 # 37 Service Services: System Directory, Zero Touch Reorder, AI Offer Configurator
 
-> **Binding (since 1.0.5):** The "Digital Twin" is now **‘PPC system directory** (Lifecycle and safety overview); Green/Orange/Red/**Grey** with date and source of the last test ([42]](42-geschaeftsregeln-ablaeufe.md), section 10). The report no longer contains its own hash; it is checked by a separate signed manifesto ([40]](40-ausfallmodell-integritaet.md)). New ideas are in the [Extension catalogue](43-erweiterungskatalog.md).
+> **Binding (since 1.0.5):** The "Digital Twin" is now **‘PPC system directory** (Lifecycle and safety overview); Green/Orange/Red/**Grey** with date and source of the last test ([42](42-geschaeftsregeln-ablaeufe.md), section 10). The report no longer contains its own hash; it is checked by a separate signed manifesto ([40](40-ausfallmodell-integritaet.md)). New ideas are in the [Extension catalogue](43-erweiterungskatalog.md).
 
-**Default (7.12.2026):** Three ideas are planned. All three build on existing parts: device file with serial numbers ([20](20-kundenkonto.md)), update periods according to VGG and CRA ([24]](24-rechtstexte.md)), DYMO labels ([09](09-lieferung.md)), packages and storage ([07](07-import-preis.md), [35](35-verkauf-firmenfunktionen.md)), local AI ([34](34-ki-lokal.md)) and request for a quotation (SV-02).
+**Default (7.12.2026):** Three ideas are planned. All three build on existing parts: device file with serial numbers ([20](20-kundenkonto.md)), update periods according to VGG and CRA ([24](24-rechtstexte.md)), DYMO labels ([09](09-lieferung.md)), packages and storage ([07](07-import-preis.md), [35](35-verkauf-firmenfunktionen.md)), local AI ([34](34-ki-lokal.md)) and request for a quotation (SV-02).
 
 ## 1 "PPC system directory": service subscription for corporate customers (previously "Digital twin")
 

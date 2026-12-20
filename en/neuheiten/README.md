@@ -41,7 +41,7 @@ Therefore, the procedures that we have to follow are: **so not as open source**,
 | Circular economy, packaging | N-05 | Kap. 45 |
 | Confidential AI | N-08 | Chapter 34, 44 (Section 8) |
 
-For each application recommended: the relevant N-document, the [overview (Ch. 00)]](../docs/00-uebersicht.md), the [source directory](../quellen/README.md) and, if the expert wants to see the whole, the [overall document]](../gesamt/shopplan-gesamt.md). For readers without expertise, the book version is available ["Simply explained](../buch/README.md).
+For each application recommended: the relevant N-document, the [overview (Ch. 00)](../docs/00-uebersicht.md), the [source directory](../quellen/README.md) and, if the expert wants to see the whole, the [overall document](../gesamt/shopplan-gesamt.md). For readers without expertise, the book version is available ["Simply explained](../buch/README.md).
 
 ## Structure of each new document
 

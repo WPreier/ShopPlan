@@ -27,7 +27,7 @@ a security correction in sedat; or `sedat-kern` comes with a version jump in all
 3. Fixed schemes for all fields, unknown fields are rejected.
 4. call ppc-core via TLS 1.3 (PQC) with **HMAC-signed request** (keys per service, timestamp, nonce, idempotence keys), according to the pattern of the M-Con API. The services do not keep business data.
 5. Pages with data (account, shopping cart, checkout, confirmation) renders ppc-edge server side with askama in frame layout ([03](03-webseiten-seda.md)).
-6. Each process has a defined termination, a time limit and a fault with proper completion ([47]](47-ablaeufe-rueckfaelle.md)).
+6. Each process has a defined termination, a time limit and a fault with proper completion ([47](47-ablaeufe-rueckfaelle.md)).
 
 ![By ordering](../../diagramme/02_anfragefluss.png)
 
@@ -80,12 +80,12 @@ Own process under `pay.ppcshop.online`. Checks the origin and signature of each 
 3. **Country of residence** for private customers with subscription or hosting (OSS-proof, [12](12-buchfuehrung-bmd.md)).
 4. **Payment methods with discount**: Each payment method shows its discount for exactly this shopping cart (per item, category and customer, [08](08-zahlung.md)).
 5. **Supply forecast** for each position and for the whole shopping cart.
-6. **Mandatory information** completely before the button: § 4 FAGG, warranty notice, right of withdrawal or. Exception, in the case of services and subscriptions, the request at the beginning before the expiry of the withdrawal period ([19]](19-abos-hosting.md)).
+6. **Mandatory information** completely before the button: § 4 FAGG, warranty notice, right of withdrawal or. Exception, in the case of services and subscriptions, the request at the beginning before the expiry of the withdrawal period ([19](19-abos-hosting.md)).
 7. **Price Review**: If a price differs from the side price, the customer confirms the difference.
 8. **Order** produced in **a transaction of ppc-core**:
    - Order (and the contract with subscription/hosting)
    - Document number
-   - SELL event over `journal.buchen()` in the same transaction ([06]](06-journal.md))
+   - SELL event over `journal.buchen()` in the same transaction ([06](06-journal.md))
    - Payment order
 
    ppc-edge will not show the confirmation until ppc-ledger has acknowledged the application (target below 1 second). If the receipt is not received, the customer will see "Order received, confirmation will follow by mail". The order is still stored safely.
@@ -105,7 +105,7 @@ Own process under `mcp.ppcshop.online`, Streamable HTTP, **without notification*
 | `liefergebiet_pruefen` | Postcode: delivery, parcel or only collection |
 | `lieferprognose` | Estimated delivery date for product and quantity |
 | `warenkorb_vorbereiten` | creates a separate order list draft without reservation and provides a link `konto.ppcshop.online/warenkorb/{token}` (valid for 7 days). Takeover only after permission check, with current prices in the meeting basket. **Only in the shop is bought** with all mandatory information and the order button. |
-| `ticket_uebergeben` | **Stub** for handover to the ticket system; responds with the contact path ([11]](11-support-nachverfolgung.md)) |
+| `ticket_uebergeben` | **Stub** for handover to the ticket system; responds with the contact path ([11](11-support-nachverfolgung.md)) |
 
 Rules:
 1. No personal data, no orders, no order status via the public MCP.
@@ -115,4 +115,4 @@ Rules:
 
 Co-author: OpenAI Codex
 
-For write stop [40]:](40-ausfallmodell-integritaet.md). Without permanently confirmed input no positive Webhook result. IF-11 uses the separate [M-Con-contract]](https://github.com/WPreier/PPCShop/blob/main/docs/schnittstellen/m-con.md).
+For write stop [40]:](40-ausfallmodell-integritaet.md). Without permanently confirmed input no positive Webhook result. IF-11 uses the separate [M-Con-contract](https://github.com/WPreier/PPCShop/blob/main/docs/schnittstellen/m-con.md).

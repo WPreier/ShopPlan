@@ -24,7 +24,7 @@
 
 ## How the Plan Is Rightly Dealing With
 
-- Each source has an abbreviation and an identifier (EUR-Lex or RIS) in the [source directory]](../quellen/README.md).
+- Each source has an abbreviation and an identifier (EUR-Lex or RIS) in the [source directory](../quellen/README.md).
 - A script loads the original texts and saves checksum so that you know which version was meant.
 - Quarterly **Control radar**whether something has changed.
 - Before starting, a specialist checks the terms and conditions, instructions and privacy policy. The plan does not replace legal advice.

@@ -72,7 +72,7 @@ The five hints from the 0.2.8 test are all fixed in 0.2.9.
 
 **PPC configuration rules (binding):**
 
-1. `retry_methods` stay **GET and HEAD**. POST, PUT, PATCH and DELETE are never included in the list: sedat cannot know if the first attempt has already worked on the upstream. The permanent Idempotency in PostgreSQL ([40]](40-ausfallmodell-integritaet.md)) protects against double bookings, but repeats of written requests belong in the client, which `Idempotency-Key` The Proposal to sedat (optional): `retry_require_header = "Idempotency-Key"` for methods other than GET and HEAD.
+1. `retry_methods` stay **GET and HEAD**. POST, PUT, PATCH and DELETE are never included in the list: sedat cannot know if the first attempt has already worked on the upstream. The permanent Idempotency in PostgreSQL ([40](40-ausfallmodell-integritaet.md)) protects against double bookings, but repeats of written requests belong in the client, which `Idempotency-Key` The Proposal to sedat (optional): `retry_require_header = "Idempotency-Key"` for methods other than GET and HEAD.
 2. For the path of `ppc-mcp` (Streamable HTTP) apply `max_response_body_bytes = 0`, `response_timeout_secs = 3600` and `response_idle_timeout_secs = 120`.
 3. Für `admin.ppcshop.online` The following shall apply: `client_allowlist` = Office network (O-30), in addition to nftables.
 4. Health assessment with `get` on `/ready` every service, distance 2 s, time limit 1 s.

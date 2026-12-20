@@ -18,7 +18,7 @@ These rules replace the previous rules for delivery "total test before each roll
 | **E Enlargement** | new function, new field, new report | collected in the **Monthly release**, not more than once a month | Minor + 1 | Monthly release test |
 | **W desire, change** | changed rule, new payment method, new plugin, conversion | **as required**, expected to be rare | Minor + 1, if the interfaces or data model are broken **Major + 1** | Overall test; additional relapse test for Major |
 
-Who determines the class: Wolfgang Preier or the developer when creating the ticket; in case of doubt the higher class. A vulnerability is always K1 and triggers the CRA run ([14]](14-sicherheit-pqc.md), [29](29-transparenz-cra.md)).
+Who determines the class: Wolfgang Preier or the developer when creating the ticket; in case of doubt the higher class. A vulnerability is always K1 and triggers the CRA run ([14](14-sicherheit-pqc.md), [29](29-transparenz-cra.md)).
 
 The month release has a fixed date: **first Tuesday of the month, 20:00 o'clock** (Decision 8.12.2026, O-77). If nothing happens, he's out of his mind. A K1/K2-Fix always enters the next month release.
 
@@ -47,11 +47,11 @@ Each system update must be able to go back to the previous version. This concern
 | **Before any migration** | Proxmox snapshot of the database VM and `pg_dump` the schema concerned; the WAL archive is running anyway ([27](27-skalierung-nm.md)) |
 | **Journal** | Original bytes received unchanged. After relapse, only explicitly as `nur_information` skip marked unknown types. In the event of unknown technical effect refuse to start and use compatible compensation version ([40](40-ausfallmodell-integritaet.md)). No destructive reverse migration in the running operation. |
 | **Pages** | ppc-sitegen generates generations; seda can switch back to the previous generation (already provided, [03](03-webseiten-seda.md)) |
-| **Plugins** (Payment, inter alia) | own version number; the plugin protocol is versioned, the payment API always speaks the current and previous protocol version ([08]](08-zahlung.md)) |
+| **Plugins** (Payment, inter alia) | own version number; the plugin protocol is versioned, the payment API always speaks the current and previous protocol version ([08](08-zahlung.md)) |
 | **Admin app** | MSIX/ClickOnce with the preversion as a relapse; the admin API remains a version backwards compatible |
 | **Operating System Updates** | Proxmox snapshot per VM before the update; relapse = play snapshot (not for the database VM when running, there only program parts) |
 
-**Limit:** Data that has been generated after the update will remain after a relapse (no replay of the database) because invoice numbers, payments and journal may not be lost. Replaying a database snapshot is only the last way out of the emergency plan ([32]](32-selbstangriff-sicherheit.md)) and then requires a comparison with the journal and bank.
+**Limit:** Data that has been generated after the update will remain after a relapse (no replay of the database) because invoice numbers, payments and journal may not be lost. Replaying a database snapshot is only the last way out of the emergency plan ([32](32-selbstangriff-sicherheit.md)) and then requires a comparison with the journal and bank.
 
 ## Relapse test
 
@@ -65,7 +65,7 @@ Each system update must be able to go back to the previous version. This concern
 
 1. Ticket with class, error image, affected service.
 2. Fix in your own branch, minimum risk-based tests green, release signed (patch + 1, CHANGELOG entry with who/what/when).
-3. Delivery to production with the script per service ([16]](16-betrieb.md)), the previous version is still in progress.
+3. Delivery to production with the script per service ([16](16-betrieb.md)), the previous version is still in progress.
 4. Smoke test is automatic; active samples and status page show the result ([33](33-ueberwachung-statusseite.md)).
 5. Red or reference to other parts → immediate relapse, then total test, then re-delivery.
 6. Entry in the update record of the transparency page.

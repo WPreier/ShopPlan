@@ -65,4 +65,4 @@ The same decision applies to Web, Admin, App, API and MCP. Check again when load
 
 Matching the separate access data, test environment, payment references, fees, withdrawals and refunds per provider (bank, stripe). Old feedback and repayments must also work for disabled new purchases. Check success, cancellation, double message, time out and return to the BMD test account for each released route. In the event of a relapse, only new purchases of the affected phase will be blocked. Support, withdrawal, claims and refunds remain available.
 
-The [Roll samples]](52-beratung-terminplan.md) are valid per phase. The cases PH-01 to PH-18 in [Test catalog](../tests/szenarien.md) complement existing payment cases. For each combination of role and payment method, a separate automatic test is performed. Try again all previous phases before each extension.
+The [Roll samples](52-beratung-terminplan.md) are valid per phase. The cases PH-01 to PH-18 in [Test catalog](../tests/szenarien.md) complement existing payment cases. For each combination of role and payment method, a separate automatic test is performed. Try again all previous phases before each extension.

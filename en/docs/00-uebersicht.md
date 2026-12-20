@@ -2,9 +2,9 @@
 
 # 00 Overview
 
-Version 1.0.41 · Status 20. December 2026 · replaced 1.0.40
+Version 1.0.42 · Status 20. December 2026 · replaced 1.0.41
 
-> **1.0.40** · [Shoplab]](https://github.com/WPreier/PPCShop/blob/main/docs/shoplab.md) with PPCShop 0.8.8. Level and open decreases in Chapter 56.
+> **1.0.40** · [Shoplab](https://github.com/WPreier/PPCShop/blob/main/docs/shoplab.md) with PPCShop 0.8.8. Level and open decreases in Chapter 56.
 
 > **1.0.39** · Mumo conditionally approved in accordance with Chapter 55. PPCShop 0.8.7 supplements the mock for PPC seals in accordance with Chapter 49.
 
@@ -14,11 +14,11 @@ Version 1.0.41 · Status 20. December 2026 · replaced 1.0.40
 
 > **1.0.36** · [55](55-technik-phase-1.md) corrects the findings A-04, A-05, A-08 and C-01 from Chapter 54. Choose AP-10 before AP-5 and AP-6. Plan AP-11 to AP-14 for phase 1.
 
-> **1.0.35** · [Deep testing, global benchmark and AI schedule](54-tiefenpruefung-benchmark-ki-plan.md) (Google Antigravity): architectural and operational safety findings (A-01 to A-08), CRA/compliance findings (C-01 to C-06 incl. IBAN backup in revocation button, BaFG separation self-built PC vs. Shop, BattVO 18.02.2027), chapter contradictions, worldwide benchmark (Shopify Plus, Shopware 6, Medusa 2.0, Saleor/commercetools, Adobe/Oro, Digitec/Thomann/Amazon Business, Stripe ACP), solo AI review governance (3-stage gate + cross-model review) and 2-stage schedule; extension catalog X-12 to X-15 ([43]](43-erweiterungskatalog.md)), mPAY24-Altlast in [15](15-tests.md) adjusted.
+> **1.0.35** · [Deep testing, global benchmark and AI schedule](54-tiefenpruefung-benchmark-ki-plan.md) (Google Antigravity): architectural and operational safety findings (A-01 to A-08), CRA/compliance findings (C-01 to C-06 incl. IBAN backup in revocation button, BaFG separation self-built PC vs. Shop, BattVO 18.02.2027), chapter contradictions, worldwide benchmark (Shopify Plus, Shopware 6, Medusa 2.0, Saleor/commercetools, Adobe/Oro, Digitec/Thomann/Amazon Business, Stripe ACP), solo AI review governance (3-stage gate + cross-model review) and 2-stage schedule; extension catalog X-12 to X-15 ([43](43-erweiterungskatalog.md)), mPAY24-Altlast in [15](15-tests.md) adjusted.
 
 > **Distribution phases** · Phase 1 only personally activated direct customers on account. Phase 2 additionally registered companies with invoice, direct transfer, SEPA direct debit and credit card via Stripe. Phase 3 additionally running customers and private customers with direct transfer and SEPA direct debit without online limit as well as card, Klarna and PayPal via Stripe up to and including 1,000 € gross per order. See [53].](53-vertriebsphasen.md).
 
-> **1.0.33** · Private payments are also made by bank transfer and SEPA direct debit without online limit; credit cards in phase 2 via Stripe (1.0.34, O-108); card, Klarna and PayPal via Stripe; automatic total test instead of hand protocols ([52](52-beratung-terminplan.md); role models and chat pilot as idea X-11 ([43]](43-erweiterungskatalog.md)).
+> **1.0.33** · Private payments are also made by bank transfer and SEPA direct debit without online limit; credit cards in phase 2 via Stripe (1.0.34, O-108); card, Klarna and PayPal via Stripe; automatic total test instead of hand protocols ([52](52-beratung-terminplan.md); role models and chat pilot as idea X-11 ([43](43-erweiterungskatalog.md)).
 
 > **1.0.31** · [Operational test](51-abnahme.md) and [timetable with automatic roll samples](52-beratung-terminplan.md) The decision.
 
@@ -35,11 +35,11 @@ Version 1.0.41 · Status 20. December 2026 · replaced 1.0.40
 >
 > **Version 1.0.25 (10.12.2026), CRADiPa connection:** New chapter [50](50-cradipa-anbindung.md): CRADiPa takes over control, product pass, PPWR empty space, EPR sum, monitoring and ENISA draft; PPCShop delivers data via API, MCP and Web; seal via PPC seals and ppcshop seals. Findings CR-01 to CR-05 at Antigravity, O-104 to O-106 decided (own service, contract in PPCShop, parts from chap. 44 to 46 to CRADiPa).
 >
-> **Version 1.0.24 (10.12.2026), promotion new:** NLnet lapsed because of AI policy; decision O-103: only FLOSS/fund with `funding.json`, otherwise own financing ([Funding landscape]](../foerderung/foerderlandschaft.md)).
+> **Version 1.0.24 (10.12.2026), promotion new:** NLnet lapsed because of AI policy; decision O-103: only FLOSS/fund with `funding.json`, otherwise own financing ([Funding landscape](../foerderung/foerderlandschaft.md)).
 >
-> **Version 1.0.23 (9.12.2026), PPC seals and safety reports:** Repository `ppc-sealservice` created (0.1.0, log core), address `seals.ppc.at` ([49](49-siegeldienste-vertraege.md)). NLnet-application A version 2 with PPC seals, 45,000 €, plus a [reading version in German]](../foerderung/nlnet/A-lesefassung.md). CRA safety report weekly and online, audit procedures ([29](29-transparenz-cra.md)).
+> **Version 1.0.23 (9.12.2026), PPC seals and safety reports:** Repository `ppc-sealservice` created (0.1.0, log core), address `seals.ppc.at` ([49](49-siegeldienste-vertraege.md)). NLnet-application A version 2 with PPC seals, 45,000 €, plus a [reading version in German](../foerderung/nlnet/A-lesefassung.md). CRA safety report weekly and online, audit procedures ([29](29-transparenz-cra.md)).
 >
-> **Version 1.0.22 (9.12.2026), PPC seal:** O-102 decided: No free service is provided by bundling, hybrid PQC seal, qualified timestamp and WORLD, so PPC is building the service "PPC seal" itself ([49]](49-siegeldienste-vertraege.md) Section 6: Examination, Construction Plan D1 to D5, contributions W-1 to W-6). Free services (Signstore Rekor, OpenTimestamps) serve as additional anchors.
+> **Version 1.0.22 (9.12.2026), PPC seal:** O-102 decided: No free service is provided by bundling, hybrid PQC seal, qualified timestamp and WORLD, so PPC is building the service "PPC seal" itself ([49](49-siegeldienste-vertraege.md) Section 6: Examination, Construction Plan D1 to D5, contributions W-1 to W-6). Free services (Signstore Rekor, OpenTimestamps) serve as additional anchors.
 >
 > **Version 1.0.21 (9.12.2026), Seal Services and Payment Reference:** New chapter [49](49-siegeldienste-vertraege.md): Contracts SD-01 signing service, SD-02 qualified time stamp, SD-03 WORK, provisionally accepted by the ShopTest simulators; suggestions to offer such services themselves (O-102). Chapter 08: 6-digit and numerical payment reference with MOD-97 verification numbers. Chapter 28: sedat 0.2.15.
 >
@@ -53,11 +53,11 @@ Version 1.0.41 · Status 20. December 2026 · replaced 1.0.40
 >
 > **Version 1.0.16 (9.12.2026), session and shopping cart, funding decisions:** The shopping cart belongs to the session and is deleted with it (unsubscribe, then 15 min, since O-98 an hour without life signs, at most 12 h); order lists remain in the account. ARA note = packaging disposal confirmed. O-95 (75 €/h), O-96 (applicant freely selectable), O-97 (NLnet before FFG) decided; new O-98 (life sign limit).
 >
-> **Version 1.0.15 (9.12.2026), decisions and supporting documents:** Time limits set O-91 (session active for a maximum of 12 hours; cash and stripe 30 min; online order 24 hours; advance payment 3 working days; PPC release 2 working days; return 30 working days, maximum of 7 weeks; delivery 2 attempts). O-92: Acceptance only after payment or release, customers with **Immediate acceptance** on account or SEPA. O-93: Price from the order button. New folder [Promotional documents]](../foerderung/README.md) with a technical description, three NLnet applications and a FFG project description; Figure 23; open points O-94 to O-97.
+> **Version 1.0.15 (9.12.2026), decisions and supporting documents:** Time limits set O-91 (session active for a maximum of 12 hours; cash and stripe 30 min; online order 24 hours; advance payment 3 working days; PPC release 2 working days; return 30 working days, maximum of 7 weeks; delivery 2 attempts). O-92: Acceptance only after payment or release, customers with **Immediate acceptance** on account or SEPA. O-93: Price from the order button. New folder [Promotional documents](../foerderung/README.md) with a technical description, three NLnet applications and a FFG project description; Figure 23; open points O-94 to O-97.
 >
 > **Version 1.0.14 (9.12.2026), review, processes, novelties, book:** All chapters and graphics are reviewed (graphics at current status, no redis, post-exit or S-07-reste; correction notes are incorporated as binding rules). New chapter [47 Processes and relapses](47-ablaeufe-rueckfaelle.md): Catalogue of all 36 processes with demolition, time out, error and proper completion, cash register with cash register and check chain K-01 to K-20, price change in cash register with all possibilities of the customer, graphics 12 to 22, test scenarios RF-01 to RF-20, new open points O-91 to O-93. New document categories: [New features (support kit)](../neuheiten/README.md), [Book version "simply explained"](../buch/README.md), [Source directory](../quellen/README.md).
 
-> **Version 1.0.13 (8.12.2026), right of release:** The customer's accounts will be deposited with the customer and displayed in the customer account; customer admin and PPC admin will be treated as the decision maker when released ([35]](35-verkauf-firmenfunktionen.md), [20](20-kundenkonto.md)).
+> **Version 1.0.13 (8.12.2026), right of release:** The customer's accounts will be deposited with the customer and displayed in the customer account; customer admin and PPC admin will be treated as the decision maker when released ([35](35-verkauf-firmenfunktionen.md), [20](20-kundenkonto.md)).
 
 > **Version 1.0.12 (8.12.2026), sales functions confirmed:** Wolfgang Preier has confirmed SV-01 to SV-24 ([35](35-verkauf-firmenfunktionen.md)). New: releases in the company account also by the company admin; OCI punchout and cXML (SV-07) later than X-10; comparison (SV-11) in the next version, data from start; currently a warehouse plus distributors (SV-16); additional services in the same process as accessories (SV-17 = SV-10).
 
@@ -86,7 +86,7 @@ PPC builds the shop **Total** and publish it **complete as open source**, with d
 
 ## The structure in a paragraph
 
-**sedat** delivers over **seda** The static sides. **sedat is the only public entrance** (O-60) and distributed by name and path on upstream pools with health exams ([28](28-eingang-sedat-cluster.md)). Everything Dynamic Is Over **own services behind sedat**: `ppc-edge` (account, shopping cart, cashier, search, revocation, delivery), `ppc-payhook` (payment webhooks) and `ppc-mcp` (MCP for AI assistants). These services use the library `sedat-kern` for internal TLS connections (X25519MLKEM768). The **Core services in Rust** with **PostgreSQL** as the only source of truth (no Redis, O-80; synchronous standby node, [40](40-ausfallmodell-integritaet.md)). Ins **Unchanged Journal** is only used via the protected function `journal.buchen()` written in the same transaction (O-79), a separate **Signing Service** Seal it, seal it, seal it **public** ==References== **M-Con** Sends all the emails. The payment methods are based on [53]](53-vertriebsphasen.md). Invoices are generated as **PDF/A with a template engine** and as **E-bill (ebInterface)**. Monthly **BuErf package** to the **Tax advice (BMD)**. The management of the **Windows app (WPF)**that only talks about API and MCP with the core. Tickets run via a **external ticket system** with general interface ([11](11-support-nachverfolgung.md)).
+**sedat** delivers over **seda** The static sides. **sedat is the only public entrance** (O-60) and distributed by name and path on upstream pools with health exams ([28](28-eingang-sedat-cluster.md)). Everything Dynamic Is Over **own services behind sedat**: `ppc-edge` (account, shopping cart, cashier, search, revocation, delivery), `ppc-payhook` (payment webhooks) and `ppc-mcp` (MCP for AI assistants). These services use the library `sedat-kern` for internal TLS connections (X25519MLKEM768). The **Core services in Rust** with **PostgreSQL** as the only source of truth (no Redis, O-80; synchronous standby node, [40](40-ausfallmodell-integritaet.md)). Ins **Unchanged Journal** is only used via the protected function `journal.buchen()` written in the same transaction (O-79), a separate **Signing Service** Seal it, seal it, seal it **public** ==References== **M-Con** Sends all the emails. The payment methods are based on [53](53-vertriebsphasen.md). Invoices are generated as **PDF/A with a template engine** and as **E-bill (ebInterface)**. Monthly **BuErf package** to the **Tax advice (BMD)**. The management of the **Windows app (WPF)**that only talks about API and MCP with the core. Tickets run via a **external ticket system** with general interface ([11](11-support-nachverfolgung.md)).
 
 ![System architecture](../../diagramme/01_systemarchitektur.png)
 
@@ -116,11 +116,11 @@ The basis is the [Review 0.01.](../review/shopplan-review.md) and the decisions 
 | Packages | Not planned | **Packages from products, automatically priced** | Default |
 | Market prices | Not planned | **Price comparison feeds** and **Market price trawlers** | Default |
 | Total test | Test client and scenarios | **fully automatic total test** with virtual systems before each rollout, own repository ([26](26-gesamttest.md)) | Default 6.12.2026 |
-| Scale | one knot per layer | **1 to m inputs, 1 to n data storage**, standalone, head dialing, queues in PostgreSQL ([27]](27-skalierung-nm.md)) | Default 6.12.2026 |
+| Scale | one knot per layer | **1 to m inputs, 1 to n data storage**, standalone, head dialing, queues in PostgreSQL ([27](27-skalierung-nm.md)) | Default 6.12.2026 |
 | Receipt of goods | Serial number | **Entry control** with date, time, controller, note; decision in case of damage | Default 6.12.2026 |
 | Notification | Page | **simple website in the browser** 1.0.2; previously native app: delivery ID with passkey, password safe, time recording with GPS, location every 5 minutes with open page, fixed QR label on the package | Default 7.12.226 |
 | Customer app | Not planned | **Mobile apps moved to later** (1.0.2; Planning in [25](25-kunden-app.md) Windows/Mac: installable web app (determine); order only with account | Default 7.12.226 |
-| Customer account | Orders, receipts | **Customer file**: activities, purchases, receipts, tickets, serial number devices; life-long on customer's choice ([39]](39-datenklassen-loeschung.md)) | Default, correction 1.0.5 |
+| Customer account | Orders, receipts | **Customer file**: activities, purchases, receipts, tickets, serial number devices; life-long on customer's choice ([39](39-datenklassen-loeschung.md)) | Default, correction 1.0.5 |
 | Marketing | Not planned | **Newsletter and alarms with double opt-in** | Default |
 | Delivery time | Data from feed | **Forecast** with product selection and in the shopping cart | Default |
 | Compatibility | Not planned | **Compatibility check** online, later via AI | Default |
@@ -128,12 +128,12 @@ The basis is the [Review 0.01.](../review/shopplan-review.md) and the decisions 
 | Seal | WORK and Tax Advice | additional **public** | Default |
 | Licence | Open | **Apache 2.0 for code, CC0 for documentation, CRA page and legal notices** (O-44) | Default 6.12.2026 |
 | Entrance | sedat only for websites | **sedat central entrance**, developed by Wolfgang to the n:m-IP frontend proxy ([28](28-eingang-sedat-cluster.md), O-60) | Default 6.12.2026 |
-| KI | – | **local model about ollama** for search, offers, share emails, mail orders, mail templates, accessory suggestions ([34]](34-ki-lokal.md)) | Default 6.12.2026 |
+| KI | – | **local model about ollama** for search, offers, share emails, mail orders, mail templates, accessory suggestions ([34](34-ki-lokal.md)) | Default 6.12.2026 |
 | Sales and Companies | – | Account confirmation, request for quotation without registration, lists, budgets, vouchers, seasons from 11 pieces, reviews with penguins, multiple carriers, additional services ([35](35-verkauf-firmenfunktionen.md)) | Default 6.12.2026 |
 | Openness, CRA | Note in the Security Chapter | **Public transparency and CRA side** without registration, content is public-free ([29](29-transparenz-cra.md)) | Default 6.12.2026 |
-| Independence of GitHub | – | **full local mirror** on Wolfgang's PC ([30]](30-lokale-sicherung.md)) | Default 6.12.2026 |
+| Independence of GitHub | – | **full local mirror** on Wolfgang's PC ([30](30-lokale-sicherung.md)) | Default 6.12.2026 |
 | Interface tests | Test double | **Simulator per interface**, smoke test of all functions after each change, risk assessment ([31](31-schnittstellentests-risiko.md)) | Default 6.12.2026 |
-| Security | Safety test before start | **Self-attack** and evaluation per attacker with bulwarks; emergency operation 1 h, restart 24 h, tested failure model ([40]](40-ausfallmodell-integritaet.md)) ([32](32-selbstangriff-sicherheit.md)) | Order 6.12.2026 |
+| Security | Safety test before start | **Self-attack** and evaluation per attacker with bulwarks; emergency operation 1 h, restart 24 h, tested failure model ([40](40-ausfallmodell-integritaet.md)) ([32](32-selbstangriff-sicherheit.md)) | Order 6.12.2026 |
 | Monitoring | Prometheus, alarms | **Active samples** and **Public status page** Green/Orange/Red ([33](33-ueberwachung-statusseite.md)) | Order 6.12.2026 |
 | Hosting | Rent, leasing, colocation | **no rent, no leasing** | Default 6.12.2026 |
 | Packages | for all | **For companies only** | Default 6.12.2026 |
@@ -210,4 +210,4 @@ Co-authors: OpenAI Codex, Google Antigravity (Gemini)
 
 ## Decision of 20.12.2026 · Co-author OpenAI Codex
 
-This rule replaces the previous web sharings of Levels 3 and 4. Accounts and passkeys are managed at the local server console. Only binding a previously approved passkey by one-time code remains possible in the browser. The administration via SSH is blocked in the CLI. Third misdemeanor locks ten minutes. The tenth lock remains until manual release and creates an email and ticket task. [Operating manual](https://github.com/WPreier/PPCShop/blob/main/docs/console.md). The course of events so far is historical. The other technical approvals remain to be treated separately.
+Access management is restricted to the local server console. This decision supersedes the earlier level 3 and 4 web approvals for accounts and passkeys. The browser may bind a passkey only with a single-use code issued by the console. The CLI rejects SSH sessions. Three consecutive failed sign-ins trigger a ten-minute lock. The tenth lock requires manual intervention and queues an email and a helpdesk ticket. See the [operator guide](https://github.com/WPreier/PPCShop/blob/main/en/docs/console.md). The old access management workflow below is historical. Other business approvals remain separate.

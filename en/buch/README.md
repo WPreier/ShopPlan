@@ -10,7 +10,7 @@ Book version to plan 1.0.14 (9th edition). ==References== Author of the plan: In
 
 Imagine you're running a small store for computers, printers, and networks in Burgenland. Your customers are mainly other companies: carpentry, doctor's offices, tax consultants, municipalities. You want them to be able to order online from you. You could rent a ready-made shop. PPC has decided differently: a **In the** The **nothing hidden**, the **consider every mistake before** and the **can still prove in ten years**What happened.
 
-This book explains every function of this shop. It does not require any prior knowledge. The first occurrence of the term is explained and is additionally shown in the [Glossary]](20-glossar.md). Those who want to know more about it will find their way into the technical plan at the end of each chapter.
+This book explains every function of this shop. It does not require any prior knowledge. The first occurrence of the term is explained and is additionally shown in the [Glossary](20-glossar.md). Those who want to know more about it will find their way into the technical plan at the end of each chapter.
 
 ## Contents
 

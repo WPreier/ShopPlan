@@ -4,7 +4,7 @@
 
 > **Relapse procedures (1.0.14):** Abortion, timeout, error and orderly completion are listed in [47](47-ablaeufe-rueckfaelle.md) (A-04 to A-08, A-23, A-24).
 
-> **Binding (since 1.0.5):** CSV: the registered customer loads them into his shopping cart himself (O-84 decided). Each job has a job file with parallel sub-states; the admin app's home page is the central task list ([42]](42-geschaeftsregeln-ablaeufe.md)Section 6, 7, 9).
+> **Binding (since 1.0.5):** CSV: the registered customer loads them into his shopping cart himself (O-84 decided). Each job has a job file with parallel sub-states; the admin app's home page is the central task list ([42](42-geschaeftsregeln-ablaeufe.md)Section 6, 7, 9).
 
 The basis is the comparison with the European shop systems in Review 0.0.4, section 11. Wolfgang Preier decided on 6.12.2026 (23:33) on every point and on **8.12.2026 (22:31) confirmed all points again** (Version 1.0.12). Four clarifications were made: SV-07 will be **Later** implemented, SV-11 **not in the first version, but prepared**, SV-16 **currently a warehouse plus distributors**, SV-17 **follows the same procedure as SV-10**; and: **The company administrator may also grant approvals in the company account**Not just the boss. Precisely on 8.12.2026, 22:48 (version 1.0.13): **Customer admin and PPC admin are treated as the decision maker of the customer when released**; which accounts decide will be stored with the customer and displayed in the customer account. This chapter describes the implementation.
 
@@ -13,7 +13,7 @@ The basis is the comparison with the European shop systems in Review 0.0.4, sect
 | Nr. | Subject | Decision | Transposition |
 |---|---|---|---|
 | SV-01 | Guest order | **No**: Purchase only with customer account; each account will be placed before the first order **Confirmed**. Confirmed 8.12.2026: Laufkundeschaft is consciously accepted (low turnover, much effort) | below ‘Account confirmation' |
-| SV-02 | Request for quotation from the shopping cart | **yes, even without registration**; local AI agent creates PDF and friendly mail | [34]](34-ki-lokal.md) |
+| SV-02 | Request for quotation from the shopping cart | **yes, even without registration**; local AI agent creates PDF and friendly mail | [34](34-ki-lokal.md) |
 | SV-03 | Quick Order | **via API and mail** (KI reads), later phone and WhatsApp with AI; **CSV upload in your own shopping cart on the website** (O-84, 8.12.2026) | bottom |
 | SV-04 | Lists of items and orders | **ja**, any number of customers; each list has a virtual article number **`<Kundennummer>-L-<laufende Nummer>`** | bottom |
 | SV-05 | Budget and approvals in the company account | **ja**: Budget 0 (each order needs release), budget per employee and month (e.g. € 1,000) or per company and month; release by **Decision-makers** (accounts with deposited release rights), **Customer Admin** or **PPC admin**, all equal (8.12.2026); mail with PDF and AI text to the decision makers | bottom |
@@ -134,7 +134,7 @@ Only season **from quantities above 10 pieces** (z. For example, from 11, from 2
 | Form | **1 to 5 penguins** and optional text; average and distribution on the product page; all texts visible to everyone |
 | Who may | only customers who have the article **purchased and received** have (from the Journal); invitation by mail 14 days after delivery |
 | Authenticity | Since the EmpCo implementation, the shop must indicate: **whether and how** he checks the authenticity: Note "Only buyers of this item can evaluate "at any valuation ("verified purchase) |
-| Publication | **all** Reviews, including negative; deleted only illegal (insulting, personal data, advertising) according to fixed rules that are public ([24]](24-rechtstexte.md)), no reviews purchased, no consideration |
+| Publication | **all** Reviews, including negative; deleted only illegal (insulting, personal data, advertising) according to fixed rules that are public ([24](24-rechtstexte.md)), no reviews purchased, no consideration |
 | Answer | PPC can reply publicly |
 | Name | First name and initial letter or "company customer"; customer chooses |
 | Journal | ASSESSMENT_ASSESSMENT_REFERRED (reasonably) |
@@ -146,13 +146,13 @@ Only season **from quantities above 10 pieces** (z. For example, from 11, from 2
 | **Storage** | Location with address: **currently exactly one (Pilgersdorf)**, confirmed 8.12.2026; further legible. Relocation with transit, choice of warehouse during shipping and inventory per warehouse are only built with the second warehouse (2 to 3 days, [38](38-mehrere-laeger-aufwand.md)) |
 | **Location** | Place in the camp (shelf, compartment), optional |
 | **External storage** | any **Distributor** is an external warehouse location; inventory and delivery time come from its feed |
-| Availability | per item: own stock per stock, reserved, free; external stock per distributor with delivery time; the delivery forecast ([07]](07-import-preis.md)) takes the fastest source |
+| Availability | per item: own stock per stock, reserved, free; external stock per distributor with delivery time; the delivery forecast ([07](07-import-preis.md)) takes the fastest source |
 | Relocation | between Lägeren with scan; Journal ENVIRONMENT |
 | Serial number | each unit has exactly one place of storage; goods are booked in one place of storage |
 
 ## Additional services (SV-17)
 
-**Same procedure as accessories (SV-10, specification 8.12.2026):** The two types of accessories and additional services are: **Supplement**. The admin will install them per article group or article, the AI will propose more from the purchase behavior (only as a proposal in the admin app, [34]](34-ki-lokal.md)), and the product page, the shopping cart and the offers both show in the same block "fits to it". Mandatory services (point 2) appear as included and not selectable.
+**Same procedure as accessories (SV-10, specification 8.12.2026):** The two types of accessories and additional services are: **Supplement**. The admin will install them per article group or article, the AI will propose more from the purchase behavior (only as a proposal in the admin app, [34](34-ki-lokal.md)), and the product page, the shopping cart and the offers both show in the same block "fits to it". Mandatory services (point 2) appear as included and not selectable.
 
 1. Any article may: **Additional services** have maintained per article group with exceptions per article. Examples: toner → installation, disposal of empty cartridge, printer cleaning; monitor → installation, calibration; network → setup; paper → none.
 2. **Printers, PCs, laptops and servers are only available completely**: Establishment and **On-site delivery** are not selectable; the facility is included in the price, the delivery costs follow since 7.12.2026 for running customers of the **Transfer stages**; Customers with acceptance contract do not pay any delivery costs ([09](09-lieferung.md), O-72). The company is also known as the "S.A. B. Data transfer, training, old device with take, data deletion).

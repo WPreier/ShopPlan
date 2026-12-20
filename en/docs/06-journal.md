@@ -24,7 +24,7 @@ The storage is chronological and accurate. The application has no possibility to
 | `actor`, `device_id` | Person or system, device |
 | `vorgang_id` | Clarification of a business case |
 | `lot_id`, `unit_id` | The manufacturer's batch number or batch number shall be indicated. Suppliers; missing them, a replacement batch from **Supplier + date and time of arrival, exact second) + delivery note**; the serial number |
-| `payload` | ==References====External links==* Official website B. `"12990"` for € 129.90 ([40]](40-ausfallmodell-integritaet.md), existing evidence deviation see [55](55-technik-phase-1.md)), each cost and discount component individually |
+| `payload` | ==References====External links==* Official website B. `"12990"` for € 129.90 ([40](40-ausfallmodell-integritaet.md), existing evidence deviation see [55](55-technik-phase-1.md)), each cost and discount component individually |
 | `refs_event_id` | Original with cancellation and correction |
 | `doc_sha256` | Hashes of the supporting documents |
 | `prev_hash`, `hash` | Chain |
@@ -52,7 +52,7 @@ The storage is chronological and accurate. The application has no possibility to
 | Consent | INVESTIGATION_REGISTRATION, INVESTIGATION_REGISTRATION (newsletters, alarms, storage permits) |
 | General | STORNO, CORRECT, BELEG_ERFASST, MAIL_ZUGESTELLT (Hash of .eml), ADMIN_ACTION (with passkey confirmation), EXPORT_BERF, BUERF_QUIET, INVENTUR, SIEGEL, SIEGEL_ENVIRONMENTAL |
 
-**Forward compatibility (1.0.2):** Each event has a schema version. Each version of the program reads unknown, newer event types and fields, checks them in the hash chain and leaves them unchanged; only this way the relapse to the preversion is possible without break ([36]](36-release-zyklus-rueckfall.md)).
+**Forward compatibility (1.0.2):** Each event has a schema version. Each version of the program reads unknown, newer event types and fields, checks them in the hash chain and leaves them unchanged; only this way the relapse to the preversion is possible without break ([36](36-release-zyklus-rueckfall.md)).
 
 Each unit with serial number has its own `unit_id`. Costs are not averaged, but assigned to the specific unit. This makes it understandable for each unit:
 - what it cost and what it was sold for
@@ -233,7 +233,7 @@ Those who have full rights over servers and databases can technically change dat
 
 ## Data protection and evaluations
 
-The journal contains only one pseudonym (`customer_ref`). Personal data and the assignment `customer_ref` → Customer is in the scheme `kunde`. As long as a customer account exists, the customer file remains completely visible ([20]](20-kundenkonto.md)).
+The journal contains only one pseudonym (`customer_ref`). Personal data and the assignment `customer_ref` → Customer is in the scheme `kunde`. As long as a customer account exists, the customer file remains completely visible ([20](20-kundenkonto.md)).
 
 **Deletion on request (decision 7.12.2026, O-78):** The rules of [39] apply.](39-datenklassen-loeschung.md). In short: account and relationship data are deleted immediately; journal and supporting documents are mandatory records and become **locked**; the assignment `customer_ref` → Customer remains blocked until the end of the longest period. The journal is considered personal as long as there is an assignment somewhere; it does not contain any plain text personal data.
 

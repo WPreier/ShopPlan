@@ -71,7 +71,7 @@ Ereignisse: VERTRAG_BEGONNEN, VERTRAG_GEAENDERT, VERTRAG_VERLAENGERT, VERTRAG_GE
 
 | Subject | Transposition |
 |---|---|
-| Description of the service and SLA | Availability, maintenance windows, reaction times, securing, adhesion per product ([24]](24-rechtstexte.md)) |
+| Description of the service and SLA | Availability, maintenance windows, reaction times, securing, adhesion per product ([24](24-rechtstexte.md)) |
 | Order processing | In hosting and managed service, PPC processes customer data: AV contract pursuant to Art. 28 GDPR is concluded with the contract. For pure colocation without access usually not necessary (test V-09). |
 | Data centre | own Proxmox clusters from PPC |
 | Device file | Colocation devices of the customer appear in the customer file ([20](20-kundenkonto.md)) |

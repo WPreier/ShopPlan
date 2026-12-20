@@ -8,13 +8,13 @@ This document describes the **Whole system** so that an expert understands witho
 
 ## 1. Purpose and framework
 
-PPCShop is a webshop with a commodity economy for an Austrian micro-enterprise that sells IT devices, assembles them itself (manufacturers in the sense of EU rules, [Ch. 44](../docs/44-herstellerpflichten-konformitaet.md)), services and subscriptions and delivers 90% to companies. Volume scaffolding: up to 1,000 items, up to 100 orders a day, up to 100,000 € annual turnover ([Ch. 01]](../docs/01-anforderungen.md)).
+PPCShop is a webshop with a commodity economy for an Austrian micro-enterprise that sells IT devices, assembles them itself (manufacturers in the sense of EU rules, [Ch. 44](../docs/44-herstellerpflichten-konformitaet.md)), services and subscriptions and delivers 90% to companies. Volume scaffolding: up to 1,000 items, up to 100 orders a day, up to 100,000 € annual turnover ([Ch. 01](../docs/01-anforderungen.md)).
 
 Precisely because the operation is small, three guiding principles are applied that shape the whole system:
 
 1. **Checkable instead of trustworthy claims.** Each business incident is in an unchangeable journal with seals, which everyone can check for themselves (N-02).
 2. **Each procedure has a planned relapse.** Abortion, time outrun, errors and completion are defined and tested for all 36 processes (N-07, [Ch. 47](../docs/47-ablaeufe-rueckfaelle.md)).
-3. **Small separate programs with clear contracts.** Each program has exactly one task, one system user and only the rights it needs ([Ch. 41]](../docs/41-architektur-sicherheit-pruefung.md)).
+3. **Small separate programs with clear contracts.** Each program has exactly one task, one system user and only the rights it needs ([Ch. 41](../docs/41-architektur-sicherheit-pruefung.md)).
 
 ## 2. System overview in one set per shift
 
@@ -115,7 +115,7 @@ An external call is first called as **Purpose** with Idempotence key noted in th
 3. Seal, root and key history go to the WORM memory (object lock for the retention period, [Ch. 39](../docs/39-datenklassen-loeschung.md)) and the public audit page.
 4. For each document, a **Test package** are generated: receipt, Merkle proof, seal. `ppc-pruefen` Check it offline.
 
-Graphic: [Journal integrity]](../../diagramme/06_journal_integritaet.png).
+Graphic: [Journal integrity](../../diagramme/06_journal_integritaet.png).
 
 ### 5.4 Release and supply chain (NLnet B)
 
@@ -169,9 +169,9 @@ All VMs run on Proxmox, the hard drives are encrypted and are unlocked by Clevis
 
 - **No password for people:** Customers, delivery companies and admins register with passkeys; admins additionally with hardware keys and admin levels 1 to 3.
 - **No own PKI:** People use Passkeys, Server Certificates from Let's Encrypt, services among themselves private secrets. Signature keys (no certificates) are only on the signing VM.
-- **Post-quantities prepared:** Key Exchange Hybrid (X25519MLKEM768) in input, signatures hybrid (Ed25519 + ML-DSA-65) for seals and releases ([Ch. 14]](../docs/14-sicherheit-pqc.md)).
+- **Post-quantities prepared:** Key Exchange Hybrid (X25519MLKEM768) in input, signatures hybrid (Ed25519 + ML-DSA-65) for seals and releases ([Ch. 14](../docs/14-sicherheit-pqc.md)).
 - **Separate rights:** each program of its own system users and its own database role; the journal can only be described via one function and never changed.
-- **Write stop instead of data loss:** if the journal or archive fails, the shop no longer accepts orders, shows this clearly and remains legible ([graphics write stop]](../../diagramme/22_schreibstopp.png)).
+- **Write stop instead of data loss:** if the journal or archive fails, the shop no longer accepts orders, shows this clearly and remains legible ([graphics write stop](../../diagramme/22_schreibstopp.png)).
 - **Self-attack:** Regular attack tests against the test environment ([Ch. 32](../docs/32-selbstangriff-sicherheit.md)).
 
 ## 9. Technology and licences
@@ -219,4 +219,4 @@ Each working hour is recorded in the time recording book **a** Work package asso
 
 ## 12. Sources
 
-Standards and tools in the [source directory]](../quellen/README.md)The following are the following: [T-01] to [T-03] (NIST PQC), [T-05] (Ed25519), [T-11] (PostgreSQL), [T-13], [T-38] (Merkle/Transparency), [T-17], [T-18] (EBICS, ISO 20022), [T-21] to [T-24] (CyclonedX, OpenVEX, SLSA, Reproducible Builds), [T-25] (MCP), [T-30] (TRL), [T-39] (RFC 8785), [T-40] to [T-45] (Funding programmes).
+Standards and tools in the [source directory](../quellen/README.md)The following are the following: [T-01] to [T-03] (NIST PQC), [T-05] (Ed25519), [T-11] (PostgreSQL), [T-13], [T-38] (Merkle/Transparency), [T-17], [T-18] (EBICS, ISO 20022), [T-21] to [T-24] (CyclonedX, OpenVEX, SLSA, Reproducible Builds), [T-25] (MCP), [T-30] (TRL), [T-39] (RFC 8785), [T-40] to [T-45] (Funding programmes).

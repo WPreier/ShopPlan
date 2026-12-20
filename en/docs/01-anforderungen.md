@@ -40,7 +40,7 @@ Inferred from this:
 | Packages | Laptop package, Workplace package, NAS package, Server package | composed of products and services, automatically discounted ([07](07-import-preis.md)) |
 | Storage and Server | NAS, server for Proxmox, Hyper-V, backup | Goods, often with equipment |
 | Peripheral | Monitors, printers, keyboards, mice, accessories | Product |
-| Hosting | Service, colocation (no rent, no leasing) | Recurring contract ([19]](19-abos-hosting.md)) |
+| Hosting | Service, colocation (no rent, no leasing) | Recurring contract ([19](19-abos-hosting.md)) |
 | Own software | IT helpdesk, web server, Windows CMS, CMS templates, AI agent hosting | Abo ([19](19-abos-hosting.md)) |
 | Services | Installation, on-site service, data erasure, disposal | Hourly or lump sum price |
 
@@ -48,7 +48,7 @@ No items as a marketplace, no cash. Paying methods only according to [53](53-ver
 
 ## Private and corporate customers
 
-In the shop, they both see the same thing. However, there are legal and tax differences that the shop automatically applies. An account is sent to the company when a UID is specified and verified or PPC releases it as a company ([20]](20-kundenkonto.md)).
+In the shop, they both see the same thing. However, there are legal and tax differences that the shop automatically applies. An account is sent to the company when a UID is specified and verified or PPC releases it as a company ([20](20-kundenkonto.md)).
 
 | Subject | Private (consumer) | Company (entrepreneur) |
 |---|---|---|
@@ -67,7 +67,7 @@ The difference between the quantity of the product and the country concerned is 
 
 | Case | Value added tax | Delivery | Shipping costs | Payment: |
 |---|---|---|---|---|
-| Private AT, in the delivery area, from 100 € net | 20 % gross | Delivery by PPC or collection | According to delivery team ([09]](09-lieferung.md)): from 100 € free up to 30 min, from 200 € to 60 min, from 500 € to 2.5 h, above 50 €/h | Phase 3 according to Chapter 53 |
+| Private AT, in the delivery area, from 100 € net | 20 % gross | Delivery by PPC or collection | According to delivery team ([09](09-lieferung.md)): from 100 € free up to 30 min, from 200 € to 60 min, from 500 € to 2.5 h, above 50 €/h | Phase 3 according to Chapter 53 |
 | Private AT, less than 100 € net or outside the delivery area | 20 % gross | **Package without exception** or pick up (except close range, see below) | € 25 + € 10 per kg per package | Phase 3 according to Chapter 53 |
 | Company AT | 20 % net | like Private AT | like Private AT | Phase 2 after notification according to [53](53-vertriebsphasen.md) |
 | Direct customer (personally activated) | like company or private | as above | as above | from phase 1 only invoice, webshop or PPC capture |
@@ -83,7 +83,7 @@ Reasons:
 1. **EU companies do not collect**otherwise there is no proof that the goods have left Austria.
 2. **No packages to EU countries** because of the packaging obligations (PPWR) per destination country.
 3. **Private individuals from abroad are not excluded** (Geoblocking Regulation).
-4. **Destination** (default 6.12.2026, O-20 clarified; calculation modified 7.12.2026): addresses with maximum **2.5 hours average travel time from the customer's PLZ to Pilgersdorf without traffic jam** (about 200 km of road), calculated by the route service ([28]](28-eingang-sedat-cluster.md)), a technical list of postal codes generated from this list, which is recalculated every time data is updated.
+4. **Destination** (default 6.12.2026, O-20 clarified; calculation modified 7.12.2026): addresses with maximum **2.5 hours average travel time from the customer's PLZ to Pilgersdorf without traffic jam** (about 200 km of road), calculated by the route service ([28](28-eingang-sedat-cluster.md)), a technical list of postal codes generated from this list, which is recalculated every time data is updated.
 5. **Delivery by PPC only from 100 € net value of goods.** Small orders of which (rare customers, walkers) go **Invariably as a package** with shipping costs. **Transfer stages** (default 7.12.206) for running customers; **Customers with acceptance contract pay no delivery costs**No matter what the effort. Season: from 100 € free up to 30 minutes travel time, otherwise 50 € per hour; from 200 € to 60 minutes; from 500 € free house up to 2.5 hours. Each customer sees its rule in the customer account ([09](09-lieferung.md)).
 6. **Close-by** (maximum 30 km or 30 minutes): **Customer's request** and after **manual confirmation by the admin** PPC also provides small orders **Free** zu. This is a personal, uncalculated grace without proof of performance and without time recording. The sale itself is documented and written in the journal (BAO) like any other.
 7. **Printers, PCs, laptops and servers** there is only on site with the installation and delivery, i.e. only in the delivery area; outside the shop leads to the request for quotation (O-68 clarified). The delivery costs follow for running customers here also the season; with acceptance contract free (O-72 decided).
@@ -105,7 +105,7 @@ Reasons:
 | F-11 | Refunds are preferred by bank transfer to the bank account if permitted and agreed; otherwise via the original payment provider. Any payment plugin can refund. Customer credit is an offer, never a prerequisite for legal repayments ([42](42-geschaeftsregeln-ablaeufe.md)). |
 | F-11a | Order limit per customer (standard € 1,000), **Cumulated** about open orders, open demands and new shopping cart; about release by PPC. |
 | F-11b | Arrival control with date, time, controller and note; decision in case of damage. |
-| F-11c | Deletion of the customer account at any time on request according to the rules of [39]](39-datenklassen-loeschung.md): Delete Class B and C immediately, block compulsory documents (Class A) until the end of the deadline. |
+| F-11c | Deletion of the customer account at any time on request according to the rules of [39](39-datenklassen-loeschung.md): Delete Class B and C immediately, block compulsory documents (Class A) until the end of the deadline. |
 | F-12 | Monthly handover of all movements with all PDFs to the tax consultancy as BuErf package. |
 | F-13 | All customer accounts with two-factor login or passkey. |
 | F-14 | Package delivery only within Austria; each package with content, materials and weight in the journal. |
@@ -133,7 +133,7 @@ Reasons:
 | F-35 | Customer file: all activities, purchases, receipts, tickets, contracts and devices with serial numbers, as long as the account exists and receipts until the end of their legal period; **Life only at customer's choice** ([39](39-datenklassen-loeschung.md)). |
 | F-36 | Public seal of the journal. |
 | F-37 | Statistics exclusively from server logs, no cookies except technically necessary. |
-| F-38 | Data erasure and disposal as a service with deletion proof: mobile phones, tablets and peripherals free of charge; PCs, notebooks, servers, NAS 105 € net per data carrier; disposal from 10 kg 50 € net (O-35, [10]](10-rueckgaben-guthaben.md)). |
+| F-38 | Data erasure and disposal as a service with deletion proof: mobile phones, tablets and peripherals free of charge; PCs, notebooks, servers, NAS 105 € net per data carrier; disposal from 10 kg 50 € net (O-35, [10](10-rueckgaben-guthaben.md)). |
 | F-39 | Complete code and documentation released as open source. |
 
 ## Non-functional requirements
@@ -142,13 +142,13 @@ Reasons:
 |---|---|
 | Regularity | §§ 131, 132 BAO: complete, correct, timely, unchangeable, kept per document type (7 years, OSS 10 years, [39](39-datenklassen-loeschung.md)) |
 | Testability | Independent public audit programme |
-| Data protection | Personal data separated from the journal, deletion concept ([22]](22-datenschutz.md)), only necessary cookies |
+| Data protection | Personal data separated from the journal, deletion concept ([22](22-datenschutz.md)), only necessary cookies |
 | Memory | seda never exceeds its budget; validation refuses to exceed its content |
 | Availability | Failure of import, crawler, price service or AI does not stop the sale; database see default model [40](40-ausfallmodell-integritaet.md) |
 | Independence | each third party component replaceable; payment provider via adapter |
 | Testability | Test clock, test double for all partners, no test functions in production builds |
 | Maintenance | a person can build, test, deliver any component |
 | Openness | no secrets, customer data or access data in the repository; anything else public |
-| Accessibility | WCAG 2.2 AA as a target ([23]](23-gestaltung.md)) to examine BaFG per service and product according to O-27, V-09 and V-28 before the first tender concerned |
+| Accessibility | WCAG 2.2 AA as a target ([23](23-gestaltung.md)) to examine BaFG per service and product according to O-27, V-09 and V-28 before the first tender concerned |
 
 Co-author: OpenAI Codex

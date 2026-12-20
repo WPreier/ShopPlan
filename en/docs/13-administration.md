@@ -4,7 +4,7 @@
 
 ## Decision of 20.12.2026 · Co-author OpenAI Codex
 
-This rule replaces the previous web sharings of Levels 3 and 4. Accounts and passkeys are managed at the local server console. Only binding a previously approved passkey by one-time code remains possible in the browser. The administration via SSH is blocked in the CLI. Third misdemeanor locks ten minutes. The tenth lock remains until manual release and creates an email and ticket task. [Operating manual](https://github.com/WPreier/PPCShop/blob/main/docs/console.md). The course of events so far is historical. The other technical approvals remain to be treated separately.
+Access management is restricted to the local server console. This decision supersedes the earlier level 3 and 4 web approvals for accounts and passkeys. The browser may bind a passkey only with a single-use code issued by the console. The CLI rejects SSH sessions. Three consecutive failed sign-ins trigger a ten-minute lock. The tenth lock requires manual intervention and queues an email and a helpdesk ticket. See the [operator guide](https://github.com/WPreier/PPCShop/blob/main/en/docs/console.md). The old access management workflow below is historical. Other business approvals remain separate.
 
 ## Structure
 
@@ -16,10 +16,10 @@ This separation keeps two paths open:
 
 | Sector | Functions |
 |---|---|
-| **Open points** (Home page, since 1.0.18) | everything an admin has to decide: open orders and releases, price approvals, minimum stocks below, supplier problems, payments, deadlines, obligations; per point deadline, priority, buttons for decision and link to the ticket in the IT ticket system ([48]](48-admin-aufgaben-lager-lieferanten.md)) |
+| **Open points** (Home page, since 1.0.18) | everything an admin has to decide: open orders and releases, price approvals, minimum stocks below, supplier problems, payments, deadlines, obligations; per point deadline, priority, buttons for decision and link to the ticket in the IT ticket system ([48](48-admin-aufgaben-lager-lieferanten.md)) |
 | Catalogue | Products, characteristics, categories, article groups, images, 3D models, mandatory information, compatibility features, assignment to dealer items, re-create pages, review "publicable" |
 | Packages | Package Editor: Parts list of products and services, Choices, Automatic price, Compatibility check, Preview |
-| Procurement | **Suppliers with category** (preferably, only if necessary, avoid; different from each article), **Storage rules per item and stock** (minimum stock or "externally sufficient"), reorder suggestions, feeds, running protocols, supplier orders with order attempts, receipt of goods with serial numbers and label printing on the DYMO LabelWriter 5XL on the LAN ([09]](09-lieferung.md)), complaints with the supplier |
+| Procurement | **Suppliers with category** (preferably, only if necessary, avoid; different from each article), **Storage rules per item and stock** (minimum stock or "externally sufficient"), reorder suggestions, feeds, running protocols, supplier orders with order attempts, receipt of goods with serial numbers and label printing on the DYMO LabelWriter 5XL on the LAN ([09](09-lieferung.md)), complaints with the supplier |
 | Prices | rules, suggestions, customer conditions, **Payment method discounts per item, group, customer**Actions, **Market prices with a course** |
 | Customers | Accounts, companies and company users, clearance for invoice purchase, credit limit, UID checks, SEPA mandates, blocking, direct customers, GDPR requests |
 | Contracts | Orders, offers, invoices, open items, discount, **Reminds**, Payment reconciliation (camt, stripe), Rebooking |
@@ -68,7 +68,7 @@ Open: TLS before the service, MDS3 check, partition endpoints (AP-6), admin MCP,
 
 ## Admin-MCP
 
-The Admin MCP offers the same functions as the Admin API as MCP tools, with the same login and confirmation per admin level ([41]](41-architektur-sicherheit-pruefung.md), O-82). Reading tools (reports, search, status) may use AI assistants in the office without confirmation, never changing without passkey.
+The Admin MCP offers the same functions as the Admin API as MCP tools, with the same login and confirmation per admin level ([41](41-architektur-sicherheit-pruefung.md), O-82). Reading tools (reports, search, status) may use AI assistants in the office without confirmation, never changing without passkey.
 
 ## Tests
 

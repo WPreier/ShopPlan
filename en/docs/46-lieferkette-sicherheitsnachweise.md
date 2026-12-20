@@ -2,9 +2,9 @@
 
 # 46 Supply chain, safety evidence and reporting channels
 
-> **Neu in 1.0.10 (8.12.2026).** Order from Wolfgang Preier (8.12.2026, 16:59): Embedded SBOM Generation, CycloneDX Export, OpenVEX Support, Dependency Tracking, Vulnerability Feed, Signed Releases, Reproducible Builds, SLSA Integration as well as automatic security documentation, SBOM generation, update tracking, vulnerability management, Security Incident Workflow and PPWR Reporting are included in the plan, with location and impact. This chapter is the method of detection for the CRA ([44]](44-herstellerpflichten-konformitaet.md)) and replaces the scattered keywords in 14 (section supply chain), 16, 29 and 30, which continue to apply, as far as they are not more precise here. Without PKI: Signatures with their own keys from ppc-signer (Ed25519 and ML-DSA-65), whose public parts are on `/offen/` and stand in the repository.
+> **Neu in 1.0.10 (8.12.2026).** Order from Wolfgang Preier (8.12.2026, 16:59): Embedded SBOM Generation, CycloneDX Export, OpenVEX Support, Dependency Tracking, Vulnerability Feed, Signed Releases, Reproducible Builds, SLSA Integration as well as automatic security documentation, SBOM generation, update tracking, vulnerability management, Security Incident Workflow and PPWR Reporting are included in the plan, with location and impact. This chapter is the method of detection for the CRA ([44](44-herstellerpflichten-konformitaet.md)) and replaces the scattered keywords in 14 (section supply chain), 16, 29 and 30, which continue to apply, as far as they are not more precise here. Without PKI: Signatures with their own keys from ppc-signer (Ed25519 and ML-DSA-65), whose public parts are on `/offen/` and stand in the repository.
 
-> **Ab 1.0.25:** Control check, product pass, PPWR calculation, EPR sum, product monitoring and ENISA design takes over CRADiPa via interfaces; see [50]](50-cradipa-anbindung.md) Section 2, which parts of this chapter are therefore omitted (O-106, Decided 10.12.2026).
+> **Ab 1.0.25:** Control check, product pass, PPWR calculation, EPR sum, product monitoring and ENISA design takes over CRADiPa via interfaces; see [50](50-cradipa-anbindung.md) Section 2, which parts of this chapter are therefore omitted (O-106, Decided 10.12.2026).
 
 ## 1 Where Which element belongs
 
@@ -98,7 +98,7 @@ Both are Rust modules in the Workspace PPCShop, internally, without input from o
 | SW-07 | Coordinated disclosure | Publication after correction, thanks to notifiers, maximum 90 days blocking period | – |
 | SW-08 | Review | The reason, rule in `cargo deny`/Test supplements, threat model updated | 14 days |
 
-For sold **Foreign** Devices are PPC dealers: PPC informs affected customers from the system directory about information from the manufacturers and offers the update as a service ([37]](37-servicedienste-ideen.md)"Only report, updates offered separately". Für **Self-contained equipment** is a PPC manufacturer and must evaluate firmware notes of the parts manufacturers (Art 13 paras 5, 6 CRA).
+For sold **Foreign** Devices are PPC dealers: PPC informs affected customers from the system directory about information from the manufacturers and offers the update as a service ([37](37-servicedienste-ideen.md)"Only report, updates offered separately". Für **Self-contained equipment** is a PPC manufacturer and must evaluate firmware notes of the parts manufacturers (Art 13 paras 5, 6 CRA).
 
 ## 8 Security Incident Workflow
 
@@ -113,7 +113,7 @@ An incident is any event that may affect or affect the confidentiality, integrit
 | VF-05 | Secure evidence | Logs, Journal Extraction, Memory Images in WORLD, Hashes in the Journal |
 | VF-06 | Report | Forms from `ppc-nachweis` pre-filled; submitted by Wolfgang Preier (Level 3); date and content in the journal |
 | VF-07 | Inform | affected customers (GDPR Art 34 at high risk), status page, partner (Stripe, bank) |
-| VF-08 | Restore | Restart [32]](32-selbstangriff-sicherheit.md), test with ppc-verify |
+| VF-08 | Restore | Restart [32](32-selbstangriff-sicherheit.md), test with ppc-verify |
 | VF-09 | Conclusion | Final report, measures, exercise adapted; Incident register |
 
 | Reporting obligation | an | Time limits | shall apply if: |
@@ -127,7 +127,7 @@ An incident is any event that may affect or affect the confidentiality, integrit
 
 ## 9 Schedule of duties (jointly for all chapters)
 
-The admin app shows **one** List of all deadlines: notifications according to section 8, quantities declarations packaging ([45]](45-ppwr-verpackung.md), P-06), electrical appliances and batteries ([44](44-herstellerpflichten-konformitaet.md), H-07), OSS Declaration ([12](12-buchfuehrung-bmd.md)), annual reports (DSA transparency report, packaging), control radar, support ends, certificate and key changes, conformity checks. Each deadline has responsible persons, advance (rememberment 14 and 3 days before) and proof. An overdue duty colorises the internal status indicator orange.
+The admin app shows **one** List of all deadlines: notifications according to section 8, quantities declarations packaging ([45](45-ppwr-verpackung.md), P-06), electrical appliances and batteries ([44](44-herstellerpflichten-konformitaet.md), H-07), OSS Declaration ([12](12-buchfuehrung-bmd.md)), annual reports (DSA transparency report, packaging), control radar, support ends, certificate and key changes, conformity checks. Each deadline has responsible persons, advance (rememberment 14 and 3 days before) and proof. An overdue duty colorises the internal status indicator orange.
 
 ## 10 Impact on all sectors
 
@@ -136,9 +136,9 @@ The admin app shows **one** List of all deadlines: notifications according to se
 | Repository | PPCShop: Crates `ppc-vuln`, `ppc-nachweis`; Scripts `bauen.sh`, `pruefen-reproduzierbar.sh`List `oeffentlich/vex/`, `oeffentlich/sbom/` |
 | CI ([16](16-betrieb.md)) | Build without Internet, two building environments, lock in open critical vulnerability; GitHub actions only as an addition, the release is created on your own build VM |
 | Release cycle ([36](36-release-zyklus-rueckfall.md)) | Monthly release needs security file; K1 error may be filed with open file ((be submitted within 24 h)) |
-| Journal ([06]](06-journal.md)) | RELEASE_SIGNED, VEX_CHANGED, UPDATE_REPRESENTED, PREFACE_ENVICES, MEETING_REPRESENTATION_REPRESENTED |
+| Journal ([06](06-journal.md)) | RELEASE_SIGNED, VEX_CHANGED, UPDATE_REPRESENTED, PREFACE_ENVICES, MEETING_REPRESENTATION_REPRESENTED |
 | Transparency page ([29](29-transparenz-cra.md)) | SBOM, VEX (OpenVEX, CSAF), Origin, Public part security file, recalls, mandatory reports |
-| Safety ([30]](30-lokale-sicherung.md)) | Feeds, SBOMs, files, releases in the mirror; monthly offline build as before |
+| Safety ([30](30-lokale-sicherung.md)) | Feeds, SBOMs, files, releases in the mirror; monthly offline build as before |
 | Monitoring ([33](33-ueberwachung-statusseite.md)) | Alarm in case of new KEV-result, in case of overdue time, in case of build-distinction |
 | Self-attack ([32](32-selbstangriff-sicherheit.md)) | Assault "delivery chain": manipulated dependency, manipulated build image – recognized by second build and `cargo vet` |
 | Customer account ([20](20-kundenkonto.md)) | "My devices and programs: version, update status, security messages |

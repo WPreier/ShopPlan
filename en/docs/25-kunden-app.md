@@ -2,7 +2,7 @@
 
 # 25 PPC app for iPhone and Android (responsive to later)
 
-**Default (7.12.2026): All mobile apps are moved to later.** To start there is only the website. The delivery runs as a simple web page in the browser, as well as everything behind the QR codes ([09]](09-lieferung.md)). The weeks 17 to 20 of the app are not included in the schedule; the app is built only after start 5 and only if necessary ([17]](17-umsetzungsplan.md)). This chapter remains as **ready planning for later** The The role of delivery provider no longer comes into the app (O-53 repealed). The installable Web app for Windows and Mac (O-51) remains because it is not a mobile app.
+**Default (7.12.2026): All mobile apps are moved to later.** To start there is only the website. The delivery runs as a simple web page in the browser, as well as everything behind the QR codes ([09](09-lieferung.md)). The weeks 17 to 20 of the app are not included in the schedule; the app is built only after start 5 and only if necessary ([17](17-umsetzungsplan.md)). This chapter remains as **ready planning for later** The The role of delivery provider no longer comes into the app (O-53 repealed). The installable Web app for Windows and Mac (O-51) remains because it is not a mobile app.
 
 Original default (6.12.2026): The shop gets a **native customer app for iPhone and Android**.
 
@@ -21,11 +21,11 @@ The app is a second access to the same shop. It uses the same interfaces as the 
 | Account | Orders, receipts (PDF), contracts, devices with serial numbers, tickets, mandates, settings, newsletters and alerts |
 | Equipment | Scan serial number or barcode with camera: assign device, find accessories and compatible parts, create ticket to exactly this device |
 | Notifications | Push only with consent: delivery status, delivery today, price and availability alert, payment reminder; each type can be deactivated individually |
-| Transfer | The recipient can also open and sign the QR code of the delivery with the app ([09]](09-lieferung.md)) |
-| Revocation | "Revoking contract is available in the app as well as on the web ([10]](10-rueckgaben-guthaben.md)) |
+| Transfer | The recipient can also open and sign the QR code of the delivery with the app ([09](09-lieferung.md)) |
+| Revocation | "Revoking contract is available in the app as well as on the web ([10](10-rueckgaben-guthaben.md)) |
 | Notification | **Passkey** (Face ID, Touch ID, fingerprint); same passkeys as on the web |
 
-**Roll delivery device (0.5.3 to 1.0.1, with 1.0.2 omitted):** ~~This same app includes the delivery functions: delivery ID with device key, tours, scan of the package label, transfer, parking, password safe for access, time recording with GPS and location message every 5 minutes during the journey ([09]](09-lieferung.md)). Which functions are visible depends on the login. For the background location, the app needs the permission "Location always" or on Android a foreground service with a hint; Apple and Google check the justification when submitting.~~ The delivery now runs in the browser ([09](09-lieferung.md)).
+**Roll delivery device (0.5.3 to 1.0.1, with 1.0.2 omitted):** ~~This same app includes the delivery functions: delivery ID with device key, tours, scan of the package label, transfer, parking, password safe for access, time recording with GPS and location message every 5 minutes during the journey ([09](09-lieferung.md)). Which functions are visible depends on the login. For the background location, the app needs the permission "Location always" or on Android a foreground service with a hint; Apple and Google check the justification when submitting.~~ The delivery now runs in the browser ([09](09-lieferung.md)).
 
 **Role customer, new:** Scan and confirm receipt, return package, live tracking with alarms ("15 minutes before the package is home").
 
@@ -68,14 +68,14 @@ The default is "native". There are four useful ways:
 | Account as a company | Apple requires a D-U-N-S number for corporate accounts; as a single company, an account is also named, then it says "Wolfgang Preier" as a provider in the store. Google requires a closed test with at least 12 testers for 14 days before publishing new private accounts; company accounts do not. Recommendation: both create as an organization (V-17). |
 | Pay | Physical goods and services outside the app may be paid by your own payment methods (Apple policy 3.1.3(e)); before app release store requirements for the routes out [53](53-vertriebsphasen.md) Check |
 | Software subscriptions and digital services | For digital content used in the app, Apple requires in-app purchase. PPC software and hosting are used outside the app. To avoid any risk during the review, the app only displays contracts; they are concluded on the web (checking the rules with V-17). |
-| Data protection information | "App Privacy" at Apple and "Data safety" at Google must conform to the privacy policy ([22]](22-datenschutz.md)) |
+| Data protection information | "App Privacy" at Apple and "Data safety" at Google must conform to the privacy policy ([22](22-datenschutz.md)) |
 | Test | every version is running through the Apple and Google testing; time in the plan |
 
 ## Law and security
 
-1. The app is a distance selling way like the website: all mandatory information, order button and revocation button are the same (FAGG, [24]](24-rechtstexte.md)).
+1. The app is a distance selling way like the website: all mandatory information, order button and revocation button are the same (FAGG, [24](24-rechtstexte.md)).
 2. Legal notice and data protection declaration are linked in the app and in the store entry.
-3. **Cyber Resilience Act:** The app is a product with digital elements. Reporting obligation for exploited vulnerabilities from 11.9.2026, full obligations from 11.12.2027 ([14]](14-sicherheit-pqc.md)).
+3. **Cyber Resilience Act:** The app is a product with digital elements. Reporting obligation for exploited vulnerabilities from 11.9.2026, full obligations from 11.12.2027 ([14](14-sicherheit-pqc.md)).
 4. Accessibility: as in the Web WCAG 2.2 AA as a voluntary target; system font sizes, VoiceOver and TalkBack.
 5. Every order from the app carries the channel in the journal `app-ios` ==References== `app-android`.
 

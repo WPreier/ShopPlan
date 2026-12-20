@@ -66,7 +66,7 @@ A local assistant may suggest answers (delivery time, return, compatibility). It
 
 ## Mails
 
-All emails go via M-Con. The shop contract with HMAC v2, Idempotence, Status Balance and Webhook is available in [55]](55-technik-phase-1.md) (AP-12). **Texts and attachments created ppc-core** (askama for text, ppc-docgen for PDFs) and hands it over via the HMAC API. M-Con remains unchanged; attachments can already be attached.
+All emails go via M-Con. The shop contract with HMAC v2, Idempotence, Status Balance and Webhook is available in [55](55-technik-phase-1.md) (AP-12). **Texts and attachments created ppc-core** (askama for text, ppc-docgen for PDFs) and hands it over via the HMAC API. M-Con remains unchanged; attachments can already be attached.
 
 | Mail | Trigger | Annex |
 |---|---|---|

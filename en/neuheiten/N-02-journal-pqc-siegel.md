@@ -31,7 +31,7 @@ Any transaction of a small business (receipt of goods, sale, invoice, payment, r
 5. **Test package** to each document: original, separate signed manifest with Merkle proof, key history, test program `ppc-pruefen` (Program and browser version that calculates locally).
 6. Forward compatibility: unknown newer events are checked, never discarded; relapse to older program versions without breakage of the chain.
 
-Graphic: [Protection of the Journal]](../../diagramme/06_journal_integritaet.png).
+Graphic: [Protection of the Journal](../../diagramme/06_journal_integritaet.png).
 
 ## 5. What's new about it
 

@@ -72,7 +72,7 @@ All services receive time via an interface `Uhr`. In Staging-Builds (Cargo-Featu
 ## Acceptance rules
 
 1. No commit without green levels 1, 3 and 4.
-2. No delivery after production without green levels 5 to 7 and 10 to 12 on staging, **except for bug fixes K1/K2**: the basic unit tests are sufficient; level 11 runs immediately after delivery, level 12 only if reference is made to other parts ([36]](../docs/36-release-zyklus-rueckfall.md)). Each change, as small as it is, triggers level 11; no change is considered local.
+2. No delivery after production without green levels 5 to 7 and 10 to 12 on staging, **except for bug fixes K1/K2**: the basic unit tests are sufficient; level 11 runs immediately after delivery, level 12 only if reference is made to other parts ([36](../docs/36-release-zyklus-rueckfall.md)). Each change, as small as it is, triggers level 11; no change is considered local.
 3. No start (1 or 2) without levels 8 to 10, no error-free BMD test import and no all scenarios with priority A.
 4. Every error found gets a test first, which shows it, then the correction.
 5. Tests after each test run `ppc-verify` the journal of the test environment. A test run that damages the journal is red, even if all other tests are green.

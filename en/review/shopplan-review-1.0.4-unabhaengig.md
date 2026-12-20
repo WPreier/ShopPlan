@@ -82,7 +82,7 @@ All agreed; correction per line in [Ch. 42, section 11](../docs/42-geschaeftsreg
 | RV-057 | 36 | Relapse test by version number |
 | RV-058 | 37 | Report contains own hash |
 | RV-059 | 38 | Distributor as a warehouse |
-| RV-060 | 07, 08 | Price logic: ±5 % against reference price, discount order and types, minimum gross margin, tax rates, offers, partial deliveries ([42]](../docs/42-geschaeftsregeln-ablaeufe.md) §3) |
+| RV-060 | 07, 08 | Price logic: ±5 % against reference price, discount order and types, minimum gross margin, tax rates, offers, partial deliveries ([42](../docs/42-geschaeftsregeln-ablaeufe.md) §3) |
 
 ## New ideas
 

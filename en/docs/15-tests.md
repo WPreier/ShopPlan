@@ -26,7 +26,7 @@ The complete test concept is located in the folder [`tests/`](../../tests):
 
 Neu in 1.0.2: **Release Rules** tests per class of error; and **Relapse test** (Level 13, REL-01 to REL-06, [36](36-release-zyklus-rueckfall.md); payment API with plugins (ZAH-16 to ZAH-19); delivery relay (LIE-25 to LIE-29); service services (DZ-01 to DZ-06, ZT-01 to ZT-05, AI-09, AI-10); multi-stock (LAG-01 to LAG-06); delivery page in the browser instead of app.
 
-New in 0.5.5.: AI test kit and scenarios AI-01 to AI-08 ([34]](34-ki-lokal.md)), sales and company functions from the UK-01 to the UK-20 ([35]](35-verkauf-firmenfunktionen.md)).
+New in 0.5.5.: AI test kit and scenarios AI-01 to AI-08 ([34](34-ki-lokal.md)), sales and company functions from the UK-01 to the UK-20 ([35](35-verkauf-firmenfunktionen.md)).
 
 Neu in 0.5.4: **Smoke test of all functions after each change** and simulators for each external interface with risk assessment ([31](31-schnittstellentests-risiko.md)); **Self-attack** `ppc-angriff` in each overall test ([32](32-selbstangriff-sicherheit.md)), active samples in production ([33](33-ueberwachung-statusseite.md); Scenarios A, OFF, SPI, RAU, DRU, ANG, MON, BEL-08.
 

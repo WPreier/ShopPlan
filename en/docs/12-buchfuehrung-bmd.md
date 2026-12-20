@@ -19,7 +19,7 @@ PPC keeps the basic records (journal) and creates all the original documents. Ta
 | Invoice | AR | Domestic, ig Delivery, Reverse Charge, OSS |
 | Advance payment account, final invoice | AR | Server projects, packages with setup; final invoice deducts down payments |
 | Partial calculation | AR | only for companies, partial delivery |
-| Subscription and contract accounting | AR | Performance period per item ([19]](19-abos-hosting.md)) |
+| Subscription and contract accounting | AR | Performance period per item ([19](19-abos-hosting.md)) |
 | Correction of accounts | GU | Reference to original invoice; never change the original invoice |
 | Credit | GU | Return, defect surcharge |
 | Warning | – | Evidence of money and interest |
@@ -41,7 +41,7 @@ Invoices, credits, reminders, delivery notes, confirmations and offers generated
 
 ### State of implementation (1.0.30, PPCShop 0.8.0)
 
-Built in the repository PPCShop as Crate `ppc-docgen` (Migration 0009, document `docs/belege.md`: invoice, credit, delivery note, order confirmation, reminder and offer from a Typest template (`vorlagen/belege/beleg.typ`) as PDF/A-3b, with the same data byte for byte equal. Mandatory information according to § 11 UStG are checked before the number assignment, a faulty document does not consume a number. The documents, files and WORM notes are in unchangeable tables (`beleg.beleg`, `beleg.datei`, `beleg.archiv`), the SHA-256 of the PDF is available as `doc_sha256` in the journal and thus in the daily seal. The document numbers are RE, GU, LS, AU, MA and AN ([08]](08-zahlung.md), PPCShop `docs/zahlungsreferenz.md`), "AR" in the tables of this chapter is the booking symbol for BMD export.
+Built in the repository PPCShop as Crate `ppc-docgen` (Migration 0009, document `docs/belege.md`: invoice, credit, delivery note, order confirmation, reminder and offer from a Typest template (`vorlagen/belege/beleg.typ`) as PDF/A-3b, with the same data byte for byte equal. Mandatory information according to § 11 UStG are checked before the number assignment, a faulty document does not consume a number. The documents, files and WORM notes are in unchangeable tables (`beleg.beleg`, `beleg.datei`, `beleg.archiv`), the SHA-256 of the PDF is available as `doc_sha256` in the journal and thus in the daily seal. The document numbers are RE, GU, LS, AU, MA and AN ([08](08-zahlung.md), PPCShop `docs/zahlungsreferenz.md`), "AR" in the tables of this chapter is the booking symbol for BMD export.
 
 **Confirmed by Wolfgang Preier on 16.12.2026 (designs from PPCShop 0.8.0):**
 

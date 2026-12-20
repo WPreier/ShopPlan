@@ -4,9 +4,13 @@
 
 From version 1.0.1 on: Any change, no matter who it comes from (Wolfgang Preier or other examiner), is documented here with Who, What and When and gets the next version number (Patch + 1).
 
+## 1.0.42 – 2026-12-20
+
+OpenAI Codex. Clarified the access policy, corrected Markdown links and added a language coverage check.
+
 ## 1.0.41 – 2026-12-20
 
-Wolfgang Preier and OpenAI Codex. Local console management and WebAuthn binding, lock and escalation. English version as machine design.
+Wolfgang Preier and OpenAI Codex. Local console management and WebAuthn binding, lock and escalation. English version as a machine translation for review.
 
 ## 1.0.40 – 2026-12-20
 
@@ -212,7 +216,7 @@ Co-author: OpenAI Codex on behalf of Wolfgang Preier. Chapters 51 and 52 complem
 - **New open points** O-91 (time limits), O-92 (acceptance only after payment or acceptance). The Commission has also taken a number of measures to ensure that the aid is compatible with the common market.
 - **New document category [New features](neuheiten/README.md) (Construction kit):** N-01 bound cash register, N-02 Journal with hybrid post-quantum seals, N-03 handover with data-free QR and passkey, N-04 two-stage B2B clearance, N-05 manufacturer duty work bench, N-06 simulators bank and parcel service, N-07 relapse contract, N-08 local AI with verified tools. Each document can be presented individually, with state of the art (research 9.12.2026), TRL, work packages, risks and license.
 - **New book version ["PPCShop simply explained"](buch/README.md):** 20 chapters and glossary, each function explained for a school class, with "Merke" and questions; instruction for the e-book with Pandoc.
-- **New [source directory]](quellen/README.md):** all sources of law `recht/quellen.tsv` with links to EUR-Lex and RIS, 39 technical sources (NIST FIPS 203/204, IETF-RFCs, W3C WebAuthn, PostgreSQL, Stripe, EBICS, ISO 20022, EPC-QR, Peppol, CycloneDX, OpenVEX, SLSA, Reproducible Builds, MCP, TRL and others), rules for new sources.
+- **New [source directory](quellen/README.md):** all sources of law `recht/quellen.tsv` with links to EUR-Lex and RIS, 39 technical sources (NIST FIPS 203/204, IETF-RFCs, W3C WebAuthn, PostgreSQL, Stripe, EBICS, ISO 20022, EPC-QR, Peppol, CycloneDX, OpenVEX, SLSA, Reproducible Builds, MCP, TRL and others), rules for new sources.
 - Chapter 06: new types of events from chapter 47 added to the list of types (including: BESTELLUNG_ZURUECKGEZOGEN, BESTELLUNG_ERLOSCHEN, ZAHLUNG_ABGELAUFEN, ERSTATTUNG_AUSGEFUEHRT); vorhandene Namen wiederverwendet (KUNDE_ENTSPERRT, RUECKBUCHUNG_KARTE, PREIS_VEROEFFENTLICHT).
 - `gesamt/erzeugen.sh` records novelties, books and source indexes in the complete document.
 
@@ -329,7 +333,7 @@ Co-author: OpenAI Codex on behalf of Wolfgang Preier. Chapters 51 and 52 complem
 - **Services** (new chapter [37](docs/37-servicedienste-ideen.md)): "PPC Digital Twin" (B2B subscription, proposal 19 €/month, quarterly report PDF/A with seal, draft offer), "Zero Touch reorder" via QR label on the device or shelf, AI offer configurator; R-46, R-47, O-70, O-71.
 - **Transfer stages** for customers without their own delivery rules: from 100 € free up to 30 min, from 200 € to 60 min, from 500 € to 2.5 h, otherwise 50 € per hour; travel time from the customer's place of business to Pilgrimsdorf without traffic jam; display "My delivery rule" in the customer account; read open in O-72; LIE-25 to LIE-29.
 - **Several carriers** (new chapter [38](docs/38-mehrere-laeger-aufwand.md)): effort per range (input to quality control), recommendation of own warehouse plus distributors as external carriers; LAG-01 to LAG-06.
-- **Right:** State of reconciliation in the [Rechtsregister]](recht/README.md); missing sources added (NISG 2026, UrhG § 42b, GütbefG, AZG, ArbVG, AVRAG); new obligations for storage media remuneration and manufacturer obligations when purchased from abroad, AWG when disposed of; **GTC templates** by WKO and FEEI in [24](docs/24-rechtstexte.md)==References====External links==
+- **Right:** State of reconciliation in the [Rechtsregister](recht/README.md); missing sources added (NISG 2026, UrhG § 42b, GütbefG, AZG, ArbVG, AVRAG); new obligations for storage media remuneration and manufacturer obligations when purchased from abroad, AWG when disposed of; **GTC templates** by WKO and FEEI in [24](docs/24-rechtstexte.md)==References====External links==
 - **Schedule:** Week 0 to 21, six start stages; Start 3 delivery and live tracking (W17), Start 4 sales and companies (W20), Start 5 service services (W21); Apps and mPAY24 later.
 
 ## 1.0.1 – 2026-12-06

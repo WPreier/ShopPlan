@@ -4,7 +4,7 @@
 
 Co-author: OpenAI Codex · 16.12.2026 · Draft decision for Wolfgang Preier
 
-The basis are ShopPlan 1.0.30 (25e7b29) and PPCShop 0.8.1 (d85b878). The audited plan, test catalog, repository structure, contracts and documented implementation status. No inspection of ongoing production or certificate of conformity. The proposed dates and thresholds need to be approved. The confirmed interpretations, AP numbers and steps from [17]](17-umsetzungsplan.md) remain.
+The basis are ShopPlan 1.0.30 (25e7b29) and PPCShop 0.8.1 (d85b878). The audited plan, test catalog, repository structure, contracts and documented implementation status. No inspection of ongoing production or certificate of conformity. The proposed dates and thresholds need to be approved. The confirmed interpretations, AP numbers and steps from [17](17-umsetzungsplan.md) remain.
 
 ## Decision on first turnover
 
@@ -28,7 +28,7 @@ The modular core, PostgreSQL, the separate seal, CRADiPa as a product file and t
 
 ## What is the obligation to which product?
 
-The relevant provisions are [CRA Articles 2, 3, 13–14, 19–22, 32, 69 and 71].](https://eur-lex.europa.eu/eli/reg/2024/2847/oj/deu) and the [Commission's explanatory statement on the notification]](https://digital-strategy.ec.europa.eu/en/policies/cra-reporting). Plan for the concrete classification of legal examination V-09/V-44.
+The relevant provisions are [CRA Articles 2, 3, 13–14, 19–22, 32, 69 and 71].](https://eur-lex.europa.eu/eli/reg/2024/2847/oj/deu) and the [Commission's explanatory statement on the notification](https://digital-strategy.ec.europa.eu/en/policies/cra-reporting). Plan for the concrete classification of legal examination V-09/V-44.
 
 | Example | Article 3 | What the release requires |
 |---|---|---|

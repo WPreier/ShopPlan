@@ -4,7 +4,7 @@
 
 > **From 1.0.24 (10.12.2026) sections 1 and 2 shall not apply:** NLnet is obsolete (O-103, [README](README.md)). For FLOSS/fund, there is only work to be done: Manifesto URL `https://github.com/WPreier/ppc-sealservice/blob/main/funding.json` enter in the list of FLOSS/fund (dir.floss.fund/submit) and check the e-mail address in the manifest.
 
-As of plan 1.0.16, 9. ==References== What Wolfgang still needs before submitting the applications **itself** The Commission has to decide, register or do business. Table: [README]](README.md).
+As of plan 1.0.16, 9. ==References== What Wolfgang still needs before submitting the applications **itself** The Commission has to decide, register or do business. Table: [README](README.md).
 
 ## 1. Decisions
 
@@ -30,7 +30,7 @@ As of plan 1.0.16, 9. ==References== What Wolfgang still needs before submitting
 
 1. ☐ First consultation with the FFG (baseline programme) on O-96 and on the demarcation with NLnet [T-44].
 2. ☐ create eCall access.
-3. ☐ [Project description]](ffg/projektbeschreibung-kleinprojekt.md) transfer to the FFG template [T-45]; fill placeholders (employees, turnover, market figures, personnel costs according to cost guide).
+3. ☐ [Project description](ffg/projektbeschreibung-kleinprojekt.md) transfer to the FFG template [T-45]; fill placeholders (employees, turnover, market figures, personnel costs according to cost guide).
 4. ☐ The cost plan in the eCall: personnel according to: **Actual** Costs, not 75 €/h.
 5. ☐ the amount of the loan granted to NLnet in the event of a loan or loan.
 6. ☐ Optional cooperation partner (university) for higher quota.

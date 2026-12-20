@@ -2,7 +2,7 @@
 
 # 30 Local backup independent of GitHub
 
-> **Binding (since 1.0.5):** `git clone --mirror` alone is not a historical backup (he takes over deletions). In addition, incremental, deduplicated backups with unchangeable stands, including Git-LFS, releases, build tools and configurations ([41]](41-architektur-sicherheit-pruefung.md)Section 6).
+> **Binding (since 1.0.5):** `git clone --mirror` alone is not a historical backup (he takes over deletions). In addition, incremental, deduplicated backups with unchangeable stands, including Git-LFS, releases, build tools and configurations ([41](41-architektur-sicherheit-pruefung.md)Section 6).
 
 **Default (6.12.2026):** GitHub can terminate and block access to the entire system unilaterally without warning. Therefore, the complete software status, planning documents, additional documents, legal texts, programs, scripts, images and videos are **locally on the personal PC** saved by Wolfgang and saved separately manually.
 
@@ -31,7 +31,7 @@
 | Protocol | `spiegel.log` with date, time, inventory, result, number of files, checksum of list |
 | Test | monthly: from the mirror **without Internet** build a release and compare it with the published checksum (reproducible build) |
 | Separate fuse | manually by Wolfgang on external data carriers (at least two, one outside) |
-| Warning | if the daily reflection fails or if it is older than 3 days, the status page internally reports orange ([33]](33-ueberwachung-statusseite.md)) |
+| Warning | if the daily reflection fails or if it is older than 3 days, the status page internally reports orange ([33](33-ueberwachung-statusseite.md)) |
 
 ## Protection
 

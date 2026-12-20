@@ -6,7 +6,7 @@ As of: Plan 1.0.16, 9. ==References== Applicant: Ing. Wolfgang Preier (NLnet: so
 
 > **As of 1.0.24 (10.12.2026): NLnet is obsolete.** NLnet does not accept applications involving generic AI in writing or development [T-46], both of which are the case. Applications A, B and C remain only as archives. **Decision Wolfgang Preier (10.12.2026, 01:26): only FLOSS/fund, otherwise self-financing.** Moved with `funding.json` in the repository ppc-sealservice (projects PPC-Seals, PPCShop PQ-Journal, ShopTest-Simulators) and references to the repositories. Overview of all the programmes tested: [foerderlandschaft.md](foerderlandschaft.md). The FFG project description remains as a reserve; the FFG explicitly allows AI for applications [T-47].
 
-This folder contains the **texts completed by the application** for two conveyor routes. It builds on the [Förder-Baukasten]](../neuheiten/README.md) (N-01 to N-08) and adds what evaluators additionally require: **technical description, relation of parts, work packages, demarcation between applications**.
+This folder contains the **texts completed by the application** for two conveyor routes. It builds on the [Förder-Baukasten](../neuheiten/README.md) (N-01 to N-08) and adds what evaluators additionally require: **technical description, relation of parts, work packages, demarcation between applications**.
 
 ## Overview of the routes (Research 9.12.2026)
 

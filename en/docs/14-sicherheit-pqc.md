@@ -86,6 +86,6 @@ PPC is a manufacturer of its own software. The fact that the shop is open source
 
 ## Safety test
 
-The safety test is performed by PPC itself, before each start and after major changes. The basis are the automatic tests ([15]](15-tests.md)): Fuzzing, Contract tests with invalid entries, SEC-01 to SEC-08 security scenarios. Because the code is public, third parties can also check. The plan for the **Self-attack** and the **Security assessment per attacker** is stated in [32](32-selbstangriff-sicherheit.md); the public CRA page in [29](29-transparenz-cra.md).
+The safety test is performed by PPC itself, before each start and after major changes. The basis are the automatic tests ([15](15-tests.md)): Fuzzing, Contract tests with invalid entries, SEC-01 to SEC-08 security scenarios. Because the code is public, third parties can also check. The plan for the **Self-attack** and the **Security assessment per attacker** is stated in [32](32-selbstangriff-sicherheit.md); the public CRA page in [29](29-transparenz-cra.md).
 
 Co-author: OpenAI Codex

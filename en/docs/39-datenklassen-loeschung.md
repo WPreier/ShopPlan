@@ -88,7 +88,7 @@ Each table and each WORM object gets a column or feature in the schema `datenkla
 
 ## Additional extinguishing tests before release
 
-* Restrict personal reference in the Register of product safety complaints to the required information and duration, not more than five years after entry in accordance with [GPSR Articles 9 and 11]](https://eur-lex.europa.eu/legal-content/DE/ALL/?uri=CELEX%3A32023R0988). Assign other documentation purposes separately.
+* Restrict personal reference in the Register of product safety complaints to the required information and duration, not more than five years after entry in accordance with [GPSR Articles 9 and 11](https://eur-lex.europa.eu/legal-content/DE/ALL/?uri=CELEX%3A32023R0988). Assign other documentation purposes separately.
 * The Commission shall, in accordance with Article 13, establish a link between the CRA files referred to in Article 13 and the marketing and support period. Andere CE- und Verpackungsakten je Rolle, Rechtsakt, Einweg oder Mehrweg und Fristbeginn gemäß Kapitel 44 und 45 separat führen. No flat-rate cancellation of the invoice period before V-09.
 * Detach query texts from technical AI metadata. 90 days for drafts, six months for the voluntary technical test protocol according to Chapter 44 without clear text customer data. Check technical audit data with 30 days proposed separately from seven days server log and legal journal deadlines. Test each class starting time, extinguishing run and restart after restore.
 

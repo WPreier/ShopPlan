@@ -10,7 +10,7 @@ In an online shop, between displaying the cash register and clicking on "Order w
 
 ## 2. Problem
 
-- **Small dealer with distributor goods** have many price changes: PPC expects up to 10 price changes per item per day ([Ch. 07]](../docs/07-import-preis.md)). With 1,000 articles, this is up to 10,000 changes a day.
+- **Small dealer with distributor goods** have many price changes: PPC expects up to 10 price changes per item per day ([Ch. 07](../docs/07-import-preis.md)). With 1,000 articles, this is up to 10,000 changes a day.
 - **Consequences are invisible:** A *sunk* price can push the value of the goods below a shipping limit and increase the total amount *(for PPC: less than 100 € package instead of free delivery). An increased price can blow up a company budget and trigger a release.
 - **Right:** Consumers must see the total price with all costs immediately before ordering and the order button must indicate the payment obligation (Art. 8 para. 2 [EU-VRRL], § 8 [AT-FAGG]). An order at a price other than the price shown is a dispute.
 - **Simultaneousness:** Two employees of a company order the same monthly budget at the same time; two browser windows order the same basket.
@@ -71,4 +71,4 @@ Apache 2.0. Rule library in Rust without dependence on PPC data; interface: shop
 
 ## 10. References
 
-Chapter [42](../docs/42-geschaeftsregeln-ablaeufe.md), [47](../docs/47-ablaeufe-rueckfaelle.md), [08](../docs/08-zahlung.md), [09](../docs/09-lieferung.md), [35](../docs/35-verkauf-firmenfunktionen.md). Sources: [EU-VRRL], [AT-FAGG], [EU-OMNIBUS], [AT-PRAG], [T-12], [T-14], [T-31], [T-32] in [source directory]](../quellen/README.md).
+Chapter [42](../docs/42-geschaeftsregeln-ablaeufe.md), [47](../docs/47-ablaeufe-rueckfaelle.md), [08](../docs/08-zahlung.md), [09](../docs/09-lieferung.md), [35](../docs/35-verkauf-firmenfunktionen.md). Sources: [EU-VRRL], [AT-FAGG], [EU-OMNIBUS], [AT-PRAG], [T-12], [T-14], [T-31], [T-32] in [source directory](../quellen/README.md).

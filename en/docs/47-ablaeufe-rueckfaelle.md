@@ -37,9 +37,9 @@ These rules always apply. The only thing that stands for the individual processe
 
 | Nr. | Rule | Why |
 |---|---|---|
-| G-01 | **Every step is repeatable** (idempotent). One step has a key; if it is triggered twice (double click, double webhook, restart), nothing doubles. The clarity of UNIQUE rules in PostgreSQL ([40]](40-ausfallmodell-integritaet.md)). | Nets and people repeat things. |
+| G-01 | **Every step is repeatable** (idempotent). One step has a key; if it is triggered twice (double click, double webhook, restart), nothing doubles. The clarity of UNIQUE rules in PostgreSQL ([40](40-ausfallmodell-integritaet.md)). | Nets and people repeat things. |
 | G-02 | **Business data and journal event in the same transaction** (`journal.buchen()`, [06](06-journal.md)). Either both or nothing. | No condition without proof, no proof without condition. |
-| G-03 | **External effects in three steps:** `beabsichtigt` → Calling the partner with key → `bestätigt` or `abgelehnt`. If the answer is missing, the state is `unklar`. Ein **Synchronisation** asks the partner; it will **never repeated blindly**. After 24 hours without clarification, a task arises ([40]](40-ausfallmodell-integritaet.md)). | Money and packages must not be double. |
+| G-03 | **External effects in three steps:** `beabsichtigt` → Calling the partner with key → `bestätigt` or `abgelehnt`. If the answer is missing, the state is `unklar`. Ein **Synchronisation** asks the partner; it will **never repeated blindly**. After 24 hours without clarification, a task arises ([40](40-ausfallmodell-integritaet.md)). | Money and packages must not be double. |
 | G-04 | **Each reservation has an expiration date** (goods, voucher, promotional code, budget, delivery window). The deadline process releases expired reservations and writes the event. | Otherwise abandoned transactions block goods and money. |
 | G-05 | **The customer always sees where he stands and what comes next** (account → "My orders", order file). Each mail refers to this page. | Uncertainty creates calls and mistrust. |
 | G-06 | **Cancelling is always possible as long as nothing is on the move**" and the button clearly means what he does ("Remove Order," "Abort Return"). | Customer friendly and legally clean. |
@@ -162,7 +162,7 @@ In all five cases, the time limit shall be deleted **Session and cart together**
 | ZU | Farewell signal without follow-up request within 2 min, 1 h without life signs or 12 h reached: Session and shopping cart are deleted. A quarter of an hour before the 12h expires, an open page shows the note "Your session ends at ... o'clock – Cancel shopping cart as order list? An open cash register can no longer be ordered (the cash register is part of the meeting). |
 | Technical | Five wrong attempts: 15 min pause for this account and this address (sedat additionally counts per IP, [28](28-eingang-sedat-cluster.md)). Lost Passkey: Restore only via admin after recall ([20](20-kundenkonto.md)). |
 | Technical | Database Change (A-29): UNLOGGED tables are empty after a change, all customers must register again; this will end all baskets. This is wanted and is explained on the status page; order lists remain. |
-| OK | Registration; no journal events (meetings are not business incidents), but security protocol ([14]](14-sicherheit-pqc.md)). |
+| OK | Registration; no journal events (meetings are not business incidents), but security protocol ([14](14-sicherheit-pqc.md)). |
 
 ## 5. A-04 Shopping cart
 
@@ -345,7 +345,7 @@ Both releases are: **Separated**: The company release protects the customer from
 
 ### A-07 Company Release
 
-**Steps:** REQUESTS → Mail with PDF to all accounts with permission (customer admins on request), entry in the PPC admins task list → first decision applies ([35]](35-verkauf-firmenfunktionen.md)).
+**Steps:** REQUESTS → Mail with PDF to all accounts with permission (customer admins on request), entry in the PPC admins task list → first decision applies ([35](35-verkauf-firmenfunktionen.md)).
 
 | Relapse | What happens |
 |---|---|
@@ -469,7 +469,7 @@ Both releases are: **Separated**: The company release protects the customer from
 
 ### A-15 Delivery with own tour
 
-**Steps:** Tour planning → Mail with time window → Ride with live tracking → Transfer with QR code (variant A) and signature ([09]](09-lieferung.md)) → TRANSFER, transfer of risk.
+**Steps:** Tour planning → Mail with time window → Ride with live tracking → Transfer with QR code (variant A) and signature ([09](09-lieferung.md)) → TRANSFER, transfer of risk.
 
 | Relapse | What happens |
 |---|---|
@@ -498,7 +498,7 @@ Both releases are: **Separated**: The company release protects the customer from
 
 | Relapse | What happens |
 |---|---|
-| FE: Error in an invoice | An invoice will never be changed: cancellation invoice (credit) and new invoice, both in the journal ([12]](12-buchfuehrung-bmd.md), [40](40-ausfallmodell-integritaet.md)). |
+| FE: Error in an invoice | An invoice will never be changed: cancellation invoice (credit) and new invoice, both in the journal ([12](12-buchfuehrung-bmd.md), [40](40-ausfallmodell-integritaet.md)). |
 | FE: Peppol shipping fails | `unklar` → Matching at the access point; invoice is always in the account as PDF/A. |
 | FE: Signature or timestamp not available | Invoice will not be issued until ppc-signer is available; queue in PostgreSQL, task after 1 h. |
 | OK | ACCOUNTS _ RECEIVED (SELLING), NOTICE (A-28), due date begins. |
@@ -521,19 +521,19 @@ Both releases are: **Separated**: The company release protects the customer from
 
 ### A-19 Return and complaint
 
-**Steps:** Login in the account or via support → Pick-up costs against purchase value → Pick-up or disposal → Unit verification → Credit ([10]](10-rueckgaben-guthaben.md)).
+**Steps:** Login in the account or via support → Pick-up costs against purchase value → Pick-up or disposal → Unit verification → Credit ([10](10-rueckgaben-guthaben.md)).
 
 | Relapse | What happens |
 |---|---|
 | AB | "Abort return until collection. |
 | ZU | The goods are not delivered within 30 working days (maximum 7 weeks) or Pick-up twice unsuccessful: Return expires by e-mail (O-91); the right to withdraw is unaffected, but the refund may be withheld until the goods are received (Section 14 (3) FAGG). |
 | FE: Goods damaged or incomplete back | Impairment only if it exceeds the examination (§ 15 FAGG); deduction based on photos; problem before reimbursement. |
-| FE: Data carriers with customer data | only with an erasure order or return to the customer; never resold without a note ([10]](10-rueckgaben-guthaben.md)). |
+| FE: Data carriers with customer data | only with an erasure order or return to the customer; never resold without a note ([10](10-rueckgaben-guthaben.md)). |
 | OK | DETAILED; Unit tested: Resale, RMA (A-31) or disposal. |
 
 ### A-20 Refund
 
-**Steps:** Determine amount (sales price, proportional discounts, original delivery costs in case of withdrawal) → Customer credit → Payment by bank transfer (standard if agreed) or via the original payment method ([42]](42-geschaeftsregeln-ablaeufe.md)Section 1).
+**Steps:** Determine amount (sales price, proportional discounts, original delivery costs in case of withdrawal) → Customer credit → Payment by bank transfer (standard if agreed) or via the original payment method ([42](42-geschaeftsregeln-ablaeufe.md)Section 1).
 
 | Relapse | What happens |
 |---|---|
@@ -571,7 +571,7 @@ A customer lock immediately affects all open cash registers (K-01) and orders be
 
 ![contract: subscription and hosting](../../diagramme/21_vertrag_abo.png)
 
-**Steps:** Conclusion in the shop (Article with contract template) or by offer → with private consent to early start → confirmation of contract PDF/A → daily billing → renewal, change, termination → end with data return ([19]](19-abos-hosting.md)).
+**Steps:** Conclusion in the shop (Article with contract template) or by offer → with private consent to early start → confirmation of contract PDF/A → daily billing → renewal, change, termination → end with data return ([19](19-abos-hosting.md)).
 
 | Relapse | What happens |
 |---|---|
@@ -623,7 +623,7 @@ Create all three ways **only one shopping cart draft**; is always ordered in the
 | FE: seda pages not created again | Cashier calculates new anyway (K-03); monitoring reports outdated price versions. |
 | OK | PRICE_EXCLAIMER with price version; current cash registers see the change in the next audit. |
 
-**A-26 Manual price release:** Admin Level 3 (passkey or clearance session up to 15 min, [41](41-architektur-sicherheit-pruefung.md)). Not released after 24 h → the old price remains; if the purchase price has risen and the minimum surcharge has fallen below, the article is set to "temporarily not available" until the decision has been taken (**Decided 9.12.2026, O-94**), so that it is not sold with loss. The price release is an open point on the admin page and as a ticket ([48]](48-admin-aufgaben-lager-lieferanten.md)).
+**A-26 Manual price release:** Admin Level 3 (passkey or clearance session up to 15 min, [41](41-architektur-sicherheit-pruefung.md)). Not released after 24 h → the old price remains; if the purchase price has risen and the minimum surcharge has fallen below, the article is set to "temporarily not available" until the decision has been taken (**Decided 9.12.2026, O-94**), so that it is not sold with loss. The price release is an open point on the admin page and as a ticket ([48](48-admin-aufgaben-lager-lieferanten.md)).
 
 ## 18. Operation: A-27 monthly closing, A-28 messages, A-29 write stop, A-30 release, A-32 deletion, A-33 support
 
@@ -648,7 +648,7 @@ Create all three ways **only one shopping cart draft**; is always ordered in the
 
 ![Stop writing](../../diagramme/22_schreibstopp.png)
 
-If the synchronous standby D2 is not synchronous for more than 60 s, D1 stops the writing ([40]](40-ausfallmodell-integritaet.md)). For customers, G-07 applies. Switch to D2 **Manual** with fencing and new generation number.
+If the synchronous standby D2 is not synchronous for more than 60 s, D1 stops the writing ([40](40-ausfallmodell-integritaet.md)). For customers, G-07 applies. Switch to D2 **Manual** with fencing and new generation number.
 
 | Relapse | What happens |
 |---|---|
@@ -673,7 +673,7 @@ Tickets run via the ticket system ([11](11-support-nachverfolgung.md)). Relapse:
 
 | Triggers in A-34/A-35 | Effect on other processes |
 |---|---|
-| Callback or safety warning to a product ([44]](44-herstellerpflichten-konformitaet.md)) | Article immediately locked → K-02 in all open cash registers, orders prior to acceptance receive a task, units already delivered are found via serial number and journal and the customers informed. |
+| Callback or safety warning to a product ([44](44-herstellerpflichten-konformitaet.md)) | Article immediately locked → K-02 in all open cash registers, orders prior to acceptance receive a task, units already delivered are found via serial number and journal and the customers informed. |
 | Vulnerability in own software (SW-xx, [46](46-lieferkette-sicherheitsnachweise.md)) | Release except for the series possible (A-30); notification to customers with affected version. |
 | Security incident (VF-xx) | can cause a write stop (A-29); reporting obligations with deadlines according to NIS-2 or CRA in [44](44-herstellerpflichten-konformitaet.md). |
 | Packaging notification, deposit (P-xx, [45](45-ppwr-verpackung.md)) | Deposit for reusable boxes is kept in the cash register as a separate line once O-90 is decided. |
@@ -705,7 +705,7 @@ Each relapse in this chapter receives at least one test scenario in [tests/scena
 | RF-18 | Customer lock during an open cash register | A-21, A-05 |
 | RF-19 | Callback of an item with open cash registers and orders | A-35, A-05 |
 | RF-20 | Release with relapse during open cash registers | A-30 |
-| RF-22 to RF-33 | Supplier change, no supplier, minimum stock, open points with ticket, O-94 ([48]](48-admin-aufgaben-lager-lieferanten.md) Section 7) | A-13, A-26 |
+| RF-22 to RF-33 | Supplier change, no supplier, minimum stock, open points with ticket, O-94 ([48](48-admin-aufgaben-lager-lieferanten.md) Section 7) | A-13, A-26 |
 
 ## 21. Decisions and open points from this chapter
 

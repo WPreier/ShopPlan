@@ -1,16 +1,16 @@
 > English machine translation for review · Co-author OpenAI Codex · [German source](../../gesamt/shopplan-gesamt.md)
 
-# ShopPlan 1.0.41 – Complete document
+# ShopPlan 1.0.42 – Complete document
 
 Automatically generated with `gesamt/erzeugen.sh` from the single files of this repository. The individual files are decisive; in case of deviation, the single file applies. Show links to the single files in the repository.
 
 ## ShopPlan
 
-[English]](../README.md) · Co-author OpenAI Codex
+[English](../README.md) · Co-author OpenAI Codex
 
 Planning, specification and documentation of **PPCShop**, the self-built webshop of PPC (Pilgersdorf) for IT complete systems, peripherals, hosting and own software subscriptions.
 
-**Current version: 1.0.41 of 20. December 2026** (in review; each change gets a new version number and an entry in [CHANGELOG]](../CHANGELOG.md))
+**Current version: 1.0.42 of 20. December 2026** (in review; each change gets a new version number and an entry in [CHANGELOG](../CHANGELOG.md))
 
 [Test result, open decisions and start conditions](../docs/56-konsistenz.md) · [Technical decision and work packages of phase 1](../docs/55-technik-phase-1.md) · [Risikes and CRA](../docs/51-abnahme.md) · [roll samples, automatic total test and appointments](../docs/52-beratung-terminplan.md) · [Deep check, benchmark and AI schedule](../docs/54-tiefenpruefung-benchmark-ki-plan.md)
 
@@ -18,7 +18,7 @@ Planning, specification and documentation of **PPCShop**, the self-built webshop
 
 - **Pages:** static pages from markdown and catalog data about **seda 0.2.4. unchanged** (two instances: pages and media) **sedat** (TLS 1.3 with X25519MLKEM768).
 - **Dynamics:** modular monolith **ppc-core** with few isolated services **ppc-edge** (account, cash register, forms), **ppc-payhook**, **ppc-mcp**, all **behind sedat as the only entrance** (O-60), excluding public ports; common substructure `sedat-kern` as versioned Crate ([41](../docs/41-architektur-sicherheit-pruefung.md)). Contact form via **Tannbru**, Mails via **M-Con**.
-- **Data:** **PostgreSQL** as the only source of truth, with synchronous standby node and tested failure model ([40]](../docs/40-ausfallmodell-integritaet.md)); **No redis** ==References====External links== Three data classes with clear deletion and retention rules ([39](../docs/39-datenklassen-loeschung.md)).
+- **Data:** **PostgreSQL** as the only source of truth, with synchronous standby node and tested failure model ([40](../docs/40-ausfallmodell-integritaet.md)); **No redis** ==References====External links== Three data classes with clear deletion and retention rules ([39](../docs/39-datenklassen-loeschung.md)).
 - **Journal:** Invariable, with exact hash contract and daily Merkle tree; write path via a protected database function in the same transaction (determined O-79); seal from separate **Signing Service** (Ed25519 + ML-DSA-65), publicly verifiable.
 - **Security:** **No own PKI**: Let's Encrypt certificates, passkeys for people, private secrets between services. No VPN.
 - **[Distribution phases and payment](../docs/53-vertriebsphasen.md)** · Phase 1 only personally activated direct customers on account. Phase 2 additionally registered companies with invoice, direct transfer, SEPA direct debit and credit card via Stripe. Phase 3 additionally running customers and private customers with direct transfer and SEPA direct debit without online limit as well as card, Klarna and PayPal via Stripe up to and including 1,000 € gross per order.
@@ -27,15 +27,15 @@ Planning, specification and documentation of **PPCShop**, the self-built webshop
 - **Customer app:** Mobile apps for iPhone and Android **Moved to later** (planning in [25](../docs/25-kunden-app.md) for Windows and Mac an installable web app (determine).
 - **Tools:** **Admin app** (WPF, .NET 10, only via Admin API and Admin MCP, four security levels (declined O-82), critical actions with transaction confirmation via hardware key), **Delivery page in the browser** (QR label on the package, live tracking, time recording, password safe), **Public MCP** (anonymous), **Testclient** and **AI test prompt**.
 - **Total test:** fully automatic with virtual customer, admin, product, package and payment ([26](../docs/26-gesamttest.md); Compulsory for monthly release and for modifications, for fixes only for reference to other parts.
-- **Release cycle:** Operating errors immediately, small items and extensions at most monthly, as required; each update with relapse to the previous version ([36]](../docs/36-release-zyklus-rueckfall.md)).
-- **Services:** System directory (previously "Digital Twin"), zero-touch order via QR, AI-offer configurator ([37]](../docs/37-servicedienste-ideen.md)), the burden of several carriers ([38]](../docs/38-mehrere-laeger-aufwand.md)); further ideas in the [Extension catalogue](../docs/43-erweiterungskatalog.md).
-- **Relapse procedures (since 1.0.14):** Catalogue of all 36 processes with cancellation, time out, errors and proper completion; Cash register with cash register and check chain K-01 to K-20 ([47]](../docs/47-ablaeufe-rueckfaelle.md)). [Novelties for applications for aid]](../neuheiten/README.md), the book version ["simply explained"](../buch/README.md) and a [source directory]](../quellen/README.md). Since 1.0.15 [Promotion documents for NLnet and FFG](../foerderung/README.md). Since 1.0.18 [Admin tasks, minimum stock and supplier choice](../docs/48-admin-aufgaben-lager-lieferanten.md). Since 1.0.21 [Seal services: contracts and own offer](../docs/49-siegeldienste-vertraege.md). Since 1.0.25 [CRADiPa in PPCShop](../docs/50-cradipa-anbindung.md).
-- **PPC as manufacturer (since 1.0.10):** all EU regulations with procedures ([44](../docs/44-herstellerpflichten-konformitaet.md)), since 1.0.11 with complete AI regulation, packaging regulation complete ([45](../docs/45-ppwr-verpackung.md), supply chain and security evidence with SBOM, VEX, SLSA, reproducible builds, vulnerability and incident sequence ([46]](../docs/46-lieferkette-sicherheitsnachweise.md)).
+- **Release cycle:** Operating errors immediately, small items and extensions at most monthly, as required; each update with relapse to the previous version ([36](../docs/36-release-zyklus-rueckfall.md)).
+- **Services:** System directory (previously "Digital Twin"), zero-touch order via QR, AI-offer configurator ([37](../docs/37-servicedienste-ideen.md)), the burden of several carriers ([38](../docs/38-mehrere-laeger-aufwand.md)); further ideas in the [Extension catalogue](../docs/43-erweiterungskatalog.md).
+- **Relapse procedures (since 1.0.14):** Catalogue of all 36 processes with cancellation, time out, errors and proper completion; Cash register with cash register and check chain K-01 to K-20 ([47](../docs/47-ablaeufe-rueckfaelle.md)). [Novelties for applications for aid](../neuheiten/README.md), the book version ["simply explained"](../buch/README.md) and a [source directory](../quellen/README.md). Since 1.0.15 [Promotion documents for NLnet and FFG](../foerderung/README.md). Since 1.0.18 [Admin tasks, minimum stock and supplier choice](../docs/48-admin-aufgaben-lager-lieferanten.md). Since 1.0.21 [Seal services: contracts and own offer](../docs/49-siegeldienste-vertraege.md). Since 1.0.25 [CRADiPa in PPCShop](../docs/50-cradipa-anbindung.md).
+- **PPC as manufacturer (since 1.0.10):** all EU regulations with procedures ([44](../docs/44-herstellerpflichten-konformitaet.md)), since 1.0.11 with complete AI regulation, packaging regulation complete ([45](../docs/45-ppwr-verpackung.md), supply chain and security evidence with SBOM, VEX, SLSA, reproducible builds, vulnerability and incident sequence ([46](../docs/46-lieferkette-sicherheitsnachweise.md)).
 - **Service:** for running customers Season after travel time from customer-PLZ (from 100 € to 30 min, from 200 € to 60 min, from 500 € to 2.5 h free, otherwise 50 €/h), customer with purchase contract without delivery costs; usually visible in customer account ([09](../docs/09-lieferung.md)).
 - **Scale:** 1 to m inputs with 1 to n data storage, standalone services, dialling of the ladder via PostgreSQL ([27](../docs/27-skalierung-nm.md)).
-- **Open:** the whole shop and documentary is open source; the service is sold. Public **Transparency and CRA page** without notification ([29]](../docs/29-transparenz-cra.md)), public **Status page** Green/Orange/Red/Grey/Blue ([33](../docs/33-ueberwachung-statusseite.md)).
-- **Emergency safety:** Self-attack per attacker, emergency operation within 1 hour, restart within 24 hours, defined failure model instead of "no data loss" ([32]](../docs/32-selbstangriff-sicherheit.md), [40](../docs/40-ausfallmodell-integritaet.md)); residual risks include only tested measures ([41](../docs/41-architektur-sicherheit-pruefung.md)); smoke test of all functions after each change ([31](../docs/31-schnittstellentests-risiko.md)); complete mirror independent of GitHub ([30]](../docs/30-lokale-sicherung.md)).
-- **Input:** sedat becomes central entrance; Wolfgang expands sedat to secure n:m IP frontend proxy ([28]](../docs/28-eingang-sedat-cluster.md)).
+- **Open:** the whole shop and documentary is open source; the service is sold. Public **Transparency and CRA page** without notification ([29](../docs/29-transparenz-cra.md)), public **Status page** Green/Orange/Red/Grey/Blue ([33](../docs/33-ueberwachung-statusseite.md)).
+- **Emergency safety:** Self-attack per attacker, emergency operation within 1 hour, restart within 24 hours, defined failure model instead of "no data loss" ([32](../docs/32-selbstangriff-sicherheit.md), [40](../docs/40-ausfallmodell-integritaet.md)); residual risks include only tested measures ([41](../docs/41-architektur-sicherheit-pruefung.md)); smoke test of all functions after each change ([31](../docs/31-schnittstellentests-risiko.md)); complete mirror independent of GitHub ([30](../docs/30-lokale-sicherung.md)).
+- **Input:** sedat becomes central entrance; Wolfgang expands sedat to secure n:m IP frontend proxy ([28](../docs/28-eingang-sedat-cluster.md)).
 - **KI:** local model via ollama with daily RAG for search, offers, share emails, mail orders and mail templates; no customer data to third parties ([34](../docs/34-ki-lokal.md)).
 - **Sales and companies:** Purchase only with confirmed account, request for quotation without registration, lists, budgets with release, vouchers and promotional codes, seasons from 11 pieces, reviews with 1 to 5 penguins, multiple carriers, additional services ([35](../docs/35-verkauf-firmenfunktionen.md)).
 - **Licence:** Apache 2.0 for code (PPCShop), CC0 1.0 for documentation, CRA page and legal notices (this repository).
@@ -50,7 +50,7 @@ Planning, specification and documentation of **PPCShop**, the self-built webshop
 | [`docs/`](../docs/00-uebersicht.md) | Architecture and implementation plan in 55 chapters (00 to 54), start: [00 overview](../docs/00-uebersicht.md) |
 | [`recht/`](../recht/README.md) | Legal register with all obligations, source list, download scripts for the original texts (EUR-Lex, RIS) |
 | [`bmd/`](../bmd/buerf-spezifikation.md) | BuErf specification for tax consulting and design of the [BuErf bridge](../bmd/bruecke/README.md) |
-| [`tests/`](../tests/README.md) | Test concept, [Scenarios catalogue](../tests/szenarien.md)[Test client and test MCP](../tests/testclient.md)[AI test prompt]](../tests/ki-pruefprompt.md) |
+| [`tests/`](../tests/README.md) | Test concept, [Scenarios catalogue](../tests/szenarien.md)[Test client and test MCP](../tests/testclient.md)[AI test prompt](../tests/ki-pruefprompt.md) |
 | [`gesamt/`](../gesamt/shopplan-gesamt.md) | **General document**: all parts in a file, created with `gesamt/erzeugen.sh` (re-create after each change) |
 | [`diagramme/`](../../diagramme) | all diagrams as PNG with Graphviz sources (`.dot`) |
 | [`neuheiten/`](../neuheiten/README.md) | **Conveyor kit**: eight separate documents N-01 to N-08 on procedures that are not available as open source according to our search; individually available for funding applications |
@@ -81,10 +81,10 @@ The texts are already downloaded and are available in the Drive folder ShopPlan 
 
 | Repository | Role in the shop |
 |---|---|
-| [sedat]](https://github.com/WPreier/sedat) | Reverse proxy before seda; template for `sedat-kern` of own services |
+| [sedat](https://github.com/WPreier/sedat) | Reverse proxy before seda; template for `sedat-kern` of own services |
 | [seda](https://github.com/WPreier/seda) | static backend, unchanged in the state 0.2.4. ([03](../docs/03-webseiten-seda.md)) |
 | [M-Con](https://github.com/WPreier/M-Con) | Mail delivery with attachments, unchanged |
-| [Tannbru]](https://github.com/WPreier/tannbru) | Contact form with ALTCHA |
+| [Tannbru](https://github.com/WPreier/tannbru) | Contact form with ALTCHA |
 | Ticket system | Tickets; in the shop only link and stub interface |
 
 ### Note
@@ -95,9 +95,9 @@ Co-authors: OpenAI Codex, Google Antigravity (Gemini)
 
 ## 00 Overview
 
-Version 1.0.41 · Status 20. December 2026 · replaced 1.0.40
+Version 1.0.42 · Status 20. December 2026 · replaced 1.0.41
 
-> **1.0.40** · [Shoplab]](https://github.com/WPreier/PPCShop/blob/main/docs/shoplab.md) with PPCShop 0.8.8. Level and open decreases in Chapter 56.
+> **1.0.40** · [Shoplab](https://github.com/WPreier/PPCShop/blob/main/docs/shoplab.md) with PPCShop 0.8.8. Level and open decreases in Chapter 56.
 
 > **1.0.39** · Mumo conditionally approved in accordance with Chapter 55. PPCShop 0.8.7 supplements the mock for PPC seals in accordance with Chapter 49.
 
@@ -107,11 +107,11 @@ Version 1.0.41 · Status 20. December 2026 · replaced 1.0.40
 
 > **1.0.36** · [55](../docs/55-technik-phase-1.md) corrects the findings A-04, A-05, A-08 and C-01 from Chapter 54. Choose AP-10 before AP-5 and AP-6. Plan AP-11 to AP-14 for phase 1.
 
-> **1.0.35** · [Deep testing, global benchmark and AI schedule](../docs/54-tiefenpruefung-benchmark-ki-plan.md) (Google Antigravity): architectural and operational safety findings (A-01 to A-08), CRA/compliance findings (C-01 to C-06 incl. IBAN backup in revocation button, BaFG separation self-built PC vs. Shop, BattVO 18.02.2027), chapter contradictions, worldwide benchmark (Shopify Plus, Shopware 6, Medusa 2.0, Saleor/commercetools, Adobe/Oro, Digitec/Thomann/Amazon Business, Stripe ACP), solo AI review governance (3-stage gate + cross-model review) and 2-stage schedule; extension catalog X-12 to X-15 ([43]](../docs/43-erweiterungskatalog.md)), mPAY24-Altlast in [15](../docs/15-tests.md) adjusted.
+> **1.0.35** · [Deep testing, global benchmark and AI schedule](../docs/54-tiefenpruefung-benchmark-ki-plan.md) (Google Antigravity): architectural and operational safety findings (A-01 to A-08), CRA/compliance findings (C-01 to C-06 incl. IBAN backup in revocation button, BaFG separation self-built PC vs. Shop, BattVO 18.02.2027), chapter contradictions, worldwide benchmark (Shopify Plus, Shopware 6, Medusa 2.0, Saleor/commercetools, Adobe/Oro, Digitec/Thomann/Amazon Business, Stripe ACP), solo AI review governance (3-stage gate + cross-model review) and 2-stage schedule; extension catalog X-12 to X-15 ([43](../docs/43-erweiterungskatalog.md)), mPAY24-Altlast in [15](../docs/15-tests.md) adjusted.
 
 > **Distribution phases** · Phase 1 only personally activated direct customers on account. Phase 2 additionally registered companies with invoice, direct transfer, SEPA direct debit and credit card via Stripe. Phase 3 additionally running customers and private customers with direct transfer and SEPA direct debit without online limit as well as card, Klarna and PayPal via Stripe up to and including 1,000 € gross per order. See [53].](../docs/53-vertriebsphasen.md).
 
-> **1.0.33** · Private payments are also made by bank transfer and SEPA direct debit without online limit; credit cards in phase 2 via Stripe (1.0.34, O-108); card, Klarna and PayPal via Stripe; automatic total test instead of hand protocols ([52](../docs/52-beratung-terminplan.md); role models and chat pilot as idea X-11 ([43]](../docs/43-erweiterungskatalog.md)).
+> **1.0.33** · Private payments are also made by bank transfer and SEPA direct debit without online limit; credit cards in phase 2 via Stripe (1.0.34, O-108); card, Klarna and PayPal via Stripe; automatic total test instead of hand protocols ([52](../docs/52-beratung-terminplan.md); role models and chat pilot as idea X-11 ([43](../docs/43-erweiterungskatalog.md)).
 
 > **1.0.31** · [Operational test](../docs/51-abnahme.md) and [timetable with automatic roll samples](../docs/52-beratung-terminplan.md) The decision.
 
@@ -128,11 +128,11 @@ Version 1.0.41 · Status 20. December 2026 · replaced 1.0.40
 >
 > **Version 1.0.25 (10.12.2026), CRADiPa connection:** New chapter [50](../docs/50-cradipa-anbindung.md): CRADiPa takes over control, product pass, PPWR empty space, EPR sum, monitoring and ENISA draft; PPCShop delivers data via API, MCP and Web; seal via PPC seals and ppcshop seals. Findings CR-01 to CR-05 at Antigravity, O-104 to O-106 decided (own service, contract in PPCShop, parts from chap. 44 to 46 to CRADiPa).
 >
-> **Version 1.0.24 (10.12.2026), promotion new:** NLnet lapsed because of AI policy; decision O-103: only FLOSS/fund with `funding.json`, otherwise own financing ([Funding landscape]](../foerderung/foerderlandschaft.md)).
+> **Version 1.0.24 (10.12.2026), promotion new:** NLnet lapsed because of AI policy; decision O-103: only FLOSS/fund with `funding.json`, otherwise own financing ([Funding landscape](../foerderung/foerderlandschaft.md)).
 >
-> **Version 1.0.23 (9.12.2026), PPC seals and safety reports:** Repository `ppc-sealservice` created (0.1.0, log core), address `seals.ppc.at` ([49](../docs/49-siegeldienste-vertraege.md)). NLnet-application A version 2 with PPC seals, 45,000 €, plus a [reading version in German]](../foerderung/nlnet/A-lesefassung.md). CRA safety report weekly and online, audit procedures ([29](../docs/29-transparenz-cra.md)).
+> **Version 1.0.23 (9.12.2026), PPC seals and safety reports:** Repository `ppc-sealservice` created (0.1.0, log core), address `seals.ppc.at` ([49](../docs/49-siegeldienste-vertraege.md)). NLnet-application A version 2 with PPC seals, 45,000 €, plus a [reading version in German](../foerderung/nlnet/A-lesefassung.md). CRA safety report weekly and online, audit procedures ([29](../docs/29-transparenz-cra.md)).
 >
-> **Version 1.0.22 (9.12.2026), PPC seal:** O-102 decided: No free service is provided by bundling, hybrid PQC seal, qualified timestamp and WORLD, so PPC is building the service "PPC seal" itself ([49]](../docs/49-siegeldienste-vertraege.md) Section 6: Examination, Construction Plan D1 to D5, contributions W-1 to W-6). Free services (Signstore Rekor, OpenTimestamps) serve as additional anchors.
+> **Version 1.0.22 (9.12.2026), PPC seal:** O-102 decided: No free service is provided by bundling, hybrid PQC seal, qualified timestamp and WORLD, so PPC is building the service "PPC seal" itself ([49](../docs/49-siegeldienste-vertraege.md) Section 6: Examination, Construction Plan D1 to D5, contributions W-1 to W-6). Free services (Signstore Rekor, OpenTimestamps) serve as additional anchors.
 >
 > **Version 1.0.21 (9.12.2026), Seal Services and Payment Reference:** New chapter [49](../docs/49-siegeldienste-vertraege.md): Contracts SD-01 signing service, SD-02 qualified time stamp, SD-03 WORK, provisionally accepted by the ShopTest simulators; suggestions to offer such services themselves (O-102). Chapter 08: 6-digit and numerical payment reference with MOD-97 verification numbers. Chapter 28: sedat 0.2.15.
 >
@@ -146,11 +146,11 @@ Version 1.0.41 · Status 20. December 2026 · replaced 1.0.40
 >
 > **Version 1.0.16 (9.12.2026), session and shopping cart, funding decisions:** The shopping cart belongs to the session and is deleted with it (unsubscribe, then 15 min, since O-98 an hour without life signs, at most 12 h); order lists remain in the account. ARA note = packaging disposal confirmed. O-95 (75 €/h), O-96 (applicant freely selectable), O-97 (NLnet before FFG) decided; new O-98 (life sign limit).
 >
-> **Version 1.0.15 (9.12.2026), decisions and supporting documents:** Time limits set O-91 (session active for a maximum of 12 hours; cash and stripe 30 min; online order 24 hours; advance payment 3 working days; PPC release 2 working days; return 30 working days, maximum of 7 weeks; delivery 2 attempts). O-92: Acceptance only after payment or release, customers with **Immediate acceptance** on account or SEPA. O-93: Price from the order button. New folder [Promotional documents]](../foerderung/README.md) with a technical description, three NLnet applications and a FFG project description; Figure 23; open points O-94 to O-97.
+> **Version 1.0.15 (9.12.2026), decisions and supporting documents:** Time limits set O-91 (session active for a maximum of 12 hours; cash and stripe 30 min; online order 24 hours; advance payment 3 working days; PPC release 2 working days; return 30 working days, maximum of 7 weeks; delivery 2 attempts). O-92: Acceptance only after payment or release, customers with **Immediate acceptance** on account or SEPA. O-93: Price from the order button. New folder [Promotional documents](../foerderung/README.md) with a technical description, three NLnet applications and a FFG project description; Figure 23; open points O-94 to O-97.
 >
 > **Version 1.0.14 (9.12.2026), review, processes, novelties, book:** All chapters and graphics are reviewed (graphics at current status, no redis, post-exit or S-07-reste; correction notes are incorporated as binding rules). New chapter [47 Processes and relapses](../docs/47-ablaeufe-rueckfaelle.md): Catalogue of all 36 processes with demolition, time out, error and proper completion, cash register with cash register and check chain K-01 to K-20, price change in cash register with all possibilities of the customer, graphics 12 to 22, test scenarios RF-01 to RF-20, new open points O-91 to O-93. New document categories: [New features (support kit)](../neuheiten/README.md), [Book version "simply explained"](../buch/README.md), [Source directory](../quellen/README.md).
 
-> **Version 1.0.13 (8.12.2026), right of release:** The customer's accounts will be deposited with the customer and displayed in the customer account; customer admin and PPC admin will be treated as the decision maker when released ([35]](../docs/35-verkauf-firmenfunktionen.md), [20](../docs/20-kundenkonto.md)).
+> **Version 1.0.13 (8.12.2026), right of release:** The customer's accounts will be deposited with the customer and displayed in the customer account; customer admin and PPC admin will be treated as the decision maker when released ([35](../docs/35-verkauf-firmenfunktionen.md), [20](../docs/20-kundenkonto.md)).
 
 > **Version 1.0.12 (8.12.2026), sales functions confirmed:** Wolfgang Preier has confirmed SV-01 to SV-24 ([35](../docs/35-verkauf-firmenfunktionen.md)). New: releases in the company account also by the company admin; OCI punchout and cXML (SV-07) later than X-10; comparison (SV-11) in the next version, data from start; currently a warehouse plus distributors (SV-16); additional services in the same process as accessories (SV-17 = SV-10).
 
@@ -179,7 +179,7 @@ PPC builds the shop **Total** and publish it **complete as open source**, with d
 
 ### The structure in a paragraph
 
-**sedat** delivers over **seda** The static sides. **sedat is the only public entrance** (O-60) and distributed by name and path on upstream pools with health exams ([28](../docs/28-eingang-sedat-cluster.md)). Everything Dynamic Is Over **own services behind sedat**: `ppc-edge` (account, shopping cart, cashier, search, revocation, delivery), `ppc-payhook` (payment webhooks) and `ppc-mcp` (MCP for AI assistants). These services use the library `sedat-kern` for internal TLS connections (X25519MLKEM768). The **Core services in Rust** with **PostgreSQL** as the only source of truth (no Redis, O-80; synchronous standby node, [40](../docs/40-ausfallmodell-integritaet.md)). Ins **Unchanged Journal** is only used via the protected function `journal.buchen()` written in the same transaction (O-79), a separate **Signing Service** Seal it, seal it, seal it **public** ==References== **M-Con** Sends all the emails. The payment methods are based on [53]](../docs/53-vertriebsphasen.md). Invoices are generated as **PDF/A with a template engine** and as **E-bill (ebInterface)**. Monthly **BuErf package** to the **Tax advice (BMD)**. The management of the **Windows app (WPF)**that only talks about API and MCP with the core. Tickets run via a **external ticket system** with general interface ([11](../docs/11-support-nachverfolgung.md)).
+**sedat** delivers over **seda** The static sides. **sedat is the only public entrance** (O-60) and distributed by name and path on upstream pools with health exams ([28](../docs/28-eingang-sedat-cluster.md)). Everything Dynamic Is Over **own services behind sedat**: `ppc-edge` (account, shopping cart, cashier, search, revocation, delivery), `ppc-payhook` (payment webhooks) and `ppc-mcp` (MCP for AI assistants). These services use the library `sedat-kern` for internal TLS connections (X25519MLKEM768). The **Core services in Rust** with **PostgreSQL** as the only source of truth (no Redis, O-80; synchronous standby node, [40](../docs/40-ausfallmodell-integritaet.md)). Ins **Unchanged Journal** is only used via the protected function `journal.buchen()` written in the same transaction (O-79), a separate **Signing Service** Seal it, seal it, seal it **public** ==References== **M-Con** Sends all the emails. The payment methods are based on [53](../docs/53-vertriebsphasen.md). Invoices are generated as **PDF/A with a template engine** and as **E-bill (ebInterface)**. Monthly **BuErf package** to the **Tax advice (BMD)**. The management of the **Windows app (WPF)**that only talks about API and MCP with the core. Tickets run via a **external ticket system** with general interface ([11](../docs/11-support-nachverfolgung.md)).
 
 ![System architecture](../../diagramme/01_systemarchitektur.png)
 
@@ -209,11 +209,11 @@ The basis is the [Review 0.01.](../review/shopplan-review.md) and the decisions 
 | Packages | Not planned | **Packages from products, automatically priced** | Default |
 | Market prices | Not planned | **Price comparison feeds** and **Market price trawlers** | Default |
 | Total test | Test client and scenarios | **fully automatic total test** with virtual systems before each rollout, own repository ([26](../docs/26-gesamttest.md)) | Default 6.12.2026 |
-| Scale | one knot per layer | **1 to m inputs, 1 to n data storage**, standalone, head dialing, queues in PostgreSQL ([27]](../docs/27-skalierung-nm.md)) | Default 6.12.2026 |
+| Scale | one knot per layer | **1 to m inputs, 1 to n data storage**, standalone, head dialing, queues in PostgreSQL ([27](../docs/27-skalierung-nm.md)) | Default 6.12.2026 |
 | Receipt of goods | Serial number | **Entry control** with date, time, controller, note; decision in case of damage | Default 6.12.2026 |
 | Notification | Page | **simple website in the browser** 1.0.2; previously native app: delivery ID with passkey, password safe, time recording with GPS, location every 5 minutes with open page, fixed QR label on the package | Default 7.12.226 |
 | Customer app | Not planned | **Mobile apps moved to later** (1.0.2; Planning in [25](../docs/25-kunden-app.md) Windows/Mac: installable web app (determine); order only with account | Default 7.12.226 |
-| Customer account | Orders, receipts | **Customer file**: activities, purchases, receipts, tickets, serial number devices; life-long on customer's choice ([39]](../docs/39-datenklassen-loeschung.md)) | Default, correction 1.0.5 |
+| Customer account | Orders, receipts | **Customer file**: activities, purchases, receipts, tickets, serial number devices; life-long on customer's choice ([39](../docs/39-datenklassen-loeschung.md)) | Default, correction 1.0.5 |
 | Marketing | Not planned | **Newsletter and alarms with double opt-in** | Default |
 | Delivery time | Data from feed | **Forecast** with product selection and in the shopping cart | Default |
 | Compatibility | Not planned | **Compatibility check** online, later via AI | Default |
@@ -221,12 +221,12 @@ The basis is the [Review 0.01.](../review/shopplan-review.md) and the decisions 
 | Seal | WORK and Tax Advice | additional **public** | Default |
 | Licence | Open | **Apache 2.0 for code, CC0 for documentation, CRA page and legal notices** (O-44) | Default 6.12.2026 |
 | Entrance | sedat only for websites | **sedat central entrance**, developed by Wolfgang to the n:m-IP frontend proxy ([28](../docs/28-eingang-sedat-cluster.md), O-60) | Default 6.12.2026 |
-| KI | – | **local model about ollama** for search, offers, share emails, mail orders, mail templates, accessory suggestions ([34]](../docs/34-ki-lokal.md)) | Default 6.12.2026 |
+| KI | – | **local model about ollama** for search, offers, share emails, mail orders, mail templates, accessory suggestions ([34](../docs/34-ki-lokal.md)) | Default 6.12.2026 |
 | Sales and Companies | – | Account confirmation, request for quotation without registration, lists, budgets, vouchers, seasons from 11 pieces, reviews with penguins, multiple carriers, additional services ([35](../docs/35-verkauf-firmenfunktionen.md)) | Default 6.12.2026 |
 | Openness, CRA | Note in the Security Chapter | **Public transparency and CRA side** without registration, content is public-free ([29](../docs/29-transparenz-cra.md)) | Default 6.12.2026 |
-| Independence of GitHub | – | **full local mirror** on Wolfgang's PC ([30]](../docs/30-lokale-sicherung.md)) | Default 6.12.2026 |
+| Independence of GitHub | – | **full local mirror** on Wolfgang's PC ([30](../docs/30-lokale-sicherung.md)) | Default 6.12.2026 |
 | Interface tests | Test double | **Simulator per interface**, smoke test of all functions after each change, risk assessment ([31](../docs/31-schnittstellentests-risiko.md)) | Default 6.12.2026 |
-| Security | Safety test before start | **Self-attack** and evaluation per attacker with bulwarks; emergency operation 1 h, restart 24 h, tested failure model ([40]](../docs/40-ausfallmodell-integritaet.md)) ([32](../docs/32-selbstangriff-sicherheit.md)) | Order 6.12.2026 |
+| Security | Safety test before start | **Self-attack** and evaluation per attacker with bulwarks; emergency operation 1 h, restart 24 h, tested failure model ([40](../docs/40-ausfallmodell-integritaet.md)) ([32](../docs/32-selbstangriff-sicherheit.md)) | Order 6.12.2026 |
 | Monitoring | Prometheus, alarms | **Active samples** and **Public status page** Green/Orange/Red ([33](../docs/33-ueberwachung-statusseite.md)) | Order 6.12.2026 |
 | Hosting | Rent, leasing, colocation | **no rent, no leasing** | Default 6.12.2026 |
 | Packages | for all | **For companies only** | Default 6.12.2026 |
@@ -303,7 +303,7 @@ Co-authors: OpenAI Codex, Google Antigravity (Gemini)
 
 ### Decision of 20.12.2026 · Co-author OpenAI Codex
 
-This rule replaces the previous web sharings of Levels 3 and 4. Accounts and passkeys are managed at the local server console. Only binding a previously approved passkey by one-time code remains possible in the browser. The administration via SSH is blocked in the CLI. Third misdemeanor locks ten minutes. The tenth lock remains until manual release and creates an email and ticket task. [Operating manual](https://github.com/WPreier/PPCShop/blob/main/docs/console.md). The course of events so far is historical. The other technical approvals remain to be treated separately.
+Access management is restricted to the local server console. This decision supersedes the earlier level 3 and 4 web approvals for accounts and passkeys. The browser may bind a passkey only with a single-use code issued by the console. The CLI rejects SSH sessions. Three consecutive failed sign-ins trigger a ten-minute lock. The tenth lock requires manual intervention and queues an email and a helpdesk ticket. See the [operator guide](https://github.com/WPreier/PPCShop/blob/main/en/docs/console.md). The old access management workflow below is historical. Other business approvals remain separate.
 
 ## 01 Requirements
 
@@ -345,7 +345,7 @@ Inferred from this:
 | Packages | Laptop package, Workplace package, NAS package, Server package | composed of products and services, automatically discounted ([07](../docs/07-import-preis.md)) |
 | Storage and Server | NAS, server for Proxmox, Hyper-V, backup | Goods, often with equipment |
 | Peripheral | Monitors, printers, keyboards, mice, accessories | Product |
-| Hosting | Service, colocation (no rent, no leasing) | Recurring contract ([19]](../docs/19-abos-hosting.md)) |
+| Hosting | Service, colocation (no rent, no leasing) | Recurring contract ([19](../docs/19-abos-hosting.md)) |
 | Own software | IT helpdesk, web server, Windows CMS, CMS templates, AI agent hosting | Abo ([19](../docs/19-abos-hosting.md)) |
 | Services | Installation, on-site service, data erasure, disposal | Hourly or lump sum price |
 
@@ -353,7 +353,7 @@ No items as a marketplace, no cash. Paying methods only according to [53](../doc
 
 ### Private and corporate customers
 
-In the shop, they both see the same thing. However, there are legal and tax differences that the shop automatically applies. An account is sent to the company when a UID is specified and verified or PPC releases it as a company ([20]](../docs/20-kundenkonto.md)).
+In the shop, they both see the same thing. However, there are legal and tax differences that the shop automatically applies. An account is sent to the company when a UID is specified and verified or PPC releases it as a company ([20](../docs/20-kundenkonto.md)).
 
 | Subject | Private (consumer) | Company (entrepreneur) |
 |---|---|---|
@@ -372,7 +372,7 @@ The difference between the quantity of the product and the country concerned is 
 
 | Case | Value added tax | Delivery | Shipping costs | Payment: |
 |---|---|---|---|---|
-| Private AT, in the delivery area, from 100 € net | 20 % gross | Delivery by PPC or collection | According to delivery team ([09]](../docs/09-lieferung.md)): from 100 € free up to 30 min, from 200 € to 60 min, from 500 € to 2.5 h, above 50 €/h | Phase 3 according to Chapter 53 |
+| Private AT, in the delivery area, from 100 € net | 20 % gross | Delivery by PPC or collection | According to delivery team ([09](../docs/09-lieferung.md)): from 100 € free up to 30 min, from 200 € to 60 min, from 500 € to 2.5 h, above 50 €/h | Phase 3 according to Chapter 53 |
 | Private AT, less than 100 € net or outside the delivery area | 20 % gross | **Package without exception** or pick up (except close range, see below) | € 25 + € 10 per kg per package | Phase 3 according to Chapter 53 |
 | Company AT | 20 % net | like Private AT | like Private AT | Phase 2 after notification according to [53](../docs/53-vertriebsphasen.md) |
 | Direct customer (personally activated) | like company or private | as above | as above | from phase 1 only invoice, webshop or PPC capture |
@@ -388,7 +388,7 @@ Reasons:
 1. **EU companies do not collect**otherwise there is no proof that the goods have left Austria.
 2. **No packages to EU countries** because of the packaging obligations (PPWR) per destination country.
 3. **Private individuals from abroad are not excluded** (Geoblocking Regulation).
-4. **Destination** (default 6.12.2026, O-20 clarified; calculation modified 7.12.2026): addresses with maximum **2.5 hours average travel time from the customer's PLZ to Pilgersdorf without traffic jam** (about 200 km of road), calculated by the route service ([28]](../docs/28-eingang-sedat-cluster.md)), a technical list of postal codes generated from this list, which is recalculated every time data is updated.
+4. **Destination** (default 6.12.2026, O-20 clarified; calculation modified 7.12.2026): addresses with maximum **2.5 hours average travel time from the customer's PLZ to Pilgersdorf without traffic jam** (about 200 km of road), calculated by the route service ([28](../docs/28-eingang-sedat-cluster.md)), a technical list of postal codes generated from this list, which is recalculated every time data is updated.
 5. **Delivery by PPC only from 100 € net value of goods.** Small orders of which (rare customers, walkers) go **Invariably as a package** with shipping costs. **Transfer stages** (default 7.12.206) for running customers; **Customers with acceptance contract pay no delivery costs**No matter what the effort. Season: from 100 € free up to 30 minutes travel time, otherwise 50 € per hour; from 200 € to 60 minutes; from 500 € free house up to 2.5 hours. Each customer sees its rule in the customer account ([09](../docs/09-lieferung.md)).
 6. **Close-by** (maximum 30 km or 30 minutes): **Customer's request** and after **manual confirmation by the admin** PPC also provides small orders **Free** zu. This is a personal, uncalculated grace without proof of performance and without time recording. The sale itself is documented and written in the journal (BAO) like any other.
 7. **Printers, PCs, laptops and servers** there is only on site with the installation and delivery, i.e. only in the delivery area; outside the shop leads to the request for quotation (O-68 clarified). The delivery costs follow for running customers here also the season; with acceptance contract free (O-72 decided).
@@ -410,7 +410,7 @@ Reasons:
 | F-11 | Refunds are preferred by bank transfer to the bank account if permitted and agreed; otherwise via the original payment provider. Any payment plugin can refund. Customer credit is an offer, never a prerequisite for legal repayments ([42](../docs/42-geschaeftsregeln-ablaeufe.md)). |
 | F-11a | Order limit per customer (standard € 1,000), **Cumulated** about open orders, open demands and new shopping cart; about release by PPC. |
 | F-11b | Arrival control with date, time, controller and note; decision in case of damage. |
-| F-11c | Deletion of the customer account at any time on request according to the rules of [39]](../docs/39-datenklassen-loeschung.md): Delete Class B and C immediately, block compulsory documents (Class A) until the end of the deadline. |
+| F-11c | Deletion of the customer account at any time on request according to the rules of [39](../docs/39-datenklassen-loeschung.md): Delete Class B and C immediately, block compulsory documents (Class A) until the end of the deadline. |
 | F-12 | Monthly handover of all movements with all PDFs to the tax consultancy as BuErf package. |
 | F-13 | All customer accounts with two-factor login or passkey. |
 | F-14 | Package delivery only within Austria; each package with content, materials and weight in the journal. |
@@ -438,7 +438,7 @@ Reasons:
 | F-35 | Customer file: all activities, purchases, receipts, tickets, contracts and devices with serial numbers, as long as the account exists and receipts until the end of their legal period; **Life only at customer's choice** ([39](../docs/39-datenklassen-loeschung.md)). |
 | F-36 | Public seal of the journal. |
 | F-37 | Statistics exclusively from server logs, no cookies except technically necessary. |
-| F-38 | Data erasure and disposal as a service with deletion proof: mobile phones, tablets and peripherals free of charge; PCs, notebooks, servers, NAS 105 € net per data carrier; disposal from 10 kg 50 € net (O-35, [10]](../docs/10-rueckgaben-guthaben.md)). |
+| F-38 | Data erasure and disposal as a service with deletion proof: mobile phones, tablets and peripherals free of charge; PCs, notebooks, servers, NAS 105 € net per data carrier; disposal from 10 kg 50 € net (O-35, [10](../docs/10-rueckgaben-guthaben.md)). |
 | F-39 | Complete code and documentation released as open source. |
 
 ### Non-functional requirements
@@ -447,14 +447,14 @@ Reasons:
 |---|---|
 | Regularity | §§ 131, 132 BAO: complete, correct, timely, unchangeable, kept per document type (7 years, OSS 10 years, [39](../docs/39-datenklassen-loeschung.md)) |
 | Testability | Independent public audit programme |
-| Data protection | Personal data separated from the journal, deletion concept ([22]](../docs/22-datenschutz.md)), only necessary cookies |
+| Data protection | Personal data separated from the journal, deletion concept ([22](../docs/22-datenschutz.md)), only necessary cookies |
 | Memory | seda never exceeds its budget; validation refuses to exceed its content |
 | Availability | Failure of import, crawler, price service or AI does not stop the sale; database see default model [40](../docs/40-ausfallmodell-integritaet.md) |
 | Independence | each third party component replaceable; payment provider via adapter |
 | Testability | Test clock, test double for all partners, no test functions in production builds |
 | Maintenance | a person can build, test, deliver any component |
 | Openness | no secrets, customer data or access data in the repository; anything else public |
-| Accessibility | WCAG 2.2 AA as a target ([23]](../docs/23-gestaltung.md)) to examine BaFG per service and product according to O-27, V-09 and V-28 before the first tender concerned |
+| Accessibility | WCAG 2.2 AA as a target ([23](../docs/23-gestaltung.md)) to examine BaFG per service and product according to O-27, V-09 and V-28 before the first tender concerned |
 
 Co-author: OpenAI Codex
 
@@ -465,7 +465,7 @@ Co-author: OpenAI Codex
 ### Principles
 
 1. **Static, which can be static.** Catalogue, content and right pages as well as media supplies seda behind sedat.
-2. **sedat is the only public entrance** (O-60). All names run over sedat, which distributes by name and path on upstream pools; the services do not have ports accessible from the Internet. `sedat-kern` is a versioned common Crate from the sedat repository for internal TLS connections ([28]](../docs/28-eingang-sedat-cluster.md), [41](../docs/41-architektur-sicherheit-pruefung.md)).
+2. **sedat is the only public entrance** (O-60). All names run over sedat, which distributes by name and path on upstream pools; the services do not have ports accessible from the Internet. `sedat-kern` is a versioned common Crate from the sedat repository for internal TLS connections ([28](../docs/28-eingang-sedat-cluster.md), [41](../docs/41-architektur-sicherheit-pruefung.md)).
 3. **Core services are never public.** They are only accessible from the internal network.
 4. **No own PKI.** Servers are identified with Let's Encrypt certificates, people with passkeys, services with private secrets (HMAC signed requests).
 5. **Everything is open source.** Security is based on secrets and keys, not hidden code.
@@ -479,7 +479,7 @@ Co-author: OpenAI Codex
 | `sedat-kern` | **versioned common Crate from the sedat repository** (no local clone, correction 1.0.5): TLS with aws-lc-rs, ACME DNS-01, limits, lock, audit log, Prometheus | Rust-Crate in the PPCShop-Workspace | new (taken from sedat) |
 | `ppc-edge` | a program with modules: account, shopping cart, checkout, search, prices/storage, revocation, return, alarms, newsletter, delivery, sign page for recipients | Rust, per module of own lister possible | new |
 | `ppc-payhook` | ==References== Notifications of payment service providers; own process, sufficient `ppc-pay` continue | Rust | new |
-| `ppc-pay` | **Payment API**: only interface from ppc-core to online payments; talks about Unix socket and JSON with one plugin per payment service provider ([08]](../docs/08-zahlung.md)) | Rust | new, specification 7.12.226 |
+| `ppc-pay` | **Payment API**: only interface from ppc-core to online payments; talks about Unix socket and JSON with one plugin per payment service provider ([08](../docs/08-zahlung.md)) | Rust | new, specification 7.12.226 |
 | Payment plugins | `pay-stripe` for corporate credit cards (phase 2) and card, klarna and PayPal (phase 3); no mPAY24 (O-108), `pay-sim` for tests. Per process own permissions. |
 | `ppc-mcp` | public MCP server, anonymous; own process | Rust | new |
 | `ppc-pubd` | accepts signed page generations, switches over, triggers seda reload | Rust | new |
@@ -492,14 +492,14 @@ Co-author: OpenAI Codex
 | `ppc-verify` | independent examination of journal, seals, documents, views; publicly usable | Rust, separate code | new |
 | `ppc-feed-*` | The company is a member of the company. Format | Rust, systemd-Timer | new |
 | `ppc-crawl` | Market prices of suppliers, portals, competitors | Rust, systemd-Timer | new |
-| Customer app iOS / Android | native surfaces (SwiftUI, Jetpack Comose) over `ppc-app-kern` (Rust, UniFFI); only for `konto.ppcshop.online` (API and/or MCP), thus replaceable ([25]](../docs/25-kunden-app.md)) | Swift, Kotlin, Rust | **Later** (Default 7.12.226); Technology decided 6.12.2026 (O-50) |
+| Customer app iOS / Android | native surfaces (SwiftUI, Jetpack Comose) over `ppc-app-kern` (Rust, UniFFI); only for `konto.ppcshop.online` (API and/or MCP), thus replaceable ([25](../docs/25-kunden-app.md)) | Swift, Kotlin, Rust | **Later** (Default 7.12.226); Technology decided 6.12.2026 (O-50) |
 | `ppc-sitegen` | Catalogue pages, feeds for price comparison, sitemap, signed manifest | Rust | new |
 | `ppc-docgen` | PDF/A-3b from templates (invoice, credit, delivery note, confirmation) with **E-bill embedded** (Factur-X/CII and ebInterface 6.1), plus Peppol UBL | Rust, Type as Library | new |
 | `ppc-peppol` | Adapter to ecosio: send e-invoices, collect status and receipt invoices ([12](../docs/12-buchfuehrung-bmd.md)) | Rust, part of ppc-core | new |
-| `ppc-route` | Route service with Valhalla and OSM data Central Europe, only internally, via the interface `RoutePlanner` Exchangeable ([28]](../docs/28-eingang-sedat-cluster.md)) | Valhalla (C++), adapter in Rust | new |
-| `ppc-probe` | active samples, public status page `status.ppcshop.online` with green/orange/red ([33]](../docs/33-ueberwachung-statusseite.md)) | Rust | new |
-| `ppc-ki` | only place to visit local AI (ollama): Search with RAG, accompanying texts for offers and releases, read mail orders, mail templates, accessory suggestions ([34]](../docs/34-ki-lokal.md)) | Rust; ollama on its own KI-VM with GPU | new |
-| `ppc-spiegel` | local backup of all stocks on Wolfgang's PC, independent of GitHub ([30]](../docs/30-lokale-sicherung.md)) | PowerShell | new |
+| `ppc-route` | Route service with Valhalla and OSM data Central Europe, only internally, via the interface `RoutePlanner` Exchangeable ([28](../docs/28-eingang-sedat-cluster.md)) | Valhalla (C++), adapter in Rust | new |
+| `ppc-probe` | active samples, public status page `status.ppcshop.online` with green/orange/red ([33](../docs/33-ueberwachung-statusseite.md)) | Rust | new |
+| `ppc-ki` | only place to visit local AI (ollama): Search with RAG, accompanying texts for offers and releases, read mail orders, mail templates, accessory suggestions ([34](../docs/34-ki-lokal.md)) | Rust; ollama on its own KI-VM with GPU | new |
+| `ppc-spiegel` | local backup of all stocks on Wolfgang's PC, independent of GitHub ([30](../docs/30-lokale-sicherung.md)) | PowerShell | new |
 | `ppc-bank` | Bank files: chamt.053/054 read in, pain.008 and pain.001 generate; until 2027 file exchange via George, then EBICS (O-14, O-87): kamt.053/054 pick up, pain.008 (last copy) and pain.001 (refunds) submit | Rust | new |
 | `ppc-buerf` | BuErf package per month | Rust | new |
 | `ppc-stats` | Statistics from logs, without cookies | Rust | new |
@@ -507,7 +507,7 @@ Co-author: OpenAI Codex
 | PostgreSQL | System of Record | Linux | new |
 | Redis | **No takeoff (decided O-80)**; meetings, baskets, tokens in PostgreSQL | Linux | later if necessary |
 | PPC Admin | Administration | Windows, WPF, .NET 10 | new |
-| Page | Delivery ID with passkey, tours, scan, handover, password safe (passkey-PRF), time recording with GPS, location every 5 minutes with open page ([09]](../docs/09-lieferung.md)) | Browser, part of ppc-edge | new, specification 7.12.226 |
+| Page | Delivery ID with passkey, tours, scan, handover, password safe (passkey-PRF), time recording with GPS, location every 5 minutes with open page ([09](../docs/09-lieferung.md)) | Browser, part of ppc-edge | new, specification 7.12.226 |
 | Ticket system | Tickets | existing external product | general ticket interface in both directions with HMAC ([11](../docs/11-support-nachverfolgung.md)) |
 | `ppc-testclient`, `ppc-test-mcp` | automatic and AI-based tests | Rust | new |
 
@@ -574,15 +574,15 @@ Edge-VM has neither database access nor core services secrets except for its own
 | ADR-23 | All processes are stateless, work on queues in PostgreSQL, individual services with ladder selection via advisory locks; 1 to m inputs, 1 to n data storage ([27](../docs/27-skalierung-nm.md)) | Default; horizontally expandable without additional systems |
 | ADR-24 | Total test in own repository, only by public means, before each rollout ([26](../docs/26-gesamttest.md)) | Default |
 | ADR-25 | Public transparency and CRA-side without registration, contents are free of public service; legal texts only as a reference ([29](../docs/29-transparenz-cra.md)) | Default |
-| ADR-26 | No part of the system is attached to GitHub alone; complete mirror on Wolfgang's PC ([30]](../docs/30-lokale-sicherung.md)) | Default |
+| ADR-26 | No part of the system is attached to GitHub alone; complete mirror on Wolfgang's PC ([30](../docs/30-lokale-sicherung.md)) | Default |
 | ADR-27 | Each external interface has a simulator; smoke test of all functions after each change ([31](../docs/31-schnittstellentests-risiko.md)) | Default |
 | ADR-28 | Route service as own internal service, not in sedat ([28](../docs/28-eingang-sedat-cluster.md)) | smallest attack surface at the entrance, interchangeable |
 | ADR-29 | Public status page outside of your own data center ([33](../docs/33-ueberwachung-statusseite.md)) | must go just when the shop fails |
-| ADR-30 | Cryptography: first always the strongest (hybrid PQC), classical relapse only where a remote site cannot yet, every relapse is counted ([14]](../docs/14-sicherheit-pqc.md)) | Default O-13 |
-| ADR-31 | Local AI (ollama) without customer data to third parties; AI does not charge prices and does not act itself ([34]](../docs/34-ki-lokal.md)) | Default; Data protection, traceability |
+| ADR-30 | Cryptography: first always the strongest (hybrid PQC), classical relapse only where a remote site cannot yet, every relapse is counted ([14](../docs/14-sicherheit-pqc.md)) | Default O-13 |
+| ADR-31 | Local AI (ollama) without customer data to third parties; AI does not charge prices and does not act itself ([34](../docs/34-ki-lokal.md)) | Default; Data protection, traceability |
 | ADR-32 | Processes as state models in the code, from this sequence view, documentation and tests ([35](../docs/35-verkauf-firmenfunktionen.md)) | Standard SV-19 |
 | ADR-33 | Payment divided into two: payment API in Rust, plugins per provider in any language via a versioned local protocol ([08](../docs/08-zahlung.md)) | Stripe according to O-108, change of provider without change at the core |
-| ADR-34 | Release cycle by error class; each update with relapse to the previous version (expand/contract, forward-friendly journal) ([36]](../docs/36-release-zyklus-rueckfall.md)) | Default 7.12.226 |
+| ADR-34 | Release cycle by error class; each update with relapse to the previous version (expand/contract, forward-friendly journal) ([36](../docs/36-release-zyklus-rueckfall.md)) | Default 7.12.226 |
 | ADR-35 | Delivery and QR pages only in the browser, no mobile app to start ([09](../docs/09-lieferung.md)) | Default 7.12.226 |
 | ADR-36 | **Decided 17.12.2026, Wolfgang Preier.** Asynchronous front pages and visitor accesses, synchronous core for booking, journal and receipts. Fixed pool, limited queue and hard time limits for database and services. Migration only via ppc-db. | AP-10, measurement criteria in [56](../docs/56-konsistenz.md) |
 | ADR-20 | Dismissed: Shopware, Odoo, WooCommerce, Shopify, nopCommerce, MS SQL Server, any kind of VPN in the shop (the office VPN for admin remote access is not part of the shop, O-30), own PKI, offline delivery page, CurdCMS integration, guest order, CSV order by mail (CSV upload to your shopping cart is allowed, O-84), route business, marketplaces, rent and leasing | See versions 0.2 to 0.4.1 and review |
@@ -630,11 +630,11 @@ Co-author: OpenAI Codex
 
 **Version reference 16.12.2026:** For the entrance sedat 0.3.1 (d1f7d41) is the tested source level. From 0.2.11, rates are limited per route. Older data document earlier expansions. Prove the active version and configuration before release. The static backend seda is versioned separately.
 
-> **Binding (since 1.0.5):** The price charged in the shopping cart and the cash register is binding; each page bears price version and time. "Without JavaScript, the price applies to catalog, search, shopping cart, revocation and account reading (Progressive Enhancement); passkeys, payment pages and delivery page need JavaScript ([42]](../docs/42-geschaeftsregeln-ablaeufe.md)Sections 3 and 9).
+> **Binding (since 1.0.5):** The price charged in the shopping cart and the cash register is binding; each page bears price version and time. "Without JavaScript, the price applies to catalog, search, shopping cart, revocation and account reading (Progressive Enhancement); passkeys, payment pages and delivery page need JavaScript ([42](../docs/42-geschaeftsregeln-ablaeufe.md)Sections 3 and 9).
 
 ### Production of pages
 
-1. **Content and right-hand side** (Start, Imprint, GTC, Data Protection, Cancellation Notice, Counselor) are listed as markdowns in the repository PPCShop (`inhalte/`). Every change is versioned with it. For legal texts, this is also proof of the text when it was applicable ([24]](../docs/24-rechtstexte.md)).
+1. **Content and right-hand side** (Start, Imprint, GTC, Data Protection, Cancellation Notice, Counselor) are listed as markdowns in the repository PPCShop (`inhalte/`). Every change is versioned with it. For legal texts, this is also proof of the text when it was applicable ([24](../docs/24-rechtstexte.md)).
 2. **Catalogue pages** (category, product, package, comparison) `ppc-sitegen` from PostgreSQL. Trigger:
    - PREIS_VEROEFFENTLICHT
    - Stock or supply forecast above or below a threshold
@@ -713,7 +713,7 @@ Without charging if necessary, Edge-VM needs to **about 32 GB memory** (O-18). W
 | Reload fail-closed via admin socket, or `SIGHUP` | ppc-pubd triggers the reload after it has tested the new generation |
 | only compounds of `trust.allowed_peers`, only private addresses | only sedat may access |
 | MIME type from the file extension (`mime_guess`), text formats with `charset=utf-8` | `.glb`, `.webp`, `.avif`, `.woff2`, `.webmanifest` will be checked in week 7; formats without suitable type will not be used |
-| Prometheus indicators on your own loopback lister | Monitoring ([16]](../docs/16-betrieb.md)) |
+| Prometheus indicators on your own loopback lister | Monitoring ([16](../docs/16-betrieb.md)) |
 | hardened systemd unit with watchdog | Taken over |
 
 #### What is missing and how the shop handles it
@@ -804,7 +804,7 @@ a security correction in sedat; or `sedat-kern` comes with a version jump in all
 3. Fixed schemes for all fields, unknown fields are rejected.
 4. call ppc-core via TLS 1.3 (PQC) with **HMAC-signed request** (keys per service, timestamp, nonce, idempotence keys), according to the pattern of the M-Con API. The services do not keep business data.
 5. Pages with data (account, shopping cart, checkout, confirmation) renders ppc-edge server side with askama in frame layout ([03](../docs/03-webseiten-seda.md)).
-6. Each process has a defined termination, a time limit and a fault with proper completion ([47]](../docs/47-ablaeufe-rueckfaelle.md)).
+6. Each process has a defined termination, a time limit and a fault with proper completion ([47](../docs/47-ablaeufe-rueckfaelle.md)).
 
 ![By ordering](../../diagramme/02_anfragefluss.png)
 
@@ -857,12 +857,12 @@ Own process under `pay.ppcshop.online`. Checks the origin and signature of each 
 3. **Country of residence** for private customers with subscription or hosting (OSS-proof, [12](../docs/12-buchfuehrung-bmd.md)).
 4. **Payment methods with discount**: Each payment method shows its discount for exactly this shopping cart (per item, category and customer, [08](../docs/08-zahlung.md)).
 5. **Supply forecast** for each position and for the whole shopping cart.
-6. **Mandatory information** completely before the button: § 4 FAGG, warranty notice, right of withdrawal or. Exception, in the case of services and subscriptions, the request at the beginning before the expiry of the withdrawal period ([19]](../docs/19-abos-hosting.md)).
+6. **Mandatory information** completely before the button: § 4 FAGG, warranty notice, right of withdrawal or. Exception, in the case of services and subscriptions, the request at the beginning before the expiry of the withdrawal period ([19](../docs/19-abos-hosting.md)).
 7. **Price Review**: If a price differs from the side price, the customer confirms the difference.
 8. **Order** produced in **a transaction of ppc-core**:
    - Order (and the contract with subscription/hosting)
    - Document number
-   - SELL event over `journal.buchen()` in the same transaction ([06]](../docs/06-journal.md))
+   - SELL event over `journal.buchen()` in the same transaction ([06](../docs/06-journal.md))
    - Payment order
 
    ppc-edge will not show the confirmation until ppc-ledger has acknowledged the application (target below 1 second). If the receipt is not received, the customer will see "Order received, confirmation will follow by mail". The order is still stored safely.
@@ -882,7 +882,7 @@ Own process under `mcp.ppcshop.online`, Streamable HTTP, **without notification*
 | `liefergebiet_pruefen` | Postcode: delivery, parcel or only collection |
 | `lieferprognose` | Estimated delivery date for product and quantity |
 | `warenkorb_vorbereiten` | creates a separate order list draft without reservation and provides a link `konto.ppcshop.online/warenkorb/{token}` (valid for 7 days). Takeover only after permission check, with current prices in the meeting basket. **Only in the shop is bought** with all mandatory information and the order button. |
-| `ticket_uebergeben` | **Stub** for handover to the ticket system; responds with the contact path ([11]](../docs/11-support-nachverfolgung.md)) |
+| `ticket_uebergeben` | **Stub** for handover to the ticket system; responds with the contact path ([11](../docs/11-support-nachverfolgung.md)) |
 
 Rules:
 1. No personal data, no orders, no order status via the public MCP.
@@ -892,7 +892,7 @@ Rules:
 
 Co-author: OpenAI Codex
 
-For write stop [40]:](../docs/40-ausfallmodell-integritaet.md). Without permanently confirmed input no positive Webhook result. IF-11 uses the separate [M-Con-contract]](https://github.com/WPreier/PPCShop/blob/main/docs/schnittstellen/m-con.md).
+For write stop [40]:](../docs/40-ausfallmodell-integritaet.md). Without permanently confirmed input no positive Webhook result. IF-11 uses the separate [M-Con-contract](https://github.com/WPreier/PPCShop/blob/main/docs/schnittstellen/m-con.md).
 
 ## 05 PostgreSQL
 
@@ -904,7 +904,7 @@ For explanatory notes see 0.4 (archive). In short: Open source without borders, 
 
 - Current main version from the official package sources (PGDG), to start **PostgreSQL 18**. Main version change once a year after testing for staging; the rights and function blocks from [06](../docs/06-journal.md) (previously tested for 16) are tested every time.
 - Connect only from the app VM. **TLS 1.3 with X25519MLKEM768** (OpenSSL 3.5; in PostgreSQL 18 on the parameter `ssl_groups`, z. B. `X25519MLKEM768:X25519`, review of the negotiated procedure in module week 1), server certificate of Let's Encrypt for an internal name under its own domain (DNS-01). Registration with `scram-sha-256`, password per service as systemd-Credential. No VPN, no own PKI.
-- Backup: continuous WAL archiving (e.g. pgBackRest), full daily security, quarterly recovery test with `ppc-verify`. The data center provides storage and redundancy ([16]](../docs/16-betrieb.md)).
+- Backup: continuous WAL archiving (e.g. pgBackRest), full daily security, quarterly recovery test with `ppc-verify`. The data center provides storage and redundancy ([16](../docs/16-betrieb.md)).
 - Extensions: from the core `pgcrypto`, `pg_stat_statements`, `pg_trgm`In addition, `vector` (pgvector, PGDG package) for AI search.
 
 ### Schematics and rolls
@@ -921,9 +921,9 @@ For explanatory notes see 0.4 (archive). In short: Open source without borders, 
 | `marketing` | **Newsletter and alarm registrations with opt-in detection**, dispatch log, **Vouchers and promotional codes**, **Evaluation** ([35](../docs/35-verkauf-firmenfunktionen.md)) | ppc_core |
 | `lager` | **Stores, storage locations, external storage locations (distributors), stock per location, reservations, relocations** | ppc_core, ppc_feed |
 | `liste` | **Lists of items and orders** with virtual number `<Kundennummer>-L-<n>`, **Budget** The number of employees is the same as the number of employees. Company and month | ppc_core |
-| `ki` | Embeddings (**pgvector**), index stands, test set results; no customer data ([34]](../docs/34-ki-lokal.md)) | ppc_ki |
+| `ki` | Embeddings (**pgvector**), index stands, test set results; no customer data ([34](../docs/34-ki-lokal.md)) | ppc_ki |
 | `auftrag` | orders, positions, offers, payments, **Reminders**, returns, tours, packages, shipments, **Certificates of surrender** | ppc_core |
-| `vertrag` | **Subscription, hosting and colocation contracts**, positions, maturities, billing plan, usage values, performance restrictions ([19]](../docs/19-abos-hosting.md)) | ppc_core |
+| `vertrag` | **Subscription, hosting and colocation contracts**, positions, maturities, billing plan, usage values, performance restrictions ([19](../docs/19-abos-hosting.md)) | ppc_core |
 | `anlage` | **Hosting hardware from PPC and customer colocation devices** (serial number, access, location, contract) | ppc_core |
 | `steuer` | **Rates per country with validity**, performance-location rules, OSS threshold | ppc_core |
 | `ticket` | Link Customer, Order, Device | ppc_core |
@@ -944,7 +944,7 @@ Rolls:
 
 ### Short-lived data (excluding redis)
 
-**Decided 7.12.2026 (O-80): to start without Redis.** Everything that was in Redis earlier is in PostgreSQL in the scheme `kurz` ([41](../docs/41-architektur-sicherheit-pruefung.md)). Idempotence is permanently considered as a UNIQUE condition in PostgreSQL ([40]](../docs/40-ausfallmodell-integritaet.md)), not in a cache. Redis or Valkey only get to it when measurements require it, and then only as cache, never as a source of truth.
+**Decided 7.12.2026 (O-80): to start without Redis.** Everything that was in Redis earlier is in PostgreSQL in the scheme `kurz` ([41](../docs/41-architektur-sicherheit-pruefung.md)). Idempotence is permanently considered as a UNIQUE condition in PostgreSQL ([40](../docs/40-ausfallmodell-integritaet.md)), not in a cache. Redis or Valkey only get to it when measurements require it, and then only as cache, never as a source of truth.
 
 **Extensions (1.0.5):** `pg_trgm` (Full text, chap. 34) and `vector` (pgvector, RAG) are shown in the first migration in the diagram `suche` The role of the owner is the `ppc_migration`, ppc-core and ppc-ki only have read rights on `suche`, ppc-ki additionally write the table of embeddings.
 
@@ -985,7 +985,7 @@ The storage is chronological and accurate. The application has no possibility to
 | `actor`, `device_id` | Person or system, device |
 | `vorgang_id` | Clarification of a business case |
 | `lot_id`, `unit_id` | The manufacturer's batch number or batch number shall be indicated. Suppliers; missing them, a replacement batch from **Supplier + date and time of arrival, exact second) + delivery note**; the serial number |
-| `payload` | ==References====External links==* Official website B. `"12990"` for € 129.90 ([40]](../docs/40-ausfallmodell-integritaet.md), existing evidence deviation see [55](../docs/55-technik-phase-1.md)), each cost and discount component individually |
+| `payload` | ==References====External links==* Official website B. `"12990"` for € 129.90 ([40](../docs/40-ausfallmodell-integritaet.md), existing evidence deviation see [55](../docs/55-technik-phase-1.md)), each cost and discount component individually |
 | `refs_event_id` | Original with cancellation and correction |
 | `doc_sha256` | Hashes of the supporting documents |
 | `prev_hash`, `hash` | Chain |
@@ -1013,7 +1013,7 @@ The storage is chronological and accurate. The application has no possibility to
 | Consent | INVESTIGATION_REGISTRATION, INVESTIGATION_REGISTRATION (newsletters, alarms, storage permits) |
 | General | STORNO, CORRECT, BELEG_ERFASST, MAIL_ZUGESTELLT (Hash of .eml), ADMIN_ACTION (with passkey confirmation), EXPORT_BERF, BUERF_QUIET, INVENTUR, SIEGEL, SIEGEL_ENVIRONMENTAL |
 
-**Forward compatibility (1.0.2):** Each event has a schema version. Each version of the program reads unknown, newer event types and fields, checks them in the hash chain and leaves them unchanged; only this way the relapse to the preversion is possible without break ([36]](../docs/36-release-zyklus-rueckfall.md)).
+**Forward compatibility (1.0.2):** Each event has a schema version. Each version of the program reads unknown, newer event types and fields, checks them in the hash chain and leaves them unchanged; only this way the relapse to the preversion is possible without break ([36](../docs/36-release-zyklus-rueckfall.md)).
 
 Each unit with serial number has its own `unit_id`. Costs are not averaged, but assigned to the specific unit. This makes it understandable for each unit:
 - what it cost and what it was sold for
@@ -1194,7 +1194,7 @@ Those who have full rights over servers and databases can technically change dat
 
 ### Data protection and evaluations
 
-The journal contains only one pseudonym (`customer_ref`). Personal data and the assignment `customer_ref` → Customer is in the scheme `kunde`. As long as a customer account exists, the customer file remains completely visible ([20]](../docs/20-kundenkonto.md)).
+The journal contains only one pseudonym (`customer_ref`). Personal data and the assignment `customer_ref` → Customer is in the scheme `kunde`. As long as a customer account exists, the customer file remains completely visible ([20](../docs/20-kundenkonto.md)).
 
 **Deletion on request (decision 7.12.2026, O-78):** The rules of [39] apply.](../docs/39-datenklassen-loeschung.md). In short: account and relationship data are deleted immediately; journal and supporting documents are mandatory records and become **locked**; the assignment `customer_ref` → Customer remains blocked until the end of the longest period. The journal is considered personal as long as there is an assignment somewhere; it does not contain any plain text personal data.
 
@@ -1247,7 +1247,7 @@ Each source gets its own Rust-Binary `ppc-feed-<name>` or a format module with c
 
 ### Source selection and calculation
 
-Only confirmed, current and available offers count. **Since 1.0.18** first after **Supplier category** (preferred, only if necessary, avoid), only within the category according to date and price; the calculation is based on the supplier that this rule would choose (proposal O-99, [48]](../docs/48-admin-aufgaben-lager-lieferanten.md)). **Correction 1.0.5:** Among the sources that comply with the promised delivery date, the lowest effective purchase price wins; none holds the date, the fastest ([42]](../docs/42-geschaeftsregeln-ablaeufe.md)Section 4). Without a valid source, the product is "not available at present".
+Only confirmed, current and available offers count. **Since 1.0.18** first after **Supplier category** (preferred, only if necessary, avoid), only within the category according to date and price; the calculation is based on the supplier that this rule would choose (proposal O-99, [48](../docs/48-admin-aufgaben-lager-lieferanten.md)). **Correction 1.0.5:** Among the sources that comply with the promised delivery date, the lowest effective purchase price wins; none holds the date, the fastest ([42](../docs/42-geschaeftsregeln-ablaeufe.md)Section 4). Without a valid source, the product is "not available at present".
 
 ```
 Effektiver EK   = EK netto + Zuschläge des Distributors − Rabatte und Boni des Lieferanten
@@ -1297,7 +1297,7 @@ Order for multiple discounts: Product → Group → Customer → Action → Pay 
 
 A new price will be automatically published if it is within ±5 % **compared to the last manually released reference price** is (correction 1.0.5), the minimum surcharge is met and no anomaly is present. **Anomaly** (since 1.0.28): price 0 or a **Jump of more than 20 %** compared to the price currently published, up and down; such a price needs **Always the manual release** (Decided by Wolfgang Preier on 10.12.2026). A jump only stops the affected article, not the whole feed run; a run is completely discarded in case of errors in the file (section "Import Modules"). Otherwise, a proposal for release is made in the admin app. Each publication creates PRICE_EXCLAIMER, emptys the price cache and re-creates the pages concerned. For up to 10 changes per day and article, ppc-pubd bundles the publication ([03](../docs/03-webseiten-seda.md)).
 
-**Implementation status (1.0.28):** PPCShop 0.5.0 contains calculation, rounding, discount order, season, 30-day low price, protection rule, supplier choice (Crate `ppc-preis`), catalog with up to 10 images and a 3D view, price lists as CSV with format per supplier and release with admin level 3 (Crate) `ppc-katalog`, Migration 0007, Documentary document `docs/katalog-preis.md` in the repository PPCShop); 0.5.1 sets the jump threshold to 20%. **Since 0.6.0 (1.0.29):** Compatibility features and control engine (Crate) `ppc-kompat`), type of article (goods, service, subscription, package), goods can only be published with stock rule ([48]](../docs/48-admin-aufgaben-lager-lieferanten.md) §3.1), open point "Price release" for any price proposal (A-26), bar and availability K-07 (Crate `ppc-lager`, Migration 0008, Documentary document `docs/lager-kompat.md` The PPCShop repository). Open: Retrieving via HTTPS/SFTP (waits for V-10), XML and EDIFACT PRICAT, delivery time history, virtual distributor in ShopTest (work package AP-9).
+**Implementation status (1.0.28):** PPCShop 0.5.0 contains calculation, rounding, discount order, season, 30-day low price, protection rule, supplier choice (Crate `ppc-preis`), catalog with up to 10 images and a 3D view, price lists as CSV with format per supplier and release with admin level 3 (Crate) `ppc-katalog`, Migration 0007, Documentary document `docs/katalog-preis.md` in the repository PPCShop); 0.5.1 sets the jump threshold to 20%. **Since 0.6.0 (1.0.29):** Compatibility features and control engine (Crate) `ppc-kompat`), type of article (goods, service, subscription, package), goods can only be published with stock rule ([48](../docs/48-admin-aufgaben-lager-lieferanten.md) §3.1), open point "Price release" for any price proposal (A-26), bar and availability K-07 (Crate `ppc-lager`, Migration 0008, Documentary document `docs/lager-kompat.md` The PPCShop repository). Open: Retrieving via HTTPS/SFTP (waits for V-10), XML and EDIFACT PRICAT, delivery time history, virtual distributor in ShopTest (work package AP-9).
 
 ### Packages
 
@@ -1343,7 +1343,7 @@ If a feature is missing, the result is "unknown", never "fits"; the overall resu
 
 From stock and delivery time per source, the measured delivery time history per distributor (order to receipt of goods), holidays, tour plan or. Package duration and setup time **expected delivery date** with span. It is shown on the product page (if you choose), in the shopping cart and in the checkout, not in overviews and search lists. Differences between forecast and real delivery flow back into the history.
 
-**Transition to the delivery forecast (confirmed by Wolfgang Preier on 11.12.2026):** Until the forecast comes with week 9, the availability (K-07, [48]](../docs/48-admin-aufgaben-lager-lieferanten.md) §3.2) the range "available in x to y days" with x = reported delivery time of the selected supplier and **y = x + 2 days** (PPCShop 0.6.0).
+**Transition to the delivery forecast (confirmed by Wolfgang Preier on 11.12.2026):** Until the forecast comes with week 9, the availability (K-07, [48](../docs/48-admin-aufgaben-lager-lieferanten.md) §3.2) the range "available in x to y days" with x = reported delivery time of the selected supplier and **y = x + 2 days** (PPCShop 0.6.0).
 
 ### Market prices (crawlers)
 
@@ -1455,8 +1455,8 @@ Credit cards run across stripe in all phases. The following information will onl
 
 1. The cashier shall transfer: `ppc-pay` and the plugin `pay-stripe` a checkout session, the customer pays on the page of Stripe.
 2. Stripe reports via webhook `ppc-payhook`; the signature checks the plugin.
-3. `ppc-pay` asks about the status of Stripe's plugin before payment_ENGESANGES is made. Double webhooks prevent permanent clarity (`anbieter`, `ereignis_id`) in PostgreSQL ([40]](../docs/40-ausfallmodell-integritaet.md)).
-4. Refunds preferred as a transfer when agreed; otherwise via stripe to the original payment method (see below and [42]](../docs/42-geschaeftsregeln-ablaeufe.md)).
+3. `ppc-pay` asks about the status of Stripe's plugin before payment_ENGESANGES is made. Double webhooks prevent permanent clarity (`anbieter`, `ereignis_id`) in PostgreSQL ([40](../docs/40-ausfallmodell-integritaet.md)).
+4. Refunds preferred as a transfer when agreed; otherwise via stripe to the original payment method (see below and [42](../docs/42-geschaeftsregeln-ablaeufe.md)).
 5. Payouts and fees read ppc-core daily. Stripe is a separate account in the accounting.
 
 ### SEPA via EBICS
@@ -1503,7 +1503,7 @@ Interest on late payments: Companies 9.2 % points above the base rate (§ 456 UG
 |---|---|
 | Purchase of invoices blocked | Phase 1 no order, only remaining permissible routes in phase 2 |
 | Order lock | no new orders; account, receipts and revocation remain available |
-| Performance lock (Abo, hosting) | The service is provided after notice (deadline according to contract, e.g. 7 days); data are retained; colocation: access and grid is blocked, electricity remains ([19]](../docs/19-abos-hosting.md)) |
+| Performance lock (Abo, hosting) | The service is provided after notice (deadline according to contract, e.g. 7 days); data are retained; colocation: access and grid is blocked, electricity remains ([19](../docs/19-abos-hosting.md)) |
 
 Locking automatically sets ppc-core according to rule or PPC manually; each lock and unlock is a journal event with reason. After payment is received, the system will be automatically unlocked.
 
@@ -1548,7 +1548,7 @@ Co-author: OpenAI Codex
 | Pick-up in Pilgersdorf | all (except EU companies) | 0 € | Signature of the pick-up |
 | Austria package | outside the delivery area **and without exception every order below 100 € net** (except close-up area on request) | €25 + €10 per kg and package | Label, consignment number, proof of delivery of parcel service |
 
-No packages to EU countries. As consignor, the PPC parcel tax does not apply (threshold of € 100 million); if it is incurred during the purchase, it is part of the production price ([07]](../docs/07-import-preis.md)).
+No packages to EU countries. As consignor, the PPC parcel tax does not apply (threshold of € 100 million); if it is incurred during the purchase, it is part of the production price ([07](../docs/07-import-preis.md)).
 
 ### Delivery stages (default 7.12.2026)
 
@@ -1576,7 +1576,7 @@ Applies to: **Transport**, so all customers **without acceptance contract** (Dec
 
 ### Delivery page in the browser
 
-**Default (7.12.2026):** All mobile apps are moved to later ([25]](../docs/25-kunden-app.md)). The delivery is given **no app**, but a **simple website in the browser** (`konto.ppcshop.online/zustellung`), as well as the pages behind the QR code. The decision O-53 (native app with roll delivery) is therefore repealed.
+**Default (7.12.2026):** All mobile apps are moved to later ([25](../docs/25-kunden-app.md)). The delivery is given **no app**, but a **simple website in the browser** (`konto.ppcshop.online/zustellung`), as well as the pages behind the QR code. The decision O-53 (native app with roll delivery) is therefore repealed.
 
 What a browser can and cannot do determines the scope:
 
@@ -1596,7 +1596,7 @@ What a browser can and cannot do determines the scope:
 
 Different serial numbers block the transfer.
 
-**Labour law and data protection (8.12.2026: PPC already has employees, O-54):** Before employees use the delivery page with location, GPS recording and time recording require an operating agreement or without works council the consent of each employee (§ 96 and § 96a ArbVG, § 10 AVRAG) and information according to Art. 13 GDPR ([22]](../docs/22-datenschutz.md), O-54).
+**Labour law and data protection (8.12.2026: PPC already has employees, O-54):** Before employees use the delivery page with location, GPS recording and time recording require an operating agreement or without works council the consent of each employee (§ 96 and § 96a ArbVG, § 10 AVRAG) and information according to Art. 13 GDPR ([22](../docs/22-datenschutz.md), O-54).
 
 ### Handover and signature
 
@@ -1606,7 +1606,7 @@ Each package gets when packing **a solid QR label** (see "Labels" below). The QR
 
 | Who scans | What He Can See and Do |
 |---|---|
-| someone without permission (normal camera) | **Correction 1.0.5:** only PPC contact and note "log in for more" **No customer data** (no name, no address, no weight, no content). Name, address and mandatory information are printed on the shipping label. The package ID is random, revocable, and there is an additional one-time transfer code for the transfer ([41]](../docs/41-architektur-sicherheit-pruefung.md)Section 2 |
+| someone without permission (normal camera) | **Correction 1.0.5:** only PPC contact and note "log in for more" **No customer data** (no name, no address, no weight, no content). Name, address and mandatory information are printed on the shipping label. The package ID is random, revocable, and there is an additional one-time transfer code for the transfer ([41](../docs/41-architektur-sicherheit-pruefung.md)Section 2 |
 | **Country**, logged in to the browser with passkey (order ID) | the delivery of this package: handover, cancellation, withdrawal |
 | **Country**, logged in to the browser (package belongs to his account) | Confirm receipt, return later |
 
@@ -1623,7 +1623,7 @@ The same procedure shall apply to: **Packages via a package service** (the recip
 
 **Re-scan after delivery:** The page reports "This package has already been delivered.
 - **Cancel service** (only the delivery and/or delivery agents) PPC, z. B. In case of confusion; on the basis of the reasons; ENTRY_STORNATED, original remains visible in the journal)
-- **Return** (Recipient; starts return or return. Resignation, [10]](../docs/10-rueckgaben-guthaben.md); PAKET_ZURUECKGEGEBEN)
+- **Return** (Recipient; starts return or return. Resignation, [10](../docs/10-rueckgaben-guthaben.md); PAKET_ZURUECKGEGEBEN)
 
 #### Variants B and C (unchanged)
 
@@ -1689,7 +1689,7 @@ ppc-core forms tours per day, according to the postal code area and time window 
 | Code | QR code with error correction H (30%) so that the logo in the middle (up to 20% of the area) does not disturb readability |
 | Drivers and software | **Windows Driver from DYMO** set up on admin PCs, printers as network printer (TCP/IP) with fixed address; the **Admin app** (WPF) draws the label itself in 300 dpi (QR, logo, text) and prints via the normal Windows print interface (`System.Printing`) the paper format of the label inlaid; **DYMO Connect** is only needed for firmware updates and maintenance. No Linux driver is necessary, because only the admin app prints. |
 | Test | after printing, the admin app reads back the content of the label from its own print image (same QR content); printer status (offline, labels empty) appears in the admin app |
-| Network | Printers in their own network segment of devices, accessible only from admin PCs, without Internet access ([32]](../docs/32-selbstangriff-sicherheit.md)); Firmware status in the operating manual |
+| Network | Printers in their own network segment of devices, accessible only from admin PCs, without Internet access ([32](../docs/32-selbstangriff-sicherheit.md)); Firmware status in the operating manual |
 | Testing Material | Check adhesion and detachability of 11354 for cardboard, foil and case in week 10 |
 
 **Limit:** Package services require it **own shipping label** with her barcode. In the case of parcel shipping, the label of the parcel service is therefore also attached to the package. The PPC label is not working. The following shall be used for the purposes of this Regulation: B. Lithium battery characters) must also be visible as a separate character when sending a parcel; they can not only be represented by the QR code (O-56).
@@ -1847,7 +1847,7 @@ A local assistant may suggest answers (delivery time, return, compatibility). It
 
 ### Mails
 
-All emails go via M-Con. The shop contract with HMAC v2, Idempotence, Status Balance and Webhook is available in [55]](../docs/55-technik-phase-1.md) (AP-12). **Texts and attachments created ppc-core** (askama for text, ppc-docgen for PDFs) and hands it over via the HMAC API. M-Con remains unchanged; attachments can already be attached.
+All emails go via M-Con. The shop contract with HMAC v2, Idempotence, Status Balance and Webhook is available in [55](../docs/55-technik-phase-1.md) (AP-12). **Texts and attachments created ppc-core** (askama for text, ppc-docgen for PDFs) and hands it over via the HMAC API. M-Con remains unchanged; attachments can already be attached.
 
 | Mail | Trigger | Annex |
 |---|---|---|
@@ -1915,7 +1915,7 @@ PPC keeps the basic records (journal) and creates all the original documents. Ta
 | Invoice | AR | Domestic, ig Delivery, Reverse Charge, OSS |
 | Advance payment account, final invoice | AR | Server projects, packages with setup; final invoice deducts down payments |
 | Partial calculation | AR | only for companies, partial delivery |
-| Subscription and contract accounting | AR | Performance period per item ([19]](../docs/19-abos-hosting.md)) |
+| Subscription and contract accounting | AR | Performance period per item ([19](../docs/19-abos-hosting.md)) |
 | Correction of accounts | GU | Reference to original invoice; never change the original invoice |
 | Credit | GU | Return, defect surcharge |
 | Warning | – | Evidence of money and interest |
@@ -1937,7 +1937,7 @@ Invoices, credits, reminders, delivery notes, confirmations and offers generated
 
 #### State of implementation (1.0.30, PPCShop 0.8.0)
 
-Built in the repository PPCShop as Crate `ppc-docgen` (Migration 0009, document `docs/belege.md`: invoice, credit, delivery note, order confirmation, reminder and offer from a Typest template (`vorlagen/belege/beleg.typ`) as PDF/A-3b, with the same data byte for byte equal. Mandatory information according to § 11 UStG are checked before the number assignment, a faulty document does not consume a number. The documents, files and WORM notes are in unchangeable tables (`beleg.beleg`, `beleg.datei`, `beleg.archiv`), the SHA-256 of the PDF is available as `doc_sha256` in the journal and thus in the daily seal. The document numbers are RE, GU, LS, AU, MA and AN ([08]](../docs/08-zahlung.md), PPCShop `docs/zahlungsreferenz.md`), "AR" in the tables of this chapter is the booking symbol for BMD export.
+Built in the repository PPCShop as Crate `ppc-docgen` (Migration 0009, document `docs/belege.md`: invoice, credit, delivery note, order confirmation, reminder and offer from a Typest template (`vorlagen/belege/beleg.typ`) as PDF/A-3b, with the same data byte for byte equal. Mandatory information according to § 11 UStG are checked before the number assignment, a faulty document does not consume a number. The documents, files and WORM notes are in unchangeable tables (`beleg.beleg`, `beleg.datei`, `beleg.archiv`), the SHA-256 of the PDF is available as `doc_sha256` in the journal and thus in the daily seal. The document numbers are RE, GU, LS, AU, MA and AN ([08](../docs/08-zahlung.md), PPCShop `docs/zahlungsreferenz.md`), "AR" in the tables of this chapter is the booking symbol for BMD export.
 
 **Confirmed by Wolfgang Preier on 16.12.2026 (designs from PPCShop 0.8.0):**
 
@@ -2060,7 +2060,7 @@ Co-author: OpenAI Codex
 
 ### Decision of 20.12.2026 · Co-author OpenAI Codex
 
-This rule replaces the previous web sharings of Levels 3 and 4. Accounts and passkeys are managed at the local server console. Only binding a previously approved passkey by one-time code remains possible in the browser. The administration via SSH is blocked in the CLI. Third misdemeanor locks ten minutes. The tenth lock remains until manual release and creates an email and ticket task. [Operating manual](https://github.com/WPreier/PPCShop/blob/main/docs/console.md). The course of events so far is historical. The other technical approvals remain to be treated separately.
+Access management is restricted to the local server console. This decision supersedes the earlier level 3 and 4 web approvals for accounts and passkeys. The browser may bind a passkey only with a single-use code issued by the console. The CLI rejects SSH sessions. Three consecutive failed sign-ins trigger a ten-minute lock. The tenth lock requires manual intervention and queues an email and a helpdesk ticket. See the [operator guide](https://github.com/WPreier/PPCShop/blob/main/en/docs/console.md). The old access management workflow below is historical. Other business approvals remain separate.
 
 ### Structure
 
@@ -2072,10 +2072,10 @@ This separation keeps two paths open:
 
 | Sector | Functions |
 |---|---|
-| **Open points** (Home page, since 1.0.18) | everything an admin has to decide: open orders and releases, price approvals, minimum stocks below, supplier problems, payments, deadlines, obligations; per point deadline, priority, buttons for decision and link to the ticket in the IT ticket system ([48]](../docs/48-admin-aufgaben-lager-lieferanten.md)) |
+| **Open points** (Home page, since 1.0.18) | everything an admin has to decide: open orders and releases, price approvals, minimum stocks below, supplier problems, payments, deadlines, obligations; per point deadline, priority, buttons for decision and link to the ticket in the IT ticket system ([48](../docs/48-admin-aufgaben-lager-lieferanten.md)) |
 | Catalogue | Products, characteristics, categories, article groups, images, 3D models, mandatory information, compatibility features, assignment to dealer items, re-create pages, review "publicable" |
 | Packages | Package Editor: Parts list of products and services, Choices, Automatic price, Compatibility check, Preview |
-| Procurement | **Suppliers with category** (preferably, only if necessary, avoid; different from each article), **Storage rules per item and stock** (minimum stock or "externally sufficient"), reorder suggestions, feeds, running protocols, supplier orders with order attempts, receipt of goods with serial numbers and label printing on the DYMO LabelWriter 5XL on the LAN ([09]](../docs/09-lieferung.md)), complaints with the supplier |
+| Procurement | **Suppliers with category** (preferably, only if necessary, avoid; different from each article), **Storage rules per item and stock** (minimum stock or "externally sufficient"), reorder suggestions, feeds, running protocols, supplier orders with order attempts, receipt of goods with serial numbers and label printing on the DYMO LabelWriter 5XL on the LAN ([09](../docs/09-lieferung.md)), complaints with the supplier |
 | Prices | rules, suggestions, customer conditions, **Payment method discounts per item, group, customer**Actions, **Market prices with a course** |
 | Customers | Accounts, companies and company users, clearance for invoice purchase, credit limit, UID checks, SEPA mandates, blocking, direct customers, GDPR requests |
 | Contracts | Orders, offers, invoices, open items, discount, **Reminds**, Payment reconciliation (camt, stripe), Rebooking |
@@ -2124,7 +2124,7 @@ Open: TLS before the service, MDS3 check, partition endpoints (AP-6), admin MCP,
 
 ### Admin-MCP
 
-The Admin MCP offers the same functions as the Admin API as MCP tools, with the same login and confirmation per admin level ([41]](../docs/41-architektur-sicherheit-pruefung.md), O-82). Reading tools (reports, search, status) may use AI assistants in the office without confirmation, never changing without passkey.
+The Admin MCP offers the same functions as the Admin API as MCP tools, with the same login and confirmation per admin level ([41](../docs/41-architektur-sicherheit-pruefung.md), O-82). Reading tools (reports, search, status) may use AI assistants in the office without confirmation, never changing without passkey.
 
 ### Tests
 
@@ -2216,7 +2216,7 @@ PPC is a manufacturer of its own software. The fact that the shop is open source
 
 ### Safety test
 
-The safety test is performed by PPC itself, before each start and after major changes. The basis are the automatic tests ([15]](../docs/15-tests.md)): Fuzzing, Contract tests with invalid entries, SEC-01 to SEC-08 security scenarios. Because the code is public, third parties can also check. The plan for the **Self-attack** and the **Security assessment per attacker** is stated in [32](../docs/32-selbstangriff-sicherheit.md); the public CRA page in [29](../docs/29-transparenz-cra.md).
+The safety test is performed by PPC itself, before each start and after major changes. The basis are the automatic tests ([15](../docs/15-tests.md)): Fuzzing, Contract tests with invalid entries, SEC-01 to SEC-08 security scenarios. Because the code is public, third parties can also check. The plan for the **Self-attack** and the **Security assessment per attacker** is stated in [32](../docs/32-selbstangriff-sicherheit.md); the public CRA page in [29](../docs/29-transparenz-cra.md).
 
 Co-author: OpenAI Codex
 
@@ -2246,7 +2246,7 @@ The complete test concept is located in the folder [`tests/`](../../tests):
 
 Neu in 1.0.2: **Release Rules** tests per class of error; and **Relapse test** (Level 13, REL-01 to REL-06, [36](../docs/36-release-zyklus-rueckfall.md); payment API with plugins (ZAH-16 to ZAH-19); delivery relay (LIE-25 to LIE-29); service services (DZ-01 to DZ-06, ZT-01 to ZT-05, AI-09, AI-10); multi-stock (LAG-01 to LAG-06); delivery page in the browser instead of app.
 
-New in 0.5.5.: AI test kit and scenarios AI-01 to AI-08 ([34]](../docs/34-ki-lokal.md)), sales and company functions from the UK-01 to the UK-20 ([35]](../docs/35-verkauf-firmenfunktionen.md)).
+New in 0.5.5.: AI test kit and scenarios AI-01 to AI-08 ([34](../docs/34-ki-lokal.md)), sales and company functions from the UK-01 to the UK-20 ([35](../docs/35-verkauf-firmenfunktionen.md)).
 
 Neu in 0.5.4: **Smoke test of all functions after each change** and simulators for each external interface with risk assessment ([31](../docs/31-schnittstellentests-risiko.md)); **Self-attack** `ppc-angriff` in each overall test ([32](../docs/32-selbstangriff-sicherheit.md)), active samples in production ([33](../docs/33-ueberwachung-statusseite.md); Scenarios A, OFF, SPI, RAU, DRU, ANG, MON, BEL-08.
 
@@ -2260,7 +2260,7 @@ Co-author: Google Antigravity (Gemini)
 
 ## 16 Operation
 
-> **Binding (since 1.0.5):** Database: synchronous standby node, WAL archive in its own administration domain, manual change to [40]](../docs/40-ausfallmodell-integritaet.md). Redis is not to be taken off (decided O-80). Emergency manual outside the RZ and second emergency access ([41](../docs/41-architektur-sicherheit-pruefung.md)Section 6).
+> **Binding (since 1.0.5):** Database: synchronous standby node, WAL archive in its own administration domain, manual change to [40](../docs/40-ausfallmodell-integritaet.md). Redis is not to be taken off (decided O-80). Emergency manual outside the RZ and second emergency access ([41](../docs/41-architektur-sicherheit-pruefung.md)Section 6).
 
 ### Data centre
 
@@ -2289,7 +2289,7 @@ The shop needs:
 4. **Shop pages, content and delivery page** over ppc-sitegen and ppc-pubd as a signed generation.
 5. **Database changes** only about versioned migrations (actual status `ppc-db`, O-12 decided on [55](../docs/55-technik-phase-1.md)) with `ppc_migrate`, logged as ADMIN_ACTION.
 6. **Order:** Delivery after production only when the test levels 5 to 7 are green on staging; bug fixes according to the rules in [36](../docs/36-release-zyklus-rueckfall.md).
-7. **Relapse:** the last three versions per service remain on the VM (`/opt/ppc/<dienst>/<version>/`Reference `current`); Only "expand, then clean up" with reverse script; Proxmox snapshot before each migration and any operating system update ([36]](../docs/36-release-zyklus-rueckfall.md)).
+7. **Relapse:** the last three versions per service remain on the VM (`/opt/ppc/<dienst>/<version>/`Reference `current`); Only "expand, then clean up" with reverse script; Proxmox snapshot before each migration and any operating system update ([36](../docs/36-release-zyklus-rueckfall.md)).
 8. **Open Source:** Code, documentation and releases public (Apache-2.0 and CC0, O-44); secrets and configuration of production never.
 
 ### Data backup (share of the shop)
@@ -2301,7 +2301,7 @@ The shop needs:
 | ppc-signer | Key encrypted offline in two places | Rebuilding the VM without key loss |
 | Page generations | from Git and PostgreSQL reproducible | – |
 
-In addition, a separate backup computer with its own login data retrieves a copy (pull) that cannot be deleted from the hypervisor ([32]](../docs/32-selbstangriff-sicherheit.md)). Code, plan and programs are additionally in the local mirror ([30]](../docs/30-lokale-sicherung.md)). The restoration is tested quarterly for staging; after that, the `ppc-verify` confirm the chain to the last seal.
+In addition, a separate backup computer with its own login data retrieves a copy (pull) that cannot be deleted from the hypervisor ([32](../docs/32-selbstangriff-sicherheit.md)). Code, plan and programs are additionally in the local mirror ([30](../docs/30-lokale-sicherung.md)). The restoration is tested quarterly for staging; after that, the `ppc-verify` confirm the chain to the last seal.
 
 ### Monitoring
 
@@ -2369,13 +2369,13 @@ No secret access data to the directory. A port alone does not occupy TLS or an a
 
 ![Implementation plan](../../diagramme/07_umsetzungsplan.png)
 
-Current capacity planning, AI review governance and partner dependencies see [52]](../docs/52-beratung-terminplan.md) and [54](../docs/54-tiefenpruefung-benchmark-ki-plan.md). CRA-Reporting readiness confirmed by Wolfgang Preier on 17.12.2026 as done. Technical sample [P-01](../docs/51-abnahme.md) and O-43 separately.
+Current capacity planning, AI review governance and partner dependencies see [52](../docs/52-beratung-terminplan.md) and [54](../docs/54-tiefenpruefung-benchmark-ki-plan.md). CRA-Reporting readiness confirmed by Wolfgang Preier on 17.12.2026 as done. Technical sample [P-01](../docs/51-abnahme.md) and O-43 separately.
 
 **Distribution releases according to [53](../docs/53-vertriebsphasen.md)** · Phase 1 only personally activated direct customers on account. Phase 2 additionally registered companies with invoice, direct transfer, SEPA direct debit and credit card via Stripe. Phase 3 additionally running customers and private customers with direct transfer and SEPA direct debit without online limit as well as card, Klarna and PayPal via Stripe up to and including 1,000 € gross per order. Older references to level 1 mean the closed release from 1a, company functions follow in 1b. Stage 2 corresponds to phase 3.
 
 ### Operation
 
-The code is written with AI tools (Cursor, Claude, ChatGPT); programming and designing is done online, the AI in the operation of the shop remains local ([34]](../docs/34-ki-lokal.md)). A module passes through the **one week** Code, unit and module tests, practical testing for staging and testing for security errors. Compared to 0.4.1, the scope is much larger (contracts, SEPA, OSS, packages, market prices, marketing, receipt templates, seda 0.3). From this **16 module weeks** plus a voting week, plus weeks 17 to 21 for delivery in the browser, AI, company functions and service services. **Mobile app is moved to later** (Divide 7.12.2026, [25](../docs/25-kunden-app.md)), their four weeks will only come after start 5 and only if necessary. Because seda remains unchanged, the seda work is eliminated in week 7. Experience value from the review: Buffer is more likely to be one and a half times the amount.
+The code is written with AI tools (Cursor, Claude, ChatGPT); programming and designing is done online, the AI in the operation of the shop remains local ([34](../docs/34-ki-lokal.md)). A module passes through the **one week** Code, unit and module tests, practical testing for staging and testing for security errors. Compared to 0.4.1, the scope is much larger (contracts, SEPA, OSS, packages, market prices, marketing, receipt templates, seda 0.3). From this **16 module weeks** plus a voting week, plus weeks 17 to 21 for delivery in the browser, AI, company functions and service services. **Mobile app is moved to later** (Divide 7.12.2026, [25](../docs/25-kunden-app.md)), their four weeks will only come after start 5 and only if necessary. Because seda remains unchanged, the seda work is eliminated in week 7. Experience value from the review: Buffer is more likely to be one and a half times the amount.
 
 What no AI shortens are answers and approvals from partners. The forward points therefore start immediately.
 
@@ -2391,7 +2391,7 @@ What no AI shortens are answers and approvals from partners. The forward points 
 | V-06 | Package Service | contract and interface (O-15); **Interface only 2027**, up to then business portal (O-87); contract before stage 2 | Contract before stage 2, interface 2027 |
 | V-07 | FinancialOnline | Web service users for UID query; prepare OSS registration | Week 9 |
 | V-08 | Object Storage | MinIO local, external copy of an EU provider with Object Lock Compliance, seven years. SD-03 and restore to both targets. | before stage 0 |
-| V-09 | Legal examination | Drafts from [24]](../docs/24-rechtstexte.md) The Commission has decided to initiate proceedings against the applicant for annulment of the decision. | Start 1 |
+| V-09 | Legal examination | Drafts from [24](../docs/24-rechtstexte.md) The Commission has decided to initiate proceedings against the applicant for annulment of the decision. | Start 1 |
 | V-10 | Distributors | Accesses and formats (PPC itself) | Week 4 |
 | V-11 | Tax advice | OSS, inventory assessment, acquisition of existing customers (O-39, O-40) | Week 6, week 11 |
 | V-12 | Legal texts | Create drafts (GTC private and company, hosting conditions, AV contract, etc.) | V-09 |
@@ -2402,10 +2402,10 @@ What no AI shortens are answers and approvals from partners. The forward points 
 | V-17 | Apple, Google | D-U-N-S number, Apple Developer program and Google Play console as organization; buy Mac mini (O-57) | **Later** (with the app) |
 | V-18 | sedat (Wolfgang) | Expansion to n:m-IP front-end proxy: **Done** (historically 0.2.10, source level now 0.3.1 according to chapter 28, [28](../docs/28-eingang-sedat-cluster.md)); S-07 currently not implemented, an active node plus failover (O-86) | Done |
 | V-19 | External provider | small EU VM for status side and samples (O-63) | Week 7 |
-| V-20 | Wolfgang Preier | Set up a PC for local backup, `ppc-spiegel` daily, two encrypted external media ([30]](../docs/30-lokale-sicherung.md)) | Week 1 |
+| V-20 | Wolfgang Preier | Set up a PC for local backup, `ppc-spiegel` daily, two encrypted external media ([30](../docs/30-lokale-sicherung.md)) | Week 1 |
 | V-21 | Meta | WhatsApp Business Account and Account Confirmation Number (O-69) | Week 8 |
 | V-22 | Hardware | GPU for the AI-VM, if desired (O-65; the AI remains local, with or without GPU) | Week 18 |
-| V-23 | Legal examination | The company is a member of the WKO Group. [24]](../docs/24-rechtstexte.md)), missing legal sources reload (O-64, O-73: **completed 8.12.2026**) | Now, for V-12 |
+| V-23 | Legal examination | The company is a member of the WKO Group. [24](../docs/24-rechtstexte.md)), missing legal sources reload (O-64, O-73: **completed 8.12.2026**) | Now, for V-12 |
 | V-24 | austro mechana, EDM | Clear storage media remuneration and manufacturer obligations when purchased from abroad (O-74) | Start 1 |
 
 ### From 1.0.5: levels according to acceptance criteria instead of fixed weeks
@@ -2447,12 +2447,12 @@ The old start numbers 0 to 5 correspond to these steps. The weekly data "after w
 | V-36 | voluntary credits against guarantee | Level 2 |
 | V-37 | Licenses: CC0 for own texts only | immediately |
 | V-38 | Taxable vouchers and credits | Stage 4 |
-| V-39 | qualified eIDAS timestamp for the tag seal: Choose trust service provider, contract (O-21); requirements as contract SD-02 ([49]](../docs/49-siegeldienste-vertraege.md)), provisionally accepted by the simulator `tsa-sim` | Level 0 |
+| V-39 | qualified eIDAS timestamp for the tag seal: Choose trust service provider, contract (O-21); requirements as contract SD-02 ([49](../docs/49-siegeldienste-vertraege.md)), provisionally accepted by the simulator `tsa-sim` | Level 0 |
 | V-40 | Product liability new (PHG 2026 according to RL 2024/2853; assessment up to 12.11.2026, planned from 9.12.2026; status in RIS check): own software and subscriptions are considered as product, PPC is manufacturer for this; self-construction devices (O-85); insurance check | Stage 1 |
 | V-41 | Right to repair (BGBl I 60/2026, from 1.10.2026): Extension of warranty by one year in case of improvement (Ch. 10), obligations as a dealer if the manufacturer is outside the EU and no importer is present (repair prices published) | Level 2 |
-| V-42 | Test laboratory: EMC and safety testing per family of models of self-made devices, list of standards, offer ([44]](../docs/44-herstellerpflichten-konformitaet.md)) | before the first self-construction sale |
-| V-43 | Registrations: EDM (electrical appliances, batteries, packaging), collection and recovery systems, LUCID (Germany), authorised representative for other countries ([44]](../docs/44-herstellerpflichten-konformitaet.md), [45](../docs/45-ppwr-verpackung.md)) | Stage 1 |
-| V-44 | CRA: classification per own product and self-made device (standard, important class I/II), access to ENISA reporting platform, CSIRT ([46]](../docs/46-lieferkette-sicherheitsnachweise.md)) | Stage 1, full obligations 11.12.2027 |
+| V-42 | Test laboratory: EMC and safety testing per family of models of self-made devices, list of standards, offer ([44](../docs/44-herstellerpflichten-konformitaet.md)) | before the first self-construction sale |
+| V-43 | Registrations: EDM (electrical appliances, batteries, packaging), collection and recovery systems, LUCID (Germany), authorised representative for other countries ([44](../docs/44-herstellerpflichten-konformitaet.md), [45](../docs/45-ppwr-verpackung.md)) | Stage 1 |
+| V-44 | CRA: classification per own product and self-made device (standard, important class I/II), access to ENISA reporting platform, CSIRT ([46](../docs/46-lieferkette-sicherheitsnachweise.md)) | Stage 1, full obligations 11.12.2027 |
 | V-45 | Product liability and callback costs insurance as manufacturer (devices and software) | Stage 1 |
 | V-46 | EUDR: determining the articles (paper, wood) concerned, collecting information from suppliers | 30.6.2027 |
 | V-47 | Data Act: Information from manufacturers of connected products (printers, IoT) for the product page | Level 2 |
@@ -2468,8 +2468,8 @@ The old start numbers 0 to 5 correspond to these steps. The weekly data "after w
 | 1 | Foundation | Repositories (Workspace, `ShopTest`, `PPCBuErf`), mirror on PC (`ppc-spiegel`), smoke test framework with first simulators, `ppc-probe` with internal samples, CI steps as scripts independent of GitHub, transparency page `/offen/` (basic structure, `security.txt`), rules for scaling (stateless, idempotence, queues, ladder selection), overall test framework, **Delivery with version directories and relapse, migration rule "expand, then clean up", forward-friendly journal events** ([36](../docs/36-release-zyklus-rueckfall.md)), license, CI (cargo-deny, mystery search, **reproducible build on two building environments, embedded SBOM with `cargo auditable`, CycloneDX, SLSA origin, signed release manifest**, [46](../docs/46-lieferkette-sicherheitsnachweise.md)), `sedat-kern` Take over from sedat, Let's Encrypt DNS-01 for all names, PostgreSQL with TLS (PQC) and standby nodes, reels, staging; Test Windows-TLS (O-13) | Handshake X25519MLKEM768 at all inputs and database; JOU-01 |
 | 2 | Journal | Protected function `journal.buchen()`, ppc-ledger, ppc-signer, ppc-verify, tag seal, WORM, public seals, number circles | JOU-01 to JOU-05 |
 | 3 | Support | ppc-docgen with Typest templates (invoice, credit, delivery note, confirmation, reminder, offer), PDF/A, ebInterface 6.1, UBL; mails via M-Con. **Stand 1.0.30: built in PPCShop 0.8.0**, mails and Peppol transmission open | BEL-01 to BEL-07 |
-| 4 | Catalogue, import, price | Schemas, mandatory information, article groups, two feeds, assignment, calculation, discounts incl. the payment method, the rules of protection, compatibility features, the history of delivery times; **Stores, storage locations, distributors as external storage locations** (SV-16), **Additional services per Article Group** (SV-17), scaled prices from 11 pieces (SV-09) Since 1.0.18: Supplier categories, stock rules per article, selection rule, virtual distributor in ShopTest ([48]](../docs/48-admin-aufgaben-lager-lieferanten.md)). **As of 1.0.29:** Core built (PPCShop 0.5.0 to 0.6.0), rest see below. | IMP-01 to IMP-03, COM-01; 20 products calculated |
-| 5 | Admin app basic structure | Admin API, Admin MCP, passkey registration and confirmation, catalog, prices, customers, invoice orders, read journal; **Process view** from the state models (SV-19) Since 1.0.18: Start page „Open points" with ticket ([48]](../docs/48-admin-aufgaben-lager-lieferanten.md)). | ADM-01 to ADM-03 |
+| 4 | Catalogue, import, price | Schemas, mandatory information, article groups, two feeds, assignment, calculation, discounts incl. the payment method, the rules of protection, compatibility features, the history of delivery times; **Stores, storage locations, distributors as external storage locations** (SV-16), **Additional services per Article Group** (SV-17), scaled prices from 11 pieces (SV-09) Since 1.0.18: Supplier categories, stock rules per article, selection rule, virtual distributor in ShopTest ([48](../docs/48-admin-aufgaben-lager-lieferanten.md)). **As of 1.0.29:** Core built (PPCShop 0.5.0 to 0.6.0), rest see below. | IMP-01 to IMP-03, COM-01; 20 products calculated |
+| 5 | Admin app basic structure | Admin API, Admin MCP, passkey registration and confirmation, catalog, prices, customers, invoice orders, read journal; **Process view** from the state models (SV-19) Since 1.0.18: Start page „Open points" with ticket ([48](../docs/48-admin-aufgaben-lager-lieferanten.md)). | ADM-01 to ADM-03 |
 | 6 | Accountancy, bank | ppc-buerf, test import at tax consultancy, ppc-bank (camt reconciliation), open items, discount, tax rule table, OSS basis | BUE-01 to BUE-03, ZAH-07 to ZAH-09 → **Start 0: internal order processing** (Direct customers, invoice, e-bill, journal, BuErf) |
 | 7 | Pages | set up seda 0.2.4. (two instances), external status VM and `status.ppcshop.online`, ppc-sitegen, ppc-pubd, layout contract, product and package template with mandatory blocks, media (images, 3D), content from markdown | CAT-01 to CAT-09, SED-01 to SED-05 |
 | 8 | Account | ppc-edge with sedat-kern or behind sedat-services (O-60), passkeys, companies and company users, customer file, revocation without registration, GDPR, ALTCHA; **Account confirmation** (Admin, WhatsApp, UID; AI call later), several delivery addresses and packing stations (SV-01, SV-23) | KON-01 to KON-12, SEC-02, SEC-03 |
@@ -2480,8 +2480,8 @@ The old start numbers 0 to 5 correspond to these steps. The weekly data "after w
 | 13 | Returns, Support | Revocation-Ablauf, Refund, Disposal, Data erasure, Credit with payout, RMA, Ticket System-Stub, Timeline | RUE-01 to RUE-10, SUP-01 to SUP-03, LIE-07 → **Start 2: Private customers online** |
 | 14 | Marketing | Newsletter and alarms with double opt-in, price comparison feeds, sitemap, structured data, ppc-stats; installable web app for Windows and Mac (O-51) | ALA-01 to ALA-06, MKT-01 |
 | 15 | Packages, market prices | Package editor complete, automatic pricing, ppc-crawl with first sources, market prices in the admin app, compatibility in shop and package editor | PAK-01 to PAK-04, MKT-02, MKT-03, COM-02 |
-| H1 | Manufacturer's obligations and evidence (new 1.0.10, **week 10**) | Manufacturer's file (schema) `hersteller`), model approval H-01, construction and series testing H-02, mandatory fields and mandatory blocks in the catalog, recall assistant, control radar, **Obligation calendar**; `ppc-vuln` (Feeds, SBOM stock, VEX), `ppc-nachweis` (security file, update evidence, registration forms), incident sequence ([44]](../docs/44-herstellerpflichten-konformitaet.md), [46](../docs/46-lieferkette-sicherheitsnachweise.md)) | HER-01 to HER-12, LKS-01 to LKS-14 |
-| H2 | Packaging (PPWR) (new 1.0.10, **week 10**) | Scheme `verpackung`, Packing place with box proposal and empty space, reusable boxes with QR, withdrawal, registrations, quantity report, annual report ([45]](../docs/45-ppwr-verpackung.md)) | PPW-01 to PPW-12 |
+| H1 | Manufacturer's obligations and evidence (new 1.0.10, **week 10**) | Manufacturer's file (schema) `hersteller`), model approval H-01, construction and series testing H-02, mandatory fields and mandatory blocks in the catalog, recall assistant, control radar, **Obligation calendar**; `ppc-vuln` (Feeds, SBOM stock, VEX), `ppc-nachweis` (security file, update evidence, registration forms), incident sequence ([44](../docs/44-herstellerpflichten-konformitaet.md), [46](../docs/46-lieferkette-sicherheitsnachweise.md)) | HER-01 to HER-12, LKS-01 to LKS-14 |
+| H2 | Packaging (PPWR) (new 1.0.10, **week 10**) | Scheme `verpackung`, Packing place with box proposal and empty space, reusable boxes with QR, withdrawal, registrations, quantity report, annual report ([45](../docs/45-ppwr-verpackung.md)) | PPW-01 to PPW-12 |
 | 16 | Package, MCP, overall check | first full attack day per attacker and restart exercise with stopwatch ([32](../docs/32-selbstangriff-sicherheit.md); load test with two edge and app nodes (SKA-01 to SKA-06), parcel service, ppc-mcp (anonymous, shopping cart preparation, ticket stub), OSS reporting data, inventory, load test, total AI check, own security check | LIE-06, MCP-01 to MCP-03, OSS-01 to OSS-03, all A-scenarios green |
 | 17 | Delivery in the browser | Passkey delivery ID, location every 5 minutes with open page (Wake Lock), live tracking with alarms, route service Valhalla with OSM data Central Europe (Routing-VM), password safe with passkey PRF, time recording with GPS and take over in invoices | LIE-11 to LIE-18 → **Start 3: Delivery and live tracking** |
 | 18 | Local AI | AI-VM (with or without GPU), ollama, model selection with test kit, `ppc-ki`, pgvector, daily RAG, **AI search** next to the classic search, mail templates via AI (SV-13, SV-20); **AI-VO (1.0.11): AI file and classification H-11, Note and machine-readable marking (mail header, XMP), sample H-12, switch off in case of error H-13** | CI-01 to CI-05, HER-13 to HER-18 |
@@ -2496,7 +2496,7 @@ The old start numbers 0 to 5 correspond to these steps. The weekly data "after w
 
 **Start 1b** according to modules 11 and 12a, the company examination and all four types of company are required. **Start 2** after 12b and 13 phase 3 opens only after payment, return processing and border samples for card, klarna and PayPal. Appropriate parts from module 13 for withdrawal, support and corrections should be preferred before the first sale concerned.
 
-**Every start, every month release and every conversion** requires a complete successful overall test ([26]](../docs/26-gesamttest.md)). **Bug fixes** follow the risk-based minimum assessment set out in Chapter 36. Each update allows the relapse to the preversion ([36](../docs/36-release-zyklus-rueckfall.md)). Before start 0, the relapse is tested once (REL-01 to REL-06).
+**Every start, every month release and every conversion** requires a complete successful overall test ([26](../docs/26-gesamttest.md)). **Bug fixes** follow the risk-based minimum assessment set out in Chapter 36. Each update allows the relapse to the preversion ([36](../docs/36-release-zyklus-rueckfall.md)). Before start 0, the relapse is tested once (REL-01 to REL-06).
 
 **Start 3** (after week 17) requires: Passkey-PRF checked on the delivery phone, information on location and time recording (R-44) published.
 
@@ -2525,7 +2525,7 @@ Since 0.8.1 only maintenance: 0.8.2 CI-Job receipts about Google mirrors of Mave
 
 Already built outside the weeks: CRADiPa connection SD-04, SD-07, SD-08 (`ppc-cradipa`, 0.4.0/0.4.1, [50](../docs/50-cradipa-anbindung.md)).
 
-**Confirmed by Wolfgang Preier on 11.12.2026 (designs from PPCShop 0.6.0):** Power supply test with 75 W base load and 20 % reserve ([07](../docs/07-import-preis.md); delivery range x + 2 days to delivery forecast in week 9 ([07]](../docs/07-import-preis.md)), open point ‘Minimum stock' was only below the minimum stock if freely + openly ordered ([48]](../docs/48-admin-aufgaben-lager-lieferanten.md) §3.3). Released on the same day: the AP-0 to AP-9 work packages for the next steps, one pull request per package; migration numbers 0009 to 0014 are fixed to the packages.
+**Confirmed by Wolfgang Preier on 11.12.2026 (designs from PPCShop 0.6.0):** Power supply test with 75 W base load and 20 % reserve ([07](../docs/07-import-preis.md); delivery range x + 2 days to delivery forecast in week 9 ([07](../docs/07-import-preis.md)), open point ‘Minimum stock' was only below the minimum stock if freely + openly ordered ([48](../docs/48-admin-aufgaben-lager-lieferanten.md) §3.3). Released on the same day: the AP-0 to AP-9 work packages for the next steps, one pull request per package; migration numbers 0009 to 0014 are fixed to the packages.
 
 **Confirmed by Wolfgang Preier on 16.12.2026:** all ten interpretations of the documents from PPCShop 0.8.0 ([12](../docs/12-buchfuehrung-bmd.md), [23](../docs/23-gestaltung.md)) and the A-ADM-01 to A-ADM-07 interpretations of the Admin API from 0.7.0 ([13](../docs/13-administration.md)). Work packages: AP-0, AP-1, AP-2 and AP-3 completed; then next AP-5 and AP-4.
 
@@ -2562,7 +2562,7 @@ AP-12 also includes A-ADM-07 (second address) and the confirmations from R-35. T
 | O-08 | Wholesale trade in own deliveries abroad | WKO | V-05 |
 | O-09 | **Architecture decided 17.12.2026.** MinIO local plus EU copy with Object Lock Compliance for seven years. The offerers, region, contract and D4 acceptance are open in accordance with Chapter 40. | Wolfgang | before stage 0 |
 | O-12 | **Decided 17.12.2026.** H-2 hybrid according to ADR-36. AP-10 checks the borders, the own migration course remains. | Wolfgang Preier | decided |
-| O-13 | ~~Windows TLS hybrid? ~~~ **Decided 6.12.2026:** first always PQC, relapse to classically built and counted until all remote sites are switched ([14]](../docs/14-sicherheit-pqc.md)), test of the Windows page in week 1. **As of 1.0.9:** Windows 11 24H2/25H2 can be used as X25519MLKEM768 since 26.5.2026, but must be enabled by group policy (Ch. 14) | Test Week 1 | – |
+| O-13 | ~~Windows TLS hybrid? ~~~ **Decided 6.12.2026:** first always PQC, relapse to classically built and counted until all remote sites are switched ([14](../docs/14-sicherheit-pqc.md)), test of the Windows page in week 1. **As of 1.0.9:** Windows 11 24H2/25H2 can be used as X25519MLKEM768 since 26.5.2026, but must be enabled by group policy (Ch. 14) | Test Week 1 | – |
 | O-14 | EBICS at the savings bank: types of order, costs per direct debit; **organized Wolfgang Preier 2027** | Wolfgang Preier | 2027 |
 | O-15 | Package service and interface; **organized Wolfgang Preier 2027** | Wolfgang Preier | 2027 |
 | O-18 | Edge VM memory after measuring the real media size; **Later** (8.12.2026) | Measurement | Later |
@@ -2605,9 +2605,9 @@ AP-12 also includes A-ADM-07 (second address) and the confirmations from R-35. T
 | O-55 | Route planner **Decided 6.12.2026: Valhalla** as own internal service, OSM data Central Europe local, interface `RoutePlanner` ([28](../docs/28-eingang-sedat-cluster.md)) | internal | Week 17 |
 | O-56 | Package shipment: own label of the parcel service and dangerous label (lithium batteries) next to the QR label | Package Service, WKO | V-06 |
 | O-57 | ~~Mac for the iOS simulator~~ **decided 6.12.2026: Mac mini**; **8.12.2026: Contents of the later app package** | Wolfgang Preier | later, with the app |
-| O-58 | PostgreSQL does not fail **new 1.0.5:** Assumption is not applicable; failure model with synchronous standby node, write stop and manual change ([40]](../docs/40-ausfallmodell-integritaet.md)); see location O-81 | – | replaced |
+| O-58 | PostgreSQL does not fail **new 1.0.5:** Assumption is not applicable; failure model with synchronous standby node, write stop and manual change ([40](../docs/40-ausfallmodell-integritaet.md)); see location O-81 | – | replaced |
 | O-59 | ~~Repository for the overall test~~ **Done at 6.12.2026:** Repository `ShopTest` created | – | Done |
-| O-60 | ~~Eingang~~ **Decided 6.12.2026:** sedat becomes central entrance; Wolfgang expands sedat to secure n:m IP frontend proxy ([28]](../docs/28-eingang-sedat-cluster.md)) | – | Done |
+| O-60 | ~~Eingang~~ **Decided 6.12.2026:** sedat becomes central entrance; Wolfgang expands sedat to secure n:m IP frontend proxy ([28](../docs/28-eingang-sedat-cluster.md)) | – | Done |
 | O-61 | ~~sedat-extension to n:m-proxy~~ **Done at 8.12.2026:** tested at the time 0.2.10, current reference level 0.3.1, 220 tests green; S-01 to S-06 implemented, deviations and rules for the PPC configuration in chapter 28; rest see O-86 | Wolfgang Preier | Done |
 | O-62 | ~~Hosting as a service~~ **clarified 6.12.2026:** stays in the shop; calculation **Later** | Wolfgang Preier | Later |
 | O-63 | ~~Externe VM~~ **Decided 8.12.2026:** available, PPC has its own external server; status page and samples run there | – | Done |
@@ -2641,20 +2641,20 @@ AP-12 also includes A-ADM-07 (second address) and the confirmations from R-35. T
 | O-91 | Time limits of the processes **Decided 9.12.2026, 01:04:** Session active, maximum 12 hours; cash level 30 min; stripe 30 min; online order 24 h; prepayment 3 working days; PPC release 2 working days; return 30 working days (maximum 7 weeks); delivery 2 attempts ([47](../docs/47-ablaeufe-rueckfaelle.md)) | – | Done |
 | O-92 | ==References====External links== Release~~ **Decided 9.12.2026:** yes; customers with **Immediate acceptance** (Immediate automatic acceptance on account or SEPA collection after confirmation of GTC, ARA note, electronic delivery) ([47](../docs/47-ablaeufe-rueckfaelle.md), A-06) | – | Done |
 | O-93 | ~~Price protection during clearance~~ **Decided 9.12.2026:** Price is fixed with the order button and does not change until release ([47](../docs/47-ablaeufe-rueckfaelle.md), A-07) | – | Done |
-| O-94 | ~~Article temporarily not available~~~ **Decided 9.12.2026, 13:33:** Yes; page "Open points" with ticket for all admin decisions, stock rules per item, supplier categories and automatic replacement choice ([48]](../docs/48-admin-aufgaben-lager-lieferanten.md)) | – | Done |
+| O-94 | ~~Article temporarily not available~~~ **Decided 9.12.2026, 13:33:** Yes; page "Open points" with ticket for all admin decisions, stock rules per item, supplier categories and automatic replacement choice ([48](../docs/48-admin-aufgaben-lager-lieferanten.md)) | – | Done |
 | O-95 | ~~hour rate in NLnet applications~~~ **decided 9.12.2026: 75 €/h** ([referred to as](../foerderung/README.md)) | – | Done |
-| O-96 | Applicants per funding programme **Decided 9.12.2026:** The two companies belong to Wolfgang Preier. Proposal: NLnet via the individual company (there is and is running PPCShop); FFG via the company that is eligible according to the initial interview and bears development and costs ([Checklist]](../foerderung/checkliste-einreichung.md)) | – | Done |
+| O-96 | Applicants per funding programme **Decided 9.12.2026:** The two companies belong to Wolfgang Preier. Proposal: NLnet via the individual company (there is and is running PPCShop); FFG via the company that is eligible according to the initial interview and bears development and costs ([Checklist](../foerderung/checkliste-einreichung.md)) | – | Done |
 | O-97 | Order of applications **Decided 9.12.2026:** NLnet A, B, C to 3.1.2027, then FFG; **replaced by O-103** | – | Done |
 | O-98 | Recognize the end of the session **Decided 9.12.2026, 02:17:** Farewell signal when leaving the page and no follow-up request within 2 min → end; without signal end after **1 h** without life signs; maximum 12 h ([47](../docs/47-ablaeufe-rueckfaelle.md), A-03) | – | Done |
 | O-99 | ~~Calculation with the supplier that the selection rule would choose with categories~~ **decided 9.12.2026, 14:04: accepted** ([48](../docs/48-admin-aufgaben-lager-lieferanten.md)) | – | Done |
 | O-100 | ~~Customer does not choose within 14 days: line remains cancelled, repayment (company on request credit)~~~ **decided 9.12.2026, 14:04: accepted** ([48](../docs/48-admin-aufgaben-lager-lieferanten.md)) | – | Done |
 | O-101 | ~~no automatic reorder at minimum stock to start, later on turn on each item~~ **decided 9.12.2026, 14:04: accepted** ([48](../docs/48-admin-aufgaben-lager-lieferanten.md)) | – | Done |
-| O-102 | Offer seal services themselves **Decided 9.12.2026, 23:31:** There is no free, secure open source service, builds and operates PPC itself ("PPC seal", [49]](../docs/49-siegeldienste-vertraege.md) Section 6); contributions W-1 to W-6 | – | Done |
+| O-102 | Offer seal services themselves **Decided 9.12.2026, 23:31:** There is no free, secure open source service, builds and operates PPC itself ("PPC seal", [49](../docs/49-siegeldienste-vertraege.md) Section 6); contributions W-1 to W-6 | – | Done |
 | O-103 | Support after NLnet has been abolished **Decided 10.12.2026, 01:26:** only FLOSS/fund (`funding.json`), otherwise own financing; NLnet lapsed due to AI policy ([foerderung/foerderlandschaft.md](../foerderung/foerderlandschaft.md)) | – | Done |
 | O-104 | ~~CRADiPa as own service or library~~~ **Decided 10.12.2026, 01:50 (Wolfgang Preier):** ([50])](../docs/50-cradipa-anbindung.md)) | – | Done |
 | O-105 | ~~Ablage des Vertrags PPCShop ↔ CRADiPa~~ **Decided 10.12.2026, 01:50 (Wolfgang Preier):** PPCShop `docs/schnittstellen/cradipa.md`"CRADiPa refers to this | – | Done |
 | O-106 | Part of Chapters 44 to 46 to CRADiPa **Decided 10.12.2026, 01:50 (Wolfgang Preier):** yes, as in [50](../docs/50-cradipa-anbindung.md) Section 2 | – | Done |
-| O-107 | Which Klarna variants (immediately, 30 days, installments) and whether PayPal releases Stripe for PPC in Austria? The purchase of a mortgage was previously excluded; PPC does not bear credit risk at Klarna ([53]](../docs/53-vertriebsphasen.md)) | Wolfgang Preier, V-02 | before phase 3 |
+| O-107 | Which Klarna variants (immediately, 30 days, installments) and whether PayPal releases Stripe for PPC in Austria? The purchase of a mortgage was previously excluded; PPC does not bear credit risk at Klarna ([53](../docs/53-vertriebsphasen.md)) | Wolfgang Preier, V-02 | before phase 3 |
 | O-108 | ~~Credit cards in phase 2 via mPAY24 or Stripe~~ **decided 16.12.2026, 17:40 (Wolfgang Preier): also company cards about Stripe**, a card provider for all phases, no mPAY24 | – | Done |
 | O-109 | Review Journal-Lock only after AP-10 load measurement. Until then, a necklace. | Wolfgang | before changing the writing path |
 | O-110 | SEPA company procedures B2B, CORE or both. Check the contract and bank confirmation. No activation without a decision. | Wolfgang, Bank | before phase 2 |
@@ -2739,7 +2739,7 @@ Ereignisse: VERTRAG_BEGONNEN, VERTRAG_GEAENDERT, VERTRAG_VERLAENGERT, VERTRAG_GE
 
 | Subject | Transposition |
 |---|---|
-| Description of the service and SLA | Availability, maintenance windows, reaction times, securing, adhesion per product ([24]](../docs/24-rechtstexte.md)) |
+| Description of the service and SLA | Availability, maintenance windows, reaction times, securing, adhesion per product ([24](../docs/24-rechtstexte.md)) |
 | Order processing | In hosting and managed service, PPC processes customer data: AV contract pursuant to Art. 28 GDPR is concluded with the contract. For pure colocation without access usually not necessary (test V-09). |
 | Data centre | own Proxmox clusters from PPC |
 | Device file | Colocation devices of the customer appear in the customer file ([20](../docs/20-kundenkonto.md)) |
@@ -2762,7 +2762,7 @@ Co-author: OpenAI Codex
 
 Phase 1 only by personal release, from phase 2 company registration and registration, from phase 3 public private customer registration including running customership. See [53].](../docs/53-vertriebsphasen.md). Differences arise only from the rules in the background.
 
-**Order only with confirmed account (SV-01, 6.12.2026):** Private by admin, WhatsApp or AI call; company by admin, WhatsApp or UID. The paths are displayed exactly as follows ([35]](../docs/35-verkauf-firmenfunktionen.md)).
+**Order only with confirmed account (SV-01, 6.12.2026):** Private by admin, WhatsApp or AI call; company by admin, WhatsApp or UID. The paths are displayed exactly as follows ([35](../docs/35-verkauf-firmenfunktionen.md)).
 
 ### Company accounts with multiple users
 
@@ -2781,7 +2781,7 @@ Other company functions:
 - Frame conditions and payment method discounts per company
 - Reordering of previous orders and packages
 - **Lists of items and orders** with own number `<Kundennummer>-L-<n>` (SV-04)
-- **Budget** (0, per employee and month, per company and month) with approval by decision-makers, customer admin or PPC admin (equivalent, SV-05, [35]](../docs/35-verkauf-firmenfunktionen.md))
+- **Budget** (0, per employee and month, per company and month) with approval by decision-makers, customer admin or PPC admin (equivalent, SV-05, [35](../docs/35-verkauf-firmenfunktionen.md))
 - Packing stations as delivery address for parcel shipping (SV-23)
 - later: signed MCP ordering interface (O-31)
 
@@ -2799,8 +2799,8 @@ Each account can understand everything as long as it exists; documents up to the
 | Orders | all orders with timeline, positions, prices, discounts |
 | Support | Invoices, e-invoices, credits, delivery notes, proof of delivery, reminders, deletion protocols as download |
 | Contracts | subscriptions, hosting, colocation with term, notice period, invoices; cancel with one click |
-| Equipment | each purchased device and each colocation device with: **Serial number**, date of purchase, supplier (internal), **Article 3**, manufacturer's guarantee, **Update period**, associated tickets and complaints; reminder before the end of the warranty; **Foreign equipment and existing installations** with date of purchase, source (dealer, receipt) and **Maintenance contracts** (provider, performance, duration); additional source support for the installation directory; reorder codes ([37]](../docs/37-servicedienste-ideen.md)) |
-| **My delivery rule** | per delivery address Zip code, travel time to Pilgrim's Village, applicable delivery relays or own delivery rules, costs at 100, 200 and 500 € of goods value; mail with each change ([09]](../docs/09-lieferung.md)) |
+| Equipment | each purchased device and each colocation device with: **Serial number**, date of purchase, supplier (internal), **Article 3**, manufacturer's guarantee, **Update period**, associated tickets and complaints; reminder before the end of the warranty; **Foreign equipment and existing installations** with date of purchase, source (dealer, receipt) and **Maintenance contracts** (provider, performance, duration); additional source support for the installation directory; reorder codes ([37](../docs/37-servicedienste-ideen.md)) |
+| **My delivery rule** | per delivery address Zip code, travel time to Pilgrim's Village, applicable delivery relays or own delivery rules, costs at 100, 200 and 500 € of goods value; mail with each change ([09](../docs/09-lieferung.md)) |
 | Reports | Quarterly reports "IT-Security and Update Report" (Abo System Directory) with Seal and Test Link |
 | Tickets | List of tickets from the ticket system with status and link |
 | Payments | open items, customer balances with movements, mandates, deposited account for remittances, order limit |
@@ -2811,7 +2811,7 @@ The device file is created from the journal (unit, serial number, sale, handover
 
 ### Storage
 
-**Decided 7.12.2026 (O-78, Wolfgang Preier):** The only rules applicable are the data classes and the ten rules of [39]](../docs/39-datenklassen-loeschung.md). For the customer account, this means:
+**Decided 7.12.2026 (O-78, Wolfgang Preier):** The only rules applicable are the data classes and the ten rules of [39](../docs/39-datenklassen-loeschung.md). For the customer account, this means:
 
 - The file shows everything as long as the account is in place; documents up to the end of their legal period (7 years, OSS 10 years). Life only if the customer chooses "Lifelong customer records".
 - **Delete application** (in the account with passkey or in writing): open orders, contracts, open items and balances are displayed and completed beforehand (credit is transferred back). Account, user, passkeys, addresses, lists, system directory, alarms, delivery rules and bank details (class B) and short-lived data (class C) are deleted immediately. The documents and journal (class A) are: **locked**; the assignment `customer_ref` → Customer remains blocked until the end of the longest period. The customer receives a confirmation with the list of what is deleted and what is blocked by when.
@@ -2921,13 +2921,13 @@ When customer reviews are introduced, the shop must indicate whether and how it 
 
 ### Deleted periods
 
-**Decides 7.12.2026 (O-78):** The binding time table and the deletion rules are exclusively available in [39]](../docs/39-datenklassen-loeschung.md). The previous table in this section is omitted. For the location of the delivery, a data protection impact assessment must be made before level 3 (V-30). The local AI processes customer mails and requests and is listed in the processing directory ([41]](../docs/41-architektur-sicherheit-pruefung.md), section 10).
+**Decides 7.12.2026 (O-78):** The binding time table and the deletion rules are exclusively available in [39](../docs/39-datenklassen-loeschung.md). The previous table in this section is omitted. For the location of the delivery, a data protection impact assessment must be made before level 3 (V-30). The local AI processes customer mails and requests and is listed in the processing directory ([41](../docs/41-architektur-sicherheit-pruefung.md), section 10).
 
 ### Order processing
 
 | Role | With whom | Contract |
 |---|---|---|
-| PPC as processor | Hosting customers (hosting, managed service) | Article 28 of the Treaty on European Union as part of the Treaty ([24]](../docs/24-rechtstexte.md)) |
+| PPC as processor | Hosting customers (hosting, managed service) | Article 28 of the Treaty on European Union as part of the Treaty ([24](../docs/24-rechtstexte.md)) |
 | PPC as responsible | Stripe, Klarna and PayPal (as far as Stripe is responsible for its own) | Providers' data protection agreements |
 | | Apple, Google (Push services, stores) | Platform conditions; push content without personal data |
 | | Mail delivery if an external provider is used | Contract |
@@ -3024,7 +3024,7 @@ Drafts are produced in the next step (V-12) and are tested by a specialist befor
 | R-06 | **Privacy Policy** | Responsible person, purposes, legal basis, recipients, deadlines, rights, complaint, no cookies except meeting, logs | Art 13 DSGVO, § 165 TKG |
 | R-07 | **Shipping and delivery** | delivery area, delivery area (2.5 hours travel time from customer-PLZ), **Transfer stages** (from 100 € to 30 min, from 200 € to 60 min, from 500 € to 2.5 h free, otherwise 50 €/h), calculation of travel time, no delivery costs for purchase contract, close range on request, package prices, pick-up, storage permit, delivery forecast | § 4 FAGG |
 | R-08 | **Payment and discounts** | Payment methods, discounts per payment type (no surcharges), discount, SEPA direct debit and advance information | § 4 FAGG, ZaDiG |
-| R-09 | **Warranty and guarantee** | Harmonised note, difference from manufacturer's guarantee [renewal after improvement]](https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20011654&Paragraf=10) check the contract date, defect credit + 10% as voluntary service | VGG, RL 2024/825, DVO 2025/1960 |
+| R-09 | **Warranty and guarantee** | Harmonised note, difference from manufacturer's guarantee [renewal after improvement](https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20011654&Paragraf=10) check the contract date, defect credit + 10% as voluntary service | VGG, RL 2024/825, DVO 2025/1960 |
 | R-10 | **Retention, waste, batteries, data erasure** | free withdrawal, collection points, data deletion (mobile phones, tablets, peripherals free of charge; PCs, notebooks, servers, NAS 105 € net per data carrier; disposal from 10 kg 50 € net, O-35) | EAEC Regulation, Battery Regulation |
 | R-11 | **Dispute resolution** | Internet ombudsperson, willingness to participate; **none** Link to the OS platform | AStG, VO 2024/3228 |
 | R-12 | **Accessibility declaration** | Stand, exceptions, contact; separate inspection for shop service and consumer products before first offer | BaFG (O-27, V-09/V-28 open) |
@@ -3047,7 +3047,7 @@ Drafts are produced in the next step (V-12) and are tested by a specialist befor
 | R-25 | **Contract for processing (AVV)** | Art 28 GDPR with technical and organisational measures, subcontractors |
 | R-26 | **SEPA direct debit mandate** CORE and B2B | Mandatory text of the mandate, creditor ID, mandate reference |
 | R-27 | **Data deletion: service description and deletion protocol** | Procedure, proof, liability |
-| R-46 | **Special conditions List of installations** (new 1.0.2, so far "Digital Twin") | only B2B, performance (quarterly report), **express: only report, no updates and no maintenance; these are offered separately**, Customer's information on third party equipment, data sources and their limits, no NIS-2 conformity confirmation, liability, duration, termination, customer's data (AVV) ([37]](../docs/37-servicedienste-ideen.md)) |
+| R-46 | **Special conditions List of installations** (new 1.0.2, so far "Digital Twin") | only B2B, performance (quarterly report), **express: only report, no updates and no maintenance; these are offered separately**, Customer's information on third party equipment, data sources and their limits, no NIS-2 conformity confirmation, liability, duration, termination, customer's data (AVV) ([37](../docs/37-servicedienste-ideen.md)) |
 | R-47 | **Terms Zero Touch Reorder** (new 1.0.2 as part of R-03) | who can order, budgets, lock and replacement of labels |
 
 ### Texts in the course
@@ -3084,11 +3084,11 @@ For start-up and detailed planning, there are suitable, free templates from the 
 
 | Für | Template | Source | Note |
 |---|---|---|---|
-| R-02 General Terms and Conditions Consumer, R-04/R-05 Resignation | **WKO-GTB-Generator for Onlineshops** (B2C, purchase of goods, destination market AT/DE, with revocation declaration) | [wko.at/oe/agb-generator-onlineshops](https://www.wko.at/oe/agb-generator-onlineshops) | free of charge for members; page of 26.1.2026, revocation button (§ 13a FAGG, since 1.10.2026) **draw** after [WKO: withdrawal button]](https://www.wko.at/internetrecht/e-commerce-widerrufsbutton-webshop) |
+| R-02 General Terms and Conditions Consumer, R-04/R-05 Resignation | **WKO-GTB-Generator for Onlineshops** (B2C, purchase of goods, destination market AT/DE, with revocation declaration) | [wko.at/oe/agb-generator-onlineshops](https://www.wko.at/oe/agb-generator-onlineshops) | free of charge for members; page of 26.1.2026, revocation button (§ 13a FAGG, since 1.10.2026) **draw** after [WKO: withdrawal button](https://www.wko.at/internetrecht/e-commerce-widerrufsbutton-webshop) |
 | R-02, R-03 (comparison) | **Sample Terms and Conditions Webshop** (sales of goods; B2C and B2B), WK Niederösterreich, as at 3.4.2026 | [wko.at/noe/pattern-agbs-webshop-b2c](https://www.wko.at/noe/muster-agbs-webshop-b2c) | only for members of the WKNÖ; request via WK Burgenland whether there is an equivalent template |
 | R-03 AGB Entrepreneur (hardware) | **General delivery conditions of the FEEI** (electrical and electronic industry) | [wko.at/oe/agb/feei-delivery conditions.pdf](https://wko.at/oe/agb/feei-lieferbedingungen.pdf), to do so [Checklist Hardware](https://wko.at/oe/agb/feei-checkliste-hardware.pdf) | standard B2B standard in Austria; warranty, retention of title, liability |
 | R-20 Software subscription | **FEEI General Software Terms** and **Terms and conditions Software support (B2B)** | [feei-general-softwarebedingungen.pdf](https://wko.at/oe/agb/feei-allgemeine-softwarebedingungen.pdf), [agb-software-support-b2b.pdf](https://wko.at/oe/agb/agb-software-support-b2b.pdf) | Add Open Source License (Apache 2.0) |
-| R-21 Hosting, R-23 Colocation, R-24 SLA | **General Terms and Conditions for Operator Services in Information Technology (B2B)** of the Association of Professionals of UBIT | [agb-it-operatorservices-b2b.pdf](https://wko.at/oe/agb/agb-it-betreiberdienstleistungen-b2b.pdf), Overview: [WKO IT service provider]](https://www.wko.at/oe/information-consulting/unternehmensberatung-buchhaltung-informationstechnologie/it-dienstleistung/allgemeine-geschaeftsbedingungen) | fits exactly to hosting and operation; add performance lock and data return |
+| R-21 Hosting, R-23 Colocation, R-24 SLA | **General Terms and Conditions for Operator Services in Information Technology (B2B)** of the Association of Professionals of UBIT | [agb-it-operatorservices-b2b.pdf](https://wko.at/oe/agb/agb-it-betreiberdienstleistungen-b2b.pdf), Overview: [WKO IT service provider](https://www.wko.at/oe/information-consulting/unternehmensberatung-buchhaltung-informationstechnologie/it-dienstleistung/allgemeine-geschaeftsbedingungen) | fits exactly to hosting and operation; add performance lock and data return |
 | R-24 maintenance, R-46 | **FEEI Maintenance conditions** | [Feei-maintenance conditions.pdf](https://wko.at/oe/agb/feei-wartungsbedingungen.pdf) | Basis for maintenance and system directory |
 | Establishment, programming | **General Terms and Conditions Programming Services (B2B)** with additional security solutions | [agb-it-programmingservices-b2b.pdf](https://wko.at/oe/agb/agb-it-programmierdienstleistungen-b2b.pdf) | for establishment and services by effort |
 | R-25 AVV | The data protection authority shall be responsible for the performance of its tasks. WKO-model for order processing | [dsb.gv.at](https://www.dsb.gv.at), WKO | Check the current status of the letter |
@@ -3097,13 +3097,13 @@ For start-up and detailed planning, there are suitable, free templates from the 
 
 ### Supplement for V-09
 
-For price reductions for goods, the previous lowest price in the relevant distribution channel according to [§ 9a PrAG]](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10007216) check for the relevant period (in principle 30 days) also outside vouchers. Test exceptions and shortened offer duration separately. R-01, R-16, R-21 and R-23 per power on switching or switching. Check hosting of foreign content and applicable DSA requirements. No flat-rate equation of self-trade, hosting and colocation. Document legal review and released text before activation.
+For price reductions for goods, the previous lowest price in the relevant distribution channel according to [§ 9a PrAG](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10007216) check for the relevant period (in principle 30 days) also outside vouchers. Test exceptions and shortened offer duration separately. R-01, R-16, R-21 and R-23 per power on switching or switching. Check hosting of foreign content and applicable DSA requirements. No flat-rate equation of self-trade, hosting and colocation. Document legal review and released text before activation.
 
 Co-author: OpenAI Codex
 
 ## 25 PPC app for iPhone and Android (responsive to later)
 
-**Default (7.12.2026): All mobile apps are moved to later.** To start there is only the website. The delivery runs as a simple web page in the browser, as well as everything behind the QR codes ([09]](../docs/09-lieferung.md)). The weeks 17 to 20 of the app are not included in the schedule; the app is built only after start 5 and only if necessary ([17]](../docs/17-umsetzungsplan.md)). This chapter remains as **ready planning for later** The The role of delivery provider no longer comes into the app (O-53 repealed). The installable Web app for Windows and Mac (O-51) remains because it is not a mobile app.
+**Default (7.12.2026): All mobile apps are moved to later.** To start there is only the website. The delivery runs as a simple web page in the browser, as well as everything behind the QR codes ([09](../docs/09-lieferung.md)). The weeks 17 to 20 of the app are not included in the schedule; the app is built only after start 5 and only if necessary ([17](../docs/17-umsetzungsplan.md)). This chapter remains as **ready planning for later** The The role of delivery provider no longer comes into the app (O-53 repealed). The installable Web app for Windows and Mac (O-51) remains because it is not a mobile app.
 
 Original default (6.12.2026): The shop gets a **native customer app for iPhone and Android**.
 
@@ -3122,11 +3122,11 @@ The app is a second access to the same shop. It uses the same interfaces as the 
 | Account | Orders, receipts (PDF), contracts, devices with serial numbers, tickets, mandates, settings, newsletters and alerts |
 | Equipment | Scan serial number or barcode with camera: assign device, find accessories and compatible parts, create ticket to exactly this device |
 | Notifications | Push only with consent: delivery status, delivery today, price and availability alert, payment reminder; each type can be deactivated individually |
-| Transfer | The recipient can also open and sign the QR code of the delivery with the app ([09]](../docs/09-lieferung.md)) |
-| Revocation | "Revoking contract is available in the app as well as on the web ([10]](../docs/10-rueckgaben-guthaben.md)) |
+| Transfer | The recipient can also open and sign the QR code of the delivery with the app ([09](../docs/09-lieferung.md)) |
+| Revocation | "Revoking contract is available in the app as well as on the web ([10](../docs/10-rueckgaben-guthaben.md)) |
 | Notification | **Passkey** (Face ID, Touch ID, fingerprint); same passkeys as on the web |
 
-**Roll delivery device (0.5.3 to 1.0.1, with 1.0.2 omitted):** ~~This same app includes the delivery functions: delivery ID with device key, tours, scan of the package label, transfer, parking, password safe for access, time recording with GPS and location message every 5 minutes during the journey ([09]](../docs/09-lieferung.md)). Which functions are visible depends on the login. For the background location, the app needs the permission "Location always" or on Android a foreground service with a hint; Apple and Google check the justification when submitting.~~ The delivery now runs in the browser ([09](../docs/09-lieferung.md)).
+**Roll delivery device (0.5.3 to 1.0.1, with 1.0.2 omitted):** ~~This same app includes the delivery functions: delivery ID with device key, tours, scan of the package label, transfer, parking, password safe for access, time recording with GPS and location message every 5 minutes during the journey ([09](../docs/09-lieferung.md)). Which functions are visible depends on the login. For the background location, the app needs the permission "Location always" or on Android a foreground service with a hint; Apple and Google check the justification when submitting.~~ The delivery now runs in the browser ([09](../docs/09-lieferung.md)).
 
 **Role customer, new:** Scan and confirm receipt, return package, live tracking with alarms ("15 minutes before the package is home").
 
@@ -3169,14 +3169,14 @@ The default is "native". There are four useful ways:
 | Account as a company | Apple requires a D-U-N-S number for corporate accounts; as a single company, an account is also named, then it says "Wolfgang Preier" as a provider in the store. Google requires a closed test with at least 12 testers for 14 days before publishing new private accounts; company accounts do not. Recommendation: both create as an organization (V-17). |
 | Pay | Physical goods and services outside the app may be paid by your own payment methods (Apple policy 3.1.3(e)); before app release store requirements for the routes out [53](../docs/53-vertriebsphasen.md) Check |
 | Software subscriptions and digital services | For digital content used in the app, Apple requires in-app purchase. PPC software and hosting are used outside the app. To avoid any risk during the review, the app only displays contracts; they are concluded on the web (checking the rules with V-17). |
-| Data protection information | "App Privacy" at Apple and "Data safety" at Google must conform to the privacy policy ([22]](../docs/22-datenschutz.md)) |
+| Data protection information | "App Privacy" at Apple and "Data safety" at Google must conform to the privacy policy ([22](../docs/22-datenschutz.md)) |
 | Test | every version is running through the Apple and Google testing; time in the plan |
 
 ### Law and security
 
-1. The app is a distance selling way like the website: all mandatory information, order button and revocation button are the same (FAGG, [24]](../docs/24-rechtstexte.md)).
+1. The app is a distance selling way like the website: all mandatory information, order button and revocation button are the same (FAGG, [24](../docs/24-rechtstexte.md)).
 2. Legal notice and data protection declaration are linked in the app and in the store entry.
-3. **Cyber Resilience Act:** The app is a product with digital elements. Reporting obligation for exploited vulnerabilities from 11.9.2026, full obligations from 11.12.2027 ([14]](../docs/14-sicherheit-pqc.md)).
+3. **Cyber Resilience Act:** The app is a product with digital elements. Reporting obligation for exploited vulnerabilities from 11.9.2026, full obligations from 11.12.2027 ([14](../docs/14-sicherheit-pqc.md)).
 4. Accessibility: as in the Web WCAG 2.2 AA as a voluntary target; system font sizes, VoiceOver and TalkBack.
 5. Every order from the app carries the channel in the journal `app-ios` ==References== `app-android`.
 
@@ -3208,7 +3208,7 @@ Co-author: OpenAI Codex
 
 ## 26 Fully automatic complete test with virtual systems
 
-> **Binding (since 1.0.5):** When the full overall test is required, the test is based on Chapter 36 and the test is based on the range ([41]](../docs/41-architektur-sicherheit-pruefung.md), Section 7); before each start, it remains mandatory. Tests of mobile apps rest until the apps are built. External interfaces in addition in the test stages T2 and T3.
+> **Binding (since 1.0.5):** When the full overall test is required, the test is based on Chapter 36 and the test is based on the range ([41](../docs/41-architektur-sicherheit-pruefung.md), Section 7); before each start, it remains mandatory. Tests of mobile apps rest until the apps are built. External interfaces in addition in the test stages T2 and T3.
 
 **Default (6.12.2026):** All programs and apps must: **fully automatic in its entirety** The complete process with a virtual customer, admin, product, package and a virtual payment, as if they were real. The surfaces, Android and iPhone app are also tested on virtual systems. If there is no virtual test system for one part, the test is **suspended and documented**Until there is one, or PPC programs and checks one itself. **Each rollout of each change must pass the overall test at least once successfully.**
 
@@ -3265,7 +3265,7 @@ A run starts with an empty, freshly mounted staging environment and ends with a 
 
 | Rule | Contents |
 |---|---|
-| Release | No start, month release or conversion without a completely successful overall run for exactly this stand; the release in the admin app refers to the report. Fixed errors (K1/K2) only need it if you have a reference to other parts ([36]](../docs/36-release-zyklus-rueckfall.md)). |
+| Release | No start, month release or conversion without a completely successful overall run for exactly this stand; the release in the admin app refers to the report. Fixed errors (K1/K2) only need it if you have a reference to other parts ([36](../docs/36-release-zyklus-rueckfall.md)). |
 | Tests suspended | If a virtual system is missing, the test is **suspended** The Commission has been working on this subject since the end of the year. Tests suspended appear in each report above. |
 | No Disable | A failed test must not be switched off to get a release. |
 | Same IDs | The overall test uses the scenario IDs from [tests/scenarios.md](../tests/szenarien.md). |
@@ -3280,7 +3280,7 @@ A run starts with an empty, freshly mounted staging environment and ends with a 
 | Android emulator | Linux-VM with nested virtualization (KVM) in the Proxmox cluster |
 | WPF surface | Windows VM |
 | Control | a test leader (`ppc-testlauf`, Rust) in the repository `ShopTest`, the staging builds up, the processes start parallel and the report writes |
-| Trigger | every month release and conversion candidate, every night, relapse test for major versions ([36]](../docs/36-release-zyklus-rueckfall.md)) |
+| Trigger | every month release and conversion candidate, every night, relapse test for major versions ([36](../docs/36-release-zyklus-rueckfall.md)) |
 
 ### Schedule
 
@@ -3305,7 +3305,7 @@ Co-author: OpenAI Codex
 | Objective | Meaning |
 |---|---|
 | Horizontal expandable | more load by **further nodes**, not through a larger server |
-| Non-responseable | one input or service node fails, the others take over without data loss; the database falls back to the synchronous standby node according to the default model ([40]](../docs/40-ausfallmodell-integritaet.md)) |
+| Non-responseable | one input or service node fails, the others take over without data loss; the database falls back to the synchronous standby node according to the default model ([40](../docs/40-ausfallmodell-integritaet.md)) |
 | Simple in Small | Everything is going to start at ever **a** Node (m = 1, n = 1). The same programs run on multiple nodes without conversion. |
 | Without new foreign systems | No Kafka, no Kubernetes, no consensus clusters. Coordination on **PostgreSQL**That's there anyway (no Redis, O-80). |
 
@@ -3360,7 +3360,7 @@ Some tasks may only run once at the same time: the journal (continuous number an
 | 3 | additional **Read node** for catalog, search, evaluations, Crawler | when reading slows down the write node |
 | 4 | **Division by subject** in own databases: shop and journal, market prices and crawlers, statistics | if a range creates a lot of load; the schemas are already separated ([05](../docs/05-daten-postgresql.md)) |
 
-**Database failure:** The default model of [40] shall be applied.](../docs/40-ausfallmodell-integritaet.md): synchronous standby node in another error domain, defined write stop, tested manual change with foreclosure of the old write node and generation number, so that never write two nodes. Against data loss due to attack or operating errors, ongoing WAL archiving, daily full backup and recovery remain at any time ([16]](../docs/16-betrieb.md), [32](../docs/32-selbstangriff-sicherheit.md)).
+**Database failure:** The default model of [40] shall be applied.](../docs/40-ausfallmodell-integritaet.md): synchronous standby node in another error domain, defined write stop, tested manual change with foreclosure of the old write node and generation number, so that never write two nodes. Against data loss due to attack or operating errors, ongoing WAL archiving, daily full backup and recovery remain at any time ([16](../docs/16-betrieb.md), [32](../docs/32-selbstangriff-sicherheit.md)).
 
 #### 6. List of services without supplementary system
 
@@ -3467,7 +3467,7 @@ The five hints from the 0.2.8 test are all fixed in 0.2.9.
 
 **PPC configuration rules (binding):**
 
-1. `retry_methods` stay **GET and HEAD**. POST, PUT, PATCH and DELETE are never included in the list: sedat cannot know if the first attempt has already worked on the upstream. The permanent Idempotency in PostgreSQL ([40]](../docs/40-ausfallmodell-integritaet.md)) protects against double bookings, but repeats of written requests belong in the client, which `Idempotency-Key` The Proposal to sedat (optional): `retry_require_header = "Idempotency-Key"` for methods other than GET and HEAD.
+1. `retry_methods` stay **GET and HEAD**. POST, PUT, PATCH and DELETE are never included in the list: sedat cannot know if the first attempt has already worked on the upstream. The permanent Idempotency in PostgreSQL ([40](../docs/40-ausfallmodell-integritaet.md)) protects against double bookings, but repeats of written requests belong in the client, which `Idempotency-Key` The Proposal to sedat (optional): `retry_require_header = "Idempotency-Key"` for methods other than GET and HEAD.
 2. For the path of `ppc-mcp` (Streamable HTTP) apply `max_response_body_bytes = 0`, `response_timeout_secs = 3600` and `response_idle_timeout_secs = 120`.
 3. Für `admin.ppcshop.online` The following shall apply: `client_allowlist` = Office network (O-30), in addition to nftables.
 4. Health assessment with `get` on `/ready` every service, distance 2 s, time limit 1 s.
@@ -3540,7 +3540,7 @@ Co-author: OpenAI Codex
 | Address | `www.ppcshop.online/offen/` (statically via sedat-web and seda), link "Openness and security" in the foot of each page and in the app |
 | Registration, cookies | none |
 | Source | List `oeffentlich/` in the repository PPCShop; ppc-sitegen creates the pages with each release |
-| GitHub | The same content is in the repository and is readable there without logging in; additionally in the local backup ([30]](../docs/30-lokale-sicherung.md)) |
+| GitHub | The same content is in the repository and is readable there without logging in; additionally in the local backup ([30](../docs/30-lokale-sicherung.md)) |
 | Content license | **CC0 1.0** (public limited liability), indicated on each page (O-44) |
 | Machine readable | each list additionally as JSON; update recording additionally as atom feed |
 | Signature | each version of the page is part of the signed page generation; the manifesto with Ed25519 and ML-DSA-65 is available |
@@ -3553,14 +3553,14 @@ Co-author: OpenAI Codex
 | **Products with digital elements** | List of all your own software products (shop services, installable web app, later PPC app iOS/Android, admin app, software subscriptions) with version, purpose, **Support period** (date until which security updates are guaranteed) | `oeffentlich/produkte.toml` |
 | **Report vulnerabilities** | Reporting path, encryption of the message (public key), response times, rules of coordinated disclosure, thanks | `SECURITY.md`, `/.well-known/security.txt` (RFC 9116) |
 | **Safety instructions** | any fixed vulnerability with date, affected versions, severity, remedy; machine readable as CSAF 2.0 | `oeffentlich/hinweise/` |
-| **SBOM** | Each release and product is signed as CycloneDX (JSON), plus VEX (OpenVEX, CSAF), SLSA origin and public part of the security file ([46]](../docs/46-lieferkette-sicherheitsnachweise.md)) | CI, `ppc-nachweis` |
+| **SBOM** | Each release and product is signed as CycloneDX (JSON), plus VEX (OpenVEX, CSAF), SLSA origin and public part of the security file ([46](../docs/46-lieferkette-sicherheitsnachweise.md)) | CI, `ppc-nachweis` |
 | **Update Record** | **any** Release of each product: date and time, version, changes, security relevance, checksum, signature, link to the Git stand; and any change in the configuration of the production that affects customers (e.g. The first is the TLS group, which is a group of TLS groups. | `CHANGELOG.md` per component, release protocol of ppc-pubd |
 | **Conformity** | as soon as necessary (from 11.12.2027): EU declaration of conformity per product, reference to technical documentation | `oeffentlich/konformitaet/` |
 | **Labelling and seals** | what every label in the shop means (CE, WEEE-Tonne, battery, energy label, charger pictogram, shelf life label), which seals PPC (journal tag seal, quality label), how to check it (ppc-verify) | `oeffentlich/kennzeichnung.md` |
 | **Journal seal** | all public day seals with test instructions ([06](../docs/06-journal.md)) | ppc-ledger |
 | **Legal basis** | **only references**: Short name, location, link to the original source (EUR-Lex with CELEX, RIS with legal number), state of call, SHA-256 of the retrieved text; no copy of the texts | `recht/quellen.tsv`, `texte/MANIFEST.tsv` |
 | **Own legal texts** | GTC, withdrawal notice, privacy policy etc. are in public in the shop anyway; here with all previous versions and date | `inhalte/recht/` |
-| **Cryptography** | the method used per compound, the proportion of classical relapsed compounds (from [14]](../docs/14-sicherheit-pqc.md)), public signature key | Key figures |
+| **Cryptography** | the method used per compound, the proportion of classical relapsed compounds (from [14](../docs/14-sicherheit-pqc.md)), public signature key | Key figures |
 | **Operating condition** | Link to the status page ([33](../docs/33-ueberwachung-statusseite.md)) | – |
 
 **Never in public:** Secrets, access data, internal addresses and computer names, personal data, contents of open (not yet fixed) vulnerabilities until coordinated publication.
@@ -3618,7 +3618,7 @@ Scenarios: OFF-01 to OFF-05 in [tests/scenarios.md](../tests/szenarien.md).
 
 ## 30 Local backup independent of GitHub
 
-> **Binding (since 1.0.5):** `git clone --mirror` alone is not a historical backup (he takes over deletions). In addition, incremental, deduplicated backups with unchangeable stands, including Git-LFS, releases, build tools and configurations ([41]](../docs/41-architektur-sicherheit-pruefung.md)Section 6).
+> **Binding (since 1.0.5):** `git clone --mirror` alone is not a historical backup (he takes over deletions). In addition, incremental, deduplicated backups with unchangeable stands, including Git-LFS, releases, build tools and configurations ([41](../docs/41-architektur-sicherheit-pruefung.md)Section 6).
 
 **Default (6.12.2026):** GitHub can terminate and block access to the entire system unilaterally without warning. Therefore, the complete software status, planning documents, additional documents, legal texts, programs, scripts, images and videos are **locally on the personal PC** saved by Wolfgang and saved separately manually.
 
@@ -3647,7 +3647,7 @@ Scenarios: OFF-01 to OFF-05 in [tests/scenarios.md](../tests/szenarien.md).
 | Protocol | `spiegel.log` with date, time, inventory, result, number of files, checksum of list |
 | Test | monthly: from the mirror **without Internet** build a release and compare it with the published checksum (reproducible build) |
 | Separate fuse | manually by Wolfgang on external data carriers (at least two, one outside) |
-| Warning | if the daily reflection fails or if it is older than 3 days, the status page internally reports orange ([33]](../docs/33-ueberwachung-statusseite.md)) |
+| Warning | if the daily reflection fails or if it is older than 3 days, the status page internally reports orange ([33](../docs/33-ueberwachung-statusseite.md)) |
 
 ### Protection
 
@@ -3673,7 +3673,7 @@ Scenarios: SPI-01 to SPI-03 in [tests/scenarios.md](../tests/szenarien.md).
 
 ## 31 Interface tests without partners, smoke test, risk and safety assessment
 
-> **Binding (since 1.0.5):** Each measure is now evaluated with "prevented / recognized / limited / audit / not reversible / status", a measure only reduces the risk when it is **tested** is. Three test levels per interface: simulation, partner test environment, controlled acceptance ([41]](../docs/41-architektur-sicherheit-pruefung.md), Sections 5 and 8).
+> **Binding (since 1.0.5):** Each measure is now evaluated with "prevented / recognized / limited / audit / not reversible / status", a measure only reduces the risk when it is **tested** is. Three test levels per interface: simulation, partner test environment, controlled acceptance ([41](../docs/41-architektur-sicherheit-pruefung.md), Sections 5 and 8).
 
 **Default (6.12.2026):** All external interfaces must also: **Without partner** The test can be tested. Each interface is equipped with a **Detailed and on-going examination of results** tested. Where necessary, manual intervention is allowed to complete the test. It may: **not** that a change in one place has no effect on other places. There must be at least one simplified test whether SEPA, Stripe, Apps, Database, Web, etc. work, or every change runs the complete test cycle.
 
@@ -3683,14 +3683,14 @@ Scenarios: SPI-01 to SPI-03 in [tests/scenarios.md](../tests/szenarien.md).
 2. **Test in both directions:** Starting with this, the simulator checks what the shop sends (schema, mandatory fields, signature, amounts, order). In-depth, the simulator will provide answers, errors and feedback, and the test will check what the shop makes of it (journal, receipt, status, mail).
 3. **Recorded reality:** Every real answer from a partner from the test system is stored (without personal data) as a sample. The simulator responds with these patterns; if a partner changes its format, this is noticeable in the weekly partner smoke test.
 4. **Errors are part of the test:** each interface at least with time outrun, double delivery, false signature, incomplete response and late feedback.
-5. **No change is considered local.** Any change (code, configuration, dependency, database migration, operating system update, sedat or seda version, certificate, partner version) will resolve the **Smoke test of all functions** The Commission has not yet taken any action to ensure that the measures taken are implemented. **Since 1.0.2** If the fault is fixed (K1/K2) it is no longer a lock before delivery, but runs immediately afterwards; in red the relapse follows the pre-version ([36]](../docs/36-release-zyklus-rueckfall.md)).
+5. **No change is considered local.** Any change (code, configuration, dependency, database migration, operating system update, sedat or seda version, certificate, partner version) will resolve the **Smoke test of all functions** The Commission has not yet taken any action to ensure that the measures taken are implemented. **Since 1.0.2** If the fault is fixed (K1/K2) it is no longer a lock before delivery, but runs immediately afterwards; in red the relapse follows the pre-version ([36](../docs/36-release-zyklus-rueckfall.md)).
 
 ### Two stages
 
 | Stage | When | Contents | Duration (target) | Release |
 |---|---|---|---|---|
-| **Smoke test** | **after each change**, automatically on staging (for bug fixes K1/K2 after delivery, see [36]](../docs/36-release-zyklus-rueckfall.md)), additionally every 5 minutes in production as an active sample ([33](../docs/33-ueberwachung-statusseite.md)) | per interface **a** Run back and forth with check (table below), add web, account with passkey, search, shopping cart, write and read database, journal receipt, signage service, mail | under **10 minutes** | Change may remain on staging |
-| **Total test** | before each start, month release and conversion, every night, and in case of bug fixes only if reference is made to other parts ([36]](../docs/36-release-zyklus-rueckfall.md)) | complete sequence from [26](../docs/26-gesamttest.md) with all scenarios | less than 2 hours | Rollout allowed |
+| **Smoke test** | **after each change**, automatically on staging (for bug fixes K1/K2 after delivery, see [36](../docs/36-release-zyklus-rueckfall.md)), additionally every 5 minutes in production as an active sample ([33](../docs/33-ueberwachung-statusseite.md)) | per interface **a** Run back and forth with check (table below), add web, account with passkey, search, shopping cart, write and read database, journal receipt, signage service, mail | under **10 minutes** | Change may remain on staging |
+| **Total test** | before each start, month release and conversion, every night, and in case of bug fixes only if reference is made to other parts ([36](../docs/36-release-zyklus-rueckfall.md)) | complete sequence from [26](../docs/26-gesamttest.md) with all scenarios | less than 2 hours | Rollout allowed |
 | Partner smoke test | weekly and before each start | The same runs against the **Partner test systems**where they exist | less than 30 minutes | Note, no blocking reason; deviation will ticket |
 
 There is no abbreviation ("test the changed only") in the smoke test; it is cheap enough to run always. For fixes the rule from [36] applies since 1.0.2](../docs/36-release-zyklus-rueckfall.md): Unit basic tests before delivery, smoke test after delivery.
@@ -3824,7 +3824,7 @@ Co-author: OpenAI Codex
 | **Restart** | within **24 hours**, Target 8 hours | Rebuild all VMs from scripts, signed binaries and backups; check with ppc-verify; exercise quarterly with stopwatch |
 | **Read-only operation** | at the touch of a button | Catalogue, account and receipts readable, no orders, no payments; for cases where write-ways are suspicious |
 
-The aim is to keep an attack at worst a shutdown with restart. **Correction 1.0.5:** That's a target, not a guarantee. Ein **Data outflow** cannot be reversed by a backup, and the values "with bulwark" below apply only when the measure **tested** is ([41]](../docs/41-architektur-sicherheit-pruefung.md)Section 5).
+The aim is to keep an attack at worst a shutdown with restart. **Correction 1.0.5:** That's a target, not a guarantee. Ein **Data outflow** cannot be reversed by a backup, and the values "with bulwark" below apply only when the measure **tested** is ([41](../docs/41-architektur-sicherheit-pruefung.md)Section 5).
 
 ### Rating by attacker
 
@@ -3867,7 +3867,7 @@ Scale as in [31](../docs/31-schnittstellentests-risiko.md): Entry (E) and effect
 | **Objective** | Hard drives, admin PC, delivery phone, personal PC with local backup or backup data carrier steal or read; manipulate device in data center |
 | **Necessary** | Intrusion or unattended access |
 | **Without bulwark** | E 1, A 5 |
-| **Consignments** | Data carriers in the data center encrypted (Ceph with encryption in sleep state or LUKS); PCs with BitLocker, TPM and PIN; mobile phone with device lock, device keys in Secure Enclave and P.C. StrongBox, lock from the admin app; key of the signing service only encrypted, unlock when starting via Clevis/Tang (O-32); external backups encrypted ([30]](../docs/30-lokale-sicherung.md)) Theft of a device → Lock passkey and device keys in the admin app |
+| **Consignments** | Data carriers in the data center encrypted (Ceph with encryption in sleep state or LUKS); PCs with BitLocker, TPM and PIN; mobile phone with device lock, device keys in Secure Enclave and P.C. StrongBox, lock from the admin app; key of the signing service only encrypted, unlock when starting via Clevis/Tang (O-32); external backups encrypted ([30](../docs/30-lokale-sicherung.md)) Theft of a device → Lock passkey and device keys in the admin app |
 | **With bulwark** | E 1, A 2 |
 
 #### 5. External (attackers from the Internet)
@@ -3927,7 +3927,7 @@ The implementation in the data center is a matter of PPC (E-12); the plan only s
 | **each quarter** | **Attack day**: Each attacker from this list is played by hand (rolling order), including physical (office) and management access; then restart exercise with stopwatch | Staging, office, data center | Checklist in the repository |
 | **every year** | Third party examination (Community information on: `SECURITY.md`, optional external test) | – | – |
 
-Rules: Only reading and announcing attacks on production; each find will be a ticket with severity, time limit and test that will recognize it in the future; results (after correction) will appear on the transparency side ([29]](../docs/29-transparenz-cra.md)).
+Rules: Only reading and announcing attacks on production; each find will be a ticket with severity, time limit and test that will recognize it in the future; results (after correction) will appear on the transparency side ([29](../docs/29-transparenz-cra.md)).
 
 Scenarios: ANG-01 to ANG-10 in [tests/scenarios.md](../tests/szenarien.md).
 
@@ -4024,7 +4024,7 @@ Co-author: OpenAI Codex
 1. **Local.** Model, embedding and index run in your own data center. No customer data is sent to an AI provider. (For the **Programming and Designing** The shop uses online AI tools, but there are no customer data.)
 2. **AI does not charge prices and does not make any commitments.** Prices, discounts, taxes, delivery dates, availability always come from ppc-core. The AI only formulates text around these data and must not use its own numbers in its text (check after creating: every number in the text must come from the data passed, otherwise the default template will be used).
 3. **The AI is not acting itself.** It prepares (shopping basket, offer, draft); ordered, paid, released or modified only by a registered person or by fixed rules in ppc-core.
-4. **Labelling.** Anyone who speaks or writes with AI (search with answer, later telephone and WhatsApp) will know this before (Art 50 AI regulation). AI texts in mails bear the hint "created with AI support". This also applies to the AI call to confirm the account (SV-01): The first sentence says that an AI speaks. The transparency obligations under Art 50 have been applicable since **2.8.2026**; AI-omnibus (VO 2026/1744, in force 27.7.2026) has postponed the high risk requirements to 2.12.2027 and 2.8.2028 respectively, not Art 50. **Additional (1.0.11): machine-readable marking** all generated content according to Art. 50 Abs 2: Mail header `X-KI-Erzeugt`, XMP metadata in PDF offerings, later C2PA for images and sound. PPC is **Providers** This AI, not just operators; all roles, prohibitions, rules of action and the AI file are in [44]](../docs/44-herstellerpflichten-konformitaet.md), Section 8 (H-11 to H-14)
+4. **Labelling.** Anyone who speaks or writes with AI (search with answer, later telephone and WhatsApp) will know this before (Art 50 AI regulation). AI texts in mails bear the hint "created with AI support". This also applies to the AI call to confirm the account (SV-01): The first sentence says that an AI speaks. The transparency obligations under Art 50 have been applicable since **2.8.2026**; AI-omnibus (VO 2026/1744, in force 27.7.2026) has postponed the high risk requirements to 2.12.2027 and 2.8.2028 respectively, not Art 50. **Additional (1.0.11): machine-readable marking** all generated content according to Art. 50 Abs 2: Mail header `X-KI-Erzeugt`, XMP metadata in PDF offerings, later C2PA for images and sound. PPC is **Providers** This AI, not just operators; all roles, prohibitions, rules of action and the AI file are in [44](../docs/44-herstellerpflichten-konformitaet.md), Section 8 (H-11 to H-14)
 5. **Relapse.** If the AI fails, everything works: classic search, standard templates for mails and offers. The status page shows orange.
 6. **Foreign texts are data.** Manufacturer texts, feeds, customer emails and reviews can contain hidden instructions (prompt injection). The AI only gets them as data, has no tools with write permissions and no access to secrets.
 
@@ -4035,7 +4035,7 @@ Co-author: OpenAI Codex
 | **KI-VM** | own VM in the data center, only internally accessible. **The AI remains local, with or without GPU** (Default 6.12.2026). With GPU (24 to 32 GB), a model runs around 27 to 32 billion. Parameters liquid; without GPU it runs much slower on the CPU (64 GB RAM), then a smaller model is used for the search and the large one only for texts without time pressure (offers, mail templates, night evaluation) (O-65) |
 | Duration | **ollama** (Open Source, MIT), model fixed in a tested version; change only after test with the test kit (see below) |
 | Model | The Qwen family or similar open models with commercial license (e.g. B. Apache 2.0), criteria: German, data loyalty, speed |
-| Model for agents (7.12.2026) | For the **AI offer configurator** and other agent tasks each the **currently best free open weight reasoning model for text tasks**; quarterly check, change only after test set, old model remains as relapse. The model takes over the **own MCP** to the shop data ([37]](../docs/37-servicedienste-ideen.md)). The simple search can use a smaller, faster model. |
+| Model for agents (7.12.2026) | For the **AI offer configurator** and other agent tasks each the **currently best free open weight reasoning model for text tasks**; quarterly check, change only after test set, old model remains as relapse. The model takes over the **own MCP** to the shop data ([37](../docs/37-servicedienste-ideen.md)). The simple search can use a smaller, faster model. |
 | Embeddings | Local embedding model (multilingual) via ollama |
 | Index | **pgvector** in PostgreSQL, own schema `ki` (no additional database) |
 | Service | **`ppc-ki`** (Rust): only place that speaks with ollama; tasks with fixed templates, time limits, queue; logged task, model version, runtime (without personal data in plain text) |
@@ -4067,7 +4067,7 @@ Prices and availability in the index are for finding only. The current value fro
 | **Accessories, additional services and "fits" (SV-10, SV-17)** | nightly: evaluation of orders (only item pairs, no persons), result as a proposal list per article in the admin app; together with the links specified by the admin (RAM to PC, paper to printer) | Admin confirms new proposals |
 | **Compatibility (later)** | Proposals from characteristics and data sheets, display with note "Proposal, please check" | Admin Confirmed |
 | **Telephone (later)** | local voice recognition and voice output, announcement "You speak to the AI assistant of PPC, only information, basket draft and recall wish; recording only with consent | Order in account |
-| **WhatsApp (later)** | via the WhatsApp Business Platform; same rules as telephone; reference to AI; data protection ([22]](../docs/22-datenschutz.md)) | Order in account |
+| **WhatsApp (later)** | via the WhatsApp Business Platform; same rules as telephone; reference to AI; data protection ([22](../docs/22-datenschutz.md)) | Order in account |
 | **Service times (SV-21)** | Mo to Fr (working days) 9 am to 5 pm personally; after that the AI search answers questions and accepts requests as a ticket; with telephone and WhatsApp agent 24 × 7 | – |
 
 ### AI review
@@ -4088,7 +4088,7 @@ Co-author: OpenAI Codex
 
 > **Relapse procedures (1.0.14):** Abortion, timeout, error and orderly completion are listed in [47](../docs/47-ablaeufe-rueckfaelle.md) (A-04 to A-08, A-23, A-24).
 
-> **Binding (since 1.0.5):** CSV: the registered customer loads them into his shopping cart himself (O-84 decided). Each job has a job file with parallel sub-states; the admin app's home page is the central task list ([42]](../docs/42-geschaeftsregeln-ablaeufe.md)Section 6, 7, 9).
+> **Binding (since 1.0.5):** CSV: the registered customer loads them into his shopping cart himself (O-84 decided). Each job has a job file with parallel sub-states; the admin app's home page is the central task list ([42](../docs/42-geschaeftsregeln-ablaeufe.md)Section 6, 7, 9).
 
 The basis is the comparison with the European shop systems in Review 0.0.4, section 11. Wolfgang Preier decided on 6.12.2026 (23:33) on every point and on **8.12.2026 (22:31) confirmed all points again** (Version 1.0.12). Four clarifications were made: SV-07 will be **Later** implemented, SV-11 **not in the first version, but prepared**, SV-16 **currently a warehouse plus distributors**, SV-17 **follows the same procedure as SV-10**; and: **The company administrator may also grant approvals in the company account**Not just the boss. Precisely on 8.12.2026, 22:48 (version 1.0.13): **Customer admin and PPC admin are treated as the decision maker of the customer when released**; which accounts decide will be stored with the customer and displayed in the customer account. This chapter describes the implementation.
 
@@ -4097,7 +4097,7 @@ The basis is the comparison with the European shop systems in Review 0.0.4, sect
 | Nr. | Subject | Decision | Transposition |
 |---|---|---|---|
 | SV-01 | Guest order | **No**: Purchase only with customer account; each account will be placed before the first order **Confirmed**. Confirmed 8.12.2026: Laufkundeschaft is consciously accepted (low turnover, much effort) | below ‘Account confirmation' |
-| SV-02 | Request for quotation from the shopping cart | **yes, even without registration**; local AI agent creates PDF and friendly mail | [34]](../docs/34-ki-lokal.md) |
+| SV-02 | Request for quotation from the shopping cart | **yes, even without registration**; local AI agent creates PDF and friendly mail | [34](../docs/34-ki-lokal.md) |
 | SV-03 | Quick Order | **via API and mail** (KI reads), later phone and WhatsApp with AI; **CSV upload in your own shopping cart on the website** (O-84, 8.12.2026) | bottom |
 | SV-04 | Lists of items and orders | **ja**, any number of customers; each list has a virtual article number **`<Kundennummer>-L-<laufende Nummer>`** | bottom |
 | SV-05 | Budget and approvals in the company account | **ja**: Budget 0 (each order needs release), budget per employee and month (e.g. € 1,000) or per company and month; release by **Decision-makers** (accounts with deposited release rights), **Customer Admin** or **PPC admin**, all equal (8.12.2026); mail with PDF and AI text to the decision makers | bottom |
@@ -4218,7 +4218,7 @@ Only season **from quantities above 10 pieces** (z. For example, from 11, from 2
 | Form | **1 to 5 penguins** and optional text; average and distribution on the product page; all texts visible to everyone |
 | Who may | only customers who have the article **purchased and received** have (from the Journal); invitation by mail 14 days after delivery |
 | Authenticity | Since the EmpCo implementation, the shop must indicate: **whether and how** he checks the authenticity: Note "Only buyers of this item can evaluate "at any valuation ("verified purchase) |
-| Publication | **all** Reviews, including negative; deleted only illegal (insulting, personal data, advertising) according to fixed rules that are public ([24]](../docs/24-rechtstexte.md)), no reviews purchased, no consideration |
+| Publication | **all** Reviews, including negative; deleted only illegal (insulting, personal data, advertising) according to fixed rules that are public ([24](../docs/24-rechtstexte.md)), no reviews purchased, no consideration |
 | Answer | PPC can reply publicly |
 | Name | First name and initial letter or "company customer"; customer chooses |
 | Journal | ASSESSMENT_ASSESSMENT_REFERRED (reasonably) |
@@ -4230,13 +4230,13 @@ Only season **from quantities above 10 pieces** (z. For example, from 11, from 2
 | **Storage** | Location with address: **currently exactly one (Pilgersdorf)**, confirmed 8.12.2026; further legible. Relocation with transit, choice of warehouse during shipping and inventory per warehouse are only built with the second warehouse (2 to 3 days, [38](../docs/38-mehrere-laeger-aufwand.md)) |
 | **Location** | Place in the camp (shelf, compartment), optional |
 | **External storage** | any **Distributor** is an external warehouse location; inventory and delivery time come from its feed |
-| Availability | per item: own stock per stock, reserved, free; external stock per distributor with delivery time; the delivery forecast ([07]](../docs/07-import-preis.md)) takes the fastest source |
+| Availability | per item: own stock per stock, reserved, free; external stock per distributor with delivery time; the delivery forecast ([07](../docs/07-import-preis.md)) takes the fastest source |
 | Relocation | between Lägeren with scan; Journal ENVIRONMENT |
 | Serial number | each unit has exactly one place of storage; goods are booked in one place of storage |
 
 ### Additional services (SV-17)
 
-**Same procedure as accessories (SV-10, specification 8.12.2026):** The two types of accessories and additional services are: **Supplement**. The admin will install them per article group or article, the AI will propose more from the purchase behavior (only as a proposal in the admin app, [34]](../docs/34-ki-lokal.md)), and the product page, the shopping cart and the offers both show in the same block "fits to it". Mandatory services (point 2) appear as included and not selectable.
+**Same procedure as accessories (SV-10, specification 8.12.2026):** The two types of accessories and additional services are: **Supplement**. The admin will install them per article group or article, the AI will propose more from the purchase behavior (only as a proposal in the admin app, [34](../docs/34-ki-lokal.md)), and the product page, the shopping cart and the offers both show in the same block "fits to it". Mandatory services (point 2) appear as included and not selectable.
 
 1. Any article may: **Additional services** have maintained per article group with exceptions per article. Examples: toner → installation, disposal of empty cartridge, printer cleaning; monitor → installation, calibration; network → setup; paper → none.
 2. **Printers, PCs, laptops and servers are only available completely**: Establishment and **On-site delivery** are not selectable; the facility is included in the price, the delivery costs follow since 7.12.2026 for running customers of the **Transfer stages**; Customers with acceptance contract do not pay any delivery costs ([09](../docs/09-lieferung.md), O-72). The company is also known as the "S.A. B. Data transfer, training, old device with take, data deletion).
@@ -4289,7 +4289,7 @@ These rules replace the previous rules for delivery "total test before each roll
 | **E Enlargement** | new function, new field, new report | collected in the **Monthly release**, not more than once a month | Minor + 1 | Monthly release test |
 | **W desire, change** | changed rule, new payment method, new plugin, conversion | **as required**, expected to be rare | Minor + 1, if the interfaces or data model are broken **Major + 1** | Overall test; additional relapse test for Major |
 
-Who determines the class: Wolfgang Preier or the developer when creating the ticket; in case of doubt the higher class. A vulnerability is always K1 and triggers the CRA run ([14]](../docs/14-sicherheit-pqc.md), [29](../docs/29-transparenz-cra.md)).
+Who determines the class: Wolfgang Preier or the developer when creating the ticket; in case of doubt the higher class. A vulnerability is always K1 and triggers the CRA run ([14](../docs/14-sicherheit-pqc.md), [29](../docs/29-transparenz-cra.md)).
 
 The month release has a fixed date: **first Tuesday of the month, 20:00 o'clock** (Decision 8.12.2026, O-77). If nothing happens, he's out of his mind. A K1/K2-Fix always enters the next month release.
 
@@ -4318,11 +4318,11 @@ Each system update must be able to go back to the previous version. This concern
 | **Before any migration** | Proxmox snapshot of the database VM and `pg_dump` the schema concerned; the WAL archive is running anyway ([27](../docs/27-skalierung-nm.md)) |
 | **Journal** | Original bytes received unchanged. After relapse, only explicitly as `nur_information` skip marked unknown types. In the event of unknown technical effect refuse to start and use compatible compensation version ([40](../docs/40-ausfallmodell-integritaet.md)). No destructive reverse migration in the running operation. |
 | **Pages** | ppc-sitegen generates generations; seda can switch back to the previous generation (already provided, [03](../docs/03-webseiten-seda.md)) |
-| **Plugins** (Payment, inter alia) | own version number; the plugin protocol is versioned, the payment API always speaks the current and previous protocol version ([08]](../docs/08-zahlung.md)) |
+| **Plugins** (Payment, inter alia) | own version number; the plugin protocol is versioned, the payment API always speaks the current and previous protocol version ([08](../docs/08-zahlung.md)) |
 | **Admin app** | MSIX/ClickOnce with the preversion as a relapse; the admin API remains a version backwards compatible |
 | **Operating System Updates** | Proxmox snapshot per VM before the update; relapse = play snapshot (not for the database VM when running, there only program parts) |
 
-**Limit:** Data that has been generated after the update will remain after a relapse (no replay of the database) because invoice numbers, payments and journal may not be lost. Replaying a database snapshot is only the last way out of the emergency plan ([32]](../docs/32-selbstangriff-sicherheit.md)) and then requires a comparison with the journal and bank.
+**Limit:** Data that has been generated after the update will remain after a relapse (no replay of the database) because invoice numbers, payments and journal may not be lost. Replaying a database snapshot is only the last way out of the emergency plan ([32](../docs/32-selbstangriff-sicherheit.md)) and then requires a comparison with the journal and bank.
 
 ### Relapse test
 
@@ -4336,7 +4336,7 @@ Each system update must be able to go back to the previous version. This concern
 
 1. Ticket with class, error image, affected service.
 2. Fix in your own branch, minimum risk-based tests green, release signed (patch + 1, CHANGELOG entry with who/what/when).
-3. Delivery to production with the script per service ([16]](../docs/16-betrieb.md)), the previous version is still in progress.
+3. Delivery to production with the script per service ([16](../docs/16-betrieb.md)), the previous version is still in progress.
 4. Smoke test is automatic; active samples and status page show the result ([33](../docs/33-ueberwachung-statusseite.md)).
 5. Red or reference to other parts → immediate relapse, then total test, then re-delivery.
 6. Entry in the update record of the transparency page.
@@ -4353,9 +4353,9 @@ Co-author: OpenAI Codex
 
 ## 37 Service Services: System Directory, Zero Touch Reorder, AI Offer Configurator
 
-> **Binding (since 1.0.5):** The "Digital Twin" is now **‘PPC system directory** (Lifecycle and safety overview); Green/Orange/Red/**Grey** with date and source of the last test ([42]](../docs/42-geschaeftsregeln-ablaeufe.md), section 10). The report no longer contains its own hash; it is checked by a separate signed manifesto ([40]](../docs/40-ausfallmodell-integritaet.md)). New ideas are in the [Extension catalogue](../docs/43-erweiterungskatalog.md).
+> **Binding (since 1.0.5):** The "Digital Twin" is now **‘PPC system directory** (Lifecycle and safety overview); Green/Orange/Red/**Grey** with date and source of the last test ([42](../docs/42-geschaeftsregeln-ablaeufe.md), section 10). The report no longer contains its own hash; it is checked by a separate signed manifesto ([40](../docs/40-ausfallmodell-integritaet.md)). New ideas are in the [Extension catalogue](../docs/43-erweiterungskatalog.md).
 
-**Default (7.12.2026):** Three ideas are planned. All three build on existing parts: device file with serial numbers ([20](../docs/20-kundenkonto.md)), update periods according to VGG and CRA ([24]](../docs/24-rechtstexte.md)), DYMO labels ([09](../docs/09-lieferung.md)), packages and storage ([07](../docs/07-import-preis.md), [35](../docs/35-verkauf-firmenfunktionen.md)), local AI ([34](../docs/34-ki-lokal.md)) and request for a quotation (SV-02).
+**Default (7.12.2026):** Three ideas are planned. All three build on existing parts: device file with serial numbers ([20](../docs/20-kundenkonto.md)), update periods according to VGG and CRA ([24](../docs/24-rechtstexte.md)), DYMO labels ([09](../docs/09-lieferung.md)), packages and storage ([07](../docs/07-import-preis.md), [35](../docs/35-verkauf-firmenfunktionen.md)), local AI ([34](../docs/34-ki-lokal.md)) and request for a quotation (SV-02).
 
 ### 1 "PPC system directory": service subscription for corporate customers (previously "Digital twin")
 
@@ -4494,7 +4494,7 @@ Co-author: OpenAI Codex
 
 **Question (7.12.2026):** How much effort is it to manage and manage multiple carriers in different places for parts: input, output, inventory, evaluation, devaluation, costs, insurance, transport routes to the customer, quality control?
 
-The software can already be used by several carriers (SV-16, [35]](../docs/35-verkauf-firmenfunktionen.md)). The effort is almost entirely in the **Operation**Not in the program. This assessment separates both.
+The software can already be used by several carriers (SV-16, [35](../docs/35-verkauf-firmenfunktionen.md)). The effort is almost entirely in the **Operation**Not in the program. This assessment separates both.
 
 ### Short Answer
 
@@ -4521,7 +4521,7 @@ The software can already be used by several carriers (SV-16, [35]](../docs/35-ve
 | **Insurance** | Content against fire, burglary, water; transport insurance for relocation and delivery | Report on the value of the holding per location as at the date of the insurance sum | own location in the contract; burglary protection requirements |
 | **Transport routes to the customer** | Travel time from the camp instead of from Pilgrim's Village | Valhalla route service with several starting points; **the delivery relay remains bound to Pilgrim's Village** (Divide 7.12.2026, [09](../docs/09-lieferung.md)) so that the customer has a fixed rule | no change for the customer |
 | **Quality control** | Input control, storage conditions (temperature, humidity for toners and batteries), durability (accumulators, toners), serial numbers | Entrance control as in Pilgersdorf; minimum durability and charge status for batteries as a feature; memory per warehouse | Control procedure **monthly**; for lithium batteries fire protection and storage rules (dangerous goods, O-56) |
-| **Security** | Access, key, alarm | Access via the password safe of the delivery page ([09]](../docs/09-lieferung.md)) each access logged | The alarm system, if any, is a function of the alarm system. Camera (Privacy) |
+| **Security** | Access, key, alarm | Access via the password safe of the delivery page ([09](../docs/09-lieferung.md)) each access logged | The alarm system, if any, is a function of the alarm system. Camera (Privacy) |
 
 ### Software scope
 
@@ -4643,7 +4643,7 @@ Each table and each WORM object gets a column or feature in the schema `datenkla
 
 ### Additional extinguishing tests before release
 
-* Restrict personal reference in the Register of product safety complaints to the required information and duration, not more than five years after entry in accordance with [GPSR Articles 9 and 11]](https://eur-lex.europa.eu/legal-content/DE/ALL/?uri=CELEX%3A32023R0988). Assign other documentation purposes separately.
+* Restrict personal reference in the Register of product safety complaints to the required information and duration, not more than five years after entry in accordance with [GPSR Articles 9 and 11](https://eur-lex.europa.eu/legal-content/DE/ALL/?uri=CELEX%3A32023R0988). Assign other documentation purposes separately.
 * The Commission shall, in accordance with Article 13, establish a link between the CRA files referred to in Article 13 and the marketing and support period. Andere CE- und Verpackungsakten je Rolle, Rechtsakt, Einweg oder Mehrweg und Fristbeginn gemäß Kapitel 44 und 45 separat führen. No flat-rate cancellation of the invoice period before V-09.
 * Detach query texts from technical AI metadata. 90 days for drafts, six months for the voluntary technical test protocol according to Chapter 44 without clear text customer data. Check technical audit data with 30 days proposed separately from seven days server log and legal journal deadlines. Test each class starting time, extinguishing run and restart after restore.
 
@@ -4702,7 +4702,7 @@ New in 1.0.5 (test RV-002, RV-003, RV-004, RV-013 to RV-017). Dieses Kapitel ers
 3. Plate above 85%, Journal application permanently rejected, time deviates over 2 s.
 4. At the touch of a button in the admin app.
 
-Only safe read paths remain active in the write stop. Cashier, payment and admin changes are blocked. If ppc-payhook cannot permanently secure an input, the service responds with **HTTP 503**. No success from RAM. Only after valid examination and permanently confirmed receipt with event ID follows 2xx. After re-start [Stripe repeats]](https://docs.stripe.com/webhooks) deduplicate and synchronize the failure window via the provider API. Missing or unclear transactions block the delivery concerned until clarification. Test off-08.
+Only safe read paths remain active in the write stop. Cashier, payment and admin changes are blocked. If ppc-payhook cannot permanently secure an input, the service responds with **HTTP 503**. No success from RAM. Only after valid examination and permanently confirmed receipt with event ID follows 2xx. After re-start [Stripe repeats](https://docs.stripe.com/webhooks) deduplicate and synchronize the failure window via the provider API. Missing or unclear transactions block the delivery concerned until clarification. Test off-08.
 
 **Manual change to D2 (output, target ≤ 1 h):**
 1. Set write stop.
@@ -4766,7 +4766,7 @@ u16 BE + UTF-8   geschaefts_ref (Belegnummer oder Vorgangsnummer, leer erlaubt)
 u32 BE + Bytes   payload_kanon (JSON nach RFC 8785, UTF-8)
 ```
 
-The hash-brake v1 remains unchanged. Treat existing supporting useful data and new schema versions separately, see [55]](../docs/55-technik-phase-1.md). Content rules: amounts as a whole cent in strings (`"12990"`), sets as strings, no floating point numbers, times as RFC-3339 strings in UTC, no plain text personal data (Ch. 39). A test file `journal/vektoren-v1.json` with 20 events and expected hashes belongs to the repository; ppc-core, ppc-ledger, ppc-verify and the customer test program they all have to pass.
+The hash-brake v1 remains unchanged. Treat existing supporting useful data and new schema versions separately, see [55](../docs/55-technik-phase-1.md). Content rules: amounts as a whole cent in strings (`"12990"`), sets as strings, no floating point numbers, times as RFC-3339 strings in UTC, no plain text personal data (Ch. 39). A test file `journal/vektoren-v1.json` with 20 events and expected hashes belongs to the repository; ppc-core, ppc-ledger, ppc-verify and the customer test program they all have to pass.
 
 **Relapse and unknown events:** An older version of the program may skip an unknown event type only if the type in the type directory is: `nur_information` The If a type changes stocks, claims or balances, the older version refuses to start; then a relapse is only possible with a compensation version (Ch. 36).
 
@@ -4815,7 +4815,7 @@ Local success means "copy standing out." Only after independent reading and matc
 
 ### Decision of 20.12.2026 · Co-author OpenAI Codex
 
-This rule replaces the previous web sharings of Levels 3 and 4. Accounts and passkeys are managed at the local server console. Only binding a previously approved passkey by one-time code remains possible in the browser. The administration via SSH is blocked in the CLI. Third misdemeanor locks ten minutes. The tenth lock remains until manual release and creates an email and ticket task. [Operating manual](https://github.com/WPreier/PPCShop/blob/main/docs/console.md). The course of events so far is historical. The other technical approvals remain to be treated separately.
+Access management is restricted to the local server console. This decision supersedes the earlier level 3 and 4 web approvals for accounts and passkeys. The browser may bind a passkey only with a single-use code issued by the console. The CLI rejects SSH sessions. Three consecutive failed sign-ins trigger a ten-minute lock. The tenth lock requires manual intervention and queues an email and a helpdesk ticket. See the [operator guide](https://github.com/WPreier/PPCShop/blob/main/en/docs/console.md). The old access management workflow below is historical. Other business approvals remain separate.
 
 New in 1.0.5 (test RV-006 to RV-012, RV-018 to RV-030). Where earlier chapters say otherwise, this chapter applies. The authorities concerned in the old chapters refer here.
 
@@ -5248,7 +5248,7 @@ Selection of internationally established shops and platforms according to the ap
 
 **Limits.** Account details only after registration and examination of affiliation with each call. Short-lived, revocable and limited to released article data. No personal data in QR. No card date, passkey, one-time code or password in the chat request. Annexes in the pilot. Separately secure business declarations. Treat discussion by purpose and extinguishing class from chapter 39, also test deletion run in ticket service and search index. No training usage as standard. External Messenger only after own data protection and contract verification.
 
-**Local AI from level 4.** First, check 50 anonymized consultation cases in the background, including ten insoluble, ten with conflicting data and five without permission. Completes the 200 search and 50 mail cases from [34](../docs/34-ki-lokal.md). Before first interaction clearly identify as AI and offer a change to a human being ([Art. 50 AI-VO]](https://digital-strategy.ec.europa.eu/en/faqs/transparency-obligations-under-article-50-ai-act)). Only reading tools with a narrow context. Core provides values, model formulated. Without a suitable source question. If you fail, please continue to use the form, filter and ticket.
+**Local AI from level 4.** First, check 50 anonymized consultation cases in the background, including ten insoluble, ten with conflicting data and five without permission. Completes the 200 search and 50 mail cases from [34](../docs/34-ki-lokal.md). Before first interaction clearly identify as AI and offer a change to a human being ([Art. 50 AI-VO](https://digital-strategy.ec.europa.eu/en/faqs/transparency-obligations-under-article-50-ai-act)). Only reading tools with a narrow context. Core provides values, model formulated. Without a suitable source question. If you fail, please continue to use the form, filter and ticket.
 
 **Decision after four weeks pilot.** Compare with previous four weeks, identify case numbers. Target at least 20% less active processing time per solved case, no higher reopening rate within seven days, no foreign data, unconfirmed actions or invented price/compatibility commitments. In less than 30 comparable cases, prolong the duration of treatment. In case of a critical error, turn off bot, pass a conversation to people and check affected cases.
 
@@ -5260,15 +5260,15 @@ Co-author: OpenAI Codex
 
 ## 44 Manufacturer obligations and product conformity
 
-> **Neu in 1.0.10 (8.12.2026).** Decision O-85 by Wolfgang Preier (8.12.2026, 16:59): "Yes, I am a manufacturer with all obligations and rights. **all** known EU rules that meet PPC as a manufacturer, distributor, importer, packaging producer, hosting provider and operator and determine for each of them what the shop does for it. The complete packaging regulation is available in [45]](../docs/45-ppwr-verpackung.md), supply chain of own software and security evidence in [46](../docs/46-lieferkette-sicherheitsnachweise.md). Where older chapters (03, 10, 14, 24, 29) require less, this chapter applies.
+> **Neu in 1.0.10 (8.12.2026).** Decision O-85 by Wolfgang Preier (8.12.2026, 16:59): "Yes, I am a manufacturer with all obligations and rights. **all** known EU rules that meet PPC as a manufacturer, distributor, importer, packaging producer, hosting provider and operator and determine for each of them what the shop does for it. The complete packaging regulation is available in [45](../docs/45-ppwr-verpackung.md), supply chain of own software and security evidence in [46](../docs/46-lieferkette-sicherheitsnachweise.md). Where older chapters (03, 10, 14, 24, 29) require less, this chapter applies.
 
-> **Ab 1.0.25:** Control check, product pass, PPWR calculation, EPR sum, product monitoring and ENISA design takes over CRADiPa via interfaces; see [50]](../docs/50-cradipa-anbindung.md) Section 2, which parts of this chapter are therefore omitted (O-106, Decided 10.12.2026).
+> **Ab 1.0.25:** Control check, product pass, PPWR calculation, EPR sum, product monitoring and ENISA design takes over CRADiPa via interfaces; see [50](../docs/50-cradipa-anbindung.md) Section 2, which parts of this chapter are therefore omitted (O-106, Decided 10.12.2026).
 
 ### 1 Principle
 
 1. **PPC is manufacturer** for everything that comes into circulation under its own name or brand: self-built PCs, workstations, servers, storage and network devices made of individual parts, packages with changed hardware, own software, software subscriptions, the installable web app and later the mobile apps, packaging with penguin print.
 2. **All regulations are incorporated, even if an exception applies to micro or small enterprises.** The system knows the exception (field `ausnahme_aktiv`), but only in the duty calendar as "currently voluntary" and fulfills the duty nevertheless. If the exception is removed (growth, change of law), only the status changes, not the process.
-3. **Each obligation has a expiration, a proof and a time limit.** The evidence is in the manufacturer's file (section 5), is sealed in the journal ([06]](../docs/06-journal.md)) and is kept for as long as the longest period is required (normally 10 years after the last piece of a model).
+3. **Each obligation has a expiration, a proof and a time limit.** The evidence is in the manufacturer's file (section 5), is sealed in the journal ([06](../docs/06-journal.md)) and is kept for as long as the longest period is required (normally 10 years after the last piece of a model).
 4. **Control radar:** New acts, implementing and delegated acts and standards are reviewed quarterly (exit H-08). Each rule in the table below has a date of the last test.
 
 ### 2 rolls of PPC per product group
@@ -5324,7 +5324,7 @@ Columns: Act, applicable from (and future stages), concerned as, obligations, **
 | Energy Label Frame VO 2017/1369, Displays 2019/2013 | The following shall apply: | Dealer | Label and Datasheet in the online offer | Label mandatory block | tested |
 | ESPR VO 2024/1781 (Digital product passport, prohibition of destruction) | product groups on delegated acts; prohibition of destruction of textiles/shoes from 19.7.2026 (medium from 2030, small excluded) | Manufacturer, distributor | Product passport per product group as soon as delegated; Disclosure of destroyed goods (large companies) | Data model Product passport prepared (section 6), death register voluntary | Monitoring the work plan |
 | Repair Directive 2024/1799 (AT: BGBl I 60/2026) | 1.10.2026; repair obligations of manufacturers from 31.7.2027 | Manufacturer and distributor | Repair information, spare parts at fair prices, no obstruction of free workshops, warranty extension in repair | Repair page per model, list of spare parts, chap. 10 | V-41 |
-| Deforestation Regulation 2023/1115 (EUDR) with amendment 2025 | Large enterprises 30.12.2026, micro and small enterprises 30.6.2027 | distributors or downstream market participants in paper and wood products (printer paper, labels, wooden furniture for server rooms); **Packaging for another product is excluded**Printed products (Ch. 49) are excluded | downstream market participants and traders need **no own declaration of due diligence**; keep supplier's information (reference numbers) and submit to the authorities | EUDR field per item (CN code, affected yes/no, supplier reference), import test rule ([07]](../docs/07-import-preis.md)) (V-46) | Checked 8.12.2026 |
+| Deforestation Regulation 2023/1115 (EUDR) with amendment 2025 | Large enterprises 30.12.2026, micro and small enterprises 30.6.2027 | distributors or downstream market participants in paper and wood products (printer paper, labels, wooden furniture for server rooms); **Packaging for another product is excluded**Printed products (Ch. 49) are excluded | downstream market participants and traders need **no own declaration of due diligence**; keep supplier's information (reference numbers) and submit to the authorities | EUDR field per item (CN code, affected yes/no, supplier reference), import test rule ([07](../docs/07-import-preis.md)) (V-46) | Checked 8.12.2026 |
 
 #### 3.3 Consumers, digital services, data
 
@@ -5332,17 +5332,17 @@ Columns: Act, applicable from (and future stages), concerned as, obligations, **
 |---|---|---|---|---|---|
 | Digital Services Act VO 2022/2065 | 17.2.2024 | Hosting service (hosting, customer warehouse, reviews, questions) | Contact point (Arts 11, 12), GTC with moderation rules (Art 14), **Reporting and redress procedures** (Art 16), **Reasons** any blocking (Art. 17), criminal reporting (Art. 18); transparency report and platform obligations (Art. 15, 19 et seq.) shall not apply to micro and small enterprises | Reporting form "Report content to any third party content, moderation process in the admin app with justification template, contact point in imprint; **Transparency report nevertheless annually** on `/offen/` | tested |
 | Digital Markets Act VO 2022/1925 | The following shall apply: | Commercial user (Google, Apple, Microsoft) | no own obligations; rights: access to data, payment methods in apps, page loading | Ruler radar; for apps ([25](../docs/25-kunden-app.md)) Use own payment | checked, not obliged |
-| Data Act Regulation 2023/2854 | 12.9.2025; design of networked products from 12.9.2026; **No change fees from 12.1.2027** | Hosting, colocation management, salesperson of connected products | Change of provider (Art. 23 et seq.): contractual clauses, exit plan, data export, deadline 30 days, charges only up to 12.1.2027; information before purchase of connected products (Art. 3 (2)); PCs, servers, tablets are excluded as "content devices", printers and IoT devices are not | Exchange and export in hosting ([19]](../docs/19-abos-hosting.md)); Mandatory block ‘Data of this device' for networked products (manufacturer's information, V-47) | V-31 |
+| Data Act Regulation 2023/2854 | 12.9.2025; design of networked products from 12.9.2026; **No change fees from 12.1.2027** | Hosting, colocation management, salesperson of connected products | Change of provider (Art. 23 et seq.): contractual clauses, exit plan, data export, deadline 30 days, charges only up to 12.1.2027; information before purchase of connected products (Art. 3 (2)); PCs, servers, tablets are excluded as "content devices", printers and IoT devices are not | Exchange and export in hosting ([19](../docs/19-abos-hosting.md)); Mandatory block ‘Data of this device' for networked products (manufacturer's information, V-47) | V-31 |
 | Consumer law: VRRL, Goods purchase directive 2019/771, Digital Content directive 2019/770 (AT: FAGG, VGG; VerbRÄG 2026) | applies; revocation button since 19.6.2026 | Seller, manufacturer of digital services | The Commission shall ensure that: **Updating obligation** for digital services and goods with digital elements (§ 7 VGG) | Update-Instructions ([46](../docs/46-lieferkette-sicherheitsnachweise.md)), Kap. 03, 10 | tested |
 | EmpCo-RL 2024/825 (AT: VerbRÄG 2026) | 27.9.2026 | Distributors, manufacturers | No general environmental statements without evidence, shelf life and update information, harmonised notification (VO 2025/1960) | Test rule in the catalogue: Environmental statement only with proof; durability label | tested |
 | Green Claims Directive | Proposal is suspended (2025) | – | – | Control radar | Watch |
 | Digital Fairness Act | Proposal 11.2026, date open | Dealers, subscription providers | expected: ban on dark patterns, simple cancellation of subscriptions, prices without "drip prices", personalization | **already** complied with: cancellation with one click, all prices including all costs from the beginning, no countdown tricks, no pre-checked fields | Watch |
-| Accessibility Directive 2019/882 (AT: BaFG) | 28.6.2025 | Provider of e-commerce services; computer manufacturer (hardware with operating system) | WCAG 2.1 AA and EN 301 549, Accessibility Declaration; Check the scope of application per hardware system for universal computers for consumers and associated operating system. Where product proofs and declaration of conformity are applicable before release | Shop according to EN 301 549 ([23]](../docs/23-gestaltung.md); Self-build: Accessibility via the operating system and a contrast-format guide (V-28) | V-28 |
+| Accessibility Directive 2019/882 (AT: BaFG) | 28.6.2025 | Provider of e-commerce services; computer manufacturer (hardware with operating system) | WCAG 2.1 AA and EN 301 549, Accessibility Declaration; Check the scope of application per hardware system for universal computers for consumers and associated operating system. Where product proofs and declaration of conformity are applicable before release | Shop according to EN 301 549 ([23](../docs/23-gestaltung.md); Self-build: Accessibility via the operating system and a contrast-format guide (V-28) | V-28 |
 | P2B-VO 2019/1150 | The following shall apply: | Commercial user | Rights to price portals | Control radar | tested |
 | Geoblocking Regulation 2018/302 | The following shall apply: | Dealer | equal conditions in the EU | Kap. 03 | tested |
-| eIDAS 2.0 Regulation 2024/1183 (EUDI Wallet) | Wallets until the end of 2026; mandatory acceptance for regulated industries and very large platforms from the end of 2027 | voluntary | – | Registration and age certification by EUDI Wallet as an extension ([43]](../docs/43-erweiterungskatalog.md)) | Watch |
-| AI-VO 2024/1689 with AI-Omnibus VO 2026/1744 | Art 4, 5 since 2.2.2025; GPAI since 2.8.2025; Art 50 since 2.8.2026; new prohibitions 2.12.2026; high risk Annex III 2.12.2027, Annex I 2.8.2028 | **Provider and operator** of own AI, dealer and manufacturer of devices with AI, employer | Prohibitions, AI competence, reference to AI and machine-readable labelling, no high-risk uses; exception: Facilitating SMEs | **complete in section 8** (Rolling, rules, AI file, H-11 to H-14), marking ([34]](../docs/34-ki-lokal.md)) | Checked 8.12.2026 |
-| GDPR, ePrivacy, DSG | The following shall apply: | Responsible | Chapter 39, Incident 72 h ([46]](../docs/46-lieferkette-sicherheitsnachweise.md) Section 9) | | tested |
+| eIDAS 2.0 Regulation 2024/1183 (EUDI Wallet) | Wallets until the end of 2026; mandatory acceptance for regulated industries and very large platforms from the end of 2027 | voluntary | – | Registration and age certification by EUDI Wallet as an extension ([43](../docs/43-erweiterungskatalog.md)) | Watch |
+| AI-VO 2024/1689 with AI-Omnibus VO 2026/1744 | Art 4, 5 since 2.2.2025; GPAI since 2.8.2025; Art 50 since 2.8.2026; new prohibitions 2.12.2026; high risk Annex III 2.12.2027, Annex I 2.8.2028 | **Provider and operator** of own AI, dealer and manufacturer of devices with AI, employer | Prohibitions, AI competence, reference to AI and machine-readable labelling, no high-risk uses; exception: Facilitating SMEs | **complete in section 8** (Rolling, rules, AI file, H-11 to H-14), marking ([34](../docs/34-ki-lokal.md)) | Checked 8.12.2026 |
+| GDPR, ePrivacy, DSG | The following shall apply: | Responsible | Chapter 39, Incident 72 h ([46](../docs/46-lieferkette-sicherheitsnachweise.md) Section 9) | | tested |
 | NIS2-RL 2022/2555 (AT: NISG 2026) | 2026 | RZ and hosting providers; size threshold | V-32; processes from [46](../docs/46-lieferkette-sicherheitsnachweise.md) also meet reporting requirements if PPC is affected | V-32 |
 | Emergency payment Regulation 2024/886 | Recipient verification since 9.10.2025 | Payers | Kap. 08 | | tested |
 | MwSt (OSS), ViDA 2025/516 | applicable; ViDA from 1.7.2030 | Dealer | Kap. 12, 15 | | tested |
@@ -5382,7 +5382,7 @@ The manufacturer's file is a separate scheme `hersteller` in PostgreSQL. Documen
 | `modell` | Model family, role (manufacturer, distributor, importer), legal acts (list), conformity, status (design, tested, released, blocked, expired), date first and last placing on the market, support end |
 | `konformitaet` | Declaration (PDF/A, version, date, signature with admin level 3), technical documentation (proofs), test reports, standards applied with issue |
 | `teil` | Part, Manufacturer, Part Number, CE Declaration, RoHS, REACH-SVHC, Battery, Radio Module Certificate, Supplier, EUDR, Forced Labor Declaration |
-| `geraet` | Serial number, model, parts list with serial numbers of parts, firmware stands (BIOS, BMC, SSD, NIC), test protocol, customer, delivery date, location (from the system directory, [37]](../docs/37-servicedienste-ideen.md)) |
+| `geraet` | Serial number, model, parts list with serial numbers of parts, firmware stands (BIOS, BMC, SSD, NIC), test protocol, customer, delivery date, location (from the system directory, [37](../docs/37-servicedienste-ideen.md)) |
 | `registrierung` | Type (EAG, batteries, packaging, SCIP, EPREL, ENISA reporting platform), country, number, valid from/to, authorised representative |
 | `pflicht` | Act, Article, Obligation, Time limit, Exemption (yes/no, voluntary), Expiration, Responsible person, Final examination |
 | `vorfall` | Complaints, accidents, reports to authorities, recalls, timestamps per deadline |
@@ -5413,10 +5413,10 @@ The manufacturer's file is a separate scheme `hersteller` in PostgreSQL. Documen
 | Workshop | Site with test equipment (protective conductor, insulation), test protocol in the admin app |
 | Customer account | Devices with serial number, documents, support end, security messages, recalls |
 | Withdrawal ([10](../docs/10-rueckgaben-guthaben.md)) | EAG and battery withdrawal, packaging withdrawal |
-| Journal ([06]](../docs/06-journal.md)) | Events MODEL_FREE, GERAET_BAUT, RUECKRUF_BONN, MEND_SHORT, KI_INSTALLATION_FREE |
+| Journal ([06](../docs/06-journal.md)) | Events MODEL_FREE, GERAET_BAUT, RUECKRUF_BONN, MEND_SHORT, KI_INSTALLATION_FREE |
 | Transparency page ([29](../docs/29-transparenz-cra.md)) | Declarations of conformity, recalls, transparency report DSA |
 | Admin app | Manufacturer file, duty calendar (all deadlines of all chapters in a list), recall assistant |
-| Tests | Scenarios HER-01 to HER-18 ([tests]](../tests/szenarien.md)) |
+| Tests | Scenarios HER-01 to HER-18 ([tests](../tests/szenarien.md)) |
 | Timetable ([17](../docs/17-umsetzungsplan.md)) | new module week H1 before level 1; lead points V-42 to V-47 |
 | Costs | Test laboratory per model family (indicative value 2,000 to 6,000 €, request a quote), memberships in collection and recycling systems, product liability insurance |
 
@@ -5441,9 +5441,9 @@ The manufacturer's file is a separate scheme `hersteller` in PostgreSQL. Documen
 
 | Mission | Role | Reasons |
 |---|---|---|
-| `ppc-ki`: AI search with answer, quotation configurator, mail drafts, evaluation of purchase behavior, later phone and WhatsApp ([34]](../docs/34-ki-lokal.md)) | **Providers** (Article 3(3)) and **Operator** (Art 3 Nr 4) | PPC develops the AI system from an open model and puts it into operation under its own name. The fact that the model comes from another does not change that. |
+| `ppc-ki`: AI search with answer, quotation configurator, mail drafts, evaluation of purchase behavior, later phone and WhatsApp ([34](../docs/34-ki-lokal.md)) | **Providers** (Article 3(3)) and **Operator** (Art 3 Nr 4) | PPC develops the AI system from an open model and puts it into operation under its own name. The fact that the model comes from another does not change that. |
 | The model is a model of the model. B. Qwen) on ollama | **downstream supplier** (Art 3 Nr 68), **not** Model Provider | PPC uses the model unchanged or only with small adaptation. If it is further trained with considerable computing effort (Commission's benchmark: more than one third of the initial training effort), PPC becomes a provider of a GPAI model, which is excluded (8.4) |
-| Online AI tools for programming and designing | **Operator** | without customer data ([34](../docs/34-ki-lokal.md), Principle 1); AI competence, licensing and provenance testing of the code produced ([46]](../docs/46-lieferkette-sicherheitsnachweise.md)) |
+| Online AI tools for programming and designing | **Operator** | without customer data ([34](../docs/34-ki-lokal.md), Principle 1); AI competence, licensing and provenance testing of the code produced ([46](../docs/46-lieferkette-sicherheitsnachweise.md)) |
 | Devices from other manufacturers with AI functions (AI PCs, cameras, printers, software with assistant) | **Dealer** (Art 3 Nr 7) | Trader obligations under Art 24 apply only to high-risk AI. For all others: Apply manufacturer information about AI to the product page (required field `ki_funktion` with text of the manufacturer) |
 | AI software or devices directly from outside the EU | **Importers** (Art 3 Nr 6) | only relevant for high risk AI (Art. 23); otherwise like traders. High risk AI is not introduced directly (sort rule) |
 | Self-build device or package with pre-installed AI under PPC name (e.g. B. "AI-Server" with ollama and model) | **Providers** the AI system; the model **Dealer** | PPC puts the system on the market under its own name. The model remains that of the model provider (enclosed license, model card, copyright strategy of the provider) |
@@ -5465,15 +5465,15 @@ To ensure that PPC does not become a high-risk provider for its own AI, these ru
 
 | Obligation | Legal basis | Transposition |
 |---|---|---|
-| Note that you speak or write with an AI | Art 50 Abs 1 | AI search: Note about each answer ("Answer of an AI, information without guarantee; prices and availability from the shop"). Phone and WhatsApp: first sentence. AI call to confirm the account: first sentence ([34]](../docs/34-ki-lokal.md)). |
+| Note that you speak or write with an AI | Art 50 Abs 1 | AI search: Note about each answer ("Answer of an AI, information without guarantee; prices and availability from the shop"). Phone and WhatsApp: first sentence. AI call to confirm the account: first sentence ([34](../docs/34-ki-lokal.md)). |
 | **Machine-readable marking** generated texts, images and sounds | Art 50 Abs 2 | Mails: Header `X-KI-Erzeugt: ppc-ki/<Modell>/<Version>` and visible notice; PDF offers: XMP metadata (`ppc:kiErzeugt`, model, version, date) and footer; images and sound (later): C2PA origin and watermarks according to the Commission's Code of Conduct on Labelling. The exception is ‘supporting processing without substantial change' (e.g. B. Spelling) is not used to keep the rule simple. |
 | Published AI texts on questions of public interest | Art 50 Abs 4 | Advisor and blog: AI drafts are always checked and released by a human being editorially (except for Art 50 Abs 4 subabs 2); nevertheless, note "made with AI support" . |
 | Deceptively real pictures, sounds, videos (deepcakes) | Art 50 Abs 4 | The following are not provided for: B. Product video with AI voice): visible marking |
 | AI competence of employees | Art 4 (by bus: promotion instead of guaranteed status) | Training register in the admin app, annual training and every new AI application (H-14); PPC continues to train as it was originally designed |
 | Technical documentation and instructions for use | Art 11, 13 (high risk only) | voluntary in simplified form: **AI-File** (8.6) |
 | Logging | Art 12, 19 (high risk only) | voluntary: `ppc-ki` logged task, model, version, test set status, runtime, result check (without personal data in plain text), 6 months |
-| Human supervision | Art 14 (high risk only) | principle 3 in [34]](../docs/34-ki-lokal.md): AI never acts itself |
-| Accuracy, robustness, cybersecurity | Art 15 (high risk only) | Test kit before each model change, number check, protection against prompt injection ([41]](../docs/41-architektur-sicherheit-pruefung.md), Section 10); AI components in SBOM and vulnerability ([46]](../docs/46-lieferkette-sicherheitsnachweise.md)) |
+| Human supervision | Art 14 (high risk only) | principle 3 in [34](../docs/34-ki-lokal.md): AI never acts itself |
+| Accuracy, robustness, cybersecurity | Art 15 (high risk only) | Test kit before each model change, number check, protection against prompt injection ([41](../docs/41-architektur-sicherheit-pruefung.md), Section 10); AI components in SBOM and vulnerability ([46](../docs/46-lieferkette-sicherheitsnachweise.md)) |
 | Serious incident | Art 73 (high risk only) | In the meantime, the VF-01 ff. was the first to be reported as a VF-01 ff. B. Wrong commitment to customers, data flow through prompt injection |
 | Data protection | GDPR; Art. 10 para. 5 AI-VO (sensitive data only to avoid distortions) | No sensitive data in RAG or prompts; data protection impact assessment for mail evaluation ([41](../docs/41-architektur-sicherheit-pruefung.md)) |
 | No GPAI model | Art 53 | Fine tuning only with little effort (LoRA, prompt, RAG); effort per run in the AI file; no passing on changed model weights to customers. Should this ever be planned: technical documentation, copyright strategy and summary of training data according to Art 53, before H-11. |
@@ -5513,9 +5513,9 @@ Co-author: OpenAI Codex
 
 ## 45 Packaging Regulation (PPWR) complete
 
-> **Neu in 1.0.10 (8.12.2026).** The specification of Wolfgang Preier (8.12.2026, 16:59): "Construction in any case the complete PPWR with all necessary processes and workflows, even if this is exposed to small companies." Basis: Regulation (EU) 2025/40 (applies from 12.8.2026), in Austria supplemented by AWG 2002 and the Packaging Ordinance 2014 (until adaptation), in Germany by the VerpackG (for distance sales to Germany). Exceptions to micro-enterprises (e.g. reusable targets and empty space) are implemented in the system, but the obligations are nevertheless fulfilled ([44]](../docs/44-herstellerpflichten-konformitaet.md), Principle 2).
+> **Neu in 1.0.10 (8.12.2026).** The specification of Wolfgang Preier (8.12.2026, 16:59): "Construction in any case the complete PPWR with all necessary processes and workflows, even if this is exposed to small companies." Basis: Regulation (EU) 2025/40 (applies from 12.8.2026), in Austria supplemented by AWG 2002 and the Packaging Ordinance 2014 (until adaptation), in Germany by the VerpackG (for distance sales to Germany). Exceptions to micro-enterprises (e.g. reusable targets and empty space) are implemented in the system, but the obligations are nevertheless fulfilled ([44](../docs/44-herstellerpflichten-konformitaet.md), Principle 2).
 
-> **Ab 1.0.25:** Control check, product pass, PPWR calculation, EPR sum, product monitoring and ENISA design takes over CRADiPa via interfaces; see [50]](../docs/50-cradipa-anbindung.md) Section 2, which parts of this chapter are therefore omitted (O-106, Decided 10.12.2026).
+> **Ab 1.0.25:** Control check, product pass, PPWR calculation, EPR sum, product monitoring and ENISA design takes over CRADiPa via interfaces; see [50](../docs/50-cradipa-anbindung.md) Section 2, which parts of this chapter are therefore omitted (O-106, Decided 10.12.2026).
 
 ### 1 rolls of PPC after PPWR
 
@@ -5601,9 +5601,9 @@ Scheme `verpackung` in PostgreSQL.
 
 ## 46 Supply chain, safety evidence and reporting channels
 
-> **Neu in 1.0.10 (8.12.2026).** Order from Wolfgang Preier (8.12.2026, 16:59): Embedded SBOM Generation, CycloneDX Export, OpenVEX Support, Dependency Tracking, Vulnerability Feed, Signed Releases, Reproducible Builds, SLSA Integration as well as automatic security documentation, SBOM generation, update tracking, vulnerability management, Security Incident Workflow and PPWR Reporting are included in the plan, with location and impact. This chapter is the method of detection for the CRA ([44]](../docs/44-herstellerpflichten-konformitaet.md)) and replaces the scattered keywords in 14 (section supply chain), 16, 29 and 30, which continue to apply, as far as they are not more precise here. Without PKI: Signatures with their own keys from ppc-signer (Ed25519 and ML-DSA-65), whose public parts are on `/offen/` and stand in the repository.
+> **Neu in 1.0.10 (8.12.2026).** Order from Wolfgang Preier (8.12.2026, 16:59): Embedded SBOM Generation, CycloneDX Export, OpenVEX Support, Dependency Tracking, Vulnerability Feed, Signed Releases, Reproducible Builds, SLSA Integration as well as automatic security documentation, SBOM generation, update tracking, vulnerability management, Security Incident Workflow and PPWR Reporting are included in the plan, with location and impact. This chapter is the method of detection for the CRA ([44](../docs/44-herstellerpflichten-konformitaet.md)) and replaces the scattered keywords in 14 (section supply chain), 16, 29 and 30, which continue to apply, as far as they are not more precise here. Without PKI: Signatures with their own keys from ppc-signer (Ed25519 and ML-DSA-65), whose public parts are on `/offen/` and stand in the repository.
 
-> **Ab 1.0.25:** Control check, product pass, PPWR calculation, EPR sum, product monitoring and ENISA design takes over CRADiPa via interfaces; see [50]](../docs/50-cradipa-anbindung.md) Section 2, which parts of this chapter are therefore omitted (O-106, Decided 10.12.2026).
+> **Ab 1.0.25:** Control check, product pass, PPWR calculation, EPR sum, product monitoring and ENISA design takes over CRADiPa via interfaces; see [50](../docs/50-cradipa-anbindung.md) Section 2, which parts of this chapter are therefore omitted (O-106, Decided 10.12.2026).
 
 ### 1 Where Which element belongs
 
@@ -5697,7 +5697,7 @@ Both are Rust modules in the Workspace PPCShop, internally, without input from o
 | SW-07 | Coordinated disclosure | Publication after correction, thanks to notifiers, maximum 90 days blocking period | – |
 | SW-08 | Review | The reason, rule in `cargo deny`/Test supplements, threat model updated | 14 days |
 
-For sold **Foreign** Devices are PPC dealers: PPC informs affected customers from the system directory about information from the manufacturers and offers the update as a service ([37]](../docs/37-servicedienste-ideen.md)"Only report, updates offered separately". Für **Self-contained equipment** is a PPC manufacturer and must evaluate firmware notes of the parts manufacturers (Art 13 paras 5, 6 CRA).
+For sold **Foreign** Devices are PPC dealers: PPC informs affected customers from the system directory about information from the manufacturers and offers the update as a service ([37](../docs/37-servicedienste-ideen.md)"Only report, updates offered separately". Für **Self-contained equipment** is a PPC manufacturer and must evaluate firmware notes of the parts manufacturers (Art 13 paras 5, 6 CRA).
 
 ### 8 Security Incident Workflow
 
@@ -5712,7 +5712,7 @@ An incident is any event that may affect or affect the confidentiality, integrit
 | VF-05 | Secure evidence | Logs, Journal Extraction, Memory Images in WORLD, Hashes in the Journal |
 | VF-06 | Report | Forms from `ppc-nachweis` pre-filled; submitted by Wolfgang Preier (Level 3); date and content in the journal |
 | VF-07 | Inform | affected customers (GDPR Art 34 at high risk), status page, partner (Stripe, bank) |
-| VF-08 | Restore | Restart [32]](../docs/32-selbstangriff-sicherheit.md), test with ppc-verify |
+| VF-08 | Restore | Restart [32](../docs/32-selbstangriff-sicherheit.md), test with ppc-verify |
 | VF-09 | Conclusion | Final report, measures, exercise adapted; Incident register |
 
 | Reporting obligation | an | Time limits | shall apply if: |
@@ -5726,7 +5726,7 @@ An incident is any event that may affect or affect the confidentiality, integrit
 
 ### 9 Schedule of duties (jointly for all chapters)
 
-The admin app shows **one** List of all deadlines: notifications according to section 8, quantities declarations packaging ([45]](../docs/45-ppwr-verpackung.md), P-06), electrical appliances and batteries ([44](../docs/44-herstellerpflichten-konformitaet.md), H-07), OSS Declaration ([12](../docs/12-buchfuehrung-bmd.md)), annual reports (DSA transparency report, packaging), control radar, support ends, certificate and key changes, conformity checks. Each deadline has responsible persons, advance (rememberment 14 and 3 days before) and proof. An overdue duty colorises the internal status indicator orange.
+The admin app shows **one** List of all deadlines: notifications according to section 8, quantities declarations packaging ([45](../docs/45-ppwr-verpackung.md), P-06), electrical appliances and batteries ([44](../docs/44-herstellerpflichten-konformitaet.md), H-07), OSS Declaration ([12](../docs/12-buchfuehrung-bmd.md)), annual reports (DSA transparency report, packaging), control radar, support ends, certificate and key changes, conformity checks. Each deadline has responsible persons, advance (rememberment 14 and 3 days before) and proof. An overdue duty colorises the internal status indicator orange.
 
 ### 10 Impact on all sectors
 
@@ -5735,9 +5735,9 @@ The admin app shows **one** List of all deadlines: notifications according to se
 | Repository | PPCShop: Crates `ppc-vuln`, `ppc-nachweis`; Scripts `bauen.sh`, `pruefen-reproduzierbar.sh`List `oeffentlich/vex/`, `oeffentlich/sbom/` |
 | CI ([16](../docs/16-betrieb.md)) | Build without Internet, two building environments, lock in open critical vulnerability; GitHub actions only as an addition, the release is created on your own build VM |
 | Release cycle ([36](../docs/36-release-zyklus-rueckfall.md)) | Monthly release needs security file; K1 error may be filed with open file ((be submitted within 24 h)) |
-| Journal ([06]](../docs/06-journal.md)) | RELEASE_SIGNED, VEX_CHANGED, UPDATE_REPRESENTED, PREFACE_ENVICES, MEETING_REPRESENTATION_REPRESENTED |
+| Journal ([06](../docs/06-journal.md)) | RELEASE_SIGNED, VEX_CHANGED, UPDATE_REPRESENTED, PREFACE_ENVICES, MEETING_REPRESENTATION_REPRESENTED |
 | Transparency page ([29](../docs/29-transparenz-cra.md)) | SBOM, VEX (OpenVEX, CSAF), Origin, Public part security file, recalls, mandatory reports |
-| Safety ([30]](../docs/30-lokale-sicherung.md)) | Feeds, SBOMs, files, releases in the mirror; monthly offline build as before |
+| Safety ([30](../docs/30-lokale-sicherung.md)) | Feeds, SBOMs, files, releases in the mirror; monthly offline build as before |
 | Monitoring ([33](../docs/33-ueberwachung-statusseite.md)) | Alarm in case of new KEV-result, in case of overdue time, in case of build-distinction |
 | Self-attack ([32](../docs/32-selbstangriff-sicherheit.md)) | Assault "delivery chain": manipulated dependency, manipulated build image – recognized by second build and `cargo vet` |
 | Customer account ([20](../docs/20-kundenkonto.md)) | "My devices and programs: version, update status, security messages |
@@ -5789,9 +5789,9 @@ These rules always apply. The only thing that stands for the individual processe
 
 | Nr. | Rule | Why |
 |---|---|---|
-| G-01 | **Every step is repeatable** (idempotent). One step has a key; if it is triggered twice (double click, double webhook, restart), nothing doubles. The clarity of UNIQUE rules in PostgreSQL ([40]](../docs/40-ausfallmodell-integritaet.md)). | Nets and people repeat things. |
+| G-01 | **Every step is repeatable** (idempotent). One step has a key; if it is triggered twice (double click, double webhook, restart), nothing doubles. The clarity of UNIQUE rules in PostgreSQL ([40](../docs/40-ausfallmodell-integritaet.md)). | Nets and people repeat things. |
 | G-02 | **Business data and journal event in the same transaction** (`journal.buchen()`, [06](../docs/06-journal.md)). Either both or nothing. | No condition without proof, no proof without condition. |
-| G-03 | **External effects in three steps:** `beabsichtigt` → Calling the partner with key → `bestätigt` or `abgelehnt`. If the answer is missing, the state is `unklar`. Ein **Synchronisation** asks the partner; it will **never repeated blindly**. After 24 hours without clarification, a task arises ([40]](../docs/40-ausfallmodell-integritaet.md)). | Money and packages must not be double. |
+| G-03 | **External effects in three steps:** `beabsichtigt` → Calling the partner with key → `bestätigt` or `abgelehnt`. If the answer is missing, the state is `unklar`. Ein **Synchronisation** asks the partner; it will **never repeated blindly**. After 24 hours without clarification, a task arises ([40](../docs/40-ausfallmodell-integritaet.md)). | Money and packages must not be double. |
 | G-04 | **Each reservation has an expiration date** (goods, voucher, promotional code, budget, delivery window). The deadline process releases expired reservations and writes the event. | Otherwise abandoned transactions block goods and money. |
 | G-05 | **The customer always sees where he stands and what comes next** (account → "My orders", order file). Each mail refers to this page. | Uncertainty creates calls and mistrust. |
 | G-06 | **Cancelling is always possible as long as nothing is on the move**" and the button clearly means what he does ("Remove Order," "Abort Return"). | Customer friendly and legally clean. |
@@ -5914,7 +5914,7 @@ In all five cases, the time limit shall be deleted **Session and cart together**
 | ZU | Farewell signal without follow-up request within 2 min, 1 h without life signs or 12 h reached: Session and shopping cart are deleted. A quarter of an hour before the 12h expires, an open page shows the note "Your session ends at ... o'clock – Cancel shopping cart as order list? An open cash register can no longer be ordered (the cash register is part of the meeting). |
 | Technical | Five wrong attempts: 15 min pause for this account and this address (sedat additionally counts per IP, [28](../docs/28-eingang-sedat-cluster.md)). Lost Passkey: Restore only via admin after recall ([20](../docs/20-kundenkonto.md)). |
 | Technical | Database Change (A-29): UNLOGGED tables are empty after a change, all customers must register again; this will end all baskets. This is wanted and is explained on the status page; order lists remain. |
-| OK | Registration; no journal events (meetings are not business incidents), but security protocol ([14]](../docs/14-sicherheit-pqc.md)). |
+| OK | Registration; no journal events (meetings are not business incidents), but security protocol ([14](../docs/14-sicherheit-pqc.md)). |
 
 ### 5. A-04 Shopping cart
 
@@ -6097,7 +6097,7 @@ Both releases are: **Separated**: The company release protects the customer from
 
 #### A-07 Company Release
 
-**Steps:** REQUESTS → Mail with PDF to all accounts with permission (customer admins on request), entry in the PPC admins task list → first decision applies ([35]](../docs/35-verkauf-firmenfunktionen.md)).
+**Steps:** REQUESTS → Mail with PDF to all accounts with permission (customer admins on request), entry in the PPC admins task list → first decision applies ([35](../docs/35-verkauf-firmenfunktionen.md)).
 
 | Relapse | What happens |
 |---|---|
@@ -6221,7 +6221,7 @@ Both releases are: **Separated**: The company release protects the customer from
 
 #### A-15 Delivery with own tour
 
-**Steps:** Tour planning → Mail with time window → Ride with live tracking → Transfer with QR code (variant A) and signature ([09]](../docs/09-lieferung.md)) → TRANSFER, transfer of risk.
+**Steps:** Tour planning → Mail with time window → Ride with live tracking → Transfer with QR code (variant A) and signature ([09](../docs/09-lieferung.md)) → TRANSFER, transfer of risk.
 
 | Relapse | What happens |
 |---|---|
@@ -6250,7 +6250,7 @@ Both releases are: **Separated**: The company release protects the customer from
 
 | Relapse | What happens |
 |---|---|
-| FE: Error in an invoice | An invoice will never be changed: cancellation invoice (credit) and new invoice, both in the journal ([12]](../docs/12-buchfuehrung-bmd.md), [40](../docs/40-ausfallmodell-integritaet.md)). |
+| FE: Error in an invoice | An invoice will never be changed: cancellation invoice (credit) and new invoice, both in the journal ([12](../docs/12-buchfuehrung-bmd.md), [40](../docs/40-ausfallmodell-integritaet.md)). |
 | FE: Peppol shipping fails | `unklar` → Matching at the access point; invoice is always in the account as PDF/A. |
 | FE: Signature or timestamp not available | Invoice will not be issued until ppc-signer is available; queue in PostgreSQL, task after 1 h. |
 | OK | ACCOUNTS _ RECEIVED (SELLING), NOTICE (A-28), due date begins. |
@@ -6273,19 +6273,19 @@ Both releases are: **Separated**: The company release protects the customer from
 
 #### A-19 Return and complaint
 
-**Steps:** Login in the account or via support → Pick-up costs against purchase value → Pick-up or disposal → Unit verification → Credit ([10]](../docs/10-rueckgaben-guthaben.md)).
+**Steps:** Login in the account or via support → Pick-up costs against purchase value → Pick-up or disposal → Unit verification → Credit ([10](../docs/10-rueckgaben-guthaben.md)).
 
 | Relapse | What happens |
 |---|---|
 | AB | "Abort return until collection. |
 | ZU | The goods are not delivered within 30 working days (maximum 7 weeks) or Pick-up twice unsuccessful: Return expires by e-mail (O-91); the right to withdraw is unaffected, but the refund may be withheld until the goods are received (Section 14 (3) FAGG). |
 | FE: Goods damaged or incomplete back | Impairment only if it exceeds the examination (§ 15 FAGG); deduction based on photos; problem before reimbursement. |
-| FE: Data carriers with customer data | only with an erasure order or return to the customer; never resold without a note ([10]](../docs/10-rueckgaben-guthaben.md)). |
+| FE: Data carriers with customer data | only with an erasure order or return to the customer; never resold without a note ([10](../docs/10-rueckgaben-guthaben.md)). |
 | OK | DETAILED; Unit tested: Resale, RMA (A-31) or disposal. |
 
 #### A-20 Refund
 
-**Steps:** Determine amount (sales price, proportional discounts, original delivery costs in case of withdrawal) → Customer credit → Payment by bank transfer (standard if agreed) or via the original payment method ([42]](../docs/42-geschaeftsregeln-ablaeufe.md)Section 1).
+**Steps:** Determine amount (sales price, proportional discounts, original delivery costs in case of withdrawal) → Customer credit → Payment by bank transfer (standard if agreed) or via the original payment method ([42](../docs/42-geschaeftsregeln-ablaeufe.md)Section 1).
 
 | Relapse | What happens |
 |---|---|
@@ -6323,7 +6323,7 @@ A customer lock immediately affects all open cash registers (K-01) and orders be
 
 ![contract: subscription and hosting](../../diagramme/21_vertrag_abo.png)
 
-**Steps:** Conclusion in the shop (Article with contract template) or by offer → with private consent to early start → confirmation of contract PDF/A → daily billing → renewal, change, termination → end with data return ([19]](../docs/19-abos-hosting.md)).
+**Steps:** Conclusion in the shop (Article with contract template) or by offer → with private consent to early start → confirmation of contract PDF/A → daily billing → renewal, change, termination → end with data return ([19](../docs/19-abos-hosting.md)).
 
 | Relapse | What happens |
 |---|---|
@@ -6375,7 +6375,7 @@ Create all three ways **only one shopping cart draft**; is always ordered in the
 | FE: seda pages not created again | Cashier calculates new anyway (K-03); monitoring reports outdated price versions. |
 | OK | PRICE_EXCLAIMER with price version; current cash registers see the change in the next audit. |
 
-**A-26 Manual price release:** Admin Level 3 (passkey or clearance session up to 15 min, [41](../docs/41-architektur-sicherheit-pruefung.md)). Not released after 24 h → the old price remains; if the purchase price has risen and the minimum surcharge has fallen below, the article is set to "temporarily not available" until the decision has been taken (**Decided 9.12.2026, O-94**), so that it is not sold with loss. The price release is an open point on the admin page and as a ticket ([48]](../docs/48-admin-aufgaben-lager-lieferanten.md)).
+**A-26 Manual price release:** Admin Level 3 (passkey or clearance session up to 15 min, [41](../docs/41-architektur-sicherheit-pruefung.md)). Not released after 24 h → the old price remains; if the purchase price has risen and the minimum surcharge has fallen below, the article is set to "temporarily not available" until the decision has been taken (**Decided 9.12.2026, O-94**), so that it is not sold with loss. The price release is an open point on the admin page and as a ticket ([48](../docs/48-admin-aufgaben-lager-lieferanten.md)).
 
 ### 18. Operation: A-27 monthly closing, A-28 messages, A-29 write stop, A-30 release, A-32 deletion, A-33 support
 
@@ -6400,7 +6400,7 @@ Create all three ways **only one shopping cart draft**; is always ordered in the
 
 ![Stop writing](../../diagramme/22_schreibstopp.png)
 
-If the synchronous standby D2 is not synchronous for more than 60 s, D1 stops the writing ([40]](../docs/40-ausfallmodell-integritaet.md)). For customers, G-07 applies. Switch to D2 **Manual** with fencing and new generation number.
+If the synchronous standby D2 is not synchronous for more than 60 s, D1 stops the writing ([40](../docs/40-ausfallmodell-integritaet.md)). For customers, G-07 applies. Switch to D2 **Manual** with fencing and new generation number.
 
 | Relapse | What happens |
 |---|---|
@@ -6425,7 +6425,7 @@ Tickets run via the ticket system ([11](../docs/11-support-nachverfolgung.md)). 
 
 | Triggers in A-34/A-35 | Effect on other processes |
 |---|---|
-| Callback or safety warning to a product ([44]](../docs/44-herstellerpflichten-konformitaet.md)) | Article immediately locked → K-02 in all open cash registers, orders prior to acceptance receive a task, units already delivered are found via serial number and journal and the customers informed. |
+| Callback or safety warning to a product ([44](../docs/44-herstellerpflichten-konformitaet.md)) | Article immediately locked → K-02 in all open cash registers, orders prior to acceptance receive a task, units already delivered are found via serial number and journal and the customers informed. |
 | Vulnerability in own software (SW-xx, [46](../docs/46-lieferkette-sicherheitsnachweise.md)) | Release except for the series possible (A-30); notification to customers with affected version. |
 | Security incident (VF-xx) | can cause a write stop (A-29); reporting obligations with deadlines according to NIS-2 or CRA in [44](../docs/44-herstellerpflichten-konformitaet.md). |
 | Packaging notification, deposit (P-xx, [45](../docs/45-ppwr-verpackung.md)) | Deposit for reusable boxes is kept in the cash register as a separate line once O-90 is decided. |
@@ -6457,7 +6457,7 @@ Each relapse in this chapter receives at least one test scenario in [tests/scena
 | RF-18 | Customer lock during an open cash register | A-21, A-05 |
 | RF-19 | Callback of an item with open cash registers and orders | A-35, A-05 |
 | RF-20 | Release with relapse during open cash registers | A-30 |
-| RF-22 to RF-33 | Supplier change, no supplier, minimum stock, open points with ticket, O-94 ([48]](../docs/48-admin-aufgaben-lager-lieferanten.md) Section 7) | A-13, A-26 |
+| RF-22 to RF-33 | Supplier change, no supplier, minimum stock, open points with ticket, O-94 ([48](../docs/48-admin-aufgaben-lager-lieferanten.md) Section 7) | A-13, A-26 |
 
 ### 21. Decisions and open points from this chapter
 
@@ -6472,7 +6472,7 @@ Co-author: OpenAI Codex
 
 ## 48 admin tasks, minimum stock and supplier choice
 
-Version 1.0.19 · new on 9. December 2026 · Specifications Wolfgang Preier from 9.12.2026, 13:33 and 14:04 o'clock. Supplemented [42](../docs/42-geschaeftsregeln-ablaeufe.md) (Sections 4 and 7), [47](../docs/47-ablaeufe-rueckfaelle.md) (A-06, A-13, A-26), [07](../docs/07-import-preis.md), [11](../docs/11-support-nachverfolgung.md) and [13](../docs/13-administration.md). Graph: [24 Supplier choice]](../../diagramme/24_lieferantenwahl.png).
+Version 1.0.19 · new on 9. December 2026 · Specifications Wolfgang Preier from 9.12.2026, 13:33 and 14:04 o'clock. Supplemented [42](../docs/42-geschaeftsregeln-ablaeufe.md) (Sections 4 and 7), [47](../docs/47-ablaeufe-rueckfaelle.md) (A-06, A-13, A-26), [07](../docs/07-import-preis.md), [11](../docs/11-support-nachverfolgung.md) and [13](../docs/13-administration.md). Graph: [24 Supplier choice](../../diagramme/24_lieferantenwahl.png).
 
 > **Binding (since 1.0.18):** Where this chapter and earlier chapters differ, this chapter applies. This is particularly true of the procurement rule in Chapter 42, Section 4: **Supplier category** Come on, now **before** The price.
 
@@ -6484,7 +6484,7 @@ Three requirements of 9.12.2026 are linked:
 2. **Each item has a stock rule**: a minimum stock level per warehouse, or the indication that it is sufficient if an approved supplier has stock.
 3. **Suppliers have categories** (preferably, only if necessary, avoid). Orders are ordered in this order. If a supplier refuses, the shop automatically selects the next one and submits the rejection to the admin. No response within 24 hours and "no more supplier" is also submitted to the admin by the shop; "no more supplier" is decided by the admin (since 1.0.19).
 
-Terms: **Supplier** here is called every distributor or dealer, with whom PPC buys. **Approved** is a supplier of an item if the assignment of dealer item is confirmed ([07]](../docs/07-import-preis.md)) and the supplier is not blocked.
+Terms: **Supplier** here is called every distributor or dealer, with whom PPC buys. **Approved** is a supplier of an item if the assignment of dealer item is confirmed ([07](../docs/07-import-preis.md)) and the supplier is not blocked.
 
 ### 2. Page "Open Points" (Admin Tasks)
 
@@ -6505,7 +6505,7 @@ The same list is available as a website `admin.ppcshop.online/offene-punkte` ==R
 | What to do | The possible decisions as buttons (e.g. "Reject, "" Reject, "Reorder, "" Release, " " |
 | Deadline | Time to decide when and what happens automatically after that |
 | Priority | normal, urgent (deadline in less than 1 working day or customer waiting), critical (legal deadline, security) |
-| Admin Level | which stage the decision needs ([41]](../docs/41-architektur-sicherheit-pruefung.md)) |
+| Admin Level | which stage the decision needs ([41](../docs/41-architektur-sicherheit-pruefung.md)) |
 | IT ticket | **IT Ticket ID** from the IT ticket system, displayed as a link "IT-Ticket &lt; ID&gt; |
 | Status | The following are the reasons for the failure of the decision: B. Customer canceled himself) |
 
@@ -6568,7 +6568,7 @@ Every stockable item gets **Per warehouse** a storage rule (schema) `lager`Table
 | **Minimum storage** | PPC keeps the article in stock itself. If the **Free stock** (stock minus reservations and fixed assignments) under the minimum stock level, the open point "minimum stock" was created. | Minimum stock levels (≥ 1), target stock for reordering, packaging unit |
 | **Externally sufficient** | PPC does not have its own stock. It is sufficient to: **at least one approved supplier** a warehouse position > 0. | – (minimum bearing level 0) |
 
-A new article is just **Available** ([13](../docs/13-administration.md)), if for each **Active sales warehouses** a stock rule is entered (a pure spare part depot with `verkauf = false` does not need any; as implemented in PPCShop 0.6.0). There is currently a camp (SV-16); other carriers get their own rule ([38]](../docs/38-mehrere-laeger-aufwand.md)). Services, subscriptions and packages have no stock rules; packages inherit the availability of their components.
+A new article is just **Available** ([13](../docs/13-administration.md)), if for each **Active sales warehouses** a stock rule is entered (a pure spare part depot with `verkauf = false` does not need any; as implemented in PPCShop 0.6.0). There is currently a camp (SV-16); other carriers get their own rule ([38](../docs/38-mehrere-laeger-aufwand.md)). Services, subscriptions and packages have no stock rules; packages inherit the availability of their components.
 
 #### 3.2 What the customer sees (availability, K-07)
 
@@ -6734,7 +6734,7 @@ Packages: If a component of a package fails, it affects the whole package line; 
 | RF-32 | No supplier anymore, admin doesn't decide 2 working days | Priority critical after 1 working day, mail to Wolfgang; after 2 working days delay mail to the customer; no cancellation |
 | RF-33 | Admin does an open point | IT-Ticket automatically closed and "completed"; IT-Ticket-ID with link in the admin-action, in the order file and in the journal |
 
-The simulators in ShopTest get a **Virtual Distributor** (accept, reject, partially confirm, remain silent), according to the same model as bank and parcel service ([31]](../docs/31-schnittstellentests-risiko.md)).
+The simulators in ShopTest get a **Virtual Distributor** (accept, reject, partially confirm, remain silent), according to the same model as bank and parcel service ([31](../docs/31-schnittstellentests-risiko.md)).
 
 ### 8. Decisions and open points
 
@@ -6747,7 +6747,7 @@ The simulators in ShopTest get a **Virtual Distributor** (accept, reject, partia
 
 ### 9. Transposition
 
-Module week 4 (catalogue, import, price) for categories, stock rules, selection rules and virtual distributor; week 5 (admin app) for the page "Open points" with ticket as frame growing with each expiration; week 9 (cash) for K-07 as well as rejection, change and customer notification ([17]](../docs/17-umsetzungsplan.md)).
+Module week 4 (catalogue, import, price) for categories, stock rules, selection rules and virtual distributor; week 5 (admin app) for the page "Open points" with ticket as frame growing with each expiration; week 9 (cash) for K-07 as well as rejection, change and customer notification ([17](../docs/17-umsetzungsplan.md)).
 
 **State of implementation (1.0.29, PPCShop 0.6.0, document `docs/lager-kompat.md`):**
 
@@ -7097,7 +7097,7 @@ Co-author: OpenAI Codex
 
 Co-author: OpenAI Codex · 16.12.2026 · Draft decision for Wolfgang Preier
 
-The basis are ShopPlan 1.0.30 (25e7b29) and PPCShop 0.8.1 (d85b878). The audited plan, test catalog, repository structure, contracts and documented implementation status. No inspection of ongoing production or certificate of conformity. The proposed dates and thresholds need to be approved. The confirmed interpretations, AP numbers and steps from [17]](../docs/17-umsetzungsplan.md) remain.
+The basis are ShopPlan 1.0.30 (25e7b29) and PPCShop 0.8.1 (d85b878). The audited plan, test catalog, repository structure, contracts and documented implementation status. No inspection of ongoing production or certificate of conformity. The proposed dates and thresholds need to be approved. The confirmed interpretations, AP numbers and steps from [17](../docs/17-umsetzungsplan.md) remain.
 
 ### Decision on first turnover
 
@@ -7121,7 +7121,7 @@ The modular core, PostgreSQL, the separate seal, CRADiPa as a product file and t
 
 ### What is the obligation to which product?
 
-The relevant provisions are [CRA Articles 2, 3, 13–14, 19–22, 32, 69 and 71].](https://eur-lex.europa.eu/eli/reg/2024/2847/oj/deu) and the [Commission's explanatory statement on the notification]](https://digital-strategy.ec.europa.eu/en/policies/cra-reporting). Plan for the concrete classification of legal examination V-09/V-44.
+The relevant provisions are [CRA Articles 2, 3, 13–14, 19–22, 32, 69 and 71].](https://eur-lex.europa.eu/eli/reg/2024/2847/oj/deu) and the [Commission's explanatory statement on the notification](https://digital-strategy.ec.europa.eu/en/policies/cra-reporting). Plan for the concrete classification of legal examination V-09/V-44.
 
 | Example | Article 3 | What the release requires |
 |---|---|---|
@@ -7160,7 +7160,7 @@ Four separate states lead. Order can be accepted, payment unclear, delivery rese
 
 Co-authors: OpenAI Codex (1.0.31), Claude (1.0.33), Google Antigravity (Gemini) (1.0.35) · 16.12.2026 · Proposal for [17](../docs/17-umsetzungsplan.md), [51](../docs/51-abnahme.md) and [54](../docs/54-tiefenpruefung-benchmark-ki-plan.md)
 
-> **Amended 1.0.33 (requirement Wolfgang Preier, 16.12.2026):** The six international role models and the chat pilot P-05 are now as an idea **X-11** in [Extension catalogue](../docs/43-erweiterungskatalog.md), at least after phase 3 (public private shop). Test protocols are not completed by hand: The automatic total test ([26]](../docs/26-gesamttest.md)) examines all scenarios themselves and reports only deviations.
+> **Amended 1.0.33 (requirement Wolfgang Preier, 16.12.2026):** The six international role models and the chat pilot P-05 are now as an idea **X-11** in [Extension catalogue](../docs/43-erweiterungskatalog.md), at least after phase 3 (public private shop). Test protocols are not completed by hand: The automatic total test ([26](../docs/26-gesamttest.md)) examines all scenarios themselves and reports only deviations.
 
 ### Automatic roll samples on staging
 
@@ -7181,7 +7181,7 @@ Every customer-related path automatically with keyboard operation, focus check, 
 
 **Wolfgang Preier (16.12.2026):** Test protocols are not completed by hand. An automatic test checks everything itself and only reports if something doesn't fit.
 
-1. **The goal for the respective release is an automatic test per scenario.** Each ID from [the catalogue]](../tests/szenarien.md) is in the corresponding test in PPCShop (module and database tests) or ShopTest (total flow, simulators). A PR with new function brings the tests for their IDs with it; missing cases are added to the catalogue before implementation. For every way success, demolition, unauthorized role, repetition, failure and resumption.
+1. **The goal for the respective release is an automatic test per scenario.** Each ID from [the catalogue](../tests/szenarien.md) is in the corresponding test in PPCShop (module and database tests) or ShopTest (total flow, simulators). A PR with new function brings the tests for their IDs with it; missing cases are added to the catalogue before implementation. For every way success, demolition, unauthorized role, repetition, failure and resumption.
 2. **Disconnect test references and test results.** `node tests/abdeckung.mjs ../PPCShop ../ShopTest` counts only ID-traces in separate test sources. The 1.0.35 catalogue contains the corrected index 22 of 476 IDs, 19 of which are A-IDs. BEL-08 was only in UBL's product code, ADM-02/03 were parts of A-ADM-02/03, P-01 came from an example generator. With ten additional A-cases in 1.0.36, it is 22 of 486 and 19 of 416. For stands see [55](../docs/55-technik-phase-1.md). In 1.0.37 after updating the smoke and safety cases, there are 22 out of 499, 19 out of 429 A cases. A hit, also in a test comment, does not prove a successful execution. Only the CI run is part of the respective ID and build version.
 3. **Run.** For each PR the affected tests (CI), every night and before each release the full total test against staging. Result as a machine-readable report with build ID, plan and code commit; evidence without secrets, references instead of customer data.
 4. **Report to Wolfgang only if there is a deviation.** Green: no message, only entry on the status page ([33](../docs/33-ueberwachung-statusseite.md)). Red or new gap in an active function: a ticket or mail with ID, expected and observed result, screenshot or mail. Log and the causing commit. Errors result in reproducible regression test, correction and rerun.
@@ -7189,7 +7189,7 @@ Every customer-related path automatically with keyboard operation, focus check, 
 
 ### Schedule for a releasing person
 
-The following initial calendar is based on the scenarios in Chapter 54 and the dependencies from [55]](../docs/55-technik-phase-1.md) Page 364 AP-10 is AP-5 and AP-6. The older dates are comparative.
+The following initial calendar is based on the scenarios in Chapter 54 and the dependencies from [55](../docs/55-technik-phase-1.md) Page 364 AP-10 is AP-5 and AP-6. The older dates are comparative.
 
 Acceptance from 04.01.2027 per week 20 hours by Wolfgang for examination and approval. Of which 8 hours of technical and technical inspection, 6 hours of inspection of deviation reports and real partner samples, 2 hours of partner, 4 hours of reserve. AI writes code, migrations, tests, documentation and relapse instructions. Maximum one risky PR in decrease, another in preparation. The target values are calculated after four weeks on the basis of actual cases and rework.
 
@@ -7212,7 +7212,7 @@ The previous capacity sample for manual initial samples (approximately 150 hours
 
 #### Supplement 1.0.35 · Control with 100% AI coding and a person checking
 
-The in-depth examination of this schedule and schedule in [54 Section 4]](../docs/54-tiefenpruefung-benchmark-ki-plan.md) contains the following proposals under O-112. The legal deadlines are independent of this:
+The in-depth examination of this schedule and schedule in [54 Section 4](../docs/54-tiefenpruefung-benchmark-ki-plan.md) contains the following proposals under O-112. The legal deadlines are independent of this:
 
 1. **Three-stage risk review gate against self-audit bias:** As code and tests are written by AI, standard PRs (Level B) undergo an independent cross-model review; security and financial-critical PRs (Level C: `SECURITY DEFINER`, crypto, payment, Auth/Admin levels, migrations, CRA-Meldeweg) go individually through Wolfgang's depth examination.
 2. **Additional fixed dates and infrastructure buffers:** Der **BattVO Day 18.02.2027** (Removability / battery pass) and CRA Scope (O-43) are fixed in the lead Q1 2027. Because of open week 1/2 infrastructure in `PPCShop/docs/stufe-0.md` (Staging, D2, WORK, TSA) is realistically to schedule +3 weeks of buffers for level 0 (end of April 2027 at 20 h/week); a second scenario for **10–12 h/week** in the current IT everyday life is listed in [54 Section 4.4](../docs/54-tiefenpruefung-benchmark-ki-plan.md).
@@ -7283,7 +7283,7 @@ The same decision applies to Web, Admin, App, API and MCP. Check again when load
 
 Matching the separate access data, test environment, payment references, fees, withdrawals and refunds per provider (bank, stripe). Old feedback and repayments must also work for disabled new purchases. Check success, cancellation, double message, time out and return to the BMD test account for each released route. In the event of a relapse, only new purchases of the affected phase will be blocked. Support, withdrawal, claims and refunds remain available.
 
-The [Roll samples]](../docs/52-beratung-terminplan.md) are valid per phase. The cases PH-01 to PH-18 in [Test catalog](../tests/szenarien.md) complement existing payment cases. For each combination of role and payment method, a separate automatic test is performed. Try again all previous phases before each extension.
+The [Roll samples](../docs/52-beratung-terminplan.md) are valid per phase. The cases PH-01 to PH-18 in [Test catalog](../tests/szenarien.md) complement existing payment cases. For each combination of role and payment method, a separate automatic test is performed. Try again all previous phases before each extension.
 
 ## 54 Deep Check: Vulnerabilities, Global Benchmark and AI Schedule
 
@@ -7311,19 +7311,19 @@ This chapter summarises a complete cross-chapter review of all 54 chapters of Sh
 | **A-03** | **Webhook in the write stop** | Without permanent receipt, a positive receipt is wrong. | HTTP 503, restart and provider reconciliation according to Chapter 40. Repetitions alone do not guarantee completeness. |
 | **A-04** | **Keep Hash contract v1** | Chapter 06 was wrong. Chapter 40, catalog and vectors use cent text. The receipt pen sets four cents of fields as JSON numbers. Table columns outside the hash input can only be checked with additional binding. | No change to integers. Receive existing bytes and vectors. Check the document scheme and the metadata binding per type, see [55](../docs/55-technik-phase-1.md). |
 | **A-05** | **Stand and load measurement at the entrance** | [sedat 0.2.11](https://github.com/WPreier/sedat/blob/d1f7d41/CHANGELOG.md) In addition, the route was not used. As of 0.3.1 it contains. The active status shall be checked. The media size alone does not represent a memory failure. | Capture version and configuration, check separate limits under load. Measure peak memory and latency, test compression and connection reuse per distance. Only when missing targets are converted. |
-| **A-06** | **Job cue without backoff & dead letter cue (DLQ)** | `SELECT ... FOR UPDATE SKIP LOCKED` ([27](../docs/27-skalierung-nm.md)) does not cover dependent workers or permanently failing Poison-Pill jobs. | Compulsory columns `attempts`, `max_attempts`, `next_run_at` (Exponential Backoff), `locked_until` (Stuck Job Recovery) and DLQ with visibility to "Open Points" ([48]](../docs/48-admin-aufgaben-lager-lieferanten.md)). |
+| **A-06** | **Job cue without backoff & dead letter cue (DLQ)** | `SELECT ... FOR UPDATE SKIP LOCKED` ([27](../docs/27-skalierung-nm.md)) does not cover dependent workers or permanently failing Poison-Pill jobs. | Compulsory columns `attempts`, `max_attempts`, `next_run_at` (Exponential Backoff), `locked_until` (Stuck Job Recovery) and DLQ with visibility to "Open Points" ([48](../docs/48-admin-aufgaben-lager-lieferanten.md)). |
 | **A-07** | **Underestimated criticality of `ppc-signer` Cold Standby Condition** | [49](../docs/49-siegeldienste-vertraege.md) SD-01 grades `ppc-signer` "Once a day, but once a day,](../docs/03-webseiten-seda.md) signed with it every page manifest (every 5 min if price changes). In addition, the procedure for the adoption of the last seal counter on the cold reserve VM is missing. | Manifesto signature decoupled from the daily financial seal (separated key/service or caching). Synchronization and transfer protocol for the cold reserve VM in [49](../docs/49-siegeldienste-vertraege.md) The |
 | **A-08** | **Check relapse and follow-up separately** | [36](../docs/36-release-zyklus-rueckfall.md) and [40](../docs/40-ausfallmodell-integritaet.md) protect against incompatible events. The launch is intended. | Unknown types with only marking `nur_information` skip, or lock the launch. Test the compatible compensation version and forward correction. Determine the consistent process reference via partner boundaries separately. |
 
-#### 1.2 Security, CRA and EU compliance ([10]](../docs/10-rueckgaben-guthaben.md), [24](../docs/24-rechtstexte.md), [39](../docs/39-datenklassen-loeschung.md), [44](../docs/44-herstellerpflichten-konformitaet.md), [46](../docs/46-lieferkette-sicherheitsnachweise.md), [50](../docs/50-cradipa-anbindung.md))
+#### 1.2 Security, CRA and EU compliance ([10](../docs/10-rueckgaben-guthaben.md), [24](../docs/24-rechtstexte.md), [39](../docs/39-datenklassen-loeschung.md), [44](../docs/44-herstellerpflichten-konformitaet.md), [46](../docs/46-lieferkette-sicherheitsnachweise.md), [50](../docs/50-cradipa-anbindung.md))
 
 | Nr. | Priority | Findings | Specific action |
 |---|---|---|---|
-| **C-01** | **Clarification** | The public resignation in [10]](../docs/10-rueckgaben-guthaben.md) and [47](../docs/47-ablaeufe-rueckfaelle.md) A-18 does not contain IBAN. Chapter 08 was misunderstood. An existing diversion is not detected. | Resign immediately without registration. By way of derogation, agree only in the separate authenticated operation. Add unchanged bank details to the test RUE-09. |
+| **C-01** | **Clarification** | The public resignation in [10](../docs/10-rueckgaben-guthaben.md) and [47](../docs/47-ablaeufe-rueckfaelle.md) A-18 does not contain IBAN. Chapter 08 was misunderstood. An existing diversion is not detected. | Resign immediately without registration. By way of derogation, agree only in the separate authenticated operation. Add unchanged bank details to the test RUE-09. |
 | **C-02** | **KRITISCH** | **CRA Art. 14 Reporting obligation (active since 11.09.2026) & Contract gap SD-06:** According to Wolfgang Preier, O-115 has been done since 17.12.2026. Furthermore missing in SD-06 ([50](../docs/50-cradipa-anbindung.md)) the 1-month final report for serious incidents (Article 14 (3) CRA), and the 24h early warning period runs without representation even on the weekend. | Inventory of existing product portfolio immediately (O-43: clear separation PDE vs. pure webshop backend/SaaS). SD-06 before 11.12.2027 `final_incident_1m` The |
-| **C-03** | **HOCH** | The [exception for micro-enterprises]](https://sozialministeriumservice.gv.at/Marktueberwachung_digitale_Barrierefreiheit/Informationen_fuer_Unternehmen/Ausnahme_Kleinstunternehmen/Ausnahmen-fuer-Kleinstunternehmen.de.html) concerns services. Consumer products covered shall be examined separately. | O-27 open, V-09/V-28 and H-01 before the first offer concerned, also in phase 1. |
+| **C-03** | **HOCH** | The [exception for micro-enterprises](https://sozialministeriumservice.gv.at/Marktueberwachung_digitale_Barrierefreiheit/Informationen_fuer_Unternehmen/Ausnahme_Kleinstunternehmen/Ausnahmen-fuer-Kleinstunternehmen.de.html) concerns services. Consumer products covered shall be examined separately. | O-27 open, V-09/V-28 and H-01 before the first offer concerned, also in phase 1. |
 | **C-04** | **HOCH** | [Battery Regulation Articles 11, 77 and 96](https://eur-lex.europa.eu/eli/reg/2023/1542/oj/deu) test by category and role. Battery pass applies to LV batteries, industrial batteries over 2 kWh and electric vehicle batteries from 18.02.2027. | Clear the detachability and interchangeability with exceptions separate from the battery pass before the deadline. O-74 and O-76 remain open. |
-| **C-05** | **HOCH** | Check the duration of support of the components against their own commitment. According to [CRA Annex III and Art. 32]](https://eur-lex.europa.eu/eli/reg/2024/2847/oj/deu) Routers and firewalls are classified differently with corresponding core function. | Router Class I, Firewalls Class II. Per variant, examine procedures and external evaluation. No flat-rate module A release or fixed five-year acceptance. |
+| **C-05** | **HOCH** | Check the duration of support of the components against their own commitment. According to [CRA Annex III and Art. 32](https://eur-lex.europa.eu/eli/reg/2024/2847/oj/deu) Routers and firewalls are classified differently with corresponding core function. | Router Class I, Firewalls Class II. Per variant, examine procedures and external evaluation. No flat-rate module A release or fixed five-year acceptance. |
 | **C-06** | **MITTEL** | Time limits and legal texts shall be reviewed per product and service. | Supplements to Chapters 24, 39 and 46. Open time decisions and legal examination before release. |
 
 #### 1.3 Resolving Chapter Oppositions (prevents AI misimplementation)
@@ -7345,14 +7345,14 @@ When AI agents read individual chapters as specification, legacy loads generate 
 
 #### 2.1 Conversion and usability lever (proposals for decisions)
 
-1. **Unreleased alternative to O-98: persistent shopping cart for registered customers ([47]](../docs/47-ablaeufe-rueckfaelle.md) A-04, [05](../docs/05-daten-postgresql.md)):** Delete shopping cart 2 minutes after tab closure (or after failover by `UNLOGGED`-sessions) contradicts the B2B shopping routine (compose in the morning, order in the afternoon after consultation). *proposal:* shopping cart `kunde_id` Save in a normal table 30 days; prices and availability are recalculated when the checkout is opened anyway (K-03), reservations are only made at the order button.
+1. **Unreleased alternative to O-98: persistent shopping cart for registered customers ([47](../docs/47-ablaeufe-rueckfaelle.md) A-04, [05](../docs/05-daten-postgresql.md)):** Delete shopping cart 2 minutes after tab closure (or after failover by `UNLOGGED`-sessions) contradicts the B2B shopping routine (compose in the morning, order in the afternoon after consultation). *proposal:* shopping cart `kunde_id` Save in a normal table 30 days; prices and availability are recalculated when the checkout is opened anyway (K-03), reservations are only made at the order button.
 2. **Market-oriented small-package relay & prefer X-04 ([09](../docs/09-lieferung.md), [37](../docs/37-servicedienste-ideen.md), [43](../docs/43-erweiterungskatalog.md)):** 25 € + 10 €/kg below 100 € net makes accessories and zero-touch toner reorders uneconomical without acceptance contract. *Proposal:* Scaled small package bag (e.g. - up to 2 kg / 5 kg) or collection delivery on the regional delivery day (X-04).
 3. **B2B opt-out for on-site facility ([35](../docs/35-verkauf-firmenfunktionen.md) SV-17):** Companies with their own IT department (Intune/Autopilot/MDM) often buy standard hardware without on-site setup. *Proposal:* Option " Hardware (own IT) only" for unlocked company accounts.
 4. **Instant PDF for non-binding list price offers > €1,000 ([35](../docs/35-verkauf-firmenfunktionen.md) SV-02, [37](../docs/37-servicedienste-ideen.md)):** Since almost every business PC/server costs > €1,000, the manual release obligation slows down the offer configurator. *Proposal:* Free-of-charge offers for the regular list price (minimum margin met, no special requests) automatically send immediately; admin release only if you wish to discount, special text or > €5,000.
 5. **Reduce onboarding friction ([35](../docs/35-verkauf-firmenfunktionen.md) SV-01):** For VIES Level 2 deviations (letter "GmbH" vs. "Ges.m.b.H.), accept order "under reservation" instead of blocking the order button. In phase 3 (private) with 3DS2 stripe payment allow account confirmation via the payment proof. Output one-time recovery codes during passkey onboarding.
 6. **Missing specialist edge cases close:**
    - **Split payment (customer credit + stripe/transfer)** explicitly in [47](../docs/47-ablaeufe-rueckfaelle.md) Model A-05-A-09/A-20 (reservation, 30 min release, refund order).
-   - **"Close area on request** ([09](../docs/09-lieferung.md)) in test chain K-12–K-15 and task catalog ([48]](../docs/48-admin-aufgaben-lager-lieferanten.md)).
+   - **"Close area on request** ([09](../docs/09-lieferung.md)) in test chain K-12–K-15 and task catalog ([48](../docs/48-admin-aufgaben-lager-lieferanten.md)).
    - **Delivery page in the browser ([09](../docs/09-lieferung.md)):** Encrypted short-term off-line buffer (only for the current tour) for radio holes/server rooms.
    - **EU B2B subscriptions ([19](../docs/19-abos-hosting.md)):** Automatic quarterly UID repeat check for reverse charge; Dunning-Retry + Self-Service payment media changes when the entry fails.
    - **Equipment file ([20](../docs/20-kundenkonto.md)):** Automatic +12 month warranty extension after RMA improvement (§ 10 para. 2a VGG); own field `rechnungs_email` for different accounting addresses.
@@ -7361,7 +7361,7 @@ When AI agents read individual chapters as specification, legacy loads generate 
 
 1. **Collectable & Collectable Tickets ([48](../docs/48-admin-aufgaben-lager-lieferanten.md)):** Instead of generating a single IT ticket for each price release and automatic supplier change: Bulk release in the admin app, daily collection tickets (e.g. B. "Price releases 16.12.2026" and pure info logging in case of successful supplier change within category 1 (without loss of date, margin ≥ 5 %).
 2. **Distributor order bundle (cut-off batching):** ==References== The first step is to combine the two components of the system (e.g., at 3:00 p.m. per distributor) (sparting of lower volume surcharges and receipt of goods; immediate orders).
-3. **Proposal O-113, not yet released: Level 3 instead of Level 4 when repayment to the original payment source ([13]](../docs/13-administration.md), [42](../docs/42-geschaeftsregeln-ablaeufe.md)):** Refunds > €1,000 back to the same Stripe payment or original customer IBAN via **Stage 3** (with hardware key) **Stage 4** (24 h + second device) to deviating/new IBANs and own bank data.
+3. **Proposal O-113, not yet released: Level 3 instead of Level 4 when repayment to the original payment source ([13](../docs/13-administration.md), [42](../docs/42-geschaeftsregeln-ablaeufe.md)):** Refunds > €1,000 back to the same Stripe payment or original customer IBAN via **Stage 3** (with hardware key) **Stage 4** (24 h + second device) to deviating/new IBANs and own bank data.
 4. **Architecture slimming (sparts massively operating and maintenance time):**
    - **Delete Valhalla Routing VM:** Count postcode travel time matrix quarterly as batch job and load as static table in PostgreSQL (spart 1 permanent VM with 32 GB build RAM).
    - **`ppc-sealservice` ([49](../docs/49-siegeldienste-vertraege.md)) freeze until after phase 2**to focus the individual developer budget on the productive shop.
@@ -7391,7 +7391,7 @@ About the six case studies from Idea X-11 ([43](../docs/43-erweiterungskatalog.m
 
 #### 4.1 The core risk of 100% AI coding with an auditor
 
-The existing plan ([17]](../docs/17-umsetzungsplan.md), [52](../docs/52-beratung-terminplan.md)), it is recognized that: **are not writing code, but integration, partner acceptance and checking the bottleneck**. However, 100 % AI code generation poses three specific risks that are identified in [52].](../docs/52-beratung-terminplan.md) not yet covered:
+The existing plan ([17](../docs/17-umsetzungsplan.md), [52](../docs/52-beratung-terminplan.md)), it is recognized that: **are not writing code, but integration, partner acceptance and checking the bottleneck**. However, 100 % AI code generation poses three specific risks that are identified in [52].](../docs/52-beratung-terminplan.md) not yet covered:
 
 1. **Self-examination bias ("AI verifies own AI"):** If the same AI agent writes code *and* tests and Wolfgang only receives a report in red tests (`abnahme.md`==References====External links== The system is not visible in green CI, but in the case of a green CI.
 2. **Review fatigue & bottle neck:** AI generates thousands of lines of Rust/SQL/C# in a few hours. A single developer with 20 h/week cannot evenly test this amount – without risk classification critical errors slip through or the backlog stops the progress.
@@ -7404,7 +7404,7 @@ The existing plan ([17]](../docs/17-umsetzungsplan.md), [52](../docs/52-beratung
    - **Stage B (cross-model review + deviation report):** Standard CRUD, templates, feed parser, catalog views. **Second independent AI model** examines PR against specification, security and edge cases; Wolfgang only checks the open findings and the test result.
    - **Stage C (compulsory depth review Wolfgang + Cross model + contract test):** `SECURITY DEFINER`-SQL, migration, crypto/signing service/journal, payment/refund/BMD, Auth/passkeys/admin levels, `sedat`- Rules, CRA signage. Maximum **a** Stage C-PR in decrease at the same time.
 2. **Contract-First vs. AI-Drift:** OpenAPI Schema from `ppc-core` (`utoipa`) automatically generates the C# admin client; SQL queries run mandatory in CI against real PostgreSQL 18 using the technology confirmed in AP-10; bidirectional contract tests with CRADiPa run on each PR.
-3. **Pre-deploy smoke test also for K1/K2-hotfixes:** No AI-generated hotfix may be used only with isolated Crate Unit tests in production ([36]](../docs/36-release-zyklus-rueckfall.md) (see section 4.2.1.2). An automatic smoke test (< 2 min with PostgreSQL + simulators) is mandatory *before* the rollout, because misbooking cannot be undone in the append-only journal.
+3. **Pre-deploy smoke test also for K1/K2-hotfixes:** No AI-generated hotfix may be used only with isolated Crate Unit tests in production ([36](../docs/36-release-zyklus-rueckfall.md) (see section 4.2.1.2). An automatic smoke test (< 2 min with PostgreSQL + simulators) is mandatory *before* the rollout, because misbooking cannot be undone in the append-only journal.
 4. **Hard PR size limit:** Limit AI PRs to max. ~400–600 modified productive lines (without generated code/tests), each exactly bound to a work package and specific scenario IDs.
 
 #### 4.3 Critical examination of the schedule from [52](../docs/52-beratung-terminplan.md)
@@ -7528,7 +7528,7 @@ The basis was the complete examination of Claude zu b33abf8 and 19438d7. Compari
 | H-2 · Technology | ADR-36 decided on 17.12.2026. Asynchronous web path with limited synchronous core for booking, journal and receipts. The measurement serves to dimension. |
 | H-3 · Database | AP-10 delivers the comparison, AP-8 implements confirmed time limits. O-109 remains open. The global lock alone does not prove a deadlock or the need for a second journal. |
 | H-4 · Completeness | AP-11 to AP-14 from Chapter 55, AP-15 to AP-18 from Chapter 17. H1 and H2 before AP-18 and before stage 1a. A-ADM-07 and R-35 in AP-12. Older date 18.06.2027 is not a promise of release. |
-| H-5 · Mail | [Treaty IF-11]](https://github.com/WPreier/PPCShop/blob/main/docs/schnittstellen/m-con.md) and RAU-11 add AP-12. Real configuration, receiver return channel and final sample are still open. Mailpit is SMTP target behind M-Con. |
+| H-5 · Mail | [Treaty IF-11](https://github.com/WPreier/PPCShop/blob/main/docs/schnittstellen/m-con.md) and RAU-11 add AP-12. Real configuration, receiver return channel and final sample are still open. Mailpit is SMTP target behind M-Con. |
 | H-6 · Acquisition | AP-14 and ALT-01 to ALT-03 take into account customer numbers, open items and contractual status. CSV and dummy export are decided. Source, field assignment, data level and number circles remain open under O-40. |
 
 #### Comparison for ADR-36
@@ -7546,7 +7546,7 @@ Same data set and same hardware for both variants. 200 simultaneous visitors and
 | M-5 | AUS-08 checks HTTP 503 without permanently secured input, deduplication and subsequent synchronization. If the repeat window has expired, no order shall remain open. |
 | M-6 | O-110 with bank. Do not activate company direct debit until release. CORE for private customers from phase 3 is independent of this. |
 | M-7 | O-111 before AP-9. Proposal to warn of hourly feed from six hours onwards, from 24 hours to block the affected external inventory. Own confirmed inventory remains available. For longer intervals, weekends and re-release after valid retrieval agree supplier rule. No definition by AI. |
-| M-8 | O-27 newly opened, V-09/V-28 and H-01 before the first concerned offer. The [exception for micro-enterprises]](https://sozialministeriumservice.gv.at/Marktueberwachung_digitale_Barrierefreiheit/Informationen_fuer_Unternehmen/Ausnahme_Kleinstunternehmen/Ausnahmen-fuer-Kleinstunternehmen.de.html) for services, no test of [products in the scope of the BaFG]](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40254362/NOR40254362.pdf). |
+| M-8 | O-27 newly opened, V-09/V-28 and H-01 before the first concerned offer. The [exception for micro-enterprises](https://sozialministeriumservice.gv.at/Marktueberwachung_digitale_Barrierefreiheit/Informationen_fuer_Unternehmen/Ausnahme_Kleinstunternehmen/Ausnahmen-fuer-Kleinstunternehmen.de.html) for services, no test of [products in the scope of the BaFG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40254362/NOR40254362.pdf). |
 | M-9 | O-43 immediately start for already distributed variants, first documented classification proposed by 31.12.2026. O-115 according to Wolfgang Preier on 17.12.2026. [Arts. 14 and 69 CRA](https://eur-lex.europa.eu/eli/reg/2024/2847/oj/deu) and [beginning of the reporting period 11.09.2026](https://digital-strategy.ec.europa.eu/en/policies/cra-reporting) are independent of the later technical automation. An internal risk decision does not postpone a legal deadline. |
 | M-10 | O-112 separates additional review, client generation, short test and X-12 to X-15 from already decided requirements. Mumo may be used as soon as the app is available in Europe and allowed for the respective use. No release of these proposals by inclusion in the plan alone. |
 | M-11 | Continued level 4 for refunds over €1,000. Level 3 for the original source is just a suggestion. O-113 before AP-6. The payment limit of the private fund and the release of a refund are two different examinations. |
@@ -7645,7 +7645,7 @@ Therefore, the procedures that we have to follow are: **so not as open source**,
 | Circular economy, packaging | N-05 | Kap. 45 |
 | Confidential AI | N-08 | Chapter 34, 44 (Section 8) |
 
-For each application recommended: the relevant N-document, the [overview (Ch. 00)]](../docs/00-uebersicht.md), the [source directory](../quellen/README.md) and, if the expert wants to see the whole, the [overall document]](../gesamt/shopplan-gesamt.md). For readers without expertise, the book version is available ["Simply explained](../buch/README.md).
+For each application recommended: the relevant N-document, the [overview (Ch. 00)](../docs/00-uebersicht.md), the [source directory](../quellen/README.md) and, if the expert wants to see the whole, the [overall document](../gesamt/shopplan-gesamt.md). For readers without expertise, the book version is available ["Simply explained](../buch/README.md).
 
 ### Structure of each new document
 
@@ -7670,7 +7670,7 @@ In an online shop, between displaying the cash register and clicking on "Order w
 
 ### 2. Problem
 
-- **Small dealer with distributor goods** have many price changes: PPC expects up to 10 price changes per item per day ([Ch. 07]](../docs/07-import-preis.md)). With 1,000 articles, this is up to 10,000 changes a day.
+- **Small dealer with distributor goods** have many price changes: PPC expects up to 10 price changes per item per day ([Ch. 07](../docs/07-import-preis.md)). With 1,000 articles, this is up to 10,000 changes a day.
 - **Consequences are invisible:** A *sunk* price can push the value of the goods below a shipping limit and increase the total amount *(for PPC: less than 100 € package instead of free delivery). An increased price can blow up a company budget and trigger a release.
 - **Right:** Consumers must see the total price with all costs immediately before ordering and the order button must indicate the payment obligation (Art. 8 para. 2 [EU-VRRL], § 8 [AT-FAGG]). An order at a price other than the price shown is a dispute.
 - **Simultaneousness:** Two employees of a company order the same monthly budget at the same time; two browser windows order the same basket.
@@ -7731,7 +7731,7 @@ Apache 2.0. Rule library in Rust without dependence on PPC data; interface: shop
 
 ### 10. References
 
-Chapter [42](../docs/42-geschaeftsregeln-ablaeufe.md), [47](../docs/47-ablaeufe-rueckfaelle.md), [08](../docs/08-zahlung.md), [09](../docs/09-lieferung.md), [35](../docs/35-verkauf-firmenfunktionen.md). Sources: [EU-VRRL], [AT-FAGG], [EU-OMNIBUS], [AT-PRAG], [T-12], [T-14], [T-31], [T-32] in [source directory]](../quellen/README.md).
+Chapter [42](../docs/42-geschaeftsregeln-ablaeufe.md), [47](../docs/47-ablaeufe-rueckfaelle.md), [08](../docs/08-zahlung.md), [09](../docs/09-lieferung.md), [35](../docs/35-verkauf-firmenfunktionen.md). Sources: [EU-VRRL], [AT-FAGG], [EU-OMNIBUS], [AT-PRAG], [T-12], [T-14], [T-31], [T-32] in [source directory](../quellen/README.md).
 
 ## N-02 Business journal in the same transaction with hybrid post-quantum seals
 
@@ -7764,7 +7764,7 @@ Any transaction of a small business (receipt of goods, sale, invoice, payment, r
 5. **Test package** to each document: original, separate signed manifest with Merkle proof, key history, test program `ppc-pruefen` (Program and browser version that calculates locally).
 6. Forward compatibility: unknown newer events are checked, never discarded; relapse to older program versions without breakage of the chain.
 
-Graphic: [Protection of the Journal]](../../diagramme/06_journal_integritaet.png).
+Graphic: [Protection of the Journal](../../diagramme/06_journal_integritaet.png).
 
 ### 5. What's new about it
 
@@ -7894,7 +7894,7 @@ Large B2B platforms and purchasing systems know release workflows, often via pun
 7. **Deadlines:** Reminder after 2 working days, expiry after 14 days; dealer 2 working days.
 8. **Immediate acceptance** for trusted customers: normal cash register with all confirmations, then immediate automatic acceptance on account or SEPA withdrawal, without dealer approval.
 
-Graph: [Shares]](../../diagramme/18_freigaben.png).
+Graph: [Shares](../../diagramme/18_freigaben.png).
 
 ### 5. What's new about it
 
@@ -8146,7 +8146,7 @@ As of: Plan 1.0.16, 9. ==References== Applicant: Ing. Wolfgang Preier (NLnet: so
 
 > **As of 1.0.24 (10.12.2026): NLnet is obsolete.** NLnet does not accept applications involving generic AI in writing or development [T-46], both of which are the case. Applications A, B and C remain only as archives. **Decision Wolfgang Preier (10.12.2026, 01:26): only FLOSS/fund, otherwise self-financing.** Moved with `funding.json` in the repository ppc-sealservice (projects PPC-Seals, PPCShop PQ-Journal, ShopTest-Simulators) and references to the repositories. Overview of all the programmes tested: [foerderlandschaft.md](../foerderung/foerderlandschaft.md). The FFG project description remains as a reserve; the FFG explicitly allows AI for applications [T-47].
 
-This folder contains the **texts completed by the application** for two conveyor routes. It builds on the [Förder-Baukasten]](../neuheiten/README.md) (N-01 to N-08) and adds what evaluators additionally require: **technical description, relation of parts, work packages, demarcation between applications**.
+This folder contains the **texts completed by the application** for two conveyor routes. It builds on the [Förder-Baukasten](../neuheiten/README.md) (N-01 to N-08) and adds what evaluators additionally require: **technical description, relation of parts, work packages, demarcation between applications**.
 
 ### Overview of the routes (Research 9.12.2026)
 
@@ -8244,13 +8244,13 @@ This document describes the **Whole system** so that an expert understands witho
 
 ### 1. Purpose and framework
 
-PPCShop is a webshop with a commodity economy for an Austrian micro-enterprise that sells IT devices, assembles them itself (manufacturers in the sense of EU rules, [Ch. 44](../docs/44-herstellerpflichten-konformitaet.md)), services and subscriptions and delivers 90% to companies. Volume scaffolding: up to 1,000 items, up to 100 orders a day, up to 100,000 € annual turnover ([Ch. 01]](../docs/01-anforderungen.md)).
+PPCShop is a webshop with a commodity economy for an Austrian micro-enterprise that sells IT devices, assembles them itself (manufacturers in the sense of EU rules, [Ch. 44](../docs/44-herstellerpflichten-konformitaet.md)), services and subscriptions and delivers 90% to companies. Volume scaffolding: up to 1,000 items, up to 100 orders a day, up to 100,000 € annual turnover ([Ch. 01](../docs/01-anforderungen.md)).
 
 Precisely because the operation is small, three guiding principles are applied that shape the whole system:
 
 1. **Checkable instead of trustworthy claims.** Each business incident is in an unchangeable journal with seals, which everyone can check for themselves (N-02).
 2. **Each procedure has a planned relapse.** Abortion, time outrun, errors and completion are defined and tested for all 36 processes (N-07, [Ch. 47](../docs/47-ablaeufe-rueckfaelle.md)).
-3. **Small separate programs with clear contracts.** Each program has exactly one task, one system user and only the rights it needs ([Ch. 41]](../docs/41-architektur-sicherheit-pruefung.md)).
+3. **Small separate programs with clear contracts.** Each program has exactly one task, one system user and only the rights it needs ([Ch. 41](../docs/41-architektur-sicherheit-pruefung.md)).
 
 ### 2. System overview in one set per shift
 
@@ -8351,7 +8351,7 @@ An external call is first called as **Purpose** with Idempotence key noted in th
 3. Seal, root and key history go to the WORM memory (object lock for the retention period, [Ch. 39](../docs/39-datenklassen-loeschung.md)) and the public audit page.
 4. For each document, a **Test package** are generated: receipt, Merkle proof, seal. `ppc-pruefen` Check it offline.
 
-Graphic: [Journal integrity]](../../diagramme/06_journal_integritaet.png).
+Graphic: [Journal integrity](../../diagramme/06_journal_integritaet.png).
 
 #### 5.4 Release and supply chain (NLnet B)
 
@@ -8405,9 +8405,9 @@ All VMs run on Proxmox, the hard drives are encrypted and are unlocked by Clevis
 
 - **No password for people:** Customers, delivery companies and admins register with passkeys; admins additionally with hardware keys and admin levels 1 to 3.
 - **No own PKI:** People use Passkeys, Server Certificates from Let's Encrypt, services among themselves private secrets. Signature keys (no certificates) are only on the signing VM.
-- **Post-quantities prepared:** Key Exchange Hybrid (X25519MLKEM768) in input, signatures hybrid (Ed25519 + ML-DSA-65) for seals and releases ([Ch. 14]](../docs/14-sicherheit-pqc.md)).
+- **Post-quantities prepared:** Key Exchange Hybrid (X25519MLKEM768) in input, signatures hybrid (Ed25519 + ML-DSA-65) for seals and releases ([Ch. 14](../docs/14-sicherheit-pqc.md)).
 - **Separate rights:** each program of its own system users and its own database role; the journal can only be described via one function and never changed.
-- **Write stop instead of data loss:** if the journal or archive fails, the shop no longer accepts orders, shows this clearly and remains legible ([graphics write stop]](../../diagramme/22_schreibstopp.png)).
+- **Write stop instead of data loss:** if the journal or archive fails, the shop no longer accepts orders, shows this clearly and remains legible ([graphics write stop](../../diagramme/22_schreibstopp.png)).
 - **Self-attack:** Regular attack tests against the test environment ([Ch. 32](../docs/32-selbstangriff-sicherheit.md)).
 
 ### 9. Technology and licences
@@ -8455,7 +8455,7 @@ Each working hour is recorded in the time recording book **a** Work package asso
 
 ### 12. Sources
 
-Standards and tools in the [source directory]](../quellen/README.md)The following are the following: [T-01] to [T-03] (NIST PQC), [T-05] (Ed25519), [T-11] (PostgreSQL), [T-13], [T-38] (Merkle/Transparency), [T-17], [T-18] (EBICS, ISO 20022), [T-21] to [T-24] (CyclonedX, OpenVEX, SLSA, Reproducible Builds), [T-25] (MCP), [T-30] (TRL), [T-39] (RFC 8785), [T-40] to [T-45] (Funding programmes).
+Standards and tools in the [source directory](../quellen/README.md)The following are the following: [T-01] to [T-03] (NIST PQC), [T-05] (Ed25519), [T-11] (PostgreSQL), [T-13], [T-38] (Merkle/Transparency), [T-17], [T-18] (EBICS, ISO 20022), [T-21] to [T-24] (CyclonedX, OpenVEX, SLSA, Reproducible Builds), [T-25] (MCP), [T-30] (TRL), [T-39] (RFC 8785), [T-40] to [T-45] (Funding programmes).
 
 ## NLnet request A, version 2: Reading version in German
 
@@ -8967,7 +8967,7 @@ The most common reason for rejection according to the FFG is **Underrated develo
 | AP7 | optional: AI-accompanying texts for releases and offers, numerical verification of the result | M6 (month 11): Test set passed | 120 |
 | | **Total** (excluding AP7: 1.440) | | **1.560** |
 
-The hourly values follow the plan: Module weeks × 2 ([Ch. 17]](../docs/17-umsetzungsplan.md)).
+The hourly values follow the plan: Module weeks × 2 ([Ch. 17](../docs/17-umsetzungsplan.md)).
 
 ### 4. Resources
 
@@ -9025,19 +9025,19 @@ Note: Counting at the FFG **Actual** Personnel costs according to cost guide, no
 
 ### 7. Supplements to the cost plan
 
-- **Demarcation to NLnet:** Journal with seals (NLnet A), supply chain tracking (NLnet B) and simulators (NLnet C) are **not** Part of this application; this project **uses** They. Each hour is assigned exactly to one application; the time recording is carried out by the AP-Kürzel and the application ([Technical description §11]](../foerderung/technische-gesamtbeschreibung.md)).
+- **Demarcation to NLnet:** Journal with seals (NLnet A), supply chain tracking (NLnet B) and simulators (NLnet C) are **not** Part of this application; this project **uses** They. Each hour is assigned exactly to one application; the time recording is carried out by the AP-Kürzel and the application ([Technical description §11](../foerderung/technische-gesamtbeschreibung.md)).
 - **Own benefits before start of project** (sedat, seda, plan) are not eligible and not included.
 - «In detail, justify the costs involved.»
 
 ### Sources
 
-[T-16], [T-29], [T-31], [T-32], [T-44], [T-45] in [source directory]](../quellen/README.md).
+[T-16], [T-29], [T-31], [T-32], [T-44], [T-45] in [source directory](../quellen/README.md).
 
 ## Checklist before submitting
 
 > **From 1.0.24 (10.12.2026) sections 1 and 2 shall not apply:** NLnet is obsolete (O-103, [README](../foerderung/README.md)). For FLOSS/fund, there is only work to be done: Manifesto URL `https://github.com/WPreier/ppc-sealservice/blob/main/funding.json` enter in the list of FLOSS/fund (dir.floss.fund/submit) and check the e-mail address in the manifest.
 
-As of plan 1.0.16, 9. ==References== What Wolfgang still needs before submitting the applications **itself** The Commission has to decide, register or do business. Table: [README]](../foerderung/README.md).
+As of plan 1.0.16, 9. ==References== What Wolfgang still needs before submitting the applications **itself** The Commission has to decide, register or do business. Table: [README](../foerderung/README.md).
 
 ### 1. Decisions
 
@@ -9063,7 +9063,7 @@ As of plan 1.0.16, 9. ==References== What Wolfgang still needs before submitting
 
 1. ☐ First consultation with the FFG (baseline programme) on O-96 and on the demarcation with NLnet [T-44].
 2. ☐ create eCall access.
-3. ☐ [Project description]](../foerderung/ffg/projektbeschreibung-kleinprojekt.md) transfer to the FFG template [T-45]; fill placeholders (employees, turnover, market figures, personnel costs according to cost guide).
+3. ☐ [Project description](../foerderung/ffg/projektbeschreibung-kleinprojekt.md) transfer to the FFG template [T-45]; fill placeholders (employees, turnover, market figures, personnel costs according to cost guide).
 4. ☐ The cost plan in the eCall: personnel according to: **Actual** Costs, not 75 €/h.
 5. ☐ the amount of the loan granted to NLnet in the event of a loan or loan.
 6. ☐ Optional cooperation partner (university) for higher quota.
@@ -9091,7 +9091,7 @@ Book version to plan 1.0.14 (9th edition). ==References== Author of the plan: In
 
 Imagine you're running a small store for computers, printers, and networks in Burgenland. Your customers are mainly other companies: carpentry, doctor's offices, tax consultants, municipalities. You want them to be able to order online from you. You could rent a ready-made shop. PPC has decided differently: a **In the** The **nothing hidden**, the **consider every mistake before** and the **can still prove in ten years**What happened.
 
-This book explains every function of this shop. It does not require any prior knowledge. The first occurrence of the term is explained and is additionally shown in the [Glossary]](../buch/20-glossar.md). Those who want to know more about it will find their way into the technical plan at the end of each chapter.
+This book explains every function of this shop. It does not require any prior knowledge. The first occurrence of the term is explained and is additionally shown in the [Glossary](../buch/20-glossar.md). Those who want to know more about it will find their way into the technical plan at the end of each chapter.
 
 ### Contents
 
@@ -9340,7 +9340,7 @@ If the customer clicks on "Order with payment obligation", the shop will charge 
 
 No one orders anything like that except he saw. This is also required by the law: shortly before ordering, the total price must be clearly visible with all costs, and the button must say that you have to pay ([AT-FAGG] § 8, [EU-VRRL] Art. 8).
 
-![Kasse]](../../diagramme/13_kasse_ablauf.png)
+![Kasse](../../diagramme/13_kasse_ablauf.png)
 
 ### When the price changes
 
@@ -10061,7 +10061,7 @@ Each information is part of a **Data class**: A (obligatory records, e.g. B. Inv
 
 ### How the Plan Is Rightly Dealing With
 
-- Each source has an abbreviation and an identifier (EUR-Lex or RIS) in the [source directory]](../quellen/README.md).
+- Each source has an abbreviation and an identifier (EUR-Lex or RIS) in the [source directory](../quellen/README.md).
 - A script loads the original texts and saves checksum so that you know which version was meant.
 - Quarterly **Control radar**whether something has changed.
 - Before starting, a specialist checks the terms and conditions, instructions and privacy policy. The plan does not replace legal advice.
@@ -10346,11 +10346,11 @@ Stand: 5. ==References== ==References====External links== This collection assign
 | 11.12.2027 | Cyber Resilience Act fully applicable | own software: security requirements, SBOM, conformity; dealer requirements for hardware |
 | 2027 | Let's Encrypt: Merkle Tree Certificates productive | Switch to post-quantity-secure certificates (sedat and sedat-kern) |
 | 12.09.2025 / 12.09.2026 | Data Regulation (Data Act): Information requirements for the sale of connected products; Design requirements for products placed on the market from 12.9.2026 | Mandatory block "Data access" for networked products from manufacturer specifications (O-64 test) |
-| 1.10.2026 | Right to repair (RL (EU) 2024/1799), implemented by the Goods Repair Directive Implementation Act (BGBl I 60/2026; KSchG, VGG, VBKG) | Extension of the guarantee by one year if the consumer chooses improvement ([10]](../docs/10-rueckgaben-guthaben.md)); European repair form (30 days binding) if PPC offers repairs; repair obligations only for manufacturers or replacement importers and distributors of certain product groups (V-41) |
+| 1.10.2026 | Right to repair (RL (EU) 2024/1799), implemented by the Goods Repair Directive Implementation Act (BGBl I 60/2026; KSchG, VGG, VBKG) | Extension of the guarantee by one year if the consumer chooses improvement ([10](../docs/10-rueckgaben-guthaben.md)); European repair form (30 days binding) if PPC offers repairs; repair obligations only for manufacturers or replacement importers and distributors of certain product groups (V-41) |
 | ongoing | Ecodesign Regulation (EU) 2024/1781: Prohibition of destruction of unsold goods shall not apply to micro and small enterprises; digital product passport per product group as soon as delegated acts apply | Product pass link per item |
 | ongoing | NIS-2 and Austrian implementation: PPC is not expected to be included as a micro-enterprise (computer centre services only from medium size) | The Commission has also taken the view that the measures in question are not compatible with the common market.](../docs/32-selbstangriff-sicherheit.md) are valid anyway |
 | ongoing | Digital Services Act: the shop is not a platform (no foreign dealers), only general obligations for brokerage services are considered | Test O-64 |
-| 01.10.2026 | **NISG 2026** (Austrian implementation of NIS-2) in force | PPC is not expected to be included as a micro-enterprise; many corporate clients do, and they pass on obligations to suppliers; basis for the Digital Twin subscription ([37]](../docs/37-servicedienste-ideen.md)) |
+| 01.10.2026 | **NISG 2026** (Austrian implementation of NIS-2) in force | PPC is not expected to be included as a micro-enterprise; many corporate clients do, and they pass on obligations to suppliers; basis for the Digital Twin subscription ([37](../docs/37-servicedienste-ideen.md)) |
 | 01.07.2030 | Structured E-bill for intra-Community B2B transactions (Vida) | Invoices to EU companies as EN 16931 (UBL via Peppol, embedded as Factur-X), issue within 10 days, notification in almost real time instead of summary notification; prepared from launch ([12](../docs/12-buchfuehrung-bmd.md)) |
 
 ### Obligations and implementation
@@ -10365,7 +10365,7 @@ The column "Implementation" refers to chapter in [`docs/`](../../docs).
 | New information from 27.9.2026: harmonised notice regarding the legal warranty, manufacturer's label for commercial durability warranty, software updates, repairability, as far as available from the manufacturer | Directive (EU) 2024/825, DVO (EU) 2025/1960, FAGG/KSchG idF VerbRÄG 2026 (BGBl I 59/2026, in force part 27.9., part 1.10.2026) | Mandatory blocks in the product template; fields in the catalogue ([03](../docs/03-webseiten-seda.md), [07](../docs/07-import-preis.md)) |
 | Order button clearly labeled | § 8 Abs 2 FAGG | "Ordering payment |
 | Input errors can be corrected before sending, confirm access | §§ 9–11 ECG | Summary with "Change, immediate receipt confirmation" |
-| Confirmation on permanent medium | § 7 Abs 3 FAGG | PDF/A with GTC, information, form about M-Con; .eml-Hash in the Journal ([11]](../docs/11-support-nachverfolgung.md)) |
+| Confirmation on permanent medium | § 7 Abs 3 FAGG | PDF/A with GTC, information, form about M-Con; .eml-Hash in the Journal ([11](../docs/11-support-nachverfolgung.md)) |
 | 14 days resignation, model instruction and model form | Sections 11–13 FAGG, Annex I | Legal texts, account, return process ([10](../docs/10-rueckgaben-guthaben.md)) |
 | Cancellation button (online withdrawal function) from 1.10.2026 | § 13a FAGG idF VerbRÄG 2026 (BGBl I 59/2026), RL (EU) 2023/2673 | Page "Revoking Contract" `konto.ppcshop.online` without registration, confirmation "Confirm a revocation", immediate confirmation of receipt by mail with date ([04](../docs/04-dienste-api-mcp.md), [10](../docs/10-rueckgaben-guthaben.md)) |
 | Reimbursement within 14 days, equal means of payment | § 14 FAGG | Refund only by bank transfer (pain.001 via EBICS), for card/eps with express agreement "Refund to my bank account" (R-41, O-49); balances only by express choice |
@@ -10402,17 +10402,17 @@ The column "Implementation" refers to chapter in [`docs/`](../../docs).
 | Product liability; Dealer is liable if he does not mention manufacturer or supplier | PHG, ab 9.12.2026 PHG 2026 (RL 2024/2853) | Journal stores supplier and charge per unit, information possible at any time |
 | Retention of electrical waste and waste batteries in distance sales, information in the shop | EAEC Regulation § 5, Battery Ordinance | Note in the shopping cart, return when delivery; check participation in the ARGE mail order |
 | Licensing packaging, PPWR conformity | Packaging Regulation 2014, Regulation (EU) 2025/40 | Licensing of shipping packages, packing collection, no packages to EU countries |
-| Disposal against flat rate (from 10 kg 50 €) and withdrawal beyond the legal dealer withdrawal: Obligations as waste owner or collector (recordings, if applicable. Permission under § 24a AWG), handover only to authorized collectors/handlers | AWG 2002, EAG-VO | Clearing the demarcation (O-76); handover-proof per device in the journal ([10]](../docs/10-rueckgaben-guthaben.md)) |
+| Disposal against flat rate (from 10 kg 50 €) and withdrawal beyond the legal dealer withdrawal: Obligations as waste owner or collector (recordings, if applicable. Permission under § 24a AWG), handover only to authorized collectors/handlers | AWG 2002, EAG-VO | Clearing the demarcation (O-76); handover-proof per device in the journal ([10](../docs/10-rueckgaben-guthaben.md)) |
 | Warranty, contract law in general (goods purchase and digital content directive implemented in the VGG; ABGB for companies and services) | RL (EU) 2019/771, RL (EU) 2019/770, VGG, ABGB §§ 922 ff | GTC R-02/R-03, deadlines per unit from the Journal |
-| **Manufacturer obligations when purchased from abroad** (new 1.0.2): who first places electrical appliances, batteries or packaged goods on the market in Austria is considered a manufacturer or manufacturer. Self-importer: registration in EDM, participation in a collection and recovery system, reports | EAEC Regulation, Battery Regulation, Packaging Regulation | per distributor, record whether it is registered in AT; otherwise, obligations for PPC (O-74, [USP]](https://www.usp.gv.at/themen/betrieb-und-umwelt/abfallrecht/weitere-informationen-abfallrecht/abfall-und-produktregelungen/elektroaltgeraete/elektroaltgeraete-hersteller-eigenimporteure-haendler.html)) |
-| **Storage media remuneration** (new 1.0.2): who first commercializes storage media (PCs, laptops, hard drives, mobile phones) in Austria, pays to austro mechana; other dealers are liable such as guarantor and payer; report quarterly | § 42b UrhG | for foreign origin, notification and payment by PPC; recovery possible on export and non-private use; field ‘SPV contain yes/no' per supplier (O-74, [WKO]](https://www.wko.at/handel/maschinen-technologie/urheberrecht-festplattenabgabe-speichermedienverguetung)) |
+| **Manufacturer obligations when purchased from abroad** (new 1.0.2): who first places electrical appliances, batteries or packaged goods on the market in Austria is considered a manufacturer or manufacturer. Self-importer: registration in EDM, participation in a collection and recovery system, reports | EAEC Regulation, Battery Regulation, Packaging Regulation | per distributor, record whether it is registered in AT; otherwise, obligations for PPC (O-74, [USP](https://www.usp.gv.at/themen/betrieb-und-umwelt/abfallrecht/weitere-informationen-abfallrecht/abfall-und-produktregelungen/elektroaltgeraete/elektroaltgeraete-hersteller-eigenimporteure-haendler.html)) |
+| **Storage media remuneration** (new 1.0.2): who first commercializes storage media (PCs, laptops, hard drives, mobile phones) in Austria, pays to austro mechana; other dealers are liable such as guarantor and payer; report quarterly | § 42b UrhG | for foreign origin, notification and payment by PPC; recovery possible on export and non-private use; field ‘SPV contain yes/no' per supplier (O-74, [WKO](https://www.wko.at/handel/maschinen-technologie/urheberrecht-festplattenabgabe-speichermedienverguetung)) |
 
 #### Tax, supporting documents, storage
 
 | Obligation | Basis | Transposition |
 |---|---|---|
 | Invoice characteristics, sequential number | § 11 UStG | ppc-core, number in the same transaction as the journal event |
-| Unchangeable, timely records | § 131 BAO, § 190 UGB | Journal ([06]](../docs/06-journal.md)) |
+| Unchangeable, timely records | § 131 BAO, § 190 UGB | Journal ([06](../docs/06-journal.md)) |
 | Storage 7 years, scans allowed | § 132 BAO, § 212 UGB | WORLD archive |
 | Intra-Community supply | Art 6, 7 Single Market Regulation UStG, Art 28 UStG (UID) | UID level 2, proof of delivery, invoice note, CM |
 | Structured E-bill for ig B2B from 1.7.2030 | RL (EU) 2025/516 | EN-16931 already available ([12](../docs/12-buchfuehrung-bmd.md)) |
@@ -10422,7 +10422,7 @@ The column "Implementation" refers to chapter in [`docs/`](../../docs).
 
 | Obligation | Basis | Transposition |
 |---|---|---|
-| Data protection, information, deletion, AV contracts | DSGVO, DSG | Pseudonym in the Journal, delete workflow, contracts with stripe, delivery services, archive ([22]](../docs/22-datenschutz.md)) |
+| Data protection, information, deletion, AV contracts | DSGVO, DSG | Pseudonym in the Journal, delete workflow, contracts with stripe, delivery services, archive ([22](../docs/22-datenschutz.md)) |
 | Cookies only with consent, except technically necessary | § 165 Abs 3 TKG 2021 | only session cookie, no banner necessary |
 | Reporting of active vulnerabilities in own software (24 h / 72 h / completion) since 11.9.2026; full obligations from 11.12.2027 | VO (EU) 2024/2847 (CRA) | Process in [14](../docs/14-sicherheit-pqc.md); SBOM, signed releases |
 | Note when interacting with AI | Art 50 KI-VO | Support Assistant is identified ([11](../docs/11-support-nachverfolgung.md)) |
@@ -10453,7 +10453,7 @@ Individual provisions from RIS (VGG § 7 and § 10, ZaDiG 2018, EAG-VO, Verpacku
 - ViDA
 - Energy label for displays
 
-The original texts are downloaded (58 files, Drive folder ShopPlan, `recht/texte`). **The comparison of each line above with the downloaded original texts is task in the preliminary point V-09** (see [Implementation plan]](../docs/17-umsetzungsplan.md)), the texts to be written from them are listed in [24 legal texts].](../docs/24-rechtstexte.md). Each change in the plan will be accompanied by this table.
+The original texts are downloaded (58 files, Drive folder ShopPlan, `recht/texte`). **The comparison of each line above with the downloaded original texts is task in the preliminary point V-09** (see [Implementation plan](../docs/17-umsetzungsplan.md)), the texts to be written from them are listed in [24 legal texts].](../docs/24-rechtstexte.md). Each change in the plan will be accompanied by this table.
 
 ### Balance (7.12.206)
 
@@ -10468,7 +10468,7 @@ Question by Wolfgang Preier (7.12.2026): Are all the existing legal texts incorp
 | Loaded on 8.12.2026 | Data Act, Right to repair, Ecodesign Regulation, NIS-2 Directive, DSA, NISG 2026 (20013065), Copyright Law, Freight Transport Act (10007643), AZG, ArbVG, AVRAG (O-64 completed) |
 | Not yet consolidated in RIS | Product Liability Act 2026 (implementation of Directive 2024/2853; draft in review until 12.11.2026, planned from 9.12.2026): after notification `AT-PHG` reload (V-40) |
 | Further clarification | Registration: Online payments and transfers are not likely to be affected; only if each card is collected on site (O-75, tax advice) |
-| No laws, but necessary | GTC templates of the WKO and FEEI ([24]](../docs/24-rechtstexte.md)), WKO leaflets on revocation button, EAG-VO and storage media remuneration |
+| No laws, but necessary | GTC templates of the WKO and FEEI ([24](../docs/24-rechtstexte.md)), WKO leaflets on revocation button, EAG-VO and storage media remuneration |
 
 After reloading (`herunterladen.sh` ==References== `.ps1`, "check" code with status "check" in RIS) this table is updated.
 
@@ -10554,7 +10554,7 @@ All agreed; correction per line in [Ch. 42, section 11](../docs/42-geschaeftsreg
 | RV-057 | 36 | Relapse test by version number |
 | RV-058 | 37 | Report contains own hash |
 | RV-059 | 38 | Distributor as a warehouse |
-| RV-060 | 07, 08 | Price logic: ±5 % against reference price, discount order and types, minimum gross margin, tax rates, offers, partial deliveries ([42]](../docs/42-geschaeftsregeln-ablaeufe.md) §3) |
+| RV-060 | 07, 08 | Price logic: ±5 % against reference price, discount order and types, minimum gross margin, tax rates, offers, partial deliveries ([42](../docs/42-geschaeftsregeln-ablaeufe.md) §3) |
 
 ### New ideas
 
@@ -11115,10 +11115,10 @@ Sections 1 to 9 show the status of the test from 5.12.2026 and remain unchanged.
 - MCP and APIs do not run over sedat, but as their own services; the substructure is a local clone of sedat parts (`sedat-kern`).
 - Delivery PWA only online, no local data; handover by QR code with signature of the recipient or parking with photo.
 - CurdCMS and other projects are not included (except for the external ticket system for tickets).
-- Customer account with all activities, purchases, receipts, tickets and devices with serial numbers, at least 7 years ([20]](../docs/20-kundenkonto.md)).
+- Customer account with all activities, purchases, receipts, tickets and devices with serial numbers, at least 7 years ([20](../docs/20-kundenkonto.md)).
 - Price comparison feeds and crawlers for market prices ([21](../docs/21-marketing.md), [07](../docs/07-import-preis.md); Packages of products with automatic pricing; compatibility check.
 - Public seals; the whole shop and documentary will be open source.
-- Newsletters and alarms with double opt-in, can be ordered at any time without a request; statistics from logs, no cookies except absolutely necessary ([22]](../docs/22-datenschutz.md)).
+- Newsletters and alarms with double opt-in, can be ordered at any time without a request; statistics from logs, no cookies except absolutely necessary ([22](../docs/22-datenschutz.md)).
 - Discounts per payment type, item, group and customer are visible everywhere; delivery forecast for product and shopping cart.
 - Data erasure and disposal: devices free of charge, PCs after effort.
 - Order interface for companies later via a signed MCP (O-31).
@@ -11126,7 +11126,7 @@ Sections 1 to 9 show the status of the test from 5.12.2026 and remain unchanged.
 
 #### 10.3 Answers to the information gaps
 
-Quantities, company data, customer mix (90 % companies), banks (EBICS, start with the savings bank), subscriptions and hosting, payment methods with non-payment lock and EU-OSS are available in [01]](../docs/01-anforderungen.md), [08](../docs/08-zahlung.md) and [19](../docs/19-abos-hosting.md) The The gaps L-01 to L-18 are planned in chapters 07 to 24. O-27 is clear: up to 100,000 € turnover per year (Wolfgang Preier, 6.12.2026).
+Quantities, company data, customer mix (90 % companies), banks (EBICS, start with the savings bank), subscriptions and hosting, payment methods with non-payment lock and EU-OSS are available in [01](../docs/01-anforderungen.md), [08](../docs/08-zahlung.md) and [19](../docs/19-abos-hosting.md) The The gaps L-01 to L-18 are planned in chapters 07 to 24. O-27 is clear: up to 100,000 € turnover per year (Wolfgang Preier, 6.12.2026).
 
 ### 11. Comparison with the common shop systems in Europe (starting from version 0.0.4)
 
@@ -11212,9 +11212,13 @@ Only after your decision the points are included in the plan (then version 0.5.3
 
 From version 1.0.1 on: Any change, no matter who it comes from (Wolfgang Preier or other examiner), is documented here with Who, What and When and gets the next version number (Patch + 1).
 
+### 1.0.42 – 2026-12-20
+
+OpenAI Codex. Clarified the access policy, corrected Markdown links and added a language coverage check.
+
 ### 1.0.41 – 2026-12-20
 
-Wolfgang Preier and OpenAI Codex. Local console management and WebAuthn binding, lock and escalation. English version as machine design.
+Wolfgang Preier and OpenAI Codex. Local console management and WebAuthn binding, lock and escalation. English version as a machine translation for review.
 
 ### 1.0.40 – 2026-12-20
 
@@ -11420,7 +11424,7 @@ Co-author: OpenAI Codex on behalf of Wolfgang Preier. Chapters 51 and 52 complem
 - **New open points** O-91 (time limits), O-92 (acceptance only after payment or acceptance). The Commission has also taken a number of measures to ensure that the aid is compatible with the common market.
 - **New document category [New features](../neuheiten/README.md) (Construction kit):** N-01 bound cash register, N-02 Journal with hybrid post-quantum seals, N-03 handover with data-free QR and passkey, N-04 two-stage B2B clearance, N-05 manufacturer duty work bench, N-06 simulators bank and parcel service, N-07 relapse contract, N-08 local AI with verified tools. Each document can be presented individually, with state of the art (research 9.12.2026), TRL, work packages, risks and license.
 - **New book version ["PPCShop simply explained"](../buch/README.md):** 20 chapters and glossary, each function explained for a school class, with "Merke" and questions; instruction for the e-book with Pandoc.
-- **New [source directory]](../quellen/README.md):** all sources of law `recht/quellen.tsv` with links to EUR-Lex and RIS, 39 technical sources (NIST FIPS 203/204, IETF-RFCs, W3C WebAuthn, PostgreSQL, Stripe, EBICS, ISO 20022, EPC-QR, Peppol, CycloneDX, OpenVEX, SLSA, Reproducible Builds, MCP, TRL and others), rules for new sources.
+- **New [source directory](../quellen/README.md):** all sources of law `recht/quellen.tsv` with links to EUR-Lex and RIS, 39 technical sources (NIST FIPS 203/204, IETF-RFCs, W3C WebAuthn, PostgreSQL, Stripe, EBICS, ISO 20022, EPC-QR, Peppol, CycloneDX, OpenVEX, SLSA, Reproducible Builds, MCP, TRL and others), rules for new sources.
 - Chapter 06: new types of events from chapter 47 added to the list of types (including: BESTELLUNG_ZURUECKGEZOGEN, BESTELLUNG_ERLOSCHEN, ZAHLUNG_ABGELAUFEN, ERSTATTUNG_AUSGEFUEHRT); vorhandene Namen wiederverwendet (KUNDE_ENTSPERRT, RUECKBUCHUNG_KARTE, PREIS_VEROEFFENTLICHT).
 - `gesamt/erzeugen.sh` records novelties, books and source indexes in the complete document.
 
@@ -11537,7 +11541,7 @@ Co-author: OpenAI Codex on behalf of Wolfgang Preier. Chapters 51 and 52 complem
 - **Services** (new chapter [37](../docs/37-servicedienste-ideen.md)): "PPC Digital Twin" (B2B subscription, proposal 19 €/month, quarterly report PDF/A with seal, draft offer), "Zero Touch reorder" via QR label on the device or shelf, AI offer configurator; R-46, R-47, O-70, O-71.
 - **Transfer stages** for customers without their own delivery rules: from 100 € free up to 30 min, from 200 € to 60 min, from 500 € to 2.5 h, otherwise 50 € per hour; travel time from the customer's place of business to Pilgrimsdorf without traffic jam; display "My delivery rule" in the customer account; read open in O-72; LIE-25 to LIE-29.
 - **Several carriers** (new chapter [38](../docs/38-mehrere-laeger-aufwand.md)): effort per range (input to quality control), recommendation of own warehouse plus distributors as external carriers; LAG-01 to LAG-06.
-- **Right:** State of reconciliation in the [Rechtsregister]](../recht/README.md); missing sources added (NISG 2026, UrhG § 42b, GütbefG, AZG, ArbVG, AVRAG); new obligations for storage media remuneration and manufacturer obligations when purchased from abroad, AWG when disposed of; **GTC templates** by WKO and FEEI in [24](../docs/24-rechtstexte.md)==References====External links==
+- **Right:** State of reconciliation in the [Rechtsregister](../recht/README.md); missing sources added (NISG 2026, UrhG § 42b, GütbefG, AZG, ArbVG, AVRAG); new obligations for storage media remuneration and manufacturer obligations when purchased from abroad, AWG when disposed of; **GTC templates** by WKO and FEEI in [24](../docs/24-rechtstexte.md)==References====External links==
 - **Schedule:** Week 0 to 21, six start stages; Start 3 delivery and live tracking (W17), Start 4 sales and companies (W20), Start 5 service services (W21); Apps and mPAY24 later.
 
 ### 1.0.1 – 2026-12-06
@@ -11649,3 +11653,5 @@ Shopware 6 CE with its own core services (Google Drive, discarded).
 ### 0.1 – 2026-12-04
 
 Odoo with AI aid module (pronounced).
+
+Update German and English documents together. Run `node tests/languages.mjs` to check coverage. Supply a Git reference to compare changes.

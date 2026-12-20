@@ -53,7 +53,7 @@ New in 1.0.5 (test RV-002, RV-003, RV-004, RV-013 to RV-017). Dieses Kapitel ers
 3. Plate above 85%, Journal application permanently rejected, time deviates over 2 s.
 4. At the touch of a button in the admin app.
 
-Only safe read paths remain active in the write stop. Cashier, payment and admin changes are blocked. If ppc-payhook cannot permanently secure an input, the service responds with **HTTP 503**. No success from RAM. Only after valid examination and permanently confirmed receipt with event ID follows 2xx. After re-start [Stripe repeats]](https://docs.stripe.com/webhooks) deduplicate and synchronize the failure window via the provider API. Missing or unclear transactions block the delivery concerned until clarification. Test off-08.
+Only safe read paths remain active in the write stop. Cashier, payment and admin changes are blocked. If ppc-payhook cannot permanently secure an input, the service responds with **HTTP 503**. No success from RAM. Only after valid examination and permanently confirmed receipt with event ID follows 2xx. After re-start [Stripe repeats](https://docs.stripe.com/webhooks) deduplicate and synchronize the failure window via the provider API. Missing or unclear transactions block the delivery concerned until clarification. Test off-08.
 
 **Manual change to D2 (output, target ≤ 1 h):**
 1. Set write stop.
@@ -117,7 +117,7 @@ u16 BE + UTF-8   geschaefts_ref (Belegnummer oder Vorgangsnummer, leer erlaubt)
 u32 BE + Bytes   payload_kanon (JSON nach RFC 8785, UTF-8)
 ```
 
-The hash-brake v1 remains unchanged. Treat existing supporting useful data and new schema versions separately, see [55]](55-technik-phase-1.md). Content rules: amounts as a whole cent in strings (`"12990"`), sets as strings, no floating point numbers, times as RFC-3339 strings in UTC, no plain text personal data (Ch. 39). A test file `journal/vektoren-v1.json` with 20 events and expected hashes belongs to the repository; ppc-core, ppc-ledger, ppc-verify and the customer test program they all have to pass.
+The hash-brake v1 remains unchanged. Treat existing supporting useful data and new schema versions separately, see [55](55-technik-phase-1.md). Content rules: amounts as a whole cent in strings (`"12990"`), sets as strings, no floating point numbers, times as RFC-3339 strings in UTC, no plain text personal data (Ch. 39). A test file `journal/vektoren-v1.json` with 20 events and expected hashes belongs to the repository; ppc-core, ppc-ledger, ppc-verify and the customer test program they all have to pass.
 
 **Relapse and unknown events:** An older version of the program may skip an unknown event type only if the type in the type directory is: `nur_information` The If a type changes stocks, claims or balances, the older version refuses to start; then a relapse is only possible with a compensation version (Ch. 36).
 

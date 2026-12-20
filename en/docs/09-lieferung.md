@@ -13,7 +13,7 @@
 | Pick-up in Pilgersdorf | all (except EU companies) | 0 € | Signature of the pick-up |
 | Austria package | outside the delivery area **and without exception every order below 100 € net** (except close-up area on request) | €25 + €10 per kg and package | Label, consignment number, proof of delivery of parcel service |
 
-No packages to EU countries. As consignor, the PPC parcel tax does not apply (threshold of € 100 million); if it is incurred during the purchase, it is part of the production price ([07]](07-import-preis.md)).
+No packages to EU countries. As consignor, the PPC parcel tax does not apply (threshold of € 100 million); if it is incurred during the purchase, it is part of the production price ([07](07-import-preis.md)).
 
 ## Delivery stages (default 7.12.2026)
 
@@ -41,7 +41,7 @@ Applies to: **Transport**, so all customers **without acceptance contract** (Dec
 
 ## Delivery page in the browser
 
-**Default (7.12.2026):** All mobile apps are moved to later ([25]](25-kunden-app.md)). The delivery is given **no app**, but a **simple website in the browser** (`konto.ppcshop.online/zustellung`), as well as the pages behind the QR code. The decision O-53 (native app with roll delivery) is therefore repealed.
+**Default (7.12.2026):** All mobile apps are moved to later ([25](25-kunden-app.md)). The delivery is given **no app**, but a **simple website in the browser** (`konto.ppcshop.online/zustellung`), as well as the pages behind the QR code. The decision O-53 (native app with roll delivery) is therefore repealed.
 
 What a browser can and cannot do determines the scope:
 
@@ -61,7 +61,7 @@ What a browser can and cannot do determines the scope:
 
 Different serial numbers block the transfer.
 
-**Labour law and data protection (8.12.2026: PPC already has employees, O-54):** Before employees use the delivery page with location, GPS recording and time recording require an operating agreement or without works council the consent of each employee (§ 96 and § 96a ArbVG, § 10 AVRAG) and information according to Art. 13 GDPR ([22]](22-datenschutz.md), O-54).
+**Labour law and data protection (8.12.2026: PPC already has employees, O-54):** Before employees use the delivery page with location, GPS recording and time recording require an operating agreement or without works council the consent of each employee (§ 96 and § 96a ArbVG, § 10 AVRAG) and information according to Art. 13 GDPR ([22](22-datenschutz.md), O-54).
 
 ## Handover and signature
 
@@ -71,7 +71,7 @@ Each package gets when packing **a solid QR label** (see "Labels" below). The QR
 
 | Who scans | What He Can See and Do |
 |---|---|
-| someone without permission (normal camera) | **Correction 1.0.5:** only PPC contact and note "log in for more" **No customer data** (no name, no address, no weight, no content). Name, address and mandatory information are printed on the shipping label. The package ID is random, revocable, and there is an additional one-time transfer code for the transfer ([41]](41-architektur-sicherheit-pruefung.md)Section 2 |
+| someone without permission (normal camera) | **Correction 1.0.5:** only PPC contact and note "log in for more" **No customer data** (no name, no address, no weight, no content). Name, address and mandatory information are printed on the shipping label. The package ID is random, revocable, and there is an additional one-time transfer code for the transfer ([41](41-architektur-sicherheit-pruefung.md)Section 2 |
 | **Country**, logged in to the browser with passkey (order ID) | the delivery of this package: handover, cancellation, withdrawal |
 | **Country**, logged in to the browser (package belongs to his account) | Confirm receipt, return later |
 
@@ -88,7 +88,7 @@ The same procedure shall apply to: **Packages via a package service** (the recip
 
 **Re-scan after delivery:** The page reports "This package has already been delivered.
 - **Cancel service** (only the delivery and/or delivery agents) PPC, z. B. In case of confusion; on the basis of the reasons; ENTRY_STORNATED, original remains visible in the journal)
-- **Return** (Recipient; starts return or return. Resignation, [10]](10-rueckgaben-guthaben.md); PAKET_ZURUECKGEGEBEN)
+- **Return** (Recipient; starts return or return. Resignation, [10](10-rueckgaben-guthaben.md); PAKET_ZURUECKGEGEBEN)
 
 ### Variants B and C (unchanged)
 
@@ -154,7 +154,7 @@ ppc-core forms tours per day, according to the postal code area and time window 
 | Code | QR code with error correction H (30%) so that the logo in the middle (up to 20% of the area) does not disturb readability |
 | Drivers and software | **Windows Driver from DYMO** set up on admin PCs, printers as network printer (TCP/IP) with fixed address; the **Admin app** (WPF) draws the label itself in 300 dpi (QR, logo, text) and prints via the normal Windows print interface (`System.Printing`) the paper format of the label inlaid; **DYMO Connect** is only needed for firmware updates and maintenance. No Linux driver is necessary, because only the admin app prints. |
 | Test | after printing, the admin app reads back the content of the label from its own print image (same QR content); printer status (offline, labels empty) appears in the admin app |
-| Network | Printers in their own network segment of devices, accessible only from admin PCs, without Internet access ([32]](32-selbstangriff-sicherheit.md)); Firmware status in the operating manual |
+| Network | Printers in their own network segment of devices, accessible only from admin PCs, without Internet access ([32](32-selbstangriff-sicherheit.md)); Firmware status in the operating manual |
 | Testing Material | Check adhesion and detachability of 11354 for cardboard, foil and case in week 10 |
 
 **Limit:** Package services require it **own shipping label** with her barcode. In the case of parcel shipping, the label of the parcel service is therefore also attached to the package. The PPC label is not working. The following shall be used for the purposes of this Regulation: B. Lithium battery characters) must also be visible as a separate character when sending a parcel; they can not only be represented by the QR code (O-56).

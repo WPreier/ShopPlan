@@ -2,7 +2,7 @@
 
 # 48 admin tasks, minimum stock and supplier choice
 
-Version 1.0.19 · new on 9. December 2026 · Specifications Wolfgang Preier from 9.12.2026, 13:33 and 14:04 o'clock. Supplemented [42](42-geschaeftsregeln-ablaeufe.md) (Sections 4 and 7), [47](47-ablaeufe-rueckfaelle.md) (A-06, A-13, A-26), [07](07-import-preis.md), [11](11-support-nachverfolgung.md) and [13](13-administration.md). Graph: [24 Supplier choice]](../../diagramme/24_lieferantenwahl.png).
+Version 1.0.19 · new on 9. December 2026 · Specifications Wolfgang Preier from 9.12.2026, 13:33 and 14:04 o'clock. Supplemented [42](42-geschaeftsregeln-ablaeufe.md) (Sections 4 and 7), [47](47-ablaeufe-rueckfaelle.md) (A-06, A-13, A-26), [07](07-import-preis.md), [11](11-support-nachverfolgung.md) and [13](13-administration.md). Graph: [24 Supplier choice](../../diagramme/24_lieferantenwahl.png).
 
 > **Binding (since 1.0.18):** Where this chapter and earlier chapters differ, this chapter applies. This is particularly true of the procurement rule in Chapter 42, Section 4: **Supplier category** Come on, now **before** The price.
 
@@ -14,7 +14,7 @@ Three requirements of 9.12.2026 are linked:
 2. **Each item has a stock rule**: a minimum stock level per warehouse, or the indication that it is sufficient if an approved supplier has stock.
 3. **Suppliers have categories** (preferably, only if necessary, avoid). Orders are ordered in this order. If a supplier refuses, the shop automatically selects the next one and submits the rejection to the admin. No response within 24 hours and "no more supplier" is also submitted to the admin by the shop; "no more supplier" is decided by the admin (since 1.0.19).
 
-Terms: **Supplier** here is called every distributor or dealer, with whom PPC buys. **Approved** is a supplier of an item if the assignment of dealer item is confirmed ([07]](07-import-preis.md)) and the supplier is not blocked.
+Terms: **Supplier** here is called every distributor or dealer, with whom PPC buys. **Approved** is a supplier of an item if the assignment of dealer item is confirmed ([07](07-import-preis.md)) and the supplier is not blocked.
 
 ## 2. Page "Open Points" (Admin Tasks)
 
@@ -35,7 +35,7 @@ The same list is available as a website `admin.ppcshop.online/offene-punkte` ==R
 | What to do | The possible decisions as buttons (e.g. "Reject, "" Reject, "Reorder, "" Release, " " |
 | Deadline | Time to decide when and what happens automatically after that |
 | Priority | normal, urgent (deadline in less than 1 working day or customer waiting), critical (legal deadline, security) |
-| Admin Level | which stage the decision needs ([41]](41-architektur-sicherheit-pruefung.md)) |
+| Admin Level | which stage the decision needs ([41](41-architektur-sicherheit-pruefung.md)) |
 | IT ticket | **IT Ticket ID** from the IT ticket system, displayed as a link "IT-Ticket &lt; ID&gt; |
 | Status | The following are the reasons for the failure of the decision: B. Customer canceled himself) |
 
@@ -98,7 +98,7 @@ Every stockable item gets **Per warehouse** a storage rule (schema) `lager`Table
 | **Minimum storage** | PPC keeps the article in stock itself. If the **Free stock** (stock minus reservations and fixed assignments) under the minimum stock level, the open point "minimum stock" was created. | Minimum stock levels (≥ 1), target stock for reordering, packaging unit |
 | **Externally sufficient** | PPC does not have its own stock. It is sufficient to: **at least one approved supplier** a warehouse position > 0. | – (minimum bearing level 0) |
 
-A new article is just **Available** ([13](13-administration.md)), if for each **Active sales warehouses** a stock rule is entered (a pure spare part depot with `verkauf = false` does not need any; as implemented in PPCShop 0.6.0). There is currently a camp (SV-16); other carriers get their own rule ([38]](38-mehrere-laeger-aufwand.md)). Services, subscriptions and packages have no stock rules; packages inherit the availability of their components.
+A new article is just **Available** ([13](13-administration.md)), if for each **Active sales warehouses** a stock rule is entered (a pure spare part depot with `verkauf = false` does not need any; as implemented in PPCShop 0.6.0). There is currently a camp (SV-16); other carriers get their own rule ([38](38-mehrere-laeger-aufwand.md)). Services, subscriptions and packages have no stock rules; packages inherit the availability of their components.
 
 ### 3.2 What the customer sees (availability, K-07)
 
@@ -264,7 +264,7 @@ Packages: If a component of a package fails, it affects the whole package line; 
 | RF-32 | No supplier anymore, admin doesn't decide 2 working days | Priority critical after 1 working day, mail to Wolfgang; after 2 working days delay mail to the customer; no cancellation |
 | RF-33 | Admin does an open point | IT-Ticket automatically closed and "completed"; IT-Ticket-ID with link in the admin-action, in the order file and in the journal |
 
-The simulators in ShopTest get a **Virtual Distributor** (accept, reject, partially confirm, remain silent), according to the same model as bank and parcel service ([31]](31-schnittstellentests-risiko.md)).
+The simulators in ShopTest get a **Virtual Distributor** (accept, reject, partially confirm, remain silent), according to the same model as bank and parcel service ([31](31-schnittstellentests-risiko.md)).
 
 ## 8. Decisions and open points
 
@@ -277,7 +277,7 @@ The simulators in ShopTest get a **Virtual Distributor** (accept, reject, partia
 
 ## 9. Transposition
 
-Module week 4 (catalogue, import, price) for categories, stock rules, selection rules and virtual distributor; week 5 (admin app) for the page "Open points" with ticket as frame growing with each expiration; week 9 (cash) for K-07 as well as rejection, change and customer notification ([17]](17-umsetzungsplan.md)).
+Module week 4 (catalogue, import, price) for categories, stock rules, selection rules and virtual distributor; week 5 (admin app) for the page "Open points" with ticket as frame growing with each expiration; week 9 (cash) for K-07 as well as rejection, change and customer notification ([17](17-umsetzungsplan.md)).
 
 **State of implementation (1.0.29, PPCShop 0.6.0, document `docs/lager-kompat.md`):**
 

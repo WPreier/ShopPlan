@@ -14,7 +14,7 @@
 
 Phase 1 only by personal release, from phase 2 company registration and registration, from phase 3 public private customer registration including running customership. See [53].](53-vertriebsphasen.md). Differences arise only from the rules in the background.
 
-**Order only with confirmed account (SV-01, 6.12.2026):** Private by admin, WhatsApp or AI call; company by admin, WhatsApp or UID. The paths are displayed exactly as follows ([35]](35-verkauf-firmenfunktionen.md)).
+**Order only with confirmed account (SV-01, 6.12.2026):** Private by admin, WhatsApp or AI call; company by admin, WhatsApp or UID. The paths are displayed exactly as follows ([35](35-verkauf-firmenfunktionen.md)).
 
 ## Company accounts with multiple users
 
@@ -33,7 +33,7 @@ Other company functions:
 - Frame conditions and payment method discounts per company
 - Reordering of previous orders and packages
 - **Lists of items and orders** with own number `<Kundennummer>-L-<n>` (SV-04)
-- **Budget** (0, per employee and month, per company and month) with approval by decision-makers, customer admin or PPC admin (equivalent, SV-05, [35]](35-verkauf-firmenfunktionen.md))
+- **Budget** (0, per employee and month, per company and month) with approval by decision-makers, customer admin or PPC admin (equivalent, SV-05, [35](35-verkauf-firmenfunktionen.md))
 - Packing stations as delivery address for parcel shipping (SV-23)
 - later: signed MCP ordering interface (O-31)
 
@@ -51,8 +51,8 @@ Each account can understand everything as long as it exists; documents up to the
 | Orders | all orders with timeline, positions, prices, discounts |
 | Support | Invoices, e-invoices, credits, delivery notes, proof of delivery, reminders, deletion protocols as download |
 | Contracts | subscriptions, hosting, colocation with term, notice period, invoices; cancel with one click |
-| Equipment | each purchased device and each colocation device with: **Serial number**, date of purchase, supplier (internal), **Article 3**, manufacturer's guarantee, **Update period**, associated tickets and complaints; reminder before the end of the warranty; **Foreign equipment and existing installations** with date of purchase, source (dealer, receipt) and **Maintenance contracts** (provider, performance, duration); additional source support for the installation directory; reorder codes ([37]](37-servicedienste-ideen.md)) |
-| **My delivery rule** | per delivery address Zip code, travel time to Pilgrim's Village, applicable delivery relays or own delivery rules, costs at 100, 200 and 500 € of goods value; mail with each change ([09]](09-lieferung.md)) |
+| Equipment | each purchased device and each colocation device with: **Serial number**, date of purchase, supplier (internal), **Article 3**, manufacturer's guarantee, **Update period**, associated tickets and complaints; reminder before the end of the warranty; **Foreign equipment and existing installations** with date of purchase, source (dealer, receipt) and **Maintenance contracts** (provider, performance, duration); additional source support for the installation directory; reorder codes ([37](37-servicedienste-ideen.md)) |
+| **My delivery rule** | per delivery address Zip code, travel time to Pilgrim's Village, applicable delivery relays or own delivery rules, costs at 100, 200 and 500 € of goods value; mail with each change ([09](09-lieferung.md)) |
 | Reports | Quarterly reports "IT-Security and Update Report" (Abo System Directory) with Seal and Test Link |
 | Tickets | List of tickets from the ticket system with status and link |
 | Payments | open items, customer balances with movements, mandates, deposited account for remittances, order limit |
@@ -63,7 +63,7 @@ The device file is created from the journal (unit, serial number, sale, handover
 
 ## Storage
 
-**Decided 7.12.2026 (O-78, Wolfgang Preier):** The only rules applicable are the data classes and the ten rules of [39]](39-datenklassen-loeschung.md). For the customer account, this means:
+**Decided 7.12.2026 (O-78, Wolfgang Preier):** The only rules applicable are the data classes and the ten rules of [39](39-datenklassen-loeschung.md). For the customer account, this means:
 
 - The file shows everything as long as the account is in place; documents up to the end of their legal period (7 years, OSS 10 years). Life only if the customer chooses "Lifelong customer records".
 - **Delete application** (in the account with passkey or in writing): open orders, contracts, open items and balances are displayed and completed beforehand (credit is transferred back). Account, user, passkeys, addresses, lists, system directory, alarms, delivery rules and bank details (class B) and short-lived data (class C) are deleted immediately. The documents and journal (class A) are: **locked**; the assignment `customer_ref` → Customer remains blocked until the end of the longest period. The customer receives a confirmation with the list of what is deleted and what is blocked by when.

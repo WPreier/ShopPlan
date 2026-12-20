@@ -4,7 +4,7 @@
 
 Co-authors: OpenAI Codex (1.0.31), Claude (1.0.33), Google Antigravity (Gemini) (1.0.35) · 16.12.2026 · Proposal for [17](17-umsetzungsplan.md), [51](51-abnahme.md) and [54](54-tiefenpruefung-benchmark-ki-plan.md)
 
-> **Amended 1.0.33 (requirement Wolfgang Preier, 16.12.2026):** The six international role models and the chat pilot P-05 are now as an idea **X-11** in [Extension catalogue](43-erweiterungskatalog.md), at least after phase 3 (public private shop). Test protocols are not completed by hand: The automatic total test ([26]](26-gesamttest.md)) examines all scenarios themselves and reports only deviations.
+> **Amended 1.0.33 (requirement Wolfgang Preier, 16.12.2026):** The six international role models and the chat pilot P-05 are now as an idea **X-11** in [Extension catalogue](43-erweiterungskatalog.md), at least after phase 3 (public private shop). Test protocols are not completed by hand: The automatic total test ([26](26-gesamttest.md)) examines all scenarios themselves and reports only deviations.
 
 ## Automatic roll samples on staging
 
@@ -25,7 +25,7 @@ Every customer-related path automatically with keyboard operation, focus check, 
 
 **Wolfgang Preier (16.12.2026):** Test protocols are not completed by hand. An automatic test checks everything itself and only reports if something doesn't fit.
 
-1. **The goal for the respective release is an automatic test per scenario.** Each ID from [the catalogue]](../tests/szenarien.md) is in the corresponding test in PPCShop (module and database tests) or ShopTest (total flow, simulators). A PR with new function brings the tests for their IDs with it; missing cases are added to the catalogue before implementation. For every way success, demolition, unauthorized role, repetition, failure and resumption.
+1. **The goal for the respective release is an automatic test per scenario.** Each ID from [the catalogue](../tests/szenarien.md) is in the corresponding test in PPCShop (module and database tests) or ShopTest (total flow, simulators). A PR with new function brings the tests for their IDs with it; missing cases are added to the catalogue before implementation. For every way success, demolition, unauthorized role, repetition, failure and resumption.
 2. **Disconnect test references and test results.** `node tests/abdeckung.mjs ../PPCShop ../ShopTest` counts only ID-traces in separate test sources. The 1.0.35 catalogue contains the corrected index 22 of 476 IDs, 19 of which are A-IDs. BEL-08 was only in UBL's product code, ADM-02/03 were parts of A-ADM-02/03, P-01 came from an example generator. With ten additional A-cases in 1.0.36, it is 22 of 486 and 19 of 416. For stands see [55](55-technik-phase-1.md). In 1.0.37 after updating the smoke and safety cases, there are 22 out of 499, 19 out of 429 A cases. A hit, also in a test comment, does not prove a successful execution. Only the CI run is part of the respective ID and build version.
 3. **Run.** For each PR the affected tests (CI), every night and before each release the full total test against staging. Result as a machine-readable report with build ID, plan and code commit; evidence without secrets, references instead of customer data.
 4. **Report to Wolfgang only if there is a deviation.** Green: no message, only entry on the status page ([33](33-ueberwachung-statusseite.md)). Red or new gap in an active function: a ticket or mail with ID, expected and observed result, screenshot or mail. Log and the causing commit. Errors result in reproducible regression test, correction and rerun.
@@ -33,7 +33,7 @@ Every customer-related path automatically with keyboard operation, focus check, 
 
 ## Schedule for a releasing person
 
-The following initial calendar is based on the scenarios in Chapter 54 and the dependencies from [55]](55-technik-phase-1.md) Page 364 AP-10 is AP-5 and AP-6. The older dates are comparative.
+The following initial calendar is based on the scenarios in Chapter 54 and the dependencies from [55](55-technik-phase-1.md) Page 364 AP-10 is AP-5 and AP-6. The older dates are comparative.
 
 Acceptance from 04.01.2027 per week 20 hours by Wolfgang for examination and approval. Of which 8 hours of technical and technical inspection, 6 hours of inspection of deviation reports and real partner samples, 2 hours of partner, 4 hours of reserve. AI writes code, migrations, tests, documentation and relapse instructions. Maximum one risky PR in decrease, another in preparation. The target values are calculated after four weeks on the basis of actual cases and rework.
 
@@ -56,7 +56,7 @@ The previous capacity sample for manual initial samples (approximately 150 hours
 
 ### Supplement 1.0.35 · Control with 100% AI coding and a person checking
 
-The in-depth examination of this schedule and schedule in [54 Section 4]](54-tiefenpruefung-benchmark-ki-plan.md) contains the following proposals under O-112. The legal deadlines are independent of this:
+The in-depth examination of this schedule and schedule in [54 Section 4](54-tiefenpruefung-benchmark-ki-plan.md) contains the following proposals under O-112. The legal deadlines are independent of this:
 
 1. **Three-stage risk review gate against self-audit bias:** As code and tests are written by AI, standard PRs (Level B) undergo an independent cross-model review; security and financial-critical PRs (Level C: `SECURITY DEFINER`, crypto, payment, Auth/Admin levels, migrations, CRA-Meldeweg) go individually through Wolfgang's depth examination.
 2. **Additional fixed dates and infrastructure buffers:** Der **BattVO Day 18.02.2027** (Removability / battery pass) and CRA Scope (O-43) are fixed in the lead Q1 2027. Because of open week 1/2 infrastructure in `PPCShop/docs/stufe-0.md` (Staging, D2, WORK, TSA) is realistically to schedule +3 weeks of buffers for level 0 (end of April 2027 at 20 h/week); a second scenario for **10–12 h/week** in the current IT everyday life is listed in [54 Section 4.4](54-tiefenpruefung-benchmark-ki-plan.md).

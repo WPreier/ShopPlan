@@ -2,9 +2,9 @@
 
 # 45 Packaging Regulation (PPWR) complete
 
-> **Neu in 1.0.10 (8.12.2026).** The specification of Wolfgang Preier (8.12.2026, 16:59): "Construction in any case the complete PPWR with all necessary processes and workflows, even if this is exposed to small companies." Basis: Regulation (EU) 2025/40 (applies from 12.8.2026), in Austria supplemented by AWG 2002 and the Packaging Ordinance 2014 (until adaptation), in Germany by the VerpackG (for distance sales to Germany). Exceptions to micro-enterprises (e.g. reusable targets and empty space) are implemented in the system, but the obligations are nevertheless fulfilled ([44]](44-herstellerpflichten-konformitaet.md), Principle 2).
+> **Neu in 1.0.10 (8.12.2026).** The specification of Wolfgang Preier (8.12.2026, 16:59): "Construction in any case the complete PPWR with all necessary processes and workflows, even if this is exposed to small companies." Basis: Regulation (EU) 2025/40 (applies from 12.8.2026), in Austria supplemented by AWG 2002 and the Packaging Ordinance 2014 (until adaptation), in Germany by the VerpackG (for distance sales to Germany). Exceptions to micro-enterprises (e.g. reusable targets and empty space) are implemented in the system, but the obligations are nevertheless fulfilled ([44](44-herstellerpflichten-konformitaet.md), Principle 2).
 
-> **Ab 1.0.25:** Control check, product pass, PPWR calculation, EPR sum, product monitoring and ENISA design takes over CRADiPa via interfaces; see [50]](50-cradipa-anbindung.md) Section 2, which parts of this chapter are therefore omitted (O-106, Decided 10.12.2026).
+> **Ab 1.0.25:** Control check, product pass, PPWR calculation, EPR sum, product monitoring and ENISA design takes over CRADiPa via interfaces; see [50](50-cradipa-anbindung.md) Section 2, which parts of this chapter are therefore omitted (O-106, Decided 10.12.2026).
 
 ## 1 rolls of PPC after PPWR
 

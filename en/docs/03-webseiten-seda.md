@@ -4,11 +4,11 @@
 
 **Version reference 16.12.2026:** For the entrance sedat 0.3.1 (d1f7d41) is the tested source level. From 0.2.11, rates are limited per route. Older data document earlier expansions. Prove the active version and configuration before release. The static backend seda is versioned separately.
 
-> **Binding (since 1.0.5):** The price charged in the shopping cart and the cash register is binding; each page bears price version and time. "Without JavaScript, the price applies to catalog, search, shopping cart, revocation and account reading (Progressive Enhancement); passkeys, payment pages and delivery page need JavaScript ([42]](42-geschaeftsregeln-ablaeufe.md)Sections 3 and 9).
+> **Binding (since 1.0.5):** The price charged in the shopping cart and the cash register is binding; each page bears price version and time. "Without JavaScript, the price applies to catalog, search, shopping cart, revocation and account reading (Progressive Enhancement); passkeys, payment pages and delivery page need JavaScript ([42](42-geschaeftsregeln-ablaeufe.md)Sections 3 and 9).
 
 ## Production of pages
 
-1. **Content and right-hand side** (Start, Imprint, GTC, Data Protection, Cancellation Notice, Counselor) are listed as markdowns in the repository PPCShop (`inhalte/`). Every change is versioned with it. For legal texts, this is also proof of the text when it was applicable ([24]](24-rechtstexte.md)).
+1. **Content and right-hand side** (Start, Imprint, GTC, Data Protection, Cancellation Notice, Counselor) are listed as markdowns in the repository PPCShop (`inhalte/`). Every change is versioned with it. For legal texts, this is also proof of the text when it was applicable ([24](24-rechtstexte.md)).
 2. **Catalogue pages** (category, product, package, comparison) `ppc-sitegen` from PostgreSQL. Trigger:
    - PREIS_VEROEFFENTLICHT
    - Stock or supply forecast above or below a threshold
@@ -87,7 +87,7 @@ Without charging if necessary, Edge-VM needs to **about 32 GB memory** (O-18). W
 | Reload fail-closed via admin socket, or `SIGHUP` | ppc-pubd triggers the reload after it has tested the new generation |
 | only compounds of `trust.allowed_peers`, only private addresses | only sedat may access |
 | MIME type from the file extension (`mime_guess`), text formats with `charset=utf-8` | `.glb`, `.webp`, `.avif`, `.woff2`, `.webmanifest` will be checked in week 7; formats without suitable type will not be used |
-| Prometheus indicators on your own loopback lister | Monitoring ([16]](16-betrieb.md)) |
+| Prometheus indicators on your own loopback lister | Monitoring ([16](16-betrieb.md)) |
 | hardened systemd unit with watchdog | Taken over |
 
 ### What is missing and how the shop handles it

@@ -7,7 +7,7 @@
 ## Principles
 
 1. **Static, which can be static.** Catalogue, content and right pages as well as media supplies seda behind sedat.
-2. **sedat is the only public entrance** (O-60). All names run over sedat, which distributes by name and path on upstream pools; the services do not have ports accessible from the Internet. `sedat-kern` is a versioned common Crate from the sedat repository for internal TLS connections ([28]](28-eingang-sedat-cluster.md), [41](41-architektur-sicherheit-pruefung.md)).
+2. **sedat is the only public entrance** (O-60). All names run over sedat, which distributes by name and path on upstream pools; the services do not have ports accessible from the Internet. `sedat-kern` is a versioned common Crate from the sedat repository for internal TLS connections ([28](28-eingang-sedat-cluster.md), [41](41-architektur-sicherheit-pruefung.md)).
 3. **Core services are never public.** They are only accessible from the internal network.
 4. **No own PKI.** Servers are identified with Let's Encrypt certificates, people with passkeys, services with private secrets (HMAC signed requests).
 5. **Everything is open source.** Security is based on secrets and keys, not hidden code.
@@ -21,7 +21,7 @@
 | `sedat-kern` | **versioned common Crate from the sedat repository** (no local clone, correction 1.0.5): TLS with aws-lc-rs, ACME DNS-01, limits, lock, audit log, Prometheus | Rust-Crate in the PPCShop-Workspace | new (taken from sedat) |
 | `ppc-edge` | a program with modules: account, shopping cart, checkout, search, prices/storage, revocation, return, alarms, newsletter, delivery, sign page for recipients | Rust, per module of own lister possible | new |
 | `ppc-payhook` | ==References== Notifications of payment service providers; own process, sufficient `ppc-pay` continue | Rust | new |
-| `ppc-pay` | **Payment API**: only interface from ppc-core to online payments; talks about Unix socket and JSON with one plugin per payment service provider ([08]](08-zahlung.md)) | Rust | new, specification 7.12.226 |
+| `ppc-pay` | **Payment API**: only interface from ppc-core to online payments; talks about Unix socket and JSON with one plugin per payment service provider ([08](08-zahlung.md)) | Rust | new, specification 7.12.226 |
 | Payment plugins | `pay-stripe` for corporate credit cards (phase 2) and card, klarna and PayPal (phase 3); no mPAY24 (O-108), `pay-sim` for tests. Per process own permissions. |
 | `ppc-mcp` | public MCP server, anonymous; own process | Rust | new |
 | `ppc-pubd` | accepts signed page generations, switches over, triggers seda reload | Rust | new |
@@ -34,14 +34,14 @@
 | `ppc-verify` | independent examination of journal, seals, documents, views; publicly usable | Rust, separate code | new |
 | `ppc-feed-*` | The company is a member of the company. Format | Rust, systemd-Timer | new |
 | `ppc-crawl` | Market prices of suppliers, portals, competitors | Rust, systemd-Timer | new |
-| Customer app iOS / Android | native surfaces (SwiftUI, Jetpack Comose) over `ppc-app-kern` (Rust, UniFFI); only for `konto.ppcshop.online` (API and/or MCP), thus replaceable ([25]](25-kunden-app.md)) | Swift, Kotlin, Rust | **Later** (Default 7.12.226); Technology decided 6.12.2026 (O-50) |
+| Customer app iOS / Android | native surfaces (SwiftUI, Jetpack Comose) over `ppc-app-kern` (Rust, UniFFI); only for `konto.ppcshop.online` (API and/or MCP), thus replaceable ([25](25-kunden-app.md)) | Swift, Kotlin, Rust | **Later** (Default 7.12.226); Technology decided 6.12.2026 (O-50) |
 | `ppc-sitegen` | Catalogue pages, feeds for price comparison, sitemap, signed manifest | Rust | new |
 | `ppc-docgen` | PDF/A-3b from templates (invoice, credit, delivery note, confirmation) with **E-bill embedded** (Factur-X/CII and ebInterface 6.1), plus Peppol UBL | Rust, Type as Library | new |
 | `ppc-peppol` | Adapter to ecosio: send e-invoices, collect status and receipt invoices ([12](12-buchfuehrung-bmd.md)) | Rust, part of ppc-core | new |
-| `ppc-route` | Route service with Valhalla and OSM data Central Europe, only internally, via the interface `RoutePlanner` Exchangeable ([28]](28-eingang-sedat-cluster.md)) | Valhalla (C++), adapter in Rust | new |
-| `ppc-probe` | active samples, public status page `status.ppcshop.online` with green/orange/red ([33]](33-ueberwachung-statusseite.md)) | Rust | new |
-| `ppc-ki` | only place to visit local AI (ollama): Search with RAG, accompanying texts for offers and releases, read mail orders, mail templates, accessory suggestions ([34]](34-ki-lokal.md)) | Rust; ollama on its own KI-VM with GPU | new |
-| `ppc-spiegel` | local backup of all stocks on Wolfgang's PC, independent of GitHub ([30]](30-lokale-sicherung.md)) | PowerShell | new |
+| `ppc-route` | Route service with Valhalla and OSM data Central Europe, only internally, via the interface `RoutePlanner` Exchangeable ([28](28-eingang-sedat-cluster.md)) | Valhalla (C++), adapter in Rust | new |
+| `ppc-probe` | active samples, public status page `status.ppcshop.online` with green/orange/red ([33](33-ueberwachung-statusseite.md)) | Rust | new |
+| `ppc-ki` | only place to visit local AI (ollama): Search with RAG, accompanying texts for offers and releases, read mail orders, mail templates, accessory suggestions ([34](34-ki-lokal.md)) | Rust; ollama on its own KI-VM with GPU | new |
+| `ppc-spiegel` | local backup of all stocks on Wolfgang's PC, independent of GitHub ([30](30-lokale-sicherung.md)) | PowerShell | new |
 | `ppc-bank` | Bank files: chamt.053/054 read in, pain.008 and pain.001 generate; until 2027 file exchange via George, then EBICS (O-14, O-87): kamt.053/054 pick up, pain.008 (last copy) and pain.001 (refunds) submit | Rust | new |
 | `ppc-buerf` | BuErf package per month | Rust | new |
 | `ppc-stats` | Statistics from logs, without cookies | Rust | new |
@@ -49,7 +49,7 @@
 | PostgreSQL | System of Record | Linux | new |
 | Redis | **No takeoff (decided O-80)**; meetings, baskets, tokens in PostgreSQL | Linux | later if necessary |
 | PPC Admin | Administration | Windows, WPF, .NET 10 | new |
-| Page | Delivery ID with passkey, tours, scan, handover, password safe (passkey-PRF), time recording with GPS, location every 5 minutes with open page ([09]](09-lieferung.md)) | Browser, part of ppc-edge | new, specification 7.12.226 |
+| Page | Delivery ID with passkey, tours, scan, handover, password safe (passkey-PRF), time recording with GPS, location every 5 minutes with open page ([09](09-lieferung.md)) | Browser, part of ppc-edge | new, specification 7.12.226 |
 | Ticket system | Tickets | existing external product | general ticket interface in both directions with HMAC ([11](11-support-nachverfolgung.md)) |
 | `ppc-testclient`, `ppc-test-mcp` | automatic and AI-based tests | Rust | new |
 
@@ -116,15 +116,15 @@ Edge-VM has neither database access nor core services secrets except for its own
 | ADR-23 | All processes are stateless, work on queues in PostgreSQL, individual services with ladder selection via advisory locks; 1 to m inputs, 1 to n data storage ([27](27-skalierung-nm.md)) | Default; horizontally expandable without additional systems |
 | ADR-24 | Total test in own repository, only by public means, before each rollout ([26](26-gesamttest.md)) | Default |
 | ADR-25 | Public transparency and CRA-side without registration, contents are free of public service; legal texts only as a reference ([29](29-transparenz-cra.md)) | Default |
-| ADR-26 | No part of the system is attached to GitHub alone; complete mirror on Wolfgang's PC ([30]](30-lokale-sicherung.md)) | Default |
+| ADR-26 | No part of the system is attached to GitHub alone; complete mirror on Wolfgang's PC ([30](30-lokale-sicherung.md)) | Default |
 | ADR-27 | Each external interface has a simulator; smoke test of all functions after each change ([31](31-schnittstellentests-risiko.md)) | Default |
 | ADR-28 | Route service as own internal service, not in sedat ([28](28-eingang-sedat-cluster.md)) | smallest attack surface at the entrance, interchangeable |
 | ADR-29 | Public status page outside of your own data center ([33](33-ueberwachung-statusseite.md)) | must go just when the shop fails |
-| ADR-30 | Cryptography: first always the strongest (hybrid PQC), classical relapse only where a remote site cannot yet, every relapse is counted ([14]](14-sicherheit-pqc.md)) | Default O-13 |
-| ADR-31 | Local AI (ollama) without customer data to third parties; AI does not charge prices and does not act itself ([34]](34-ki-lokal.md)) | Default; Data protection, traceability |
+| ADR-30 | Cryptography: first always the strongest (hybrid PQC), classical relapse only where a remote site cannot yet, every relapse is counted ([14](14-sicherheit-pqc.md)) | Default O-13 |
+| ADR-31 | Local AI (ollama) without customer data to third parties; AI does not charge prices and does not act itself ([34](34-ki-lokal.md)) | Default; Data protection, traceability |
 | ADR-32 | Processes as state models in the code, from this sequence view, documentation and tests ([35](35-verkauf-firmenfunktionen.md)) | Standard SV-19 |
 | ADR-33 | Payment divided into two: payment API in Rust, plugins per provider in any language via a versioned local protocol ([08](08-zahlung.md)) | Stripe according to O-108, change of provider without change at the core |
-| ADR-34 | Release cycle by error class; each update with relapse to the previous version (expand/contract, forward-friendly journal) ([36]](36-release-zyklus-rueckfall.md)) | Default 7.12.226 |
+| ADR-34 | Release cycle by error class; each update with relapse to the previous version (expand/contract, forward-friendly journal) ([36](36-release-zyklus-rueckfall.md)) | Default 7.12.226 |
 | ADR-35 | Delivery and QR pages only in the browser, no mobile app to start ([09](09-lieferung.md)) | Default 7.12.226 |
 | ADR-36 | **Decided 17.12.2026, Wolfgang Preier.** Asynchronous front pages and visitor accesses, synchronous core for booking, journal and receipts. Fixed pool, limited queue and hard time limits for database and services. Migration only via ppc-db. | AP-10, measurement criteria in [56](56-konsistenz.md) |
 | ADR-20 | Dismissed: Shopware, Odoo, WooCommerce, Shopify, nopCommerce, MS SQL Server, any kind of VPN in the shop (the office VPN for admin remote access is not part of the shop, O-30), own PKI, offline delivery page, CurdCMS integration, guest order, CSV order by mail (CSV upload to your shopping cart is allowed, O-84), route business, marketplaces, rent and leasing | See versions 0.2 to 0.4.1 and review |

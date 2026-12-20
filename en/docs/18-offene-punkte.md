@@ -14,7 +14,7 @@
 | O-08 | Wholesale trade in own deliveries abroad | WKO | V-05 |
 | O-09 | **Architecture decided 17.12.2026.** MinIO local plus EU copy with Object Lock Compliance for seven years. The offerers, region, contract and D4 acceptance are open in accordance with Chapter 40. | Wolfgang | before stage 0 |
 | O-12 | **Decided 17.12.2026.** H-2 hybrid according to ADR-36. AP-10 checks the borders, the own migration course remains. | Wolfgang Preier | decided |
-| O-13 | ~~Windows TLS hybrid? ~~~ **Decided 6.12.2026:** first always PQC, relapse to classically built and counted until all remote sites are switched ([14]](14-sicherheit-pqc.md)), test of the Windows page in week 1. **As of 1.0.9:** Windows 11 24H2/25H2 can be used as X25519MLKEM768 since 26.5.2026, but must be enabled by group policy (Ch. 14) | Test Week 1 | – |
+| O-13 | ~~Windows TLS hybrid? ~~~ **Decided 6.12.2026:** first always PQC, relapse to classically built and counted until all remote sites are switched ([14](14-sicherheit-pqc.md)), test of the Windows page in week 1. **As of 1.0.9:** Windows 11 24H2/25H2 can be used as X25519MLKEM768 since 26.5.2026, but must be enabled by group policy (Ch. 14) | Test Week 1 | – |
 | O-14 | EBICS at the savings bank: types of order, costs per direct debit; **organized Wolfgang Preier 2027** | Wolfgang Preier | 2027 |
 | O-15 | Package service and interface; **organized Wolfgang Preier 2027** | Wolfgang Preier | 2027 |
 | O-18 | Edge VM memory after measuring the real media size; **Later** (8.12.2026) | Measurement | Later |
@@ -57,9 +57,9 @@
 | O-55 | Route planner **Decided 6.12.2026: Valhalla** as own internal service, OSM data Central Europe local, interface `RoutePlanner` ([28](28-eingang-sedat-cluster.md)) | internal | Week 17 |
 | O-56 | Package shipment: own label of the parcel service and dangerous label (lithium batteries) next to the QR label | Package Service, WKO | V-06 |
 | O-57 | ~~Mac for the iOS simulator~~ **decided 6.12.2026: Mac mini**; **8.12.2026: Contents of the later app package** | Wolfgang Preier | later, with the app |
-| O-58 | PostgreSQL does not fail **new 1.0.5:** Assumption is not applicable; failure model with synchronous standby node, write stop and manual change ([40]](40-ausfallmodell-integritaet.md)); see location O-81 | – | replaced |
+| O-58 | PostgreSQL does not fail **new 1.0.5:** Assumption is not applicable; failure model with synchronous standby node, write stop and manual change ([40](40-ausfallmodell-integritaet.md)); see location O-81 | – | replaced |
 | O-59 | ~~Repository for the overall test~~ **Done at 6.12.2026:** Repository `ShopTest` created | – | Done |
-| O-60 | ~~Eingang~~ **Decided 6.12.2026:** sedat becomes central entrance; Wolfgang expands sedat to secure n:m IP frontend proxy ([28]](28-eingang-sedat-cluster.md)) | – | Done |
+| O-60 | ~~Eingang~~ **Decided 6.12.2026:** sedat becomes central entrance; Wolfgang expands sedat to secure n:m IP frontend proxy ([28](28-eingang-sedat-cluster.md)) | – | Done |
 | O-61 | ~~sedat-extension to n:m-proxy~~ **Done at 8.12.2026:** tested at the time 0.2.10, current reference level 0.3.1, 220 tests green; S-01 to S-06 implemented, deviations and rules for the PPC configuration in chapter 28; rest see O-86 | Wolfgang Preier | Done |
 | O-62 | ~~Hosting as a service~~ **clarified 6.12.2026:** stays in the shop; calculation **Later** | Wolfgang Preier | Later |
 | O-63 | ~~Externe VM~~ **Decided 8.12.2026:** available, PPC has its own external server; status page and samples run there | – | Done |
@@ -93,20 +93,20 @@
 | O-91 | Time limits of the processes **Decided 9.12.2026, 01:04:** Session active, maximum 12 hours; cash level 30 min; stripe 30 min; online order 24 h; prepayment 3 working days; PPC release 2 working days; return 30 working days (maximum 7 weeks); delivery 2 attempts ([47](47-ablaeufe-rueckfaelle.md)) | – | Done |
 | O-92 | ==References====External links== Release~~ **Decided 9.12.2026:** yes; customers with **Immediate acceptance** (Immediate automatic acceptance on account or SEPA collection after confirmation of GTC, ARA note, electronic delivery) ([47](47-ablaeufe-rueckfaelle.md), A-06) | – | Done |
 | O-93 | ~~Price protection during clearance~~ **Decided 9.12.2026:** Price is fixed with the order button and does not change until release ([47](47-ablaeufe-rueckfaelle.md), A-07) | – | Done |
-| O-94 | ~~Article temporarily not available~~~ **Decided 9.12.2026, 13:33:** Yes; page "Open points" with ticket for all admin decisions, stock rules per item, supplier categories and automatic replacement choice ([48]](48-admin-aufgaben-lager-lieferanten.md)) | – | Done |
+| O-94 | ~~Article temporarily not available~~~ **Decided 9.12.2026, 13:33:** Yes; page "Open points" with ticket for all admin decisions, stock rules per item, supplier categories and automatic replacement choice ([48](48-admin-aufgaben-lager-lieferanten.md)) | – | Done |
 | O-95 | ~~hour rate in NLnet applications~~~ **decided 9.12.2026: 75 €/h** ([referred to as](../foerderung/README.md)) | – | Done |
-| O-96 | Applicants per funding programme **Decided 9.12.2026:** The two companies belong to Wolfgang Preier. Proposal: NLnet via the individual company (there is and is running PPCShop); FFG via the company that is eligible according to the initial interview and bears development and costs ([Checklist]](../foerderung/checkliste-einreichung.md)) | – | Done |
+| O-96 | Applicants per funding programme **Decided 9.12.2026:** The two companies belong to Wolfgang Preier. Proposal: NLnet via the individual company (there is and is running PPCShop); FFG via the company that is eligible according to the initial interview and bears development and costs ([Checklist](../foerderung/checkliste-einreichung.md)) | – | Done |
 | O-97 | Order of applications **Decided 9.12.2026:** NLnet A, B, C to 3.1.2027, then FFG; **replaced by O-103** | – | Done |
 | O-98 | Recognize the end of the session **Decided 9.12.2026, 02:17:** Farewell signal when leaving the page and no follow-up request within 2 min → end; without signal end after **1 h** without life signs; maximum 12 h ([47](47-ablaeufe-rueckfaelle.md), A-03) | – | Done |
 | O-99 | ~~Calculation with the supplier that the selection rule would choose with categories~~ **decided 9.12.2026, 14:04: accepted** ([48](48-admin-aufgaben-lager-lieferanten.md)) | – | Done |
 | O-100 | ~~Customer does not choose within 14 days: line remains cancelled, repayment (company on request credit)~~~ **decided 9.12.2026, 14:04: accepted** ([48](48-admin-aufgaben-lager-lieferanten.md)) | – | Done |
 | O-101 | ~~no automatic reorder at minimum stock to start, later on turn on each item~~ **decided 9.12.2026, 14:04: accepted** ([48](48-admin-aufgaben-lager-lieferanten.md)) | – | Done |
-| O-102 | Offer seal services themselves **Decided 9.12.2026, 23:31:** There is no free, secure open source service, builds and operates PPC itself ("PPC seal", [49]](49-siegeldienste-vertraege.md) Section 6); contributions W-1 to W-6 | – | Done |
+| O-102 | Offer seal services themselves **Decided 9.12.2026, 23:31:** There is no free, secure open source service, builds and operates PPC itself ("PPC seal", [49](49-siegeldienste-vertraege.md) Section 6); contributions W-1 to W-6 | – | Done |
 | O-103 | Support after NLnet has been abolished **Decided 10.12.2026, 01:26:** only FLOSS/fund (`funding.json`), otherwise own financing; NLnet lapsed due to AI policy ([foerderung/foerderlandschaft.md](../foerderung/foerderlandschaft.md)) | – | Done |
 | O-104 | ~~CRADiPa as own service or library~~~ **Decided 10.12.2026, 01:50 (Wolfgang Preier):** ([50])](50-cradipa-anbindung.md)) | – | Done |
 | O-105 | ~~Ablage des Vertrags PPCShop ↔ CRADiPa~~ **Decided 10.12.2026, 01:50 (Wolfgang Preier):** PPCShop `docs/schnittstellen/cradipa.md`"CRADiPa refers to this | – | Done |
 | O-106 | Part of Chapters 44 to 46 to CRADiPa **Decided 10.12.2026, 01:50 (Wolfgang Preier):** yes, as in [50](50-cradipa-anbindung.md) Section 2 | – | Done |
-| O-107 | Which Klarna variants (immediately, 30 days, installments) and whether PayPal releases Stripe for PPC in Austria? The purchase of a mortgage was previously excluded; PPC does not bear credit risk at Klarna ([53]](53-vertriebsphasen.md)) | Wolfgang Preier, V-02 | before phase 3 |
+| O-107 | Which Klarna variants (immediately, 30 days, installments) and whether PayPal releases Stripe for PPC in Austria? The purchase of a mortgage was previously excluded; PPC does not bear credit risk at Klarna ([53](53-vertriebsphasen.md)) | Wolfgang Preier, V-02 | before phase 3 |
 | O-108 | ~~Credit cards in phase 2 via mPAY24 or Stripe~~ **decided 16.12.2026, 17:40 (Wolfgang Preier): also company cards about Stripe**, a card provider for all phases, no mPAY24 | – | Done |
 | O-109 | Review Journal-Lock only after AP-10 load measurement. Until then, a necklace. | Wolfgang | before changing the writing path |
 | O-110 | SEPA company procedures B2B, CORE or both. Check the contract and bank confirmation. No activation without a decision. | Wolfgang, Bank | before phase 2 |

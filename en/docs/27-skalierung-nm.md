@@ -11,7 +11,7 @@
 | Objective | Meaning |
 |---|---|
 | Horizontal expandable | more load by **further nodes**, not through a larger server |
-| Non-responseable | one input or service node fails, the others take over without data loss; the database falls back to the synchronous standby node according to the default model ([40]](40-ausfallmodell-integritaet.md)) |
+| Non-responseable | one input or service node fails, the others take over without data loss; the database falls back to the synchronous standby node according to the default model ([40](40-ausfallmodell-integritaet.md)) |
 | Simple in Small | Everything is going to start at ever **a** Node (m = 1, n = 1). The same programs run on multiple nodes without conversion. |
 | Without new foreign systems | No Kafka, no Kubernetes, no consensus clusters. Coordination on **PostgreSQL**That's there anyway (no Redis, O-80). |
 
@@ -66,7 +66,7 @@ Some tasks may only run once at the same time: the journal (continuous number an
 | 3 | additional **Read node** for catalog, search, evaluations, Crawler | when reading slows down the write node |
 | 4 | **Division by subject** in own databases: shop and journal, market prices and crawlers, statistics | if a range creates a lot of load; the schemas are already separated ([05](05-daten-postgresql.md)) |
 
-**Database failure:** The default model of [40] shall be applied.](40-ausfallmodell-integritaet.md): synchronous standby node in another error domain, defined write stop, tested manual change with foreclosure of the old write node and generation number, so that never write two nodes. Against data loss due to attack or operating errors, ongoing WAL archiving, daily full backup and recovery remain at any time ([16]](16-betrieb.md), [32](32-selbstangriff-sicherheit.md)).
+**Database failure:** The default model of [40] shall be applied.](40-ausfallmodell-integritaet.md): synchronous standby node in another error domain, defined write stop, tested manual change with foreclosure of the old write node and generation number, so that never write two nodes. Against data loss due to attack or operating errors, ongoing WAL archiving, daily full backup and recovery remain at any time ([16](16-betrieb.md), [32](32-selbstangriff-sicherheit.md)).
 
 ### 6. List of services without supplementary system
 

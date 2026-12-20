@@ -6,7 +6,7 @@
 
 **Question (7.12.2026):** How much effort is it to manage and manage multiple carriers in different places for parts: input, output, inventory, evaluation, devaluation, costs, insurance, transport routes to the customer, quality control?
 
-The software can already be used by several carriers (SV-16, [35]](35-verkauf-firmenfunktionen.md)). The effort is almost entirely in the **Operation**Not in the program. This assessment separates both.
+The software can already be used by several carriers (SV-16, [35](35-verkauf-firmenfunktionen.md)). The effort is almost entirely in the **Operation**Not in the program. This assessment separates both.
 
 ## Short Answer
 
@@ -33,7 +33,7 @@ The software can already be used by several carriers (SV-16, [35]](35-verkauf-fi
 | **Insurance** | Content against fire, burglary, water; transport insurance for relocation and delivery | Report on the value of the holding per location as at the date of the insurance sum | own location in the contract; burglary protection requirements |
 | **Transport routes to the customer** | Travel time from the camp instead of from Pilgrim's Village | Valhalla route service with several starting points; **the delivery relay remains bound to Pilgrim's Village** (Divide 7.12.2026, [09](09-lieferung.md)) so that the customer has a fixed rule | no change for the customer |
 | **Quality control** | Input control, storage conditions (temperature, humidity for toners and batteries), durability (accumulators, toners), serial numbers | Entrance control as in Pilgersdorf; minimum durability and charge status for batteries as a feature; memory per warehouse | Control procedure **monthly**; for lithium batteries fire protection and storage rules (dangerous goods, O-56) |
-| **Security** | Access, key, alarm | Access via the password safe of the delivery page ([09]](09-lieferung.md)) each access logged | The alarm system, if any, is a function of the alarm system. Camera (Privacy) |
+| **Security** | Access, key, alarm | Access via the password safe of the delivery page ([09](09-lieferung.md)) each access logged | The alarm system, if any, is a function of the alarm system. Camera (Privacy) |
 
 ## Software scope
 

@@ -44,13 +44,13 @@
 
 ## Deleted periods
 
-**Decides 7.12.2026 (O-78):** The binding time table and the deletion rules are exclusively available in [39]](39-datenklassen-loeschung.md). The previous table in this section is omitted. For the location of the delivery, a data protection impact assessment must be made before level 3 (V-30). The local AI processes customer mails and requests and is listed in the processing directory ([41]](41-architektur-sicherheit-pruefung.md), section 10).
+**Decides 7.12.2026 (O-78):** The binding time table and the deletion rules are exclusively available in [39](39-datenklassen-loeschung.md). The previous table in this section is omitted. For the location of the delivery, a data protection impact assessment must be made before level 3 (V-30). The local AI processes customer mails and requests and is listed in the processing directory ([41](41-architektur-sicherheit-pruefung.md), section 10).
 
 ## Order processing
 
 | Role | With whom | Contract |
 |---|---|---|
-| PPC as processor | Hosting customers (hosting, managed service) | Article 28 of the Treaty on European Union as part of the Treaty ([24]](24-rechtstexte.md)) |
+| PPC as processor | Hosting customers (hosting, managed service) | Article 28 of the Treaty on European Union as part of the Treaty ([24](24-rechtstexte.md)) |
 | PPC as responsible | Stripe, Klarna and PayPal (as far as Stripe is responsible for its own) | Providers' data protection agreements |
 | | Apple, Google (Push services, stores) | Platform conditions; push content without personal data |
 | | Mail delivery if an external provider is used | Contract |

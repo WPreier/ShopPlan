@@ -2,7 +2,7 @@
 
 # 16 Operation
 
-> **Binding (since 1.0.5):** Database: synchronous standby node, WAL archive in its own administration domain, manual change to [40]](40-ausfallmodell-integritaet.md). Redis is not to be taken off (decided O-80). Emergency manual outside the RZ and second emergency access ([41](41-architektur-sicherheit-pruefung.md)Section 6).
+> **Binding (since 1.0.5):** Database: synchronous standby node, WAL archive in its own administration domain, manual change to [40](40-ausfallmodell-integritaet.md). Redis is not to be taken off (decided O-80). Emergency manual outside the RZ and second emergency access ([41](41-architektur-sicherheit-pruefung.md)Section 6).
 
 ## Data centre
 
@@ -31,7 +31,7 @@ The shop needs:
 4. **Shop pages, content and delivery page** over ppc-sitegen and ppc-pubd as a signed generation.
 5. **Database changes** only about versioned migrations (actual status `ppc-db`, O-12 decided on [55](55-technik-phase-1.md)) with `ppc_migrate`, logged as ADMIN_ACTION.
 6. **Order:** Delivery after production only when the test levels 5 to 7 are green on staging; bug fixes according to the rules in [36](36-release-zyklus-rueckfall.md).
-7. **Relapse:** the last three versions per service remain on the VM (`/opt/ppc/<dienst>/<version>/`Reference `current`); Only "expand, then clean up" with reverse script; Proxmox snapshot before each migration and any operating system update ([36]](36-release-zyklus-rueckfall.md)).
+7. **Relapse:** the last three versions per service remain on the VM (`/opt/ppc/<dienst>/<version>/`Reference `current`); Only "expand, then clean up" with reverse script; Proxmox snapshot before each migration and any operating system update ([36](36-release-zyklus-rueckfall.md)).
 8. **Open Source:** Code, documentation and releases public (Apache-2.0 and CC0, O-44); secrets and configuration of production never.
 
 ## Data backup (share of the shop)
@@ -43,7 +43,7 @@ The shop needs:
 | ppc-signer | Key encrypted offline in two places | Rebuilding the VM without key loss |
 | Page generations | from Git and PostgreSQL reproducible | – |
 
-In addition, a separate backup computer with its own login data retrieves a copy (pull) that cannot be deleted from the hypervisor ([32]](32-selbstangriff-sicherheit.md)). Code, plan and programs are additionally in the local mirror ([30]](30-lokale-sicherung.md)). The restoration is tested quarterly for staging; after that, the `ppc-verify` confirm the chain to the last seal.
+In addition, a separate backup computer with its own login data retrieves a copy (pull) that cannot be deleted from the hypervisor ([32](32-selbstangriff-sicherheit.md)). Code, plan and programs are additionally in the local mirror ([30](30-lokale-sicherung.md)). The restoration is tested quarterly for staging; after that, the `ppc-verify` confirm the chain to the last seal.
 
 ## Monitoring
 
