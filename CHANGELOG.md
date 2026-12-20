@@ -2,6 +2,10 @@
 
 Ab Fassung 1.0.1 gilt: Jede Änderung, gleich von wem sie kommt (Wolfgang Preier oder weitere Prüfer), wird hier mit Wer, Was und Wann dokumentiert und bekommt die nächste Versionsnummer (Patch + 1).
 
+## 1.0.40 – 2026-12-20
+
+Co-Autor: OpenAI Codex. Shoplab mit Musterkatalog, TLS, Datenbankprobe und M-Con dokumentiert.
+
 ## 1.0.39 – 2026-12-17
 
 Wolfgang Preier, Co-Autor: OpenAI Codex. SD-10 und SEAL-01/02 für PPCShop 0.8.7 dokumentiert. Der frühere Mumo-Ausschluss entfällt. Mumo darf eingesetzt werden, sobald die App in Europa verfügbar und für den jeweiligen Einsatz erlaubt ist.
