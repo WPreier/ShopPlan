@@ -1,4 +1,4 @@
-# ShopPlan 1.0.50 – Gesamtdokument
+# ShopPlan 1.0.51 – Gesamtdokument
 
 Automatisch erzeugt mit `gesamt/erzeugen.sh` aus den Einzeldateien dieses Repositorys. Maßgeblich sind die Einzeldateien; bei Abweichung gilt die Einzeldatei. Links zeigen auf die Einzeldateien im Repository.
 
@@ -8,7 +8,7 @@ Automatisch erzeugt mit `gesamt/erzeugen.sh` aus den Einzeldateien dieses Reposi
 
 Planung, Spezifikation und Dokumentation von **PPCShop**, dem selbst gebauten Webshop von PPC (Pilgersdorf) für IT-Komplettsysteme, Peripherie, Hosting und eigene Software-Abos.
 
-**Aktuelle Fassung: 1.0.50 vom 21. Dezember 2026** (in Prüfung; jede Änderung bekommt eine neue Versionsnummer und einen Eintrag im [CHANGELOG](../CHANGELOG.md))
+**Aktuelle Fassung: 1.0.51 vom 21. Dezember 2026** (in Prüfung; jede Änderung bekommt eine neue Versionsnummer und einen Eintrag im [CHANGELOG](../CHANGELOG.md))
 
 [Prüfergebnis, offene Entscheidungen und Startbedingungen](../docs/56-konsistenz.md) · [Technikentscheidung und Arbeitspakete der Phase 1](../docs/55-technik-phase-1.md) · [Risiken und CRA](../docs/51-abnahme.md) · [Rollenproben, automatischer Gesamttest und Termine](../docs/52-beratung-terminplan.md) · [Tiefenprüfung, Benchmark und KI-Terminplan](../docs/54-tiefenpruefung-benchmark-ki-plan.md)
 
@@ -95,7 +95,7 @@ Deutsche und englische Dokumente gemeinsam pflegen. Sprachpaare mit `node tests/
 
 ## 00 Übersicht
 
-Fassung 1.0.50 · Stand 21. Dezember 2026 · ersetzt 1.0.49
+Fassung 1.0.51 · Stand 21. Dezember 2026 · ersetzt 1.0.50
 
 > **1.0.40** · [Shoplab](https://github.com/WPreier/PPCShop/blob/main/docs/shoplab.md) mit PPCShop 0.8.8. Stand und offene Abnahmen in Kapitel 56.
 
@@ -2534,6 +2534,8 @@ Außerhalb der Wochen schon gebaut: CRADiPa-Anbindung SD-04, SD-07, SD-08 (`ppc-
 ### Nachtrag 1.0.36 · Reihenfolge vor Phase 1
 
 Zuerst den beschlossenen Hybridbetrieb in AP-10 gemäß [55](../docs/55-technik-phase-1.md) prüfen. Danach AP-5 und darauf AP-6. AP-4 separat. AP-11 (Warteschlange) vor AP-12 (M-Con) und AP-13 (Peppol). AP-14 (Bestandskunden) auf Basis von AP-5. Keine Phase-1-Freigabe ohne erfolgreiche Endprobe einschließlich Rückabwicklung und Partnernachweisen.
+
+Co-author OpenAI Codex. ShopLab 0.8.24 erprobt AP-14 mit synthetischen Kunden, Adressen, offenen Posten und Vertragsständen. Der Probelauf zeigt Feldzuordnungen und Salden. Stufe 3 bestätigt das geprüfte Paket per Passkey. Wiederholungen erzeugen keine zweite Übernahme. O-40, Echtdaten, Einzelpreise, Einladungen und Rechnungskauf bleiben offen.
 
 Co-author OpenAI Codex. ShopLab 0.8.23 ordnet Artikel nach Hersteller, Lieferant, Herstellerartikelnummer und optionaler Charge eindeutig zu. Gruppen vererben öffentliche Merkmale über den Hauptpfad und unterstützen automatische Zuordnungen. Die Admin-Anmeldung bietet optional ein Cookie für den eigenen PC mit zwei Stunden Leerlauf und zwölf Stunden Höchstdauer.
 
@@ -7513,6 +7515,8 @@ Automatischer Endlauf: importierter Direktkunde → Einladung → Rechnungskauf 
 
 [Vorlagen v1 in PPCShop](https://github.com/WPreier/PPCShop/tree/main/docs/vorlagen) enthalten Kunden, Adressen, Artikel, Lieferanten, Preislisten, Lagerbestand, Inventur, offene Posten, Verträge und Zahlungen. Aktuell prüft der vorhandene Preislistenparser sein Muster. Die weiteren Dateien sind Vorgaben für die Importentwicklung.
 
+Co-author OpenAI Codex. ShopLab 0.8.24 erprobt AP-14 mit synthetischen Kunden, Adressen, offenen Posten und Vertragsständen. Der Probelauf zeigt Feldzuordnungen und Salden. Stufe 3 bestätigt das geprüfte Paket per Passkey. Wiederholungen erzeugen keine zweite Übernahme. O-40, Echtdaten, Einzelpreise, Einladungen und Rechnungskauf bleiben offen.
+
 1. Im jeweiligen Importdialog vor dem Upload „Muster herunterladen“ anbieten. Profil und Version wählen. Aus genau dem Schema des Importers eine Datei mit Kopfzeile und synthetischer Zeile sowie auf Wunsch nur den Kopf erzeugen. Keine Echtdaten. Auch neue Schnittstellen und Lieferantenprofile benötigen ein Muster im echten Eingabeformat einschließlich XML und anderer Standardformate.
 2. Anwender liest das Muster in sein Quellprogramm ein, ordnet Feldnamen zu und exportiert Daten. CSV v1 nutzt UTF-8 mit optionaler BOM beim Lesen, Semikolon, doppelte Anführungszeichen und verdoppelte innere Anführungszeichen. Kennungen als Text, Datum JJJJ-MM-TT, Beträge in Cent als Ziffernfolge, Ausnahmen wie EK im Profil benennen. Leere Felder nie still in Null umdeuten.
 3. Vorschau ohne Änderung. Zuordnung je Quelle und Version speichern. Pflichtfelder, Typ, doppelte Überschriften, unbekannte Spalten, Dubletten und Tabellenformeln prüfen. Fehler mit Zeile und Feld ausgeben. Mandate, Zugänge oder Kreditfreigaben nicht aus einem Muster ableiten. Musterkennungen und unveränderte Musterdatei für den Echtlauf sperren.
@@ -11238,6 +11242,10 @@ Erst nach deiner Entscheidung werden die Punkte in den Plan übernommen (dann Fa
 ## Änderungen
 
 Ab Fassung 1.0.1 gilt: Jede Änderung, gleich von wem sie kommt (Wolfgang Preier oder weitere Prüfer), wird hier mit Wer, Was und Wann dokumentiert und bekommt die nächste Versionsnummer (Patch + 1).
+
+### 1.0.51 – 2026-12-21
+
+Co-author OpenAI Codex. ShopLab 0.8.24 erprobt AP-14 mit synthetischen Kunden, Adressen, offenen Posten und Vertragsständen. Der Probelauf zeigt Feldzuordnungen und Salden. Stufe 3 bestätigt das geprüfte Paket per Passkey. Wiederholungen erzeugen keine zweite Übernahme. O-40, Echtdaten, Einzelpreise, Einladungen und Rechnungskauf bleiben offen.
 
 ### 1.0.50 – 2026-12-21
 

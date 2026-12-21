@@ -2,6 +2,10 @@
 
 Ab Fassung 1.0.1 gilt: Jede Änderung, gleich von wem sie kommt (Wolfgang Preier oder weitere Prüfer), wird hier mit Wer, Was und Wann dokumentiert und bekommt die nächste Versionsnummer (Patch + 1).
 
+## 1.0.51 – 2026-12-21
+
+Co-author OpenAI Codex. ShopLab 0.8.24 erprobt AP-14 mit synthetischen Kunden, Adressen, offenen Posten und Vertragsständen. Der Probelauf zeigt Feldzuordnungen und Salden. Stufe 3 bestätigt das geprüfte Paket per Passkey. Wiederholungen erzeugen keine zweite Übernahme. O-40, Echtdaten, Einzelpreise, Einladungen und Rechnungskauf bleiben offen.
+
 ## 1.0.50 – 2026-12-21
 
 Co-author OpenAI Codex. ShopLab 0.8.23 ordnet Artikel nach Hersteller, Lieferant, Herstellerartikelnummer und optionaler Charge eindeutig zu. Gruppen vererben öffentliche Merkmale über den Hauptpfad und unterstützen automatische Zuordnungen. Die Admin-Anmeldung bietet optional ein Cookie für den eigenen PC mit zwei Stunden Leerlauf und zwölf Stunden Höchstdauer.
