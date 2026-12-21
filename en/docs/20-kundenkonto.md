@@ -76,7 +76,9 @@ Co-author: OpenAI Codex
 
 Co-author OpenAI Codex. Wolfgang Preier decided on 21 December 2026 to launch PPCShop without legacy data. O-40 does not apply to this shop and is not a launch dependency. Future shops may opt into migration. ShopLab 0.8.25 creates direct customers manually with new numbers, contacts, addresses and terms. Test approval for invoice purchases requires a passkey.
 
-Co-author OpenAI Codex. ShopLab 0.8.26 supports personal invitations after invoice approval. The administrator confirms the contact and revision with a passkey. The contact registers a discoverable passkey at the shop. Editing or locking the customer invalidates sessions and outstanding invitations. Customer pricing, credit checks and invoice ordering still need to be connected.
+Co-author OpenAI Codex. ShopLab 0.8.26 supports personal invitations after invoice approval. The administrator confirms the contact and revision with a passkey. The contact registers a discoverable passkey at the shop. Editing or locking the customer invalidates sessions and outstanding invitations.
+
+Co-author OpenAI Codex. ShopLab 0.8.28 connects personal pricing, address selection, credit and external test stock to invoice test orders. A confirmation and the latest 50 orders are available per contact. Austrian addresses only, no invoicing, mail, payment or dispatch.
 
 For future shops with a migration only, O-40 must be clarified before the first real data run. The data base and the person responsible for the data are recorded in accordance with Chapter 55, the reference date, the numbering circles and the coordination with the tax advisory. Display the old customer number clearly on the shop ID. The following items are classified separately as open items with value, currency and balance, and current contracts with the next settlement date and the last invoiced period. Excluding double invoicing at the time limit.
 

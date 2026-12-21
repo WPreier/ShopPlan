@@ -74,7 +74,9 @@ Co-Autor: OpenAI Codex
 
 Co-author OpenAI Codex. Entscheidung Wolfgang Preier vom 21.12.2026. PPCShop startet ohne Altdaten. O-40 ist hier nicht anwendbar und keine Startbedingung. Für spätere Shops bleibt die Übernahme optional. ShopLab 0.8.25 erfasst Direktkunden manuell mit neuer Nummer, Kontakten, Adressen und Konditionen. Eine Testfreigabe für Rechnungskauf erfordert einen Passkey.
 
-Co-author OpenAI Codex. ShopLab 0.8.26 ermöglicht persönliche Einladungen nach Rechnungsfreigabe. Der Administrator bestätigt Kontakt und Fassung mit Passkey. Die Kontaktperson richtet im Shop einen auffindbaren Passkey ein. Änderungen und Sperren beenden Sitzungen und offene Einladungen. Kundenpreise, Kreditprüfung und Bestellung auf Rechnung sind noch anzubinden.
+Co-author OpenAI Codex. ShopLab 0.8.26 ermöglicht persönliche Einladungen nach Rechnungsfreigabe. Der Administrator bestätigt Kontakt und Fassung mit Passkey. Die Kontaktperson richtet im Shop einen auffindbaren Passkey ein. Änderungen und Sperren beenden Sitzungen und offene Einladungen.
+
+Co-author OpenAI Codex. ShopLab 0.8.28 verbindet Kundenpreise, Adressauswahl, Kreditrahmen und externen Testbestand mit Testbestellungen auf Rechnung. Eine Bestätigung und die letzten 50 Bestellungen sind pro Kontakt abrufbar. Nur österreichische Adressen, keine Fakturierung, Mail, Zahlung oder Auslieferung.
 
 Nur für spätere Shops mit Datenübernahme gilt: O-40 ist vor dem ersten Echtdatenlauf zu klären. Quellsystem und verantwortliche Person je Datenbestand, CSV-Feldzuordnung gemäß Kapitel 55, Stichtag, Nummernkreise und Abstimmung mit der Steuerberatung festhalten. Alt-Kundennummer dauerhaft eindeutig auf die Shop-ID abbilden. Offene Posten mit Wertstellung, Währung und Restbetrag sowie laufende Verträge mit nächstem Abrechnungstag und letztem fakturierten Zeitraum separat zuordnen. Doppelte Fakturierung an der Zeitgrenze ausschließen.
 

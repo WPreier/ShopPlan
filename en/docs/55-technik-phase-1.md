@@ -65,7 +65,9 @@ Automatic final run: imported direct customer → Invitation → Invoice purchas
 
 Co-author OpenAI Codex. Wolfgang Preier decided on 21 December 2026 to launch PPCShop without legacy data. O-40 does not apply to this shop and is not a launch dependency. Future shops may opt into migration. ShopLab 0.8.25 creates direct customers manually with new numbers, contacts, addresses and terms. Test approval for invoice purchases requires a passkey.
 
-Co-author OpenAI Codex. ShopLab 0.8.26 supports personal invitations after invoice approval. The administrator confirms the contact and revision with a passkey. The contact registers a discoverable passkey at the shop. Editing or locking the customer invalidates sessions and outstanding invitations. Customer pricing, credit checks and invoice ordering still need to be connected.
+Co-author OpenAI Codex. ShopLab 0.8.26 supports personal invitations after invoice approval. The administrator confirms the contact and revision with a passkey. The contact registers a discoverable passkey at the shop. Editing or locking the customer invalidates sessions and outstanding invitations.
+
+Co-author OpenAI Codex. ShopLab 0.8.28 connects personal pricing, address selection, credit and external test stock to invoice test orders. A confirmation and the latest 50 orders are available per contact. Austrian addresses only, no invoicing, mail, payment or dispatch.
 
 1. In the respective import dialog before uploading "Download Patterns" offer. Select profile and version. From the exact schema of the importer a file with header and synthetic line and only the head if desired. No real data. New interfaces and supplier profiles also require a pattern in real input format including XML and other standard formats.
 2. Users read the pattern into their source program, assign field names and export data. CSV v1 uses UTF-8 with optional BOM when reading, semicolon, double quotes and double internal quotes. Identifiers as text, date YYYY-MM-DD, amounts in cents as sequence of digits, exceptions as EK in profile named. Never reinterpret empty fields silently to zero.
