@@ -168,6 +168,8 @@ Already built outside the weeks: CRADiPa connection SD-04, SD-07, SD-08 (`ppc-cr
 
 First, the decided hybrid operation in AP-10 according to [55](55-technik-phase-1.md) The Then AP-5 and then AP-6. AP-4 separately. AP-11 (queue) precedes AP-12 (M-Con) and AP-13 (Peppol). AP-14 (existing customers) builds on AP-5. No Phase 1 release without successful final sample including re-settlement and partner proofs.
 
+Co-author OpenAI Codex. ShopLab 0.8.23 uniquely identifies SKUs by manufacturer, supplier, manufacturer part number and optional batch. Groups inherit public attributes via the primary path and support rule-based memberships. Administrators may opt into a private-PC cookie with two hours of idle time and a twelve-hour hard limit.
+
 Co-author OpenAI Codex. PPCShop 0.8.22 introduces a central register of supplier, manufacturer, group, product and customer reference numbers. One primary group determines pricing. Additional memberships and multiple parents enable alternate navigation without duplicating products. AP-14 will add customer records.
 
 Co-author OpenAI Codex. ShopLab 0.8.20 adds product editing, master data, CSV mapping, price calculation, history and passkey approval. Only released listings reach the demo store. AP-14 follows with existing customers and invoice payments. O-24 remains open.

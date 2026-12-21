@@ -2,6 +2,10 @@
 
 Ab Fassung 1.0.1 gilt: Jede Änderung, gleich von wem sie kommt (Wolfgang Preier oder weitere Prüfer), wird hier mit Wer, Was und Wann dokumentiert und bekommt die nächste Versionsnummer (Patch + 1).
 
+## 1.0.50 – 2026-12-21
+
+Co-author OpenAI Codex. ShopLab 0.8.23 ordnet Artikel nach Hersteller, Lieferant, Herstellerartikelnummer und optionaler Charge eindeutig zu. Gruppen vererben öffentliche Merkmale über den Hauptpfad und unterstützen automatische Zuordnungen. Die Admin-Anmeldung bietet optional ein Cookie für den eigenen PC mit zwei Stunden Leerlauf und zwölf Stunden Höchstdauer.
+
 ## 1.0.49 – 2026-12-21
 
 Co-author OpenAI Codex. PPCShop 0.8.22 führt ein zentrales Nummernregister für Lieferanten, Hersteller, Warengruppen, Artikel und Kundenreferenzen ein. Eine Hauptgruppe bestimmt die Kalkulation. Weitere Zuordnungen und mehrere Eltern ermöglichen alternative Navigationswege ohne Artikelkopien. AP-14 ergänzt später die Kundendaten.

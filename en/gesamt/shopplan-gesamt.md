@@ -1,6 +1,6 @@
 > English machine translation for review · Co-author OpenAI Codex · [German source](../../gesamt/shopplan-gesamt.md)
 
-# ShopPlan 1.0.49 – Complete document
+# ShopPlan 1.0.50 – Complete document
 
 Automatically generated with `gesamt/erzeugen.sh` from the single files of this repository. The individual files are decisive; in case of deviation, the single file applies. Show links to the single files in the repository.
 
@@ -10,7 +10,7 @@ Automatically generated with `gesamt/erzeugen.sh` from the single files of this 
 
 Planning, specification and documentation of **PPCShop**, the self-built webshop of PPC (Pilgersdorf) for IT complete systems, peripherals, hosting and own software subscriptions.
 
-**Current version: 1.0.49 of 21. December 2026** (in review; each change gets a new version number and an entry in [CHANGELOG](../CHANGELOG.md))
+**Current version: 1.0.50 of 21. December 2026** (in review; each change gets a new version number and an entry in [CHANGELOG](../CHANGELOG.md))
 
 [Test result, open decisions and start conditions](../docs/56-konsistenz.md) · [Technical decision and work packages of phase 1](../docs/55-technik-phase-1.md) · [Risikes and CRA](../docs/51-abnahme.md) · [roll samples, automatic total test and appointments](../docs/52-beratung-terminplan.md) · [Deep check, benchmark and AI schedule](../docs/54-tiefenpruefung-benchmark-ki-plan.md)
 
@@ -95,7 +95,7 @@ Co-authors: OpenAI Codex, Google Antigravity (Gemini)
 
 ## 00 Overview
 
-Version 1.0.49 · Status 21 December 2026 · replaced 1.0.48
+Version 1.0.50 · Status 21 December 2026 · replaced 1.0.49
 
 > **1.0.40** · [Shoplab](https://github.com/WPreier/PPCShop/blob/main/docs/shoplab.md) with PPCShop 0.8.8. Level and open decreases in Chapter 56.
 
@@ -2535,6 +2535,8 @@ Already built outside the weeks: CRADiPa connection SD-04, SD-07, SD-08 (`ppc-cr
 
 First, the decided hybrid operation in AP-10 according to [55](../docs/55-technik-phase-1.md) The Then AP-5 and then AP-6. AP-4 separately. AP-11 (queue) precedes AP-12 (M-Con) and AP-13 (Peppol). AP-14 (existing customers) builds on AP-5. No Phase 1 release without successful final sample including re-settlement and partner proofs.
 
+Co-author OpenAI Codex. ShopLab 0.8.23 uniquely identifies SKUs by manufacturer, supplier, manufacturer part number and optional batch. Groups inherit public attributes via the primary path and support rule-based memberships. Administrators may opt into a private-PC cookie with two hours of idle time and a twelve-hour hard limit.
+
 Co-author OpenAI Codex. PPCShop 0.8.22 introduces a central register of supplier, manufacturer, group, product and customer reference numbers. One primary group determines pricing. Additional memberships and multiple parents enable alternate navigation without duplicating products. AP-14 will add customer records.
 
 Co-author OpenAI Codex. ShopLab 0.8.20 adds product editing, master data, CSV mapping, price calculation, history and passkey approval. Only released listings reach the demo store. AP-14 follows with existing customers and invoice payments. O-24 remains open.
@@ -4888,7 +4890,7 @@ The default "any change confirmed with passkey" is replaced (decisive 7.12.2026 
 
 | Stage | Actions | Protection |
 |---|---|---|
-| 1 | Read, search, navigation | Passkey, idle 30 min |
+| 1 | Read, search, navigation | Passkey, idle 30 min, ShopLab private PC opt-in 120 min, maximum 12 h |
 | 2 | Master data, texts, images, ordinary changes | Role rights, any change in the audit protocol and as ADMIN_ACTION in the journal |
 | 3 | price release outside the protection rule, cancellation, invoice, credit, refund up to 1,000 € | **Re-passkey confirmation** or a **Release session** Not more than 15 minutes |
 | 4 | PPC bank details, withdrawal accounts, refund over 1,000 €, key, new admin access, mass cancellation | **Transaction confirmation:** The server sets the process invariably (e.g. B. The number of the order number (the amount, currency, amount, IBAN) is the result of the WebAuthn Challenge and shows it on a **second device** (mobile browser) for control; confirmation with **Hardware Keys** (FIDO2, not synchronisable); **Execution after 24 h waiting period** with mail to a second address; the confirmation applies only to this very process |
@@ -11236,6 +11238,10 @@ Only after your decision the points are included in the plan (then version 0.5.3
 ## Amendments
 
 From version 1.0.1 on: Any change, no matter who it comes from (Wolfgang Preier or other examiner), is documented here with Who, What and When and gets the next version number (Patch + 1).
+
+### 1.0.50 – 2026-12-21
+
+Co-author OpenAI Codex. ShopLab 0.8.23 uniquely identifies SKUs by manufacturer, supplier, manufacturer part number and optional batch. Groups inherit public attributes via the primary path and support rule-based memberships. Administrators may opt into a private-PC cookie with two hours of idle time and a twelve-hour hard limit.
 
 ### 1.0.49 – 2026-12-21
 

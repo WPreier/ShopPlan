@@ -69,7 +69,7 @@ Die Vorgabe „jede Änderung mit Passkey bestätigt“ ist ersetzt (entschieden
 
 | Stufe | Aktionen | Schutz |
 |---|---|---|
-| 1 | Lesen, Suche, Navigation | angemeldete Sitzung (Passkey), Leerlauf 30 min |
+| 1 | Lesen, Suche, Navigation | angemeldete Sitzung (Passkey), Leerlauf 30 min, ShopLab auf eigenem PC optional 120 min, insgesamt maximal 12 h |
 | 2 | Stammdaten, Texte, Bilder, gewöhnliche Änderungen | Rollenrechte, jede Änderung im Audit-Protokoll und als ADMIN_AKTION im Journal |
 | 3 | Preisfreigabe außerhalb der Schutzregel, Storno, Rechnung, Gutschrift, Erstattung bis 1.000 € | **erneute Passkey-Bestätigung** oder eine **Freigabesitzung** von höchstens 15 Minuten |
 | 4 | Bankverbindung von PPC, Auszahlungskonten, Erstattung über 1.000 €, Schlüssel, neue Admin-Zugänge, Massenlöschung | **Transaktionsbestätigung:** Der Server legt den Vorgang unveränderbar fest (z. B. Empfänger, IBAN, Betrag, Währung, Auftragsnummer), erzeugt daraus die WebAuthn-Challenge und zeigt ihn auf einem **zweiten Gerät** (Handy-Browser) zur Kontrolle an; Bestätigung mit **Hardware-Schlüssel** (FIDO2, nicht synchronisierbar); **Ausführung nach 24 h Wartezeit** mit Mail an eine zweite Adresse; die Bestätigung gilt nur für genau diesen Vorgang |

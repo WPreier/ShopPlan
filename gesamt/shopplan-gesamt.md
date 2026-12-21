@@ -1,4 +1,4 @@
-# ShopPlan 1.0.49 – Gesamtdokument
+# ShopPlan 1.0.50 – Gesamtdokument
 
 Automatisch erzeugt mit `gesamt/erzeugen.sh` aus den Einzeldateien dieses Repositorys. Maßgeblich sind die Einzeldateien; bei Abweichung gilt die Einzeldatei. Links zeigen auf die Einzeldateien im Repository.
 
@@ -8,7 +8,7 @@ Automatisch erzeugt mit `gesamt/erzeugen.sh` aus den Einzeldateien dieses Reposi
 
 Planung, Spezifikation und Dokumentation von **PPCShop**, dem selbst gebauten Webshop von PPC (Pilgersdorf) für IT-Komplettsysteme, Peripherie, Hosting und eigene Software-Abos.
 
-**Aktuelle Fassung: 1.0.49 vom 21. Dezember 2026** (in Prüfung; jede Änderung bekommt eine neue Versionsnummer und einen Eintrag im [CHANGELOG](../CHANGELOG.md))
+**Aktuelle Fassung: 1.0.50 vom 21. Dezember 2026** (in Prüfung; jede Änderung bekommt eine neue Versionsnummer und einen Eintrag im [CHANGELOG](../CHANGELOG.md))
 
 [Prüfergebnis, offene Entscheidungen und Startbedingungen](../docs/56-konsistenz.md) · [Technikentscheidung und Arbeitspakete der Phase 1](../docs/55-technik-phase-1.md) · [Risiken und CRA](../docs/51-abnahme.md) · [Rollenproben, automatischer Gesamttest und Termine](../docs/52-beratung-terminplan.md) · [Tiefenprüfung, Benchmark und KI-Terminplan](../docs/54-tiefenpruefung-benchmark-ki-plan.md)
 
@@ -95,7 +95,7 @@ Deutsche und englische Dokumente gemeinsam pflegen. Sprachpaare mit `node tests/
 
 ## 00 Übersicht
 
-Fassung 1.0.49 · Stand 21. Dezember 2026 · ersetzt 1.0.48
+Fassung 1.0.50 · Stand 21. Dezember 2026 · ersetzt 1.0.49
 
 > **1.0.40** · [Shoplab](https://github.com/WPreier/PPCShop/blob/main/docs/shoplab.md) mit PPCShop 0.8.8. Stand und offene Abnahmen in Kapitel 56.
 
@@ -2535,6 +2535,8 @@ Außerhalb der Wochen schon gebaut: CRADiPa-Anbindung SD-04, SD-07, SD-08 (`ppc-
 
 Zuerst den beschlossenen Hybridbetrieb in AP-10 gemäß [55](../docs/55-technik-phase-1.md) prüfen. Danach AP-5 und darauf AP-6. AP-4 separat. AP-11 (Warteschlange) vor AP-12 (M-Con) und AP-13 (Peppol). AP-14 (Bestandskunden) auf Basis von AP-5. Keine Phase-1-Freigabe ohne erfolgreiche Endprobe einschließlich Rückabwicklung und Partnernachweisen.
 
+Co-author OpenAI Codex. ShopLab 0.8.23 ordnet Artikel nach Hersteller, Lieferant, Herstellerartikelnummer und optionaler Charge eindeutig zu. Gruppen vererben öffentliche Merkmale über den Hauptpfad und unterstützen automatische Zuordnungen. Die Admin-Anmeldung bietet optional ein Cookie für den eigenen PC mit zwei Stunden Leerlauf und zwölf Stunden Höchstdauer.
+
 Co-author OpenAI Codex. PPCShop 0.8.22 führt ein zentrales Nummernregister für Lieferanten, Hersteller, Warengruppen, Artikel und Kundenreferenzen ein. Eine Hauptgruppe bestimmt die Kalkulation. Weitere Zuordnungen und mehrere Eltern ermöglichen alternative Navigationswege ohne Artikelkopien. AP-14 ergänzt später die Kundendaten.
 
 Co-author OpenAI Codex. ShopLab 0.8.20 ergänzt die Artikelpflege mit Stammdaten, CSV-Zuordnung, Preisberechnung, Versionsverlauf und Passkey-Freigabe. Nur freigegebene Artikel erscheinen im Testshop. AP-14 folgt mit Bestandskunden und Rechnungskauf. O-24 bleibt offen.
@@ -4888,7 +4890,7 @@ Die Vorgabe „jede Änderung mit Passkey bestätigt“ ist ersetzt (entschieden
 
 | Stufe | Aktionen | Schutz |
 |---|---|---|
-| 1 | Lesen, Suche, Navigation | angemeldete Sitzung (Passkey), Leerlauf 30 min |
+| 1 | Lesen, Suche, Navigation | angemeldete Sitzung (Passkey), Leerlauf 30 min, ShopLab auf eigenem PC optional 120 min, insgesamt maximal 12 h |
 | 2 | Stammdaten, Texte, Bilder, gewöhnliche Änderungen | Rollenrechte, jede Änderung im Audit-Protokoll und als ADMIN_AKTION im Journal |
 | 3 | Preisfreigabe außerhalb der Schutzregel, Storno, Rechnung, Gutschrift, Erstattung bis 1.000 € | **erneute Passkey-Bestätigung** oder eine **Freigabesitzung** von höchstens 15 Minuten |
 | 4 | Bankverbindung von PPC, Auszahlungskonten, Erstattung über 1.000 €, Schlüssel, neue Admin-Zugänge, Massenlöschung | **Transaktionsbestätigung:** Der Server legt den Vorgang unveränderbar fest (z. B. Empfänger, IBAN, Betrag, Währung, Auftragsnummer), erzeugt daraus die WebAuthn-Challenge und zeigt ihn auf einem **zweiten Gerät** (Handy-Browser) zur Kontrolle an; Bestätigung mit **Hardware-Schlüssel** (FIDO2, nicht synchronisierbar); **Ausführung nach 24 h Wartezeit** mit Mail an eine zweite Adresse; die Bestätigung gilt nur für genau diesen Vorgang |
@@ -11236,6 +11238,10 @@ Erst nach deiner Entscheidung werden die Punkte in den Plan übernommen (dann Fa
 ## Änderungen
 
 Ab Fassung 1.0.1 gilt: Jede Änderung, gleich von wem sie kommt (Wolfgang Preier oder weitere Prüfer), wird hier mit Wer, Was und Wann dokumentiert und bekommt die nächste Versionsnummer (Patch + 1).
+
+### 1.0.50 – 2026-12-21
+
+Co-author OpenAI Codex. ShopLab 0.8.23 ordnet Artikel nach Hersteller, Lieferant, Herstellerartikelnummer und optionaler Charge eindeutig zu. Gruppen vererben öffentliche Merkmale über den Hauptpfad und unterstützen automatische Zuordnungen. Die Admin-Anmeldung bietet optional ein Cookie für den eigenen PC mit zwei Stunden Leerlauf und zwölf Stunden Höchstdauer.
 
 ### 1.0.49 – 2026-12-21
 
