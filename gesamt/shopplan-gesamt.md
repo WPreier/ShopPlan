@@ -1,4 +1,4 @@
-# ShopPlan 1.0.46 – Gesamtdokument
+# ShopPlan 1.0.47 – Gesamtdokument
 
 Automatisch erzeugt mit `gesamt/erzeugen.sh` aus den Einzeldateien dieses Repositorys. Maßgeblich sind die Einzeldateien; bei Abweichung gilt die Einzeldatei. Links zeigen auf die Einzeldateien im Repository.
 
@@ -8,7 +8,7 @@ Automatisch erzeugt mit `gesamt/erzeugen.sh` aus den Einzeldateien dieses Reposi
 
 Planung, Spezifikation und Dokumentation von **PPCShop**, dem selbst gebauten Webshop von PPC (Pilgersdorf) für IT-Komplettsysteme, Peripherie, Hosting und eigene Software-Abos.
 
-**Aktuelle Fassung: 1.0.46 vom 21. Dezember 2026** (in Prüfung; jede Änderung bekommt eine neue Versionsnummer und einen Eintrag im [CHANGELOG](../CHANGELOG.md))
+**Aktuelle Fassung: 1.0.47 vom 21. Dezember 2026** (in Prüfung; jede Änderung bekommt eine neue Versionsnummer und einen Eintrag im [CHANGELOG](../CHANGELOG.md))
 
 [Prüfergebnis, offene Entscheidungen und Startbedingungen](../docs/56-konsistenz.md) · [Technikentscheidung und Arbeitspakete der Phase 1](../docs/55-technik-phase-1.md) · [Risiken und CRA](../docs/51-abnahme.md) · [Rollenproben, automatischer Gesamttest und Termine](../docs/52-beratung-terminplan.md) · [Tiefenprüfung, Benchmark und KI-Terminplan](../docs/54-tiefenpruefung-benchmark-ki-plan.md)
 
@@ -95,7 +95,7 @@ Deutsche und englische Dokumente gemeinsam pflegen. Sprachpaare mit `node tests/
 
 ## 00 Übersicht
 
-Fassung 1.0.46 · Stand 21. Dezember 2026 · ersetzt 1.0.45
+Fassung 1.0.47 · Stand 21. Dezember 2026 · ersetzt 1.0.46
 
 > **1.0.40** · [Shoplab](https://github.com/WPreier/PPCShop/blob/main/docs/shoplab.md) mit PPCShop 0.8.8. Stand und offene Abnahmen in Kapitel 56.
 
@@ -1935,6 +1935,8 @@ Rechnungen, Gutschriften, Mahnungen, Lieferscheine, Bestätigungen und Angebote 
 | Zusätze | EPC-QR-Code, Zahlart-Rabatt bzw. Skonto, Hinweis Gewährleistung, Leistungszeitraum, Vermerke (ig Lieferung, Reverse Charge, OSS-Land) |
 | Nachweis | Hash des PDFs im Journal; Vorlagenversion im Beleg vermerkt |
 
+Co-Autor OpenAI Codex. ShopLab 0.8.19 bietet editierbare PDF-Texte und Gestaltung, Live-Auszug und vollständige Vorschau, Passkey-Freigabe ab Stufe 3 und Wiederherstellung als neue Version. Der Musterkunde unterstützt Papier oder isolierte E-Mail, Druckbestätigung und Statusüberwachung. Produktivanbindung und Zustellnachweise sind offen.
+
 #### Stand der Umsetzung (1.0.30, PPCShop 0.8.0)
 
 Gebaut im Repository PPCShop als Crate `ppc-docgen` (Migration 0009, Doku `docs/belege.md`): Rechnung, Gutschrift, Lieferschein, Auftragsbestätigung, Mahnung und Angebot aus einer Typst-Vorlage (`vorlagen/belege/beleg.typ`) als PDF/A-3b, bei gleichen Daten Byte für Byte gleich. Pflichtangaben nach § 11 UStG werden vor der Nummernvergabe geprüft, ein fehlerhafter Beleg verbraucht keine Nummer. Belege, Dateien und WORM-Vermerke stehen in unveränderlichen Tabellen (`beleg.beleg`, `beleg.datei`, `beleg.archiv`); der SHA-256 des PDFs steht als `doc_sha256` im Journal und damit im Tagessiegel. Die Belegnummern-Kreise sind RE, GU, LS, AU, MA und AN ([08](../docs/08-zahlung.md), PPCShop `docs/zahlungsreferenz.md`); „AR“ in den Tabellen dieses Kapitels ist das Buchungssymbol für den BMD-Export.
@@ -1952,7 +1954,7 @@ Gebaut im Repository PPCShop als Crate `ppc-docgen` (Migration 0009, Doku `docs/
 9. Beispielbelege mit echten Firmenangaben, aber Beispiel-IBAN und erfundenen Kunden; die echte Bankverbindung kommt aus der Konfiguration.
 10. Zwei Meldungen zu `quick-xml` über Typst sind „nicht betroffen“ (keine Literaturverzeichnisse, keine fremden XML-Dateien in Typst), Nachprüfung bis 31.3.2027.
 
-Szenarien: BEL-01 (50 parallele Rechnungen lückenlos), BEL-02 (PDF/A, Pflichtangaben, WORM, Hash) und BEL-06 (eingebettete E-Rechnung, Inhalt gleich dem PDF) sind als Tests gebaut, die CI prüft mit veraPDF, XML-Schema und Schematron EN 16931. Für BEL-07/BEL-08 gibt es die Vorstufe (UBL erzeugt, gegen Peppol BIS 3 geprüft). Offen: Versand per Mail (M-Con) mit BEL-03 bis BEL-05, Adapter `ppc-peppol` zu ecosio, Vorschau und Freigabe einer Vorlagenversion in der Admin-App, Anzahlungs-, Teil-, Schluss- und Abo-Rechnungen, Nummernformat mit der Steuerberatung (O-40).
+Szenarien: BEL-01 (50 parallele Rechnungen lückenlos), BEL-02 (PDF/A, Pflichtangaben, WORM, Hash) und BEL-06 (eingebettete E-Rechnung, Inhalt gleich dem PDF) sind als Tests gebaut, die CI prüft mit veraPDF, XML-Schema und Schematron EN 16931. Für BEL-07/BEL-08 gibt es die Vorstufe (UBL erzeugt, gegen Peppol BIS 3 geprüft). Offen: Versand per Mail (M-Con) mit BEL-03 bis BEL-05, Adapter `ppc-peppol` zu ecosio, Produktivanbindung der in ShopLab getesteten Vorlagenfreigabe, Anzahlungs-, Teil-, Schluss- und Abo-Rechnungen, Nummernformat mit der Steuerberatung (O-40).
 
 ### E-Rechnung (ab Start, eingebettet)
 
@@ -2516,7 +2518,7 @@ Gebaut wird im Repository PPCShop; den Stand je Woche führt dort `docs/stufe-0.
 |---|---|---|---|
 | 1 Fundament | teilweise | Workspace, Hash-Vertrag v1, `ppc-verify`, `journal.buchen()` (0.1.0); TLS mit X25519MLKEM768 zur Datenbank (0.1.1, braucht PostgreSQL 18 mit OpenSSL 3.5); CI-Schritte als Skripte, cargo-deny, Geheimnissuche, reproduzierbarer Build; CRA-Sicherheitsbericht wöchentlich (0.3.1) | `sedat-kern` mit dem ersten Dienst, `ppc-probe`, Auslieferung mit Versionsverzeichnissen und Rückfall, Rauchtest gegen alle Simulatoren, SLSA-Herkunft und signiertes Release-Manifest (Arbeitspaket AP-8), Test Windows-TLS (O-13); **später laut Wolfgang Preier (9.12.2026):** Let's Encrypt DNS-01, Staging, Bereitschaftsknoten D2 |
 | 2 Journal | Kern fertig | `ppc-ledger`, `ppc-signer` (auch als Dienst, SD-01), Tagessiegel Ed25519 + ML-DSA-65 (0.2.0), Siegel-Seite und täglicher Timer (0.2.1), Nummernkreise und Zahlungsreferenz MOD 97 (`ppc-beleg`, 0.3.0), Zeitstempel RFC 3161 (SD-02) und WORM (SD-03) gegen die ShopTest-Simulatoren (0.3.0) | Migrationen als ADMIN_AKTION (AP-8), echte Anbieter TSA (V-39) und WORM (O-09), Nummernformat O-40, Seite `/siegel/` mit sedat (Woche 7) |
-| 3 Belege | Kern fertig | `ppc-docgen`: sechs Belegarten als PDF/A-3b aus Typst, ebInterface 6.1 und Factur-X eingebettet, Peppol-UBL getrennt, EPC-QR, Pflichtangaben, unveränderliche Ablage mit Hash im Journal und WORM, CI mit veraPDF und Schematron; BEL-01, BEL-02, BEL-06 (0.8.0, AP-2, [12](../docs/12-buchfuehrung-bmd.md)) | Mails über M-Con (BEL-03 bis BEL-05), `ppc-peppol` zu ecosio (BEL-07, BEL-08), Vorschau und Freigabe der Vorlage in der Admin-App, Anzahlungs-, Teil- und Abo-Rechnungen, O-40 |
+| 3 Belege | Kern fertig | `ppc-docgen`: sechs Belegarten als PDF/A-3b aus Typst, ebInterface 6.1 und Factur-X eingebettet, Peppol-UBL getrennt, EPC-QR, Pflichtangaben, unveränderliche Ablage mit Hash im Journal und WORM, CI mit veraPDF und Schematron; BEL-01, BEL-02, BEL-06 (0.8.0, AP-2, [12](../docs/12-buchfuehrung-bmd.md)) | Mails über M-Con (BEL-03 bis BEL-05), `ppc-peppol` zu ecosio (BEL-07, BEL-08), Produktivanbindung des ShopLab-Vorlageneditors, Anzahlungs-, Teil- und Abo-Rechnungen, O-40 |
 | 4 Katalog, Import, Preis | Kern fertig | `ppc-preis`, `ppc-katalog` mit `ppc-feed` (CSV), Schutzregel 20 % (0.5.0/0.5.1); `ppc-kompat` (KOM-01, KOM-02), `ppc-lager` mit K-07, Lagerregel, Mindestlager und LAG-01, `ppc-aufgabe` „Offene Punkte“ (0.6.0, [07](../docs/07-import-preis.md), [38](../docs/38-mehrere-laeger-aufwand.md), [48](../docs/48-admin-aufgaben-lager-lieferanten.md)) | Abruf über HTTPS/SFTP (wartet auf V-10), XML und PRICAT, Lieferzeit-Historie, virtueller Distributor (AP-9) |
 | 5 Admin-App | Kern fertig | `ppc-admin`: Passkey-Anmeldung, vier Admin-Stufen, Sitzungen, Vorgänge der Stufe 4, nur Büronetz (0.7.0, AP-3, [13](../docs/13-administration.md)) | TLS vor dem Dienst, MDS3-Prüfung, Fachendpunkte (AP-6), Ticket-Client (AP-4), Admin-MCP, Windows-App |
 | 6 Buchführung, Bank | offen | – | `ppc-bank` (AP-7); `ppc-buerf` wartet auf O-01/O-25; Kunden und Aufträge auf Rechnung als Datenmodell vorab (AP-5) |
@@ -11230,6 +11232,10 @@ Erst nach deiner Entscheidung werden die Punkte in den Plan übernommen (dann Fa
 ## Änderungen
 
 Ab Fassung 1.0.1 gilt: Jede Änderung, gleich von wem sie kommt (Wolfgang Preier oder weitere Prüfer), wird hier mit Wer, Was und Wann dokumentiert und bekommt die nächste Versionsnummer (Patch + 1).
+
+### 1.0.47 – 2026-12-21
+
+Co-Autor OpenAI Codex. ShopLab 0.8.19 bietet editierbare PDF-Texte und Gestaltung, Live-Auszug und vollständige Vorschau, Passkey-Freigabe ab Stufe 3 und Wiederherstellung als neue Version. Der Musterkunde unterstützt Papier oder isolierte E-Mail, Druckbestätigung und Statusüberwachung. Produktivanbindung und Zustellnachweise sind offen.
 
 ### 1.0.46 – 2026-12-21
 

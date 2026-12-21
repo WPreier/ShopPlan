@@ -37,6 +37,8 @@ Rechnungen, Gutschriften, Mahnungen, Lieferscheine, Bestätigungen und Angebote 
 | Zusätze | EPC-QR-Code, Zahlart-Rabatt bzw. Skonto, Hinweis Gewährleistung, Leistungszeitraum, Vermerke (ig Lieferung, Reverse Charge, OSS-Land) |
 | Nachweis | Hash des PDFs im Journal; Vorlagenversion im Beleg vermerkt |
 
+Co-Autor OpenAI Codex. ShopLab 0.8.19 bietet editierbare PDF-Texte und Gestaltung, Live-Auszug und vollständige Vorschau, Passkey-Freigabe ab Stufe 3 und Wiederherstellung als neue Version. Der Musterkunde unterstützt Papier oder isolierte E-Mail, Druckbestätigung und Statusüberwachung. Produktivanbindung und Zustellnachweise sind offen.
+
 ### Stand der Umsetzung (1.0.30, PPCShop 0.8.0)
 
 Gebaut im Repository PPCShop als Crate `ppc-docgen` (Migration 0009, Doku `docs/belege.md`): Rechnung, Gutschrift, Lieferschein, Auftragsbestätigung, Mahnung und Angebot aus einer Typst-Vorlage (`vorlagen/belege/beleg.typ`) als PDF/A-3b, bei gleichen Daten Byte für Byte gleich. Pflichtangaben nach § 11 UStG werden vor der Nummernvergabe geprüft, ein fehlerhafter Beleg verbraucht keine Nummer. Belege, Dateien und WORM-Vermerke stehen in unveränderlichen Tabellen (`beleg.beleg`, `beleg.datei`, `beleg.archiv`); der SHA-256 des PDFs steht als `doc_sha256` im Journal und damit im Tagessiegel. Die Belegnummern-Kreise sind RE, GU, LS, AU, MA und AN ([08](08-zahlung.md), PPCShop `docs/zahlungsreferenz.md`); „AR“ in den Tabellen dieses Kapitels ist das Buchungssymbol für den BMD-Export.
@@ -54,7 +56,7 @@ Gebaut im Repository PPCShop als Crate `ppc-docgen` (Migration 0009, Doku `docs/
 9. Beispielbelege mit echten Firmenangaben, aber Beispiel-IBAN und erfundenen Kunden; die echte Bankverbindung kommt aus der Konfiguration.
 10. Zwei Meldungen zu `quick-xml` über Typst sind „nicht betroffen“ (keine Literaturverzeichnisse, keine fremden XML-Dateien in Typst), Nachprüfung bis 31.3.2027.
 
-Szenarien: BEL-01 (50 parallele Rechnungen lückenlos), BEL-02 (PDF/A, Pflichtangaben, WORM, Hash) und BEL-06 (eingebettete E-Rechnung, Inhalt gleich dem PDF) sind als Tests gebaut, die CI prüft mit veraPDF, XML-Schema und Schematron EN 16931. Für BEL-07/BEL-08 gibt es die Vorstufe (UBL erzeugt, gegen Peppol BIS 3 geprüft). Offen: Versand per Mail (M-Con) mit BEL-03 bis BEL-05, Adapter `ppc-peppol` zu ecosio, Vorschau und Freigabe einer Vorlagenversion in der Admin-App, Anzahlungs-, Teil-, Schluss- und Abo-Rechnungen, Nummernformat mit der Steuerberatung (O-40).
+Szenarien: BEL-01 (50 parallele Rechnungen lückenlos), BEL-02 (PDF/A, Pflichtangaben, WORM, Hash) und BEL-06 (eingebettete E-Rechnung, Inhalt gleich dem PDF) sind als Tests gebaut, die CI prüft mit veraPDF, XML-Schema und Schematron EN 16931. Für BEL-07/BEL-08 gibt es die Vorstufe (UBL erzeugt, gegen Peppol BIS 3 geprüft). Offen: Versand per Mail (M-Con) mit BEL-03 bis BEL-05, Adapter `ppc-peppol` zu ecosio, Produktivanbindung der in ShopLab getesteten Vorlagenfreigabe, Anzahlungs-, Teil-, Schluss- und Abo-Rechnungen, Nummernformat mit der Steuerberatung (O-40).
 
 ## E-Rechnung (ab Start, eingebettet)
 

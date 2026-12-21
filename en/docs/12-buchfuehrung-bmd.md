@@ -39,6 +39,8 @@ Invoices, credits, reminders, delivery notes, confirmations and offers generated
 | Supplements | The number of the code is the number of the code. Discount, Note Warranty, Performance Period, Notes (if delivery, reverse charge, OSS country) |
 | Proof | Hash of the PDF in the Journal; template version noted in the document |
 
+Co-author OpenAI Codex. ShopLab 0.8.19 adds editable PDF text and styles, live excerpt and full preview, level 3 passkey approval and restoration as a new version. The sample customer supports paper or isolated email, print confirmation and queue monitoring. Production integration and delivery evidence are pending.
+
 ### State of implementation (1.0.30, PPCShop 0.8.0)
 
 Built in the repository PPCShop as Crate `ppc-docgen` (Migration 0009, document `docs/belege.md`: invoice, credit, delivery note, order confirmation, reminder and offer from a Typest template (`vorlagen/belege/beleg.typ`) as PDF/A-3b, with the same data byte for byte equal. Mandatory information according to § 11 UStG are checked before the number assignment, a faulty document does not consume a number. The documents, files and WORM notes are in unchangeable tables (`beleg.beleg`, `beleg.datei`, `beleg.archiv`), the SHA-256 of the PDF is available as `doc_sha256` in the journal and thus in the daily seal. The document numbers are RE, GU, LS, AU, MA and AN ([08](08-zahlung.md), PPCShop `docs/zahlungsreferenz.md`), "AR" in the tables of this chapter is the booking symbol for BMD export.
@@ -56,7 +58,7 @@ Built in the repository PPCShop as Crate `ppc-docgen` (Migration 0009, document 
 9. Example documents with real company details, but example IBAN and invented customers; the real bank connection comes from the configuration.
 10. Two notifications concerning: `quick-xml` about Typest are "not affected" (no bibliographies, no foreign XML files in Typest), review until 31.3.2027.
 
-Scenarios: BEL-01 (50 parallel invoices complete), BEL-02 (PDF/A, mandatory information, WORM, Hash) and BEL-06 (embedded e-bill, content equal to PDF) are built as tests, the CI checks with veraPDF, XML Schema and Schematron EN 16931. For BEL-07/BEL-08 there is the preliminary stage (UBL produced, tested against Peppol BIS 3). Open: Mail (M-Con) with BEL-03 to BEL-05, adapter `ppc-peppol` to ecosio, preview and release a template version in the admin app, down payment, partial, closing and subscription invoices, number format with tax advice (O-40).
+Scenarios: BEL-01 (50 parallel invoices complete), BEL-02 (PDF/A, mandatory information, WORM, Hash) and BEL-06 (embedded e-bill, content equal to PDF) are built as tests, the CI checks with veraPDF, XML Schema and Schematron EN 16931. For BEL-07/BEL-08 there is the preliminary stage (UBL produced, tested against Peppol BIS 3). Open: Mail (M-Con) with BEL-03 to BEL-05, adapter `ppc-peppol` to ecosio, production integration of ShopLab template approval, down payment, partial, closing and subscription invoices, number format with tax advice (O-40).
 
 ## E-invoice (from start, embedded)
 

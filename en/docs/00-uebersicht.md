@@ -2,7 +2,7 @@
 
 # 00 Overview
 
-Version 1.0.46 · Status 21 December 2026 · replaced 1.0.45
+Version 1.0.47 · Status 21 December 2026 · replaced 1.0.46
 
 > **1.0.40** · [Shoplab](https://github.com/WPreier/PPCShop/blob/main/docs/shoplab.md) with PPCShop 0.8.8. Level and open decreases in Chapter 56.
 

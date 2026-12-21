@@ -2,6 +2,10 @@
 
 Ab Fassung 1.0.1 gilt: Jede Änderung, gleich von wem sie kommt (Wolfgang Preier oder weitere Prüfer), wird hier mit Wer, Was und Wann dokumentiert und bekommt die nächste Versionsnummer (Patch + 1).
 
+## 1.0.47 – 2026-12-21
+
+Co-Autor OpenAI Codex. ShopLab 0.8.19 bietet editierbare PDF-Texte und Gestaltung, Live-Auszug und vollständige Vorschau, Passkey-Freigabe ab Stufe 3 und Wiederherstellung als neue Version. Der Musterkunde unterstützt Papier oder isolierte E-Mail, Druckbestätigung und Statusüberwachung. Produktivanbindung und Zustellnachweise sind offen.
+
 ## 1.0.46 – 2026-12-21
 
 Co-Autor OpenAI Codex. Wolfgang Preier bestätigt ppcshop.at und rechnung@ppcshop.at. ShopLab nutzt für Testbelege das geschützte Konto der Sparkasse Baden. Bei österreichischen Inlandsbelegen entfällt der BIC. Die Skontofrist endet spätestens am Fälligkeitstag. Auftragsbestätigungen enthalten weder Zahlungsangaben noch Bankdaten, Zahlungsreferenz oder QR-Code. Beim Neuladen der Administration bleibt eine gültige Sitzung erhalten.

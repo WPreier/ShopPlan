@@ -4,6 +4,10 @@
 
 From version 1.0.1 on: Any change, no matter who it comes from (Wolfgang Preier or other examiner), is documented here with Who, What and When and gets the next version number (Patch + 1).
 
+## 1.0.47 – 2026-12-21
+
+Co-author OpenAI Codex. ShopLab 0.8.19 adds editable PDF text and styles, live excerpt and full preview, level 3 passkey approval and restoration as a new version. The sample customer supports paper or isolated email, print confirmation and queue monitoring. Production integration and delivery evidence are pending.
+
 ## 1.0.46 – 2026-12-21
 
 Co-author OpenAI Codex. Wolfgang Preier confirmed ppcshop.at and rechnung@ppcshop.at. ShopLab uses the protected Sparkasse Baden account for test documents. Domestic Austrian documents omit the BIC. The discount deadline must not exceed the due date. Order confirmations contain no payment instructions, bank details, payment reference or QR code. Reloading the administration page reuses a valid browser session.
