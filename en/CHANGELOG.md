@@ -4,6 +4,10 @@
 
 From version 1.0.1 on: Any change, no matter who it comes from (Wolfgang Preier or other examiner), is documented here with Who, What and When and gets the next version number (Patch + 1).
 
+## 1.0.48 – 2026-12-21
+
+Co-author OpenAI Codex. ShopLab 0.8.20 adds product editing, master data, CSV mapping, price calculation, history and passkey approval. Only released listings reach the demo store. AP-14 follows with existing customers and invoice payments. O-24 remains open.
+
 ## 1.0.47 – 2026-12-21
 
 Co-author OpenAI Codex. ShopLab 0.8.19 adds editable PDF text and styles, live excerpt and full preview, level 3 passkey approval and restoration as a new version. The sample customer supports paper or isolated email, print confirmation and queue monitoring. Production integration and delivery evidence are pending.

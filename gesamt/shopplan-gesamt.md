@@ -1,4 +1,4 @@
-# ShopPlan 1.0.47 – Gesamtdokument
+# ShopPlan 1.0.48 – Gesamtdokument
 
 Automatisch erzeugt mit `gesamt/erzeugen.sh` aus den Einzeldateien dieses Repositorys. Maßgeblich sind die Einzeldateien; bei Abweichung gilt die Einzeldatei. Links zeigen auf die Einzeldateien im Repository.
 
@@ -8,7 +8,7 @@ Automatisch erzeugt mit `gesamt/erzeugen.sh` aus den Einzeldateien dieses Reposi
 
 Planung, Spezifikation und Dokumentation von **PPCShop**, dem selbst gebauten Webshop von PPC (Pilgersdorf) für IT-Komplettsysteme, Peripherie, Hosting und eigene Software-Abos.
 
-**Aktuelle Fassung: 1.0.47 vom 21. Dezember 2026** (in Prüfung; jede Änderung bekommt eine neue Versionsnummer und einen Eintrag im [CHANGELOG](../CHANGELOG.md))
+**Aktuelle Fassung: 1.0.48 vom 21. Dezember 2026** (in Prüfung; jede Änderung bekommt eine neue Versionsnummer und einen Eintrag im [CHANGELOG](../CHANGELOG.md))
 
 [Prüfergebnis, offene Entscheidungen und Startbedingungen](../docs/56-konsistenz.md) · [Technikentscheidung und Arbeitspakete der Phase 1](../docs/55-technik-phase-1.md) · [Risiken und CRA](../docs/51-abnahme.md) · [Rollenproben, automatischer Gesamttest und Termine](../docs/52-beratung-terminplan.md) · [Tiefenprüfung, Benchmark und KI-Terminplan](../docs/54-tiefenpruefung-benchmark-ki-plan.md)
 
@@ -95,7 +95,7 @@ Deutsche und englische Dokumente gemeinsam pflegen. Sprachpaare mit `node tests/
 
 ## 00 Übersicht
 
-Fassung 1.0.47 · Stand 21. Dezember 2026 · ersetzt 1.0.46
+Fassung 1.0.48 · Stand 21. Dezember 2026 · ersetzt 1.0.47
 
 > **1.0.40** · [Shoplab](https://github.com/WPreier/PPCShop/blob/main/docs/shoplab.md) mit PPCShop 0.8.8. Stand und offene Abnahmen in Kapitel 56.
 
@@ -2534,6 +2534,8 @@ Außerhalb der Wochen schon gebaut: CRADiPa-Anbindung SD-04, SD-07, SD-08 (`ppc-
 ### Nachtrag 1.0.36 · Reihenfolge vor Phase 1
 
 Zuerst den beschlossenen Hybridbetrieb in AP-10 gemäß [55](../docs/55-technik-phase-1.md) prüfen. Danach AP-5 und darauf AP-6. AP-4 separat. AP-11 (Warteschlange) vor AP-12 (M-Con) und AP-13 (Peppol). AP-14 (Bestandskunden) auf Basis von AP-5. Keine Phase-1-Freigabe ohne erfolgreiche Endprobe einschließlich Rückabwicklung und Partnernachweisen.
+
+Co-author OpenAI Codex. ShopLab 0.8.20 ergänzt die Artikelpflege mit Stammdaten, CSV-Zuordnung, Preisberechnung, Versionsverlauf und Passkey-Freigabe. Nur freigegebene Artikel erscheinen im Testshop. AP-14 folgt mit Bestandskunden und Rechnungskauf. O-24 bleibt offen.
 
 Co-Autoren: OpenAI Codex, Google Antigravity (Gemini)
 
@@ -11232,6 +11234,10 @@ Erst nach deiner Entscheidung werden die Punkte in den Plan übernommen (dann Fa
 ## Änderungen
 
 Ab Fassung 1.0.1 gilt: Jede Änderung, gleich von wem sie kommt (Wolfgang Preier oder weitere Prüfer), wird hier mit Wer, Was und Wann dokumentiert und bekommt die nächste Versionsnummer (Patch + 1).
+
+### 1.0.48 – 2026-12-21
+
+Co-author OpenAI Codex. ShopLab 0.8.20 ergänzt die Artikelpflege mit Stammdaten, CSV-Zuordnung, Preisberechnung, Versionsverlauf und Passkey-Freigabe. Nur freigegebene Artikel erscheinen im Testshop. AP-14 folgt mit Bestandskunden und Rechnungskauf. O-24 bleibt offen.
 
 ### 1.0.47 – 2026-12-21
 
