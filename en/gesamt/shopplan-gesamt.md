@@ -1,6 +1,6 @@
 > English machine translation for review · Co-author OpenAI Codex · [German source](../../gesamt/shopplan-gesamt.md)
 
-# ShopPlan 1.0.51 – Complete document
+# ShopPlan 1.0.52 – Complete document
 
 Automatically generated with `gesamt/erzeugen.sh` from the single files of this repository. The individual files are decisive; in case of deviation, the single file applies. Show links to the single files in the repository.
 
@@ -10,7 +10,7 @@ Automatically generated with `gesamt/erzeugen.sh` from the single files of this 
 
 Planning, specification and documentation of **PPCShop**, the self-built webshop of PPC (Pilgersdorf) for IT complete systems, peripherals, hosting and own software subscriptions.
 
-**Current version: 1.0.51 of 21. December 2026** (in review; each change gets a new version number and an entry in [CHANGELOG](../CHANGELOG.md))
+**Current version: 1.0.52 of 21. December 2026** (in review; each change gets a new version number and an entry in [CHANGELOG](../CHANGELOG.md))
 
 [Test result, open decisions and start conditions](../docs/56-konsistenz.md) · [Technical decision and work packages of phase 1](../docs/55-technik-phase-1.md) · [Risikes and CRA](../docs/51-abnahme.md) · [roll samples, automatic total test and appointments](../docs/52-beratung-terminplan.md) · [Deep check, benchmark and AI schedule](../docs/54-tiefenpruefung-benchmark-ki-plan.md)
 
@@ -95,7 +95,7 @@ Co-authors: OpenAI Codex, Google Antigravity (Gemini)
 
 ## 00 Overview
 
-Version 1.0.51 · Status 21 December 2026 · replaced 1.0.50
+Version 1.0.52 · Status 21 December 2026 · replaced 1.0.51
 
 > **1.0.40** · [Shoplab](https://github.com/WPreier/PPCShop/blob/main/docs/shoplab.md) with PPCShop 0.8.8. Level and open decreases in Chapter 56.
 
@@ -1954,7 +1954,7 @@ Built in the repository PPCShop as Crate `ppc-docgen` (Migration 0009, document 
 9. Example documents with real company details, but example IBAN and invented customers; the real bank connection comes from the configuration.
 10. Two notifications concerning: `quick-xml` about Typest are "not affected" (no bibliographies, no foreign XML files in Typest), review until 31.3.2027.
 
-Scenarios: BEL-01 (50 parallel invoices complete), BEL-02 (PDF/A, mandatory information, WORM, Hash) and BEL-06 (embedded e-bill, content equal to PDF) are built as tests, the CI checks with veraPDF, XML Schema and Schematron EN 16931. For BEL-07/BEL-08 there is the preliminary stage (UBL produced, tested against Peppol BIS 3). Open: Mail (M-Con) with BEL-03 to BEL-05, adapter `ppc-peppol` to ecosio, production integration of ShopLab template approval, down payment, partial, closing and subscription invoices, number format with tax advice (O-40).
+Scenarios: BEL-01 (50 parallel invoices complete), BEL-02 (PDF/A, mandatory information, WORM, Hash) and BEL-06 (embedded e-bill, content equal to PDF) are built as tests, the CI checks with veraPDF, XML Schema and Schematron EN 16931. For BEL-07/BEL-08 there is the preliminary stage (UBL produced, tested against Peppol BIS 3). Open: Mail (M-Con) with BEL-03 to BEL-05, adapter `ppc-peppol` to ecosio, production integration of ShopLab template approval, down payment, partial, closing and subscription invoices, number format with tax advice.
 
 ### E-invoice (from start, embedded)
 
@@ -2047,7 +2047,7 @@ For each duty-free delivery and reverse charge service to EU companies, ppc-core
 | Account plan | 20% proceeds, ig delivery, reverse charge, OSS per country, goods, hosting, colocation, payment provider (tripe with card, klarna, PayPal), customer credit, culant, disposal, reminders, default interest |
 | Tax codes | Domestic, ig Delivery, Reverse Charge, OSS, Pre-tax |
 | Booking symbols | AR, GU, HE, ST or the abbreviations of the tax consultancy |
-| Personal accounts | Number circles, acquisition of existing customers (O-40) |
+| Personal accounts | Number circles, new customer accounts |
 | Client Archive | created |
 | Transfer route | Bridge, BMD Com or SFTP |
 | Defect supplement | 10% of the gross price, VAT bears PPC (O-07 decided); only to set account |
@@ -2395,7 +2395,7 @@ What no AI shortens are answers and approvals from partners. The forward points 
 | V-08 | Object Storage | MinIO local, external copy of an EU provider with Object Lock Compliance, seven years. SD-03 and restore to both targets. | before stage 0 |
 | V-09 | Legal examination | Drafts from [24](../docs/24-rechtstexte.md) The Commission has decided to initiate proceedings against the applicant for annulment of the decision. | Start 1 |
 | V-10 | Distributors | Accesses and formats (PPC itself) | Week 4 |
-| V-11 | Tax advice | OSS, inventory assessment, acquisition of existing customers (O-39, O-40) | Week 6, week 11 |
+| V-11 | Tax advice | OSS, inventory assessment, document formats (O-39 for OSS) | Week 6, week 11 |
 | V-12 | Legal texts | Create drafts (GTC private and company, hosting conditions, AV contract, etc.) | V-09 |
 | V-13 | OeNB | Creditor identification number for SEPA direct debit | Week 11 |
 | V-14 | E-bill | registration at E-Invoice.gv.at (USP); **ecosio**: Contract, API access, test participants in the Peppol test network (O-37) | Week 3 |
@@ -2517,8 +2517,8 @@ The PPCShop repository is built and the stand per week runs there `docs/stufe-0.
 | Week | Status | built (PPCShop version) | Open |
 |---|---|---|---|
 | 1 Foundation | partly | Workspace, hash contract v1, `ppc-verify`, `journal.buchen()` (0.1.0); TLS with X25519MLKEM768 to database (0.1.1, needs PostgreSQL 18 with OpenSSL 3.5); CI steps as scripts, cargo-deny, mystery search, reproducible build; CRA security report weekly (0.3.1) | `sedat-kern` with the first service, `ppc-probe`, delivery with version directories and relapse, smoke test against all simulators, SLSA origin and signed release manifest (work package AP-8), test Windows-TLS (O-13); **later according to Wolfgang Preier (9.12.2026):** Let's Encrypt DNS-01, Staging, Standby node D2 |
-| 2 Journal | Core finished | `ppc-ledger`, `ppc-signer` (also as service, SD-01), tag seal Ed25519 + ML-DSA-65 (0.2.0), seal page and daily timer (0.2.1), number circles and payment reference MOD 97 (`ppc-beleg`, 0.3.0), time stamps RFC 3161 (SD-02) and WORLD (SD-03) against the ShopTest simulators (0.3.0) | Migrations as ADMIN_ACTION (AP-8), real suppliers TSA (V-39) and WORM (O-09), number format O-40, page `/siegel/` with sedat (week 7) |
-| 3 Support documents | Core finished | `ppc-docgen`: six types of documents as PDF/A-3b from Typest, ebInterface 6.1 and Factur-X embedded, Peppol-UBL separated, EPC-QR, mandatory information, unchangeable storage with hash in the journal and WORLD, CI with veraPDF and Schematron; BEL-01, BEL-02, BEL-06 (0.8.0, AP-2, [12](../docs/12-buchfuehrung-bmd.md)) | Mails via M-Con (BEL-03 to BEL-05), `ppc-peppol` to ecosio (BEL-07, BEL-08), production integration of the ShopLab template editor, down payment, partial and subscription invoices, O-40 |
+| 2 Journal | Core finished | `ppc-ledger`, `ppc-signer` (also as service, SD-01), tag seal Ed25519 + ML-DSA-65 (0.2.0), seal page and daily timer (0.2.1), number circles and payment reference MOD 97 (`ppc-beleg`, 0.3.0), time stamps RFC 3161 (SD-02) and WORLD (SD-03) against the ShopTest simulators (0.3.0) | Migrations as ADMIN_ACTION (AP-8), real suppliers TSA (V-39) and WORM (O-09), number format, page `/siegel/` with sedat (week 7) |
+| 3 Support documents | Core finished | `ppc-docgen`: six types of documents as PDF/A-3b from Typest, ebInterface 6.1 and Factur-X embedded, Peppol-UBL separated, EPC-QR, mandatory information, unchangeable storage with hash in the journal and WORLD, CI with veraPDF and Schematron; BEL-01, BEL-02, BEL-06 (0.8.0, AP-2, [12](../docs/12-buchfuehrung-bmd.md)) | Mails via M-Con (BEL-03 to BEL-05), `ppc-peppol` to ecosio (BEL-07, BEL-08), production integration of the ShopLab template editor, down payment, partial and subscription invoices |
 | 4 Catalogue, import, price | Core finished | `ppc-preis`, `ppc-katalog` with `ppc-feed` (CSV), protection rule 20 % (0.5.0/0.5.1); `ppc-kompat` (KOM-01, KOM-02), `ppc-lager` with K-07, storage rule, minimum storage and LAG-01, `ppc-aufgabe` "Open points" (0.6.0, [07](../docs/07-import-preis.md), [38](../docs/38-mehrere-laeger-aufwand.md), [48](../docs/48-admin-aufgaben-lager-lieferanten.md)) | Retrieve via HTTPS/SFTP (waits for V-10), XML and PRICAT, delivery time history, virtual distributor (AP-9) |
 | 5 Admin app | Core finished | `ppc-admin`: Passkey registration, four admin levels, meetings, stage 4, office network only (0.7.0, AP-3, [13](../docs/13-administration.md)) | TLS before service, MDS3 check, partition endpoints (AP-6), ticket client (AP-4), admin MCP, Windows app |
 | 6 Accountancy, bank | Open | – | `ppc-bank` (AP-7); `ppc-buerf` waiting for O-01/O-25; customers and orders on account as data model in advance (AP-5) |
@@ -2535,7 +2535,7 @@ Already built outside the weeks: CRADiPa connection SD-04, SD-07, SD-08 (`ppc-cr
 
 First, the decided hybrid operation in AP-10 according to [55](../docs/55-technik-phase-1.md) The Then AP-5 and then AP-6. AP-4 separately. AP-11 (queue) precedes AP-12 (M-Con) and AP-13 (Peppol). AP-14 (existing customers) builds on AP-5. No Phase 1 release without successful final sample including re-settlement and partner proofs.
 
-Co-author OpenAI Codex. ShopLab 0.8.24 tests AP-14 with synthetic customers, addresses, open items and contract snapshots. Preview shows mappings and balances. Level 3 approves the reviewed package with a passkey. Replaying a package does not duplicate records. O-40, real data, individual pricing, invitations and invoice purchases remain open.
+Co-author OpenAI Codex. Wolfgang Preier decided on 21 December 2026 to launch PPCShop without legacy data. O-40 does not apply to this shop and is not a launch dependency. Future shops may opt into migration. ShopLab 0.8.25 creates direct customers manually with new numbers, contacts, addresses and terms. Test approval for invoice purchases requires a passkey. Account access, order checks and actual invoicing remain separate.
 
 Co-author OpenAI Codex. ShopLab 0.8.23 uniquely identifies SKUs by manufacturer, supplier, manufacturer part number and optional batch. Groups inherit public attributes via the primary path and support rule-based memberships. Administrators may opt into a private-PC cookie with two hours of idle time and a twelve-hour hard limit.
 
@@ -2597,7 +2597,7 @@ AP-12 also includes A-ADM-07 (second address) and the confirmations from R-35. T
 | O-37 | ~~Peppol access point ~~ **Decided 6.12.2026: ecosio** with API connection; open only offer, API description, test access | ecosio | V-14 |
 | O-38 | Renting and leasing **Decided 6.12.2026:** Rent and leasing are not offered | – | Done |
 | O-39 | OSS: Registration, reporting, source of tax rates | Tax advice | V-11 |
-| O-40 | Acquisition of existing customers by CSV with dummy export per import (17.12.2026), number circles, open items, current contracts. **9.12.2026:** 6 digits and numerical payment reference set (Ch. 08); confirmation by tax advice open | Tax consultancy, internal | V-11 |
+| O-40 | **Not applicable to PPCShop.** Decision by Wolfgang Preier, 21 December 2026. No legacy customers, numbering ranges, receivables or contracts. Reassess separately for each future shop. | Internal | Optional |
 | O-41 | ♪ Code signing ♪ **decided 6.12.2026: DigiCert or GlobalSign** (OV certificate, key on tokens and keys on tokens) Cloud-HSM); Provider by offer | internal | V-16 |
 | O-42 | no VPN, default 6.12.2026) | – | – |
 | O-43 | CRA scope per own product, software, reference path and already distributed variant. Check inventory risk immediately, date proposed for documented initial classification. | Wolfgang, WKO, V-09 | Start immediately, target 31.12.2026 |
@@ -2830,9 +2830,11 @@ The device file is created from the journal (unit, serial number, sale, handover
 
 Co-author: OpenAI Codex
 
-### Acquisition of direct customers · AP-14
+### Direct customers · AP-14
 
-O-40 must be clarified before the first real data run. The data base and the person responsible for the data are recorded in accordance with Chapter 55, the reference date, the numbering circles and the coordination with the tax advisory. Display the old customer number clearly on the shop ID. The following items are classified separately as open items with value, currency and balance, and current contracts with the next settlement date and the last invoiced period. Excluding double invoicing at the time limit.
+Co-author OpenAI Codex. Wolfgang Preier decided on 21 December 2026 to launch PPCShop without legacy data. O-40 does not apply to this shop and is not a launch dependency. Future shops may opt into migration. ShopLab 0.8.25 creates direct customers manually with new numbers, contacts, addresses and terms. Test approval for invoice purchases requires a passkey. Account access, order checks and actual invoicing remain separate.
+
+For future shops with a migration only, O-40 must be clarified before the first real data run. The data base and the person responsible for the data are recorded in accordance with Chapter 55, the reference date, the numbering circles and the coordination with the tax advisory. Display the old customer number clearly on the shop ID. The following items are classified separately as open items with value, currency and balance, and current contracts with the next settlement date and the last invoiced period. Excluding double invoicing at the time limit.
 
 First trial run with synthetic data, then controlled transfer of the reference date including interim changes. Clear differences before clearance. No invitation before confirmed identity and voting of the sums. No automatic shipping of old documents. ALT-01 to ALT-03 check termination and restart. See [55].](../docs/55-technik-phase-1.md).
 
@@ -4526,7 +4528,7 @@ The software can already be used by several carriers (SV-16, [35](../docs/35-ver
 | **Relocation** | Transport between Lägern | Events ENVIRONMENT_START (goods "on the way, not for sale) and ENVIRONMENT_INGANG with scan | every journey costs time; transit inventory must be in the inventory |
 | **Inventory** | Stocktaking and permanent inventory per warehouse (§ 192 UGB, BAO) | Inventory list per warehouse and location, count by scan, difference booking INVENTUR_DIFFERENZ | Each camp shall be counted at least once a year on site: **2 to 6 hours** per warehouse up to 1,000 items, few of them in stock |
 | **Evaluation** | Unit production price (EC + customs + transport + parcel tax), lower value principle | Evaluation per unit from the journal, independent of the warehouse; transport costs of the relocation are: **none** Purchase costs of the sale (no internal costs in the price of the purchase) | No more work |
-| **Depreciation** | Storekeepers, damage, price drop (market price from ppc-crawl) | Report "Devaluation" per warehouse: age, market price, proposal; value-added tax with release; clarification with tax advice (O-40) | equal, one report more |
+| **Depreciation** | Storekeepers, damage, price drop (market price from ppc-crawl) | Report "Devaluation" per warehouse: age, market price, proposal; value-added tax with release; clarification with tax advice | equal, one report more |
 | **Costs** | Rent, electricity, insurance, rides, time | Cost centre per warehouse for tax consultancy (buErf cost centre); no influence on the cost price | Assigning supporting documents per warehouse |
 | **Insurance** | Content against fire, burglary, water; transport insurance for relocation and delivery | Report on the value of the holding per location as at the date of the insurance sum | own location in the contract; burglary protection requirements |
 | **Transport routes to the customer** | Travel time from the camp instead of from Pilgrim's Village | Valhalla route service with several starting points; **the delivery relay remains bound to Pilgrim's Village** (Divide 7.12.2026, [09](../docs/09-lieferung.md)) so that the customer has a fixed rule | no change for the customer |
@@ -7492,7 +7494,7 @@ An instruction limit alone does not prove a limited duration of synchronous COMM
 | **AP-11 · Queue** | After AP-10. Business change, journal and external shipping order in a PostgreSQL transaction. Unique key per purpose and revision. Worker takes over briefly with lock and temporary processing right, sends outside the transaction. | JOB-01/02. Repetitions with increasing distance, test limit, next appointment, error reason and expiration time. Unclear shipping first. Persistent error in "Open points" log, re-release. No second journal writing. |
 | **AP-12 · Mail via M-Con** | After AP-11 and document core AP-2. Send confirmation, invoice, correction and withdrawal with appropriate template and attachments. Papierausnahme getrennt führen. | BEL-03 to BEL-05 and MAIL-01. Support version, attachment, recipient assignment, status and mailhash vote. Errors are visible and receptive. |
 | **AP-13 · Peppol via ecosio** | AP-2, AP-11, V-14. Set test participants and contract version. Connect Validated UBL file, subscriber ID, document ID, hash, and external message ID. Deduplicate the input invoice and pass it to BuErf. | BEL-07/08 and PEP-01. The Commission has also taken the view that the Commission should be able to take the necessary steps to ensure that the measures taken are compatible with the common market. If answer is missing, check status. Test net receipt and agreed T3 acceptance before release. UBL alone is not enough. |
-| **AP-14 · Existing customers** | After AP-5, before release via AP-6. Take over existing customers by CSV with samples. Clear O-40 with tax advice. Field assignment for Alt-ID, address, customer type, open items, payment destination and lock. Test run in isolated area. Clear doubtable duplicates individually. | ALT-01/02. The number of items and the number of items, amounts per currency and open items per customer. Repeat without duplicates. No passwords, mandates or new online rights are taken over unchecked. Invitation only after personal release. |
+| **AP-14 · Direct customers** | Create new records after AP-5. Register a new number, contacts, addresses and terms. | Before AP-6 check duplicates, blocks and invoice approval. ALT-01 to ALT-03 only for future shops with legacy imports. |
 
 Import first without shipping and rehearsing bookings. Stop with differences clearance. Correct items already booked by way of comprehensible counter-entry. Existing customer accounts and receipts remain. Cancelling before release only discards the isolated import batch.
 
@@ -7507,15 +7509,15 @@ The basis is the [M-Con-API 0.2.8](https://github.com/WPreier/M-Con/blob/66e6e14
 
 ### Dates and financial statements
 
-M0 includes technology release and partner access. M1 requires the queue, verified receipt paths and an import sample run. Before M2, H1, H2 and AP-12 to AP-18 must be completed completely, including partner acceptances. Guidance for Wolfgang's additional test at 16 scheduled hours per week: AP-10 eight hours, AP-11 eight, AP-12 six, AP-13 eight, AP-14 ten. 40 hours or two and a half weeks, unless already included in the buffer. The following shall be reported separately: The scenarios remain conditional in July and October 2027 from Chapter 54.
+M0 includes technology release and partner access. M1 requires the queue, verified receipt paths and a manual customer creation test. Before M2, H1, H2 and AP-12 to AP-18 must be completed completely, including partner acceptances. Guidance for Wolfgang's additional test at 16 scheduled hours per week: AP-10 eight hours, AP-11 eight, AP-12 six, AP-13 eight, AP-14 ten. 40 hours or two and a half weeks, unless already included in the buffer. The following shall be reported separately: The scenarios remain conditional in July and October 2027 from Chapter 54.
 
 Automatic final run: imported direct customer → Invitation → Invoice purchase → Submission and mail → Peppol for matching receiver → Balance bank and BuErf → Correction. Repeat with termination after external acceptance. No double invoice, no double transmission, no double claim. Just report deviations. No manual protocol.
 
-### CSV and dummy export for each import · O-40
+### CSV and dummy export for each import
 
 [Purposes v1 in PPCShop](https://github.com/WPreier/PPCShop/tree/main/docs/vorlagen) include customers, addresses, articles, suppliers, price lists, inventory, inventory, open items, contracts and payments. Currently the existing price list parser checks its sample. The other files are specifications for import development.
 
-Co-author OpenAI Codex. ShopLab 0.8.24 tests AP-14 with synthetic customers, addresses, open items and contract snapshots. Preview shows mappings and balances. Level 3 approves the reviewed package with a passkey. Replaying a package does not duplicate records. O-40, real data, individual pricing, invitations and invoice purchases remain open.
+Co-author OpenAI Codex. Wolfgang Preier decided on 21 December 2026 to launch PPCShop without legacy data. O-40 does not apply to this shop and is not a launch dependency. Future shops may opt into migration. ShopLab 0.8.25 creates direct customers manually with new numbers, contacts, addresses and terms. Test approval for invoice purchases requires a passkey. Account access, order checks and actual invoicing remain separate.
 
 1. In the respective import dialog before uploading "Download Patterns" offer. Select profile and version. From the exact schema of the importer a file with header and synthetic line and only the head if desired. No real data. New interfaces and supplier profiles also require a pattern in real input format including XML and other standard formats.
 2. Users read the pattern into their source program, assign field names and export data. CSV v1 uses UTF-8 with optional BOM when reading, semicolon, double quotes and double internal quotes. Identifiers as text, date YYYY-MM-DD, amounts in cents as sequence of digits, exceptions as EK in profile named. Never reinterpret empty fields silently to zero.
@@ -7531,7 +7533,7 @@ Co-author OpenAI Codex. Estimates include review by a single developer. They are
 | 1 · AP-11 | Transactional outbox, status view and manual release. Product drafts use a local test receiver. | JOB-01/02 with rollback, lost acknowledgement and competing workers. No duplicate effect. | 2–3 |
 | 2 · AP-12 | M-Con confirmations, invoices, corrections and withdrawals. Bind recipients and attachments to document revisions. | Simulate failure, reconcile delivery and verify evidence. The SMTP heartbeat does not test M-Con. | 2–3 |
 | 3 · Master data | Manufacturers, groups, products, variants, images, PDFs, suppliers, prices and margins. | Purchasing imports a price list, an operator checks margin and price, customers see approved items only. | 4–6 |
-| 4 · AP-14 | Existing customers, negotiated prices, terms, duplicate handling, CSV mapping and previews. | ALT-01/02 after AP-5 and O-40. Dry run and reconciliation before AP-6. | 3–5 |
+| 4 · AP-14 | Manual customer entry, terms, pricing and duplicate checks. | AP-5, then test approval before AP-6. | 3–5 |
 | 5 · Stock | Inventory, reservations, back orders and expiry. | Two customers compete for the last item. Only one reservation succeeds. | 3–5 |
 | 6 · Direct customers | Order, shipment, invoice, withdrawal, correction and open balances. | Approved accounts on invoice terms only. No public sign-up or online payment. | 5–8 |
 | 7 · AP-13 | Peppol via ecosio for incoming and outgoing invoices. | Verify PEP-01 and BEL-07/08 in the test network, including rejection and recovery. | 3–5 |
@@ -7547,7 +7549,7 @@ Co-author: OpenAI Codex · 17.12.2026 · ShopPlan 1.0.38 and PPCShop 0.8.6
 
 ### Recommendation for next release
 
-First check O-12 in load test, parallel O-40 and clarify the external partner accesses. The first direct customer needs a working invitation, invoice, shipping confirmation, delivery and correction. A generated PDF or a passed component test alone is not enough.
+First check O-12 in load test, and clarify the external partner accesses. The first direct customer needs a working invitation, invoice, shipping confirmation, delivery and correction. A generated PDF or a passed component test alone is not enough.
 
 The basis was the complete examination of Claude zu b33abf8 and 19438d7. Comparison against ShopPlan 8f45a6a and PPCShop 19438d7 including corrections from [55](../docs/55-technik-phase-1.md). [17](../docs/17-umsetzungsplan.md) describes the dependencies, [18](../docs/18-offene-punkte.md) is the decision register. Active sales rules are set out in [53](../docs/53-vertriebsphasen.md). Historical reviews, book texts, diagrams and funding documents serve as context and do not give any newer releases.
 
@@ -7560,7 +7562,7 @@ The basis was the complete examination of Claude zu b33abf8 and 19438d7. Compari
 | H-3 · Database | AP-10 delivers the comparison, AP-8 implements confirmed time limits. O-109 remains open. The global lock alone does not prove a deadlock or the need for a second journal. |
 | H-4 · Completeness | AP-11 to AP-14 from Chapter 55, AP-15 to AP-18 from Chapter 17. H1 and H2 before AP-18 and before stage 1a. A-ADM-07 and R-35 in AP-12. Older date 18.06.2027 is not a promise of release. |
 | H-5 · Mail | [Treaty IF-11](https://github.com/WPreier/PPCShop/blob/main/docs/schnittstellen/m-con.md) and RAU-11 add AP-12. Real configuration, receiver return channel and final sample are still open. Mailpit is SMTP target behind M-Con. |
-| H-6 · Acquisition | AP-14 and ALT-01 to ALT-03 take into account customer numbers, open items and contractual status. CSV and dummy export are decided. Source, field assignment, data level and number circles remain open under O-40. |
+| H-6 · Migration | O-40 is optional for future shops only. Test manual registration for PPCShop. |
 
 #### Comparison for ADR-36
 
@@ -7600,8 +7602,8 @@ Same data set and same hardware for both variants. 200 simultaneous visitors and
 | How long until | Responsible and necessary proof |
 |---|---|
 | Before Level 0 | Tax consulting O-01/O-25 Test import and feedback. Wolfgang O-09/V-08 effective D4 solution according to Chapter 40 with MinIO and EU copy tested. V-39 real time stamp. TLS for admin and signing service, D2 change and D3 rebuild. |
-| Prior to the affected function in phase 1 | O-24 common ticket test, V-10 supplier access, O-40 data source and number circles, O-27/V-28 consumer products, O-18 memory under reload, O-35 deletion procedure, V-14 Peppol. O-43 and O-115 due to old products regardless of the start of the shop. |
-| Tax advice | O-05 Original paper, O-39 OSS, O-40, O-67 vouchers, O-75 payment methods and cash check. |
+| Prior to the affected function in phase 1 | O-24 common ticket test, V-10 supplier access, O-27/V-28 consumer products, O-18 memory under reload, O-35 deletion procedure, V-14 Peppol. O-43 and O-115 due to old products regardless of the start of the shop. |
+| Tax advice | O-05 Original paper, O-39 OSS, O-67 vouchers, O-75 payment methods and cash check. |
 | WKO and legal examination | O-03/04 Packaging, O-06/76 Disposal, O-08 Home traffic, O-23/74 Electrical appliances and foreign purchase, O-43 CRA. No flat-rate country clearance. |
 | Before enlargement | O-14/110 Bank, O-15/56 Parceldienst, O-90 Pfand, O-107 actually unlocked Klarna variants and PayPal, O-54/V-30 before site operation. |
 | Subsequent options | O-31 signed company order, O-33 market price sources, O-65/66 local AI and comparisons, O-69 WhatsApp, O-70/71 service price and seal. |
@@ -11242,6 +11244,10 @@ Only after your decision the points are included in the plan (then version 0.5.3
 ## Amendments
 
 From version 1.0.1 on: Any change, no matter who it comes from (Wolfgang Preier or other examiner), is documented here with Who, What and When and gets the next version number (Patch + 1).
+
+### 1.0.52 – 2026-12-21
+
+Co-author OpenAI Codex. Wolfgang Preier decided on 21 December 2026 to launch PPCShop without legacy data. O-40 does not apply to this shop and is not a launch dependency. Future shops may opt into migration. ShopLab 0.8.25 creates direct customers manually with new numbers, contacts, addresses and terms. Test approval for invoice purchases requires a passkey. Account access, order checks and actual invoicing remain separate.
 
 ### 1.0.51 – 2026-12-21
 

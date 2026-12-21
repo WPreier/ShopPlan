@@ -37,7 +37,7 @@
 | O-37 | ~~Peppol-Zugangspunkt~~ **entschieden 6.12.2026: ecosio** mit API-Anbindung; offen nur Angebot, API-Beschreibung, Testzugang | ecosio | V-14 |
 | O-38 | ~~Mietgeräte und Leasing~~ **entschieden 6.12.2026:** Miete und Leasing werden nicht angeboten | – | erledigt |
 | O-39 | OSS: Registrierung, Meldeweg, Quelle der Steuersätze | Steuerberatung | V-11 |
-| O-40 | Übernahme bestehender Kunden per CSV mit Dummy-Export je Import (17.12.2026), Nummernkreise, offene Posten, laufende Verträge. **9.12.2026:** Belegnummern 6-stellig und numerische Zahlungsreferenz festgelegt (Kap. 08); Bestätigung durch die Steuerberatung offen | Steuerberatung, intern | V-11 |
+| O-40 | **Für PPCShop nicht anwendbar.** Entscheidung Wolfgang Preier, 21.12.2026. Keine Übernahme von Kunden, Nummernkreisen, offenen Posten oder Verträgen. Bei jedem weiteren Shop neu entscheiden. | Intern | Optional |
 | O-41 | ~~Code-Signing~~ **entschieden 6.12.2026: DigiCert oder GlobalSign** (OV-Zertifikat, Schlüssel auf Token bzw. Cloud-HSM); Anbieter nach Angebot | intern | V-16 |
 | O-42 | entfällt (kein VPN, Vorgabe 6.12.2026) | – | – |
 | O-43 | CRA-Umfang je Eigenprodukt, Software, Bezugsweg und bereits vertriebener Variante. Bestandsrisiko sofort prüfen, Termin für dokumentierte Ersteinstufung vorgeschlagen. | Wolfgang, WKO, V-09 | sofort beginnen, Ziel 31.12.2026 |

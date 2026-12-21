@@ -72,8 +72,10 @@ The device file is created from the journal (unit, serial number, sale, handover
 
 Co-author: OpenAI Codex
 
-## Acquisition of direct customers · AP-14
+## Direct customers · AP-14
 
-O-40 must be clarified before the first real data run. The data base and the person responsible for the data are recorded in accordance with Chapter 55, the reference date, the numbering circles and the coordination with the tax advisory. Display the old customer number clearly on the shop ID. The following items are classified separately as open items with value, currency and balance, and current contracts with the next settlement date and the last invoiced period. Excluding double invoicing at the time limit.
+Co-author OpenAI Codex. Wolfgang Preier decided on 21 December 2026 to launch PPCShop without legacy data. O-40 does not apply to this shop and is not a launch dependency. Future shops may opt into migration. ShopLab 0.8.25 creates direct customers manually with new numbers, contacts, addresses and terms. Test approval for invoice purchases requires a passkey. Account access, order checks and actual invoicing remain separate.
+
+For future shops with a migration only, O-40 must be clarified before the first real data run. The data base and the person responsible for the data are recorded in accordance with Chapter 55, the reference date, the numbering circles and the coordination with the tax advisory. Display the old customer number clearly on the shop ID. The following items are classified separately as open items with value, currency and balance, and current contracts with the next settlement date and the last invoiced period. Excluding double invoicing at the time limit.
 
 First trial run with synthetic data, then controlled transfer of the reference date including interim changes. Clear differences before clearance. No invitation before confirmed identity and voting of the sums. No automatic shipping of old documents. ALT-01 to ALT-03 check termination and restart. See [55].](55-technik-phase-1.md).

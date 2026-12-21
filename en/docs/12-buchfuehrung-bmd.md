@@ -58,7 +58,7 @@ Built in the repository PPCShop as Crate `ppc-docgen` (Migration 0009, document 
 9. Example documents with real company details, but example IBAN and invented customers; the real bank connection comes from the configuration.
 10. Two notifications concerning: `quick-xml` about Typest are "not affected" (no bibliographies, no foreign XML files in Typest), review until 31.3.2027.
 
-Scenarios: BEL-01 (50 parallel invoices complete), BEL-02 (PDF/A, mandatory information, WORM, Hash) and BEL-06 (embedded e-bill, content equal to PDF) are built as tests, the CI checks with veraPDF, XML Schema and Schematron EN 16931. For BEL-07/BEL-08 there is the preliminary stage (UBL produced, tested against Peppol BIS 3). Open: Mail (M-Con) with BEL-03 to BEL-05, adapter `ppc-peppol` to ecosio, production integration of ShopLab template approval, down payment, partial, closing and subscription invoices, number format with tax advice (O-40).
+Scenarios: BEL-01 (50 parallel invoices complete), BEL-02 (PDF/A, mandatory information, WORM, Hash) and BEL-06 (embedded e-bill, content equal to PDF) are built as tests, the CI checks with veraPDF, XML Schema and Schematron EN 16931. For BEL-07/BEL-08 there is the preliminary stage (UBL produced, tested against Peppol BIS 3). Open: Mail (M-Con) with BEL-03 to BEL-05, adapter `ppc-peppol` to ecosio, production integration of ShopLab template approval, down payment, partial, closing and subscription invoices, number format with tax advice.
 
 ## E-invoice (from start, embedded)
 
@@ -151,7 +151,7 @@ For each duty-free delivery and reverse charge service to EU companies, ppc-core
 | Account plan | 20% proceeds, ig delivery, reverse charge, OSS per country, goods, hosting, colocation, payment provider (tripe with card, klarna, PayPal), customer credit, culant, disposal, reminders, default interest |
 | Tax codes | Domestic, ig Delivery, Reverse Charge, OSS, Pre-tax |
 | Booking symbols | AR, GU, HE, ST or the abbreviations of the tax consultancy |
-| Personal accounts | Number circles, acquisition of existing customers (O-40) |
+| Personal accounts | Number circles, new customer accounts |
 | Client Archive | created |
 | Transfer route | Bridge, BMD Com or SFTP |
 | Defect supplement | 10% of the gross price, VAT bears PPC (O-07 decided); only to set account |

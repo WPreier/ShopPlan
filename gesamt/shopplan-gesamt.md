@@ -1,4 +1,4 @@
-# ShopPlan 1.0.51 – Gesamtdokument
+# ShopPlan 1.0.52 – Gesamtdokument
 
 Automatisch erzeugt mit `gesamt/erzeugen.sh` aus den Einzeldateien dieses Repositorys. Maßgeblich sind die Einzeldateien; bei Abweichung gilt die Einzeldatei. Links zeigen auf die Einzeldateien im Repository.
 
@@ -8,7 +8,7 @@ Automatisch erzeugt mit `gesamt/erzeugen.sh` aus den Einzeldateien dieses Reposi
 
 Planung, Spezifikation und Dokumentation von **PPCShop**, dem selbst gebauten Webshop von PPC (Pilgersdorf) für IT-Komplettsysteme, Peripherie, Hosting und eigene Software-Abos.
 
-**Aktuelle Fassung: 1.0.51 vom 21. Dezember 2026** (in Prüfung; jede Änderung bekommt eine neue Versionsnummer und einen Eintrag im [CHANGELOG](../CHANGELOG.md))
+**Aktuelle Fassung: 1.0.52 vom 21. Dezember 2026** (in Prüfung; jede Änderung bekommt eine neue Versionsnummer und einen Eintrag im [CHANGELOG](../CHANGELOG.md))
 
 [Prüfergebnis, offene Entscheidungen und Startbedingungen](../docs/56-konsistenz.md) · [Technikentscheidung und Arbeitspakete der Phase 1](../docs/55-technik-phase-1.md) · [Risiken und CRA](../docs/51-abnahme.md) · [Rollenproben, automatischer Gesamttest und Termine](../docs/52-beratung-terminplan.md) · [Tiefenprüfung, Benchmark und KI-Terminplan](../docs/54-tiefenpruefung-benchmark-ki-plan.md)
 
@@ -95,7 +95,7 @@ Deutsche und englische Dokumente gemeinsam pflegen. Sprachpaare mit `node tests/
 
 ## 00 Übersicht
 
-Fassung 1.0.51 · Stand 21. Dezember 2026 · ersetzt 1.0.50
+Fassung 1.0.52 · Stand 21. Dezember 2026 · ersetzt 1.0.51
 
 > **1.0.40** · [Shoplab](https://github.com/WPreier/PPCShop/blob/main/docs/shoplab.md) mit PPCShop 0.8.8. Stand und offene Abnahmen in Kapitel 56.
 
@@ -1954,7 +1954,7 @@ Gebaut im Repository PPCShop als Crate `ppc-docgen` (Migration 0009, Doku `docs/
 9. Beispielbelege mit echten Firmenangaben, aber Beispiel-IBAN und erfundenen Kunden; die echte Bankverbindung kommt aus der Konfiguration.
 10. Zwei Meldungen zu `quick-xml` über Typst sind „nicht betroffen“ (keine Literaturverzeichnisse, keine fremden XML-Dateien in Typst), Nachprüfung bis 31.3.2027.
 
-Szenarien: BEL-01 (50 parallele Rechnungen lückenlos), BEL-02 (PDF/A, Pflichtangaben, WORM, Hash) und BEL-06 (eingebettete E-Rechnung, Inhalt gleich dem PDF) sind als Tests gebaut, die CI prüft mit veraPDF, XML-Schema und Schematron EN 16931. Für BEL-07/BEL-08 gibt es die Vorstufe (UBL erzeugt, gegen Peppol BIS 3 geprüft). Offen: Versand per Mail (M-Con) mit BEL-03 bis BEL-05, Adapter `ppc-peppol` zu ecosio, Produktivanbindung der in ShopLab getesteten Vorlagenfreigabe, Anzahlungs-, Teil-, Schluss- und Abo-Rechnungen, Nummernformat mit der Steuerberatung (O-40).
+Szenarien: BEL-01 (50 parallele Rechnungen lückenlos), BEL-02 (PDF/A, Pflichtangaben, WORM, Hash) und BEL-06 (eingebettete E-Rechnung, Inhalt gleich dem PDF) sind als Tests gebaut, die CI prüft mit veraPDF, XML-Schema und Schematron EN 16931. Für BEL-07/BEL-08 gibt es die Vorstufe (UBL erzeugt, gegen Peppol BIS 3 geprüft). Offen: Versand per Mail (M-Con) mit BEL-03 bis BEL-05, Adapter `ppc-peppol` zu ecosio, Produktivanbindung der in ShopLab getesteten Vorlagenfreigabe, Anzahlungs-, Teil-, Schluss- und Abo-Rechnungen, Nummernformat mit der Steuerberatung.
 
 ### E-Rechnung (ab Start, eingebettet)
 
@@ -2047,7 +2047,7 @@ Für jede steuerfreie ig Lieferung und jede Reverse-Charge-Leistung an EU-Firmen
 | Kontenplan | Erlöse 20 %, ig Lieferung, Reverse Charge, OSS je Land, Wareneinsatz, Hosting, Colocation, Zahlungsanbieter (Stripe mit Karte, Klarna, PayPal), Kundenguthaben, Kulanz, Entsorgung, Mahnspesen, Verzugszinsen |
 | Steuercodes | Inland, ig Lieferung, Reverse Charge, OSS, Vorsteuer |
 | Buchungssymbole | AR, GU, ER, ST oder die Kürzel von der Steuerberatung |
-| Personenkonten | Nummernkreise, Übernahme bestehender Kunden (O-40) |
+| Personenkonten | Nummernkreise, neue Kundenkonten |
 | Mandantenarchiv | angelegt |
 | Übergabeweg | Brücke, BMD Com oder SFTP |
 | Defekt-Zuschlag | 10 % vom Bruttopreis, USt trägt PPC (O-07 entschieden); nur noch Konto festlegen |
@@ -2395,7 +2395,7 @@ Was keine KI verkürzt, sind Antworten und Freigaben von Partnern. Die Vorlaufpu
 | V-08 | Objektspeicher | MinIO lokal, externe Kopie bei einem EU-Anbieter mit Object Lock Compliance, sieben Jahre. SD-03 und Wiederherstellung an beiden Zielen nachweisen. | vor Stufe 0 |
 | V-09 | Rechtsprüfung | Entwürfe aus [24](../docs/24-rechtstexte.md) prüfen lassen; Abgleich des Rechtsregisters mit den Originaltexten | Start 1 |
 | V-10 | Distributoren | Zugänge und Formate (PPC selbst) | Woche 4 |
-| V-11 | Steuerberatung | OSS, Inventurbewertung, Übernahme bestehender Kunden (O-39, O-40) | Woche 6, Woche 11 |
+| V-11 | Steuerberatung | OSS, Inventurbewertung, Belegformate (O-39 für OSS) | Woche 6, Woche 11 |
 | V-12 | Rechtstexte | Entwürfe erstellen (AGB Privat und Firma, Hosting-Bedingungen, AV-Vertrag u. a.) | V-09 |
 | V-13 | OeNB | Gläubiger-Identifikationsnummer für SEPA-Lastschrift | Woche 11 |
 | V-14 | E-Rechnung | Registrierung bei E-Rechnung.gv.at (USP); **ecosio**: Vertrag, API-Zugang, Testteilnehmer im Peppol-Testnetz (O-37) | Woche 3 |
@@ -2517,8 +2517,8 @@ Gebaut wird im Repository PPCShop; den Stand je Woche führt dort `docs/stufe-0.
 | Woche | Stand | gebaut (PPCShop-Version) | offen |
 |---|---|---|---|
 | 1 Fundament | teilweise | Workspace, Hash-Vertrag v1, `ppc-verify`, `journal.buchen()` (0.1.0); TLS mit X25519MLKEM768 zur Datenbank (0.1.1, braucht PostgreSQL 18 mit OpenSSL 3.5); CI-Schritte als Skripte, cargo-deny, Geheimnissuche, reproduzierbarer Build; CRA-Sicherheitsbericht wöchentlich (0.3.1) | `sedat-kern` mit dem ersten Dienst, `ppc-probe`, Auslieferung mit Versionsverzeichnissen und Rückfall, Rauchtest gegen alle Simulatoren, SLSA-Herkunft und signiertes Release-Manifest (Arbeitspaket AP-8), Test Windows-TLS (O-13); **später laut Wolfgang Preier (9.12.2026):** Let's Encrypt DNS-01, Staging, Bereitschaftsknoten D2 |
-| 2 Journal | Kern fertig | `ppc-ledger`, `ppc-signer` (auch als Dienst, SD-01), Tagessiegel Ed25519 + ML-DSA-65 (0.2.0), Siegel-Seite und täglicher Timer (0.2.1), Nummernkreise und Zahlungsreferenz MOD 97 (`ppc-beleg`, 0.3.0), Zeitstempel RFC 3161 (SD-02) und WORM (SD-03) gegen die ShopTest-Simulatoren (0.3.0) | Migrationen als ADMIN_AKTION (AP-8), echte Anbieter TSA (V-39) und WORM (O-09), Nummernformat O-40, Seite `/siegel/` mit sedat (Woche 7) |
-| 3 Belege | Kern fertig | `ppc-docgen`: sechs Belegarten als PDF/A-3b aus Typst, ebInterface 6.1 und Factur-X eingebettet, Peppol-UBL getrennt, EPC-QR, Pflichtangaben, unveränderliche Ablage mit Hash im Journal und WORM, CI mit veraPDF und Schematron; BEL-01, BEL-02, BEL-06 (0.8.0, AP-2, [12](../docs/12-buchfuehrung-bmd.md)) | Mails über M-Con (BEL-03 bis BEL-05), `ppc-peppol` zu ecosio (BEL-07, BEL-08), Produktivanbindung des ShopLab-Vorlageneditors, Anzahlungs-, Teil- und Abo-Rechnungen, O-40 |
+| 2 Journal | Kern fertig | `ppc-ledger`, `ppc-signer` (auch als Dienst, SD-01), Tagessiegel Ed25519 + ML-DSA-65 (0.2.0), Siegel-Seite und täglicher Timer (0.2.1), Nummernkreise und Zahlungsreferenz MOD 97 (`ppc-beleg`, 0.3.0), Zeitstempel RFC 3161 (SD-02) und WORM (SD-03) gegen die ShopTest-Simulatoren (0.3.0) | Migrationen als ADMIN_AKTION (AP-8), echte Anbieter TSA (V-39) und WORM (O-09), Nummernformat, Seite `/siegel/` mit sedat (Woche 7) |
+| 3 Belege | Kern fertig | `ppc-docgen`: sechs Belegarten als PDF/A-3b aus Typst, ebInterface 6.1 und Factur-X eingebettet, Peppol-UBL getrennt, EPC-QR, Pflichtangaben, unveränderliche Ablage mit Hash im Journal und WORM, CI mit veraPDF und Schematron; BEL-01, BEL-02, BEL-06 (0.8.0, AP-2, [12](../docs/12-buchfuehrung-bmd.md)) | Mails über M-Con (BEL-03 bis BEL-05), `ppc-peppol` zu ecosio (BEL-07, BEL-08), Produktivanbindung des ShopLab-Vorlageneditors, Anzahlungs-, Teil- und Abo-Rechnungen |
 | 4 Katalog, Import, Preis | Kern fertig | `ppc-preis`, `ppc-katalog` mit `ppc-feed` (CSV), Schutzregel 20 % (0.5.0/0.5.1); `ppc-kompat` (KOM-01, KOM-02), `ppc-lager` mit K-07, Lagerregel, Mindestlager und LAG-01, `ppc-aufgabe` „Offene Punkte“ (0.6.0, [07](../docs/07-import-preis.md), [38](../docs/38-mehrere-laeger-aufwand.md), [48](../docs/48-admin-aufgaben-lager-lieferanten.md)) | Abruf über HTTPS/SFTP (wartet auf V-10), XML und PRICAT, Lieferzeit-Historie, virtueller Distributor (AP-9) |
 | 5 Admin-App | Kern fertig | `ppc-admin`: Passkey-Anmeldung, vier Admin-Stufen, Sitzungen, Vorgänge der Stufe 4, nur Büronetz (0.7.0, AP-3, [13](../docs/13-administration.md)) | TLS vor dem Dienst, MDS3-Prüfung, Fachendpunkte (AP-6), Ticket-Client (AP-4), Admin-MCP, Windows-App |
 | 6 Buchführung, Bank | offen | – | `ppc-bank` (AP-7); `ppc-buerf` wartet auf O-01/O-25; Kunden und Aufträge auf Rechnung als Datenmodell vorab (AP-5) |
@@ -2535,7 +2535,7 @@ Außerhalb der Wochen schon gebaut: CRADiPa-Anbindung SD-04, SD-07, SD-08 (`ppc-
 
 Zuerst den beschlossenen Hybridbetrieb in AP-10 gemäß [55](../docs/55-technik-phase-1.md) prüfen. Danach AP-5 und darauf AP-6. AP-4 separat. AP-11 (Warteschlange) vor AP-12 (M-Con) und AP-13 (Peppol). AP-14 (Bestandskunden) auf Basis von AP-5. Keine Phase-1-Freigabe ohne erfolgreiche Endprobe einschließlich Rückabwicklung und Partnernachweisen.
 
-Co-author OpenAI Codex. ShopLab 0.8.24 erprobt AP-14 mit synthetischen Kunden, Adressen, offenen Posten und Vertragsständen. Der Probelauf zeigt Feldzuordnungen und Salden. Stufe 3 bestätigt das geprüfte Paket per Passkey. Wiederholungen erzeugen keine zweite Übernahme. O-40, Echtdaten, Einzelpreise, Einladungen und Rechnungskauf bleiben offen.
+Co-author OpenAI Codex. Entscheidung Wolfgang Preier vom 21.12.2026. PPCShop startet ohne Altdaten. O-40 ist hier nicht anwendbar und keine Startbedingung. Für spätere Shops bleibt die Übernahme optional. ShopLab 0.8.25 erfasst Direktkunden manuell mit neuer Nummer, Kontakten, Adressen und Konditionen. Eine Testfreigabe für Rechnungskauf erfordert einen Passkey. Onlinezugang, Bestellprüfung und echte Fakturierung folgen separat.
 
 Co-author OpenAI Codex. ShopLab 0.8.23 ordnet Artikel nach Hersteller, Lieferant, Herstellerartikelnummer und optionaler Charge eindeutig zu. Gruppen vererben öffentliche Merkmale über den Hauptpfad und unterstützen automatische Zuordnungen. Die Admin-Anmeldung bietet optional ein Cookie für den eigenen PC mit zwei Stunden Leerlauf und zwölf Stunden Höchstdauer.
 
@@ -2597,7 +2597,7 @@ AP-12 umfasst auch A-ADM-07 (zweite Adresse) und die Bestätigungen aus R-35. Te
 | O-37 | ~~Peppol-Zugangspunkt~~ **entschieden 6.12.2026: ecosio** mit API-Anbindung; offen nur Angebot, API-Beschreibung, Testzugang | ecosio | V-14 |
 | O-38 | ~~Mietgeräte und Leasing~~ **entschieden 6.12.2026:** Miete und Leasing werden nicht angeboten | – | erledigt |
 | O-39 | OSS: Registrierung, Meldeweg, Quelle der Steuersätze | Steuerberatung | V-11 |
-| O-40 | Übernahme bestehender Kunden per CSV mit Dummy-Export je Import (17.12.2026), Nummernkreise, offene Posten, laufende Verträge. **9.12.2026:** Belegnummern 6-stellig und numerische Zahlungsreferenz festgelegt (Kap. 08); Bestätigung durch die Steuerberatung offen | Steuerberatung, intern | V-11 |
+| O-40 | **Für PPCShop nicht anwendbar.** Entscheidung Wolfgang Preier, 21.12.2026. Keine Übernahme von Kunden, Nummernkreisen, offenen Posten oder Verträgen. Bei jedem weiteren Shop neu entscheiden. | Intern | Optional |
 | O-41 | ~~Code-Signing~~ **entschieden 6.12.2026: DigiCert oder GlobalSign** (OV-Zertifikat, Schlüssel auf Token bzw. Cloud-HSM); Anbieter nach Angebot | intern | V-16 |
 | O-42 | entfällt (kein VPN, Vorgabe 6.12.2026) | – | – |
 | O-43 | CRA-Umfang je Eigenprodukt, Software, Bezugsweg und bereits vertriebener Variante. Bestandsrisiko sofort prüfen, Termin für dokumentierte Ersteinstufung vorgeschlagen. | Wolfgang, WKO, V-09 | sofort beginnen, Ziel 31.12.2026 |
@@ -2830,9 +2830,11 @@ Die Geräteakte entsteht aus dem Journal (Einheit, Seriennummer, Verkauf, Überg
 
 Co-Autor: OpenAI Codex
 
-### Übernahme der Direktkunden · AP-14
+### Direktkunden · AP-14
 
-O-40 ist vor dem ersten Echtdatenlauf zu klären. Quellsystem und verantwortliche Person je Datenbestand, CSV-Feldzuordnung gemäß Kapitel 55, Stichtag, Nummernkreise und Abstimmung mit der Steuerberatung festhalten. Alt-Kundennummer dauerhaft eindeutig auf die Shop-ID abbilden. Offene Posten mit Wertstellung, Währung und Restbetrag sowie laufende Verträge mit nächstem Abrechnungstag und letztem fakturierten Zeitraum separat zuordnen. Doppelte Fakturierung an der Zeitgrenze ausschließen.
+Co-author OpenAI Codex. Entscheidung Wolfgang Preier vom 21.12.2026. PPCShop startet ohne Altdaten. O-40 ist hier nicht anwendbar und keine Startbedingung. Für spätere Shops bleibt die Übernahme optional. ShopLab 0.8.25 erfasst Direktkunden manuell mit neuer Nummer, Kontakten, Adressen und Konditionen. Eine Testfreigabe für Rechnungskauf erfordert einen Passkey. Onlinezugang, Bestellprüfung und echte Fakturierung folgen separat.
+
+Nur für spätere Shops mit Datenübernahme gilt: O-40 ist vor dem ersten Echtdatenlauf zu klären. Quellsystem und verantwortliche Person je Datenbestand, CSV-Feldzuordnung gemäß Kapitel 55, Stichtag, Nummernkreise und Abstimmung mit der Steuerberatung festhalten. Alt-Kundennummer dauerhaft eindeutig auf die Shop-ID abbilden. Offene Posten mit Wertstellung, Währung und Restbetrag sowie laufende Verträge mit nächstem Abrechnungstag und letztem fakturierten Zeitraum separat zuordnen. Doppelte Fakturierung an der Zeitgrenze ausschließen.
 
 Erst Probelauf mit synthetischen Daten, dann kontrollierte Stichtagsübernahme einschließlich zwischenzeitlicher Änderungen. Differenzen vor Freigabe klären. Keine Einladung vor bestätigter Identität und Abstimmung der Summen. Kein automatischer Versand von Altbelegen. ALT-01 bis ALT-03 prüfen Abbruch und Wiederanlauf. Siehe [55](../docs/55-technik-phase-1.md).
 
@@ -4526,7 +4528,7 @@ Die Software kann mehrere Läger bereits (SV-16, [35](../docs/35-verkauf-firmenf
 | **Umlagerung** | Transport zwischen Lägern | Ereignisse UMLAGERUNG_START (Ware „unterwegs“, nicht verkaufbar) und UMLAGERUNG_EINGANG mit Scan | jede Fahrt kostet Zeit; Transit-Bestand muss in der Inventur stimmen |
 | **Inventur** | Stichtagsinventur bzw. permanente Inventur je Lager (§ 192 UGB, BAO) | Inventurliste je Lager und Lagerort, Zählung per Scan, Differenzbuchung INVENTUR_DIFFERENZ | je Lager mindestens einmal im Jahr vor Ort zählen: **2 bis 6 Stunden** je Lager bei bis zu 1.000 Artikeln, davon wenige auf Lager |
 | **Bewertung** | Gestehungspreis je Einheit (EK + Zoll + Transport + Paketsteuer), Niederstwertprinzip | Bewertung je Einheit aus dem Journal, unabhängig vom Lager; Transportkosten der Umlagerung sind **keine** Anschaffungsnebenkosten des Verkaufs (laut Vorgabe keine internen Kosten im Gestehungspreis) | keine Mehrarbeit |
-| **Abwertung** | Ladenhüter, Beschädigung, Preisverfall (Marktpreis aus ppc-crawl) | Bericht „Abwertung“ je Lager: Alter, Marktpreis, Vorschlag; ABWERTUNG mit Freigabe; Klärung mit der Steuerberatung (O-40) | gleich, ein Bericht mehr |
+| **Abwertung** | Ladenhüter, Beschädigung, Preisverfall (Marktpreis aus ppc-crawl) | Bericht „Abwertung“ je Lager: Alter, Marktpreis, Vorschlag; ABWERTUNG mit Freigabe; Klärung mit der Steuerberatung | gleich, ein Bericht mehr |
 | **Kosten** | Miete, Strom, Versicherung, Fahrten, Zeit | Kostenstelle je Lager für die Steuerberatung (BuErf-Kostenstelle); kein Einfluss auf den Gestehungspreis | Belege je Lager zuordnen |
 | **Versicherung** | Inhalt gegen Feuer, Einbruch, Wasser; Transportversicherung für Umlagerung und Zustellung | Bericht „Lagerwert je Ort“ zum Stichtag für die Versicherungssumme | eigener Standort im Vertrag; Einbruchschutz-Auflagen |
 | **Transportwege zum Kunden** | Fahrzeit vom Lager statt von Pilgersdorf | Routendienst Valhalla mit mehreren Startpunkten; **die Zustellstaffel bleibt an Pilgersdorf gebunden** (Vorgabe 7.12.2026, [09](../docs/09-lieferung.md)), damit der Kunde eine feste Regel hat | keine Änderung für den Kunden |
@@ -7492,7 +7494,7 @@ Eine Anweisungsgrenze allein beweist keine begrenzte Dauer eines synchronen COMM
 | **AP-11 · Warteschlange** | Nach AP-10. Geschäftsänderung, Journal und externer Versandauftrag in einer PostgreSQL-Transaktion. Eindeutiger Schlüssel je Zweck und Revision. Worker übernimmt kurz mit Sperre und befristetem Bearbeitungsrecht, sendet außerhalb der Transaktion. | JOB-01/02. Wiederholungen mit wachsendem Abstand, Versuchslimit, nächstem Termin, Fehlergrund und Ablaufzeit. Unklaren Versand zuerst abgleichen. Dauerfehler in „Offene Punkte“, erneute Freigabe protokollieren. Kein zweiter Journal-Schreibweg. |
 | **AP-12 · Mail über M-Con** | Nach AP-11 und Belegkern AP-2. Bestätigung, Rechnung, Korrektur und Rücktritt mit passender Vorlage und Anhängen versenden. Papierausnahme getrennt führen. | BEL-03 bis BEL-05 und MAIL-01. Belegversion, Anhang, Empfängerzuordnung, Status und Mailhash stimmen. Fehler sind sichtbar und wiederaufnehmbar. |
 | **AP-13 · Peppol über ecosio** | AP-2, AP-11, V-14. Testteilnehmer und Vertragsversion festlegen. Validierte UBL-Datei, Teilnehmerkennung, Dokument-ID, Hash und externe Nachrichten-ID verbinden. Eingangsrechnung deduplizieren und an BuErf übergeben. | BEL-07/08 und PEP-01. Annahme durch Vermittler, Zustellung und fachliche Ablehnung unterscheiden. Bei fehlender Antwort Status abfragen. Testnetz-Quittung und vereinbarte T3-Abnahme vor Freigabe. UBL allein reicht nicht. |
-| **AP-14 · Bestandskunden** | Nach AP-5, vor Freigabe über AP-6. Bestandskunden per CSV mit Muster übernehmen. O-40 mit Steuerberatung klären. Feldzuordnung für Alt-ID, Adresse, Kundentyp, offene Posten, Zahlungsziel und Sperren. Probelauf in isoliertem Bereich. Zweifelhafte Dubletten einzeln klären. | ALT-01/02. Soll- und Ist-Anzahl, Beträge pro Währung und offene Posten je Kunde abstimmen. Wiederholung ohne Duplikate. Keine Passwörter, Mandate oder neuen Online-Rechte ungeprüft übernehmen. Einladung erst nach persönlicher Freigabe. |
+| **AP-14 · Direktkunden** | Nach AP-5 Kunden mit neuer Nummer, Kontakten, Adressen und Konditionen anlegen. | Vor AP-6 Dubletten, Sperren und Rechnungsfreigabe prüfen. ALT-01 bis ALT-03 nur bei späteren Shops mit Datenübernahme. |
 
 Import zunächst ohne Versand und Buchungen proben. Bei Differenzen Freigabe stoppen. Bereits verbuchte Posten über nachvollziehbare Gegenbuchung berichtigen. Bereits bestehende Kundenkonten und Belege bleiben erhalten. Abbruch vor Freigabe verwirft nur die isolierte Importcharge.
 
@@ -7507,15 +7509,15 @@ Grundlage ist die [M-Con-API 0.2.8](https://github.com/WPreier/M-Con/blob/66e6e1
 
 ### Terminfolgen und Abschluss
 
-M0 umfasst die Technikfreigabe und Partnerzugänge. M1 benötigt die Warteschlange, geprüfte Belegwege und einen Importprobelauf. Vor M2 müssen H1, H2 und AP-12 bis AP-18 samt Partnerabnahmen vollständig abgeschlossen sein. Richtwert für die zusätzliche Prüfung durch Wolfgang bei 16 planbaren Stunden pro Woche: AP-10 acht Stunden, AP-11 acht, AP-12 sechs, AP-13 acht, AP-14 zehn. Zusammen 40 Stunden oder zweieinhalb Wochen, soweit nicht bereits im Puffer berücksichtigt. Externe Wartezeit gesondert ausweisen. Juli und Oktober 2027 aus Kapitel 54 bleiben bedingte Szenarien.
+M0 umfasst die Technikfreigabe und Partnerzugänge. M1 benötigt die Warteschlange, geprüfte Belegwege und einen Test der manuellen Direktkundenanlage. Vor M2 müssen H1, H2 und AP-12 bis AP-18 samt Partnerabnahmen vollständig abgeschlossen sein. Richtwert für die zusätzliche Prüfung durch Wolfgang bei 16 planbaren Stunden pro Woche: AP-10 acht Stunden, AP-11 acht, AP-12 sechs, AP-13 acht, AP-14 zehn. Zusammen 40 Stunden oder zweieinhalb Wochen, soweit nicht bereits im Puffer berücksichtigt. Externe Wartezeit gesondert ausweisen. Juli und Oktober 2027 aus Kapitel 54 bleiben bedingte Szenarien.
 
 Automatischer Endlauf: importierter Direktkunde → Einladung → Rechnungskauf → Beleg und Mail → Peppol für passenden Empfänger → Abgleich Bank und BuErf → Korrektur. Mit Abbruch nach externer Annahme wiederholen. Keine doppelte Rechnung, keine doppelte Übermittlung, keine doppelte Forderung. Nur Abweichungen melden. Keine manuelle Protokollpflicht.
 
-### CSV und Dummy-Export für jeden Import · O-40
+### CSV und Dummy-Export für jeden Import
 
 [Vorlagen v1 in PPCShop](https://github.com/WPreier/PPCShop/tree/main/docs/vorlagen) enthalten Kunden, Adressen, Artikel, Lieferanten, Preislisten, Lagerbestand, Inventur, offene Posten, Verträge und Zahlungen. Aktuell prüft der vorhandene Preislistenparser sein Muster. Die weiteren Dateien sind Vorgaben für die Importentwicklung.
 
-Co-author OpenAI Codex. ShopLab 0.8.24 erprobt AP-14 mit synthetischen Kunden, Adressen, offenen Posten und Vertragsständen. Der Probelauf zeigt Feldzuordnungen und Salden. Stufe 3 bestätigt das geprüfte Paket per Passkey. Wiederholungen erzeugen keine zweite Übernahme. O-40, Echtdaten, Einzelpreise, Einladungen und Rechnungskauf bleiben offen.
+Co-author OpenAI Codex. Entscheidung Wolfgang Preier vom 21.12.2026. PPCShop startet ohne Altdaten. O-40 ist hier nicht anwendbar und keine Startbedingung. Für spätere Shops bleibt die Übernahme optional. ShopLab 0.8.25 erfasst Direktkunden manuell mit neuer Nummer, Kontakten, Adressen und Konditionen. Eine Testfreigabe für Rechnungskauf erfordert einen Passkey. Onlinezugang, Bestellprüfung und echte Fakturierung folgen separat.
 
 1. Im jeweiligen Importdialog vor dem Upload „Muster herunterladen“ anbieten. Profil und Version wählen. Aus genau dem Schema des Importers eine Datei mit Kopfzeile und synthetischer Zeile sowie auf Wunsch nur den Kopf erzeugen. Keine Echtdaten. Auch neue Schnittstellen und Lieferantenprofile benötigen ein Muster im echten Eingabeformat einschließlich XML und anderer Standardformate.
 2. Anwender liest das Muster in sein Quellprogramm ein, ordnet Feldnamen zu und exportiert Daten. CSV v1 nutzt UTF-8 mit optionaler BOM beim Lesen, Semikolon, doppelte Anführungszeichen und verdoppelte innere Anführungszeichen. Kennungen als Text, Datum JJJJ-MM-TT, Beträge in Cent als Ziffernfolge, Ausnahmen wie EK im Profil benennen. Leere Felder nie still in Null umdeuten.
@@ -7531,7 +7533,7 @@ Co-Autor OpenAI Codex. Planung für eine Person zur Kontrolle und Freigabe. Die 
 | 1 · AP-11 | Transaktionale Warteschlange, Statusansicht und erneute Freigabe. Erster Einsatz für Artikelentwürfe mit lokalem Testempfänger. | JOB-01/02 mit Abbruch, verlorener Antwort und konkurrierenden Workern. Keine doppelte Wirkung. | 2–3 |
 | 2 · AP-12 | M-Con für Bestätigung, Rechnung, Korrektur und Rücktritt. Anhänge und Empfänger an Belegrevision binden. | Simulierter Ausfall, Abgleich und Zustellnachweis. Das SMTP-Lebenszeichen ist kein M-Con-Test. | 2–3 |
 | 3 · Stammdaten | Hersteller, Warengruppen, Artikel, Varianten, Bilder, PDF, Lieferantenpreise und Kalkulation. | Einkauf importiert eine Preisliste, Administration prüft Preis und Mindestmarge, Kunde sieht nur Freigegebenes. | 4–6 |
-| 4 · AP-14 | Bestandskunden, individuelle Preise, Zahlungsziele und Dubletten. Feldzuordnung und Vorschau für alle CSV-Muster. | ALT-01/02 nach AP-5 und Klärung O-40. Probelauf und Abgleich vor AP-6. | 3–5 |
+| 4 · AP-14 | Neuanlage, Konditionen, Preise und Dublettenprüfung. | AP-5, danach Testfreigabe vor AP-6. | 3–5 |
 | 5 · Lager | Inventur, Reservierung, Nachlieferung und Freigabe abgelaufener Reservierungen. | Zwei Kunden bestellen gleichzeitig den letzten Artikel. Nur eine Reservierung bleibt bestehen. | 3–5 |
 | 6 · Direktkunden | Bestellung, Lieferung, Rechnung, Rücktritt, Korrektur und offene Posten. | Nur zugelassene Direktkunden auf Rechnung. Keine öffentliche Selbstregistrierung oder Onlinezahlung. | 5–8 |
 | 7 · AP-13 | Peppol über ecosio mit Rechnungseingang und Ausgang. | PEP-01 und BEL-07/08 im Testnetz, Ablehnung und Wiederaufnahme prüfen. | 3–5 |
@@ -7547,7 +7549,7 @@ Co-Autor: OpenAI Codex · 17.12.2026 · ShopPlan 1.0.38 und PPCShop 0.8.6
 
 ### Empfehlung für die nächste Freigabe
 
-Zuerst O-12 im Lastversuch prüfen, parallel O-40 und die externen Partnerzugänge klären. Der erste Direktkunde braucht eine funktionierende Einladung, Rechnung, Versandbestätigung, Lieferung und Korrektur. Ein erzeugtes PDF oder ein bestandener Komponententest allein reicht dafür nicht.
+Zuerst O-12 im Lastversuch prüfen, parallel die externen Partnerzugänge klären. Der erste Direktkunde braucht eine funktionierende Einladung, Rechnung, Versandbestätigung, Lieferung und Korrektur. Ein erzeugtes PDF oder ein bestandener Komponententest allein reicht dafür nicht.
 
 Grundlage war die vollständige Prüfung von Claude zu b33abf8 und 19438d7. Abgleich gegen ShopPlan 8f45a6a und PPCShop 19438d7 einschließlich der Korrekturen aus [55](../docs/55-technik-phase-1.md). [17](../docs/17-umsetzungsplan.md) beschreibt die Abhängigkeiten, [18](../docs/18-offene-punkte.md) ist das Entscheidungsregister. Aktive Vertriebsregeln stehen in [53](../docs/53-vertriebsphasen.md). Historische Reviews, Buchtexte, Diagramme und Förderunterlagen dienen als Kontext und erteilen keine neueren Freigaben.
 
@@ -7560,7 +7562,7 @@ Grundlage war die vollständige Prüfung von Claude zu b33abf8 und 19438d7. Abgl
 | H-3 · Datenbank | AP-10 liefert den Vergleich, AP-8 setzt bestätigte Zeitgrenzen um. O-109 bleibt offen. Der globale Lock allein beweist weder einen Deadlock noch die Notwendigkeit eines zweiten Journals. |
 | H-4 · Vollständigkeit | AP-11 bis AP-14 aus Kapitel 55, AP-15 bis AP-18 aus Kapitel 17. H1 und H2 vor AP-18 und vor Stufe 1a. A-ADM-07 und R-35 in AP-12. Älteres Datum 18.06.2027 ist kein Freigabeversprechen. |
 | H-5 · Mail | [Vertrag IF-11](https://github.com/WPreier/PPCShop/blob/main/docs/schnittstellen/m-con.md) und RAU-11 ergänzen AP-12. Noch offen sind reale Konfiguration, Empfänger-Rückläuferkanal und Endprobe. Mailpit ist SMTP-Ziel hinter M-Con. |
-| H-6 · Übernahme | AP-14 und ALT-01 bis ALT-03 berücksichtigen Kundennummern, offene Posten und Vertragsstände. CSV und Dummy-Export sind entschieden. Quelle, Feldzuordnung, Datenstand und Nummernkreise bleiben unter O-40 offen. |
+| H-6 · Übernahme | O-40 nur für spätere Shops mit Altbestand. Für PPCShop die manuelle Neuanlage testen. |
 
 #### Vergleich für ADR-36
 
@@ -7600,8 +7602,8 @@ Gleicher Datenbestand und gleiche Hardware für beide Varianten. 200 gleichzeiti
 | Bis wann | Zuständig und erforderlicher Nachweis |
 |---|---|
 | Vor Stufe 0 | Steuerberatung O-01/O-25 Testimport und Rückmeldung. Wolfgang O-09/V-08 wirksame D4-Lösung nach Kapitel 40 mit MinIO und geprüfter EU-Kopie. V-39 realer Zeitstempel. TLS für Admin und Signierdienst, D2-Wechsel und D3-Wiederaufbau nachweisen. |
-| Vor betroffener Funktion in Phase 1 | O-24 gemeinsamer Tickettest, V-10 Lieferantenzugänge, O-40 Datenquelle und Nummernkreise, O-27/V-28 Verbraucherprodukte, O-18 Speicher unter Reload, O-35 Löschverfahren, V-14 Peppol. O-43 und O-115 wegen Altprodukten unabhängig vom Shopstart. |
-| Steuerberatung | O-05 Papieroriginale, O-39 OSS, O-40, O-67 Gutscheine, O-75 Zahlungswege und Registrierkassenprüfung. |
+| Vor betroffener Funktion in Phase 1 | O-24 gemeinsamer Tickettest, V-10 Lieferantenzugänge, O-27/V-28 Verbraucherprodukte, O-18 Speicher unter Reload, O-35 Löschverfahren, V-14 Peppol. O-43 und O-115 wegen Altprodukten unabhängig vom Shopstart. |
+| Steuerberatung | O-05 Papieroriginale, O-39 OSS, O-67 Gutscheine, O-75 Zahlungswege und Registrierkassenprüfung. |
 | WKO und Rechtsprüfung | O-03/04 Verpackung, O-06/76 Entsorgung, O-08 Werkverkehr, O-23/74 Elektrogeräte und Auslandsbezug, O-43 CRA. Keine pauschale Länderfreigabe. |
 | Vor Erweiterung | O-14/110 Bank, O-15/56 Paketdienst, O-90 Pfand, O-107 tatsächlich freigeschaltete Klarna-Varianten und PayPal, O-54/V-30 vor Standortbetrieb. |
 | Spätere Optionen | O-31 signierte Firmenbestellung, O-33 Marktpreisquellen, O-65/66 lokale KI und Vergleiche, O-69 WhatsApp, O-70/71 Servicepreis und Siegel. |
@@ -11242,6 +11244,10 @@ Erst nach deiner Entscheidung werden die Punkte in den Plan übernommen (dann Fa
 ## Änderungen
 
 Ab Fassung 1.0.1 gilt: Jede Änderung, gleich von wem sie kommt (Wolfgang Preier oder weitere Prüfer), wird hier mit Wer, Was und Wann dokumentiert und bekommt die nächste Versionsnummer (Patch + 1).
+
+### 1.0.52 – 2026-12-21
+
+Co-author OpenAI Codex. Entscheidung Wolfgang Preier vom 21.12.2026. PPCShop startet ohne Altdaten. O-40 ist hier nicht anwendbar und keine Startbedingung. Für spätere Shops bleibt die Übernahme optional. ShopLab 0.8.25 erfasst Direktkunden manuell mit neuer Nummer, Kontakten, Adressen und Konditionen. Eine Testfreigabe für Rechnungskauf erfordert einen Passkey. Onlinezugang, Bestellprüfung und echte Fakturierung folgen separat.
 
 ### 1.0.51 – 2026-12-21
 

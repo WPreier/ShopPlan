@@ -56,7 +56,7 @@ Gebaut im Repository PPCShop als Crate `ppc-docgen` (Migration 0009, Doku `docs/
 9. Beispielbelege mit echten Firmenangaben, aber Beispiel-IBAN und erfundenen Kunden; die echte Bankverbindung kommt aus der Konfiguration.
 10. Zwei Meldungen zu `quick-xml` über Typst sind „nicht betroffen“ (keine Literaturverzeichnisse, keine fremden XML-Dateien in Typst), Nachprüfung bis 31.3.2027.
 
-Szenarien: BEL-01 (50 parallele Rechnungen lückenlos), BEL-02 (PDF/A, Pflichtangaben, WORM, Hash) und BEL-06 (eingebettete E-Rechnung, Inhalt gleich dem PDF) sind als Tests gebaut, die CI prüft mit veraPDF, XML-Schema und Schematron EN 16931. Für BEL-07/BEL-08 gibt es die Vorstufe (UBL erzeugt, gegen Peppol BIS 3 geprüft). Offen: Versand per Mail (M-Con) mit BEL-03 bis BEL-05, Adapter `ppc-peppol` zu ecosio, Produktivanbindung der in ShopLab getesteten Vorlagenfreigabe, Anzahlungs-, Teil-, Schluss- und Abo-Rechnungen, Nummernformat mit der Steuerberatung (O-40).
+Szenarien: BEL-01 (50 parallele Rechnungen lückenlos), BEL-02 (PDF/A, Pflichtangaben, WORM, Hash) und BEL-06 (eingebettete E-Rechnung, Inhalt gleich dem PDF) sind als Tests gebaut, die CI prüft mit veraPDF, XML-Schema und Schematron EN 16931. Für BEL-07/BEL-08 gibt es die Vorstufe (UBL erzeugt, gegen Peppol BIS 3 geprüft). Offen: Versand per Mail (M-Con) mit BEL-03 bis BEL-05, Adapter `ppc-peppol` zu ecosio, Produktivanbindung der in ShopLab getesteten Vorlagenfreigabe, Anzahlungs-, Teil-, Schluss- und Abo-Rechnungen, Nummernformat mit der Steuerberatung.
 
 ## E-Rechnung (ab Start, eingebettet)
 
@@ -149,7 +149,7 @@ Für jede steuerfreie ig Lieferung und jede Reverse-Charge-Leistung an EU-Firmen
 | Kontenplan | Erlöse 20 %, ig Lieferung, Reverse Charge, OSS je Land, Wareneinsatz, Hosting, Colocation, Zahlungsanbieter (Stripe mit Karte, Klarna, PayPal), Kundenguthaben, Kulanz, Entsorgung, Mahnspesen, Verzugszinsen |
 | Steuercodes | Inland, ig Lieferung, Reverse Charge, OSS, Vorsteuer |
 | Buchungssymbole | AR, GU, ER, ST oder die Kürzel von der Steuerberatung |
-| Personenkonten | Nummernkreise, Übernahme bestehender Kunden (O-40) |
+| Personenkonten | Nummernkreise, neue Kundenkonten |
 | Mandantenarchiv | angelegt |
 | Übergabeweg | Brücke, BMD Com oder SFTP |
 | Defekt-Zuschlag | 10 % vom Bruttopreis, USt trägt PPC (O-07 entschieden); nur noch Konto festlegen |

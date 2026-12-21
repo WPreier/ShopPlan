@@ -39,7 +39,7 @@
 | O-37 | ~~Peppol access point ~~ **Decided 6.12.2026: ecosio** with API connection; open only offer, API description, test access | ecosio | V-14 |
 | O-38 | Renting and leasing **Decided 6.12.2026:** Rent and leasing are not offered | – | Done |
 | O-39 | OSS: Registration, reporting, source of tax rates | Tax advice | V-11 |
-| O-40 | Acquisition of existing customers by CSV with dummy export per import (17.12.2026), number circles, open items, current contracts. **9.12.2026:** 6 digits and numerical payment reference set (Ch. 08); confirmation by tax advice open | Tax consultancy, internal | V-11 |
+| O-40 | **Not applicable to PPCShop.** Decision by Wolfgang Preier, 21 December 2026. No legacy customers, numbering ranges, receivables or contracts. Reassess separately for each future shop. | Internal | Optional |
 | O-41 | ♪ Code signing ♪ **decided 6.12.2026: DigiCert or GlobalSign** (OV certificate, key on tokens and keys on tokens) Cloud-HSM); Provider by offer | internal | V-16 |
 | O-42 | no VPN, default 6.12.2026) | – | – |
 | O-43 | CRA scope per own product, software, reference path and already distributed variant. Check inventory risk immediately, date proposed for documented initial classification. | Wolfgang, WKO, V-09 | Start immediately, target 31.12.2026 |

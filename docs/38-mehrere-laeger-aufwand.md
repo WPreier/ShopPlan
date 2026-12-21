@@ -26,7 +26,7 @@ Die Software kann mehrere Läger bereits (SV-16, [35](35-verkauf-firmenfunktione
 | **Umlagerung** | Transport zwischen Lägern | Ereignisse UMLAGERUNG_START (Ware „unterwegs“, nicht verkaufbar) und UMLAGERUNG_EINGANG mit Scan | jede Fahrt kostet Zeit; Transit-Bestand muss in der Inventur stimmen |
 | **Inventur** | Stichtagsinventur bzw. permanente Inventur je Lager (§ 192 UGB, BAO) | Inventurliste je Lager und Lagerort, Zählung per Scan, Differenzbuchung INVENTUR_DIFFERENZ | je Lager mindestens einmal im Jahr vor Ort zählen: **2 bis 6 Stunden** je Lager bei bis zu 1.000 Artikeln, davon wenige auf Lager |
 | **Bewertung** | Gestehungspreis je Einheit (EK + Zoll + Transport + Paketsteuer), Niederstwertprinzip | Bewertung je Einheit aus dem Journal, unabhängig vom Lager; Transportkosten der Umlagerung sind **keine** Anschaffungsnebenkosten des Verkaufs (laut Vorgabe keine internen Kosten im Gestehungspreis) | keine Mehrarbeit |
-| **Abwertung** | Ladenhüter, Beschädigung, Preisverfall (Marktpreis aus ppc-crawl) | Bericht „Abwertung“ je Lager: Alter, Marktpreis, Vorschlag; ABWERTUNG mit Freigabe; Klärung mit der Steuerberatung (O-40) | gleich, ein Bericht mehr |
+| **Abwertung** | Ladenhüter, Beschädigung, Preisverfall (Marktpreis aus ppc-crawl) | Bericht „Abwertung“ je Lager: Alter, Marktpreis, Vorschlag; ABWERTUNG mit Freigabe; Klärung mit der Steuerberatung | gleich, ein Bericht mehr |
 | **Kosten** | Miete, Strom, Versicherung, Fahrten, Zeit | Kostenstelle je Lager für die Steuerberatung (BuErf-Kostenstelle); kein Einfluss auf den Gestehungspreis | Belege je Lager zuordnen |
 | **Versicherung** | Inhalt gegen Feuer, Einbruch, Wasser; Transportversicherung für Umlagerung und Zustellung | Bericht „Lagerwert je Ort“ zum Stichtag für die Versicherungssumme | eigener Standort im Vertrag; Einbruchschutz-Auflagen |
 | **Transportwege zum Kunden** | Fahrzeit vom Lager statt von Pilgersdorf | Routendienst Valhalla mit mehreren Startpunkten; **die Zustellstaffel bleibt an Pilgersdorf gebunden** (Vorgabe 7.12.2026, [09](09-lieferung.md)), damit der Kunde eine feste Regel hat | keine Änderung für den Kunden |
@@ -64,3 +64,5 @@ Mit Modulwoche 4 sind schon gebaut (Crate `ppc-lager`, Migration 0008, Doku `doc
 ## Szenarien
 
 LAG-01 bis LAG-06 in [tests/szenarien.md](../tests/szenarien.md).
+
+<!-- Co-author: OpenAI Codex -->

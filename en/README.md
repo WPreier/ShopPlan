@@ -6,7 +6,7 @@
 
 Planning, specification and documentation of **PPCShop**, the self-built webshop of PPC (Pilgersdorf) for IT complete systems, peripherals, hosting and own software subscriptions.
 
-**Current version: 1.0.51 of 21. December 2026** (in review; each change gets a new version number and an entry in [CHANGELOG](CHANGELOG.md))
+**Current version: 1.0.52 of 21. December 2026** (in review; each change gets a new version number and an entry in [CHANGELOG](CHANGELOG.md))
 
 [Test result, open decisions and start conditions](docs/56-konsistenz.md) · [Technical decision and work packages of phase 1](docs/55-technik-phase-1.md) · [Risikes and CRA](docs/51-abnahme.md) · [roll samples, automatic total test and appointments](docs/52-beratung-terminplan.md) · [Deep check, benchmark and AI schedule](docs/54-tiefenpruefung-benchmark-ki-plan.md)
 

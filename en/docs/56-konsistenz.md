@@ -6,7 +6,7 @@ Co-author: OpenAI Codex · 17.12.2026 · ShopPlan 1.0.38 and PPCShop 0.8.6
 
 ## Recommendation for next release
 
-First check O-12 in load test, parallel O-40 and clarify the external partner accesses. The first direct customer needs a working invitation, invoice, shipping confirmation, delivery and correction. A generated PDF or a passed component test alone is not enough.
+First check O-12 in load test, and clarify the external partner accesses. The first direct customer needs a working invitation, invoice, shipping confirmation, delivery and correction. A generated PDF or a passed component test alone is not enough.
 
 The basis was the complete examination of Claude zu b33abf8 and 19438d7. Comparison against ShopPlan 8f45a6a and PPCShop 19438d7 including corrections from [55](55-technik-phase-1.md). [17](17-umsetzungsplan.md) describes the dependencies, [18](18-offene-punkte.md) is the decision register. Active sales rules are set out in [53](53-vertriebsphasen.md). Historical reviews, book texts, diagrams and funding documents serve as context and do not give any newer releases.
 
@@ -19,7 +19,7 @@ The basis was the complete examination of Claude zu b33abf8 and 19438d7. Compari
 | H-3 · Database | AP-10 delivers the comparison, AP-8 implements confirmed time limits. O-109 remains open. The global lock alone does not prove a deadlock or the need for a second journal. |
 | H-4 · Completeness | AP-11 to AP-14 from Chapter 55, AP-15 to AP-18 from Chapter 17. H1 and H2 before AP-18 and before stage 1a. A-ADM-07 and R-35 in AP-12. Older date 18.06.2027 is not a promise of release. |
 | H-5 · Mail | [Treaty IF-11](https://github.com/WPreier/PPCShop/blob/main/docs/schnittstellen/m-con.md) and RAU-11 add AP-12. Real configuration, receiver return channel and final sample are still open. Mailpit is SMTP target behind M-Con. |
-| H-6 · Acquisition | AP-14 and ALT-01 to ALT-03 take into account customer numbers, open items and contractual status. CSV and dummy export are decided. Source, field assignment, data level and number circles remain open under O-40. |
+| H-6 · Migration | O-40 is optional for future shops only. Test manual registration for PPCShop. |
 
 ### Comparison for ADR-36
 
@@ -59,8 +59,8 @@ Same data set and same hardware for both variants. 200 simultaneous visitors and
 | How long until | Responsible and necessary proof |
 |---|---|
 | Before Level 0 | Tax consulting O-01/O-25 Test import and feedback. Wolfgang O-09/V-08 effective D4 solution according to Chapter 40 with MinIO and EU copy tested. V-39 real time stamp. TLS for admin and signing service, D2 change and D3 rebuild. |
-| Prior to the affected function in phase 1 | O-24 common ticket test, V-10 supplier access, O-40 data source and number circles, O-27/V-28 consumer products, O-18 memory under reload, O-35 deletion procedure, V-14 Peppol. O-43 and O-115 due to old products regardless of the start of the shop. |
-| Tax advice | O-05 Original paper, O-39 OSS, O-40, O-67 vouchers, O-75 payment methods and cash check. |
+| Prior to the affected function in phase 1 | O-24 common ticket test, V-10 supplier access, O-27/V-28 consumer products, O-18 memory under reload, O-35 deletion procedure, V-14 Peppol. O-43 and O-115 due to old products regardless of the start of the shop. |
+| Tax advice | O-05 Original paper, O-39 OSS, O-67 vouchers, O-75 payment methods and cash check. |
 | WKO and legal examination | O-03/04 Packaging, O-06/76 Disposal, O-08 Home traffic, O-23/74 Electrical appliances and foreign purchase, O-43 CRA. No flat-rate country clearance. |
 | Before enlargement | O-14/110 Bank, O-15/56 Parceldienst, O-90 Pfand, O-107 actually unlocked Klarna variants and PayPal, O-54/V-30 before site operation. |
 | Subsequent options | O-31 signed company order, O-33 market price sources, O-65/66 local AI and comparisons, O-69 WhatsApp, O-70/71 service price and seal. |

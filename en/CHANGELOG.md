@@ -4,6 +4,10 @@
 
 From version 1.0.1 on: Any change, no matter who it comes from (Wolfgang Preier or other examiner), is documented here with Who, What and When and gets the next version number (Patch + 1).
 
+## 1.0.52 – 2026-12-21
+
+Co-author OpenAI Codex. Wolfgang Preier decided on 21 December 2026 to launch PPCShop without legacy data. O-40 does not apply to this shop and is not a launch dependency. Future shops may opt into migration. ShopLab 0.8.25 creates direct customers manually with new numbers, contacts, addresses and terms. Test approval for invoice purchases requires a passkey. Account access, order checks and actual invoicing remain separate.
+
 ## 1.0.51 – 2026-12-21
 
 Co-author OpenAI Codex. ShopLab 0.8.24 tests AP-14 with synthetic customers, addresses, open items and contract snapshots. Preview shows mappings and balances. Level 3 approves the reviewed package with a passkey. Replaying a package does not duplicate records. O-40, real data, individual pricing, invitations and invoice purchases remain open.

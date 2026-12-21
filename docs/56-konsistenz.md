@@ -4,7 +4,7 @@ Co-Autor: OpenAI Codex · 17.12.2026 · ShopPlan 1.0.38 und PPCShop 0.8.6
 
 ## Empfehlung für die nächste Freigabe
 
-Zuerst O-12 im Lastversuch prüfen, parallel O-40 und die externen Partnerzugänge klären. Der erste Direktkunde braucht eine funktionierende Einladung, Rechnung, Versandbestätigung, Lieferung und Korrektur. Ein erzeugtes PDF oder ein bestandener Komponententest allein reicht dafür nicht.
+Zuerst O-12 im Lastversuch prüfen, parallel die externen Partnerzugänge klären. Der erste Direktkunde braucht eine funktionierende Einladung, Rechnung, Versandbestätigung, Lieferung und Korrektur. Ein erzeugtes PDF oder ein bestandener Komponententest allein reicht dafür nicht.
 
 Grundlage war die vollständige Prüfung von Claude zu b33abf8 und 19438d7. Abgleich gegen ShopPlan 8f45a6a und PPCShop 19438d7 einschließlich der Korrekturen aus [55](55-technik-phase-1.md). [17](17-umsetzungsplan.md) beschreibt die Abhängigkeiten, [18](18-offene-punkte.md) ist das Entscheidungsregister. Aktive Vertriebsregeln stehen in [53](53-vertriebsphasen.md). Historische Reviews, Buchtexte, Diagramme und Förderunterlagen dienen als Kontext und erteilen keine neueren Freigaben.
 
@@ -17,7 +17,7 @@ Grundlage war die vollständige Prüfung von Claude zu b33abf8 und 19438d7. Abgl
 | H-3 · Datenbank | AP-10 liefert den Vergleich, AP-8 setzt bestätigte Zeitgrenzen um. O-109 bleibt offen. Der globale Lock allein beweist weder einen Deadlock noch die Notwendigkeit eines zweiten Journals. |
 | H-4 · Vollständigkeit | AP-11 bis AP-14 aus Kapitel 55, AP-15 bis AP-18 aus Kapitel 17. H1 und H2 vor AP-18 und vor Stufe 1a. A-ADM-07 und R-35 in AP-12. Älteres Datum 18.06.2027 ist kein Freigabeversprechen. |
 | H-5 · Mail | [Vertrag IF-11](https://github.com/WPreier/PPCShop/blob/main/docs/schnittstellen/m-con.md) und RAU-11 ergänzen AP-12. Noch offen sind reale Konfiguration, Empfänger-Rückläuferkanal und Endprobe. Mailpit ist SMTP-Ziel hinter M-Con. |
-| H-6 · Übernahme | AP-14 und ALT-01 bis ALT-03 berücksichtigen Kundennummern, offene Posten und Vertragsstände. CSV und Dummy-Export sind entschieden. Quelle, Feldzuordnung, Datenstand und Nummernkreise bleiben unter O-40 offen. |
+| H-6 · Übernahme | O-40 nur für spätere Shops mit Altbestand. Für PPCShop die manuelle Neuanlage testen. |
 
 ### Vergleich für ADR-36
 
@@ -57,8 +57,8 @@ Gleicher Datenbestand und gleiche Hardware für beide Varianten. 200 gleichzeiti
 | Bis wann | Zuständig und erforderlicher Nachweis |
 |---|---|
 | Vor Stufe 0 | Steuerberatung O-01/O-25 Testimport und Rückmeldung. Wolfgang O-09/V-08 wirksame D4-Lösung nach Kapitel 40 mit MinIO und geprüfter EU-Kopie. V-39 realer Zeitstempel. TLS für Admin und Signierdienst, D2-Wechsel und D3-Wiederaufbau nachweisen. |
-| Vor betroffener Funktion in Phase 1 | O-24 gemeinsamer Tickettest, V-10 Lieferantenzugänge, O-40 Datenquelle und Nummernkreise, O-27/V-28 Verbraucherprodukte, O-18 Speicher unter Reload, O-35 Löschverfahren, V-14 Peppol. O-43 und O-115 wegen Altprodukten unabhängig vom Shopstart. |
-| Steuerberatung | O-05 Papieroriginale, O-39 OSS, O-40, O-67 Gutscheine, O-75 Zahlungswege und Registrierkassenprüfung. |
+| Vor betroffener Funktion in Phase 1 | O-24 gemeinsamer Tickettest, V-10 Lieferantenzugänge, O-27/V-28 Verbraucherprodukte, O-18 Speicher unter Reload, O-35 Löschverfahren, V-14 Peppol. O-43 und O-115 wegen Altprodukten unabhängig vom Shopstart. |
+| Steuerberatung | O-05 Papieroriginale, O-39 OSS, O-67 Gutscheine, O-75 Zahlungswege und Registrierkassenprüfung. |
 | WKO und Rechtsprüfung | O-03/04 Verpackung, O-06/76 Entsorgung, O-08 Werkverkehr, O-23/74 Elektrogeräte und Auslandsbezug, O-43 CRA. Keine pauschale Länderfreigabe. |
 | Vor Erweiterung | O-14/110 Bank, O-15/56 Paketdienst, O-90 Pfand, O-107 tatsächlich freigeschaltete Klarna-Varianten und PayPal, O-54/V-30 vor Standortbetrieb. |
 | Spätere Optionen | O-31 signierte Firmenbestellung, O-33 Marktpreisquellen, O-65/66 lokale KI und Vergleiche, O-69 WhatsApp, O-70/71 Servicepreis und Siegel. |
