@@ -20,7 +20,7 @@ Kleine Händler mit eigener Zustellung brauchen einen Übergabenachweis, haben a
 
 ## 4. Lösung
 
-1. **Etikett:** QR mit `konto.ppcshop.online/p/<zufällige ID>`; Name und Adresse stehen nur gedruckt auf dem Versandetikett.
+1. **Etikett:** QR mit `konto.ppcshop.at/p/<zufällige ID>`; Name und Adresse stehen nur gedruckt auf dem Versandetikett.
 2. **Drei Sichten** je nach Berechtigung: unbekannt (nur PPC-Kontakt), Zusteller (Übergabe), Empfänger (Empfang, Rückgabe).
 3. **Bestätigung** über WebAuthn: die Herausforderung enthält den Hash der angezeigten Daten (Positionen, Seriennummern, Zeit); Speicherung mit Zusteller-ID, Standort und Zeitpunkt; Journal-Ereignis UEBERGABE.
 4. **Einmaliger Übergabecode** zusätzlich, ID widerrufbar.
@@ -58,3 +58,5 @@ Apache-2.0; die Seiten nutzen nur offene Webstandards.
 ## 10. Verweise
 
 Kapitel [09](../docs/09-lieferung.md), [41](../docs/41-architektur-sicherheit-pruefung.md), [47](../docs/47-ablaeufe-rueckfaelle.md) (A-15, A-16). Quellen: [EU-DSGVO], [AT-ARBVG], [AT-AVRAG], [T-06].
+
+<!-- Co-author: OpenAI Codex -->

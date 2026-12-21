@@ -12,7 +12,7 @@ According to Wolfgang Preier, the app package also includes: **signed MCP orderi
 
 ## Purpose
 
-The app is a second access to the same shop. It uses the same interfaces as the website (`konto.ppcshop.online`) and has: **No business logic of its own** and **No local business data**. Prices, taxes, availability and legal texts always come from the server.
+The app is a second access to the same shop. It uses the same interfaces as the website (`konto.ppcshop.at`) and has: **No business logic of its own** and **No local business data**. Prices, taxes, availability and legal texts always come from the server.
 
 | Sector | Contents |
 |---|---|
@@ -51,8 +51,8 @@ The default is "native". There are four useful ways:
 | Subject | Definition |
 |---|---|
 | Minimum versions | iOS 17, Android 10 (API 29); Passkeys über AuthenticationServices bzw. Credential Manager |
-| Connection | only `konto.ppcshop.online` and `medien.ppcshop.online`, TLS 1.3; on iOS with X25519MLKEM768 as soon as the system offers it (according to Apple iOS 26 is already trading it for URLSession); on Android depending on TLS library [to be checked in week 17] |
-| Linking to the domain | `apple-app-site-association` and `assetlinks.json` under `konto.ppcshop.online/.well-known/` (for passkeys and links in mails) |
+| Connection | only `konto.ppcshop.at` and `medien.ppcshop.at`, TLS 1.3; on iOS with X25519MLKEM768 as soon as the system offers it (according to Apple iOS 26 is already trading it for URLSession); on Android depending on TLS library [to be checked in week 17] |
+| Linking to the domain | `apple-app-site-association` and `assetlinks.json` under `konto.ppcshop.at/.well-known/` (for passkeys and links in mails) |
 | Local data | The number of the meetings is the number of meetings. Keystore, image cache; no orders, no receipts permanently on the device |
 | Net | Note "no connection", no offline operation |
 | Push | Apple Push Notification Service or Apple Push Notification Service. Firebase Cloud Messaging; content without personal data ("your order is on the move"), details only after opening in the app |

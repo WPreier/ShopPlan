@@ -2,6 +2,10 @@
 
 Ab Fassung 1.0.1 gilt: Jede Änderung, gleich von wem sie kommt (Wolfgang Preier oder weitere Prüfer), wird hier mit Wer, Was und Wann dokumentiert und bekommt die nächste Versionsnummer (Patch + 1).
 
+## 1.0.46 – 2026-12-21
+
+Co-Autor OpenAI Codex. Wolfgang Preier bestätigt ppcshop.at und rechnung@ppcshop.at. ShopLab nutzt für Testbelege das geschützte Konto der Sparkasse Baden. Bei österreichischen Inlandsbelegen entfällt der BIC. Die Skontofrist endet spätestens am Fälligkeitstag. Auftragsbestätigungen enthalten weder Zahlungsangaben noch Bankdaten, Zahlungsreferenz oder QR-Code. Beim Neuladen der Administration bleibt eine gültige Sitzung erhalten.
+
 ## 1.0.45 – 2026-12-21
 
 Co-Autor OpenAI Codex. Kapitel 55 ergänzt Ausbauplan, Rollenabnahme und Teststand AP-11.
@@ -290,7 +294,7 @@ Co-Autor: OpenAI Codex im Auftrag von Wolfgang Preier. Kapitel 51 und 52 ergänz
 ## 1.0.7 – 2026-12-08
 
 - Wer: Claude (Opus 5.5), nach den Antworten von Wolfgang Preier vom 8.12.2026, 01:50 Uhr.
-- **Domain** `ppcshop.online` (O-29): Platzhalter `<shop>` in allen Kapiteln, Tests und im Rechtsregister ersetzt.
+- **Domain** `ppcshop.at` (O-29): Platzhalter `<shop>` in allen Kapiteln, Tests und im Rechtsregister ersetzt.
 - **Entschieden:** O-02 (Gewicht exakt mit Waage), O-21 (qualifizierter eIDAS-Zeitstempel für das Tagessiegel, V-39), O-28 (GISA: Handelsgewerbe 10457535, IT-Dienstleistungen 10457719), O-30 (Admin nur aus dem Büronetz, Fernzugriff über das VPN des Büros, externes Transportnetz ohne Verbindung zum Admin-Netz), O-63 (eigene externe Server), O-77 (erster Dienstag 20:00), O-81 (D2 anderer Proxmox-Cluster in anderem Raum, doppelte 100-Gbit/s-LWL; D3 außerhalb), O-83 (75 €/h, 0,35 €/km), O-84 (CSV-Upload durch den Kunden in den eigenen Warenkorb).
 - **Später:** O-09 (WORM; Zwischenlösung eigener Objektspeicher mit Objektsperre), O-14 und O-15 (2027), O-18, O-33, O-62, O-65, O-66, O-69, O-70, O-71. O-31, O-48, O-52, O-57 gehören zum späteren App-Paket (Kap. 25).
 - **O-54:** PPC hat bereits Mitarbeiter; Betriebsvereinbarung bzw. Zustimmung vor der Nutzung der Zustellseite mit Standort (Kap. 09).

@@ -65,7 +65,7 @@ Journal: ANGEBOT_ANGEFRAGT, ANGEBOT_ERSTELLT, ANGEBOT_ANGENOMMEN, ANGEBOT_ABGELA
 | Weg | Procedure | Security |
 |---|---|---|
 | **API** | signed order interface for companies (O-31), via MCP or REST | Keys per company, releases as in the account |
-| **Mail** | Customer sends item numbers and quantities `bestellung@ppcshop.online`; ppc-ki reads, ppc-core lays **only one draft (order list "draft")** in the account; the customer receives a link and orders after registration with passkey; **the admin is informed about every mail order** | Mail alone never triggers an order (senders are counterfeit); unknown senders get only one note |
+| **Mail** | Customer sends item numbers and quantities `bestellung@ppcshop.at`; ppc-ki reads, ppc-core lays **only one draft (order list "draft")** in the account; the customer receives a link and orders after registration with passkey; **the admin is informed about every mail order** | Mail alone never triggers an order (senders are counterfeit); unknown senders get only one note |
 | Telephone, WhatsApp | later with AI agent, same rule: only design, order in account | – |
 | **CSV (8.12.2026, O-84)** | the registered customer loads a CSV file (item number, quantity) **even on the website in its shopping cart** high; no CSV by mail; the customer sees the shopping cart and orders as usual | the file is not considered as checked; only article number and quantity are read, size and number of lines limited, no formulas |
 

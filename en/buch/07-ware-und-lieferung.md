@@ -47,7 +47,7 @@ If a delivery is received, it is counted, considered, weighed (PPC has an accura
 
 ## The QR code without secrets
 
-Each package has a QR code. It shall contain: **only** a random address like `konto.ppcshop.online/p/7Q4M-K2XD-9RTA`. No name, no address, no content. If a stranger scans him, he only sees the contact details of PPC.
+Each package has a QR code. It shall contain: **only** a random address like `konto.ppcshop.at/p/7Q4M-K2XD-9RTA`. No name, no address, no content. If a stranger scans him, he only sees the contact details of PPC.
 
 - Scans it by the **Country** (registered with passkey), he sees the handover: positions, serial numbers, signature field.
 - Scans it by the **Country** (announced), he can confirm with his passkey himself. Then the delivery doesn't even need to hand in his cell phone.

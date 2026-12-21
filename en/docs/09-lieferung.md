@@ -41,7 +41,7 @@ Applies to: **Transport**, so all customers **without acceptance contract** (Dec
 
 ## Delivery page in the browser
 
-**Default (7.12.2026):** All mobile apps are moved to later ([25](25-kunden-app.md)). The delivery is given **no app**, but a **simple website in the browser** (`konto.ppcshop.online/zustellung`), as well as the pages behind the QR code. The decision O-53 (native app with roll delivery) is therefore repealed.
+**Default (7.12.2026):** All mobile apps are moved to later ([25](25-kunden-app.md)). The delivery is given **no app**, but a **simple website in the browser** (`konto.ppcshop.at/zustellung`), as well as the pages behind the QR code. The decision O-53 (native app with roll delivery) is therefore repealed.
 
 What a browser can and cannot do determines the scope:
 
@@ -67,7 +67,7 @@ Different serial numbers block the transfer.
 
 ### The Package Label
 
-Each package gets when packing **a solid QR label** (see "Labels" below). The QR code contains only the address of the package page with an unresolvable package ID, e.g. B. `konto.ppcshop.online/p/7Q4M-K2XD-9RTA`.
+Each package gets when packing **a solid QR label** (see "Labels" below). The QR code contains only the address of the package page with an unresolvable package ID, e.g. B. `konto.ppcshop.at/p/7Q4M-K2XD-9RTA`.
 
 | Who scans | What He Can See and Do |
 |---|---|
@@ -141,7 +141,7 @@ ppc-core forms tours per day, according to the postal code area and time window 
 
 | Use | The QR code leads to |
 |---|---|
-| Unit (at the time of receipt of goods on equipment or packaging) | of the **Article page** of this unit (`www.ppcshop.online/a/…` with units ID); the owner sees registered additional serial number, warranty, tickets |
+| Unit (at the time of receipt of goods on equipment or packaging) | of the **Article page** of this unit (`www.ppcshop.at/a/…` with units ID); the owner sees registered additional serial number, warranty, tickets |
 | Package (when packing) | of the **Package Page** (see above) |
 
 | Property | Definition |

@@ -47,7 +47,7 @@ Built in the repository PPCShop as Crate `ppc-docgen` (Migration 0009, document 
 
 1. Design up to PPC default ([23](23-gestaltung.md)): Word mark "PPC" with "Penguin Power Communication" instead of logo, accent color dark blue `#1f4e79`, font source Sans 3 (OFL 1.1, embedded), address field according to DIN 5008, footer with company details, bank and UID.
 2. Each type of document has its own event in the journal (ACCOUNT_, GUTSCHRIFT_, DELIVERY CREATION_, ORDER_, REFERENCE_, OFFER_ REFERRED) instead of a common one.
-3. The payment reference is on each receipt; amount and EPC QR code only on account, reminder and order confirmation with open amount.
+3. Order confirmations show items, prices and the order total without payment information. Open invoices and reminders for bank transfers may include an EPC QR code. Tests with the real account omit it. Early payment discounts expire no later than the regular due date.
 4. UID of the recipient from 10,000 € gross obligation and always at ig. Delivery and reverse charge; duty-free sales (category E) only with a reason for exemption in the data model.
 5. The first step is "payment reminder", from level 2 "remind".
 6. Peppol-UBL only with order mark of the customer (BuyerReference) and Peppol or e-mail endpoint; UBL is created separately, embedded only CII and ebInterface.

@@ -24,7 +24,7 @@ Grundlage: § 174 TKG 2021 und DSGVO (Prüfung V-09). Alarme sind auf 50 je Kont
 - idealo (CSV)
 - Google Merchant Center (XML)
 
-Inhalt: Artikel, EAN, Herstellernummer, Bruttopreis, Versandkosten, Lieferprognose, Link, Bild. Die Feeds liegen unter `www.ppcshop.online/feeds/`; die Portale holen sie ab. Händlerkonten: V-15.
+Inhalt: Artikel, EAN, Herstellernummer, Bruttopreis, Versandkosten, Lieferprognose, Link, Bild. Die Feeds liegen unter `www.ppcshop.at/feeds/`; die Portale holen sie ab. Händlerkonten: V-15.
 
 ## Marktpreise
 
@@ -48,3 +48,5 @@ Siehe [07](07-import-preis.md): `ppc-crawl` sammelt Vergleichspreise für die Ad
 ## Bewertungen (später)
 
 Werden Kundenbewertungen eingeführt, muss der Shop angeben, ob und wie geprüft wird, dass Bewertungen von echten Käufern stammen (UWG idF Modernisierungsrichtlinie). Vorschlag: nur Käufer mit Seriennummer im Konto können bewerten.
+
+<!-- Co-author: OpenAI Codex -->

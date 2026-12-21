@@ -27,8 +27,8 @@ Seals, manifestos, releases and BuErf packages signed `ppc-signer` with own key 
 | ppc-edge, ppc-payhook, ppc-mcp → ppc-core | TLS 1.3, X25519MLKEM768 | Let's Encrypt certificate from ppc-core; HMAC signature per request |
 | ppc-core → PostgreSQL | TLS 1.3, X25519MLKEM768 (OpenSSL 3.5) | Let's Encrypt Certificate; scram-sha-256 |
 | ppc-core, ppc-ledger → ppc-signer | TLS 1.3, X25519MLKEM768 | HMAC per client and purpose |
-| Admin-PC → admin.ppcshop.online | TLS 1.3 via the Windows TLS library; hybrid preferred, X25519 as relapse (O-13 decided) | Passkey; confirmation per admin level ([41](41-architektur-sicherheit-pruefung.md)O-82); only from the office network (O-30) |
-| Delivery page in the browser → account.ppcshop.online | TLS 1.3 | Passkey with delivery ID; password safe with key derived from the passkey (PRF) encrypted |
+| Admin-PC → admin.ppcshop.at | TLS 1.3 via the Windows TLS library; hybrid preferred, X25519 as relapse (O-13 decided) | Passkey; confirmation per admin level ([41](41-architektur-sicherheit-pruefung.md)O-82); only from the office network (O-30) |
+| Delivery page in the browser → account.ppcshop.at | TLS 1.3 | Passkey with delivery ID; password safe with key derived from the passkey (PRF) encrypted |
 | ppc-bank → Bank | EBICS 3.0 via TLS | EBICS key of the bank |
 | Seals, manifestos, releases, BuErf packages | – | Ed25519 **and** ML-DSA-65, both mandatory |
 | Safety | Data center business; database backups with AES-256-GCM, key encapsulated with ML-KEM-768 + X25519 | – |

@@ -22,7 +22,7 @@ Small dealers with their own delivery need a proof of delivery, but do not have 
 
 ## 4. Solution
 
-1. **Label:** QR with `konto.ppcshop.online/p/<zufällige ID>`; Name and address are printed only on the shipping label.
+1. **Label:** QR with `konto.ppcshop.at/p/<zufällige ID>`; Name and address are printed only on the shipping label.
 2. **Three Views** Depending on the permission: unknown (PPC contact only), delivery (transfer), recipient (receipt, return).
 3. **Confirmation** via WebAuthn: the challenge is to have the hash of the displayed data (positions, serial numbers, time); to store it with delivery ID, location and time; to have journal event over.
 4. **Single transfer code** additional, ID revocable.

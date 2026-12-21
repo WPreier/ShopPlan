@@ -39,7 +39,7 @@ Gilt für **Laufkundschaft**, also alle Kunden **ohne Abnahmevertrag** (Entschei
 
 ## Zustellseite im Browser
 
-**Vorgabe (7.12.2026):** Alle Handy-Apps werden auf später verschoben ([25](25-kunden-app.md)). Die Zustellung bekommt **keine App**, sondern eine **einfache Webseite im Browser** (`konto.ppcshop.online/zustellung`), ebenso die Seiten hinter dem QR-Code. Die Entscheidung O-53 (native App mit Rolle Zusteller) ist damit aufgehoben.
+**Vorgabe (7.12.2026):** Alle Handy-Apps werden auf später verschoben ([25](25-kunden-app.md)). Die Zustellung bekommt **keine App**, sondern eine **einfache Webseite im Browser** (`konto.ppcshop.at/zustellung`), ebenso die Seiten hinter dem QR-Code. Die Entscheidung O-53 (native App mit Rolle Zusteller) ist damit aufgehoben.
 
 Was ein Browser kann und was nicht, bestimmt den Umfang:
 
@@ -65,7 +65,7 @@ Abweichende Seriennummern blockieren die Übergabe.
 
 ### Das Paket-Etikett
 
-Jedes Paket bekommt beim Packen **ein festes QR-Etikett** (siehe „Etiketten“ unten). Der QR-Code enthält nur die Adresse der Paketseite mit einer nicht erratbaren Paket-ID, z. B. `konto.ppcshop.online/p/7Q4M-K2XD-9RTA`.
+Jedes Paket bekommt beim Packen **ein festes QR-Etikett** (siehe „Etiketten“ unten). Der QR-Code enthält nur die Adresse der Paketseite mit einer nicht erratbaren Paket-ID, z. B. `konto.ppcshop.at/p/7Q4M-K2XD-9RTA`.
 
 | Wer scannt | Was er sieht und tun kann |
 |---|---|
@@ -139,7 +139,7 @@ ppc-core bildet aus offenen Lieferungen Touren je Tag, nach PLZ-Gebiet und Zeitf
 
 | Verwendung | Der QR-Code führt zu |
 |---|---|
-| Einheit (beim Wareneingang auf Gerät oder Verpackung) | der **Artikelseite** dieser Einheit (`www.ppcshop.online/a/…` mit Einheiten-ID); der Besitzer sieht angemeldet zusätzlich Seriennummer, Gewährleistung, Tickets |
+| Einheit (beim Wareneingang auf Gerät oder Verpackung) | der **Artikelseite** dieser Einheit (`www.ppcshop.at/a/…` mit Einheiten-ID); der Besitzer sieht angemeldet zusätzlich Seriennummer, Gewährleistung, Tickets |
 | Paket (beim Packen) | der **Paketseite** (siehe oben) |
 
 | Eigenschaft | Festlegung |
@@ -163,3 +163,5 @@ ppc-core bildet aus offenen Lieferungen Touren je Tag, nach PLZ-Gebiet und Zeitf
 |---|---|
 | Werkverkehr bei eigener Zustellung ins Ausland (GütbefG) | WKO (O-08) |
 | PPWR-Pflichten bei eigener Zustellung an EU-Firmen | WKO (O-03) |
+
+<!-- Co-author: OpenAI Codex -->

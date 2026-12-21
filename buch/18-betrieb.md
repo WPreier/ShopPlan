@@ -4,7 +4,7 @@
 
 ## Die Statusseite
 
-Auf **status.ppcshop.online** sieht jeder, ob der Shop funktioniert: Ansehen, Suchen, Anmelden, Bestellen, Bezahlen, Zustellung, Widerruf und andere Funktionen, jeweils **Grün**, **Orange**, **Rot**, **Grau** (unbekannt) oder **Blau** (Wartung). Ein Programm (**ppc-probe**) führt dafür laufend Testbestellungen mit einem Probe-Konto aus, von drei Orten: im Rechenzentrum, bei einem fremden Anbieter in der EU und im Büro. Rot wird eine Funktion erst, wenn **zwei** Orte den Fehler sehen. Die Statusseite liegt außerhalb des Rechenzentrums, damit sie auch erreichbar ist, wenn das Rechenzentrum ausfällt.
+Auf **status.ppcshop.at** sieht jeder, ob der Shop funktioniert: Ansehen, Suchen, Anmelden, Bestellen, Bezahlen, Zustellung, Widerruf und andere Funktionen, jeweils **Grün**, **Orange**, **Rot**, **Grau** (unbekannt) oder **Blau** (Wartung). Ein Programm (**ppc-probe**) führt dafür laufend Testbestellungen mit einem Probe-Konto aus, von drei Orten: im Rechenzentrum, bei einem fremden Anbieter in der EU und im Büro. Rot wird eine Funktion erst, wenn **zwei** Orte den Fehler sehen. Die Statusseite liegt außerhalb des Rechenzentrums, damit sie auch erreichbar ist, wenn das Rechenzentrum ausfällt.
 
 ## Updates
 
@@ -49,3 +49,5 @@ Jede Information gehört zu einer **Datenklasse**: A (Pflichtaufzeichnungen, z. 
 2. Warum ist „Abmelden mit einem Klick“ wichtig?
 
 **Genauer im Plan:** [Kap. 33](../docs/33-ueberwachung-statusseite.md), [Kap. 36](../docs/36-release-zyklus-rueckfall.md), [Kap. 30](../docs/30-lokale-sicherung.md), [Kap. 39](../docs/39-datenklassen-loeschung.md), [Kap. 21](../docs/21-marketing.md), [Kap. 37](../docs/37-servicedienste-ideen.md).
+
+<!-- Co-author: OpenAI Codex -->

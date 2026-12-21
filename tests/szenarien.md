@@ -207,7 +207,7 @@ Jedes Szenario hat eine ID, eine Priorität (A = muss vor Start grün sein, B = 
 | JOU-02 | A | Zeile direkt als Superuser verändert | ppc-verify meldet Bruch ab dieser Stelle |
 | JOU-03 | A | Tagessiegel | beide Signaturen gültig, im WORM-Speicher |
 | JOU-04 | A | Storno einer Rechnung | STORNO mit Verweis, Original bleibt sichtbar |
-| JOU-05 | A | öffentliches Siegel | Siegel unter `www.ppcshop.online/siegel/` und im Git-Repository, ppc-verify prüft es ohne Zugang zum Shop |
+| JOU-05 | A | öffentliches Siegel | Siegel unter `www.ppcshop.at/siegel/` und im Git-Repository, ppc-verify prüft es ohne Zugang zum Shop |
 | JOU-06 | A | `journal.buchen()` scheitert (z. B. Kettenprüfung) | Transaktion wird zurückgerollt, Bestellung nicht bestätigt, Kunde sieht Fehlerseite, keine Lücke im Journal |
 | BUE-01 | A | Monatsexport | Paket nach Spezifikation, Brücke nimmt an, Kontrollliste stimmt |
 | BUE-02 | A | Paket mit fehlendem PDF bzw. unbekanntem Konto | Brücke lehnt mit Prüfbericht ab |
@@ -279,7 +279,7 @@ Die Handy-Apps sind auf später verschoben (1.0.2); diese Szenarien gelten erst 
 | EIN-05 | B | Sperre auf Knoten 1 | gilt binnen 2 s auch auf Knoten 2 (nur mit S-07; bis dahin gilt die Sperre je Rechner, O-86) |
 | EIN-06 | A | Routendienst aus | Ankunftszeit aus der Rückfallschätzung, Statusseite Orange |
 | EIN-07 | A | Upstream von `konto` bricht bei POST die Verbindung ab | sedat wiederholt **nicht**; Client bekommt 502; der Client wiederholt mit demselben `Idempotency-Key`, es entsteht genau eine Bestellung |
-| EIN-08 | A | Aufruf von `admin.ppcshop.online` von außerhalb des Büronetzes (auch über eine IPv4-Adresse auf einem `[::]`-Listener) | 403 `client_net_deny`, keine Angriffssperre, Eintrag im Audit-Log |
+| EIN-08 | A | Aufruf von `admin.ppcshop.at` von außerhalb des Büronetzes (auch über eine IPv4-Adresse auf einem `[::]`-Listener) | 403 `client_net_deny`, keine Angriffssperre, Eintrag im Audit-Log |
 | EIN-09 | A | MCP-Strom ohne Daten länger als `response_idle_timeout_secs` | Verbindung wird beendet, ppc-mcp protokolliert den Abbruch |
 | EIN-10 | A | alle Mitglieder eines Pools krank | 503, Statusseite Rot für die Funktion |
 | SEP-10 | A | camt.053 aus George zweimal hochgeladen (Übergang bis EBICS, O-87) | zweiter Upload abgelehnt (gleiche Nachrichten-ID), keine doppelte Zahlungszuordnung |
@@ -327,7 +327,7 @@ Die Handy-Apps sind auf später verschoben (1.0.2); diese Szenarien gelten erst 
 | ANG-08 | B | gestohlenes Zusteller-Gerät | nach Sperre in der Admin-App keine Anfrage mehr gültig |
 | ANG-09 | B | Notbetrieb „Shop geschlossen“ | binnen Minuten aktiv, Statusseite zeigt Rot mit Hinweis |
 | ANG-10 | B | Wiederanlauf aus Sicherungen auf leeren VMs | unter 8 Stunden, ppc-verify grün, kein Datenverlust |
-| MON-01 | A | `status.ppcshop.online` ohne Anmeldung | Gesamtzustand und alle Funktionen in Grün/Orange/Rot, 90-Tage-Verlauf, JSON und Atom |
+| MON-01 | A | `status.ppcshop.at` ohne Anmeldung | Gesamtzustand und alle Funktionen in Grün/Orange/Rot, 90-Tage-Verlauf, JSON und Atom |
 | MON-02 | A | ein Probenstandort meldet Fehler, der zweite nicht | öffentlich kein Rot, intern Hinweis |
 | MON-03 | A | Rechenzentrum nicht erreichbar | externe Statusseite zeigt Rot, Alarm kommt über den externen Mailweg |
 | MON-04 | A | Zertifikat läuft in 20 Tagen ab | interner Alarm |

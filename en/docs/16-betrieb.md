@@ -102,7 +102,7 @@ Co-author: OpenAI Codex
 | ppc-admin | 127.0.0.1:8095 | HTTP in current setup, TLS before according to A-ADM-06 before level 0 |
 | Cradipa edge | 127.0.0.1:8787 as an example | configure actual base address internally and check for SD-04 to SD-09 |
 | ppc-signer | 10.10.0.20:8443 according to the service template | Check internal sample address, transport and accessibility separately |
-| ppc-payhook | pay.ppcshop.online via sedat | Set internal target before phase 2, write stop after chapter 40 |
+| ppc-payhook | pay.ppcshop.at via sedat | Set internal target before phase 2, write stop after chapter 40 |
 | M-Con, KMBHelp, ecosio, TSA and WORLD | Basic address per environment from the respective contract | IF-11/13/05/30/16, test assignment and return channels before activation |
 
 No secret access data to the directory. A port alone does not occupy TLS or an active deployment.

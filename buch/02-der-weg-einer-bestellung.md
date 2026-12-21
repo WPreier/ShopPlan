@@ -4,7 +4,7 @@
 
 ## Frau Berger braucht einen Drucker
 
-Frau Berger arbeitet im Büro der Tischlerei Berger in Oberwart. Der alte Drucker ist kaputt. Sie öffnet ppcshop.online und sucht „Laserdrucker Farbe“. Die Suche zeigt ihr passende Geräte. Bei jedem steht der Preis, wie viel sie bei Bezahlung per Überweisung spart, wann das Gerät geliefert werden kann und welche Pflichtangaben es gibt (Hersteller, Energieeffizienz, Sicherheitshinweise).
+Frau Berger arbeitet im Büro der Tischlerei Berger in Oberwart. Der alte Drucker ist kaputt. Sie öffnet ppcshop.at und sucht „Laserdrucker Farbe“. Die Suche zeigt ihr passende Geräte. Bei jedem steht der Preis, wie viel sie bei Bezahlung per Überweisung spart, wann das Gerät geliefert werden kann und welche Pflichtangaben es gibt (Hersteller, Energieeffizienz, Sicherheitshinweise).
 
 **Station 1 – Warenkorb.** Sie legt einen Drucker und zwei Tonerkassetten in den Warenkorb. Der Shop merkt sich den Preis, den sie dabei gesehen hat. Weil der Drucker eingerichtet werden muss, kommt automatisch die Leistung „Einrichtung vor Ort“ dazu. Das ist bei PPC Pflicht für Drucker, PCs, Laptops und Server: Sie werden nur komplett mit Einrichtung geliefert.
 
@@ -48,3 +48,5 @@ Diese Regeln stehen für **36 Abläufe** im Plan (Kapitel 12).
 2. Warum ist es fair, dass der Shop bei einer Preisänderung nicht einfach weiterbestellt?
 
 **Genauer im Plan:** [Kap. 47 Abläufe und Rückfälle](../docs/47-ablaeufe-rueckfaelle.md), Grafik [Übersicht der Abläufe](../diagramme/12_ablaeufe_uebersicht.png).
+
+<!-- Co-author: OpenAI Codex -->

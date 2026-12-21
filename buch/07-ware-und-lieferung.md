@@ -45,7 +45,7 @@ Kommt eine Lieferung, wird sie gezählt, angesehen, gewogen (PPC hat eine genaue
 
 ## Der QR-Code ohne Geheimnisse
 
-Auf jedem Paket klebt ein QR-Code. Er enthält **nur** eine zufällige Adresse wie `konto.ppcshop.online/p/7Q4M-K2XD-9RTA`. Kein Name, keine Adresse, kein Inhalt. Scannt ihn ein Fremder, sieht er nur die Kontaktdaten von PPC.
+Auf jedem Paket klebt ein QR-Code. Er enthält **nur** eine zufällige Adresse wie `konto.ppcshop.at/p/7Q4M-K2XD-9RTA`. Kein Name, keine Adresse, kein Inhalt. Scannt ihn ein Fremder, sieht er nur die Kontaktdaten von PPC.
 
 - Scannt ihn der **Zusteller** (angemeldet mit Passkey), sieht er die Übergabe: Positionen, Seriennummern, Unterschriftsfeld.
 - Scannt ihn der **Empfänger** (angemeldet), kann er selbst mit seinem Passkey bestätigen. Dann braucht der Zusteller nicht einmal sein Handy herzureichen.
@@ -74,3 +74,5 @@ PPC hat entschieden, für die Zustellung **keine App** zu bauen. Die Zustellseit
 2. Warum ist ein QR-Code mit Name und Adresse am Paket ein Datenschutzproblem?
 
 **Genauer im Plan:** [Kap. 07](../docs/07-import-preis.md), [Kap. 09](../docs/09-lieferung.md), [Kap. 42](../docs/42-geschaeftsregeln-ablaeufe.md), [Kap. 47](../docs/47-ablaeufe-rueckfaelle.md) (A-13 bis A-16), [Neuheit N-03](../neuheiten/N-03-uebergabe-qr-passkey.md).
+
+<!-- Co-author: OpenAI Codex -->

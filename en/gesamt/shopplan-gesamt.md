@@ -1,6 +1,6 @@
 > English machine translation for review · Co-author OpenAI Codex · [German source](../../gesamt/shopplan-gesamt.md)
 
-# ShopPlan 1.0.45 – Complete document
+# ShopPlan 1.0.46 – Complete document
 
 Automatically generated with `gesamt/erzeugen.sh` from the single files of this repository. The individual files are decisive; in case of deviation, the single file applies. Show links to the single files in the repository.
 
@@ -10,7 +10,7 @@ Automatically generated with `gesamt/erzeugen.sh` from the single files of this 
 
 Planning, specification and documentation of **PPCShop**, the self-built webshop of PPC (Pilgersdorf) for IT complete systems, peripherals, hosting and own software subscriptions.
 
-**Current version: 1.0.45 of 21. December 2026** (in review; each change gets a new version number and an entry in [CHANGELOG](../CHANGELOG.md))
+**Current version: 1.0.46 of 21. December 2026** (in review; each change gets a new version number and an entry in [CHANGELOG](../CHANGELOG.md))
 
 [Test result, open decisions and start conditions](../docs/56-konsistenz.md) · [Technical decision and work packages of phase 1](../docs/55-technik-phase-1.md) · [Risikes and CRA](../docs/51-abnahme.md) · [roll samples, automatic total test and appointments](../docs/52-beratung-terminplan.md) · [Deep check, benchmark and AI schedule](../docs/54-tiefenpruefung-benchmark-ki-plan.md)
 
@@ -95,7 +95,7 @@ Co-authors: OpenAI Codex, Google Antigravity (Gemini)
 
 ## 00 Overview
 
-Version 1.0.45 · Status 21 December 2026 · replaced 1.0.44
+Version 1.0.46 · Status 21 December 2026 · replaced 1.0.45
 
 > **1.0.40** · [Shoplab](https://github.com/WPreier/PPCShop/blob/main/docs/shoplab.md) with PPCShop 0.8.8. Level and open decreases in Chapter 56.
 
@@ -162,7 +162,7 @@ Version 1.0.45 · Status 21 December 2026 · replaced 1.0.44
 >
 > **Version 1.0.8 (8.12.2026):** Determined: Unlocking the signing service via Clevis/Tang (O-32), minimum contribution of 5 % (O-83). Legal texts NISG 2026 and GütbefG loaded (O-64). sedat 0.2.8 checked: S-02 and S-06 available, S-01 except for rate limit per route (O-61, [28](../docs/28-eingang-sedat-cluster.md)).
 >
-> **Version 1.0.7 (8.12.2026):** Domain **`ppcshop.online`** (O-29). Further answers from Wolfgang Preier to 31 open points registered ([18](../docs/18-offene-punkte.md)): u. a. Standby nodes in other room (O-81), admin only from the office network (O-30), monthly release first Tuesday 20:00 (O-77), qualified time stamp (O-21), sets 75 €/h and 0.35 €/km (O-83), CSV upload to cart (O-84), proposal ticket interface (O-24) and unlocking the signing service (O-32), testing sedat 0.2.6 (O-61).
+> **Version 1.0.7 (8.12.2026):** Domain **`ppcshop.at`** (O-29). Further answers from Wolfgang Preier to 31 open points registered ([18](../docs/18-offene-punkte.md)): u. a. Standby nodes in other room (O-81), admin only from the office network (O-30), monthly release first Tuesday 20:00 (O-77), qualified time stamp (O-21), sets 75 €/h and 0.35 €/km (O-83), CSV upload to cart (O-84), proposal ticket interface (O-24) and unlocking the signing service (O-32), testing sedat 0.2.6 (O-61).
 
 > **Correction 1.0.5:** An independent test of 1.0.4 ([Test report])](../review/shopplan-review-1.0.4-unabhaengig.md)==References== New mandatory chapters: [39 data classes and deletion](../docs/39-datenklassen-loeschung.md), [40 default model and journal contract](../docs/40-ausfallmodell-integritaet.md), [41 Architecture, safety, testing](../docs/41-architektur-sicherheit-pruefung.md), [42 Rules of business](../docs/42-geschaeftsregeln-ablaeufe.md), [43 Extension catalogue](../docs/43-erweiterungskatalog.md). Where older chapters differ, they apply. Decided in 1.0.6: O-78 (deletion rules), O-79 (journal on protected database function), O-80 (no redis), O-82 (four admin levels); O-81, O-83, O-84 on 8.12.2026.
 
@@ -198,7 +198,7 @@ The basis is the [Review 0.01.](../review/shopplan-review.md) and the decisions 
 | Templates | "These templates like CurdCMS | **Layout contract**, askama in the shop, liquid as later common language | Review E-03; CurdCMS not included |
 | Admin | WPF "like CurdCMS" | **WPF, strictly separated by admin API and admin MCP**; four admin levels, critical actions with transaction confirmation (decisive O-82) | O-82, 7.12.2026 |
 | Page | PWA with offline operation and certificate of equipment | **Website in the browser, only online, without local data**; Application by passkey; handover by **QR code** and signature of the consignee; or **Place with photo** | Default |
-| seda | 0.3 with charging if necessary | **seda unchanged (0.2.4)**, without loading if necessary and without extensions; two seda instances (pages below `www.ppcshop.online`, Media `medien.ppcshop.online`), everything in memory, Edge-VM about 32 GB (see [03](../docs/03-webseiten-seda.md)) | Review E-13, quantity scaffolding |
+| seda | 0.3 with charging if necessary | **seda unchanged (0.2.4)**, without loading if necessary and without extensions; two seda instances (pages below `www.ppcshop.at`, Media `medien.ppcshop.at`), everything in memory, Edge-VM about 32 GB (see [03](../docs/03-webseiten-seda.md)) | Review E-13, quantity scaffolding |
 | Payment: | Stripe + Mollie | Phase 1 only personally activated direct customers on account. Phase 2 additionally registered companies with invoice, direct transfer, SEPA direct debit and credit card via Stripe. Phase 3 additionally running customers and private customers with direct transfer and SEPA direct debit without online limit as well as card, Klarna and PayPal via Stripe up to and including 1,000 € gross per order. | Default 16.12.2026 |
 | Number-type discounts | per number type | **per payment type, article, article group and customer**, displayed everywhere | Default |
 | Mahmouding, lockdown | Not planned | **Refunds, default interest, customer lock, performance lock** | Default |
@@ -492,12 +492,12 @@ Co-author: OpenAI Codex
 | `ppc-verify` | independent examination of journal, seals, documents, views; publicly usable | Rust, separate code | new |
 | `ppc-feed-*` | The company is a member of the company. Format | Rust, systemd-Timer | new |
 | `ppc-crawl` | Market prices of suppliers, portals, competitors | Rust, systemd-Timer | new |
-| Customer app iOS / Android | native surfaces (SwiftUI, Jetpack Comose) over `ppc-app-kern` (Rust, UniFFI); only for `konto.ppcshop.online` (API and/or MCP), thus replaceable ([25](../docs/25-kunden-app.md)) | Swift, Kotlin, Rust | **Later** (Default 7.12.226); Technology decided 6.12.2026 (O-50) |
+| Customer app iOS / Android | native surfaces (SwiftUI, Jetpack Comose) over `ppc-app-kern` (Rust, UniFFI); only for `konto.ppcshop.at` (API and/or MCP), thus replaceable ([25](../docs/25-kunden-app.md)) | Swift, Kotlin, Rust | **Later** (Default 7.12.226); Technology decided 6.12.2026 (O-50) |
 | `ppc-sitegen` | Catalogue pages, feeds for price comparison, sitemap, signed manifest | Rust | new |
 | `ppc-docgen` | PDF/A-3b from templates (invoice, credit, delivery note, confirmation) with **E-bill embedded** (Factur-X/CII and ebInterface 6.1), plus Peppol UBL | Rust, Type as Library | new |
 | `ppc-peppol` | Adapter to ecosio: send e-invoices, collect status and receipt invoices ([12](../docs/12-buchfuehrung-bmd.md)) | Rust, part of ppc-core | new |
 | `ppc-route` | Route service with Valhalla and OSM data Central Europe, only internally, via the interface `RoutePlanner` Exchangeable ([28](../docs/28-eingang-sedat-cluster.md)) | Valhalla (C++), adapter in Rust | new |
-| `ppc-probe` | active samples, public status page `status.ppcshop.online` with green/orange/red ([33](../docs/33-ueberwachung-statusseite.md)) | Rust | new |
+| `ppc-probe` | active samples, public status page `status.ppcshop.at` with green/orange/red ([33](../docs/33-ueberwachung-statusseite.md)) | Rust | new |
 | `ppc-ki` | only place to visit local AI (ollama): Search with RAG, accompanying texts for offers and releases, read mail orders, mail templates, accessory suggestions ([34](../docs/34-ki-lokal.md)) | Rust; ollama on its own KI-VM with GPU | new |
 | `ppc-spiegel` | local backup of all stocks on Wolfgang's PC, independent of GitHub ([30](../docs/30-lokale-sicherung.md)) | PowerShell | new |
 | `ppc-bank` | Bank files: chamt.053/054 read in, pain.008 and pain.001 generate; until 2027 file exchange via George, then EBICS (O-14, O-87): kamt.053/054 pick up, pain.008 (last copy) and pain.001 (refunds) submit | Rust | new |
@@ -513,18 +513,18 @@ Co-author: OpenAI Codex
 
 ### Addresses
 
-The domain of the shop is **`ppcshop.online`** (Decision 8.12.2026, O-29):
+The domain of the shop is **`ppcshop.at`** (Decision 8.12.2026, O-29):
 
 | Address | Service | Contents |
 |---|---|---|
-| `www.ppcshop.online` | sedat → seda pages | Catalogue, content and right pages, files of the delivery page |
-| `medien.ppcshop.online` | sedat → seda media | Pictures, 3D models, data sheets |
-| `konto.ppcshop.online` | sedat → ppc-edge | all dynamic pages and APIs (account, shopping cart, checkout, search, revocation, return, alarms, delivery API, signing page) |
-| `pay.ppcshop.online` | sedat → ppc-payhook | Webhooks of payment providers |
-| `mcp.ppcshop.online` | sedat → ppc-mcp | MCP (Streamable HTTP) |
-| `kontakt.ppcshop.online` | sedat → tannbru | Contact form, ALTCHA |
-| `admin.ppcshop.online` | sedat (network filter: office network only) → ppc-core Admin API and Admin-MCP | only from the local office network; remote access only via the office VPN to the office network (O-30) |
-| `status.ppcshop.online` | sedat → seda on the external status VM | Public status page ([33](../docs/33-ueberwachung-statusseite.md)) |
+| `www.ppcshop.at` | sedat → seda pages | Catalogue, content and right pages, files of the delivery page |
+| `medien.ppcshop.at` | sedat → seda media | Pictures, 3D models, data sheets |
+| `konto.ppcshop.at` | sedat → ppc-edge | all dynamic pages and APIs (account, shopping cart, checkout, search, revocation, return, alarms, delivery API, signing page) |
+| `pay.ppcshop.at` | sedat → ppc-payhook | Webhooks of payment providers |
+| `mcp.ppcshop.at` | sedat → ppc-mcp | MCP (Streamable HTTP) |
+| `kontakt.ppcshop.at` | sedat → tannbru | Contact form, ALTCHA |
+| `admin.ppcshop.at` | sedat (network filter: office network only) → ppc-core Admin API and Admin-MCP | only from the local office network; remote access only via the office VPN to the office network (O-30) |
+| `status.ppcshop.at` | sedat → seda on the external status VM | Public status page ([33](../docs/33-ueberwachung-statusseite.md)) |
 
 All addresses belong to the same domain and are thus "same-site": The session cookie with `SameSite=Strict` works, forms on `www` Send to `konto`. Each address has its own Let's Encrypt certificate about DNS-01.
 
@@ -721,11 +721,11 @@ Without charging if necessary, Edge-VM needs to **about 32 GB memory** (O-18). W
 | Missed in seda 0.2.4. | Page 3 | Dealing with seda without changing |
 |---|---|---|
 | Keep-Alive to sedat (every answer closes the link) | a little more load between sedat and seda | up to 100 orders per day uncritical; measurement in load test (week 16) |
-| `ETag`, `Last-Modified`, `Cache-Control` | without cache headers reloading browser files every time you call | **`Cache-Control` sets sedat** on `response_headers` per route (from sedat 0.2.2): `/assets/` and `medien.ppcshop.online` with hash in the file name `max-age=31536000, immutable`, HTML `max-age=60`. ETag and 304 still missing; uncritical |
+| `ETag`, `Last-Modified`, `Cache-Control` | without cache headers reloading browser files every time you call | **`Cache-Control` sets sedat** on `response_headers` per route (from sedat 0.2.2): `/assets/` and `medien.ppcshop.at` with hash in the file name `max-age=31536000, immutable`, HTML `max-age=60`. ETag and 304 still missing; uncritical |
 | Compression (gzip, breadli) | HTML, CSS and feeds 3 to 5 times larger | Minimize HTML and CSS; Feeds for price portals remain uncompressed |
 | Partial requests (`Range`) | large files only as a whole | No videos; keep 3D models below 8 MB |
 | Verification of a signed manifesto | seda does not check hashes | **ppc-pud** checks signature and hashes before unlocking a generation; seda only sees checked directories (read-only) |
-| own response header (CSP, HSTS, Referrer policy, Permission policy) | – | **Dissolved in sedat 0.2.1 to 0.2.4.** (`[security_headers]` and `response_headers` per route, O-47 completed). The CSP is adapted for the shop: `form-action` on `konto.ppcshop.online` and `kontakt.ppcshop.online`, `img-src` on `medien.ppcshop.online`. The dynamic services set their headers themselves. |
+| own response header (CSP, HSTS, Referrer policy, Permission policy) | – | **Dissolved in sedat 0.2.1 to 0.2.4.** (`[security_headers]` and `response_headers` per route, O-47 completed). The CSP is adapted for the shop: `form-action` on `konto.ppcshop.at` and `kontakt.ppcshop.at`, `img-src` on `medien.ppcshop.at`. The dynamic services set their headers themselves. |
 | Percentage encoding in paths | Paths with umlauts would not be accessible | ppc-sitegen only creates paths `[a-z0-9/._-]` |
 
 **O-47 completed (6.12.2026):** sedat has been setting HSTS, CSP, Permissions Policy and Referrer Policy at the entrance since 0.2.1 and fixed response headers per route since 0.2.2.
@@ -773,7 +773,7 @@ The content security policy only allows your own scripts, not an inline script.
 2. Shopping cart and cashier always calculate new from PostgreSQL.
 3. If a price has changed since the page call, the cash register shows the new price before the order button.
 4. Strike prices only with the 30-day low price from the journal.
-5. Companies that have been notified see their terms and conditions above `konto.ppcshop.online/api/preise`; without JavaScript the list price.
+5. Companies that have been notified see their terms and conditions above `konto.ppcshop.at/api/preise`; without JavaScript the list price.
 
 Co-author: OpenAI Codex
 
@@ -810,7 +810,7 @@ a security correction in sedat; or `sedat-kern` comes with a version jump in all
 
 ### ppc-edge: modules and endpoints
 
-All under `konto.ppcshop.online`.
+All under `konto.ppcshop.at`.
 
 | Module | Path | Purpose |
 |---|---|---|
@@ -837,13 +837,13 @@ All under `konto.ppcshop.online`.
 
 ### ppc-payhook
 
-Own process under `pay.ppcshop.online`. Checks the origin and signature of each connected provider according to its contract. Before booking, ppc-pay asks the status of the associated provider. Rate limit, size limit, only shared feedback paths. The phase lock for new payments does not interrupt any old feedback.
+Own process under `pay.ppcshop.at`. Checks the origin and signature of each connected provider according to its contract. Before booking, ppc-pay asks the status of the associated provider. Rate limit, size limit, only shared feedback paths. The phase lock for new payments does not interrupt any old feedback.
 
 ### Meetings and notification
 
 | Subject | Transposition |
 |---|---|
-| 2nd meeting | Random ID 256 bit, cookie `__Host-ppc`, Secure, HttpOnly, SameSite=Strict, only on `konto.ppcshop.online`; Contents in PostgreSQL (`kurz.sitzung`; O-98: 2 min after farewell without subsequent request, otherwise 1 h without life signs, max. 12 h |
+| 2nd meeting | Random ID 256 bit, cookie `__Host-ppc`, Secure, HttpOnly, SameSite=Strict, only on `konto.ppcshop.at`; Contents in PostgreSQL (`kurz.sitzung`; O-98: 2 min after farewell without subsequent request, otherwise 1 h without life signs, max. 12 h |
 | CSRF | SameSite=Strict, Origin exam, tokens in forms |
 | Notification | **Passkey preferred**; alternatively password (Argon2id, matching to list of leaked passwords) plus TOTP; ten recovery codes |
 | Account lock | increasing waiting time per account and per IP; mail to customers |
@@ -870,7 +870,7 @@ Own process under `pay.ppcshop.online`. Checks the origin and signature of each 
 
 ### MCP servers `ppc-mcp`
 
-Own process under `mcp.ppcshop.online`, Streamable HTTP, **without notification**. Each answer bears source and time.
+Own process under `mcp.ppcshop.at`, Streamable HTTP, **without notification**. Each answer bears source and time.
 
 | Tool | Contents |
 |---|---|
@@ -881,7 +881,7 @@ Own process under `mcp.ppcshop.online`, Streamable HTTP, **without notification*
 | `kompatibilitaet_pruefen` | fits product A to product B or to configuration |
 | `liefergebiet_pruefen` | Postcode: delivery, parcel or only collection |
 | `lieferprognose` | Estimated delivery date for product and quantity |
-| `warenkorb_vorbereiten` | creates a separate order list draft without reservation and provides a link `konto.ppcshop.online/warenkorb/{token}` (valid for 7 days). Takeover only after permission check, with current prices in the meeting basket. **Only in the shop is bought** with all mandatory information and the order button. |
+| `warenkorb_vorbereiten` | creates a separate order list draft without reservation and provides a link `konto.ppcshop.at/warenkorb/{token}` (valid for 7 days). Takeover only after permission check, with current prices in the meeting basket. **Only in the shop is bought** with all mandatory information and the order button. |
 | `ticket_uebergeben` | **Stub** for handover to the ticket system; responds with the contact path ([11](../docs/11-support-nachverfolgung.md)) |
 
 Rules:
@@ -1179,7 +1179,7 @@ The keys are located in the **Signing Service `ppc-signer`** on a separate VM, n
 ### Public seals
 
 Each day seal will be published:
-- on the page `www.ppcshop.online/siegel/` (list with date, event area, last hash and both signatures)
+- on the page `www.ppcshop.at/siegel/` (list with date, event area, last hash and both signatures)
 - in a public Git repository `ppcshop-siegel` (one commit per day)
 
 The seal contains only hashes, no business data. Anyone who has a BuErf package, invoice or journal copy can prove at any time that it has not been changed since the seal. SEEL_RELECT holds the commit.
@@ -1576,7 +1576,7 @@ Applies to: **Transport**, so all customers **without acceptance contract** (Dec
 
 ### Delivery page in the browser
 
-**Default (7.12.2026):** All mobile apps are moved to later ([25](../docs/25-kunden-app.md)). The delivery is given **no app**, but a **simple website in the browser** (`konto.ppcshop.online/zustellung`), as well as the pages behind the QR code. The decision O-53 (native app with roll delivery) is therefore repealed.
+**Default (7.12.2026):** All mobile apps are moved to later ([25](../docs/25-kunden-app.md)). The delivery is given **no app**, but a **simple website in the browser** (`konto.ppcshop.at/zustellung`), as well as the pages behind the QR code. The decision O-53 (native app with roll delivery) is therefore repealed.
 
 What a browser can and cannot do determines the scope:
 
@@ -1602,7 +1602,7 @@ Different serial numbers block the transfer.
 
 #### The Package Label
 
-Each package gets when packing **a solid QR label** (see "Labels" below). The QR code contains only the address of the package page with an unresolvable package ID, e.g. B. `konto.ppcshop.online/p/7Q4M-K2XD-9RTA`.
+Each package gets when packing **a solid QR label** (see "Labels" below). The QR code contains only the address of the package page with an unresolvable package ID, e.g. B. `konto.ppcshop.at/p/7Q4M-K2XD-9RTA`.
 
 | Who scans | What He Can See and Do |
 |---|---|
@@ -1676,7 +1676,7 @@ ppc-core forms tours per day, according to the postal code area and time window 
 
 | Use | The QR code leads to |
 |---|---|
-| Unit (at the time of receipt of goods on equipment or packaging) | of the **Article page** of this unit (`www.ppcshop.online/a/…` with units ID); the owner sees registered additional serial number, warranty, tickets |
+| Unit (at the time of receipt of goods on equipment or packaging) | of the **Article page** of this unit (`www.ppcshop.at/a/…` with units ID); the owner sees registered additional serial number, warranty, tickets |
 | Package (when packing) | of the **Package Page** (see above) |
 
 | Property | Definition |
@@ -1815,7 +1815,7 @@ A ticket always comes back in the same form: `ticket_id` (Form `JJ-NNNN`, z. B. 
 
 `erledigt` and `hinfaellig` note the completion; the ticket system closes and archives reserved tickets the next working day at 23:00. Both commands result in the answer `erledigt`. Read the difference from your own decision log. First `geschlossen` is final.
 
-**Ticket system → Shop** (Webhook to `https://konto.ppcshop.online/hooks/tickets`, behind sedat, signed with the second key). Body `{ id, event, zeit, daten }`; `daten` contains `ticket_id`, `shop_ref` and depending on the event `status`, `vorher`, `fazit` or `text`:
+**Ticket system → Shop** (Webhook to `https://konto.ppcshop.at/hooks/tickets`, behind sedat, signed with the second key). Body `{ id, event, zeit, daten }`; `daten` contains `ticket_id`, `shop_ref` and depending on the event `status`, `vorher`, `fazit` or `text`:
 
 | Event | When |
 |---|---|
@@ -1943,7 +1943,7 @@ Built in the repository PPCShop as Crate `ppc-docgen` (Migration 0009, document 
 
 1. Design up to PPC default ([23](../docs/23-gestaltung.md)): Word mark "PPC" with "Penguin Power Communication" instead of logo, accent color dark blue `#1f4e79`, font source Sans 3 (OFL 1.1, embedded), address field according to DIN 5008, footer with company details, bank and UID.
 2. Each type of document has its own event in the journal (ACCOUNT_, GUTSCHRIFT_, DELIVERY CREATION_, ORDER_, REFERENCE_, OFFER_ REFERRED) instead of a common one.
-3. The payment reference is on each receipt; amount and EPC QR code only on account, reminder and order confirmation with open amount.
+3. Order confirmations show items, prices and the order total without payment information. Open invoices and reminders for bank transfers may include an EPC QR code. Tests with the real account omit it. Early payment discounts expire no later than the regular due date.
 4. UID of the recipient from 10,000 € gross obligation and always at ig. Delivery and reverse charge; duty-free sales (category E) only with a reason for exemption in the data model.
 5. The first step is "payment reminder", from level 2 "remind".
 6. Peppol-UBL only with order mark of the customer (BuyerReference) and Peppol or e-mail endpoint; UBL is created separately, embedded only CII and ebInterface.
@@ -2092,7 +2092,7 @@ This separation keeps two paths open:
 
 ### Security
 
-1. Connection to `admin.ppcshop.online` over TLS 1.3 with X25519MLKEM768. Accessible **only from the local office network** (O-30, 8.12.2026). From the outside, only via the office VPN directly into the office network; that is the office infrastructure, not the shop. External accesses run via an Internet transport network without connection to the admin network. No certificates of their own.
+1. Connection to `admin.ppcshop.at` over TLS 1.3 with X25519MLKEM768. Accessible **only from the local office network** (O-30, 8.12.2026). From the outside, only via the office VPN directly into the office network; that is the office infrastructure, not the shop. External accesses run via an Internet transport network without connection to the admin network. No certificates of their own.
 2. Registration with **Passkey** (Windows Hello or FIDO2 key) via the WebAuthn interface of Windows.
 3. **Decides 7.12.2026 (O-82, Wolfgang Preier):** The following shall apply: **four admin levels** from [41](../docs/41-architektur-sicherheit-pruefung.md)Section 4. Level 1 (read) and Level 2 (ordinary changes, audit and ADMIN_ACTION in the journal) without re-confirmation; Level 3 (price release, cancellation, invoice, refund up to €1,000) with re-passkey confirmation or release session up to 15 min; Level 4 (bank connection, payout accounts, refund over €1,000, key, admin access, mass deletion) with server-bound transaction confirmation, second device control, non-synchronizable hardware key and 24 h waiting time. The former rule "any changing action with passkey confirmed" is omitted.
 4. Critical actions require a justification and, once there are several persons, a second person:
@@ -2157,8 +2157,8 @@ Seals, manifestos, releases and BuErf packages signed `ppc-signer` with own key 
 | ppc-edge, ppc-payhook, ppc-mcp → ppc-core | TLS 1.3, X25519MLKEM768 | Let's Encrypt certificate from ppc-core; HMAC signature per request |
 | ppc-core → PostgreSQL | TLS 1.3, X25519MLKEM768 (OpenSSL 3.5) | Let's Encrypt Certificate; scram-sha-256 |
 | ppc-core, ppc-ledger → ppc-signer | TLS 1.3, X25519MLKEM768 | HMAC per client and purpose |
-| Admin-PC → admin.ppcshop.online | TLS 1.3 via the Windows TLS library; hybrid preferred, X25519 as relapse (O-13 decided) | Passkey; confirmation per admin level ([41](../docs/41-architektur-sicherheit-pruefung.md)O-82); only from the office network (O-30) |
-| Delivery page in the browser → account.ppcshop.online | TLS 1.3 | Passkey with delivery ID; password safe with key derived from the passkey (PRF) encrypted |
+| Admin-PC → admin.ppcshop.at | TLS 1.3 via the Windows TLS library; hybrid preferred, X25519 as relapse (O-13 decided) | Passkey; confirmation per admin level ([41](../docs/41-architektur-sicherheit-pruefung.md)O-82); only from the office network (O-30) |
+| Delivery page in the browser → account.ppcshop.at | TLS 1.3 | Passkey with delivery ID; password safe with key derived from the passkey (PRF) encrypted |
 | ppc-bank → Bank | EBICS 3.0 via TLS | EBICS key of the bank |
 | Seals, manifestos, releases, BuErf packages | – | Ed25519 **and** ML-DSA-65, both mandatory |
 | Safety | Data center business; database backups with AES-256-GCM, key encapsulated with ML-KEM-768 + X25519 | – |
@@ -2360,7 +2360,7 @@ Co-author: OpenAI Codex
 | ppc-admin | 127.0.0.1:8095 | HTTP in current setup, TLS before according to A-ADM-06 before level 0 |
 | Cradipa edge | 127.0.0.1:8787 as an example | configure actual base address internally and check for SD-04 to SD-09 |
 | ppc-signer | 10.10.0.20:8443 according to the service template | Check internal sample address, transport and accessibility separately |
-| ppc-payhook | pay.ppcshop.online via sedat | Set internal target before phase 2, write stop after chapter 40 |
+| ppc-payhook | pay.ppcshop.at via sedat | Set internal target before phase 2, write stop after chapter 40 |
 | M-Con, KMBHelp, ecosio, TSA and WORLD | Basic address per environment from the respective contract | IF-11/13/05/30/16, test assignment and return channels before activation |
 
 No secret access data to the directory. A port alone does not occupy TLS or an active deployment.
@@ -2471,7 +2471,7 @@ The old start numbers 0 to 5 correspond to these steps. The weekly data "after w
 | 4 | Catalogue, import, price | Schemas, mandatory information, article groups, two feeds, assignment, calculation, discounts incl. the payment method, the rules of protection, compatibility features, the history of delivery times; **Stores, storage locations, distributors as external storage locations** (SV-16), **Additional services per Article Group** (SV-17), scaled prices from 11 pieces (SV-09) Since 1.0.18: Supplier categories, stock rules per article, selection rule, virtual distributor in ShopTest ([48](../docs/48-admin-aufgaben-lager-lieferanten.md)). **As of 1.0.29:** Core built (PPCShop 0.5.0 to 0.6.0), rest see below. | IMP-01 to IMP-03, COM-01; 20 products calculated |
 | 5 | Admin app basic structure | Admin API, Admin MCP, passkey registration and confirmation, catalog, prices, customers, invoice orders, read journal; **Process view** from the state models (SV-19) Since 1.0.18: Start page „Open points" with ticket ([48](../docs/48-admin-aufgaben-lager-lieferanten.md)). | ADM-01 to ADM-03 |
 | 6 | Accountancy, bank | ppc-buerf, test import at tax consultancy, ppc-bank (camt reconciliation), open items, discount, tax rule table, OSS basis | BUE-01 to BUE-03, ZAH-07 to ZAH-09 → **Start 0: internal order processing** (Direct customers, invoice, e-bill, journal, BuErf) |
-| 7 | Pages | set up seda 0.2.4. (two instances), external status VM and `status.ppcshop.online`, ppc-sitegen, ppc-pubd, layout contract, product and package template with mandatory blocks, media (images, 3D), content from markdown | CAT-01 to CAT-09, SED-01 to SED-05 |
+| 7 | Pages | set up seda 0.2.4. (two instances), external status VM and `status.ppcshop.at`, ppc-sitegen, ppc-pubd, layout contract, product and package template with mandatory blocks, media (images, 3D), content from markdown | CAT-01 to CAT-09, SED-01 to SED-05 |
 | 8 | Account | ppc-edge with sedat-kern or behind sedat-services (O-60), passkeys, companies and company users, customer file, revocation without registration, GDPR, ALTCHA; **Account confirmation** (Admin, WhatsApp, UID; AI call later), several delivery addresses and packing stations (SV-01, SV-23) | KON-01 to KON-12, SEC-02, SEC-03 |
 | 9 | Cash | Shopping cart, checkout, mandatory information, payment method discounts, delivery forecast, compatibility warning, UID level 2, order button, confirmation; devices only complete with on-site setup and delivery (SV-17), service hours and operating holidays (SV-21); **Cashstand with checksum, check chain K-01 to K-20, change dialog, time schedule and reservations with expiration time** ([47](../docs/47-ablaeufe-rueckfaelle.md)) Since 1.0.18: Supplier change when rejected, "no supplier more than with customer notification (RF-22 to RF-31). | KAS-01 to KAS-16, RUE-01 |
 | 10 | Delivery | delivery API, package page and QR label with penguin, **Delivery page in the browser** (Basic functions), signing page, **Delivery relay with zip-code travel time table and display in the account**, parking with photo, tours, delivery disruptions, goods receipt control | LIE-01 to LIE-05, LIE-08 to LIE-10 → **Start 1a: Direct customers only on account** |
@@ -2576,8 +2576,8 @@ AP-12 also includes A-ADM-07 (second address) and the confirmations from R-35. T
 | O-26 | ~~Own repository for the BuErf bridge~~ **Done at 6.12.2026:** Repository `PPCBuErf` created | – | Done |
 | O-27 | **Legal review open.** The Commission has confirmed that the turnover is confirmed per year. The Commission has also taken a number of steps to ensure that the Commission's proposals are implemented in a way that is consistent with the objectives of the Single Act. | Wolfgang, V-09/V-28 | before first relevant offer |
 | O-28 | ~~GISA-Auszug~~ **Decided 8.12.2026:** Extracts are in the Drive (ShopPlan/right/texts). Two free trades at the Pilgersdorf site: **Trade and agents** (GISA number 10457535) and **Automatic data processing and information technology services** (GISA number 10457719). Rental is not necessary (no rent, O-38). Disposal against flat rate stays with O-76 | – | Done |
-| O-29 | ~~Domain~~ **Decided 8.12.2026:** `ppcshop.online`; sub-addresses as in the plan (`www.`, `konto.`, `medien.`, `pay.`, `mcp.`, `admin.`, `offen.` …) | – | Done |
-| O-30 | ~~Accessibility admin~~ **Decided 8.12.2026:** `admin.ppcshop.online` from the **Local office network**. Remote access only via the office VPN directly to the office network (office infrastructure, not part of the shop). External accesses run via a **Internet transport network without connection to the admin network** | – | Done |
+| O-29 | ~~Domain~~ **Decided 21.12.2026:** `ppcshop.at`; sub-addresses as in the plan (`www.`, `konto.`, `medien.`, `pay.`, `mcp.`, `admin.`, `offen.` …) | – | Done |
+| O-30 | ~~Accessibility admin~~ **Decided 8.12.2026:** `admin.ppcshop.at` from the **Local office network**. Remote access only via the office VPN directly to the office network (office infrastructure, not part of the shop). External accesses run via a **Internet transport network without connection to the admin network** | – | Done |
 | O-31 | Signed MCP ordering interface for companies: **8.12.2026: Contents of the later app package** (Kap. 25) | Wolfgang Preier | later, with the app |
 | O-32 | Unlocking the signage service **Decided 8.12.2026:** Clevis with Tang server in the admin network (two Tang servers, both rooms), passphrase manually as a relapse; no virtual TPM (Ch. 06) | Wolfgang Preier | Done |
 | O-33 | Market price sources: terms of use and `robots.txt` per source; **Later** (8.12.2026) | Internally, if any. Attorney | Later |
@@ -2852,7 +2852,7 @@ Basis: § 174 TKG 2021 and GDPR (test V-09). Alarms are limited to 50 per accoun
 - idealo (CSV)
 - Google Merchant Center (XML)
 
-Content: Articles, EAN, manufacturer number, gross price, shipping costs, delivery forecast, link, picture. The feeds are below `www.ppcshop.online/feeds/`The portals pick them up. Trader accounts: V-15.
+Content: Articles, EAN, manufacturer number, gross price, shipping costs, delivery forecast, link, picture. The feeds are below `www.ppcshop.at/feeds/`The portals pick them up. Trader accounts: V-15.
 
 ### Market prices
 
@@ -3113,7 +3113,7 @@ According to Wolfgang Preier, the app package also includes: **signed MCP orderi
 
 ### Purpose
 
-The app is a second access to the same shop. It uses the same interfaces as the website (`konto.ppcshop.online`) and has: **No business logic of its own** and **No local business data**. Prices, taxes, availability and legal texts always come from the server.
+The app is a second access to the same shop. It uses the same interfaces as the website (`konto.ppcshop.at`) and has: **No business logic of its own** and **No local business data**. Prices, taxes, availability and legal texts always come from the server.
 
 | Sector | Contents |
 |---|---|
@@ -3152,8 +3152,8 @@ The default is "native". There are four useful ways:
 | Subject | Definition |
 |---|---|
 | Minimum versions | iOS 17, Android 10 (API 29); Passkeys über AuthenticationServices bzw. Credential Manager |
-| Connection | only `konto.ppcshop.online` and `medien.ppcshop.online`, TLS 1.3; on iOS with X25519MLKEM768 as soon as the system offers it (according to Apple iOS 26 is already trading it for URLSession); on Android depending on TLS library [to be checked in week 17] |
-| Linking to the domain | `apple-app-site-association` and `assetlinks.json` under `konto.ppcshop.online/.well-known/` (for passkeys and links in mails) |
+| Connection | only `konto.ppcshop.at` and `medien.ppcshop.at`, TLS 1.3; on iOS with X25519MLKEM768 as soon as the system offers it (according to Apple iOS 26 is already trading it for URLSession); on Android depending on TLS library [to be checked in week 17] |
+| Linking to the domain | `apple-app-site-association` and `assetlinks.json` under `konto.ppcshop.at/.well-known/` (for passkeys and links in mails) |
 | Local data | The number of the meetings is the number of meetings. Keystore, image cache; no orders, no receipts permanently on the device |
 | Net | Note "no connection", no offline operation |
 | Push | Apple Push Notification Service or Apple Push Notification Service. Firebase Cloud Messaging; content without personal data ("your order is on the move"), details only after opening in the app |
@@ -3469,7 +3469,7 @@ The five hints from the 0.2.8 test are all fixed in 0.2.9.
 
 1. `retry_methods` stay **GET and HEAD**. POST, PUT, PATCH and DELETE are never included in the list: sedat cannot know if the first attempt has already worked on the upstream. The permanent Idempotency in PostgreSQL ([40](../docs/40-ausfallmodell-integritaet.md)) protects against double bookings, but repeats of written requests belong in the client, which `Idempotency-Key` The Proposal to sedat (optional): `retry_require_header = "Idempotency-Key"` for methods other than GET and HEAD.
 2. For the path of `ppc-mcp` (Streamable HTTP) apply `max_response_body_bytes = 0`, `response_timeout_secs = 3600` and `response_idle_timeout_secs = 120`.
-3. Für `admin.ppcshop.online` The following shall apply: `client_allowlist` = Office network (O-30), in addition to nftables.
+3. Für `admin.ppcshop.at` The following shall apply: `client_allowlist` = Office network (O-30), in addition to nftables.
 4. Health assessment with `get` on `/ready` every service, distance 2 s, time limit 1 s.
 5. Webhook Path from `ppc-payhook`: `max_body_bytes = 1 MiB`, `request_timeout_secs = 10`No repetition.
 
@@ -3537,7 +3537,7 @@ Co-author: OpenAI Codex
 
 | Point | Definition |
 |---|---|
-| Address | `www.ppcshop.online/offen/` (statically via sedat-web and seda), link "Openness and security" in the foot of each page and in the app |
+| Address | `www.ppcshop.at/offen/` (statically via sedat-web and seda), link "Openness and security" in the foot of each page and in the app |
 | Registration, cookies | none |
 | Source | List `oeffentlich/` in the repository PPCShop; ppc-sitegen creates the pages with each release |
 | GitHub | The same content is in the repository and is readable there without logging in; additionally in the local backup ([30](../docs/30-lokale-sicherung.md)) |
@@ -3884,7 +3884,7 @@ Scale as in [31](../docs/31-schnittstellentests-risiko.md): Entry (E) and effect
 
 The shop itself uses **no VPN**. A VPN or a VPN. However, remote access can be available for the management of the data center (proxmox, management network, Starlink relapse). Whoever gets in there is under all the VMs.
 
-**Neu 1.0.9 (O-30):** The administration of the shop is also only available from outside via the **Office VPN** to the office network. Those who take over the office VPN are on the same network as the admin PCs. Therefore, VPN access only with a personal account per person and second factor; VPN users end up in a separate segment that only `admin.ppcshop.online` erreicht (nicht Drucker, Proxmox oder Management-Netz); Admin-Stufe 3 und 4 verlangen trotzdem Passkey bzw. Hardware keys (O-82); each VPN login creates an entry in the audit log and a message to Wolfgang.
+**Neu 1.0.9 (O-30):** The administration of the shop is also only available from outside via the **Office VPN** to the office network. Those who take over the office VPN are on the same network as the admin PCs. Therefore, VPN access only with a personal account per person and second factor; VPN users end up in a separate segment that only `admin.ppcshop.at` erreicht (nicht Drucker, Proxmox oder Management-Netz); Admin-Stufe 3 und 4 verlangen trotzdem Passkey bzw. Hardware keys (O-82); each VPN login creates an entry in the audit log and a message to Wolfgang.
 
 | | |
 |---|---|
@@ -3945,7 +3945,7 @@ Co-author: OpenAI Codex
 |---|---|
 | **`ppc-probe`** (Rust) | executes the samples, writes results with timestamp, calculates the state per function |
 | **Sample locations** | (1) in the data center (see internal services), (2) **outside** on a small VM from another supplier in the EU, (3) in the office of Pilgersdorf. Public red will only become a function when **two locations** see the error (no false alarms caused by a disturbed line). |
-| **Status page `status.ppcshop.online`** | static sides, produced by ppc sample, delivered by sedat and seda on the **External** VM so that it can be reached even in the event of a data center failure; copy in addition to the data center |
+| **Status page `status.ppcshop.at`** | static sides, produced by ppc sample, delivered by sedat and seda on the **External** VM so that it can be reached even in the event of a data center failure; copy in addition to the data center |
 | **Internal dashboard** | All individual samples with measured values in the Admin app (Prometheus data) |
 | **Alarms** | via M-Con to Wolfgang and as a web push in the browser; if the data center fails, the external VM sends via its own mail path |
 
@@ -4003,7 +4003,7 @@ A customer account "Sample with a passkey only for ppc-probe. Sample orders run 
 | Week | Contents |
 |---|---|
 | 1 | ppc sample basic structure, internal samples for database and journal |
-| 7 | external VM; `status.ppcshop.online`, public functions "View shop |
+| 7 | external VM; `status.ppcshop.at`, public functions "View shop |
 | 8 to 13 | each new function gets its sample in the same module |
 | 16 | Evaluation 90 days, atomic feed, alarm paths tested (data center from → external message) |
 
@@ -4149,7 +4149,7 @@ Journal: ANGEBOT_ANGEFRAGT, ANGEBOT_ERSTELLT, ANGEBOT_ANGENOMMEN, ANGEBOT_ABGELA
 | Weg | Procedure | Security |
 |---|---|---|
 | **API** | signed order interface for companies (O-31), via MCP or REST | Keys per company, releases as in the account |
-| **Mail** | Customer sends item numbers and quantities `bestellung@ppcshop.online`; ppc-ki reads, ppc-core lays **only one draft (order list "draft")** in the account; the customer receives a link and orders after registration with passkey; **the admin is informed about every mail order** | Mail alone never triggers an order (senders are counterfeit); unknown senders get only one note |
+| **Mail** | Customer sends item numbers and quantities `bestellung@ppcshop.at`; ppc-ki reads, ppc-core lays **only one draft (order list "draft")** in the account; the customer receives a link and orders after registration with passkey; **the admin is informed about every mail order** | Mail alone never triggers an order (senders are counterfeit); unknown senders get only one note |
 | Telephone, WhatsApp | later with AI agent, same rule: only design, order in account | – |
 | **CSV (8.12.2026, O-84)** | the registered customer loads a CSV file (item number, quantity) **even on the website in its shopping cart** high; no CSV by mail; the customer sees the shopping cart and orders as usual | the file is not considered as checked; only article number and quantity are read, size and number of lines limited, no formulas |
 
@@ -4426,7 +4426,7 @@ Round **one module week** (week 21): Collection of existing equipment and equipm
 #### Procedure
 
 1. When selling a printer (or if desired for a toner shelf), the Admin app prints an additional **DYMO label 11354** with penguin QR and the text **"Toner empty? Scanning for reordering**.
-2. The QR code contains only `www.ppcshop.online/n/<Code>`; the code is not available and belongs to **a device in the device file** (or a shelf with a stored list of items).
+2. The QR code contains only `www.ppcshop.at/n/<Code>`; the code is not available and belongs to **a device in the device file** (or a shelf with a stored list of items).
 3. The customer scans with the normal mobile camera and lands **without app** on the mobile order page with **Preselected suitable consumables** (Toner, drum, ink). The assignment comes from the compatibility table ([07](../docs/07-import-preis.md)), if there is original and compatible, the customer chooses.
 4. Registration and confirmation with **Passkey** (Face ID, fingerprint); no order without account (SV-01). If the passkey is only stored on the PC, the login via mobile phone QR is via the passkey procedure of the browser (Hybrid).
 5. Delivery address, payment method and quantity are from the account or last order; the customer typed "Order with payment obligation" . Mandatory information (§ 4 FAGG, § 9 ECG) is also on the short page.
@@ -4783,7 +4783,7 @@ For each invoice, credit and report of the inventory (Ch. 37) there is a check p
 | Original | PDF/A (and XML for e-invoices), unchanged |
 | **Manifesto** (separated file) | File name, SHA-256, document number, date, Merkle proof, seal date; signed with Ed25519 and ML-DSA-65. The report shall contain: **No own hash** more (no self-reference). |
 | Key | public key with **Key History** (valid from–to, successor, revocation) |
-| Test program | `ppc-pruefen`: a static program (Windows, macOS, Linux) and a browser version that **local** The page `offen.ppcshop.online/pruefen` does not upload anything |
+| Test program | `ppc-pruefen`: a static program (Windows, macOS, Linux) and a browser version that **local** The page `offen.ppcshop.at/pruefen` does not upload anything |
 
 The client can use his entire file as **a signed export package** download and also check without PPC. Key changes and testing of old packages with new program versions are tested annually.
 
@@ -5146,7 +5146,7 @@ The journal event is called from 1.0.5 `MAIL_ANGENOMMEN` (previously MAIL_ZUGEST
 ### 9. Web: Forms, Sessions, Scripts
 
 1. **GET only for viewing, POST to change.** Left from mails (double opt-in, unsubscribe, delete alarm) open a page with a button; only the POST works. This way, mail scanners that open links in advance do not trigger anything.
-2. **Backsliding of payment pages:** The session cookie remains `SameSite=Strict`. The Backsliding Side `konto.ppcshop.online/kasse/zurueck` does not need a session: it displays the status using a signed, short-lived back-token and then reloads itself (same site, the cookie is sent along). Scenario ZAH-20 tests this with Stripe in Chrome, Safari and Firefox.
+2. **Backsliding of payment pages:** The session cookie remains `SameSite=Strict`. The Backsliding Side `konto.ppcshop.at/kasse/zurueck` does not need a session: it displays the status using a signed, short-lived back-token and then reloads itself (same site, the cookie is sent along). Scenario ZAH-20 tests this with Stripe in Chrome, Safari and Firefox.
 3. **Progressive enhancement instead of "everything without JavaScript":** Catalog, search, shopping cart, revocation and account reading go without JavaScript. Passkeys, payment pages of the providers, delivery page and live tracking need JavaScript; this is what is in chapters 03 and 23.
 4. **CSV (decides 8.12.2026, O-84):** A CSV file is not considered as checked. Der **registered customer invites them to his shopping cart on the website** high (article number, quantity; size and lines limited, no formulas). He sees the result in the shopping cart and orders as usual. CSV by mail is not available.
 
@@ -6492,7 +6492,7 @@ Terms: **Supplier** here is called every distributor or dealer, with whom PPC bu
 
 The start page of the admin app ([13](../docs/13-administration.md), [42](../docs/42-geschaeftsregeln-ablaeufe.md) Section 7) **"Open points**. Each process that requires an admin's decision or action automatically creates an entry there. No process must wait for an admin without an open point. This is a new basic rule applicable to all operations in Chapter 47 (**G-11**).
 
-The same list is available as a website `admin.ppcshop.online/offene-punkte` ==References== Office VPN, O-30) and the Admin MCP (read only; decide only with passkey).
+The same list is available as a website `admin.ppcshop.at/offene-punkte` ==References== Office VPN, O-30) and the Admin MCP (read only; decide only with passkey).
 
 #### 2.2 Content of an open point
 
@@ -6960,7 +6960,7 @@ Estimated savings in schedule (Ch. 17): module week H1 halved, PPWR part of leve
 ```
                  Internet (sedat)
                       │
-   ppcshop.online ────┼── statische Seiten von ppc-sitegen: Pflichtblöcke, /pass/{gtin}.json, /01/{gtin14}
+   ppcshop.at ────┼── statische Seiten von ppc-sitegen: Pflichtblöcke, /pass/{gtin}.json, /01/{gtin14}
                       │      (zur Build-Zeit aus CRADiPa erzeugt, kein öffentlicher Weg zu CRADiPa)
    PPCShop (Rust) ────┼── ppc-cradipa (Client, HMAC v1) ──► CRADiPa-Edge (private API, nur intern)
       │   ▲           │
@@ -7845,7 +7845,7 @@ Small dealers with their own delivery need a proof of delivery, but do not have 
 
 ### 4. Solution
 
-1. **Label:** QR with `konto.ppcshop.online/p/<zufällige ID>`; Name and address are printed only on the shipping label.
+1. **Label:** QR with `konto.ppcshop.at/p/<zufällige ID>`; Name and address are printed only on the shipping label.
 2. **Three Views** Depending on the permission: unknown (PPC contact only), delivery (transfer), recipient (receipt, return).
 3. **Confirmation** via WebAuthn: the challenge is to have the hash of the displayed data (positions, serial numbers, time); to store it with delivery ID, location and time; to have journal event over.
 4. **Single transfer code** additional, ID revocable.
@@ -9195,7 +9195,7 @@ Finished shops are good for many retailers. But PPC has special wishes:
 
 Small, but serious. PPC plans to **1,000 articles** (up to 10 images each and a 3D view), up to **100 orders a day** as a tip and up to **100,000 € turnover per year**. The prices come from **Distributors** (wholesale traders) and can change up to ten times a day.
 
-The address of the shop is **ppcshop.online**.
+The address of the shop is **ppcshop.at**.
 
 ### Note
 
@@ -9215,7 +9215,7 @@ The address of the shop is **ppcshop.online**.
 
 ### Mrs Berger needs a printer
 
-Mrs Berger works in the office of the Berger joinery in Oberwart. The old printer is broken. It opens ppcshop.online and searches for "Laser printer color. The search shows her matching devices. For everyone, the price is how much it saves when paying by bank transfer, when the device can be delivered and what mandatory information is available (manufacturer, energy efficiency, safety instructions).
+Mrs Berger works in the office of the Berger joinery in Oberwart. The old printer is broken. It opens ppcshop.at and searches for "Laser printer color. The search shows her matching devices. For everyone, the price is how much it saves when paying by bank transfer, when the device can be delivered and what mandatory information is available (manufacturer, energy efficiency, safety instructions).
 
 **Station 1 – Shopping cart.** It puts a printer and two cassettes in the shopping cart. The shop remembers the price she saw. Because the printer has to be set up, the performance "Furnishing on site" automatically comes in. This is mandatory for PPC printers, PCs, laptops and servers: they are only delivered completely with setup.
 
@@ -9566,7 +9566,7 @@ If a delivery is received, it is counted, considered, weighed (PPC has an accura
 
 ### The QR code without secrets
 
-Each package has a QR code. It shall contain: **only** a random address like `konto.ppcshop.online/p/7Q4M-K2XD-9RTA`. No name, no address, no content. If a stranger scans him, he only sees the contact details of PPC.
+Each package has a QR code. It shall contain: **only** a random address like `konto.ppcshop.at/p/7Q4M-K2XD-9RTA`. No name, no address, no content. If a stranger scans him, he only sees the contact details of PPC.
 
 - Scans it by the **Country** (registered with passkey), he sees the handover: positions, serial numbers, signature field.
 - Scans it by the **Country** (announced), he can confirm with his passkey himself. Then the delivery doesn't even need to hand in his cell phone.
@@ -10010,7 +10010,7 @@ Before every start and before big changes there is a **Total test** The whole sh
 
 ### The Status Page
 
-Auf **status.ppcshop.online** sees if the shop works: View, search, log in, order, pay, delivery, revocation and other functions, each **Green**, **Orange**, **Rot**, **Grey** (unknown) or **Blue** (Maintenance). A programme (**ppc sample**) executes test orders with a sample account, from three locations: in the data center, from a third party provider in the EU and in the office. Red will only become a function when **two** Places to see the mistake. The status page is outside the data center so that it can be reached when the data center fails.
+Auf **status.ppcshop.at** sees if the shop works: View, search, log in, order, pay, delivery, revocation and other functions, each **Green**, **Orange**, **Rot**, **Grey** (unknown) or **Blue** (Maintenance). A programme (**ppc sample**) executes test orders with a sample account, from three locations: in the data center, from a third party provider in the EU and in the office. Red will only become a function when **two** Places to see the mistake. The status page is outside the data center so that it can be reached when the data center fails.
 
 ### Updates
 
@@ -10386,7 +10386,7 @@ The column "Implementation" refers to chapter in [`docs/`](../../docs).
 | Input errors can be corrected before sending, confirm access | §§ 9–11 ECG | Summary with "Change, immediate receipt confirmation" |
 | Confirmation on permanent medium | § 7 Abs 3 FAGG | PDF/A with GTC, information, form about M-Con; .eml-Hash in the Journal ([11](../docs/11-support-nachverfolgung.md)) |
 | 14 days resignation, model instruction and model form | Sections 11–13 FAGG, Annex I | Legal texts, account, return process ([10](../docs/10-rueckgaben-guthaben.md)) |
-| Cancellation button (online withdrawal function) from 1.10.2026 | § 13a FAGG idF VerbRÄG 2026 (BGBl I 59/2026), RL (EU) 2023/2673 | Page "Revoking Contract" `konto.ppcshop.online` without registration, confirmation "Confirm a revocation", immediate confirmation of receipt by mail with date ([04](../docs/04-dienste-api-mcp.md), [10](../docs/10-rueckgaben-guthaben.md)) |
+| Cancellation button (online withdrawal function) from 1.10.2026 | § 13a FAGG idF VerbRÄG 2026 (BGBl I 59/2026), RL (EU) 2023/2673 | Page "Revoking Contract" `konto.ppcshop.at` without registration, confirmation "Confirm a revocation", immediate confirmation of receipt by mail with date ([04](../docs/04-dienste-api-mcp.md), [10](../docs/10-rueckgaben-guthaben.md)) |
 | Reimbursement within 14 days, equal means of payment | § 14 FAGG | Refund only by bank transfer (pain.001 via EBICS), for card/eps with express agreement "Refund to my bank account" (R-41, O-49); balances only by express choice |
 | ==References== B. Goods manufactured according to customer specification | § 18 Abs 1 Z 3 FAGG | Packages are sold only to companies (O-19, 6.12.2026), where the FAGG does not apply; individual items for private customers without exception |
 | Legal Notice, Disclosure, Business Information | § 5 ECG, § 25 MedienG, § 14 UGB, § 63 WWO | static side from markdown in the repo `inhalte/` ([03](../docs/03-webseiten-seda.md), [24](../docs/24-rechtstexte.md)) |
@@ -11231,6 +11231,10 @@ Only after your decision the points are included in the plan (then version 0.5.3
 
 From version 1.0.1 on: Any change, no matter who it comes from (Wolfgang Preier or other examiner), is documented here with Who, What and When and gets the next version number (Patch + 1).
 
+### 1.0.46 – 2026-12-21
+
+Co-author OpenAI Codex. Wolfgang Preier confirmed ppcshop.at and rechnung@ppcshop.at. ShopLab uses the protected Sparkasse Baden account for test documents. Domestic Austrian documents omit the BIC. The discount deadline must not exceed the due date. Order confirmations contain no payment instructions, bank details, payment reference or QR code. Reloading the administration page reuses a valid browser session.
+
 ### 1.0.45 – 2026-12-21
 
 Co-author OpenAI Codex. Chapter 55 adds the administration roadmap, acceptance criteria and AP-11 lab status.
@@ -11519,7 +11523,7 @@ Co-author: OpenAI Codex on behalf of Wolfgang Preier. Chapters 51 and 52 complem
 ### 1.0.7 – 2026-12-08
 
 - Who: Claude (Opus 5.5), according to the answers of Wolfgang Preier from 8.12.2026, 01:50 o'clock.
-- **Domain** `ppcshop.online` (O-29): wildcard `<shop>` replaced in all chapters, tests and in the legal register.
+- **Domain** `ppcshop.at` (O-29): wildcard `<shop>` replaced in all chapters, tests and in the legal register.
 - **Decides:** O-02 (weight exactly with scale), O-21 (qualified eIDAS time stamp for the day seal, V-39), O-28 (GISA: commercial trade 10457535, IT services 10457719), O-30 (admin only from the office network, remote access via the office VPN, external transport network without connection to the admin network), O-63 (own external server), O-77 (first Tuesday 20:00), O-81 (D2 other Proxmox clusters in other room, double 100-Gbit/s-LWL; D3 outside), O-83 (75 €/h, 0.35 €/km), O-84 (CSV upload by the customer in their own shopping cart).
 - **Later:** O-09 (WORM; intermediate solution of own object memory with object lock), O-14 and O-15 (2027), O-18, O-33, O-62, O-65, O-66, O-69, O-70, O-71. O-31, O-48, O-52, O-57 are part of the later app package (Ch. 25).
 - **O-54:** PPC already has employees; operating agreement or contract. Consent prior to use of the delivery page with location (Ch. 09).

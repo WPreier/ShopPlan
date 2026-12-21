@@ -1,4 +1,4 @@
-# ShopPlan 1.0.45 – Gesamtdokument
+# ShopPlan 1.0.46 – Gesamtdokument
 
 Automatisch erzeugt mit `gesamt/erzeugen.sh` aus den Einzeldateien dieses Repositorys. Maßgeblich sind die Einzeldateien; bei Abweichung gilt die Einzeldatei. Links zeigen auf die Einzeldateien im Repository.
 
@@ -8,7 +8,7 @@ Automatisch erzeugt mit `gesamt/erzeugen.sh` aus den Einzeldateien dieses Reposi
 
 Planung, Spezifikation und Dokumentation von **PPCShop**, dem selbst gebauten Webshop von PPC (Pilgersdorf) für IT-Komplettsysteme, Peripherie, Hosting und eigene Software-Abos.
 
-**Aktuelle Fassung: 1.0.45 vom 21. Dezember 2026** (in Prüfung; jede Änderung bekommt eine neue Versionsnummer und einen Eintrag im [CHANGELOG](../CHANGELOG.md))
+**Aktuelle Fassung: 1.0.46 vom 21. Dezember 2026** (in Prüfung; jede Änderung bekommt eine neue Versionsnummer und einen Eintrag im [CHANGELOG](../CHANGELOG.md))
 
 [Prüfergebnis, offene Entscheidungen und Startbedingungen](../docs/56-konsistenz.md) · [Technikentscheidung und Arbeitspakete der Phase 1](../docs/55-technik-phase-1.md) · [Risiken und CRA](../docs/51-abnahme.md) · [Rollenproben, automatischer Gesamttest und Termine](../docs/52-beratung-terminplan.md) · [Tiefenprüfung, Benchmark und KI-Terminplan](../docs/54-tiefenpruefung-benchmark-ki-plan.md)
 
@@ -95,7 +95,7 @@ Deutsche und englische Dokumente gemeinsam pflegen. Sprachpaare mit `node tests/
 
 ## 00 Übersicht
 
-Fassung 1.0.45 · Stand 21. Dezember 2026 · ersetzt 1.0.44
+Fassung 1.0.46 · Stand 21. Dezember 2026 · ersetzt 1.0.45
 
 > **1.0.40** · [Shoplab](https://github.com/WPreier/PPCShop/blob/main/docs/shoplab.md) mit PPCShop 0.8.8. Stand und offene Abnahmen in Kapitel 56.
 
@@ -162,7 +162,7 @@ Fassung 1.0.45 · Stand 21. Dezember 2026 · ersetzt 1.0.44
 >
 > **Fassung 1.0.8 (8.12.2026):** Entschieden: Entsperren des Signierdienstes über Clevis/Tang (O-32), Mindestdeckungsbeitrag 5 % (O-83). Rechtstexte NISG 2026 und GütbefG geladen (O-64). sedat 0.2.8 geprüft: S-02 und S-06 vorhanden, S-01 bis auf Rate-Limit je Route (O-61, [28](../docs/28-eingang-sedat-cluster.md)).
 >
-> **Fassung 1.0.7 (8.12.2026):** Domain **`ppcshop.online`** (O-29). Weitere Antworten von Wolfgang Preier zu 31 offenen Punkten eingetragen ([18](../docs/18-offene-punkte.md)): u. a. Bereitschaftsknoten in anderem Raum (O-81), Admin nur aus dem Büronetz (O-30), Monats-Release erster Dienstag 20:00 (O-77), qualifizierter Zeitstempel (O-21), Sätze 75 €/h und 0,35 €/km (O-83), CSV-Upload in den Warenkorb (O-84), Vorschlag Ticketschnittstelle (O-24) und Entsperren des Signierdienstes (O-32), Prüfung von sedat 0.2.6 (O-61).
+> **Fassung 1.0.7 (8.12.2026):** Domain **`ppcshop.at`** (O-29). Weitere Antworten von Wolfgang Preier zu 31 offenen Punkten eingetragen ([18](../docs/18-offene-punkte.md)): u. a. Bereitschaftsknoten in anderem Raum (O-81), Admin nur aus dem Büronetz (O-30), Monats-Release erster Dienstag 20:00 (O-77), qualifizierter Zeitstempel (O-21), Sätze 75 €/h und 0,35 €/km (O-83), CSV-Upload in den Warenkorb (O-84), Vorschlag Ticketschnittstelle (O-24) und Entsperren des Signierdienstes (O-32), Prüfung von sedat 0.2.6 (O-61).
 
 > **Korrekturfassung 1.0.5:** Eine unabhängige Prüfung von 1.0.4 ([Prüfbericht](../review/shopplan-review-1.0.4-unabhaengig.md)) wurde eingearbeitet. Neue verbindliche Kapitel: [39 Datenklassen und Löschung](../docs/39-datenklassen-loeschung.md), [40 Ausfallmodell und Journal-Vertrag](../docs/40-ausfallmodell-integritaet.md), [41 Architektur, Sicherheit, Prüfung](../docs/41-architektur-sicherheit-pruefung.md), [42 Geschäftsregeln](../docs/42-geschaeftsregeln-ablaeufe.md), [43 Erweiterungskatalog](../docs/43-erweiterungskatalog.md). Wo ältere Kapitel abweichen, gelten diese. Entschieden in 1.0.6: O-78 (Löschregeln), O-79 (Journal über geschützte Datenbankfunktion), O-80 (kein Redis), O-82 (vier Admin-Stufen); O-81, O-83, O-84 am 8.12.2026.
 
@@ -198,7 +198,7 @@ Grundlage sind das [Review 0.0.1](../review/shopplan-review.md) und die Entschei
 | Templates | „dieselben Templates wie CurdCMS“ | **Layout-Vertrag**, askama im Shop, Liquid als spätere gemeinsame Sprache | Review E-03; CurdCMS wird nicht eingebunden |
 | Admin | WPF „wie CurdCMS“ | **WPF, strikt getrennt über Admin-API und Admin-MCP**; vier Admin-Stufen, kritische Aktionen mit Transaktionsbestätigung (entschieden O-82) | O-82, 7.12.2026 |
 | Zustellseite | PWA mit Offline-Betrieb und Gerätezertifikat | **Webseite im Browser, nur online, ohne lokale Daten**; Anmeldung per Passkey; Übergabe per **QR-Code** und Unterschrift des Empfängers oder **Abstellen mit Foto** | Vorgabe |
-| seda | 0.3 mit Laden bei Bedarf | **seda unverändert (0.2.4)**, ohne Laden bei Bedarf und ohne Erweiterungen; zwei seda-Instanzen (Seiten unter `www.ppcshop.online`, Medien unter `medien.ppcshop.online`), alles im Arbeitsspeicher, Edge-VM rund 32 GB (siehe [03](../docs/03-webseiten-seda.md)) | Review E-13, Mengengerüst |
+| seda | 0.3 mit Laden bei Bedarf | **seda unverändert (0.2.4)**, ohne Laden bei Bedarf und ohne Erweiterungen; zwei seda-Instanzen (Seiten unter `www.ppcshop.at`, Medien unter `medien.ppcshop.at`), alles im Arbeitsspeicher, Edge-VM rund 32 GB (siehe [03](../docs/03-webseiten-seda.md)) | Review E-13, Mengengerüst |
 | Zahlung | Stripe + Mollie | Phase 1 nur persönlich freigeschaltete Direktkunden auf Rechnung. Phase 2 zusätzlich angemeldete Firmen mit Rechnung, Direktüberweisung, SEPA-Lastschrift und Kreditkarte über Stripe. Phase 3 zusätzlich Laufkundschaft und Privatkunden mit Direktüberweisung und SEPA-Lastschrift ohne Online-Limit sowie Karte, Klarna und PayPal über Stripe bis einschließlich 1.000 € brutto je Bestellung. | Vorgabe 16.12.2026 |
 | Zahlart-Rabatte | je Zahlart | **je Zahlart, Artikel, Artikelgruppe und Kunde**, überall angezeigt | Vorgabe |
 | Mahnwesen, Sperre | nicht geplant | **Mahnstufen, Verzugszinsen, Kundensperre, Leistungssperre** | Vorgabe |
@@ -492,12 +492,12 @@ Co-Autor: OpenAI Codex
 | `ppc-verify` | unabhängige Prüfung von Journal, Siegeln, Belegen, Sichten; öffentlich nutzbar | Rust, getrennter Code | neu |
 | `ppc-feed-*` | Importmodule je Distributor bzw. Format | Rust, systemd-Timer | neu |
 | `ppc-crawl` | Marktpreise von Lieferanten, Portalen, Mitbewerbern | Rust, systemd-Timer | neu |
-| Kunden-App iOS / Android | native Oberflächen (SwiftUI, Jetpack Compose) über `ppc-app-kern` (Rust, UniFFI); nur über `konto.ppcshop.online` (API bzw. MCP), dadurch austauschbar ([25](../docs/25-kunden-app.md)) | Swift, Kotlin, Rust | **später** (Vorgabe 7.12.2026); Technik entschieden 6.12.2026 (O-50) |
+| Kunden-App iOS / Android | native Oberflächen (SwiftUI, Jetpack Compose) über `ppc-app-kern` (Rust, UniFFI); nur über `konto.ppcshop.at` (API bzw. MCP), dadurch austauschbar ([25](../docs/25-kunden-app.md)) | Swift, Kotlin, Rust | **später** (Vorgabe 7.12.2026); Technik entschieden 6.12.2026 (O-50) |
 | `ppc-sitegen` | Katalogseiten, Feeds für Preisvergleich, Sitemap, signiertes Manifest | Rust | neu |
 | `ppc-docgen` | PDF/A-3b aus Vorlagen (Rechnung, Gutschrift, Lieferschein, Bestätigung) mit **eingebetteter E-Rechnung** (Factur-X/CII und ebInterface 6.1), dazu Peppol UBL | Rust, Typst als Bibliothek | neu |
 | `ppc-peppol` | Adapter zu ecosio: E-Rechnungen senden, Status und Eingangsrechnungen abholen ([12](../docs/12-buchfuehrung-bmd.md)) | Rust, Teil von ppc-core | neu |
 | `ppc-route` | Routendienst mit Valhalla und OSM-Daten Mitteleuropa, nur intern, über die Schnittstelle `RoutePlanner` austauschbar ([28](../docs/28-eingang-sedat-cluster.md)) | Valhalla (C++), Adapter in Rust | neu |
-| `ppc-probe` | aktive Proben, öffentliche Statusseite `status.ppcshop.online` mit Grün/Orange/Rot ([33](../docs/33-ueberwachung-statusseite.md)) | Rust | neu |
+| `ppc-probe` | aktive Proben, öffentliche Statusseite `status.ppcshop.at` mit Grün/Orange/Rot ([33](../docs/33-ueberwachung-statusseite.md)) | Rust | neu |
 | `ppc-ki` | einzige Stelle zur lokalen KI (ollama): Suche mit RAG, Begleittexte für Angebote und Freigaben, Mail-Bestellungen lesen, Mailvorlagen, Zubehör-Vorschläge ([34](../docs/34-ki-lokal.md)) | Rust; ollama auf eigener KI-VM mit GPU | neu |
 | `ppc-spiegel` | lokale Sicherung aller Bestände auf dem PC von Wolfgang, unabhängig von GitHub ([30](../docs/30-lokale-sicherung.md)) | PowerShell | neu |
 | `ppc-bank` | Bankdateien: camt.053/054 einlesen, pain.008 und pain.001 erzeugen; bis 2027 Dateiaustausch über George, danach EBICS (O-14, O-87): camt.053/054 abholen, pain.008 (Lastschrift) und pain.001 (Erstattungen) einreichen | Rust | neu |
@@ -513,18 +513,18 @@ Co-Autor: OpenAI Codex
 
 ### Adressen
 
-Die Domain des Shops ist **`ppcshop.online`** (entschieden 8.12.2026, O-29):
+Die Domain des Shops ist **`ppcshop.at`** (entschieden 8.12.2026, O-29):
 
 | Adresse | Dienst | Inhalt |
 |---|---|---|
-| `www.ppcshop.online` | sedat → seda-seiten | Katalog, Inhalts- und Rechtsseiten, Dateien der Zustellseite |
-| `medien.ppcshop.online` | sedat → seda-medien | Bilder, 3D-Modelle, Datenblätter |
-| `konto.ppcshop.online` | sedat → ppc-edge | alle dynamischen Seiten und APIs (Konto, Warenkorb, Kasse, Suche, Widerruf, Rückgabe, Alarme, Zustell-API, Signierseite) |
-| `pay.ppcshop.online` | sedat → ppc-payhook | Webhooks der Zahlungsanbieter |
-| `mcp.ppcshop.online` | sedat → ppc-mcp | MCP (Streamable HTTP) |
-| `kontakt.ppcshop.online` | sedat → tannbru | Kontaktformular, ALTCHA |
-| `admin.ppcshop.online` | sedat (Netzfilter: nur Büronetz) → ppc-core Admin-API und Admin-MCP | nur aus dem lokalen Büronetz; Fernzugriff nur über das VPN des Büros ins Büronetz (O-30) |
-| `status.ppcshop.online` | sedat → seda auf der externen Status-VM | öffentliche Statusseite ([33](../docs/33-ueberwachung-statusseite.md)) |
+| `www.ppcshop.at` | sedat → seda-seiten | Katalog, Inhalts- und Rechtsseiten, Dateien der Zustellseite |
+| `medien.ppcshop.at` | sedat → seda-medien | Bilder, 3D-Modelle, Datenblätter |
+| `konto.ppcshop.at` | sedat → ppc-edge | alle dynamischen Seiten und APIs (Konto, Warenkorb, Kasse, Suche, Widerruf, Rückgabe, Alarme, Zustell-API, Signierseite) |
+| `pay.ppcshop.at` | sedat → ppc-payhook | Webhooks der Zahlungsanbieter |
+| `mcp.ppcshop.at` | sedat → ppc-mcp | MCP (Streamable HTTP) |
+| `kontakt.ppcshop.at` | sedat → tannbru | Kontaktformular, ALTCHA |
+| `admin.ppcshop.at` | sedat (Netzfilter: nur Büronetz) → ppc-core Admin-API und Admin-MCP | nur aus dem lokalen Büronetz; Fernzugriff nur über das VPN des Büros ins Büronetz (O-30) |
+| `status.ppcshop.at` | sedat → seda auf der externen Status-VM | öffentliche Statusseite ([33](../docs/33-ueberwachung-statusseite.md)) |
 
 Alle Adressen gehören zur selben Domain und sind damit „same-site“: Das Sitzungscookie mit `SameSite=Strict` funktioniert, Formulare auf `www` senden an `konto`. Jede Adresse hat ein eigenes Let's-Encrypt-Zertifikat über DNS-01.
 
@@ -721,11 +721,11 @@ Ohne Laden bei Bedarf braucht die Edge-VM damit **etwa 32 GB Arbeitsspeicher** (
 | Fehlt in seda 0.2.4 | Folge | Umgang ohne Änderung an seda |
 |---|---|---|
 | Keep-Alive zu sedat (jede Antwort schließt die Verbindung) | etwas mehr Last zwischen sedat und seda | bei bis zu 100 Bestellungen pro Tag unkritisch; Messung im Lasttest (Woche 16) |
-| `ETag`, `Last-Modified`, `Cache-Control` | ohne Cache-Header laden Browser Dateien bei jedem Aufruf neu | **`Cache-Control` setzt sedat** über `response_headers` je Route (ab sedat 0.2.2): `/assets/` und `medien.ppcshop.online` mit Hash im Dateinamen `max-age=31536000, immutable`, HTML `max-age=60`. ETag und 304 fehlen weiterhin; unkritisch |
+| `ETag`, `Last-Modified`, `Cache-Control` | ohne Cache-Header laden Browser Dateien bei jedem Aufruf neu | **`Cache-Control` setzt sedat** über `response_headers` je Route (ab sedat 0.2.2): `/assets/` und `medien.ppcshop.at` mit Hash im Dateinamen `max-age=31536000, immutable`, HTML `max-age=60`. ETag und 304 fehlen weiterhin; unkritisch |
 | Komprimierung (gzip, Brotli) | HTML, CSS und Feeds 3- bis 5-mal größer | HTML und CSS minimieren; Feeds für Preisportale bleiben unkomprimiert |
 | Teilanfragen (`Range`) | große Dateien nur als Ganzes | keine Videos; 3D-Modelle unter 8 MB halten |
 | Prüfung eines signierten Manifests | seda prüft keine Hashes | **ppc-pubd** prüft Signatur und Hashes, bevor es eine Generation freischaltet; seda sieht nur geprüfte Verzeichnisse (schreibgeschützt) |
-| eigene Antwort-Header (CSP, HSTS, Referrer-Policy, Permissions-Policy) | – | **gelöst in sedat 0.2.1 bis 0.2.4** (`[security_headers]` und `response_headers` je Route, O-47 erledigt). Die CSP wird für den Shop angepasst: `form-action` auf `konto.ppcshop.online` und `kontakt.ppcshop.online`, `img-src` auf `medien.ppcshop.online`. Die dynamischen Dienste setzen ihre Header selbst. |
+| eigene Antwort-Header (CSP, HSTS, Referrer-Policy, Permissions-Policy) | – | **gelöst in sedat 0.2.1 bis 0.2.4** (`[security_headers]` und `response_headers` je Route, O-47 erledigt). Die CSP wird für den Shop angepasst: `form-action` auf `konto.ppcshop.at` und `kontakt.ppcshop.at`, `img-src` auf `medien.ppcshop.at`. Die dynamischen Dienste setzen ihre Header selbst. |
 | Prozent-Kodierung in Pfaden | Pfade mit Umlauten wären nicht erreichbar | ppc-sitegen erzeugt nur Pfade aus `[a-z0-9/._-]` |
 
 **O-47 erledigt (6.12.2026):** sedat setzt seit 0.2.1 HSTS, CSP, Permissions-Policy und Referrer-Policy am Eingang und seit 0.2.2 feste Antwort-Header je Route.
@@ -773,7 +773,7 @@ Die Content-Security-Policy erlaubt nur eigene Skripte, kein Inline-Skript.
 2. Warenkorb und Kasse rechnen immer neu aus PostgreSQL.
 3. Hat sich ein Preis seit dem Seitenaufruf geändert, zeigt die Kasse den neuen Preis vor dem Bestellbutton.
 4. Streichpreise nur mit dem 30-Tage-Tiefstpreis aus dem Journal.
-5. Angemeldete Firmen sehen ihre Konditionen über `konto.ppcshop.online/api/preise`; ohne JavaScript den Listenpreis.
+5. Angemeldete Firmen sehen ihre Konditionen über `konto.ppcshop.at/api/preise`; ohne JavaScript den Listenpreis.
 
 Co-Autor: OpenAI Codex
 
@@ -810,7 +810,7 @@ Eine Sicherheitskorrektur in sedat oder `sedat-kern` kommt mit einem Versionsspr
 
 ### ppc-edge: Module und Endpunkte
 
-Alle unter `konto.ppcshop.online`.
+Alle unter `konto.ppcshop.at`.
 
 | Modul | Pfad | Zweck |
 |---|---|---|
@@ -837,13 +837,13 @@ Alle unter `konto.ppcshop.online`.
 
 ### ppc-payhook
 
-Eigener Prozess unter `pay.ppcshop.online`. Prüft je angebundenem Anbieter Herkunft und Signatur nach dessen Vertrag. Vor Buchung fragt ppc-pay den Status beim zugehörigen Anbieter nach. Rate-Limit, Größenlimit, nur freigegebene Rückmeldepfade. Die Phasensperre für neue Zahlungen unterbricht keine alten Rückmeldungen.
+Eigener Prozess unter `pay.ppcshop.at`. Prüft je angebundenem Anbieter Herkunft und Signatur nach dessen Vertrag. Vor Buchung fragt ppc-pay den Status beim zugehörigen Anbieter nach. Rate-Limit, Größenlimit, nur freigegebene Rückmeldepfade. Die Phasensperre für neue Zahlungen unterbricht keine alten Rückmeldungen.
 
 ### Sitzungen und Anmeldung
 
 | Thema | Umsetzung |
 |---|---|
-| Sitzung | Zufalls-ID 256 Bit, Cookie `__Host-ppc`, Secure, HttpOnly, SameSite=Strict, nur auf `konto.ppcshop.online`; Inhalt in PostgreSQL (`kurz.sitzung`); O-98: 2 min nach Abschied ohne Folgeanfrage, sonst 1 h ohne Lebenszeichen, max. 12 h |
+| Sitzung | Zufalls-ID 256 Bit, Cookie `__Host-ppc`, Secure, HttpOnly, SameSite=Strict, nur auf `konto.ppcshop.at`; Inhalt in PostgreSQL (`kurz.sitzung`); O-98: 2 min nach Abschied ohne Folgeanfrage, sonst 1 h ohne Lebenszeichen, max. 12 h |
 | CSRF | SameSite=Strict, Origin-Prüfung, Token in Formularen |
 | Anmeldung | **Passkey bevorzugt**; alternativ Passwort (Argon2id, Abgleich mit Liste geleakter Passwörter) plus TOTP; zehn Wiederherstellungscodes |
 | Kontosperre | steigende Wartezeit je Konto und je IP; Mail an Kunden |
@@ -870,7 +870,7 @@ Eigener Prozess unter `pay.ppcshop.online`. Prüft je angebundenem Anbieter Herk
 
 ### MCP-Server `ppc-mcp`
 
-Eigener Prozess unter `mcp.ppcshop.online`, Streamable HTTP, **ohne Anmeldung**. Jede Antwort trägt Quelle und Zeitpunkt.
+Eigener Prozess unter `mcp.ppcshop.at`, Streamable HTTP, **ohne Anmeldung**. Jede Antwort trägt Quelle und Zeitpunkt.
 
 | Werkzeug | Inhalt |
 |---|---|
@@ -881,7 +881,7 @@ Eigener Prozess unter `mcp.ppcshop.online`, Streamable HTTP, **ohne Anmeldung**.
 | `kompatibilitaet_pruefen` | passt Produkt A zu Produkt B bzw. zu einer Konfiguration |
 | `liefergebiet_pruefen` | PLZ: Zustellung, Paket oder nur Abholung |
 | `lieferprognose` | voraussichtlicher Liefertermin für Produkt und Menge |
-| `warenkorb_vorbereiten` | legt einen getrennten Bestelllisten-Entwurf ohne Reservierung an und liefert einen Link `konto.ppcshop.online/warenkorb/{token}` (gültig 7 Tage). Übernahme erst nach Berechtigungsprüfung, mit aktuellen Preisen in den Sitzungswarenkorb. **Gekauft wird nur im Shop** mit allen Pflichtinformationen und dem Bestellbutton. |
+| `warenkorb_vorbereiten` | legt einen getrennten Bestelllisten-Entwurf ohne Reservierung an und liefert einen Link `konto.ppcshop.at/warenkorb/{token}` (gültig 7 Tage). Übernahme erst nach Berechtigungsprüfung, mit aktuellen Preisen in den Sitzungswarenkorb. **Gekauft wird nur im Shop** mit allen Pflichtinformationen und dem Bestellbutton. |
 | `ticket_uebergeben` | **Stub** für die Übergabe an das Ticketsystem; antwortet vorerst mit dem Kontaktweg ([11](../docs/11-support-nachverfolgung.md)) |
 
 Regeln:
@@ -1179,7 +1179,7 @@ Die Schlüssel liegen im **Signierdienst `ppc-signer`** auf einer eigenen VM, ni
 ### Öffentliche Siegel
 
 Jedes Tagessiegel wird veröffentlicht:
-- auf der Seite `www.ppcshop.online/siegel/` (Liste mit Datum, Ereignisbereich, letztem Hash und beiden Signaturen)
+- auf der Seite `www.ppcshop.at/siegel/` (Liste mit Datum, Ereignisbereich, letztem Hash und beiden Signaturen)
 - in einem öffentlichen Git-Repository `ppcshop-siegel` (ein Commit je Tag)
 
 Das Siegel enthält nur Hashes, keine Geschäftsdaten. Wer ein BuErf-Paket, eine Rechnung oder eine Journal-Kopie hat, kann damit jederzeit nachweisen, dass sie seit dem Siegel nicht verändert wurde. SIEGEL_VEROEFFENTLICHT hält den Commit fest.
@@ -1576,7 +1576,7 @@ Gilt für **Laufkundschaft**, also alle Kunden **ohne Abnahmevertrag** (Entschei
 
 ### Zustellseite im Browser
 
-**Vorgabe (7.12.2026):** Alle Handy-Apps werden auf später verschoben ([25](../docs/25-kunden-app.md)). Die Zustellung bekommt **keine App**, sondern eine **einfache Webseite im Browser** (`konto.ppcshop.online/zustellung`), ebenso die Seiten hinter dem QR-Code. Die Entscheidung O-53 (native App mit Rolle Zusteller) ist damit aufgehoben.
+**Vorgabe (7.12.2026):** Alle Handy-Apps werden auf später verschoben ([25](../docs/25-kunden-app.md)). Die Zustellung bekommt **keine App**, sondern eine **einfache Webseite im Browser** (`konto.ppcshop.at/zustellung`), ebenso die Seiten hinter dem QR-Code. Die Entscheidung O-53 (native App mit Rolle Zusteller) ist damit aufgehoben.
 
 Was ein Browser kann und was nicht, bestimmt den Umfang:
 
@@ -1602,7 +1602,7 @@ Abweichende Seriennummern blockieren die Übergabe.
 
 #### Das Paket-Etikett
 
-Jedes Paket bekommt beim Packen **ein festes QR-Etikett** (siehe „Etiketten“ unten). Der QR-Code enthält nur die Adresse der Paketseite mit einer nicht erratbaren Paket-ID, z. B. `konto.ppcshop.online/p/7Q4M-K2XD-9RTA`.
+Jedes Paket bekommt beim Packen **ein festes QR-Etikett** (siehe „Etiketten“ unten). Der QR-Code enthält nur die Adresse der Paketseite mit einer nicht erratbaren Paket-ID, z. B. `konto.ppcshop.at/p/7Q4M-K2XD-9RTA`.
 
 | Wer scannt | Was er sieht und tun kann |
 |---|---|
@@ -1676,7 +1676,7 @@ ppc-core bildet aus offenen Lieferungen Touren je Tag, nach PLZ-Gebiet und Zeitf
 
 | Verwendung | Der QR-Code führt zu |
 |---|---|
-| Einheit (beim Wareneingang auf Gerät oder Verpackung) | der **Artikelseite** dieser Einheit (`www.ppcshop.online/a/…` mit Einheiten-ID); der Besitzer sieht angemeldet zusätzlich Seriennummer, Gewährleistung, Tickets |
+| Einheit (beim Wareneingang auf Gerät oder Verpackung) | der **Artikelseite** dieser Einheit (`www.ppcshop.at/a/…` mit Einheiten-ID); der Besitzer sieht angemeldet zusätzlich Seriennummer, Gewährleistung, Tickets |
 | Paket (beim Packen) | der **Paketseite** (siehe oben) |
 
 | Eigenschaft | Festlegung |
@@ -1815,7 +1815,7 @@ Ein Ticket kommt immer in derselben Form zurück: `ticket_id` (Form `JJ-NNNN`, z
 
 `erledigt` und `hinfaellig` merken den Abschluss vor; das Ticketsystem schließt und archiviert vorgemerkte Tickets am nächsten Werktag um 23:00 Uhr. Beide Befehle ergeben in der Antwort `erledigt`. Den Unterschied aus dem eigenen Entscheidungsprotokoll lesen. Erst `geschlossen` ist endgültig.
 
-**Ticketsystem → Shop** (Webhook an `https://konto.ppcshop.online/hooks/tickets`, hinter sedat, signiert mit dem zweiten Schlüssel). Körper `{ id, event, zeit, daten }`; `daten` enthält `ticket_id`, `shop_ref` und je nach Ereignis `status`, `vorher`, `fazit` oder `text`:
+**Ticketsystem → Shop** (Webhook an `https://konto.ppcshop.at/hooks/tickets`, hinter sedat, signiert mit dem zweiten Schlüssel). Körper `{ id, event, zeit, daten }`; `daten` enthält `ticket_id`, `shop_ref` und je nach Ereignis `status`, `vorher`, `fazit` oder `text`:
 
 | Ereignis | Wann |
 |---|---|
@@ -1943,7 +1943,7 @@ Gebaut im Repository PPCShop als Crate `ppc-docgen` (Migration 0009, Doku `docs/
 
 1. Gestaltung bis zur Vorgabe von PPC ([23](../docs/23-gestaltung.md)): Wortmarke „PPC“ mit „Penguin Power Communication“ statt Logo, Akzentfarbe Dunkelblau `#1f4e79`, Schrift Source Sans 3 (OFL 1.1, eingebettet), Anschriftfeld nach DIN 5008, Fußzeile mit Firmenangaben, Bank und UID.
 2. Jede Belegart hat ihr eigenes Ereignis im Journal (RECHNUNG_, GUTSCHRIFT_, LIEFERSCHEIN_, AUFTRAGSBESTAETIGUNG_, MAHNUNG_, ANGEBOT_ERSTELLT) statt eines gemeinsamen.
-3. Die Zahlungsreferenz steht auf jedem Beleg; Betrag und EPC-QR-Code nur auf Rechnung, Mahnung und Auftragsbestätigung mit offenem Betrag.
+3. Auftragsbestätigungen zeigen Artikel, Preise und Auftragssumme ohne Zahlungsdaten. Bei offenen Rechnungen und Mahnungen mit Überweisung kann ein EPC-QR-Code vorgesehen werden. Im Test mit echtem Konto bleibt er aus. Skonto endet spätestens am regulären Fälligkeitstag.
 4. UID des Empfängers ab 10.000 € brutto Pflicht und immer bei ig. Lieferung und Reverse Charge; steuerfreie Umsätze (Kategorie E) erst mit Befreiungsgrund im Datenmodell.
 5. Mahnspesen und Zinsen ohne Umsatzsteuer (Schadenersatz); Mahnstufe 1 heißt „Zahlungserinnerung“, ab Stufe 2 „Mahnung“.
 6. Peppol-UBL nur mit Bestellzeichen des Kunden (BuyerReference) und Peppol- oder E-Mail-Endpunkt; UBL wird getrennt erzeugt, eingebettet werden nur CII und ebInterface.
@@ -2092,7 +2092,7 @@ Diese Trennung hält zwei Wege offen:
 
 ### Sicherheit
 
-1. Verbindung zu `admin.ppcshop.online` über TLS 1.3 mit X25519MLKEM768. Erreichbar **nur aus dem lokalen Büronetz** (O-30, 8.12.2026). Von außen nur über das VPN des Büros direkt ins Büronetz; das ist Infrastruktur des Büros, nicht des Shops. Externe Zugriffe laufen über ein Internet-Transportnetz ohne Verbindung zum Admin-Netz. Keine eigenen Zertifikate.
+1. Verbindung zu `admin.ppcshop.at` über TLS 1.3 mit X25519MLKEM768. Erreichbar **nur aus dem lokalen Büronetz** (O-30, 8.12.2026). Von außen nur über das VPN des Büros direkt ins Büronetz; das ist Infrastruktur des Büros, nicht des Shops. Externe Zugriffe laufen über ein Internet-Transportnetz ohne Verbindung zum Admin-Netz. Keine eigenen Zertifikate.
 2. Anmeldung mit **Passkey** (Windows Hello oder FIDO2-Schlüssel) über die WebAuthn-Schnittstelle von Windows.
 3. **Entschieden 7.12.2026 (O-82, Wolfgang Preier):** Es gelten die **vier Admin-Stufen** aus [41](../docs/41-architektur-sicherheit-pruefung.md), Abschnitt 4. Stufe 1 (Lesen) und Stufe 2 (gewöhnliche Änderungen, Audit und ADMIN_AKTION im Journal) ohne erneute Bestätigung; Stufe 3 (Preisfreigabe, Storno, Rechnung, Erstattung bis 1.000 €) mit erneuter Passkey-Bestätigung oder Freigabesitzung bis 15 min; Stufe 4 (Bankverbindung, Auszahlungskonten, Erstattung über 1.000 €, Schlüssel, Admin-Zugänge, Massenlöschung) mit servergebundener Transaktionsbestätigung, Kontrolle am zweiten Gerät, nicht synchronisierbarem Hardware-Schlüssel und 24 h Wartezeit. Die frühere Regel „jede ändernde Aktion mit Passkey bestätigt“ entfällt.
 4. Kritische Aktionen verlangen eine Begründung und, sobald es mehrere Personen gibt, eine zweite Person:
@@ -2157,8 +2157,8 @@ Siegel, Manifeste, Releases und BuErf-Pakete signiert `ppc-signer` mit eigenen S
 | ppc-edge, ppc-payhook, ppc-mcp → ppc-core | TLS 1.3, X25519MLKEM768 | Let's-Encrypt-Zertifikat von ppc-core; HMAC-Signatur je Anfrage |
 | ppc-core → PostgreSQL | TLS 1.3, X25519MLKEM768 (OpenSSL 3.5) | Let's-Encrypt-Zertifikat; scram-sha-256 |
 | ppc-core, ppc-ledger → ppc-signer | TLS 1.3, X25519MLKEM768 | HMAC je Client und Zweck |
-| Admin-PC → admin.ppcshop.online | TLS 1.3 über die Windows-TLS-Bibliothek; hybrid bevorzugt, X25519 als Rückfall (O-13 entschieden) | Passkey; Bestätigung je Admin-Stufe ([41](../docs/41-architektur-sicherheit-pruefung.md), O-82); nur aus dem Büronetz (O-30) |
-| Zustellseite im Browser → konto.ppcshop.online | TLS 1.3 | Passkey mit Zusteller-ID; Passwortsafe mit aus dem Passkey abgeleitetem Schlüssel (PRF) verschlüsselt |
+| Admin-PC → admin.ppcshop.at | TLS 1.3 über die Windows-TLS-Bibliothek; hybrid bevorzugt, X25519 als Rückfall (O-13 entschieden) | Passkey; Bestätigung je Admin-Stufe ([41](../docs/41-architektur-sicherheit-pruefung.md), O-82); nur aus dem Büronetz (O-30) |
+| Zustellseite im Browser → konto.ppcshop.at | TLS 1.3 | Passkey mit Zusteller-ID; Passwortsafe mit aus dem Passkey abgeleitetem Schlüssel (PRF) verschlüsselt |
 | ppc-bank → Bank | EBICS 3.0 über TLS | EBICS-Schlüssel der Bank |
 | Siegel, Manifeste, Releases, BuErf-Pakete | – | Ed25519 **und** ML-DSA-65, beide Pflicht |
 | Sicherungen | Sache des Rechenzentrums; Datenbanksicherungen zusätzlich mit AES-256-GCM, Schlüssel gekapselt mit ML-KEM-768 + X25519 | – |
@@ -2360,7 +2360,7 @@ Co-Autor: OpenAI Codex
 | ppc-admin | 127.0.0.1:8095 | HTTP im aktuellen Aufbau, TLS davor gemäß A-ADM-06 vor Stufe 0 |
 | cradipa-edge | 127.0.0.1:8787 als Beispiel | tatsächliche Basisadresse intern konfigurieren und gegen SD-04 bis SD-09 prüfen |
 | ppc-signer | 10.10.0.20:8443 laut Dienstvorlage | interne Beispieladresse, Transport und Erreichbarkeit getrennt prüfen |
-| ppc-payhook | pay.ppcshop.online über sedat | internes Ziel vor Phase 2 festlegen, Schreibstopp nach Kapitel 40 |
+| ppc-payhook | pay.ppcshop.at über sedat | internes Ziel vor Phase 2 festlegen, Schreibstopp nach Kapitel 40 |
 | M-Con, KMBHelp, ecosio, TSA und WORM | Basisadresse pro Umgebung aus dem jeweiligen Vertrag | IF-11/13/05/30/16, Zuordnung und Rückkanäle vor Aktivierung testen |
 
 Keine geheimen Zugangsdaten ins Verzeichnis. Ein Port allein belegt weder TLS noch eine aktive Bereitstellung.
@@ -2471,7 +2471,7 @@ Die alten Startnummern 0 bis 5 entsprechen diesen Stufen. Die Wochenangaben „n
 | 4 | Katalog, Import, Preis | Schemas, Pflichtangaben, Artikelgruppen, zwei Feeds, Zuordnung, Kalkulation, Rabatte inkl. Zahlart, Schutzregeln, Kompatibilitätsmerkmale, Lieferzeit-Historie; **Läger, Lagerorte, Distributoren als externe Lagerorte** (SV-16), **Zusatzleistungen je Artikelgruppe** (SV-17), Staffelpreise ab 11 Stück (SV-09) Seit 1.0.18: Lieferantenkategorien, Lagerregel je Artikel, Auswahlregel, virtueller Distributor in ShopTest ([48](../docs/48-admin-aufgaben-lager-lieferanten.md)). **Stand 1.0.29:** Kern gebaut (PPCShop 0.5.0 bis 0.6.0), Rest siehe unten. | IMP-01 bis IMP-03, KOM-01; 20 Produkte kalkuliert |
 | 5 | Admin-App Grundgerüst | Admin-API, Admin-MCP, Passkey-Anmeldung und -Bestätigung, Katalog, Preise, Kunden, Aufträge auf Rechnung, Journal lesen; **Ablaufansicht** aus den Zustandsmodellen (SV-19) Seit 1.0.18: Startseite „Offene Punkte“ mit Ticket ([48](../docs/48-admin-aufgaben-lager-lieferanten.md)). | ADM-01 bis ADM-03 |
 | 6 | Buchführung, Bank | ppc-buerf, Testimport bei der Steuerberatung, ppc-bank (camt-Abgleich), offene Posten, Skonto, Steuer-Regeltabelle, OSS-Grundlage | BUE-01 bis BUE-03, ZAH-07 bis ZAH-09 → **Start 0: interne Auftragsabwicklung** (Direktkunden, Rechnung, E-Rechnung, Journal, BuErf) |
-| 7 | Seiten | seda 0.2.4 einrichten (zwei Instanzen), externe Status-VM und `status.ppcshop.online`, ppc-sitegen, ppc-pubd, Layout-Vertrag, Produkt- und Paket-Template mit Pflichtblöcken, Medien (Bilder, 3D), Inhalte aus Markdown | KAT-01 bis KAT-09, SED-01 bis SED-05 |
+| 7 | Seiten | seda 0.2.4 einrichten (zwei Instanzen), externe Status-VM und `status.ppcshop.at`, ppc-sitegen, ppc-pubd, Layout-Vertrag, Produkt- und Paket-Template mit Pflichtblöcken, Medien (Bilder, 3D), Inhalte aus Markdown | KAT-01 bis KAT-09, SED-01 bis SED-05 |
 | 8 | Konto | ppc-edge mit sedat-kern bzw. hinter sedat-dienste (O-60), Passkeys, Firmen und Firmenbenutzer, Kundenakte, Widerruf ohne Anmeldung, DSGVO, ALTCHA; **Kontobestätigung** (Admin, WhatsApp, UID; KI-Anruf später), mehrere Lieferadressen und Packstationen (SV-01, SV-23) | KON-01 bis KON-12, SEC-02, SEC-03 |
 | 9 | Kasse | Warenkorb, Kasse, Pflichtinformationen, Zahlart-Rabatte, Lieferprognose, Kompatibilitätswarnung, UID Stufe 2, Bestellbutton, Bestätigung; Geräte nur komplett mit Einrichtung und Lieferung vor Ort (SV-17), Servicezeiten und Betriebsurlaub (SV-21); **Kassenstand mit Prüfsumme, Prüfkette K-01 bis K-20, Änderungsdialog, Fristenlauf und Reservierungen mit Ablaufzeit** ([47](../docs/47-ablaeufe-rueckfaelle.md)) Seit 1.0.18: Lieferantenwechsel bei Ablehnung, „kein Lieferant mehr“ mit Kundenmitteilung (RF-22 bis RF-31). | KAS-01 bis KAS-16, RUE-01 |
 | 10 | Lieferung | Zustell-API, Paketseite und QR-Etikett mit Pinguin, **Zustellseite im Browser** (Grundfunktionen), Signierseite, **Zustellstaffel mit PLZ-Fahrzeittabelle und Anzeige im Konto**, Abstellen mit Foto, Touren, Lieferstörungen, Wareneingangskontrolle | LIE-01 bis LIE-05, LIE-08 bis LIE-10 → **Start 1a: Direktkunden ausschließlich auf Rechnung** |
@@ -2576,8 +2576,8 @@ AP-12 umfasst auch A-ADM-07 (zweite Adresse) und die Bestätigungen aus R-35. Te
 | O-26 | ~~Eigenes Repository für die BuErf-Brücke~~ **erledigt 6.12.2026:** Repository `PPCBuErf` angelegt | – | erledigt |
 | O-27 | **Rechtsprüfung offen.** Umsatzangabe pro Jahr bestätigt. Kleinstunternehmensstatus, Shopdienst und Verbraucherprodukte getrennt beurteilen. | Wolfgang, V-09/V-28 | vor erstem relevanten Angebot |
 | O-28 | ~~GISA-Auszug~~ **entschieden 8.12.2026:** Auszüge liegen im Drive (ShopPlan/recht/texte). Zwei freie Gewerbe am Standort Pilgersdorf: **Handelsgewerbe und Handelsagentengewerbe** (GISA-Zahl 10457535) und **Dienstleistungen in der automatischen Datenverarbeitung und Informationstechnik** (GISA-Zahl 10457719). Vermietung ist nicht nötig (keine Miete, O-38). Entsorgung gegen Pauschale bleibt bei O-76 | – | erledigt |
-| O-29 | ~~Domain~~ **entschieden 8.12.2026:** `ppcshop.online`; Unteradressen wie im Plan (`www.`, `konto.`, `medien.`, `pay.`, `mcp.`, `admin.`, `offen.` …) | – | erledigt |
-| O-30 | ~~Erreichbarkeit admin~~ **entschieden 8.12.2026:** `admin.ppcshop.online` nur aus dem **lokalen Büronetz**. Fernzugriff ausschließlich über das VPN des Büros direkt ins Büronetz (Infrastruktur des Büros, nicht Teil des Shops). Externe Zugriffe laufen über ein **Internet-Transportnetz ohne Verbindung zum Admin-Netz** | – | erledigt |
+| O-29 | ~~Domain~~ **entschieden 21.12.2026:** `ppcshop.at`; Unteradressen wie im Plan (`www.`, `konto.`, `medien.`, `pay.`, `mcp.`, `admin.`, `offen.` …) | – | erledigt |
+| O-30 | ~~Erreichbarkeit admin~~ **entschieden 8.12.2026:** `admin.ppcshop.at` nur aus dem **lokalen Büronetz**. Fernzugriff ausschließlich über das VPN des Büros direkt ins Büronetz (Infrastruktur des Büros, nicht Teil des Shops). Externe Zugriffe laufen über ein **Internet-Transportnetz ohne Verbindung zum Admin-Netz** | – | erledigt |
 | O-31 | Signierte MCP-Bestellschnittstelle für Firmen: **8.12.2026: Inhalt des späteren App-Pakets** (Kap. 25) | Wolfgang Preier | später, mit der App |
 | O-32 | ~~Entsperren des Signierdienstes~~ **entschieden 8.12.2026:** Clevis mit Tang-Server im Admin-Netz (zwei Tang-Server, beide Räume), Passphrase von Hand als Rückfall; kein virtuelles TPM (Kap. 06) | Wolfgang Preier | erledigt |
 | O-33 | Marktpreis-Quellen: Nutzungsbedingungen und `robots.txt` je Quelle; **später** (8.12.2026) | intern, ggf. Anwalt | später |
@@ -2852,7 +2852,7 @@ Grundlage: § 174 TKG 2021 und DSGVO (Prüfung V-09). Alarme sind auf 50 je Kont
 - idealo (CSV)
 - Google Merchant Center (XML)
 
-Inhalt: Artikel, EAN, Herstellernummer, Bruttopreis, Versandkosten, Lieferprognose, Link, Bild. Die Feeds liegen unter `www.ppcshop.online/feeds/`; die Portale holen sie ab. Händlerkonten: V-15.
+Inhalt: Artikel, EAN, Herstellernummer, Bruttopreis, Versandkosten, Lieferprognose, Link, Bild. Die Feeds liegen unter `www.ppcshop.at/feeds/`; die Portale holen sie ab. Händlerkonten: V-15.
 
 ### Marktpreise
 
@@ -3113,7 +3113,7 @@ Zum App-Paket gehören laut Wolfgang Preier auch: die **signierte MCP-Bestellsch
 
 ### Zweck
 
-Die App ist ein zweiter Zugang zum selben Shop. Sie nutzt dieselben Schnittstellen wie die Webseite (`konto.ppcshop.online`) und hat **keine eigene Geschäftslogik** und **keine lokalen Geschäftsdaten**. Preise, Steuern, Verfügbarkeit und Rechtstexte kommen immer vom Server.
+Die App ist ein zweiter Zugang zum selben Shop. Sie nutzt dieselben Schnittstellen wie die Webseite (`konto.ppcshop.at`) und hat **keine eigene Geschäftslogik** und **keine lokalen Geschäftsdaten**. Preise, Steuern, Verfügbarkeit und Rechtstexte kommen immer vom Server.
 
 | Bereich | Inhalt |
 |---|---|
@@ -3152,8 +3152,8 @@ Die Vorgabe lautet „nativ“. Es gibt vier sinnvolle Wege:
 | Thema | Festlegung |
 |---|---|
 | Mindestversionen | iOS 17, Android 10 (API 29); Passkeys über AuthenticationServices bzw. Credential Manager |
-| Verbindung | nur `konto.ppcshop.online` und `medien.ppcshop.online`, TLS 1.3; auf iOS mit X25519MLKEM768, sobald das System es anbietet (laut Apple handelt iOS 26 es für URLSession bereits aus); auf Android je nach TLS-Bibliothek [zu prüfen in Woche 17] |
-| Verknüpfung mit der Domain | `apple-app-site-association` und `assetlinks.json` unter `konto.ppcshop.online/.well-known/` (für Passkeys und Links in Mails) |
+| Verbindung | nur `konto.ppcshop.at` und `medien.ppcshop.at`, TLS 1.3; auf iOS mit X25519MLKEM768, sobald das System es anbietet (laut Apple handelt iOS 26 es für URLSession bereits aus); auf Android je nach TLS-Bibliothek [zu prüfen in Woche 17] |
+| Verknüpfung mit der Domain | `apple-app-site-association` und `assetlinks.json` unter `konto.ppcshop.at/.well-known/` (für Passkeys und Links in Mails) |
 | Lokale Daten | nur Sitzung im Schlüsselbund bzw. Keystore, Bild-Zwischenspeicher; keine Bestellungen, keine Belege dauerhaft auf dem Gerät |
 | Ohne Netz | Hinweis „keine Verbindung“, kein Offline-Betrieb |
 | Push | Apple Push Notification Service bzw. Firebase Cloud Messaging; Inhalt ohne Personendaten („Ihre Bestellung ist unterwegs“), Details erst nach Öffnen in der App |
@@ -3469,7 +3469,7 @@ Die fünf Hinweise aus der Prüfung von 0.2.8 sind in 0.2.9 alle behoben.
 
 1. `retry_methods` bleibt **GET und HEAD**. POST, PUT, PATCH und DELETE werden nie in die Liste aufgenommen: sedat kann nicht wissen, ob der erste Versuch beim Upstream schon gewirkt hat. Die dauerhafte Idempotenz in PostgreSQL ([40](../docs/40-ausfallmodell-integritaet.md)) schützt zwar vor Doppelbuchungen, aber Wiederholungen schreibender Anfragen gehören in den Client, der den `Idempotency-Key` setzt. Vorschlag an sedat (optional): `retry_require_header = "Idempotency-Key"` für Methoden außer GET und HEAD.
 2. Für den Pfad von `ppc-mcp` (Streamable HTTP) gelten `max_response_body_bytes = 0`, `response_timeout_secs = 3600` und `response_idle_timeout_secs = 120`.
-3. Für `admin.ppcshop.online` gilt `client_allowlist` = Büronetz (O-30), zusätzlich zu nftables.
+3. Für `admin.ppcshop.at` gilt `client_allowlist` = Büronetz (O-30), zusätzlich zu nftables.
 4. Gesundheitsprüfung mit `get` auf `/ready` jedes Dienstes, Abstand 2 s, Zeitlimit 1 s.
 5. Webhook-Pfad von `ppc-payhook`: `max_body_bytes = 1 MiB`, `request_timeout_secs = 10`, keine Wiederholung.
 
@@ -3537,7 +3537,7 @@ Co-Autor: OpenAI Codex
 
 | Punkt | Festlegung |
 |---|---|
-| Adresse | `www.ppcshop.online/offen/` (statisch über sedat-web und seda), Link „Offenheit und Sicherheit“ im Fuß jeder Seite und in der App |
+| Adresse | `www.ppcshop.at/offen/` (statisch über sedat-web und seda), Link „Offenheit und Sicherheit“ im Fuß jeder Seite und in der App |
 | Anmeldung, Cookies | keine |
 | Quelle | Verzeichnis `oeffentlich/` im Repository PPCShop; ppc-sitegen erzeugt daraus die Seiten bei jedem Release |
 | GitHub | derselbe Inhalt liegt im Repository und ist dort ohne Anmeldung lesbar; zusätzlich in der lokalen Sicherung ([30](../docs/30-lokale-sicherung.md)) |
@@ -3884,7 +3884,7 @@ Skala wie in [31](../docs/31-schnittstellentests-risiko.md): Eintritt (E) und Au
 
 Der Shop selbst verwendet **kein VPN**. Ein VPN bzw. Fernzugang kann es aber für die Verwaltung des Rechenzentrums geben (Proxmox, Management-Netz, Starlink-Rückfall). Wer dort hineinkommt, steht unter allen VMs.
 
-**Neu 1.0.9 (O-30):** Auch die Administration des Shops ist von außen nur über das **VPN des Büros** ins Büronetz erreichbar. Wer das Büro-VPN übernimmt, steht damit im selben Netz wie die Admin-PCs. Deshalb gilt zusätzlich: VPN-Zugang nur mit eigenem Konto je Person und zweitem Faktor; VPN-Benutzer landen in einem eigenen Segment, das nur `admin.ppcshop.online` erreicht (nicht Drucker, Proxmox oder Management-Netz); Admin-Stufe 3 und 4 verlangen trotzdem Passkey bzw. Hardware-Schlüssel (O-82); jede VPN-Anmeldung erzeugt einen Eintrag im Audit-Log und eine Mitteilung an Wolfgang.
+**Neu 1.0.9 (O-30):** Auch die Administration des Shops ist von außen nur über das **VPN des Büros** ins Büronetz erreichbar. Wer das Büro-VPN übernimmt, steht damit im selben Netz wie die Admin-PCs. Deshalb gilt zusätzlich: VPN-Zugang nur mit eigenem Konto je Person und zweitem Faktor; VPN-Benutzer landen in einem eigenen Segment, das nur `admin.ppcshop.at` erreicht (nicht Drucker, Proxmox oder Management-Netz); Admin-Stufe 3 und 4 verlangen trotzdem Passkey bzw. Hardware-Schlüssel (O-82); jede VPN-Anmeldung erzeugt einen Eintrag im Audit-Log und eine Mitteilung an Wolfgang.
 
 | | |
 |---|---|
@@ -3945,7 +3945,7 @@ Co-Autor: OpenAI Codex
 |---|---|
 | **`ppc-probe`** (Rust) | führt die Proben aus, schreibt Ergebnisse mit Zeitstempel, berechnet den Zustand je Funktion |
 | **Probenstandorte** | (1) im Rechenzentrum (sieht die inneren Dienste), (2) **außerhalb** auf einer kleinen VM bei einem anderen Anbieter in der EU, (3) im Büro Pilgersdorf. Öffentlich Rot wird eine Funktion erst, wenn **zwei Standorte** den Fehler sehen (keine Fehlalarme durch eine gestörte Leitung). |
-| **Statusseite `status.ppcshop.online`** | statische Seiten, erzeugt von ppc-probe, ausgeliefert von sedat und seda auf der **externen** VM, damit sie auch bei Ausfall des Rechenzentrums erreichbar ist; Kopie zusätzlich im Rechenzentrum |
+| **Statusseite `status.ppcshop.at`** | statische Seiten, erzeugt von ppc-probe, ausgeliefert von sedat und seda auf der **externen** VM, damit sie auch bei Ausfall des Rechenzentrums erreichbar ist; Kopie zusätzlich im Rechenzentrum |
 | **Internes Dashboard** | alle Einzelproben mit Messwerten in der Admin-App (Prometheus-Daten) |
 | **Alarme** | über M-Con an Wolfgang und als Web-Push im Browser; fällt das Rechenzentrum aus, sendet die externe VM über einen eigenen Mailweg |
 
@@ -4003,7 +4003,7 @@ Ein eigenes Kundenkonto „Probe“ mit einem Passkey nur für ppc-probe. Probe-
 | Woche | Inhalt |
 |---|---|
 | 1 | ppc-probe Grundgerüst, interne Proben für Datenbank und Journal |
-| 7 | externe VM, `status.ppcshop.online`, öffentliche Funktionen „Shop ansehen“ |
+| 7 | externe VM, `status.ppcshop.at`, öffentliche Funktionen „Shop ansehen“ |
 | 8 bis 13 | jede neue Funktion bekommt ihre Probe im selben Modul |
 | 16 | Auswertung 90 Tage, Atom-Feed, Alarmwege getestet (Rechenzentrum aus → externe Meldung) |
 
@@ -4149,7 +4149,7 @@ Journal: ANGEBOT_ANGEFRAGT, ANGEBOT_ERSTELLT, ANGEBOT_ANGENOMMEN, ANGEBOT_ABGELA
 | Weg | Ablauf | Sicherheit |
 |---|---|---|
 | **API** | signierte Bestellschnittstelle für Firmen (O-31), über MCP oder REST | Schlüssel je Firma, Freigaben wie im Konto |
-| **Mail** | Kunde schickt Artikelnummern und Mengen an `bestellung@ppcshop.online`; ppc-ki liest, ppc-core legt **nur einen Entwurf (Bestellliste „Entwurf“)** im Konto an; der Kunde bekommt einen Link und bestellt nach Anmeldung mit Passkey; **der Admin wird über jede Mail-Bestellung informiert** | Mail allein löst nie eine Bestellung aus (Absender sind fälschbar); unbekannte Absender bekommen nur einen Hinweis |
+| **Mail** | Kunde schickt Artikelnummern und Mengen an `bestellung@ppcshop.at`; ppc-ki liest, ppc-core legt **nur einen Entwurf (Bestellliste „Entwurf“)** im Konto an; der Kunde bekommt einen Link und bestellt nach Anmeldung mit Passkey; **der Admin wird über jede Mail-Bestellung informiert** | Mail allein löst nie eine Bestellung aus (Absender sind fälschbar); unbekannte Absender bekommen nur einen Hinweis |
 | Telefon, WhatsApp | später mit KI-Agent, gleiche Regel: nur Entwurf, Bestellung im Konto | – |
 | **CSV (8.12.2026, O-84)** | der angemeldete Kunde lädt eine CSV-Datei (Artikelnummer, Menge) **selbst auf der Webseite in seinen Warenkorb** hoch; keine CSV per Mail; der Kunde sieht den Warenkorb und bestellt wie sonst | die Datei wird nicht als geprüft angesehen; nur Artikelnummer und Menge werden gelesen, Größe und Zeilenzahl begrenzt, keine Formeln |
 
@@ -4426,7 +4426,7 @@ Rund **eine Modulwoche** (Woche 21): Erfassung von Bestandsanlagen und Fremdger�
 #### Ablauf
 
 1. Beim Verkauf eines Druckers (oder auf Wunsch für ein Toner-Regal) druckt die Admin-App ein zusätzliches **DYMO-Etikett 11354** mit Pinguin-QR und dem Text **„Toner leer? Scannen zum Nachbestellen“**.
-2. Der QR-Code enthält nur `www.ppcshop.online/n/<Code>`; der Code ist nicht erratbar und gehört zu **einem Gerät in der Geräteakte** (bzw. einem Regal mit hinterlegter Artikelliste).
+2. Der QR-Code enthält nur `www.ppcshop.at/n/<Code>`; der Code ist nicht erratbar und gehört zu **einem Gerät in der Geräteakte** (bzw. einem Regal mit hinterlegter Artikelliste).
 3. Der Kunde scannt mit der normalen Handy-Kamera und landet **ohne App** auf der mobilen Bestellseite mit **vorausgewähltem passendem Verbrauchsmaterial** (Toner, Trommel, Tinte). Die Zuordnung kommt aus der Kompatibilitätstabelle ([07](../docs/07-import-preis.md)); gibt es Original und kompatibel, wählt der Kunde.
 4. Anmeldung und Bestätigung mit **Passkey** (Face ID, Fingerabdruck); ohne Konto keine Bestellung (SV-01). Ist der Passkey nur am PC gespeichert, geht die Anmeldung per Handy-QR über das Passkey-Verfahren des Browsers (Hybrid).
 5. Lieferadresse, Zahlart und Menge kommen aus dem Konto bzw. der letzten Bestellung; der Kunde tippt „Zahlungspflichtig bestellen“. Pflichtinformationen (§ 4 FAGG, § 9 ECG) stehen auch auf der kurzen Seite.
@@ -4783,7 +4783,7 @@ Zu jeder Rechnung, jeder Gutschrift und jedem Bericht des Anlagenverzeichnisses 
 | Original | PDF/A (und XML bei E-Rechnungen), unverändert |
 | **Manifest** (getrennte Datei) | Dateiname, SHA-256, Belegnummer, Zeitpunkt, Merkle-Beweis, Siegel-Datum; signiert mit Ed25519 und ML-DSA-65. Der Bericht enthält **keinen eigenen Hash** mehr (keine Selbstreferenz). |
 | Schlüssel | öffentliche Schlüssel mit **Schlüsselhistorie** (gültig von–bis, Nachfolger, Widerruf) |
-| Prüfprogramm | `ppc-pruefen`: ein statisches Programm (Windows, macOS, Linux) und eine Browser-Version, die **lokal** rechnet; die Seite `offen.ppcshop.online/pruefen` lädt nichts hoch |
+| Prüfprogramm | `ppc-pruefen`: ein statisches Programm (Windows, macOS, Linux) und eine Browser-Version, die **lokal** rechnet; die Seite `offen.ppcshop.at/pruefen` lädt nichts hoch |
 
 Der Kunde kann seine ganze Akte als **ein signiertes Exportpaket** herunterladen und auch ohne PPC prüfen. Schlüsselwechsel und Prüfung alter Pakete mit neuen Programmversionen werden jährlich getestet.
 
@@ -5146,7 +5146,7 @@ Das Journal-Ereignis heißt ab 1.0.5 `MAIL_ANGENOMMEN` (bisher MAIL_ZUGESTELLT) 
 ### 9. Web: Formulare, Sitzung, Skripte
 
 1. **GET nur zum Anzeigen, POST zum Ändern.** Links aus Mails (Double-Opt-in, Abmeldung, Alarm löschen) öffnen eine Seite mit einer Schaltfläche; erst der POST wirkt. So lösen Mail-Scanner, die Links vorab öffnen, nichts aus.
-2. **Rücksprung von Zahlungsseiten:** Das Sitzungscookie bleibt `SameSite=Strict`. Die Rücksprungseite `konto.ppcshop.online/kasse/zurueck` braucht keine Sitzung: Sie zeigt den Status anhand eines signierten, kurzlebigen Rücksprung-Tokens und lädt sich dann selbst neu (gleiche Site, das Cookie wird mitgesendet). Szenario ZAH-20 testet das mit Stripe in Chrome, Safari und Firefox.
+2. **Rücksprung von Zahlungsseiten:** Das Sitzungscookie bleibt `SameSite=Strict`. Die Rücksprungseite `konto.ppcshop.at/kasse/zurueck` braucht keine Sitzung: Sie zeigt den Status anhand eines signierten, kurzlebigen Rücksprung-Tokens und lädt sich dann selbst neu (gleiche Site, das Cookie wird mitgesendet). Szenario ZAH-20 testet das mit Stripe in Chrome, Safari und Firefox.
 3. **Progressive Enhancement statt „alles ohne JavaScript“:** Katalog, Suche, Warenkorb, Widerruf und Konto-Lesen gehen ohne JavaScript. Passkeys, Zahlungsseiten der Anbieter, Zustellseite und Live-Verfolgung brauchen JavaScript; das steht so in Kap. 03 und 23.
 4. **CSV (entschieden 8.12.2026, O-84):** Eine CSV-Datei wird nicht als geprüft angesehen. Der **angemeldete Kunde lädt sie selbst auf der Webseite in seinen Warenkorb** hoch (Artikelnummer, Menge; Größe und Zeilen begrenzt, keine Formeln). Er sieht das Ergebnis im Warenkorb und bestellt wie sonst. CSV per Mail gibt es nicht.
 
@@ -6492,7 +6492,7 @@ Begriffe: **Lieferant** heißt hier jeder Distributor oder Händler, bei dem PPC
 
 Die Startseite der Admin-App ([13](../docs/13-administration.md), [42](../docs/42-geschaeftsregeln-ablaeufe.md) Abschnitt 7) heißt **„Offene Punkte“**. Jeder Ablauf, der eine Entscheidung oder Handlung eines Admins braucht, legt dort automatisch einen Eintrag an. Kein Ablauf darf auf einen Admin warten, ohne dass ein offener Punkt existiert. Das ist eine neue Grundregel, die für alle Abläufe in Kap. 47 gilt (**G-11**).
 
-Dieselbe Liste gibt es als Webseite `admin.ppcshop.online/offene-punkte` (nur Büronetz bzw. Büro-VPN, O-30) und über den Admin-MCP (nur lesen; entscheiden nur mit Passkey).
+Dieselbe Liste gibt es als Webseite `admin.ppcshop.at/offene-punkte` (nur Büronetz bzw. Büro-VPN, O-30) und über den Admin-MCP (nur lesen; entscheiden nur mit Passkey).
 
 #### 2.2 Inhalt eines offenen Punkts
 
@@ -6960,7 +6960,7 @@ Geschätzte Einsparung im Zeitplan (Kap. 17): Modulwoche H1 halbiert, PPWR-Teil 
 ```
                  Internet (sedat)
                       │
-   ppcshop.online ────┼── statische Seiten von ppc-sitegen: Pflichtblöcke, /pass/{gtin}.json, /01/{gtin14}
+   ppcshop.at ────┼── statische Seiten von ppc-sitegen: Pflichtblöcke, /pass/{gtin}.json, /01/{gtin14}
                       │      (zur Build-Zeit aus CRADiPa erzeugt, kein öffentlicher Weg zu CRADiPa)
    PPCShop (Rust) ────┼── ppc-cradipa (Client, HMAC v1) ──► CRADiPa-Edge (private API, nur intern)
       │   ▲           │
@@ -7845,7 +7845,7 @@ Kleine Händler mit eigener Zustellung brauchen einen Übergabenachweis, haben a
 
 ### 4. Lösung
 
-1. **Etikett:** QR mit `konto.ppcshop.online/p/<zufällige ID>`; Name und Adresse stehen nur gedruckt auf dem Versandetikett.
+1. **Etikett:** QR mit `konto.ppcshop.at/p/<zufällige ID>`; Name und Adresse stehen nur gedruckt auf dem Versandetikett.
 2. **Drei Sichten** je nach Berechtigung: unbekannt (nur PPC-Kontakt), Zusteller (Übergabe), Empfänger (Empfang, Rückgabe).
 3. **Bestätigung** über WebAuthn: die Herausforderung enthält den Hash der angezeigten Daten (Positionen, Seriennummern, Zeit); Speicherung mit Zusteller-ID, Standort und Zeitpunkt; Journal-Ereignis UEBERGABE.
 4. **Einmaliger Übergabecode** zusätzlich, ID widerrufbar.
@@ -9195,7 +9195,7 @@ Fertige Shops sind für viele Händler gut. PPC hat aber besondere Wünsche:
 
 Klein, aber ernst gemeint. PPC plant mit bis zu **1.000 Artikeln** (je bis zu 10 Bildern und einer 3D-Ansicht), bis zu **100 Bestellungen am Tag** als Spitze und bis zu **100.000 € Umsatz im Jahr**. Die Preise kommen von **Distributoren** (Großhändlern) und können sich bis zu zehnmal am Tag ändern.
 
-Die Adresse des Shops ist **ppcshop.online**.
+Die Adresse des Shops ist **ppcshop.at**.
 
 ### Merke
 
@@ -9215,7 +9215,7 @@ Die Adresse des Shops ist **ppcshop.online**.
 
 ### Frau Berger braucht einen Drucker
 
-Frau Berger arbeitet im Büro der Tischlerei Berger in Oberwart. Der alte Drucker ist kaputt. Sie öffnet ppcshop.online und sucht „Laserdrucker Farbe“. Die Suche zeigt ihr passende Geräte. Bei jedem steht der Preis, wie viel sie bei Bezahlung per Überweisung spart, wann das Gerät geliefert werden kann und welche Pflichtangaben es gibt (Hersteller, Energieeffizienz, Sicherheitshinweise).
+Frau Berger arbeitet im Büro der Tischlerei Berger in Oberwart. Der alte Drucker ist kaputt. Sie öffnet ppcshop.at und sucht „Laserdrucker Farbe“. Die Suche zeigt ihr passende Geräte. Bei jedem steht der Preis, wie viel sie bei Bezahlung per Überweisung spart, wann das Gerät geliefert werden kann und welche Pflichtangaben es gibt (Hersteller, Energieeffizienz, Sicherheitshinweise).
 
 **Station 1 – Warenkorb.** Sie legt einen Drucker und zwei Tonerkassetten in den Warenkorb. Der Shop merkt sich den Preis, den sie dabei gesehen hat. Weil der Drucker eingerichtet werden muss, kommt automatisch die Leistung „Einrichtung vor Ort“ dazu. Das ist bei PPC Pflicht für Drucker, PCs, Laptops und Server: Sie werden nur komplett mit Einrichtung geliefert.
 
@@ -9566,7 +9566,7 @@ Kommt eine Lieferung, wird sie gezählt, angesehen, gewogen (PPC hat eine genaue
 
 ### Der QR-Code ohne Geheimnisse
 
-Auf jedem Paket klebt ein QR-Code. Er enthält **nur** eine zufällige Adresse wie `konto.ppcshop.online/p/7Q4M-K2XD-9RTA`. Kein Name, keine Adresse, kein Inhalt. Scannt ihn ein Fremder, sieht er nur die Kontaktdaten von PPC.
+Auf jedem Paket klebt ein QR-Code. Er enthält **nur** eine zufällige Adresse wie `konto.ppcshop.at/p/7Q4M-K2XD-9RTA`. Kein Name, keine Adresse, kein Inhalt. Scannt ihn ein Fremder, sieht er nur die Kontaktdaten von PPC.
 
 - Scannt ihn der **Zusteller** (angemeldet mit Passkey), sieht er die Übergabe: Positionen, Seriennummern, Unterschriftsfeld.
 - Scannt ihn der **Empfänger** (angemeldet), kann er selbst mit seinem Passkey bestätigen. Dann braucht der Zusteller nicht einmal sein Handy herzureichen.
@@ -10010,7 +10010,7 @@ Vor jedem Start und vor großen Änderungen gibt es einen **Gesamttest** des gan
 
 ### Die Statusseite
 
-Auf **status.ppcshop.online** sieht jeder, ob der Shop funktioniert: Ansehen, Suchen, Anmelden, Bestellen, Bezahlen, Zustellung, Widerruf und andere Funktionen, jeweils **Grün**, **Orange**, **Rot**, **Grau** (unbekannt) oder **Blau** (Wartung). Ein Programm (**ppc-probe**) führt dafür laufend Testbestellungen mit einem Probe-Konto aus, von drei Orten: im Rechenzentrum, bei einem fremden Anbieter in der EU und im Büro. Rot wird eine Funktion erst, wenn **zwei** Orte den Fehler sehen. Die Statusseite liegt außerhalb des Rechenzentrums, damit sie auch erreichbar ist, wenn das Rechenzentrum ausfällt.
+Auf **status.ppcshop.at** sieht jeder, ob der Shop funktioniert: Ansehen, Suchen, Anmelden, Bestellen, Bezahlen, Zustellung, Widerruf und andere Funktionen, jeweils **Grün**, **Orange**, **Rot**, **Grau** (unbekannt) oder **Blau** (Wartung). Ein Programm (**ppc-probe**) führt dafür laufend Testbestellungen mit einem Probe-Konto aus, von drei Orten: im Rechenzentrum, bei einem fremden Anbieter in der EU und im Büro. Rot wird eine Funktion erst, wenn **zwei** Orte den Fehler sehen. Die Statusseite liegt außerhalb des Rechenzentrums, damit sie auch erreichbar ist, wenn das Rechenzentrum ausfällt.
 
 ### Updates
 
@@ -10386,7 +10386,7 @@ Die Spalte „Umsetzung“ verweist auf Kapitel in [`docs/`](../docs/).
 | Eingabefehler vor Absenden korrigierbar, Zugang bestätigen | §§ 9–11 ECG | Zusammenfassung mit „Ändern“, sofortige Eingangsbestätigung |
 | Bestätigung auf dauerhaftem Datenträger | § 7 Abs 3 FAGG | PDF/A mit AGB, Belehrung, Formular über M-Con; .eml-Hash im Journal ([11](../docs/11-support-nachverfolgung.md)) |
 | Rücktritt 14 Tage, Muster-Belehrung und Muster-Formular | §§ 11–13 FAGG, Anhang I | Rechtstexte, Konto, Rückgabeprozess ([10](../docs/10-rueckgaben-guthaben.md)) |
-| Widerrufsbutton (Online-Rücktrittsfunktion) ab 1.10.2026 | § 13a FAGG idF VerbRÄG 2026 (BGBl I 59/2026), RL (EU) 2023/2673 | Seite „Vertrag widerrufen“ auf `konto.ppcshop.online` ohne Anmeldung, Bestätigung „Widerruf bestätigen“, sofortige Eingangsbestätigung per Mail mit Zeitpunkt ([04](../docs/04-dienste-api-mcp.md), [10](../docs/10-rueckgaben-guthaben.md)) |
+| Widerrufsbutton (Online-Rücktrittsfunktion) ab 1.10.2026 | § 13a FAGG idF VerbRÄG 2026 (BGBl I 59/2026), RL (EU) 2023/2673 | Seite „Vertrag widerrufen“ auf `konto.ppcshop.at` ohne Anmeldung, Bestätigung „Widerruf bestätigen“, sofortige Eingangsbestätigung per Mail mit Zeitpunkt ([04](../docs/04-dienste-api-mcp.md), [10](../docs/10-rueckgaben-guthaben.md)) |
 | Rückzahlung binnen 14 Tagen, gleiches Zahlungsmittel | § 14 FAGG | Erstattung nur per Überweisung (pain.001 über EBICS), bei Karte/eps mit ausdrücklicher Vereinbarung „Erstattung auf mein Bankkonto“ (R-41, O-49); Guthaben nur auf ausdrückliche Wahl |
 | Ausnahmen vom Rücktritt, z. B. nach Kundenspezifikation angefertigte Waren | § 18 Abs 1 Z 3 FAGG | Pakete werden nur an Firmen verkauft (O-19, 6.12.2026), dort gilt das FAGG nicht; einzelne Artikel für Privatkunden ohne Ausnahme |
 | Impressum, Offenlegung, Geschäftsangaben | § 5 ECG, § 25 MedienG, § 14 UGB, § 63 GewO | statische Seite aus Markdown im Repo `inhalte/` ([03](../docs/03-webseiten-seda.md), [24](../docs/24-rechtstexte.md)) |
@@ -11231,6 +11231,10 @@ Erst nach deiner Entscheidung werden die Punkte in den Plan übernommen (dann Fa
 
 Ab Fassung 1.0.1 gilt: Jede Änderung, gleich von wem sie kommt (Wolfgang Preier oder weitere Prüfer), wird hier mit Wer, Was und Wann dokumentiert und bekommt die nächste Versionsnummer (Patch + 1).
 
+### 1.0.46 – 2026-12-21
+
+Co-Autor OpenAI Codex. Wolfgang Preier bestätigt ppcshop.at und rechnung@ppcshop.at. ShopLab nutzt für Testbelege das geschützte Konto der Sparkasse Baden. Bei österreichischen Inlandsbelegen entfällt der BIC. Die Skontofrist endet spätestens am Fälligkeitstag. Auftragsbestätigungen enthalten weder Zahlungsangaben noch Bankdaten, Zahlungsreferenz oder QR-Code. Beim Neuladen der Administration bleibt eine gültige Sitzung erhalten.
+
 ### 1.0.45 – 2026-12-21
 
 Co-Autor OpenAI Codex. Kapitel 55 ergänzt Ausbauplan, Rollenabnahme und Teststand AP-11.
@@ -11519,7 +11523,7 @@ Co-Autor: OpenAI Codex im Auftrag von Wolfgang Preier. Kapitel 51 und 52 ergänz
 ### 1.0.7 – 2026-12-08
 
 - Wer: Claude (Opus 5.5), nach den Antworten von Wolfgang Preier vom 8.12.2026, 01:50 Uhr.
-- **Domain** `ppcshop.online` (O-29): Platzhalter `<shop>` in allen Kapiteln, Tests und im Rechtsregister ersetzt.
+- **Domain** `ppcshop.at` (O-29): Platzhalter `<shop>` in allen Kapiteln, Tests und im Rechtsregister ersetzt.
 - **Entschieden:** O-02 (Gewicht exakt mit Waage), O-21 (qualifizierter eIDAS-Zeitstempel für das Tagessiegel, V-39), O-28 (GISA: Handelsgewerbe 10457535, IT-Dienstleistungen 10457719), O-30 (Admin nur aus dem Büronetz, Fernzugriff über das VPN des Büros, externes Transportnetz ohne Verbindung zum Admin-Netz), O-63 (eigene externe Server), O-77 (erster Dienstag 20:00), O-81 (D2 anderer Proxmox-Cluster in anderem Raum, doppelte 100-Gbit/s-LWL; D3 außerhalb), O-83 (75 €/h, 0,35 €/km), O-84 (CSV-Upload durch den Kunden in den eigenen Warenkorb).
 - **Später:** O-09 (WORM; Zwischenlösung eigener Objektspeicher mit Objektsperre), O-14 und O-15 (2027), O-18, O-33, O-62, O-65, O-66, O-69, O-70, O-71. O-31, O-48, O-52, O-57 gehören zum späteren App-Paket (Kap. 25).
 - **O-54:** PPC hat bereits Mitarbeiter; Betriebsvereinbarung bzw. Zustimmung vor der Nutzung der Zustellseite mit Standort (Kap. 09).

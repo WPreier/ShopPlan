@@ -31,7 +31,7 @@ Fertige Shops sind für viele Händler gut. PPC hat aber besondere Wünsche:
 
 Klein, aber ernst gemeint. PPC plant mit bis zu **1.000 Artikeln** (je bis zu 10 Bildern und einer 3D-Ansicht), bis zu **100 Bestellungen am Tag** als Spitze und bis zu **100.000 € Umsatz im Jahr**. Die Preise kommen von **Distributoren** (Großhändlern) und können sich bis zu zehnmal am Tag ändern.
 
-Die Adresse des Shops ist **ppcshop.online**.
+Die Adresse des Shops ist **ppcshop.at**.
 
 ## Merke
 
@@ -44,3 +44,5 @@ Die Adresse des Shops ist **ppcshop.online**.
 2. Warum könnte es für eine Firma wichtig sein, dass nicht jeder Mitarbeiter alles bestellen darf?
 
 **Genauer im Plan:** [Kap. 00 Übersicht](../docs/00-uebersicht.md), [Kap. 01 Anforderungen](../docs/01-anforderungen.md), [Kap. 02 Architektur](../docs/02-architektur.md), Grafik [Systemarchitektur](../diagramme/01_systemarchitektur.png).
+
+<!-- Co-author: OpenAI Codex -->

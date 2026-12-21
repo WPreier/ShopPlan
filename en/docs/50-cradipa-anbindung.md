@@ -37,7 +37,7 @@ Estimated savings in schedule (Ch. 17): module week H1 halved, PPWR part of leve
 ```
                  Internet (sedat)
                       │
-   ppcshop.online ────┼── statische Seiten von ppc-sitegen: Pflichtblöcke, /pass/{gtin}.json, /01/{gtin14}
+   ppcshop.at ────┼── statische Seiten von ppc-sitegen: Pflichtblöcke, /pass/{gtin}.json, /01/{gtin14}
                       │      (zur Build-Zeit aus CRADiPa erzeugt, kein öffentlicher Weg zu CRADiPa)
    PPCShop (Rust) ────┼── ppc-cradipa (Client, HMAC v1) ──► CRADiPa-Edge (private API, nur intern)
       │   ▲           │

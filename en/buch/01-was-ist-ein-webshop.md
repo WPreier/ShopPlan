@@ -33,7 +33,7 @@ Finished shops are good for many retailers. But PPC has special wishes:
 
 Small, but serious. PPC plans to **1,000 articles** (up to 10 images each and a 3D view), up to **100 orders a day** as a tip and up to **100,000 € turnover per year**. The prices come from **Distributors** (wholesale traders) and can change up to ten times a day.
 
-The address of the shop is **ppcshop.online**.
+The address of the shop is **ppcshop.at**.
 
 ## Note
 

@@ -6,7 +6,7 @@
 
 ## Mrs Berger needs a printer
 
-Mrs Berger works in the office of the Berger joinery in Oberwart. The old printer is broken. It opens ppcshop.online and searches for "Laser printer color. The search shows her matching devices. For everyone, the price is how much it saves when paying by bank transfer, when the device can be delivered and what mandatory information is available (manufacturer, energy efficiency, safety instructions).
+Mrs Berger works in the office of the Berger joinery in Oberwart. The old printer is broken. It opens ppcshop.at and searches for "Laser printer color. The search shows her matching devices. For everyone, the price is how much it saves when paying by bank transfer, when the device can be delivered and what mandatory information is available (manufacturer, energy efficiency, safety instructions).
 
 **Station 1 – Shopping cart.** It puts a printer and two cassettes in the shopping cart. The shop remembers the price she saw. Because the printer has to be set up, the performance "Furnishing on site" automatically comes in. This is mandatory for PPC printers, PCs, laptops and servers: they are only delivered completely with setup.
 

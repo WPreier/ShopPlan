@@ -4,6 +4,10 @@
 
 From version 1.0.1 on: Any change, no matter who it comes from (Wolfgang Preier or other examiner), is documented here with Who, What and When and gets the next version number (Patch + 1).
 
+## 1.0.46 – 2026-12-21
+
+Co-author OpenAI Codex. Wolfgang Preier confirmed ppcshop.at and rechnung@ppcshop.at. ShopLab uses the protected Sparkasse Baden account for test documents. Domestic Austrian documents omit the BIC. The discount deadline must not exceed the due date. Order confirmations contain no payment instructions, bank details, payment reference or QR code. Reloading the administration page reuses a valid browser session.
+
 ## 1.0.45 – 2026-12-21
 
 Co-author OpenAI Codex. Chapter 55 adds the administration roadmap, acceptance criteria and AP-11 lab status.
@@ -292,7 +296,7 @@ Co-author: OpenAI Codex on behalf of Wolfgang Preier. Chapters 51 and 52 complem
 ## 1.0.7 – 2026-12-08
 
 - Who: Claude (Opus 5.5), according to the answers of Wolfgang Preier from 8.12.2026, 01:50 o'clock.
-- **Domain** `ppcshop.online` (O-29): wildcard `<shop>` replaced in all chapters, tests and in the legal register.
+- **Domain** `ppcshop.at` (O-29): wildcard `<shop>` replaced in all chapters, tests and in the legal register.
 - **Decides:** O-02 (weight exactly with scale), O-21 (qualified eIDAS time stamp for the day seal, V-39), O-28 (GISA: commercial trade 10457535, IT services 10457719), O-30 (admin only from the office network, remote access via the office VPN, external transport network without connection to the admin network), O-63 (own external server), O-77 (first Tuesday 20:00), O-81 (D2 other Proxmox clusters in other room, double 100-Gbit/s-LWL; D3 outside), O-83 (75 €/h, 0.35 €/km), O-84 (CSV upload by the customer in their own shopping cart).
 - **Later:** O-09 (WORM; intermediate solution of own object memory with object lock), O-14 and O-15 (2027), O-18, O-33, O-62, O-65, O-66, O-69, O-70, O-71. O-31, O-48, O-52, O-57 are part of the later app package (Ch. 25).
 - **O-54:** PPC already has employees; operating agreement or contract. Consent prior to use of the delivery page with location (Ch. 09).

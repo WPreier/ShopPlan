@@ -2,7 +2,7 @@
 
 # 00 Overview
 
-Version 1.0.45 · Status 21 December 2026 · replaced 1.0.44
+Version 1.0.46 · Status 21 December 2026 · replaced 1.0.45
 
 > **1.0.40** · [Shoplab](https://github.com/WPreier/PPCShop/blob/main/docs/shoplab.md) with PPCShop 0.8.8. Level and open decreases in Chapter 56.
 
@@ -69,7 +69,7 @@ Version 1.0.45 · Status 21 December 2026 · replaced 1.0.44
 >
 > **Version 1.0.8 (8.12.2026):** Determined: Unlocking the signing service via Clevis/Tang (O-32), minimum contribution of 5 % (O-83). Legal texts NISG 2026 and GütbefG loaded (O-64). sedat 0.2.8 checked: S-02 and S-06 available, S-01 except for rate limit per route (O-61, [28](28-eingang-sedat-cluster.md)).
 >
-> **Version 1.0.7 (8.12.2026):** Domain **`ppcshop.online`** (O-29). Further answers from Wolfgang Preier to 31 open points registered ([18](18-offene-punkte.md)): u. a. Standby nodes in other room (O-81), admin only from the office network (O-30), monthly release first Tuesday 20:00 (O-77), qualified time stamp (O-21), sets 75 €/h and 0.35 €/km (O-83), CSV upload to cart (O-84), proposal ticket interface (O-24) and unlocking the signing service (O-32), testing sedat 0.2.6 (O-61).
+> **Version 1.0.7 (8.12.2026):** Domain **`ppcshop.at`** (O-29). Further answers from Wolfgang Preier to 31 open points registered ([18](18-offene-punkte.md)): u. a. Standby nodes in other room (O-81), admin only from the office network (O-30), monthly release first Tuesday 20:00 (O-77), qualified time stamp (O-21), sets 75 €/h and 0.35 €/km (O-83), CSV upload to cart (O-84), proposal ticket interface (O-24) and unlocking the signing service (O-32), testing sedat 0.2.6 (O-61).
 
 > **Correction 1.0.5:** An independent test of 1.0.4 ([Test report])](../review/shopplan-review-1.0.4-unabhaengig.md)==References== New mandatory chapters: [39 data classes and deletion](39-datenklassen-loeschung.md), [40 default model and journal contract](40-ausfallmodell-integritaet.md), [41 Architecture, safety, testing](41-architektur-sicherheit-pruefung.md), [42 Rules of business](42-geschaeftsregeln-ablaeufe.md), [43 Extension catalogue](43-erweiterungskatalog.md). Where older chapters differ, they apply. Decided in 1.0.6: O-78 (deletion rules), O-79 (journal on protected database function), O-80 (no redis), O-82 (four admin levels); O-81, O-83, O-84 on 8.12.2026.
 
@@ -105,7 +105,7 @@ The basis is the [Review 0.01.](../review/shopplan-review.md) and the decisions 
 | Templates | "These templates like CurdCMS | **Layout contract**, askama in the shop, liquid as later common language | Review E-03; CurdCMS not included |
 | Admin | WPF "like CurdCMS" | **WPF, strictly separated by admin API and admin MCP**; four admin levels, critical actions with transaction confirmation (decisive O-82) | O-82, 7.12.2026 |
 | Page | PWA with offline operation and certificate of equipment | **Website in the browser, only online, without local data**; Application by passkey; handover by **QR code** and signature of the consignee; or **Place with photo** | Default |
-| seda | 0.3 with charging if necessary | **seda unchanged (0.2.4)**, without loading if necessary and without extensions; two seda instances (pages below `www.ppcshop.online`, Media `medien.ppcshop.online`), everything in memory, Edge-VM about 32 GB (see [03](03-webseiten-seda.md)) | Review E-13, quantity scaffolding |
+| seda | 0.3 with charging if necessary | **seda unchanged (0.2.4)**, without loading if necessary and without extensions; two seda instances (pages below `www.ppcshop.at`, Media `medien.ppcshop.at`), everything in memory, Edge-VM about 32 GB (see [03](03-webseiten-seda.md)) | Review E-13, quantity scaffolding |
 | Payment: | Stripe + Mollie | Phase 1 only personally activated direct customers on account. Phase 2 additionally registered companies with invoice, direct transfer, SEPA direct debit and credit card via Stripe. Phase 3 additionally running customers and private customers with direct transfer and SEPA direct debit without online limit as well as card, Klarna and PayPal via Stripe up to and including 1,000 € gross per order. | Default 16.12.2026 |
 | Number-type discounts | per number type | **per payment type, article, article group and customer**, displayed everywhere | Default |
 | Mahmouding, lockdown | Not planned | **Refunds, default interest, customer lock, performance lock** | Default |

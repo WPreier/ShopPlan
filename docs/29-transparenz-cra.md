@@ -6,7 +6,7 @@
 
 | Punkt | Festlegung |
 |---|---|
-| Adresse | `www.ppcshop.online/offen/` (statisch über sedat-web und seda), Link „Offenheit und Sicherheit“ im Fuß jeder Seite und in der App |
+| Adresse | `www.ppcshop.at/offen/` (statisch über sedat-web und seda), Link „Offenheit und Sicherheit“ im Fuß jeder Seite und in der App |
 | Anmeldung, Cookies | keine |
 | Quelle | Verzeichnis `oeffentlich/` im Repository PPCShop; ppc-sitegen erzeugt daraus die Seiten bei jedem Release |
 | GitHub | derselbe Inhalt liegt im Repository und ist dort ohne Anmeldung lesbar; zusätzlich in der lokalen Sicherung ([30](30-lokale-sicherung.md)) |
@@ -84,3 +84,5 @@ AGPL wäre die bessere Wahl nur dann, wenn Wolfgang verhindern will, dass ein Ho
 **Entschieden 6.12.2026 (O-44): Apache-2.0 für den Code, CC0 1.0 für Dokumentation, CRA-Seite und Rechtshinweise.** Umgesetzt: PPCShop hat `LICENSE` (Apache-2.0) und `LICENSES/CC0-1.0.txt` mit Zuordnung im README; ShopPlan (reine Dokumentation) steht unter CC0 1.0.
 
 Szenarien: OFF-01 bis OFF-05 in [tests/szenarien.md](../tests/szenarien.md).
+
+<!-- Co-author: OpenAI Codex -->

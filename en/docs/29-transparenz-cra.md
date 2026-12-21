@@ -8,7 +8,7 @@
 
 | Point | Definition |
 |---|---|
-| Address | `www.ppcshop.online/offen/` (statically via sedat-web and seda), link "Openness and security" in the foot of each page and in the app |
+| Address | `www.ppcshop.at/offen/` (statically via sedat-web and seda), link "Openness and security" in the foot of each page and in the app |
 | Registration, cookies | none |
 | Source | List `oeffentlich/` in the repository PPCShop; ppc-sitegen creates the pages with each release |
 | GitHub | The same content is in the repository and is readable there without logging in; additionally in the local backup ([30](30-lokale-sicherung.md)) |

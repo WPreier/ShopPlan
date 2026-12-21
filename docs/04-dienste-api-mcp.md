@@ -31,7 +31,7 @@ Eine Sicherheitskorrektur in sedat oder `sedat-kern` kommt mit einem Versionsspr
 
 ## ppc-edge: Module und Endpunkte
 
-Alle unter `konto.ppcshop.online`.
+Alle unter `konto.ppcshop.at`.
 
 | Modul | Pfad | Zweck |
 |---|---|---|
@@ -58,13 +58,13 @@ Alle unter `konto.ppcshop.online`.
 
 ## ppc-payhook
 
-Eigener Prozess unter `pay.ppcshop.online`. Prüft je angebundenem Anbieter Herkunft und Signatur nach dessen Vertrag. Vor Buchung fragt ppc-pay den Status beim zugehörigen Anbieter nach. Rate-Limit, Größenlimit, nur freigegebene Rückmeldepfade. Die Phasensperre für neue Zahlungen unterbricht keine alten Rückmeldungen.
+Eigener Prozess unter `pay.ppcshop.at`. Prüft je angebundenem Anbieter Herkunft und Signatur nach dessen Vertrag. Vor Buchung fragt ppc-pay den Status beim zugehörigen Anbieter nach. Rate-Limit, Größenlimit, nur freigegebene Rückmeldepfade. Die Phasensperre für neue Zahlungen unterbricht keine alten Rückmeldungen.
 
 ## Sitzungen und Anmeldung
 
 | Thema | Umsetzung |
 |---|---|
-| Sitzung | Zufalls-ID 256 Bit, Cookie `__Host-ppc`, Secure, HttpOnly, SameSite=Strict, nur auf `konto.ppcshop.online`; Inhalt in PostgreSQL (`kurz.sitzung`); O-98: 2 min nach Abschied ohne Folgeanfrage, sonst 1 h ohne Lebenszeichen, max. 12 h |
+| Sitzung | Zufalls-ID 256 Bit, Cookie `__Host-ppc`, Secure, HttpOnly, SameSite=Strict, nur auf `konto.ppcshop.at`; Inhalt in PostgreSQL (`kurz.sitzung`); O-98: 2 min nach Abschied ohne Folgeanfrage, sonst 1 h ohne Lebenszeichen, max. 12 h |
 | CSRF | SameSite=Strict, Origin-Prüfung, Token in Formularen |
 | Anmeldung | **Passkey bevorzugt**; alternativ Passwort (Argon2id, Abgleich mit Liste geleakter Passwörter) plus TOTP; zehn Wiederherstellungscodes |
 | Kontosperre | steigende Wartezeit je Konto und je IP; Mail an Kunden |
@@ -91,7 +91,7 @@ Eigener Prozess unter `pay.ppcshop.online`. Prüft je angebundenem Anbieter Herk
 
 ## MCP-Server `ppc-mcp`
 
-Eigener Prozess unter `mcp.ppcshop.online`, Streamable HTTP, **ohne Anmeldung**. Jede Antwort trägt Quelle und Zeitpunkt.
+Eigener Prozess unter `mcp.ppcshop.at`, Streamable HTTP, **ohne Anmeldung**. Jede Antwort trägt Quelle und Zeitpunkt.
 
 | Werkzeug | Inhalt |
 |---|---|
@@ -102,7 +102,7 @@ Eigener Prozess unter `mcp.ppcshop.online`, Streamable HTTP, **ohne Anmeldung**.
 | `kompatibilitaet_pruefen` | passt Produkt A zu Produkt B bzw. zu einer Konfiguration |
 | `liefergebiet_pruefen` | PLZ: Zustellung, Paket oder nur Abholung |
 | `lieferprognose` | voraussichtlicher Liefertermin für Produkt und Menge |
-| `warenkorb_vorbereiten` | legt einen getrennten Bestelllisten-Entwurf ohne Reservierung an und liefert einen Link `konto.ppcshop.online/warenkorb/{token}` (gültig 7 Tage). Übernahme erst nach Berechtigungsprüfung, mit aktuellen Preisen in den Sitzungswarenkorb. **Gekauft wird nur im Shop** mit allen Pflichtinformationen und dem Bestellbutton. |
+| `warenkorb_vorbereiten` | legt einen getrennten Bestelllisten-Entwurf ohne Reservierung an und liefert einen Link `konto.ppcshop.at/warenkorb/{token}` (gültig 7 Tage). Übernahme erst nach Berechtigungsprüfung, mit aktuellen Preisen in den Sitzungswarenkorb. **Gekauft wird nur im Shop** mit allen Pflichtinformationen und dem Bestellbutton. |
 | `ticket_uebergeben` | **Stub** für die Übergabe an das Ticketsystem; antwortet vorerst mit dem Kontaktweg ([11](11-support-nachverfolgung.md)) |
 
 Regeln:

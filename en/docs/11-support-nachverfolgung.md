@@ -34,7 +34,7 @@ A ticket always comes back in the same form: `ticket_id` (Form `JJ-NNNN`, z. B. 
 
 `erledigt` and `hinfaellig` note the completion; the ticket system closes and archives reserved tickets the next working day at 23:00. Both commands result in the answer `erledigt`. Read the difference from your own decision log. First `geschlossen` is final.
 
-**Ticket system → Shop** (Webhook to `https://konto.ppcshop.online/hooks/tickets`, behind sedat, signed with the second key). Body `{ id, event, zeit, daten }`; `daten` contains `ticket_id`, `shop_ref` and depending on the event `status`, `vorher`, `fazit` or `text`:
+**Ticket system → Shop** (Webhook to `https://konto.ppcshop.at/hooks/tickets`, behind sedat, signed with the second key). Body `{ id, event, zeit, daten }`; `daten` contains `ticket_id`, `shop_ref` and depending on the event `status`, `vorher`, `fazit` or `text`:
 
 | Event | When |
 |---|---|

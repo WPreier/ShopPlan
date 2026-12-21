@@ -36,7 +36,7 @@ This separation keeps two paths open:
 
 ## Security
 
-1. Connection to `admin.ppcshop.online` over TLS 1.3 with X25519MLKEM768. Accessible **only from the local office network** (O-30, 8.12.2026). From the outside, only via the office VPN directly into the office network; that is the office infrastructure, not the shop. External accesses run via an Internet transport network without connection to the admin network. No certificates of their own.
+1. Connection to `admin.ppcshop.at` over TLS 1.3 with X25519MLKEM768. Accessible **only from the local office network** (O-30, 8.12.2026). From the outside, only via the office VPN directly into the office network; that is the office infrastructure, not the shop. External accesses run via an Internet transport network without connection to the admin network. No certificates of their own.
 2. Registration with **Passkey** (Windows Hello or FIDO2 key) via the WebAuthn interface of Windows.
 3. **Decides 7.12.2026 (O-82, Wolfgang Preier):** The following shall apply: **four admin levels** from [41](41-architektur-sicherheit-pruefung.md)Section 4. Level 1 (read) and Level 2 (ordinary changes, audit and ADMIN_ACTION in the journal) without re-confirmation; Level 3 (price release, cancellation, invoice, refund up to €1,000) with re-passkey confirmation or release session up to 15 min; Level 4 (bank connection, payout accounts, refund over €1,000, key, admin access, mass deletion) with server-bound transaction confirmation, second device control, non-synchronizable hardware key and 24 h waiting time. The former rule "any changing action with passkey confirmed" is omitted.
 4. Critical actions require a justification and, once there are several persons, a second person:

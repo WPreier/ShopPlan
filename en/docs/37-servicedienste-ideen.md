@@ -75,7 +75,7 @@ Round **one module week** (week 21): Collection of existing equipment and equipm
 ### Procedure
 
 1. When selling a printer (or if desired for a toner shelf), the Admin app prints an additional **DYMO label 11354** with penguin QR and the text **"Toner empty? Scanning for reordering**.
-2. The QR code contains only `www.ppcshop.online/n/<Code>`; the code is not available and belongs to **a device in the device file** (or a shelf with a stored list of items).
+2. The QR code contains only `www.ppcshop.at/n/<Code>`; the code is not available and belongs to **a device in the device file** (or a shelf with a stored list of items).
 3. The customer scans with the normal mobile camera and lands **without app** on the mobile order page with **Preselected suitable consumables** (Toner, drum, ink). The assignment comes from the compatibility table ([07](07-import-preis.md)), if there is original and compatible, the customer chooses.
 4. Registration and confirmation with **Passkey** (Face ID, fingerprint); no order without account (SV-01). If the passkey is only stored on the PC, the login via mobile phone QR is via the passkey procedure of the browser (Hybrid).
 5. Delivery address, payment method and quantity are from the account or last order; the customer typed "Order with payment obligation" . Mandatory information (§ 4 FAGG, § 9 ECG) is also on the short page.

@@ -22,7 +22,7 @@ Terms: **Supplier** here is called every distributor or dealer, with whom PPC bu
 
 The start page of the admin app ([13](13-administration.md), [42](42-geschaeftsregeln-ablaeufe.md) Section 7) **"Open points**. Each process that requires an admin's decision or action automatically creates an entry there. No process must wait for an admin without an open point. This is a new basic rule applicable to all operations in Chapter 47 (**G-11**).
 
-The same list is available as a website `admin.ppcshop.online/offene-punkte` ==References== Office VPN, O-30) and the Admin MCP (read only; decide only with passkey).
+The same list is available as a website `admin.ppcshop.at/offene-punkte` ==References== Office VPN, O-30) and the Admin MCP (read only; decide only with passkey).
 
 ### 2.2 Content of an open point
 

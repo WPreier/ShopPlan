@@ -134,7 +134,7 @@ For each invoice, credit and report of the inventory (Ch. 37) there is a check p
 | Original | PDF/A (and XML for e-invoices), unchanged |
 | **Manifesto** (separated file) | File name, SHA-256, document number, date, Merkle proof, seal date; signed with Ed25519 and ML-DSA-65. The report shall contain: **No own hash** more (no self-reference). |
 | Key | public key with **Key History** (valid from–to, successor, revocation) |
-| Test program | `ppc-pruefen`: a static program (Windows, macOS, Linux) and a browser version that **local** The page `offen.ppcshop.online/pruefen` does not upload anything |
+| Test program | `ppc-pruefen`: a static program (Windows, macOS, Linux) and a browser version that **local** The page `offen.ppcshop.at/pruefen` does not upload anything |
 
 The client can use his entire file as **a signed export package** download and also check without PPC. Key changes and testing of old packages with new program versions are tested annually.
 

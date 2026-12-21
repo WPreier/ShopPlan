@@ -100,7 +100,7 @@ Co-Autor: OpenAI Codex
 | ppc-admin | 127.0.0.1:8095 | HTTP im aktuellen Aufbau, TLS davor gemäß A-ADM-06 vor Stufe 0 |
 | cradipa-edge | 127.0.0.1:8787 als Beispiel | tatsächliche Basisadresse intern konfigurieren und gegen SD-04 bis SD-09 prüfen |
 | ppc-signer | 10.10.0.20:8443 laut Dienstvorlage | interne Beispieladresse, Transport und Erreichbarkeit getrennt prüfen |
-| ppc-payhook | pay.ppcshop.online über sedat | internes Ziel vor Phase 2 festlegen, Schreibstopp nach Kapitel 40 |
+| ppc-payhook | pay.ppcshop.at über sedat | internes Ziel vor Phase 2 festlegen, Schreibstopp nach Kapitel 40 |
 | M-Con, KMBHelp, ecosio, TSA und WORM | Basisadresse pro Umgebung aus dem jeweiligen Vertrag | IF-11/13/05/30/16, Zuordnung und Rückkanäle vor Aktivierung testen |
 
 Keine geheimen Zugangsdaten ins Verzeichnis. Ein Port allein belegt weder TLS noch eine aktive Bereitstellung.

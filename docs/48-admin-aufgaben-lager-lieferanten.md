@@ -20,7 +20,7 @@ Begriffe: **Lieferant** heißt hier jeder Distributor oder Händler, bei dem PPC
 
 Die Startseite der Admin-App ([13](13-administration.md), [42](42-geschaeftsregeln-ablaeufe.md) Abschnitt 7) heißt **„Offene Punkte“**. Jeder Ablauf, der eine Entscheidung oder Handlung eines Admins braucht, legt dort automatisch einen Eintrag an. Kein Ablauf darf auf einen Admin warten, ohne dass ein offener Punkt existiert. Das ist eine neue Grundregel, die für alle Abläufe in Kap. 47 gilt (**G-11**).
 
-Dieselbe Liste gibt es als Webseite `admin.ppcshop.online/offene-punkte` (nur Büronetz bzw. Büro-VPN, O-30) und über den Admin-MCP (nur lesen; entscheiden nur mit Passkey).
+Dieselbe Liste gibt es als Webseite `admin.ppcshop.at/offene-punkte` (nur Büronetz bzw. Büro-VPN, O-30) und über den Admin-MCP (nur lesen; entscheiden nur mit Passkey).
 
 ### 2.2 Inhalt eines offenen Punkts
 

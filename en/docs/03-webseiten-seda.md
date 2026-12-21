@@ -95,11 +95,11 @@ Without charging if necessary, Edge-VM needs to **about 32 GB memory** (O-18). W
 | Missed in seda 0.2.4. | Page 3 | Dealing with seda without changing |
 |---|---|---|
 | Keep-Alive to sedat (every answer closes the link) | a little more load between sedat and seda | up to 100 orders per day uncritical; measurement in load test (week 16) |
-| `ETag`, `Last-Modified`, `Cache-Control` | without cache headers reloading browser files every time you call | **`Cache-Control` sets sedat** on `response_headers` per route (from sedat 0.2.2): `/assets/` and `medien.ppcshop.online` with hash in the file name `max-age=31536000, immutable`, HTML `max-age=60`. ETag and 304 still missing; uncritical |
+| `ETag`, `Last-Modified`, `Cache-Control` | without cache headers reloading browser files every time you call | **`Cache-Control` sets sedat** on `response_headers` per route (from sedat 0.2.2): `/assets/` and `medien.ppcshop.at` with hash in the file name `max-age=31536000, immutable`, HTML `max-age=60`. ETag and 304 still missing; uncritical |
 | Compression (gzip, breadli) | HTML, CSS and feeds 3 to 5 times larger | Minimize HTML and CSS; Feeds for price portals remain uncompressed |
 | Partial requests (`Range`) | large files only as a whole | No videos; keep 3D models below 8 MB |
 | Verification of a signed manifesto | seda does not check hashes | **ppc-pud** checks signature and hashes before unlocking a generation; seda only sees checked directories (read-only) |
-| own response header (CSP, HSTS, Referrer policy, Permission policy) | – | **Dissolved in sedat 0.2.1 to 0.2.4.** (`[security_headers]` and `response_headers` per route, O-47 completed). The CSP is adapted for the shop: `form-action` on `konto.ppcshop.online` and `kontakt.ppcshop.online`, `img-src` on `medien.ppcshop.online`. The dynamic services set their headers themselves. |
+| own response header (CSP, HSTS, Referrer policy, Permission policy) | – | **Dissolved in sedat 0.2.1 to 0.2.4.** (`[security_headers]` and `response_headers` per route, O-47 completed). The CSP is adapted for the shop: `form-action` on `konto.ppcshop.at` and `kontakt.ppcshop.at`, `img-src` on `medien.ppcshop.at`. The dynamic services set their headers themselves. |
 | Percentage encoding in paths | Paths with umlauts would not be accessible | ppc-sitegen only creates paths `[a-z0-9/._-]` |
 
 **O-47 completed (6.12.2026):** sedat has been setting HSTS, CSP, Permissions Policy and Referrer Policy at the entrance since 0.2.1 and fixed response headers per route since 0.2.2.
@@ -147,6 +147,6 @@ The content security policy only allows your own scripts, not an inline script.
 2. Shopping cart and cashier always calculate new from PostgreSQL.
 3. If a price has changed since the page call, the cash register shows the new price before the order button.
 4. Strike prices only with the 30-day low price from the journal.
-5. Companies that have been notified see their terms and conditions above `konto.ppcshop.online/api/preise`; without JavaScript the list price.
+5. Companies that have been notified see their terms and conditions above `konto.ppcshop.at/api/preise`; without JavaScript the list price.
 
 Co-author: OpenAI Codex

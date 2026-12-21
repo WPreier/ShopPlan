@@ -218,7 +218,7 @@ The keys are located in the **Signing Service `ppc-signer`** on a separate VM, n
 ## Public seals
 
 Each day seal will be published:
-- on the page `www.ppcshop.online/siegel/` (list with date, event area, last hash and both signatures)
+- on the page `www.ppcshop.at/siegel/` (list with date, event area, last hash and both signatures)
 - in a public Git repository `ppcshop-siegel` (one commit per day)
 
 The seal contains only hashes, no business data. Anyone who has a BuErf package, invoice or journal copy can prove at any time that it has not been changed since the seal. SEEL_RELECT holds the commit.

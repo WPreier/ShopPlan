@@ -34,12 +34,12 @@
 | `ppc-verify` | independent examination of journal, seals, documents, views; publicly usable | Rust, separate code | new |
 | `ppc-feed-*` | The company is a member of the company. Format | Rust, systemd-Timer | new |
 | `ppc-crawl` | Market prices of suppliers, portals, competitors | Rust, systemd-Timer | new |
-| Customer app iOS / Android | native surfaces (SwiftUI, Jetpack Comose) over `ppc-app-kern` (Rust, UniFFI); only for `konto.ppcshop.online` (API and/or MCP), thus replaceable ([25](25-kunden-app.md)) | Swift, Kotlin, Rust | **Later** (Default 7.12.226); Technology decided 6.12.2026 (O-50) |
+| Customer app iOS / Android | native surfaces (SwiftUI, Jetpack Comose) over `ppc-app-kern` (Rust, UniFFI); only for `konto.ppcshop.at` (API and/or MCP), thus replaceable ([25](25-kunden-app.md)) | Swift, Kotlin, Rust | **Later** (Default 7.12.226); Technology decided 6.12.2026 (O-50) |
 | `ppc-sitegen` | Catalogue pages, feeds for price comparison, sitemap, signed manifest | Rust | new |
 | `ppc-docgen` | PDF/A-3b from templates (invoice, credit, delivery note, confirmation) with **E-bill embedded** (Factur-X/CII and ebInterface 6.1), plus Peppol UBL | Rust, Type as Library | new |
 | `ppc-peppol` | Adapter to ecosio: send e-invoices, collect status and receipt invoices ([12](12-buchfuehrung-bmd.md)) | Rust, part of ppc-core | new |
 | `ppc-route` | Route service with Valhalla and OSM data Central Europe, only internally, via the interface `RoutePlanner` Exchangeable ([28](28-eingang-sedat-cluster.md)) | Valhalla (C++), adapter in Rust | new |
-| `ppc-probe` | active samples, public status page `status.ppcshop.online` with green/orange/red ([33](33-ueberwachung-statusseite.md)) | Rust | new |
+| `ppc-probe` | active samples, public status page `status.ppcshop.at` with green/orange/red ([33](33-ueberwachung-statusseite.md)) | Rust | new |
 | `ppc-ki` | only place to visit local AI (ollama): Search with RAG, accompanying texts for offers and releases, read mail orders, mail templates, accessory suggestions ([34](34-ki-lokal.md)) | Rust; ollama on its own KI-VM with GPU | new |
 | `ppc-spiegel` | local backup of all stocks on Wolfgang's PC, independent of GitHub ([30](30-lokale-sicherung.md)) | PowerShell | new |
 | `ppc-bank` | Bank files: chamt.053/054 read in, pain.008 and pain.001 generate; until 2027 file exchange via George, then EBICS (O-14, O-87): kamt.053/054 pick up, pain.008 (last copy) and pain.001 (refunds) submit | Rust | new |
@@ -55,18 +55,18 @@
 
 ## Addresses
 
-The domain of the shop is **`ppcshop.online`** (Decision 8.12.2026, O-29):
+The domain of the shop is **`ppcshop.at`** (Decision 8.12.2026, O-29):
 
 | Address | Service | Contents |
 |---|---|---|
-| `www.ppcshop.online` | sedat → seda pages | Catalogue, content and right pages, files of the delivery page |
-| `medien.ppcshop.online` | sedat → seda media | Pictures, 3D models, data sheets |
-| `konto.ppcshop.online` | sedat → ppc-edge | all dynamic pages and APIs (account, shopping cart, checkout, search, revocation, return, alarms, delivery API, signing page) |
-| `pay.ppcshop.online` | sedat → ppc-payhook | Webhooks of payment providers |
-| `mcp.ppcshop.online` | sedat → ppc-mcp | MCP (Streamable HTTP) |
-| `kontakt.ppcshop.online` | sedat → tannbru | Contact form, ALTCHA |
-| `admin.ppcshop.online` | sedat (network filter: office network only) → ppc-core Admin API and Admin-MCP | only from the local office network; remote access only via the office VPN to the office network (O-30) |
-| `status.ppcshop.online` | sedat → seda on the external status VM | Public status page ([33](33-ueberwachung-statusseite.md)) |
+| `www.ppcshop.at` | sedat → seda pages | Catalogue, content and right pages, files of the delivery page |
+| `medien.ppcshop.at` | sedat → seda media | Pictures, 3D models, data sheets |
+| `konto.ppcshop.at` | sedat → ppc-edge | all dynamic pages and APIs (account, shopping cart, checkout, search, revocation, return, alarms, delivery API, signing page) |
+| `pay.ppcshop.at` | sedat → ppc-payhook | Webhooks of payment providers |
+| `mcp.ppcshop.at` | sedat → ppc-mcp | MCP (Streamable HTTP) |
+| `kontakt.ppcshop.at` | sedat → tannbru | Contact form, ALTCHA |
+| `admin.ppcshop.at` | sedat (network filter: office network only) → ppc-core Admin API and Admin-MCP | only from the local office network; remote access only via the office VPN to the office network (O-30) |
+| `status.ppcshop.at` | sedat → seda on the external status VM | Public status page ([33](33-ueberwachung-statusseite.md)) |
 
 All addresses belong to the same domain and are thus "same-site": The session cookie with `SameSite=Strict` works, forms on `www` Send to `konto`. Each address has its own Let's Encrypt certificate about DNS-01.
 

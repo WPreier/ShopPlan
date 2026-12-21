@@ -26,7 +26,7 @@ Basis: § 174 TKG 2021 and GDPR (test V-09). Alarms are limited to 50 per accoun
 - idealo (CSV)
 - Google Merchant Center (XML)
 
-Content: Articles, EAN, manufacturer number, gross price, shipping costs, delivery forecast, link, picture. The feeds are below `www.ppcshop.online/feeds/`The portals pick them up. Trader accounts: V-15.
+Content: Articles, EAN, manufacturer number, gross price, shipping costs, delivery forecast, link, picture. The feeds are below `www.ppcshop.at/feeds/`The portals pick them up. Trader accounts: V-15.
 
 ## Market prices
 

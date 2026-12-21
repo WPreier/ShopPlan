@@ -33,7 +33,7 @@ a security correction in sedat; or `sedat-kern` comes with a version jump in all
 
 ## ppc-edge: modules and endpoints
 
-All under `konto.ppcshop.online`.
+All under `konto.ppcshop.at`.
 
 | Module | Path | Purpose |
 |---|---|---|
@@ -60,13 +60,13 @@ All under `konto.ppcshop.online`.
 
 ## ppc-payhook
 
-Own process under `pay.ppcshop.online`. Checks the origin and signature of each connected provider according to its contract. Before booking, ppc-pay asks the status of the associated provider. Rate limit, size limit, only shared feedback paths. The phase lock for new payments does not interrupt any old feedback.
+Own process under `pay.ppcshop.at`. Checks the origin and signature of each connected provider according to its contract. Before booking, ppc-pay asks the status of the associated provider. Rate limit, size limit, only shared feedback paths. The phase lock for new payments does not interrupt any old feedback.
 
 ## Meetings and notification
 
 | Subject | Transposition |
 |---|---|
-| 2nd meeting | Random ID 256 bit, cookie `__Host-ppc`, Secure, HttpOnly, SameSite=Strict, only on `konto.ppcshop.online`; Contents in PostgreSQL (`kurz.sitzung`; O-98: 2 min after farewell without subsequent request, otherwise 1 h without life signs, max. 12 h |
+| 2nd meeting | Random ID 256 bit, cookie `__Host-ppc`, Secure, HttpOnly, SameSite=Strict, only on `konto.ppcshop.at`; Contents in PostgreSQL (`kurz.sitzung`; O-98: 2 min after farewell without subsequent request, otherwise 1 h without life signs, max. 12 h |
 | CSRF | SameSite=Strict, Origin exam, tokens in forms |
 | Notification | **Passkey preferred**; alternatively password (Argon2id, matching to list of leaked passwords) plus TOTP; ten recovery codes |
 | Account lock | increasing waiting time per account and per IP; mail to customers |
@@ -93,7 +93,7 @@ Own process under `pay.ppcshop.online`. Checks the origin and signature of each 
 
 ## MCP servers `ppc-mcp`
 
-Own process under `mcp.ppcshop.online`, Streamable HTTP, **without notification**. Each answer bears source and time.
+Own process under `mcp.ppcshop.at`, Streamable HTTP, **without notification**. Each answer bears source and time.
 
 | Tool | Contents |
 |---|---|
@@ -104,7 +104,7 @@ Own process under `mcp.ppcshop.online`, Streamable HTTP, **without notification*
 | `kompatibilitaet_pruefen` | fits product A to product B or to configuration |
 | `liefergebiet_pruefen` | Postcode: delivery, parcel or only collection |
 | `lieferprognose` | Estimated delivery date for product and quantity |
-| `warenkorb_vorbereiten` | creates a separate order list draft without reservation and provides a link `konto.ppcshop.online/warenkorb/{token}` (valid for 7 days). Takeover only after permission check, with current prices in the meeting basket. **Only in the shop is bought** with all mandatory information and the order button. |
+| `warenkorb_vorbereiten` | creates a separate order list draft without reservation and provides a link `konto.ppcshop.at/warenkorb/{token}` (valid for 7 days). Takeover only after permission check, with current prices in the meeting basket. **Only in the shop is bought** with all mandatory information and the order button. |
 | `ticket_uebergeben` | **Stub** for handover to the ticket system; responds with the contact path ([11](11-support-nachverfolgung.md)) |
 
 Rules:

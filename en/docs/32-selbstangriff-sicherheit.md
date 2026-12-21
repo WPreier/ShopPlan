@@ -73,7 +73,7 @@ Scale as in [31](31-schnittstellentests-risiko.md): Entry (E) and effect (A) 1 t
 
 The shop itself uses **no VPN**. A VPN or a VPN. However, remote access can be available for the management of the data center (proxmox, management network, Starlink relapse). Whoever gets in there is under all the VMs.
 
-**Neu 1.0.9 (O-30):** The administration of the shop is also only available from outside via the **Office VPN** to the office network. Those who take over the office VPN are on the same network as the admin PCs. Therefore, VPN access only with a personal account per person and second factor; VPN users end up in a separate segment that only `admin.ppcshop.online` erreicht (nicht Drucker, Proxmox oder Management-Netz); Admin-Stufe 3 und 4 verlangen trotzdem Passkey bzw. Hardware keys (O-82); each VPN login creates an entry in the audit log and a message to Wolfgang.
+**Neu 1.0.9 (O-30):** The administration of the shop is also only available from outside via the **Office VPN** to the office network. Those who take over the office VPN are on the same network as the admin PCs. Therefore, VPN access only with a personal account per person and second factor; VPN users end up in a separate segment that only `admin.ppcshop.at` erreicht (nicht Drucker, Proxmox oder Management-Netz); Admin-Stufe 3 und 4 verlangen trotzdem Passkey bzw. Hardware keys (O-82); each VPN login creates an entry in the audit log and a message to Wolfgang.
 
 | | |
 |---|---|

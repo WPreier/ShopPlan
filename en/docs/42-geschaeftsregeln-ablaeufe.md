@@ -128,7 +128,7 @@ The journal event is called from 1.0.5 `MAIL_ANGENOMMEN` (previously MAIL_ZUGEST
 ## 9. Web: Forms, Sessions, Scripts
 
 1. **GET only for viewing, POST to change.** Left from mails (double opt-in, unsubscribe, delete alarm) open a page with a button; only the POST works. This way, mail scanners that open links in advance do not trigger anything.
-2. **Backsliding of payment pages:** The session cookie remains `SameSite=Strict`. The Backsliding Side `konto.ppcshop.online/kasse/zurueck` does not need a session: it displays the status using a signed, short-lived back-token and then reloads itself (same site, the cookie is sent along). Scenario ZAH-20 tests this with Stripe in Chrome, Safari and Firefox.
+2. **Backsliding of payment pages:** The session cookie remains `SameSite=Strict`. The Backsliding Side `konto.ppcshop.at/kasse/zurueck` does not need a session: it displays the status using a signed, short-lived back-token and then reloads itself (same site, the cookie is sent along). Scenario ZAH-20 tests this with Stripe in Chrome, Safari and Firefox.
 3. **Progressive enhancement instead of "everything without JavaScript":** Catalog, search, shopping cart, revocation and account reading go without JavaScript. Passkeys, payment pages of the providers, delivery page and live tracking need JavaScript; this is what is in chapters 03 and 23.
 4. **CSV (decides 8.12.2026, O-84):** A CSV file is not considered as checked. Der **registered customer invites them to his shopping cart on the website** high (article number, quantity; size and lines limited, no formulas). He sees the result in the shopping cart and orders as usual. CSV by mail is not available.
 

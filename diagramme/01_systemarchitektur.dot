@@ -44,7 +44,7 @@ digraph G {
     route [label="ppc-route\nValhalla · OSM", color="#0D9488"];
   }
   subgraph cluster_stat { label="Externe VM (anderer Anbieter, EU)"; style="rounded,filled"; fillcolor="#F5F3FF"; color="#7C3AED"; fontsize=13;
-    stat [label="status.ppcshop.online\nGrün · Orange · Rot", color="#7C3AED", penwidth=2];
+    stat [label="status.ppcshop.at\nGrün · Orange · Rot", color="#7C3AED", penwidth=2];
   }
   worm [label="WORM: eigener Objektspeicher\nmit Object Lock auf externen Servern", fillcolor="#EFF6FF", color="#2563EB"];
   pub  [label="öffentliche Siegel\n/offen/ · Git", fillcolor="#EFF6FF", color="#2563EB"];
@@ -74,3 +74,5 @@ digraph G {
   core -> bank; bank -> spk; core -> pak [style=dashed]; exp -> stb; core -> fon; work -> eco; core -> kh [style=dashed];
   core -> route; core -> ki [style=dashed]; probe -> stat; browser -> stat [style=dashed]; feeds -> sec; sec -> core;
 }
+
+// Co-author: OpenAI Codex

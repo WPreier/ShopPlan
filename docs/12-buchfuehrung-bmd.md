@@ -45,7 +45,7 @@ Gebaut im Repository PPCShop als Crate `ppc-docgen` (Migration 0009, Doku `docs/
 
 1. Gestaltung bis zur Vorgabe von PPC ([23](23-gestaltung.md)): Wortmarke „PPC“ mit „Penguin Power Communication“ statt Logo, Akzentfarbe Dunkelblau `#1f4e79`, Schrift Source Sans 3 (OFL 1.1, eingebettet), Anschriftfeld nach DIN 5008, Fußzeile mit Firmenangaben, Bank und UID.
 2. Jede Belegart hat ihr eigenes Ereignis im Journal (RECHNUNG_, GUTSCHRIFT_, LIEFERSCHEIN_, AUFTRAGSBESTAETIGUNG_, MAHNUNG_, ANGEBOT_ERSTELLT) statt eines gemeinsamen.
-3. Die Zahlungsreferenz steht auf jedem Beleg; Betrag und EPC-QR-Code nur auf Rechnung, Mahnung und Auftragsbestätigung mit offenem Betrag.
+3. Auftragsbestätigungen zeigen Artikel, Preise und Auftragssumme ohne Zahlungsdaten. Bei offenen Rechnungen und Mahnungen mit Überweisung kann ein EPC-QR-Code vorgesehen werden. Im Test mit echtem Konto bleibt er aus. Skonto endet spätestens am regulären Fälligkeitstag.
 4. UID des Empfängers ab 10.000 € brutto Pflicht und immer bei ig. Lieferung und Reverse Charge; steuerfreie Umsätze (Kategorie E) erst mit Befreiungsgrund im Datenmodell.
 5. Mahnspesen und Zinsen ohne Umsatzsteuer (Schadenersatz); Mahnstufe 1 heißt „Zahlungserinnerung“, ab Stufe 2 „Mahnung“.
 6. Peppol-UBL nur mit Bestellzeichen des Kunden (BuyerReference) und Peppol- oder E-Mail-Endpunkt; UBL wird getrennt erzeugt, eingebettet werden nur CII und ebInterface.

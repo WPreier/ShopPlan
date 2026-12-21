@@ -216,7 +216,7 @@ Die Schlüssel liegen im **Signierdienst `ppc-signer`** auf einer eigenen VM, ni
 ## Öffentliche Siegel
 
 Jedes Tagessiegel wird veröffentlicht:
-- auf der Seite `www.ppcshop.online/siegel/` (Liste mit Datum, Ereignisbereich, letztem Hash und beiden Signaturen)
+- auf der Seite `www.ppcshop.at/siegel/` (Liste mit Datum, Ereignisbereich, letztem Hash und beiden Signaturen)
 - in einem öffentlichen Git-Repository `ppcshop-siegel` (ein Commit je Tag)
 
 Das Siegel enthält nur Hashes, keine Geschäftsdaten. Wer ein BuErf-Paket, eine Rechnung oder eine Journal-Kopie hat, kann damit jederzeit nachweisen, dass sie seit dem Siegel nicht verändert wurde. SIEGEL_VEROEFFENTLICHT hält den Commit fest.

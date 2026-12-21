@@ -209,7 +209,7 @@ Each scenario has an ID, a priority (A = must be green before start, B = before 
 | JOU-02 | A | Line directly changed as superuser | ppc-verify reports break from this position |
 | JOU-03 | A | Day Seal | both signatures valid, in the WORM memory |
 | JOU-04 | A | Cancellation of an invoice | STORNO with reference, original remains visible |
-| JOU-05 | A | Public seal | Seal under `www.ppcshop.online/siegel/` and in the Git repository, ppc-verify checks it without access to the shop |
+| JOU-05 | A | Public seal | Seal under `www.ppcshop.at/siegel/` and in the Git repository, ppc-verify checks it without access to the shop |
 | JOU-06 | A | `journal.buchen()` ==References== B. Chain test) | Transaction rolled back, order not confirmed, customer sees error page, no gap in journal |
 | BUE-01 | A | Monthly exports | Package according to specification, bridge accepts, control list votes |
 | BUE-02 | A | Package with missing PDF or unknown account | Bridge rejects with test report |
@@ -281,7 +281,7 @@ The mobile apps are moved to later (1.0.2); these scenarios apply only with the 
 | EIN-05 | B | Lock to node 1 | within 2 s also applies to node 2 (only with S-07; until then the lock per computer, O-86) |
 | EIN-06 | A | Route service from | Time of arrival from the relapse estimate, status page orange |
 | EIN-07 | A | Upstream of `konto` Breaks the connection with POST | sedat repeated **not**; Client gets 502; client repeats with the same `Idempotency-Key`, exactly one order is created |
-| EIN-08 | A | Calling `admin.ppcshop.online` from outside the office network (also via an IPv4 address on a `[::]`-Listener) | 403 `client_net_deny`, no attack lock, entry in audit log |
+| EIN-08 | A | Calling `admin.ppcshop.at` from outside the office network (also via an IPv4 address on a `[::]`-Listener) | 403 `client_net_deny`, no attack lock, entry in audit log |
 | EIN-09 | A | MCP electricity without data longer than `response_idle_timeout_secs` | End of connection, ppc-mcp logs termination |
 | EIN-10 | A | all members of a pool sick | 503, Status page red for the function |
 | SEP-10 | A | camt.053 uploaded from George twice (transition to EBICS, O-87) | second upload rejected (same message ID), no double payment assignment |
@@ -329,7 +329,7 @@ The mobile apps are moved to later (1.0.2); these scenarios apply only with the 
 | ANG-08 | B | stolen delivery device | no request valid after lock in the admin app |
 | ANG-09 | B | Emergency operation "Shop closed" | active within minutes, status page shows red with hint |
 | ANG-10 | B | Restart from backups on empty VMs | less than 8 hours, ppc-verify green, no data loss |
-| MON-01 | A | `status.ppcshop.online` without notification | Overall state and all functions in green/orange/red, 90-day history, JSON and Atom |
+| MON-01 | A | `status.ppcshop.at` without notification | Overall state and all functions in green/orange/red, 90-day history, JSON and Atom |
 | MON-02 | A | a sample location reports errors, the second not | public no red, internal notice |
 | MON-03 | A | Data center not accessible | external status page shows red, alarm comes via external mail |
 | MON-04 | A | Certificate expires in 20 days | Internal alarm |

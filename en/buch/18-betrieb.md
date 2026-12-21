@@ -6,7 +6,7 @@
 
 ## The Status Page
 
-Auf **status.ppcshop.online** sees if the shop works: View, search, log in, order, pay, delivery, revocation and other functions, each **Green**, **Orange**, **Rot**, **Grey** (unknown) or **Blue** (Maintenance). A programme (**ppc sample**) executes test orders with a sample account, from three locations: in the data center, from a third party provider in the EU and in the office. Red will only become a function when **two** Places to see the mistake. The status page is outside the data center so that it can be reached when the data center fails.
+Auf **status.ppcshop.at** sees if the shop works: View, search, log in, order, pay, delivery, revocation and other functions, each **Green**, **Orange**, **Rot**, **Grey** (unknown) or **Blue** (Maintenance). A programme (**ppc sample**) executes test orders with a sample account, from three locations: in the data center, from a third party provider in the EU and in the office. Red will only become a function when **two** Places to see the mistake. The status page is outside the data center so that it can be reached when the data center fails.
 
 ## Updates
 

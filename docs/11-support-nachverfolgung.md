@@ -32,7 +32,7 @@ Ein Ticket kommt immer in derselben Form zurück: `ticket_id` (Form `JJ-NNNN`, z
 
 `erledigt` und `hinfaellig` merken den Abschluss vor; das Ticketsystem schließt und archiviert vorgemerkte Tickets am nächsten Werktag um 23:00 Uhr. Beide Befehle ergeben in der Antwort `erledigt`. Den Unterschied aus dem eigenen Entscheidungsprotokoll lesen. Erst `geschlossen` ist endgültig.
 
-**Ticketsystem → Shop** (Webhook an `https://konto.ppcshop.online/hooks/tickets`, hinter sedat, signiert mit dem zweiten Schlüssel). Körper `{ id, event, zeit, daten }`; `daten` enthält `ticket_id`, `shop_ref` und je nach Ereignis `status`, `vorher`, `fazit` oder `text`:
+**Ticketsystem → Shop** (Webhook an `https://konto.ppcshop.at/hooks/tickets`, hinter sedat, signiert mit dem zweiten Schlüssel). Körper `{ id, event, zeit, daten }`; `daten` enthält `ticket_id`, `shop_ref` und je nach Ereignis `status`, `vorher`, `fazit` oder `text`:
 
 | Ereignis | Wann |
 |---|---|

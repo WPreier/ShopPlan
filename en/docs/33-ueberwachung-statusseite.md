@@ -12,7 +12,7 @@
 |---|---|
 | **`ppc-probe`** (Rust) | executes the samples, writes results with timestamp, calculates the state per function |
 | **Sample locations** | (1) in the data center (see internal services), (2) **outside** on a small VM from another supplier in the EU, (3) in the office of Pilgersdorf. Public red will only become a function when **two locations** see the error (no false alarms caused by a disturbed line). |
-| **Status page `status.ppcshop.online`** | static sides, produced by ppc sample, delivered by sedat and seda on the **External** VM so that it can be reached even in the event of a data center failure; copy in addition to the data center |
+| **Status page `status.ppcshop.at`** | static sides, produced by ppc sample, delivered by sedat and seda on the **External** VM so that it can be reached even in the event of a data center failure; copy in addition to the data center |
 | **Internal dashboard** | All individual samples with measured values in the Admin app (Prometheus data) |
 | **Alarms** | via M-Con to Wolfgang and as a web push in the browser; if the data center fails, the external VM sends via its own mail path |
 
@@ -70,7 +70,7 @@ A customer account "Sample with a passkey only for ppc-probe. Sample orders run 
 | Week | Contents |
 |---|---|
 | 1 | ppc sample basic structure, internal samples for database and journal |
-| 7 | external VM; `status.ppcshop.online`, public functions "View shop |
+| 7 | external VM; `status.ppcshop.at`, public functions "View shop |
 | 8 to 13 | each new function gets its sample in the same module |
 | 16 | Evaluation 90 days, atomic feed, alarm paths tested (data center from → external message) |
 
