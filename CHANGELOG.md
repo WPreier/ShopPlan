@@ -2,6 +2,10 @@
 
 Ab Fassung 1.0.1 gilt: Jede Änderung, gleich von wem sie kommt (Wolfgang Preier oder weitere Prüfer), wird hier mit Wer, Was und Wann dokumentiert und bekommt die nächste Versionsnummer (Patch + 1).
 
+## 1.0.55 – 2026-12-23
+
+Claude im Auftrag von Wolfgang Preier. SV-14: „nur Deutsch“ entfällt. Neue Vorgabe sind Deutsch, Englisch und alle lebenden EU-Sprachen mit mehr als einer Million Muttersprachlern, ohne Griechisch und Bulgarisch (Kapitel 35). Umgesetzt in PPCShop 0.8.29. Der KI-Prüfprompt nennt die neue Vorgabe. Das historische Review bleibt unverändert.
+
 ## 1.0.54 – 2026-12-21
 
 Co-author OpenAI Codex. ShopLab 0.8.28 verbindet Kundenpreise, Adressauswahl, Kreditrahmen und externen Testbestand mit Testbestellungen auf Rechnung. Eine Bestätigung und die letzten 50 Bestellungen sind pro Kontakt abrufbar. Nur österreichische Adressen, keine Fakturierung, Mail, Zahlung oder Auslieferung.

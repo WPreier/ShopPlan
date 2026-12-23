@@ -1,6 +1,6 @@
 > English machine translation for review · Co-author OpenAI Codex · [German source](../../gesamt/shopplan-gesamt.md)
 
-# ShopPlan 1.0.54 – Complete document
+# ShopPlan 1.0.55 – Complete document
 
 Automatically generated with `gesamt/erzeugen.sh` from the single files of this repository. The individual files are decisive; in case of deviation, the single file applies. Show links to the single files in the repository.
 
@@ -10,7 +10,7 @@ Automatically generated with `gesamt/erzeugen.sh` from the single files of this 
 
 Planning, specification and documentation of **PPCShop**, the self-built webshop of PPC (Pilgersdorf) for IT complete systems, peripherals, hosting and own software subscriptions.
 
-**Current version: 1.0.54 of 21. December 2026** (in review; each change gets a new version number and an entry in [CHANGELOG](../CHANGELOG.md))
+**Current version: 1.0.55 of 23 December 2026** (in review; each change gets a new version number and an entry in [CHANGELOG](../CHANGELOG.md))
 
 [Test result, open decisions and start conditions](../docs/56-konsistenz.md) · [Technical decision and work packages of phase 1](../docs/55-technik-phase-1.md) · [Risikes and CRA](../docs/51-abnahme.md) · [roll samples, automatic total test and appointments](../docs/52-beratung-terminplan.md) · [Deep check, benchmark and AI schedule](../docs/54-tiefenpruefung-benchmark-ki-plan.md)
 
@@ -95,7 +95,7 @@ Co-authors: OpenAI Codex, Google Antigravity (Gemini)
 
 ## 00 Overview
 
-Version 1.0.54 · Status 21 December 2026 · replaced 1.0.53
+Version 1.0.55 · Status 23 December 2026 · replaced 1.0.54
 
 > **1.0.40** · [Shoplab](https://github.com/WPreier/PPCShop/blob/main/docs/shoplab.md) with PPCShop 0.8.8. Level and open decreases in Chapter 56.
 
@@ -4129,7 +4129,7 @@ The basis is the comparison with the European shop systems in Review 0.0.4, sect
 | SV-11 | Product comparison | **Comparisons** for PC, laptop, server, NAS, printer; **not in the first version, prepared for the next version** (8.12.2026): Feature templates and values in the catalog from start, display in the next version | Downstairs, O-66 |
 | SV-12 | Evaluation | **yes: 1 to 5 penguins** and text evaluations, visible to everyone | bottom |
 | SV-13 | Search | **AI-supported with local model** (ollama) and daily updated RAG | [34](../docs/34-ki-lokal.md) |
-| SV-14 | Languages | **only German**; multilingual perhaps later | – |
+| SV-14 | Languages | **German, English and all living EU languages with more than 1 million native speakers, except Greek and Bulgarian** (23 December 2026) | below |
 | SV-15 | Route business | **No** | – |
 | SV-16 | Storage | **currently a warehouse (Pilgersdorf) and distributors** (8.12.2026); the data model can be used as a multiple carrier and storage location, distributors as **External storage locations** | bottom |
 | SV-17 | Additional services | **same procedure as SV-10** (8.12.2026): additional services are offered like accessories in the block "fits to it", maintained by the admin and supplemented by the AI; **Additional benefits for each article** (Toner: disposal and installation, printer cleaning ...); **Printers, PCs, laptops, servers only complete with set up and free home delivery on site**, optional additional services | bottom |
@@ -4271,6 +4271,18 @@ Each process (order, payment, release, delivery, withdrawal, return, reminder, s
 - test cases for all transitions.
 
 This will never allow documentation to deviate from the code. Change by the admin is not planned for the time being.
+
+### Languages (SV-14)
+
+Decision by Wolfgang Preier of 23 December 2026. German and English stay. French, Italian, Spanish, Polish, Romanian, Dutch, Hungarian, Portuguese, Czech, Swedish, Slovak, Danish, Finnish, Croatian, Lithuanian, Slovene, Latvian, Estonian, Catalan and Galician are added, 22 languages in total. Irish and Turkish were already in the test shop and stay there.
+
+| Area | Status PPCShop 0.8.29 |
+|---|---|
+| Test shop, seal page | translated into all 22 languages |
+| Administration | German and English, further languages prepared |
+| Program messages, documents with e-invoice | German and English |
+
+Native speakers must review the translations before sales start in a language. Journal, hash contract and seals are not translated. Details and scope: [Languages in the PPCShop repository](https://github.com/WPreier/PPCShop/blob/main/en/docs/sprachen.md).
 
 ### Operating hours (SV-21)
 
@@ -11256,6 +11268,10 @@ Only after your decision the points are included in the plan (then version 0.5.3
 ## Amendments
 
 From version 1.0.1 on: Any change, no matter who it comes from (Wolfgang Preier or other examiner), is documented here with Who, What and When and gets the next version number (Patch + 1).
+
+### 1.0.55 – 2026-12-23
+
+Claude on behalf of Wolfgang Preier. SV-14: "only German" is dropped. The new requirement is German, English and all living EU languages with more than one million native speakers, except Greek and Bulgarian (chapter 35). Implemented in PPCShop 0.8.29. The AI test prompt states the new requirement. The historical review is unchanged.
 
 ### 1.0.54 – 2026-12-21
 

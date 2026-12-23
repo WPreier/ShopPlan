@@ -1,4 +1,4 @@
-# ShopPlan 1.0.54 – Gesamtdokument
+# ShopPlan 1.0.55 – Gesamtdokument
 
 Automatisch erzeugt mit `gesamt/erzeugen.sh` aus den Einzeldateien dieses Repositorys. Maßgeblich sind die Einzeldateien; bei Abweichung gilt die Einzeldatei. Links zeigen auf die Einzeldateien im Repository.
 
@@ -8,7 +8,7 @@ Automatisch erzeugt mit `gesamt/erzeugen.sh` aus den Einzeldateien dieses Reposi
 
 Planung, Spezifikation und Dokumentation von **PPCShop**, dem selbst gebauten Webshop von PPC (Pilgersdorf) für IT-Komplettsysteme, Peripherie, Hosting und eigene Software-Abos.
 
-**Aktuelle Fassung: 1.0.54 vom 21. Dezember 2026** (in Prüfung; jede Änderung bekommt eine neue Versionsnummer und einen Eintrag im [CHANGELOG](../CHANGELOG.md))
+**Aktuelle Fassung: 1.0.55 vom 23. Dezember 2026** (in Prüfung; jede Änderung bekommt eine neue Versionsnummer und einen Eintrag im [CHANGELOG](../CHANGELOG.md))
 
 [Prüfergebnis, offene Entscheidungen und Startbedingungen](../docs/56-konsistenz.md) · [Technikentscheidung und Arbeitspakete der Phase 1](../docs/55-technik-phase-1.md) · [Risiken und CRA](../docs/51-abnahme.md) · [Rollenproben, automatischer Gesamttest und Termine](../docs/52-beratung-terminplan.md) · [Tiefenprüfung, Benchmark und KI-Terminplan](../docs/54-tiefenpruefung-benchmark-ki-plan.md)
 
@@ -95,7 +95,7 @@ Deutsche und englische Dokumente gemeinsam pflegen. Sprachpaare mit `node tests/
 
 ## 00 Übersicht
 
-Fassung 1.0.54 · Stand 21. Dezember 2026 · ersetzt 1.0.53
+Fassung 1.0.55 · Stand 23. Dezember 2026 · ersetzt 1.0.54
 
 > **1.0.40** · [Shoplab](https://github.com/WPreier/PPCShop/blob/main/docs/shoplab.md) mit PPCShop 0.8.8. Stand und offene Abnahmen in Kapitel 56.
 
@@ -1701,6 +1701,8 @@ ppc-core bildet aus offenen Lieferungen Touren je Tag, nach PLZ-Gebiet und Zeitf
 | Werkverkehr bei eigener Zustellung ins Ausland (GütbefG) | WKO (O-08) |
 | PPWR-Pflichten bei eigener Zustellung an EU-Firmen | WKO (O-03) |
 
+<!-- Co-author: OpenAI Codex -->
+
 ## 10 Rückgaben, Gutschriften, Guthaben und Entsorgung
 
 > **Abläufe mit Rückfällen (1.0.14):** Abbruch, Zeitüberschreitung, Fehler und ordnungsgemäßer Abschluss stehen in [47](../docs/47-ablaeufe-rueckfaelle.md) (A-18 bis A-20, A-31).
@@ -2897,6 +2899,8 @@ Siehe [07](../docs/07-import-preis.md): `ppc-crawl` sammelt Vergleichspreise fü
 
 Werden Kundenbewertungen eingeführt, muss der Shop angeben, ob und wie geprüft wird, dass Bewertungen von echten Käufern stammen (UWG idF Modernisierungsrichtlinie). Vorschlag: nur Käufer mit Seriennummer im Konto können bewerten.
 
+<!-- Co-author: OpenAI Codex -->
+
 ## 22 Datenschutz
 
 > **Verbindlich (seit 1.0.5):** Verbindliche Datenklassen und Fristen: [39](../docs/39-datenklassen-loeschung.md).
@@ -3636,6 +3640,8 @@ AGPL wäre die bessere Wahl nur dann, wenn Wolfgang verhindern will, dass ein Ho
 
 Szenarien: OFF-01 bis OFF-05 in [tests/szenarien.md](../tests/szenarien.md).
 
+<!-- Co-author: OpenAI Codex -->
+
 ## 30 Lokale Sicherung unabhängig von GitHub
 
 > **Verbindlich (seit 1.0.5):** `git clone --mirror` allein ist keine historische Sicherung (er übernimmt Löschungen). Zusätzlich täglich inkrementelle, deduplizierte Sicherungen mit unveränderbaren Ständen, auch für Git-LFS, Releases, Build-Werkzeuge und Konfigurationen ([41](../docs/41-architektur-sicherheit-pruefung.md), Abschnitt 6).
@@ -4129,7 +4135,7 @@ Grundlage ist der Vergleich mit den europäischen Shopsystemen im Review 0.0.4, 
 | SV-11 | Produktvergleich | **Vergleichslisten** für PC, Laptop, Server, NAS, Drucker; **nicht in der ersten Fassung, für die nächste Version vorbereitet** (8.12.2026): Merkmalsvorlagen und Werte im Katalog ab Start, Anzeige in der nächsten Version | unten, O-66 |
 | SV-12 | Bewertungen | **ja: 1 bis 5 Pinguine** und Textbewertungen, für jeden sichtbar | unten |
 | SV-13 | Suche | **KI-unterstützt mit lokalem Modell** (ollama) und täglich aktualisierter RAG | [34](../docs/34-ki-lokal.md) |
-| SV-14 | Sprachen | **nur Deutsch**; mehrsprachig vielleicht später | – |
+| SV-14 | Sprachen | **Deutsch, Englisch und alle lebenden EU-Sprachen mit mehr als 1 Million Muttersprachlern, ohne Griechisch und Bulgarisch** (23.12.2026) | unten |
 | SV-15 | Streckengeschäft | **nein** | – |
 | SV-16 | Lager | **derzeit ein Lager (Pilgersdorf) und die Distributoren** (8.12.2026); das Datenmodell kann mehrere Läger und Lagerorte, Distributoren als **externe Lagerorte** | unten |
 | SV-17 | Zusatzleistungen | **gleicher Ablauf wie SV-10** (8.12.2026): Zusatzleistungen werden wie Zubehör im Block „passt dazu“ angeboten, vom Admin gepflegt und von der KI ergänzt; **bei jedem Artikel sinnvolle Zusatzleistungen** (Toner: Entsorgung und Einbau, Druckerreinigung …); **Drucker, PCs, Laptops, Server nur komplett mit Einrichtung und frei Haus Lieferung vor Ort**, dazu optionale Zusatzleistungen | unten |
@@ -4272,6 +4278,18 @@ Jeder Ablauf (Bestellung, Zahlung, Freigabe, Lieferung, Rücktritt, Rückgabe, M
 
 Dadurch kann die Dokumentation nie vom Code abweichen. Ändern durch den Admin ist vorerst nicht vorgesehen.
 
+### Sprachen (SV-14)
+
+Entscheidung Wolfgang Preier vom 23.12.2026. Deutsch und Englisch bleiben. Dazu kommen Französisch, Italienisch, Spanisch, Polnisch, Rumänisch, Niederländisch, Ungarisch, Portugiesisch, Tschechisch, Schwedisch, Slowakisch, Dänisch, Finnisch, Kroatisch, Litauisch, Slowenisch, Lettisch, Estnisch, Katalanisch und Galicisch, zusammen 22 Sprachen. Irisch und Türkisch waren schon im Testshop und bleiben dort.
+
+| Bereich | Stand PPCShop 0.8.29 |
+|---|---|
+| Testshop, Siegel-Seite | in allen 22 Sprachen übersetzt |
+| Administration | Deutsch und Englisch, weitere Sprachen vorbereitet |
+| Programmmeldungen, Belege mit E-Rechnung | Deutsch und Englisch |
+
+Vor dem Verkauf in einer Sprache müssen Muttersprachler die Übersetzungen prüfen. Journal, Hash-Vertrag und Siegel werden nicht übersetzt. Einzelheiten und Abgrenzung: [Sprachen im Repository PPCShop](https://github.com/WPreier/PPCShop/blob/main/docs/sprachen.md).
+
 ### Betriebszeiten (SV-21)
 
 | Punkt | Festlegung |
@@ -4290,6 +4308,8 @@ Beliebig viele Lieferadressen je Konto (bei Firmen je Standort). **Packstationen
 Derzeit kein Grundpreis. Hinweis: Wird Ware nach Länge oder Menge verkauft (z. B. Kabel als Meterware, Toner in Packungen mit verschiedenem Inhalt), verlangt das Preisauszeichnungsgesetz den Grundpreis. Das Katalogfeld ist vorgesehen; die Seitenvorlage zeigt ihn, sobald er gepflegt ist.
 
 Szenarien: VK-01 bis VK-20 in [tests/szenarien.md](../tests/szenarien.md).
+
+<!-- Co-author: OpenAI Codex -->
 
 ## 36 Release-Zyklus, Fehlerklassen und Rückfall auf die Vorversion
 
@@ -4574,6 +4594,8 @@ Mit Modulwoche 4 sind schon gebaut (Crate `ppc-lager`, Migration 0008, Doku `doc
 ### Szenarien
 
 LAG-01 bis LAG-06 in [tests/szenarien.md](../tests/szenarien.md).
+
+<!-- Co-author: OpenAI Codex -->
 
 ## 39 Datenklassen, Löschung und Aufbewahrung
 
@@ -7910,6 +7932,8 @@ Apache-2.0; die Seiten nutzen nur offene Webstandards.
 
 Kapitel [09](../docs/09-lieferung.md), [41](../docs/41-architektur-sicherheit-pruefung.md), [47](../docs/47-ablaeufe-rueckfaelle.md) (A-15, A-16). Quellen: [EU-DSGVO], [AT-ARBVG], [AT-AVRAG], [T-06].
 
+<!-- Co-author: OpenAI Codex -->
+
 ## N-04 Zweistufige B2B-Freigabe: Freigaberecht je Account und kumulierte Lieferanten-Bestellgrenze
 
 Teil des Förder-Baukastens ([Übersicht](../neuheiten/README.md)). Plan 1.0.14, 9.12.2026. Vertiefung: [Kap. 35](../docs/35-verkauf-firmenfunktionen.md), [Kap. 47](../docs/47-ablaeufe-rueckfaelle.md) (A-07, A-08).
@@ -9235,6 +9259,8 @@ Die Adresse des Shops ist **ppcshop.at**.
 
 **Genauer im Plan:** [Kap. 00 Übersicht](../docs/00-uebersicht.md), [Kap. 01 Anforderungen](../docs/01-anforderungen.md), [Kap. 02 Architektur](../docs/02-architektur.md), Grafik [Systemarchitektur](../diagramme/01_systemarchitektur.png).
 
+<!-- Co-author: OpenAI Codex -->
+
 ## 2 Der Weg einer Bestellung – eine Geschichte
 
 **Das Wichtigste in einem Satz:** Eine Bestellung geht durch viele Stationen, und an jeder Station ist vorher festgelegt, was passiert, wenn etwas schiefgeht.
@@ -9285,6 +9311,8 @@ Diese Regeln stehen für **36 Abläufe** im Plan (Kapitel 12).
 2. Warum ist es fair, dass der Shop bei einer Preisänderung nicht einfach weiterbestellt?
 
 **Genauer im Plan:** [Kap. 47 Abläufe und Rückfälle](../docs/47-ablaeufe-rueckfaelle.md), Grafik [Übersicht der Abläufe](../diagramme/12_ablaeufe_uebersicht.png).
+
+<!-- Co-author: OpenAI Codex -->
 
 ## 3 Das Kundenkonto: Registrieren, Bestätigen, Anmelden mit Passkey
 
@@ -9621,6 +9649,8 @@ PPC hat entschieden, für die Zustellung **keine App** zu bauen. Die Zustellseit
 2. Warum ist ein QR-Code mit Name und Adresse am Paket ein Datenschutzproblem?
 
 **Genauer im Plan:** [Kap. 07](../docs/07-import-preis.md), [Kap. 09](../docs/09-lieferung.md), [Kap. 42](../docs/42-geschaeftsregeln-ablaeufe.md), [Kap. 47](../docs/47-ablaeufe-rueckfaelle.md) (A-13 bis A-16), [Neuheit N-03](../neuheiten/N-03-uebergabe-qr-passkey.md).
+
+<!-- Co-author: OpenAI Codex -->
 
 ## 8 Wenn etwas zurückgeht: Widerruf, Rückgabe, Erstattung
 
@@ -10082,6 +10112,8 @@ Jede Information gehört zu einer **Datenklasse**: A (Pflichtaufzeichnungen, z. 
 
 **Genauer im Plan:** [Kap. 33](../docs/33-ueberwachung-statusseite.md), [Kap. 36](../docs/36-release-zyklus-rueckfall.md), [Kap. 30](../docs/30-lokale-sicherung.md), [Kap. 39](../docs/39-datenklassen-loeschung.md), [Kap. 21](../docs/21-marketing.md), [Kap. 37](../docs/37-servicedienste-ideen.md).
 
+<!-- Co-author: OpenAI Codex -->
+
 ## 19 Recht für Einsteiger: Welche Gesetze ein Shop beachten muss
 
 **Das Wichtigste in einem Satz:** Ein Webshop muss viele Gesetze beachten; der Plan ordnet jedes Gesetz der Funktion zu, die es erfüllt, und lädt die Originaltexte mit Prüfsumme herunter.
@@ -10516,6 +10548,8 @@ Frage von Wolfgang Preier (7.12.2026): Sind alle vorliegenden Rechtstexte eingeb
 | Keine Gesetze, aber nötig | AGB-Vorlagen der WKO und des FEEI ([24](../docs/24-rechtstexte.md)), WKO-Merkblätter zu Widerrufsbutton, EAG-VO und Speichermedienvergütung |
 
 Nach dem Nachladen (`herunterladen.sh` bzw. `.ps1`, Kennungen mit Status „prüfen“ vorher im RIS kontrollieren) wird diese Tabelle aktualisiert.
+
+<!-- Co-author: OpenAI Codex -->
 
 ## Unabhängige Prüfung der Fassung 1.0.4 und Umsetzung in 1.0.5
 
@@ -11256,6 +11290,10 @@ Erst nach deiner Entscheidung werden die Punkte in den Plan übernommen (dann Fa
 ## Änderungen
 
 Ab Fassung 1.0.1 gilt: Jede Änderung, gleich von wem sie kommt (Wolfgang Preier oder weitere Prüfer), wird hier mit Wer, Was und Wann dokumentiert und bekommt die nächste Versionsnummer (Patch + 1).
+
+### 1.0.55 – 2026-12-23
+
+Claude im Auftrag von Wolfgang Preier. SV-14: „nur Deutsch“ entfällt. Neue Vorgabe sind Deutsch, Englisch und alle lebenden EU-Sprachen mit mehr als einer Million Muttersprachlern, ohne Griechisch und Bulgarisch (Kapitel 35). Umgesetzt in PPCShop 0.8.29. Der KI-Prüfprompt nennt die neue Vorgabe. Das historische Review bleibt unverändert.
 
 ### 1.0.54 – 2026-12-21
 
