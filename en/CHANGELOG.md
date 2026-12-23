@@ -4,6 +4,10 @@
 
 From version 1.0.1 on: Any change, no matter who it comes from (Wolfgang Preier or other examiner), is documented here with Who, What and When and gets the next version number (Patch + 1).
 
+## 1.0.56 – 2026-12-23
+
+Claude on behalf of Wolfgang Preier. SV-14 extended: all living European languages, except Bulgarian and Greek (script), and except Esperanto and Latin (chapter 35). Implemented in PPCShop 0.8.31 with 31 languages, now also in the administration. The AI test prompt is adjusted.
+
 ## 1.0.55 – 2026-12-23
 
 Claude on behalf of Wolfgang Preier. SV-14: "only German" is dropped. The new requirement is German, English and all living EU languages with more than one million native speakers, except Greek and Bulgarian (chapter 35). Implemented in PPCShop 0.8.29. The AI test prompt states the new requirement. The historical review is unchanged.

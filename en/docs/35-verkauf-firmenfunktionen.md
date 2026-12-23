@@ -25,7 +25,7 @@ The basis is the comparison with the European shop systems in Review 0.0.4, sect
 | SV-11 | Product comparison | **Comparisons** for PC, laptop, server, NAS, printer; **not in the first version, prepared for the next version** (8.12.2026): Feature templates and values in the catalog from start, display in the next version | Downstairs, O-66 |
 | SV-12 | Evaluation | **yes: 1 to 5 penguins** and text evaluations, visible to everyone | bottom |
 | SV-13 | Search | **AI-supported with local model** (ollama) and daily updated RAG | [34](34-ki-lokal.md) |
-| SV-14 | Languages | **German, English and all living EU languages with more than 1 million native speakers, except Greek and Bulgarian** (23 December 2026) | below |
+| SV-14 | Languages | **All living European languages, except Bulgarian and Greek (script), and except Esperanto and Latin** (23 December 2026) | below |
 | SV-15 | Route business | **No** | – |
 | SV-16 | Storage | **currently a warehouse (Pilgersdorf) and distributors** (8.12.2026); the data model can be used as a multiple carrier and storage location, distributors as **External storage locations** | bottom |
 | SV-17 | Additional services | **same procedure as SV-10** (8.12.2026): additional services are offered like accessories in the block "fits to it", maintained by the admin and supplemented by the AI; **Additional benefits for each article** (Toner: disposal and installation, printer cleaning ...); **Printers, PCs, laptops, servers only complete with set up and free home delivery on site**, optional additional services | bottom |
@@ -170,12 +170,13 @@ This will never allow documentation to deviate from the code. Change by the admi
 
 ## Languages (SV-14)
 
-Decision by Wolfgang Preier of 23 December 2026. German and English stay. French, Italian, Spanish, Polish, Romanian, Dutch, Hungarian, Portuguese, Czech, Swedish, Slovak, Danish, Finnish, Croatian, Lithuanian, Slovene, Latvian, Estonian, Catalan and Galician are added, 22 languages in total. Irish and Turkish were already in the test shop and stay there.
+Decision by Wolfgang Preier of 23 December 2026, extended the same day: all living European languages, except Bulgarian and Greek because of the script, and except Esperanto and Latin. 31 languages are in place: the 22 official languages of the EU in Latin script, plus Norwegian, Icelandic, Luxembourgish, Albanian, Bosnian, Serbian (Latin script), Turkish, Catalan and Galician.
 
-| Area | Status PPCShop 0.8.29 |
+Languages in other scripts (for example Ukrainian, Macedonian) and smaller regional languages (for example Basque, Welsh) are not included. Leaving out the smaller regional languages is an assumption, and they can be added.
+
+| Area | Status PPCShop 0.8.31 |
 |---|---|
-| Test shop, seal page | translated into all 22 languages |
-| Administration | German and English, further languages prepared |
+| Test shop, seal page, administration | translated into all 31 languages |
 | Program messages, documents with e-invoice | German and English |
 
 Native speakers must review the translations before sales start in a language. Journal, hash contract and seals are not translated. Details and scope: [Languages in the PPCShop repository](https://github.com/WPreier/PPCShop/blob/main/en/docs/sprachen.md).

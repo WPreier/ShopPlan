@@ -1,4 +1,4 @@
-# ShopPlan 1.0.55 – Gesamtdokument
+# ShopPlan 1.0.56 – Gesamtdokument
 
 Automatisch erzeugt mit `gesamt/erzeugen.sh` aus den Einzeldateien dieses Repositorys. Maßgeblich sind die Einzeldateien; bei Abweichung gilt die Einzeldatei. Links zeigen auf die Einzeldateien im Repository.
 
@@ -8,7 +8,7 @@ Automatisch erzeugt mit `gesamt/erzeugen.sh` aus den Einzeldateien dieses Reposi
 
 Planung, Spezifikation und Dokumentation von **PPCShop**, dem selbst gebauten Webshop von PPC (Pilgersdorf) für IT-Komplettsysteme, Peripherie, Hosting und eigene Software-Abos.
 
-**Aktuelle Fassung: 1.0.55 vom 23. Dezember 2026** (in Prüfung; jede Änderung bekommt eine neue Versionsnummer und einen Eintrag im [CHANGELOG](../CHANGELOG.md))
+**Aktuelle Fassung: 1.0.56 vom 23. Dezember 2026** (in Prüfung; jede Änderung bekommt eine neue Versionsnummer und einen Eintrag im [CHANGELOG](../CHANGELOG.md))
 
 [Prüfergebnis, offene Entscheidungen und Startbedingungen](../docs/56-konsistenz.md) · [Technikentscheidung und Arbeitspakete der Phase 1](../docs/55-technik-phase-1.md) · [Risiken und CRA](../docs/51-abnahme.md) · [Rollenproben, automatischer Gesamttest und Termine](../docs/52-beratung-terminplan.md) · [Tiefenprüfung, Benchmark und KI-Terminplan](../docs/54-tiefenpruefung-benchmark-ki-plan.md)
 
@@ -95,7 +95,7 @@ Deutsche und englische Dokumente gemeinsam pflegen. Sprachpaare mit `node tests/
 
 ## 00 Übersicht
 
-Fassung 1.0.55 · Stand 23. Dezember 2026 · ersetzt 1.0.54
+Fassung 1.0.56 · Stand 23. Dezember 2026 · ersetzt 1.0.55
 
 > **1.0.40** · [Shoplab](https://github.com/WPreier/PPCShop/blob/main/docs/shoplab.md) mit PPCShop 0.8.8. Stand und offene Abnahmen in Kapitel 56.
 
@@ -4135,7 +4135,7 @@ Grundlage ist der Vergleich mit den europäischen Shopsystemen im Review 0.0.4, 
 | SV-11 | Produktvergleich | **Vergleichslisten** für PC, Laptop, Server, NAS, Drucker; **nicht in der ersten Fassung, für die nächste Version vorbereitet** (8.12.2026): Merkmalsvorlagen und Werte im Katalog ab Start, Anzeige in der nächsten Version | unten, O-66 |
 | SV-12 | Bewertungen | **ja: 1 bis 5 Pinguine** und Textbewertungen, für jeden sichtbar | unten |
 | SV-13 | Suche | **KI-unterstützt mit lokalem Modell** (ollama) und täglich aktualisierter RAG | [34](../docs/34-ki-lokal.md) |
-| SV-14 | Sprachen | **Deutsch, Englisch und alle lebenden EU-Sprachen mit mehr als 1 Million Muttersprachlern, ohne Griechisch und Bulgarisch** (23.12.2026) | unten |
+| SV-14 | Sprachen | **Alle lebenden europäischen Sprachen, ohne Bulgarisch und Griechisch (Schriftzeichen), ohne Esperanto und Latein** (23.12.2026) | unten |
 | SV-15 | Streckengeschäft | **nein** | – |
 | SV-16 | Lager | **derzeit ein Lager (Pilgersdorf) und die Distributoren** (8.12.2026); das Datenmodell kann mehrere Läger und Lagerorte, Distributoren als **externe Lagerorte** | unten |
 | SV-17 | Zusatzleistungen | **gleicher Ablauf wie SV-10** (8.12.2026): Zusatzleistungen werden wie Zubehör im Block „passt dazu“ angeboten, vom Admin gepflegt und von der KI ergänzt; **bei jedem Artikel sinnvolle Zusatzleistungen** (Toner: Entsorgung und Einbau, Druckerreinigung …); **Drucker, PCs, Laptops, Server nur komplett mit Einrichtung und frei Haus Lieferung vor Ort**, dazu optionale Zusatzleistungen | unten |
@@ -4280,12 +4280,13 @@ Dadurch kann die Dokumentation nie vom Code abweichen. Ändern durch den Admin i
 
 ### Sprachen (SV-14)
 
-Entscheidung Wolfgang Preier vom 23.12.2026. Deutsch und Englisch bleiben. Dazu kommen Französisch, Italienisch, Spanisch, Polnisch, Rumänisch, Niederländisch, Ungarisch, Portugiesisch, Tschechisch, Schwedisch, Slowakisch, Dänisch, Finnisch, Kroatisch, Litauisch, Slowenisch, Lettisch, Estnisch, Katalanisch und Galicisch, zusammen 22 Sprachen. Irisch und Türkisch waren schon im Testshop und bleiben dort.
+Entscheidung Wolfgang Preier vom 23.12.2026, am selben Tag erweitert: alle lebenden europäischen Sprachen, ohne Bulgarisch und Griechisch wegen der Schriftzeichen und ohne Esperanto und Latein. Umgesetzt sind 31 Sprachen: die 22 Amtssprachen der EU in lateinischer Schrift, dazu Norwegisch, Isländisch, Luxemburgisch, Albanisch, Bosnisch, Serbisch (lateinisch), Türkisch, Katalanisch und Galicisch.
 
-| Bereich | Stand PPCShop 0.8.29 |
+Nicht enthalten sind Sprachen in anderer Schrift (zum Beispiel Ukrainisch, Mazedonisch) und kleinere Regionalsprachen (zum Beispiel Baskisch, Walisisch). Die kleineren Regionalsprachen sind eine Annahme und lassen sich ergänzen.
+
+| Bereich | Stand PPCShop 0.8.31 |
 |---|---|
-| Testshop, Siegel-Seite | in allen 22 Sprachen übersetzt |
-| Administration | Deutsch und Englisch, weitere Sprachen vorbereitet |
+| Testshop, Siegel-Seite, Administration | in allen 31 Sprachen übersetzt |
 | Programmmeldungen, Belege mit E-Rechnung | Deutsch und Englisch |
 
 Vor dem Verkauf in einer Sprache müssen Muttersprachler die Übersetzungen prüfen. Journal, Hash-Vertrag und Siegel werden nicht übersetzt. Einzelheiten und Abgrenzung: [Sprachen im Repository PPCShop](https://github.com/WPreier/PPCShop/blob/main/docs/sprachen.md).
@@ -11290,6 +11291,10 @@ Erst nach deiner Entscheidung werden die Punkte in den Plan übernommen (dann Fa
 ## Änderungen
 
 Ab Fassung 1.0.1 gilt: Jede Änderung, gleich von wem sie kommt (Wolfgang Preier oder weitere Prüfer), wird hier mit Wer, Was und Wann dokumentiert und bekommt die nächste Versionsnummer (Patch + 1).
+
+### 1.0.56 – 2026-12-23
+
+Claude im Auftrag von Wolfgang Preier. SV-14 erweitert: alle lebenden europäischen Sprachen, ohne Bulgarisch und Griechisch (Schriftzeichen), ohne Esperanto und Latein (Kapitel 35). Umgesetzt in PPCShop 0.8.31 mit 31 Sprachen, jetzt auch in der Administration. Der KI-Prüfprompt ist angepasst.
 
 ### 1.0.55 – 2026-12-23
 

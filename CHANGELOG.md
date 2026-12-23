@@ -2,6 +2,10 @@
 
 Ab Fassung 1.0.1 gilt: Jede Änderung, gleich von wem sie kommt (Wolfgang Preier oder weitere Prüfer), wird hier mit Wer, Was und Wann dokumentiert und bekommt die nächste Versionsnummer (Patch + 1).
 
+## 1.0.56 – 2026-12-23
+
+Claude im Auftrag von Wolfgang Preier. SV-14 erweitert: alle lebenden europäischen Sprachen, ohne Bulgarisch und Griechisch (Schriftzeichen), ohne Esperanto und Latein (Kapitel 35). Umgesetzt in PPCShop 0.8.31 mit 31 Sprachen, jetzt auch in der Administration. Der KI-Prüfprompt ist angepasst.
+
 ## 1.0.55 – 2026-12-23
 
 Claude im Auftrag von Wolfgang Preier. SV-14: „nur Deutsch“ entfällt. Neue Vorgabe sind Deutsch, Englisch und alle lebenden EU-Sprachen mit mehr als einer Million Muttersprachlern, ohne Griechisch und Bulgarisch (Kapitel 35). Umgesetzt in PPCShop 0.8.29. Der KI-Prüfprompt nennt die neue Vorgabe. Das historische Review bleibt unverändert.
