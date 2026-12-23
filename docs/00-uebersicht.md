@@ -1,6 +1,6 @@
 # 00 Übersicht
 
-Fassung 1.0.54 · Stand 21. Dezember 2026 · ersetzt 1.0.53
+Fassung 1.0.55 · Stand 23. Dezember 2026 · ersetzt 1.0.54
 
 > **1.0.40** · [Shoplab](https://github.com/WPreier/PPCShop/blob/main/docs/shoplab.md) mit PPCShop 0.8.8. Stand und offene Abnahmen in Kapitel 56.
 
