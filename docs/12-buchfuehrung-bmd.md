@@ -8,7 +8,7 @@
 
 PPC führt die Grundaufzeichnungen (Journal) und erstellt alle Ausgangsbelege. Steuerberatung übernimmt in BMD NTCS Buchhaltung, Umsatzsteuervoranmeldung, Zusammenfassende Meldung, **OSS-Erklärung** und Abschluss. Kontoauszüge gehen als camt.053 von der Bank an die Steuerberatung; PPC liest sie zusätzlich über EBICS.
 
-![Übergabe an die Steuerberatung](../diagramme/08_bmd_uebergabe.png)
+![Übergabe an die Steuerberatung](../diagrams/08_bmd_uebergabe.png)
 
 ## Belege
 
@@ -89,7 +89,7 @@ Das Rechnungsmodell in ppc-core enthält alle Felder von EN 16931. ebInterface, 
 
 ### Alle bekannten Vorschriften ab Start
 
-Grundlage ist das Rechtsregister in [recht/README.md](../recht/README.md). Jede Pflicht dort hat eine Umsetzung im Plan **und** ein Testszenario; Pflichten mit späterem Stichtag (ViDA 2030, CRA 11.12.2027) werden trotzdem ab Start erfüllt, soweit das technisch möglich ist. In 0.5.4 ergänzt: Daten-Verordnung (Data Act), Recht auf Reparatur, Ökodesign-Verordnung, NIS-2 (Prüfung, ob PPC betroffen ist), Digital Services Act (Prüfung).
+Grundlage ist das Rechtsregister in [legal/README.md](../legal/README.md). Jede Pflicht dort hat eine Umsetzung im Plan **und** ein Testszenario; Pflichten mit späterem Stichtag (ViDA 2030, CRA 11.12.2027) werden trotzdem ab Start erfüllt, soweit das technisch möglich ist. In 0.5.4 ergänzt: Daten-Verordnung (Data Act), Recht auf Reparatur, Ökodesign-Verordnung, NIS-2 (Prüfung, ob PPC betroffen ist), Digital Services Act (Prüfung).
 
 ## BuErf-Paket
 
@@ -101,7 +101,7 @@ Die Spezifikation steht in [bmd/buerf-spezifikation.md](../bmd/buerf-spezifikati
 4. Ein exportierter Monat ist festgeschrieben. Korrekturen im nächsten Paket.
 5. EXPORT_BUERF mit Paket-Hash, BUERF_QUITTUNG bei Rückmeldung.
 
-Die optionale **BuErf-Brücke** bleibt ein eigenes Projekt ([bmd/bruecke](../bmd/bruecke/README.md)).
+Die optionale **BuErf-Brücke** bleibt ein eigenes Projekt ([bmd/bruecke](../bmd/bridge/README.md)).
 
 ## Was exportiert wird
 

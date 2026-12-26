@@ -29,7 +29,7 @@ a security correction in sedat; or `sedat-kern` comes with a version jump in all
 5. Pages with data (account, shopping cart, checkout, confirmation) renders ppc-edge server side with askama in frame layout ([03](03-webseiten-seda.md)).
 6. Each process has a defined termination, a time limit and a fault with proper completion ([47](47-ablaeufe-rueckfaelle.md)).
 
-![By ordering](../../diagramme/02_anfragefluss.png)
+![By ordering](../../diagrams/02_anfragefluss.png)
 
 ## ppc-edge: modules and endpoints
 

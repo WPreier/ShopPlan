@@ -63,7 +63,7 @@ Foreign devices are located in the device file separately from the devices purch
 |---|---|
 | Contract | Software subscription in the sense of [19](19-abos-hosting.md), only for companies (B2B), monthly announcement at quarter end (proposal), settlement via SEPA-B2B direct debit or invoice |
 | Conditions | new legal text **R-46 "Special conditions List of installations"**: report is an information based on the available manufacturer's data, **none** Confirmation of NIS-2 conformity, no liability for incorrect manufacturer information; Customer data (devices registered by the customer) are order processing, if personal data (user names) are included → AVV (R-25) |
-| NIS-2 | PPC selbst ist voraussichtlich nicht erfasst (Kleinstunternehmen, [recht/](../recht/README.md)), customers who are under the **NISG 2026** The Commission has been working on the following proposals: The report is a building block for this, not the whole obligation. That's how he's advertised. |
+| NIS-2 | PPC selbst ist voraussichtlich nicht erfasst (Kleinstunternehmen, [legal/](../legal/README.md)), customers who are under the **NISG 2026** The Commission has been working on the following proposals: The report is a building block for this, not the whole obligation. That's how he's advertised. |
 | Data protection | Device data with user or location information are personal data of the customer; processing only for the report; deletion with end of contract plus 90 days, documents remain |
 
 ### Effort

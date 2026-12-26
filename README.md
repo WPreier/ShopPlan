@@ -23,7 +23,7 @@ Planung, Spezifikation und Dokumentation von **PPCShop**, dem selbst gebauten We
 - **Gesamttest:** vollautomatisch mit virtuellem Kunden, Admin, Produkt, Paket und Zahlung ([26](docs/26-gesamttest.md)); Pflicht beim Monats-Release und bei Umbauten, bei Fehlerbehebungen nur bei Hinweis auf andere Teile.
 - **Release-Zyklus:** Betriebsfehler sofort, Kleinigkeiten und Erweiterungen höchstens monatlich, Wünsche nach Bedarf; jedes Update mit Rückfall auf die Vorversion ([36](docs/36-release-zyklus-rueckfall.md)).
 - **Servicedienste:** Anlagenverzeichnis (bisher „Digitaler Zwilling“), Zero-Touch-Nachbestellung per QR, KI-Angebots-Konfigurator ([37](docs/37-servicedienste-ideen.md)); Aufwand mehrerer Läger ([38](docs/38-mehrere-laeger-aufwand.md)); weitere Ideen im [Erweiterungskatalog](docs/43-erweiterungskatalog.md).
-- **Abläufe mit Rückfällen (seit 1.0.14):** Katalog aller 36 Abläufe mit Abbruch, Zeitüberschreitung, Fehler und ordnungsgemäßem Abschluss; Kasse mit Kassenstand und Prüfkette K-01 bis K-20 ([47](docs/47-ablaeufe-rueckfaelle.md)). Dazu [Neuheiten für Förderanträge](neuheiten/README.md), die Buchfassung [„einfach erklärt“](buch/README.md) und ein [Quellenverzeichnis](quellen/README.md). Seit 1.0.15 [Förderunterlagen für NLnet und FFG](foerderung/README.md). Seit 1.0.18 [Admin-Aufgaben, Mindestlager und Lieferantenwahl](docs/48-admin-aufgaben-lager-lieferanten.md). Seit 1.0.21 [Siegeldienste: Verträge und eigenes Angebot](docs/49-siegeldienste-vertraege.md). Seit 1.0.25 [CRADiPa im PPCShop](docs/50-cradipa-anbindung.md).
+- **Abläufe mit Rückfällen (seit 1.0.14):** Katalog aller 36 Abläufe mit Abbruch, Zeitüberschreitung, Fehler und ordnungsgemäßem Abschluss; Kasse mit Kassenstand und Prüfkette K-01 bis K-20 ([47](docs/47-ablaeufe-rueckfaelle.md)). Dazu [Neuheiten für Förderanträge](news/README.md), die Buchfassung [„einfach erklärt“](book/README.md) und ein [Quellenverzeichnis](sources/README.md). Seit 1.0.15 [Förderunterlagen für NLnet und FFG](funding/README.md). Seit 1.0.18 [Admin-Aufgaben, Mindestlager und Lieferantenwahl](docs/48-admin-aufgaben-lager-lieferanten.md). Seit 1.0.21 [Siegeldienste: Verträge und eigenes Angebot](docs/49-siegeldienste-vertraege.md). Seit 1.0.25 [CRADiPa im PPCShop](docs/50-cradipa-anbindung.md).
 - **PPC als Hersteller (seit 1.0.10):** alle EU-Regelungen mit Abläufen ([44](docs/44-herstellerpflichten-konformitaet.md)), seit 1.0.11 mit vollständiger KI-Verordnung, Verpackungsverordnung vollständig ([45](docs/45-ppwr-verpackung.md)), Lieferkette und Sicherheitsnachweise mit SBOM, VEX, SLSA, reproduzierbaren Builds, Schwachstellen- und Vorfallablauf ([46](docs/46-lieferkette-sicherheitsnachweise.md)).
 - **Zustellung:** für Laufkundschaft Staffel nach Fahrzeit ab Kunden-PLZ (ab 100 € bis 30 min, ab 200 € bis 60 min, ab 500 € bis 2,5 h frei, sonst 50 €/h), Kunden mit Abnahmevertrag ohne Zustellkosten; Regel im Kundenkonto sichtbar ([09](docs/09-lieferung.md)).
 - **Skalierung:** 1 bis m Eingänge mit 1 bis n Datenspeichern, zustandslose Dienste, Leiterwahl über PostgreSQL ([27](docs/27-skalierung-nm.md)).
@@ -35,41 +35,41 @@ Planung, Spezifikation und Dokumentation von **PPCShop**, dem selbst gebauten We
 - **Lizenz:** Apache-2.0 für Code (PPCShop), CC0 1.0 für Dokumentation, CRA-Seite und Rechtshinweise (dieses Repository).
 - **Sprachen:** Rust, Go (bestehend), C# (Admin-App, ggf. Zahlungs-Plugins), später Swift und Kotlin (nur Oberflächen der Kunden-App), JavaScript im Browser, Shell/PowerShell für den Betrieb. Kein Python, kein PHP.
 
-![Systemarchitektur](diagramme/01_systemarchitektur.png)
+![Systemarchitektur](diagrams/01_systemarchitektur.png)
 
 ## Aufbau des Repositorys
 
 | Ordner | Inhalt |
 |---|---|
 | [`docs/`](docs/00-uebersicht.md) | Architektur und Umsetzungsplan in 55 Kapiteln (00 bis 54), Einstieg: [00 Übersicht](docs/00-uebersicht.md) |
-| [`recht/`](recht/README.md) | Rechtsregister mit allen Pflichten, Quellenliste, Download-Skripte für die Originaltexte (EUR-Lex, RIS) |
-| [`bmd/`](bmd/buerf-spezifikation.md) | BuErf-Spezifikation für die Steuerberatung und Entwurf der [BuErf-Brücke](bmd/bruecke/README.md) |
+| [`legal/`](legal/README.md) | Rechtsregister mit allen Pflichten, Quellenliste, Download-Skripte für die Originaltexte (EUR-Lex, RIS) |
+| [`bmd/`](bmd/buerf-spezifikation.md) | BuErf-Spezifikation für die Steuerberatung und Entwurf der [BuErf-Brücke](bmd/bridge/README.md) |
 | [`tests/`](tests/README.md) | Testkonzept, [Szenarienkatalog](tests/szenarien.md), [Testclient und Test-MCP](tests/testclient.md), [KI-Prüfprompt](tests/ki-pruefprompt.md) |
-| [`gesamt/`](gesamt/shopplan-gesamt.md) | **Gesamtdokument**: alle Teile in einer Datei, erzeugt mit `gesamt/erzeugen.sh` (nach jeder Änderung neu erzeugen) |
-| [`diagramme/`](diagramme/) | alle Diagramme als PNG mit Graphviz-Quellen (`.dot`) |
-| [`neuheiten/`](neuheiten/README.md) | **Förder-Baukasten**: acht eigenständige Dokumente N-01 bis N-08 zu Verfahren, die es nach unserer Recherche so nicht als Open Source gibt; einzeln für Förderanträge vorlegbar |
-| [`foerderung/`](foerderung/README.md) | **Förderunterlagen** (seit 1.0.15): technische Gesamtbeschreibung mit Zusammenhängen, drei NLnet-Anträge (seit 1.0.24 hinfällig, nur Archiv), Förderlandschaft und Entscheidung FLOSS/fund (O-103), FFG-Projektbeschreibung Kleinprojekt, Checkliste zur Einreichung |
-| [`buch/`](buch/README.md) | **„PPCShop einfach erklärt“**: Buchfassung in 20 Kapiteln mit Glossar, für Schulklassen, Kunden und Gutachter; als E-Book erzeugbar |
-| [`quellen/`](quellen/README.md) | **Quellenverzeichnis**: Recht (EUR-Lex, RIS), Technik und Normen, Stand der Technik, mit Abrufdatum |
-| [`archiv/`](archiv/) | frühere Fassungen zur Nachvollziehbarkeit |
+| [`overview/`](overview/shopplan-gesamt.md) | **Gesamtdokument**: alle Teile in einer Datei, erzeugt mit `overview/erzeugen.sh` (nach jeder Änderung neu erzeugen) |
+| [`diagrams/`](diagrams/) | alle Diagramme als PNG mit Graphviz-Quellen (`.dot`) |
+| [`news/`](news/README.md) | **Förder-Baukasten**: acht eigenständige Dokumente N-01 bis N-08 zu Verfahren, die es nach unserer Recherche so nicht als Open Source gibt; einzeln für Förderanträge vorlegbar |
+| [`funding/`](funding/README.md) | **Förderunterlagen** (seit 1.0.15): technische Gesamtbeschreibung mit Zusammenhängen, drei NLnet-Anträge (seit 1.0.24 hinfällig, nur Archiv), Förderlandschaft und Entscheidung FLOSS/fund (O-103), FFG-Projektbeschreibung Kleinprojekt, Checkliste zur Einreichung |
+| [`book/`](book/README.md) | **„PPCShop einfach erklärt“**: Buchfassung in 20 Kapiteln mit Glossar, für Schulklassen, Kunden und Gutachter; als E-Book erzeugbar |
+| [`sources/`](sources/README.md) | **Quellenverzeichnis**: Recht (EUR-Lex, RIS), Technik und Normen, Stand der Technik, mit Abrufdatum |
+| [`archive/`](archive/) | frühere Fassungen zur Nachvollziehbarkeit |
 
 ## Lesereihenfolge
 
 1. [00 Übersicht](docs/00-uebersicht.md): was sich geändert hat, Kapitelverzeichnis
 2. [17 Umsetzungsplan](docs/17-umsetzungsplan.md): Modulwochen, sechs Startstufen (0 bis 5) und Vorlaufpunkte bei Partnern
 3. [18 Offene Punkte](docs/18-offene-punkte.md): was mit der Steuerberatung, WKO, Bank und Anbietern zu klären ist
-4. [24 Rechtstexte](docs/24-rechtstexte.md) und [Rechtsregister](recht/README.md): Pflichten, Fristen und die zu schreibenden Texte
+4. [24 Rechtstexte](docs/24-rechtstexte.md) und [Rechtsregister](legal/README.md): Pflichten, Fristen und die zu schreibenden Texte
 5. [Unabhängige Prüfung 1.0.4](review/shopplan-review-1.0.4-unabhaengig.md) und die neuen verbindlichen Kapitel [39](docs/39-datenklassen-loeschung.md) bis [43](docs/43-erweiterungskatalog.md); seit 1.0.10 zusätzlich [44](docs/44-herstellerpflichten-konformitaet.md) bis [46](docs/46-lieferkette-sicherheitsnachweise.md), seit 1.0.14 [47 Abläufe und Rückfälle](docs/47-ablaeufe-rueckfaelle.md)
 6. [Review 0.4.1 (historisch)](review/shopplan-review.md): frühere Prüfung; beschreibt teils verworfene Entscheidungen (VPN, Mollie, seda-Ausbau) und ist **keine aktuelle Anforderung**
 
 ## Rechtstexte herunterladen
 
 ```bash
-./recht/herunterladen.sh                                          # Linux
+./legal/herunterladen.sh                                          # Linux
 powershell -ExecutionPolicy Bypass -File .\recht\herunterladen.ps1   # Windows (5.1 oder pwsh 7)
 ```
 
-Die Texte sind bereits heruntergeladen und liegen im Drive-Ordner ShopPlan unter `recht/texte` (nicht im Git). Ein neuer Lauf legt sie in `recht/texte/` ab. Hash und Abrufdatum stehen in `MANIFEST.tsv`. Ein zweiter Lauf überspringt vorhandene Dateien; `--erneut` bzw. `-Erneut` lädt alles neu.
+Die Texte sind bereits heruntergeladen und liegen im Drive-Ordner ShopPlan unter `legal/texte` (nicht im Git). Ein neuer Lauf legt sie in `legal/texte/` ab. Hash und Abrufdatum stehen in `MANIFEST.tsv`. Ein zweiter Lauf überspringt vorhandene Dateien; `--erneut` bzw. `-Erneut` lädt alles neu.
 
 ## Verwandte Projekte
 

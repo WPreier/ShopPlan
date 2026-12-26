@@ -27,8 +27,8 @@
 | **Konformität** | sobald nötig (ab 11.12.2027): EU-Konformitätserklärung je Produkt, Verweis auf die technische Dokumentation | `oeffentlich/konformitaet/` |
 | **Kennzeichnungen und Siegel** | was jede Kennzeichnung im Shop bedeutet (CE, WEEE-Tonne, Batterie, Energieetikett, Ladegerät-Piktogramm, Haltbarkeits-Label), welche Siegel PPC führt (Journal-Tagessiegel, Gütesiegel), wie man sie prüft (ppc-verify) | `oeffentlich/kennzeichnung.md` |
 | **Journal-Siegel** | alle öffentlichen Tagessiegel mit Prüfanleitung ([06](06-journal.md)) | ppc-ledger |
-| **Rechtsgrundlagen** | **nur Verweise**: Kurzname, Fundstelle, Link auf die Originalquelle (EUR-Lex mit CELEX, RIS mit Gesetzesnummer), Stand des Abrufs, SHA-256 des abgerufenen Textes; keine Kopie der Texte | `recht/quellen.tsv`, `texte/MANIFEST.tsv` |
-| **Eigene Rechtstexte** | AGB, Rücktrittsbelehrung, Datenschutzerklärung usw. stehen ohnehin öffentlich im Shop; hier mit allen früheren Fassungen und Datum | `inhalte/recht/` |
+| **Rechtsgrundlagen** | **nur Verweise**: Kurzname, Fundstelle, Link auf die Originalquelle (EUR-Lex mit CELEX, RIS mit Gesetzesnummer), Stand des Abrufs, SHA-256 des abgerufenen Textes; keine Kopie der Texte | `legal/quellen.tsv`, `texte/MANIFEST.tsv` |
+| **Eigene Rechtstexte** | AGB, Rücktrittsbelehrung, Datenschutzerklärung usw. stehen ohnehin öffentlich im Shop; hier mit allen früheren Fassungen und Datum | `inhalte/legal/` |
 | **Kryptografie** | verwendete Verfahren je Verbindung, Anteil der Verbindungen mit klassischem Rückfall (aus [14](14-sicherheit-pqc.md)), öffentliche Signaturschlüssel | Kennzahlen |
 | **Betriebszustand** | Link auf die Statusseite ([33](33-ueberwachung-statusseite.md)) | – |
 

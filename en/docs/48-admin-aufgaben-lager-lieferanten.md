@@ -2,7 +2,7 @@
 
 # 48 admin tasks, minimum stock and supplier choice
 
-Version 1.0.19 · new on 9. December 2026 · Specifications Wolfgang Preier from 9.12.2026, 13:33 and 14:04 o'clock. Supplemented [42](42-geschaeftsregeln-ablaeufe.md) (Sections 4 and 7), [47](47-ablaeufe-rueckfaelle.md) (A-06, A-13, A-26), [07](07-import-preis.md), [11](11-support-nachverfolgung.md) and [13](13-administration.md). Graph: [24 Supplier choice](../../diagramme/24_lieferantenwahl.png).
+Version 1.0.19 · new on 9. December 2026 · Specifications Wolfgang Preier from 9.12.2026, 13:33 and 14:04 o'clock. Supplemented [42](42-geschaeftsregeln-ablaeufe.md) (Sections 4 and 7), [47](47-ablaeufe-rueckfaelle.md) (A-06, A-13, A-26), [07](07-import-preis.md), [11](11-support-nachverfolgung.md) and [13](13-administration.md). Graph: [24 Supplier choice](../../diagrams/24_lieferantenwahl.png).
 
 > **Binding (since 1.0.18):** Where this chapter and earlier chapters differ, this chapter applies. This is particularly true of the procurement rule in Chapter 42, Section 4: **Supplier category** Come on, now **before** The price.
 

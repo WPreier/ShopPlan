@@ -33,9 +33,9 @@ Fassung 1.0.56 · Stand 23. Dezember 2026 · ersetzt 1.0.55
 >
 > **Fassung 1.0.25 (10.12.2026), CRADiPa-Anbindung:** Neues Kapitel [50](50-cradipa-anbindung.md): CRADiPa übernimmt Regelprüfung, Produktpass, PPWR-Leerraum, EPR-Summen, Monitoring und ENISA-Entwurf; PPCShop liefert Daten über API, MCP und Web; Siegel über PPC-Seals und ppcshop-siegel. Befunde CR-01 bis CR-05 an Antigravity, O-104 bis O-106 entschieden (eigener Dienst, Vertrag in PPCShop, Teile von Kap. 44 bis 46 an CRADiPa).
 >
-> **Fassung 1.0.24 (10.12.2026), Förderung neu:** NLnet hinfällig wegen KI-Policy; Entscheidung O-103: nur FLOSS/fund mit `funding.json`, sonst Eigenfinanzierung ([Förderlandschaft](../foerderung/foerderlandschaft.md)).
+> **Fassung 1.0.24 (10.12.2026), Förderung neu:** NLnet hinfällig wegen KI-Policy; Entscheidung O-103: nur FLOSS/fund mit `funding.json`, sonst Eigenfinanzierung ([Förderlandschaft](../funding/foerderlandschaft.md)).
 >
-> **Fassung 1.0.23 (9.12.2026), PPC-Seals und Sicherheitsberichte:** Repository `ppc-sealservice` angelegt (0.1.0, Log-Kern), Adresse `seals.ppc.at` ([49](49-siegeldienste-vertraege.md)). NLnet-Antrag A Fassung 2 mit PPC-Seals, 45.000 €, dazu eine [Lesefassung auf Deutsch](../foerderung/nlnet/A-lesefassung.md). Sicherheitsbericht nach CRA wöchentlich und online, Audit-Verfahren ([29](29-transparenz-cra.md)).
+> **Fassung 1.0.23 (9.12.2026), PPC-Seals und Sicherheitsberichte:** Repository `ppc-sealservice` angelegt (0.1.0, Log-Kern), Adresse `seals.ppc.at` ([49](49-siegeldienste-vertraege.md)). NLnet-Antrag A Fassung 2 mit PPC-Seals, 45.000 €, dazu eine [Lesefassung auf Deutsch](../funding/nlnet/A-lesefassung.md). Sicherheitsbericht nach CRA wöchentlich und online, Audit-Verfahren ([29](29-transparenz-cra.md)).
 >
 > **Fassung 1.0.22 (9.12.2026), PPC-Siegel:** O-102 entschieden: Kein freier Dienst leistet Bündelung, hybride PQC-Siegel, qualifizierten Zeitstempel und WORM zusammen, also baut PPC den Dienst „PPC-Siegel“ selbst ([49](49-siegeldienste-vertraege.md) Abschnitt 6: Prüfung, Bauplan D1 bis D5, Beiträge W-1 bis W-6). Freie Dienste (Sigstore Rekor, OpenTimestamps) dienen als zusätzliche Anker.
 >
@@ -51,9 +51,9 @@ Fassung 1.0.56 · Stand 23. Dezember 2026 · ersetzt 1.0.55
 >
 > **Fassung 1.0.16 (9.12.2026), Sitzung und Warenkorb, Förderentscheidungen:** Der Warenkorb gehört zur Sitzung und wird mit ihr gelöscht (Abmelden, damals 15 min, seit O-98 eine Stunde ohne Lebenszeichen, höchstens 12 h); Bestelllisten bleiben im Konto. ARA-Hinweis = Verpackungsentsorgung bestätigt. O-95 (75 €/h), O-96 (Antragsteller frei wählbar), O-97 (NLnet vor FFG) entschieden; neu O-98 (Lebenszeichen-Grenze).
 >
-> **Fassung 1.0.15 (9.12.2026), Entscheidungen und Förderunterlagen:** Zeitgrenzen O-91 festgelegt (Sitzung solange aktiv, höchstens 12 h; Kassenstand und Stripe 30 min; Online-Bestellung 24 h; Vorkasse 3 Werktage; PPC-Freigabe 2 Werktage; Rückgabe 30 Werktage, höchstens 7 Wochen; Zustellung 2 Versuche). O-92: Annahme erst nach Zahlung oder Freigabe, dazu Kunden mit **Sofortannahme** auf Rechnung oder SEPA. O-93: Preis ab dem Bestellbutton festgeschrieben. Neuer Ordner [Förderunterlagen](../foerderung/README.md) mit technischer Gesamtbeschreibung, drei NLnet-Anträgen und FFG-Projektbeschreibung; Grafik 23; offene Punkte O-94 bis O-97.
+> **Fassung 1.0.15 (9.12.2026), Entscheidungen und Förderunterlagen:** Zeitgrenzen O-91 festgelegt (Sitzung solange aktiv, höchstens 12 h; Kassenstand und Stripe 30 min; Online-Bestellung 24 h; Vorkasse 3 Werktage; PPC-Freigabe 2 Werktage; Rückgabe 30 Werktage, höchstens 7 Wochen; Zustellung 2 Versuche). O-92: Annahme erst nach Zahlung oder Freigabe, dazu Kunden mit **Sofortannahme** auf Rechnung oder SEPA. O-93: Preis ab dem Bestellbutton festgeschrieben. Neuer Ordner [Förderunterlagen](../funding/README.md) mit technischer Gesamtbeschreibung, drei NLnet-Anträgen und FFG-Projektbeschreibung; Grafik 23; offene Punkte O-94 bis O-97.
 >
-> **Fassung 1.0.14 (9.12.2026), Durchsicht, Abläufe, Neuheiten, Buch:** Alle Kapitel und Grafiken durchgesehen (Grafiken auf aktuellen Stand, keine Redis-, Postausgang- oder S-07-Reste mehr; Korrektur-Hinweise als verbindliche Regeln eingearbeitet). Neues Kapitel [47 Abläufe und Rückfälle](47-ablaeufe-rueckfaelle.md): Katalog aller 36 Abläufe mit Abbruch, Zeitüberschreitung, Fehler und ordnungsgemäßem Abschluss, Kasse mit Kassenstand und Prüfkette K-01 bis K-20, Preisänderung in der Kasse mit allen Möglichkeiten des Kunden, Grafiken 12 bis 22, Testszenarien RF-01 bis RF-20, neue offene Punkte O-91 bis O-93. Neue Dokumentkategorien: [Neuheiten (Förder-Baukasten)](../neuheiten/README.md), [Buchfassung „einfach erklärt“](../buch/README.md), [Quellenverzeichnis](../quellen/README.md).
+> **Fassung 1.0.14 (9.12.2026), Durchsicht, Abläufe, Neuheiten, Buch:** Alle Kapitel und Grafiken durchgesehen (Grafiken auf aktuellen Stand, keine Redis-, Postausgang- oder S-07-Reste mehr; Korrektur-Hinweise als verbindliche Regeln eingearbeitet). Neues Kapitel [47 Abläufe und Rückfälle](47-ablaeufe-rueckfaelle.md): Katalog aller 36 Abläufe mit Abbruch, Zeitüberschreitung, Fehler und ordnungsgemäßem Abschluss, Kasse mit Kassenstand und Prüfkette K-01 bis K-20, Preisänderung in der Kasse mit allen Möglichkeiten des Kunden, Grafiken 12 bis 22, Testszenarien RF-01 bis RF-20, neue offene Punkte O-91 bis O-93. Neue Dokumentkategorien: [Neuheiten (Förder-Baukasten)](../news/README.md), [Buchfassung „einfach erklärt“](../book/README.md), [Quellenverzeichnis](../sources/README.md).
 
 > **Fassung 1.0.13 (8.12.2026), Freigaberecht:** Welche Accounts eines Kunden entscheiden, wird beim Kunden hinterlegt und im Kundenkonto angezeigt; Kunden-Admin und PPC-Admin sind bei Freigaben dem Entscheider gleichgestellt ([35](35-verkauf-firmenfunktionen.md), [20](20-kundenkonto.md)).
 
@@ -86,7 +86,7 @@ PPC baut den Shop **vollständig selbst** und veröffentlicht ihn **vollständig
 
 **sedat** liefert über **seda** die statischen Seiten aus. **sedat ist der einzige öffentliche Eingang** (O-60) und verteilt nach Name und Pfad auf Upstream-Pools mit Gesundheitsprüfung ([28](28-eingang-sedat-cluster.md)). Alles Dynamische läuft über **eigene Dienste hinter sedat**: `ppc-edge` (Konto, Warenkorb, Kasse, Suche, Widerruf, Zustellung), `ppc-payhook` (Zahlungs-Webhooks) und `ppc-mcp` (MCP für KI-Assistenten). Diese Dienste nutzen die Bibliothek `sedat-kern` für interne TLS-Verbindungen (X25519MLKEM768). Dahinter arbeiten die **Kerndienste in Rust** mit **PostgreSQL** als einziger Quelle der Wahrheit (kein Redis, O-80; synchroner Bereitschaftsknoten, [40](40-ausfallmodell-integritaet.md)). Ins **unveränderliche Journal** wird nur über die geschützte Funktion `journal.buchen()` in derselben Transaktion geschrieben (O-79), ein getrennter **Signierdienst** siegelt es, die Siegel werden **öffentlich** gemacht. **M-Con** verschickt alle Mails. Die Zahlungswege richten sich nach [53](53-vertriebsphasen.md). Rechnungen entstehen als **PDF/A mit einer Vorlagen-Engine** und als **E-Rechnung (ebInterface)**. Monatlich geht ein **BuErf-Paket** an die **Steuerberatung (BMD)**. Verwaltet wird über eine **Windows-App (WPF)**, die nur über API und MCP mit dem Kern spricht. Tickets laufen über ein **externes Ticketsystem** mit allgemeiner Schnittstelle ([11](11-support-nachverfolgung.md)).
 
-![Systemarchitektur](../diagramme/01_systemarchitektur.png)
+![Systemarchitektur](../diagrams/01_systemarchitektur.png)
 
 ## Was sich gegenüber 0.4.1 geändert hat
 
@@ -201,8 +201,8 @@ Grundlage sind das [Review 0.0.1](../review/shopplan-review.md) und die Entschei
 | [52 Rollenproben, automatischer Gesamttest und Termine](52-beratung-terminplan.md) | automatische Rollenproben auf Staging, Abdeckungsbericht statt Handprotokollen, Terminvorschlag (1.0.31, geändert 1.0.33) |
 | [53 Vertriebsphasen](53-vertriebsphasen.md) | drei Phasen: Direktkunden auf Rechnung, Firmen, öffentlicher Privatshop; Zahlarten und Online-Limit je Phase (1.0.32, ergänzt 1.0.33) |
 | [54 Tiefenprüfung, Benchmark und KI-Terminplan](54-tiefenpruefung-benchmark-ki-plan.md) | kapitelübergreifende Schwachstellenanalyse (Architektur, Sicherheit, CRA, Widersprüche), UX-/Admin-Hebel, weltweiter Benchmark führender Shopsysteme, Solo-AI-Review-Governance und 2-Szenarien-Terminplan (1.0.35) |
-| [Recht](../recht/README.md) | Rechtsregister |
-| [BMD](../bmd/buerf-spezifikation.md) | BuErf-Spezifikation und [Brücke](../bmd/bruecke/README.md) |
+| [Recht](../legal/README.md) | Rechtsregister |
+| [BMD](../bmd/buerf-spezifikation.md) | BuErf-Spezifikation und [Brücke](../bmd/bridge/README.md) |
 
 Co-Autoren: OpenAI Codex, Google Antigravity (Gemini)
 

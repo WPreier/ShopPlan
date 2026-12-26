@@ -1,6 +1,6 @@
 # 48 Admin-Aufgaben, Mindestlager und Lieferantenwahl
 
-Fassung 1.0.19 · neu am 9. Dezember 2026 · Vorgaben Wolfgang Preier vom 9.12.2026, 13:33 und 14:04 Uhr. Ergänzt [42](42-geschaeftsregeln-ablaeufe.md) (Abschnitte 4 und 7), [47](47-ablaeufe-rueckfaelle.md) (A-06, A-13, A-26), [07](07-import-preis.md), [11](11-support-nachverfolgung.md) und [13](13-administration.md). Grafik: [24 Lieferantenwahl](../diagramme/24_lieferantenwahl.png).
+Fassung 1.0.19 · neu am 9. Dezember 2026 · Vorgaben Wolfgang Preier vom 9.12.2026, 13:33 und 14:04 Uhr. Ergänzt [42](42-geschaeftsregeln-ablaeufe.md) (Abschnitte 4 und 7), [47](47-ablaeufe-rueckfaelle.md) (A-06, A-13, A-26), [07](07-import-preis.md), [11](11-support-nachverfolgung.md) und [13](13-administration.md). Grafik: [24 Lieferantenwahl](../diagrams/24_lieferantenwahl.png).
 
 > **Verbindlich (seit 1.0.18):** Wo dieses Kapitel und ältere Kapitel sich unterscheiden, gilt dieses Kapitel. Das betrifft vor allem die Beschaffungsregel in Kap. 42 Abschnitt 4: Die **Lieferantenkategorie** kommt jetzt **vor** dem Preis.
 

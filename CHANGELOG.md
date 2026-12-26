@@ -99,7 +99,7 @@ Wer: Google Antigravity (Gemini) im Auftrag von Wolfgang Preier (Tiefenprüfung 
 * **Kap. [52](docs/52-beratung-terminplan.md) & [17](docs/17-umsetzungsplan.md):** Solo-AI-Governance, BattVO-Meilenstein und Verweis auf Kap. 54 ergänzt.
 * **Kap. [43](docs/43-erweiterungskatalog.md):** Erweiterungen X-12 (Agentic Commerce / Stripe ACP), X-13 (ESD-Lizenzen & CarePacks), X-14 („Passt zu meinen Geräten“ & parametrische IT-Filter) und X-15 (B2B-Vorabaustausch & Leihgeräte) aufgenommen.
 * **Kap. [15](docs/15-tests.md):** Veralteten mPAY24-Eintrag (O-108) bereinigt.
-* **README.md, Kap. [00](docs/00-uebersicht.md) & `gesamt/shopplan-gesamt.md`:** Auf Fassung 1.0.35 aktualisiert und Gesamtdokument neu erzeugt.
+* **README.md, Kap. [00](docs/00-uebersicht.md) & `overview/shopplan-gesamt.md`:** Auf Fassung 1.0.35 aktualisiert und Gesamtdokument neu erzeugt.
 
 Co-Autor: Google Antigravity (Gemini)
 
@@ -111,7 +111,7 @@ Wer: Claude im Auftrag von Wolfgang Preier (Entscheidung O-108 per Karte, 16.12.
 
 Wer: Claude im Auftrag von Wolfgang Preier (Antworten vom 16.12.2026, 17:10 auf die Prüfung der Codex-Überarbeitung). Was:
 
-* **Private zahlen** in Phase 3 per Direktüberweisung und SEPA-Lastschrift (CORE) **ohne Online-Limit**, dazu Karte, Klarna und PayPal mit 1.000 € brutto je Bestellung (Kap. 53, 08, 01, 19, buch/06; neue Tests PH-17, PH-18).
+* **Private zahlen** in Phase 3 per Direktüberweisung und SEPA-Lastschrift (CORE) **ohne Online-Limit**, dazu Karte, Klarna und PayPal mit 1.000 € brutto je Bestellung (Kap. 53, 08, 01, 19, book/06; neue Tests PH-17, PH-18).
 * **Kreditkarte statt nur Visa** in Phase 2: alle Kartenmarken, die mPAY24 für PPC freischaltet (Kap. 53, 08, 02, 17, 18, 31, Tests).
 * **Karte, Klarna und PayPal laufen über Stripe** mit einem Plugin `pay-stripe` (Kap. 53, 02, 08, 17, 22, 26, 31, 33). Neue offene Punkte O-107 (Klarna-Varianten und Verfügbarkeit über Stripe in AT) und O-108 (Karten in Phase 2 eventuell auch über Stripe).
 * **Automatischer Gesamttest statt Prüfprotokollen von Hand** (Kap. 52): jede Szenario-ID hat einen automatischen Test, Bericht an Wolfgang nur bei Abweichung. `tests/protokoll.mjs` ersetzt durch `tests/abdeckung.mjs` (Abdeckungsbericht über PPCShop und ShopTest).
@@ -171,14 +171,14 @@ Co-Autor: OpenAI Codex im Auftrag von Wolfgang Preier. Kapitel 51 und 52 ergänz
 
 - Wer: Claude (Opus 5.5), nach Mitteilung und Entscheidung von Wolfgang Preier vom 10.12.2026, 01:22 und 01:26 Uhr (O-103).
 - NLnet-Anträge A, B, C als hinfällig markiert (KI-Policy von NLnet [T-46]); Checkliste angepasst; O-97 durch O-103 ersetzt.
-- Neu `foerderung/foerderlandschaft.md`: geprüfte Programme weltweit mit Haltung zu KI; Entscheidung nur FLOSS/fund (`funding.json` in ppc-sealservice 0.1.1, Verweise in PPCShop 0.3.2 und ShopTest 0.2.1).
+- Neu `funding/foerderlandschaft.md`: geprüfte Programme weltweit mit Haltung zu KI; Entscheidung nur FLOSS/fund (`funding.json` in ppc-sealservice 0.1.1, Verweise in PPCShop 0.3.2 und ShopTest 0.2.1).
 - Quellen T-46 bis T-56; Kap. 46 und 49 ergänzt.
 
 ## 1.0.23 – 2026-12-09
 
 - Wer: Claude (Opus 5.5), nach Vorgabe von Wolfgang Preier vom 9.12.2026, 23:42 Uhr.
 - Kap. 49: Repository `ppc-sealservice` (statt Vorschlag `ppc-siegeldienst`) und Adresse `seals.ppc.at`; W-1 und W-2 erledigt.
-- **NLnet-Antrag A Fassung 2** (`foerderung/nlnet/A-restack-pqc-journal.md`): PQ-Journal und PPC-Seals, schon selbst finanzierter Code ausgewiesen, 10 Arbeitspakete, 600 h, 45.000 €; neue **Lesefassung auf Deutsch** (`foerderung/nlnet/A-lesefassung.md`).
+- **NLnet-Antrag A Fassung 2** (`funding/nlnet/A-restack-pqc-journal.md`): PQ-Journal und PPC-Seals, schon selbst finanzierter Code ausgewiesen, 10 Arbeitspakete, 600 h, 45.000 €; neue **Lesefassung auf Deutsch** (`funding/nlnet/A-lesefassung.md`).
 - Kap. 29: Sicherheitsbericht nach CRA (wöchentlich, nach jedem Merge, online auf dem Zweig `sicherheitsberichte`) und Audit-Verfahren für alle Repositories.
 
 ## 1.0.22 – 2026-12-09
@@ -240,14 +240,14 @@ Co-Autor: OpenAI Codex im Auftrag von Wolfgang Preier. Kapitel 51 und 52 ergänz
 - **O-91 entschieden (Zeitgrenzen):** Sitzung solange sie aktiv ist, höchstens 12 h; Kassenstand 30 min; Stripe 30 min; Online-Bestellung 24 h; Vorkasse 3 Werktage (Erinnerung nach 2); PPC-Freigabe 2 Werktage („dringend“ nach 1); Rückgabe 30 Werktage, höchstens 7 Wochen; Zustellung 2 Versuche. Eingearbeitet in Kap. 47 (Zeitgrenzen, A-06, A-07, Tests RF-09), Grafiken 16 und 18, N-04, N-06, Buch Kap. 03, 05, 06, 17.
 - **O-92 entschieden:** Annahme erst nach Zahlung oder Freigabe. Neu: **Sofortannahme** je Kunde (gesetzt von PPC-Admin Stufe 3, Ereignis KUNDENREGEL_GEAENDERT): normaler Bestellvorgang mit Bestätigung von AGB, ARA-Hinweis und elektronischer Zustellung, danach sofortige automatische Annahme auf Rechnung oder SEPA-Einzug; K-19 entfällt für diese Kunden. Neuer Test RF-21, neuer Knoten in Grafik 16.
 - **O-93 entschieden:** Preis wird mit dem Bestellbutton festgeschrieben und ändert sich bis zur Freigabe nicht mehr (Kap. 47 A-07, RF-12, Grafik 18, N-04, Buch Kap. 05).
-- **Neuer Ordner [foerderung/](foerderung/README.md):**
-  - [Technische Gesamtbeschreibung](foerderung/technische-gesamtbeschreibung.md): Schichten, Komponenten mit Grenzen, interne und externe Schnittstellen mit Standards, Datenflüsse (Bestellung, Partneraufruf, Journal und Siegel, Release und Lieferkette, Simulatortest), Abhängigkeitsmatrix N-01 bis N-08, Netz, Sicherheitsmodell, Technik und Lizenzen, TRL, Abgrenzung der Finanzierung.
-  - Drei NLnet-Anträge auf Englisch, Feld für Feld mit geprüften Zeichengrenzen: [A Restack, Journal mit PQC-Siegeln](foerderung/nlnet/A-restack-pqc-journal.md) (30.000 €), [B CodeSupply, SBOM/VEX/Nachweise](foerderung/nlnet/B-codesupply-embedded-sbom-vex.md) (36.000 €), [C Restack, Bank- und Paketsimulatoren](foerderung/nlnet/C-restack-bank-parcel-simulators.md) (24.000 €).
-  - [FFG-Projektbeschreibung Kleinprojekt](foerderung/ffg/projektbeschreibung-kleinprojekt.md) nach Vorlage Kapitel 1 bis 7 mit Zielen, Stand der Technik, Risiken, Balkenplan, Arbeitspaketen AP1 bis AP7.
-  - [Checkliste zur Einreichung](foerderung/checkliste-einreichung.md); Grafik [23 Zusammenhänge](diagramme/23_zusammenhaenge_foerderung.png).
+- **Neuer Ordner [funding/](funding/README.md):**
+  - [Technische Gesamtbeschreibung](funding/technische-gesamtbeschreibung.md): Schichten, Komponenten mit Grenzen, interne und externe Schnittstellen mit Standards, Datenflüsse (Bestellung, Partneraufruf, Journal und Siegel, Release und Lieferkette, Simulatortest), Abhängigkeitsmatrix N-01 bis N-08, Netz, Sicherheitsmodell, Technik und Lizenzen, TRL, Abgrenzung der Finanzierung.
+  - Drei NLnet-Anträge auf Englisch, Feld für Feld mit geprüften Zeichengrenzen: [A Restack, Journal mit PQC-Siegeln](funding/nlnet/A-restack-pqc-journal.md) (30.000 €), [B CodeSupply, SBOM/VEX/Nachweise](funding/nlnet/B-codesupply-embedded-sbom-vex.md) (36.000 €), [C Restack, Bank- und Paketsimulatoren](funding/nlnet/C-restack-bank-parcel-simulators.md) (24.000 €).
+  - [FFG-Projektbeschreibung Kleinprojekt](funding/ffg/projektbeschreibung-kleinprojekt.md) nach Vorlage Kapitel 1 bis 7 mit Zielen, Stand der Technik, Risiken, Balkenplan, Arbeitspaketen AP1 bis AP7.
+  - [Checkliste zur Einreichung](funding/checkliste-einreichung.md); Grafik [23 Zusammenhänge](diagrams/23_zusammenhaenge_foerderung.png).
 - Quellen T-40 bis T-45 (NLnet Restack, CodeSupply, Formular, Leitfaden; FFG Kleinprojekt, Vorlage).
 - Neue offene Punkte: O-94 (Artikel vorübergehend nicht bestellbar, A-26), O-95 (Stundensatz Anträge), O-96 (Antragsteller), O-97 (Reihenfolge).
-- `gesamt/erzeugen.sh` nimmt `foerderung/` ins Gesamtdokument auf.
+- `overview/erzeugen.sh` nimmt `funding/` ins Gesamtdokument auf.
 
 ## 1.0.14 – 2026-12-09
 
@@ -268,11 +268,11 @@ Co-Autor: OpenAI Codex im Auftrag von Wolfgang Preier. Kapitel 51 und 52 ergänz
   - Testszenarien RF-01 bis RF-20 in [tests/szenarien.md](tests/szenarien.md).
   - Verweise auf Kap. 47 in Kap. 07, 08, 09, 10, 12, 19, 20, 35, 40, 42; Kap. 17 Woche 9 ergänzt.
 - **Neue offene Punkte** O-91 (Zeitgrenzen), O-92 (Annahme erst nach Zahlung bzw. Freigabe), O-93 (Preisschutz während Freigaben) in Kap. 18.
-- **Neue Dokumentkategorie [Neuheiten](neuheiten/README.md) (Förder-Baukasten):** N-01 gebundene Kasse, N-02 Journal mit hybriden Post-Quanten-Siegeln, N-03 Übergabe mit datenfreiem QR und Passkey, N-04 zweistufige B2B-Freigabe, N-05 Herstellerpflichten-Werkbank, N-06 Simulatoren Bank und Paketdienst, N-07 Rückfall-Vertrag, N-08 lokale KI mit geprüften Werkzeugen. Jedes Dokument einzeln vorlegbar, mit Stand der Technik (Recherche 9.12.2026), TRL, Arbeitspaketen, Risiken und Lizenz.
-- **Neue Buchfassung [„PPCShop einfach erklärt“](buch/README.md):** 20 Kapitel und Glossar, jede Funktion für eine Schulklasse erklärt, mit „Merke“ und Fragen; Anleitung für das E-Book mit Pandoc.
-- **Neues [Quellenverzeichnis](quellen/README.md):** alle Rechtsquellen aus `recht/quellen.tsv` mit Links zu EUR-Lex und RIS, 39 technische Quellen (NIST FIPS 203/204, IETF-RFCs, W3C WebAuthn, PostgreSQL, Stripe, EBICS, ISO 20022, EPC-QR, Peppol, CycloneDX, OpenVEX, SLSA, Reproducible Builds, MCP, TRL u. a.), Regeln für neue Quellen.
+- **Neue Dokumentkategorie [Neuheiten](news/README.md) (Förder-Baukasten):** N-01 gebundene Kasse, N-02 Journal mit hybriden Post-Quanten-Siegeln, N-03 Übergabe mit datenfreiem QR und Passkey, N-04 zweistufige B2B-Freigabe, N-05 Herstellerpflichten-Werkbank, N-06 Simulatoren Bank und Paketdienst, N-07 Rückfall-Vertrag, N-08 lokale KI mit geprüften Werkzeugen. Jedes Dokument einzeln vorlegbar, mit Stand der Technik (Recherche 9.12.2026), TRL, Arbeitspaketen, Risiken und Lizenz.
+- **Neue Buchfassung [„PPCShop einfach erklärt“](book/README.md):** 20 Kapitel und Glossar, jede Funktion für eine Schulklasse erklärt, mit „Merke“ und Fragen; Anleitung für das E-Book mit Pandoc.
+- **Neues [Quellenverzeichnis](sources/README.md):** alle Rechtsquellen aus `legal/quellen.tsv` mit Links zu EUR-Lex und RIS, 39 technische Quellen (NIST FIPS 203/204, IETF-RFCs, W3C WebAuthn, PostgreSQL, Stripe, EBICS, ISO 20022, EPC-QR, Peppol, CycloneDX, OpenVEX, SLSA, Reproducible Builds, MCP, TRL u. a.), Regeln für neue Quellen.
 - Kap. 06: neue Ereignistypen aus Kap. 47 in die Typenliste aufgenommen (u. a. BESTELLUNG_ZURUECKGEZOGEN, BESTELLUNG_ERLOSCHEN, ZAHLUNG_ABGELAUFEN, ERSTATTUNG_AUSGEFUEHRT); vorhandene Namen wiederverwendet (KUNDE_ENTSPERRT, RUECKBUCHUNG_KARTE, PREIS_VEROEFFENTLICHT).
-- `gesamt/erzeugen.sh` nimmt Neuheiten, Buch und Quellenverzeichnis ins Gesamtdokument auf.
+- `overview/erzeugen.sh` nimmt Neuheiten, Buch und Quellenverzeichnis ins Gesamtdokument auf.
 
 ## 1.0.13 – 2026-12-08
 
@@ -308,17 +308,17 @@ Co-Autor: OpenAI Codex im Auftrag von Wolfgang Preier. Kapitel 51 und 52 ergänz
 - **O-87 entschieden:** Stub, virtuelle Bank (EBICS 3.0) und virtueller Paketdienst mit realem Verhalten; Spezifikation in Kap. 31, Szenarien SIM-01 bis SIM-16; Schnittstellen IF-25 (Schwachstellen-Feeds), IF-26 (Meldewege).
 - **Neue offene Punkte:** O-88 Ablage der Simulatoren, O-89 Bedeutung von „DCA“, O-90 Pfand für Mehrwegkisten.
 - **Zeitplan (Kap. 17):** Modulwochen H1 (Herstellerpflichten und Nachweise) und H2 (Verpackung) vor Stufe 1, Planwert jetzt rund 48 Wochen; Woche 1 mit reproduzierbarem Build, eingebetteter SBOM und SLSA-Herkunft; Vorlaufpunkte V-42 bis V-47; Bedingungen für Start 1 erweitert.
-- **Rechtsquellen:** 24 neue EU-Rechtsakte in `recht/quellen.tsv` (jetzt 91), noch herunterzuladen.
+- **Rechtsquellen:** 24 neue EU-Rechtsakte in `legal/quellen.tsv` (jetzt 91), noch herunterzuladen.
 - **Szenarien:** HER-01 bis HER-12, PPW-01 bis PPW-12, LKS-01 bis LKS-14, SIM-01 bis SIM-16.
-- Verweise in 00, 14, 29, README; Hinweis in `gesamt/erzeugen.sh` auf Kapitel 00 bis 46.
+- Verweise in 00, 14, 29, README; Hinweis in `overview/erzeugen.sh` auf Kapitel 00 bis 46.
 
 ## 1.0.9 – 2026-12-08
 
 - Wer: Claude (Opus 5.5), Auftrag von Wolfgang Preier vom 8.12.2026, 03:38 Uhr: sedat prüfen, den ganzen Plan auf Vollständigkeit und Widersprüche durcharbeiten, neue Informationen aus dem Internet holen.
 - **sedat 0.2.10 geprüft (O-61 erledigt, Kap. 28):** 220 Tests grün; S-01 bis S-06 umgesetzt (Limits und Leerlaufgrenze je Route, Upstream-Pools, aktive Gesundheitsprüfung, Wiederholung, Netzfilter, IPv4-in-IPv6 vereinheitlicht). Abweichungen: kein Rate-Limit je Route, keine Gewichte, keine passive Gesundheitsprüfung, kein Austausch zwischen Rechnern (O-86). Verbindliche Regeln für die PPC-Konfiguration (keine Wiederholung schreibender Anfragen, MCP-Strom, Admin-Netzfilter, Webhooks). Kap. 00, 02, 17, 27, Szenarien EIN-07 bis EIN-10.
 - **Widersprüche bereinigt:** Redis aus Kap. 02, 04, 05 (neu: Schema `kurz` in PostgreSQL), 14, 16, 27, 31, 33 und den Tests entfernt; Postausgang-Szenario JOU-06 auf `journal.buchen()` umgestellt; „Datenbank immer verfügbar“ (O-58) in 02 und 27 durch das Ausfallmodell ersetzt; „eigener TLS-Eingang je Dienst“ in 00, 01 (F-16), 02 (Grundsatz 2, ADR-03, Adressen) durch sedat als einzigen Eingang ersetzt; „nie Erstattung über Stripe“ in 00 korrigiert; „Digitaler Zwilling“ überall in „Anlagenverzeichnis“ umbenannt; „jede Änderung mit Passkey“ in 13 und 14 durch die Admin-Stufen ersetzt; CSV-Upload (O-84) in ADR-20; Personal, GISA, Leasing in 01; Datenlöschungs-Sätze in 01 (F-38) und R-10 an O-35 angeglichen; F-11c an Kap. 39; Bereitschaftsknoten D2 in 02 und 16; PWA-Reste in 00 und 04.
-- **Neue Rechtslage (Internet, 8.12.2026):** VerbRÄG 2026 BGBl I 59/2026 (Widerrufsbutton, neue Informationen zu Reparierbarkeit, Ersatzteilen und umweltfreundlichen Lieferoptionen) in 03 und recht/README; Warenreparaturrichtlinie-Umsetzungsgesetz BGBl I 60/2026 (ab 1.10.2026) in recht/README und V-41; Produkthaftungsgesetz 2026 (Entwurf, geplant ab 9.12.2026, Software als Produkt) als V-40 und O-85; KI-VO Art 50 seit 2.8.2026, auch für den KI-Anruf (Kap. 34); Let's Encrypt ohne Client-Authentifizierung, 64 bzw. 45 Tage Laufzeit (Kap. 14); Windows 11 kann X25519MLKEM768 seit 26.5.2026, standardmäßig aus (Kap. 14, O-13); PostgreSQL 18 mit `ssl_groups` (Kap. 05); keine österreichische B2B-E-Rechnungspflicht, ViDA ab 1.7.2030 (unverändert).
-- **Rechtsquellen:** alle 67 Quellen am 8.12.2026 von Wolfgang geladen (MANIFEST.tsv im Drive); recht/README angepasst; O-64 erledigt.
+- **Neue Rechtslage (Internet, 8.12.2026):** VerbRÄG 2026 BGBl I 59/2026 (Widerrufsbutton, neue Informationen zu Reparierbarkeit, Ersatzteilen und umweltfreundlichen Lieferoptionen) in 03 und legal/README; Warenreparaturrichtlinie-Umsetzungsgesetz BGBl I 60/2026 (ab 1.10.2026) in legal/README und V-41; Produkthaftungsgesetz 2026 (Entwurf, geplant ab 9.12.2026, Software als Produkt) als V-40 und O-85; KI-VO Art 50 seit 2.8.2026, auch für den KI-Anruf (Kap. 34); Let's Encrypt ohne Client-Authentifizierung, 64 bzw. 45 Tage Laufzeit (Kap. 14); Windows 11 kann X25519MLKEM768 seit 26.5.2026, standardmäßig aus (Kap. 14, O-13); PostgreSQL 18 mit `ssl_groups` (Kap. 05); keine österreichische B2B-E-Rechnungspflicht, ViDA ab 1.7.2030 (unverändert).
+- **Rechtsquellen:** alle 67 Quellen am 8.12.2026 von Wolfgang geladen (MANIFEST.tsv im Drive); legal/README angepasst; O-64 erledigt.
 - **Übergang bis 2027:** Bankdateien über George statt EBICS (Kap. 08) und Paketetiketten über das Geschäftskundenportal (Kap. 09) als Vorschlag O-87; Szenarien SEP-10, SEP-11; V-04, V-06, V-08 angepasst.
 - **Sicherheit:** Angreifer über das Büro-VPN (Kap. 32, Abschnitt 6) mit eigenem Segment, zweitem Faktor und Audit.
 - **Neue offene Punkte:** O-85 Eigenbau-Geräte (Herstellerpflichten), O-86 mehrere aktive sedat-Knoten, O-87 Übergang bis EBICS und Paketschnittstelle. O-22 (mPAY24) auf „später“.
@@ -340,7 +340,7 @@ Co-Autor: OpenAI Codex im Auftrag von Wolfgang Preier. Kapitel 51 und 52 ergänz
 - **O-54:** PPC hat bereits Mitarbeiter; Betriebsvereinbarung bzw. Zustimmung vor der Nutzung der Zustellseite mit Standort (Kap. 09).
 - **Vorschläge:** Ticketschnittstelle in beide Richtungen (O-24, Kap. 11); Entsperren des Signierdienstes über Clevis/Tang statt virtuellem TPM, mit Erklärung (O-32, Kap. 06).
 - **sedat geprüft (O-61, Kap. 28):** im öffentlichen Stand 0.2.6 vorhanden sind Mehrfachinstanzen, Angriffssperren und geteilte Sperrliste; Upstream-Pools, Gesundheitsprüfung, Limits und Netzfilter je Route sowie Austausch zwischen Rechnern wurden nicht gefunden. Bestätigung durch Wolfgang offen.
-- **Rechtsquellen:** Kennungen NISG 2026 (20013065) und GütbefG 1995 (10007643) in `recht/quellen.tsv` korrigiert (O-64, O-73).
+- **Rechtsquellen:** Kennungen NISG 2026 (20013065) und GütbefG 1995 (10007643) in `legal/quellen.tsv` korrigiert (O-64, O-73).
 - **O-46 entfernt** (betrifft nicht den Shop); Hinweis auf die Website in Kap. 23 entfernt.
 
 ## 1.0.6 – 2026-12-07
@@ -364,12 +364,12 @@ Co-Autor: OpenAI Codex im Auftrag von Wolfgang Preier. Kapitel 51 und 52 ergänz
 - **Zeitplan (17):** Stufen 0–5 nach Abnahmekriterien, Planwert = Modulwochen × 2 (rund 44 Wochen); Rechtsnachprüfungen V-25 bis V-38.
 - **Angepasst:** 00, 01, 02, 03, 04, 05, 06, 07, 08, 09, 10, 11, 12, 13, 14, 16, 18 (O-49, O-58, O-78 bis O-84), 19, 20, 22, 26, 27, 30, 31, 32, 33, 34, 35, 36, 37, 38, README. Alte Aussagen sind durchgestrichen oder mit „Korrektur 1.0.5“ markiert, damit die Geschichte sichtbar bleibt.
 - **Tests:** DSG-01 bis DSG-08, AUS-01 bis AUS-07, HASH-01 bis HASH-03, ZAH-20 bis ZAH-24, PRE-01, PRE-02, ETI-05 bis ETI-07, ADM-20, SIC-01/02/06/09/11, MON-10, KI-13 bis KI-15.
-- **Gesamtdokument:** `gesamt/erzeugen.sh` schreibt relative Links auf den Ort `gesamt/` um, prüft alle Links und den Versionsgleichstand (README, Kapitel 00, CHANGELOG) und kennzeichnet das alte Review 0.4.1 als **historisch**. Das alte Review selbst ist unverändert (Version 0.0.4).
+- **Gesamtdokument:** `overview/erzeugen.sh` schreibt relative Links auf den Ort `overview/` um, prüft alle Links und den Versionsgleichstand (README, Kapitel 00, CHANGELOG) und kennzeichnet das alte Review 0.4.1 als **historisch**. Das alte Review selbst ist unverändert (Version 0.0.4).
 
 ## 1.0.4 – 2026-12-07
 
 - Wer: Claude (Opus 5.5), beauftragt von Wolfgang Preier (7.12.2026, 22:54 Uhr).
-- **Gesamtdokument im Repository:** [`gesamt/shopplan-gesamt.md`](gesamt/shopplan-gesamt.md) mit allen Teilen in einer Datei (README, Kapitel 00 bis 38, Rechtsregister, Review, CHANGELOG), erzeugt mit `gesamt/erzeugen.sh`; wird bei jeder Fassung neu erzeugt. Inhaltlich keine Änderung am Plan.
+- **Gesamtdokument im Repository:** [`overview/shopplan-gesamt.md`](overview/shopplan-gesamt.md) mit allen Teilen in einer Datei (README, Kapitel 00 bis 38, Rechtsregister, Review, CHANGELOG), erzeugt mit `overview/erzeugen.sh`; wird bei jeder Fassung neu erzeugt. Inhaltlich keine Änderung am Plan.
 
 ## 1.0.3 – 2026-12-07
 
@@ -387,7 +387,7 @@ Co-Autor: OpenAI Codex im Auftrag von Wolfgang Preier. Kapitel 51 und 52 ergänz
 - **Servicedienste** (neues Kapitel [37](docs/37-servicedienste-ideen.md)): „PPC Digitaler Zwilling“ (B2B-Abo, Vorschlag 19 €/Monat, Quartalsbericht PDF/A mit Siegel, Angebotsentwürfe), „Zero-Touch-Nachbestellung“ per QR-Etikett am Gerät oder Regal, KI-Angebots-Konfigurator; R-46, R-47, O-70, O-71.
 - **Zustellstaffel** für Kunden ohne eigene Zustellregel: ab 100 € frei bis 30 min, ab 200 € bis 60 min, ab 500 € bis 2,5 h, sonst 50 € je Stunde; Fahrzeit von der Kunden-PLZ nach Pilgersdorf ohne Stau; Anzeige „Meine Zustellregel“ im Kundenkonto; Lesart offen in O-72; LIE-25 bis LIE-29.
 - **Mehrere Läger** (neues Kapitel [38](docs/38-mehrere-laeger-aufwand.md)): Aufwand je Bereich (Eingang bis Qualitätskontrolle), Empfehlung ein eigenes Lager plus Distributoren als externe Läger; LAG-01 bis LAG-06.
-- **Recht:** Stand des Abgleichs im [Rechtsregister](recht/README.md); fehlende Quellen ergänzt (NISG 2026, UrhG § 42b, GütbefG, AZG, ArbVG, AVRAG); neue Pflichten Speichermedienvergütung und Herstellerpflichten bei Bezug aus dem Ausland, AWG bei Entsorgung; **AGB-Vorlagen** von WKO und FEEI in [24](docs/24-rechtstexte.md); O-73 bis O-77, V-23, V-24.
+- **Recht:** Stand des Abgleichs im [Rechtsregister](legal/README.md); fehlende Quellen ergänzt (NISG 2026, UrhG § 42b, GütbefG, AZG, ArbVG, AVRAG); neue Pflichten Speichermedienvergütung und Herstellerpflichten bei Bezug aus dem Ausland, AWG bei Entsorgung; **AGB-Vorlagen** von WKO und FEEI in [24](docs/24-rechtstexte.md); O-73 bis O-77, V-23, V-24.
 - **Zeitplan:** Woche 0 bis 21, sechs Startstufen; Start 3 Zustellung und Live-Verfolgung (W17), Start 4 Verkauf und Firmen (W20), Start 5 Servicedienste (W21); Apps und mPAY24 später.
 
 ## 1.0.1 – 2026-12-06
@@ -425,7 +425,7 @@ Co-Autor: OpenAI Codex im Auftrag von Wolfgang Preier. Kapitel 51 und 52 ergänz
 
 - Wer: Claude (Opus 5.5), beauftragt von Wolfgang Preier (Vorgaben vom 6.12.2026, 15:51 Uhr, und Entscheidung O-53).
 - **sedat 0.2.4** setzt Sicherheits-Header und Antwort-Header je Route: O-47 erledigt, `Cache-Control` über sedat.
-- **Rechtstexte** sind heruntergeladen (Drive, `recht/texte`).
+- **Rechtstexte** sind heruntergeladen (Drive, `legal/texte`).
 - **Journal:** Chargennummer oder ersatzweise Eingangsdatum mit Uhrzeit und Lieferant; neue Ereignisse für Eingangskontrolle, Schadensentscheidung, Bestellfreigabe, Kontolöschung, Zustellungsstorno, Rückgabe per Etikett.
 - **Wareneingangskontrolle** mit Datum, Uhrzeit, Kontrolleur, Anmerkung; bei Schaden RMA, Entsorgung, abgepreist oder unverändert weiterverkaufen (B-Ware mit gesonderter Zustimmung).
 - **Gestehungspreis** = effektiver EK + Zoll + Transport + Paketsteuer; keine Lager- oder internen Kosten.
@@ -471,8 +471,8 @@ Neufassung nach dem [Review 0.0.1](review/shopplan-review.md) und den Entscheidu
 
 ## 0.4.1 – 2026-12-05
 
-- `recht/herunterladen.ps1`: Abbruch „Datei wird von einem anderen Prozess verwendet“ behoben (Sync-Client von Google Drive sperrt MANIFEST.tsv). Manifest wird jetzt einmal am Ende über eine Temp-Datei geschrieben, gesperrte Zugriffe werden wiederholt, ein Manifestfehler löscht keine Downloads mehr. Läuft mit Windows PowerShell 5.1, vorhandene Dateien werden übersprungen (`-Erneut` lädt neu).
-- `recht/herunterladen.sh`: gleiche Logik (Überspringen, `--erneut`, Manifest am Ende).
+- `legal/herunterladen.ps1`: Abbruch „Datei wird von einem anderen Prozess verwendet“ behoben (Sync-Client von Google Drive sperrt MANIFEST.tsv). Manifest wird jetzt einmal am Ende über eine Temp-Datei geschrieben, gesperrte Zugriffe werden wiederholt, ein Manifestfehler löscht keine Downloads mehr. Läuft mit Windows PowerShell 5.1, vorhandene Dateien werden übersprungen (`-Erneut` lädt neu).
+- `legal/herunterladen.sh`: gleiche Logik (Überspringen, `--erneut`, Manifest am Ende).
 
 ## 0.4 – 2026-12-05
 
@@ -490,7 +490,7 @@ Neufassung nach dem [Review 0.0.1](review/shopplan-review.md) und den Entscheidu
 
 ## 0.3 – 2026-12-05
 
-Eigenbau mit SQL Server, Valkey, MAUI-Zustell-App (archiviert unter `archiv/`).
+Eigenbau mit SQL Server, Valkey, MAUI-Zustell-App (archiviert unter `archive/`).
 
 ## 0.2 – 2026-12-05
 

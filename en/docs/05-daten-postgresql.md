@@ -15,7 +15,7 @@ For explanatory notes see 0.4 (archive). In short: Open source without borders, 
 
 ## Schematics and rolls
 
-![Scemas and rolls](../../diagramme/05_datenmodell.png)
+![Scemas and rolls](../../diagrams/05_datenmodell.png)
 
 | Scheme | Contents | Writing rights |
 |---|---|---|

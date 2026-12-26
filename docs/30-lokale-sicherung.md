@@ -13,7 +13,7 @@
 | fremde Abhängigkeiten | crates.io, NuGet, Maven/Gradle, Swift-Pakete | `cargo vendor` je Release, NuGet- und Gradle-Cache, Swift-Pakete als Quellarchiv: **der Build gelingt ohne Internet** |
 | Programme | Release-Builds | signierte Binaries, MSIX, App-Pakete (APK/AAB, IPA-Archiv), SBOM, Prüfsummen |
 | Planungsunterlagen, Zusatzdokumente | Drive-Ordner ShopPlan und PPCShop | Drive-Dateien als Original und als Export (Google Docs als .docx und .md) |
-| Rechtstexte | `recht/texte` (EUR-Lex, RIS) | Dateien mit `MANIFEST.tsv` |
+| Rechtstexte | `legal/texte` (EUR-Lex, RIS) | Dateien mit `MANIFEST.tsv` |
 | Bilder, 3D-Modelle, Videos | Medien-Originale | Ordner `medien/` mit Prüfsummenliste |
 | Werkzeuge | Rust-Toolchain, .NET SDK, Typst, Valhalla-Abbild | Installationspakete in fester Version |
 | Konfiguration der Produktion | Betriebsrepository (privat) | **nur verschlüsselt** (siehe unten) |

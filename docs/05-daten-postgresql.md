@@ -13,7 +13,7 @@ Begründung siehe Fassung 0.4 (Archiv). Kurz: Open Source ohne Grenzen, ausgerei
 
 ## Schemas und Rollen
 
-![Schemas und Rollen](../diagramme/05_datenmodell.png)
+![Schemas und Rollen](../diagrams/05_datenmodell.png)
 
 | Schema | Inhalt | Schreibrecht |
 |---|---|---|

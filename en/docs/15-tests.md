@@ -11,7 +11,7 @@ The complete test concept is located in the folder [`tests/`](../../tests):
 | [test/testclient.md](../tests/testclient.md) | `ppc-testclient` (CLI for CI) and `ppc-test-mcp` (Tools for AI agents) |
 | [tests/ki-pruefprompt.md](../tests/ki-pruefprompt.md) | Prompt for AI-based overall review |
 
-![Test setup](../../diagramme/09_testaufbau.png)
+![Test setup](../../diagrams/09_testaufbau.png)
 
 ## Executive Summary
 

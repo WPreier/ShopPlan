@@ -65,7 +65,7 @@ Traffic light per area:
 **Read:**
 - all 19 chapters in `docs/`
 - `README.md` and `CHANGELOG.md`
-- the legal register (`recht/README.md`, `quellen.tsv`)
+- the legal register (`legal/README.md`, `quellen.tsv`)
 - the BuErf specification and the design of the BuErf bridge
 - the test concept with scenario catalog
 
@@ -166,7 +166,7 @@ Numbering in this document:
 | Nr. | Reference | Findings | Proposal |
 |---|---|---|---|
 | K-01 | `README.md`, `docs/00` | call "Version 0.4 `CHANGELOG.md` leads 0.4.1 | Draw headers to 0.4.1 (only after release) |
-| K-02 | `recht/README.md`, last section | refers to "Phase P0-" which has not been available since 0.4 | ==References== week 1 |
+| K-02 | `legal/README.md`, last section | refers to "Phase P0-" which has not been available since 0.4 | ==References== week 1 |
 | K-03 | `docs/02`, `04`, `11`, README | call ppc-contact from PPCWeb. tannbru is according to its own README the independent successor of this pattern [tested]. | Enter tannbru as contact bridge |
 | K-04 | `docs/03` | "Catalogue pages generate ppc-sitegen from **Same templates**“ wie CurdCMS. CurdCMS plans Scriban (C#, runtime), ppc-sitegen askama (Rust, translated during construction). The same files cannot be both. | Decision E-03 |
 | K-05 | `docs/02` ADR-10, `docs/13` | "Same stack as CurdCMS: WPF. CurdCMS has not established WPF since ADR-003 (1.12.2026) and plans to use four variants in parallel (WPF, Electron, Tauri, Browser) [tested]. | ADR-10 to justify itself (E-04) |

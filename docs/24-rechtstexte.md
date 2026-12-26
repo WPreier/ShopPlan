@@ -1,6 +1,6 @@
 # 24 Rechtstexte
 
-Diese Liste nennt alle Texte, die der Shop braucht. Sie stützt sich auf das Rechtsregister ([recht/](../recht/README.md)), die heruntergeladenen Originaltexte (Drive-Ordner `ShopPlan/recht/texte`, 58 Dateien mit `MANIFEST.tsv`), die Hinweise von WKO und USP zu Onlineshops und den Aufbau vergleichbarer österreichischer IT-Shops. Die Texte werden als Markdown in `inhalte/recht/` versioniert. Jede veröffentlichte Fassung bekommt eine Versionsnummer und ein Gültigkeitsdatum; die Bestellung speichert, welche Fassung galt.
+Diese Liste nennt alle Texte, die der Shop braucht. Sie stützt sich auf das Rechtsregister ([legal/](../legal/README.md)), die heruntergeladenen Originaltexte (Drive-Ordner `ShopPlan/legal/texte`, 58 Dateien mit `MANIFEST.tsv`), die Hinweise von WKO und USP zu Onlineshops und den Aufbau vergleichbarer österreichischer IT-Shops. Die Texte werden als Markdown in `inhalte/legal/` versioniert. Jede veröffentlichte Fassung bekommt eine Versionsnummer und ein Gültigkeitsdatum; die Bestellung speichert, welche Fassung galt.
 
 Entwürfe entstehen im nächsten Schritt (V-12) und werden vor Start 1 von einer Fachperson geprüft (V-09).
 

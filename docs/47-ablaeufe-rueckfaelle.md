@@ -4,7 +4,7 @@ Die in A-09 gezeigte Stripe-Variante ist ein Beispiel für Phase 3. Für Zugäng
 
 > **Neu in 1.0.14 (Vorgabe Wolfgang Preier, 9.12.2026, 00:10):** Jeder Ablauf im Shop wird hier mit seinem **Rückfall** beschrieben: was passiert, wenn der Kunde abbricht, wenn eine Zeit abläuft, wenn ein Fehler auftritt, und wie der Ablauf **ordnungsgemäß abgeschlossen** wird. Die Kasse (A-05) ist das ausführlichste Beispiel, weil sich dort alle Regeln treffen. Die anderen Kapitel beschreiben *was* ein Ablauf tut; dieses Kapitel beschreibt *wie er sauber endet*. Wo sich ein Kapitel und dieses Kapitel widersprechen, gilt dieses Kapitel; der Widerspruch ist ein Fehler und wird in der nächsten Fassung behoben.
 
-![Übersicht der Abläufe](../diagramme/12_ablaeufe_uebersicht.png)
+![Übersicht der Abläufe](../diagrams/12_ablaeufe_uebersicht.png)
 
 ## 1. Begriffe
 
@@ -27,7 +27,7 @@ Die in A-09 gezeigte Stripe-Variante ist ein Beispiel für Phase 3. Für Zugäng
 | **Fehler** | **FE** | Preis hat sich geändert, Bank lehnt ab, Server fällt aus | Unterschieden wird **fachlich** (der Kunde kann etwas tun), **Partner** (Bank, Stripe, Paketdienst) und **technisch** (eigener Dienst). Fachliche Fehler sieht der Kunde mit Lösungsweg; technische nie als Rohtext. |
 | **Ordnungsgemäßer Abschluss** | **OK** | Ware übergeben, Rechnung bezahlt, Daten archiviert | Ein Ablauf ist erst fertig, wenn alle Teilzustände der Auftragsakte ([42](42-geschaeftsregeln-ablaeufe.md), Abschnitt 6) einen Endzustand haben und Reservierungen, Sperren und Fristen aufgeräumt sind. |
 
-![Rückfall-Muster für jeden Ablauf](../diagramme/15_rueckfall_muster.png)
+![Rückfall-Muster für jeden Ablauf](../diagrams/15_rueckfall_muster.png)
 
 ## 2. Grundregeln für jeden Ablauf
 
@@ -74,35 +74,35 @@ Diese Regeln gelten immer. Bei den einzelnen Abläufen steht nur noch, was davon
 
 | Nr. | Ablauf | Auslöser | Ergebnis | Hauptkapitel | Grafik |
 |---|---|---|---|---|---|
-| A-01 | Registrierung | Kunde füllt Formular aus | Konto (unbestätigt) | [20](20-kundenkonto.md) | [12](../diagramme/12_ablaeufe_uebersicht.png) |
-| A-02 | Kontobestätigung | Kunde wählt Weg (Admin, WhatsApp, UID, KI-Anruf) | Konto bestätigt | [35](35-verkauf-firmenfunktionen.md) | [12](../diagramme/12_ablaeufe_uebersicht.png) |
+| A-01 | Registrierung | Kunde füllt Formular aus | Konto (unbestätigt) | [20](20-kundenkonto.md) | [12](../diagrams/12_ablaeufe_uebersicht.png) |
+| A-02 | Kontobestätigung | Kunde wählt Weg (Admin, WhatsApp, UID, KI-Anruf) | Konto bestätigt | [35](35-verkauf-firmenfunktionen.md) | [12](../diagrams/12_ablaeufe_uebersicht.png) |
 | A-03 | Anmeldung und Sitzung | Kunde meldet sich an | Sitzung | [20](20-kundenkonto.md), [14](14-sicherheit-pqc.md) | – |
-| A-04 | Warenkorb | Artikel hinzufügen | geprüfter Warenkorb | [35](35-verkauf-firmenfunktionen.md), [42](42-geschaeftsregeln-ablaeufe.md) | [13](../diagramme/13_kasse_ablauf.png) |
-| **A-05** | **Kasse (Checkout)** mit Prüfkette K-01 bis K-20 | „Zur Kasse“ | Bestellung eingegangen | dieses Kapitel | [13](../diagramme/13_kasse_ablauf.png), [14](../diagramme/14_kasse_preisaenderung.png) |
-| A-06 | Bestellung annehmen | Bestellbutton | Auftrag angenommen oder erloschen | [42](42-geschaeftsregeln-ablaeufe.md) | [16](../diagramme/16_bestellung_zustaende.png) |
-| A-07 | Firmenfreigabe (Budget) | Budget überschritten oder Budget 0 | freigegeben oder abgelehnt | [35](35-verkauf-firmenfunktionen.md) | [18](../diagramme/18_freigaben.png) |
-| A-08 | PPC-Bestellfreigabe (Bestellgrenze) | kumulierte Grenze überschritten | freigegeben oder abgelehnt | [08](08-zahlung.md) | [18](../diagramme/18_freigaben.png) |
-| A-09 | Online-Zahlung gemäß [53](53-vertriebsphasen.md) | Kreditkarte (Firmen) oder Karte, Klarna, PayPal (Private) über Stripe je Phase | Zahlung eingegangen | [08](08-zahlung.md) | [17](../diagramme/17_zahlung_online.png) |
-| A-10 | Überweisung, Vorkasse und Rechnung | Bestellung mit Überweisung | Zahlung gutgeschrieben | [08](08-zahlung.md) | [17](../diagramme/17_zahlung_online.png) |
+| A-04 | Warenkorb | Artikel hinzufügen | geprüfter Warenkorb | [35](35-verkauf-firmenfunktionen.md), [42](42-geschaeftsregeln-ablaeufe.md) | [13](../diagrams/13_kasse_ablauf.png) |
+| **A-05** | **Kasse (Checkout)** mit Prüfkette K-01 bis K-20 | „Zur Kasse“ | Bestellung eingegangen | dieses Kapitel | [13](../diagrams/13_kasse_ablauf.png), [14](../diagrams/14_kasse_preisaenderung.png) |
+| A-06 | Bestellung annehmen | Bestellbutton | Auftrag angenommen oder erloschen | [42](42-geschaeftsregeln-ablaeufe.md) | [16](../diagrams/16_bestellung_zustaende.png) |
+| A-07 | Firmenfreigabe (Budget) | Budget überschritten oder Budget 0 | freigegeben oder abgelehnt | [35](35-verkauf-firmenfunktionen.md) | [18](../diagrams/18_freigaben.png) |
+| A-08 | PPC-Bestellfreigabe (Bestellgrenze) | kumulierte Grenze überschritten | freigegeben oder abgelehnt | [08](08-zahlung.md) | [18](../diagrams/18_freigaben.png) |
+| A-09 | Online-Zahlung gemäß [53](53-vertriebsphasen.md) | Kreditkarte (Firmen) oder Karte, Klarna, PayPal (Private) über Stripe je Phase | Zahlung eingegangen | [08](08-zahlung.md) | [17](../diagrams/17_zahlung_online.png) |
+| A-10 | Überweisung, Vorkasse und Rechnung | Bestellung mit Überweisung | Zahlung gutgeschrieben | [08](08-zahlung.md) | [17](../diagrams/17_zahlung_online.png) |
 | A-11 | SEPA-Lastschrift (Mandat, Einzug, Rücklastschrift) | Mandat, fällige Forderung | Einzug gutgeschrieben | [08](08-zahlung.md) | – |
-| A-12 | Kundenguthaben | Gutschrift, Überzahlung | ausgezahlt oder verrechnet | [10](10-rueckgaben-guthaben.md) | [19](../diagramme/19_rueckgabe_erstattung.png) |
+| A-12 | Kundenguthaben | Gutschrift, Überzahlung | ausgezahlt oder verrechnet | [10](10-rueckgaben-guthaben.md) | [19](../diagrams/19_rueckgabe_erstattung.png) |
 | A-13 | Beschaffung beim Distributor | Auftrag ohne eigenen Bestand | Ware unterwegs | [07](07-import-preis.md), [42](42-geschaeftsregeln-ablaeufe.md) | – |
 | A-14 | Wareneingang und Eingangskontrolle | Lieferung kommt an | Bestand gebucht | [07](07-import-preis.md) | – |
 | A-15 | Zustellung mit eigener Tour | Ware bereit, Lieferart Zustellung | übergeben | [09](09-lieferung.md) | – |
 | A-16 | Paketversand | Ware bereit, Lieferart Paket | zugestellt | [09](09-lieferung.md) | – |
 | A-17 | Rechnung und E-Rechnung | Lieferung bzw. Leistung | Rechnung zugestellt | [12](12-buchfuehrung-bmd.md) | – |
-| A-18 | Widerruf (Rücktritt nach FAGG) | Widerrufsbutton, Mail, Brief | Rücktritt erfasst | [10](10-rueckgaben-guthaben.md) | [19](../diagramme/19_rueckgabe_erstattung.png) |
-| A-19 | Rückgabe und Reklamation | Kunde meldet Rückgabe | Ware zurück, geprüft | [10](10-rueckgaben-guthaben.md) | [19](../diagramme/19_rueckgabe_erstattung.png) |
-| A-20 | Erstattung | Rücktritt, Rückgabe, Storno nach Zahlung | Geld beim Kunden | [08](08-zahlung.md), [42](42-geschaeftsregeln-ablaeufe.md) | [19](../diagramme/19_rueckgabe_erstattung.png) |
-| A-21 | Mahnung und Kundensperre | Forderung fällig und offen | bezahlt, gesperrt oder abgeschrieben | [08](08-zahlung.md) | [20](../diagramme/20_mahnung_sperre.png) |
-| A-22 | Abo und Hosting: Abschluss, Abrechnung, Änderung, Kündigung | Vertrag | Vertrag beendet | [19](19-abos-hosting.md) | [21](../diagramme/21_vertrag_abo.png) |
+| A-18 | Widerruf (Rücktritt nach FAGG) | Widerrufsbutton, Mail, Brief | Rücktritt erfasst | [10](10-rueckgaben-guthaben.md) | [19](../diagrams/19_rueckgabe_erstattung.png) |
+| A-19 | Rückgabe und Reklamation | Kunde meldet Rückgabe | Ware zurück, geprüft | [10](10-rueckgaben-guthaben.md) | [19](../diagrams/19_rueckgabe_erstattung.png) |
+| A-20 | Erstattung | Rücktritt, Rückgabe, Storno nach Zahlung | Geld beim Kunden | [08](08-zahlung.md), [42](42-geschaeftsregeln-ablaeufe.md) | [19](../diagrams/19_rueckgabe_erstattung.png) |
+| A-21 | Mahnung und Kundensperre | Forderung fällig und offen | bezahlt, gesperrt oder abgeschrieben | [08](08-zahlung.md) | [20](../diagrams/20_mahnung_sperre.png) |
+| A-22 | Abo und Hosting: Abschluss, Abrechnung, Änderung, Kündigung | Vertrag | Vertrag beendet | [19](19-abos-hosting.md) | [21](../diagrams/21_vertrag_abo.png) |
 | A-23 | Angebot (Anfrage, Erstellung, Annahme) | „Angebot anfordern“ | Angebot angenommen oder abgelaufen | [35](35-verkauf-firmenfunktionen.md) | – |
 | A-24 | Schnellbestellung (Mail, CSV, API) | Mail, Datei, API-Aufruf | Warenkorb-Entwurf | [35](35-verkauf-firmenfunktionen.md) | – |
-| A-25 | Import und Preisänderung | Preisliste des Distributors | neuer Preis veröffentlicht | [07](07-import-preis.md) | [06](../diagramme/06_import_preis.png) |
-| A-26 | Manuelle Preisfreigabe | Preis außerhalb der Schutzregel | freigegeben oder verworfen | [07](07-import-preis.md), [41](41-architektur-sicherheit-pruefung.md) | [06](../diagramme/06_import_preis.png) |
-| A-27 | Monatsabschluss und Übergabe an die Steuerberatung | Monatsende | BuErf-Paket übergeben | [12](12-buchfuehrung-bmd.md) | [08](../diagramme/08_bmd_uebergabe.png) |
+| A-25 | Import und Preisänderung | Preisliste des Distributors | neuer Preis veröffentlicht | [07](07-import-preis.md) | [06](../diagrams/06_import_preis.png) |
+| A-26 | Manuelle Preisfreigabe | Preis außerhalb der Schutzregel | freigegeben oder verworfen | [07](07-import-preis.md), [41](41-architektur-sicherheit-pruefung.md) | [06](../diagrams/06_import_preis.png) |
+| A-27 | Monatsabschluss und Übergabe an die Steuerberatung | Monatsende | BuErf-Paket übergeben | [12](12-buchfuehrung-bmd.md) | [08](../diagrams/08_bmd_uebergabe.png) |
 | A-28 | Mitteilungen (Mail, Konto, WhatsApp) | jedes Ereignis mit Mitteilung | zugestellt oder Aufgabe | [11](11-support-nachverfolgung.md), [42](42-geschaeftsregeln-ablaeufe.md) | – |
-| A-29 | Schreibstopp und Wechsel des Schreibknotens | D2 nicht synchron, D1 ausgefallen | wieder schreibfähig | [40](40-ausfallmodell-integritaet.md) | [22](../diagramme/22_schreibstopp.png) |
+| A-29 | Schreibstopp und Wechsel des Schreibknotens | D2 nicht synchron, D1 ausgefallen | wieder schreibfähig | [40](40-ausfallmodell-integritaet.md) | [22](../diagrams/22_schreibstopp.png) |
 | A-30 | Release und Rückfall auf die Vorversion | erster Dienstag im Monat | neue Version läuft | [36](36-release-zyklus-rueckfall.md) | – |
 | A-31 | Reklamation beim Lieferanten (RMA) | Defekt | Gutschrift, Tausch oder Ablehnung | [10](10-rueckgaben-guthaben.md) | – |
 | A-32 | Datenlöschung und Aufbewahrung | Frist erreicht, Antrag | gelöscht oder gesperrt | [39](39-datenklassen-loeschung.md) | – |
@@ -178,7 +178,7 @@ Der Warenkorb ist **noch kein Geschäftsvorfall**. Er gehört **zur Sitzung** (T
 
 ## 6. A-05 Kasse (Checkout) im Detail
 
-![Ablauf der Kasse](../diagramme/13_kasse_ablauf.png)
+![Ablauf der Kasse](../diagrams/13_kasse_ablauf.png)
 
 Die Kasse ist der Ort, an dem aus einem unverbindlichen Warenkorb eine verbindliche Bestellung wird. Deshalb gilt hier die Regel G-08 („neu prüfen statt vertrauen“) besonders streng. Zwischen dem Öffnen der Kasse und dem Klick auf „Zahlungspflichtig bestellen“ können Minuten oder Stunden vergehen. In dieser Zeit kann sich ändern:
 
@@ -242,7 +242,7 @@ Jeder Schritt liefert eines von fünf Ergebnissen:
 
 **Wichtig bei Preissenkungen:** Ein niedrigerer Artikelpreis ist nicht immer günstiger für den Kunden. Fällt der Warenwert dadurch unter 100 €, wechselt die Lieferart von „Zustellung frei“ auf „Paket 25 € + 10 €/kg“ (K-12, K-14), und der Gesamtbetrag kann **steigen**. Deshalb entscheidet nicht der einzelne Preis, sondern der **Gesamtbetrag und jede einzelne Kostenzeile**: Steigt irgendeine Zeile oder der Gesamtbetrag, braucht es eine Bestätigung; sinkt alles, genügt ein Hinweis.
 
-![Preisänderung in der Kasse](../diagramme/14_kasse_preisaenderung.png)
+![Preisänderung in der Kasse](../diagrams/14_kasse_preisaenderung.png)
 
 ### 6.3 Preisänderung in der Kasse: was der Kunde sieht und tun kann
 
@@ -306,7 +306,7 @@ Die Eingangsbestätigung ist **noch keine Annahme** ([42](42-geschaeftsregeln-ab
 
 ## 7. A-06 Bestellung annehmen
 
-![Zustände einer Bestellung](../diagramme/16_bestellung_zustaende.png)
+![Zustände einer Bestellung](../diagrams/16_bestellung_zustaende.png)
 
 Nach dem Bestellbutton hat die Bestellung den Vertragszustand **eingegangen**. Ob und wann sie **angenommen** wird, hängt von Freigaben und Zahlart ab (**entschieden 9.12.2026, O-92**):
 
@@ -337,7 +337,7 @@ Bis zur Annahme ist die Bestellung ein **Angebot des Kunden**. Das macht den Abb
 
 ## 8. Freigaben: A-07 Firmenfreigabe und A-08 PPC-Bestellfreigabe
 
-![Freigaben](../diagramme/18_freigaben.png)
+![Freigaben](../diagrams/18_freigaben.png)
 
 Beide Freigaben sind **getrennt**: Die Firmenfreigabe schützt den Kunden vor eigenen Mitarbeitern (Budget), die PPC-Freigabe schützt PPC vor zu großem offenem Risiko (Bestellgrenze). Braucht eine Bestellung beide, wird zuerst die Firmenfreigabe eingeholt; erst danach fragt ppc-core PPC, damit Wolfgang nichts prüft, was die Firma ohnehin ablehnt.
 
@@ -369,7 +369,7 @@ Beide Freigaben sind **getrennt**: Die Firmenfreigabe schützt den Kunden vor ei
 
 ## 9. Zahlung: A-09 bis A-12
 
-![Online-Zahlung und Überweisung](../diagramme/17_zahlung_online.png)
+![Online-Zahlung und Überweisung](../diagrams/17_zahlung_online.png)
 
 ### A-09 Online-Zahlung über Stripe
 
@@ -503,7 +503,7 @@ Beide Freigaben sind **getrennt**: Die Firmenfreigabe schützt den Kunden vor ei
 
 ## 13. Rückabwicklung: A-18 Widerruf, A-19 Rückgabe, A-20 Erstattung, A-31 RMA
 
-![Rückgabe und Erstattung](../diagramme/19_rueckgabe_erstattung.png)
+![Rückgabe und Erstattung](../diagrams/19_rueckgabe_erstattung.png)
 
 ### A-18 Widerruf (Rücktritt nach FAGG)
 
@@ -550,7 +550,7 @@ Beide Freigaben sind **getrennt**: Die Firmenfreigabe schützt den Kunden vor ei
 
 ## 14. A-21 Mahnung und Kundensperre
 
-![Mahnung und Sperre](../diagramme/20_mahnung_sperre.png)
+![Mahnung und Sperre](../diagrams/20_mahnung_sperre.png)
 
 **Schritte:** Fälligkeit → Tag 3 freundliche Erinnerung → Tag 14 1. Mahnung → Tag 28 2. Mahnung mit Ankündigung der Sperre → Tag 35 Kundensperre (Bestellstopp, bei Verträgen Leistungssperre nach [19](19-abos-hosting.md)) → danach Inkasso oder Abschreibung nach Entscheidung des Admins ([08](08-zahlung.md)).
 
@@ -567,7 +567,7 @@ Eine Kundensperre wirkt sofort auf alle offenen Kassen (K-01) und auf Bestellung
 
 ## 15. A-22 Abo und Hosting
 
-![Vertrag: Abo und Hosting](../diagramme/21_vertrag_abo.png)
+![Vertrag: Abo und Hosting](../diagrams/21_vertrag_abo.png)
 
 **Schritte:** Abschluss im Shop (Artikel mit Vertragsvorlage) oder per Angebot → bei Privat Zustimmung zum vorzeitigen Beginn → Vertragsbestätigung PDF/A → tägliche Abrechnung → Verlängerung, Änderung, Kündigung → Ende mit Datenrückgabe ([19](19-abos-hosting.md)).
 
@@ -644,7 +644,7 @@ Alle drei Wege erzeugen **nur einen Warenkorb-Entwurf**; bestellt wird immer in 
 
 ### A-29 Schreibstopp und Wechsel des Schreibknotens
 
-![Schreibstopp](../diagramme/22_schreibstopp.png)
+![Schreibstopp](../diagrams/22_schreibstopp.png)
 
 Ist der synchrone Standby D2 länger als 60 s nicht synchron, stoppt D1 das Schreiben ([40](40-ausfallmodell-integritaet.md)). Für Kunden gilt G-07. Der Wechsel auf D2 erfolgt **manuell** mit Abschottung (Fencing) und neuer Generationsnummer.
 

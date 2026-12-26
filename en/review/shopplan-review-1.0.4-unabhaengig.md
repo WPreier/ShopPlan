@@ -45,7 +45,7 @@ Do not start again, but create a correction version 1.0.5. Evaluation (qualitati
 | RV-027 | 34 | AI optional, structured audit, RAG, data protection, prompt injection | Agreed | 41 §10 |
 | RV-028 | 24, right | Legal verifications | Agreed | Table 41 §11, test points V-25 to V-38 (17) |
 | RV-029 | 37 | "Digital Twin" is an installation directory; Status Grey | Agreed | Rename, date and source status (42 §10, 37) |
-| RV-030 | total, review | Relative links in the overall document wrong; old review not recognizable as historical | Agreed | `gesamt/erzeugen.sh` rewrites paths, checks links and versions, marks the old review as historical |
+| RV-030 | total, review | Relative links in the overall document wrong; old review not recognizable as historical | Agreed | `overview/erzeugen.sh` rewrites paths, checks links and versions, marks the old review as historical |
 
 ## Smaller disagreements
 

@@ -72,7 +72,7 @@ Das Letzte ist auch für die Produkthaftung wichtig: Der Händler haftet, wenn e
 
 ## Technische Absicherung
 
-![Schutz des Journals](../diagramme/06_journal_integritaet.png)
+![Schutz des Journals](../diagrams/06_journal_integritaet.png)
 
 **Ebene 1: Rechte und Trigger in PostgreSQL.** Der folgende historische Testaufbau illustriert die Schutzidee. Maßgeblich für den produktiven Schreibweg sind O-79 und PPCShop `migrationen/0001_journal.sql`.
 

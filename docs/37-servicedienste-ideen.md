@@ -61,7 +61,7 @@ Fremdgeräte stehen in der Geräteakte getrennt von den bei PPC gekauften Gerät
 |---|---|
 | Vertrag | Software-Abo im Sinn von [19](19-abos-hosting.md), nur für Firmen (B2B), monatlich kündbar zum Quartalsende (Vorschlag), Abrechnung über SEPA-B2B-Lastschrift oder Rechnung |
 | Bedingungen | neuer Rechtstext **R-46 „Besondere Bedingungen Anlagenverzeichnis“**: Bericht ist eine Information auf Basis der verfügbaren Herstellerangaben, **keine** Bestätigung der NIS-2-Konformität, keine Haftung für falsche Herstellerangaben; Daten des Kunden (vom Kunden eingetragene Geräte) sind Auftragsverarbeitung, soweit Personendaten (Benutzernamen) enthalten sind → AVV (R-25) |
-| NIS-2 | PPC selbst ist voraussichtlich nicht erfasst (Kleinstunternehmen, [recht/](../recht/README.md)); Kunden, die unter das **NISG 2026** fallen (in Kraft seit 1.10.2026), brauchen ein Verzeichnis ihrer Anlagen und ein Schwachstellen- und Patchmanagement. Der Bericht ist dafür ein Baustein, nicht die ganze Pflicht. So wird er beworben. |
+| NIS-2 | PPC selbst ist voraussichtlich nicht erfasst (Kleinstunternehmen, [legal/](../legal/README.md)); Kunden, die unter das **NISG 2026** fallen (in Kraft seit 1.10.2026), brauchen ein Verzeichnis ihrer Anlagen und ein Schwachstellen- und Patchmanagement. Der Bericht ist dafür ein Baustein, nicht die ganze Pflicht. So wird er beworben. |
 | Datenschutz | Gerätedaten mit Benutzer- oder Standortangaben sind Personendaten des Kunden; Verarbeitung nur für den Bericht; Löschung mit Vertragsende plus 90 Tage, Belege bleiben |
 
 ### Aufwand

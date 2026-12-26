@@ -29,8 +29,8 @@
 | **Conformity** | as soon as necessary (from 11.12.2027): EU declaration of conformity per product, reference to technical documentation | `oeffentlich/konformitaet/` |
 | **Labelling and seals** | what every label in the shop means (CE, WEEE-Tonne, battery, energy label, charger pictogram, shelf life label), which seals PPC (journal tag seal, quality label), how to check it (ppc-verify) | `oeffentlich/kennzeichnung.md` |
 | **Journal seal** | all public day seals with test instructions ([06](06-journal.md)) | ppc-ledger |
-| **Legal basis** | **only references**: Short name, location, link to the original source (EUR-Lex with CELEX, RIS with legal number), state of call, SHA-256 of the retrieved text; no copy of the texts | `recht/quellen.tsv`, `texte/MANIFEST.tsv` |
-| **Own legal texts** | GTC, withdrawal notice, privacy policy etc. are in public in the shop anyway; here with all previous versions and date | `inhalte/recht/` |
+| **Legal basis** | **only references**: Short name, location, link to the original source (EUR-Lex with CELEX, RIS with legal number), state of call, SHA-256 of the retrieved text; no copy of the texts | `legal/quellen.tsv`, `texte/MANIFEST.tsv` |
+| **Own legal texts** | GTC, withdrawal notice, privacy policy etc. are in public in the shop anyway; here with all previous versions and date | `inhalte/legal/` |
 | **Cryptography** | the method used per compound, the proportion of classical relapsed compounds (from [14](14-sicherheit-pqc.md)), public signature key | Key figures |
 | **Operating condition** | Link to the status page ([33](33-ueberwachung-statusseite.md)) | – |
 

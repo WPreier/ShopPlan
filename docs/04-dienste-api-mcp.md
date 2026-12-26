@@ -27,7 +27,7 @@ Eine Sicherheitskorrektur in sedat oder `sedat-kern` kommt mit einem Versionsspr
 5. Seiten mit Daten (Konto, Warenkorb, Kasse, Bestätigung) rendert ppc-edge serverseitig mit askama im Rahmenlayout ([03](03-webseiten-seda.md)).
 6. Jeder Ablauf hat einen definierten Abbruch, eine Zeitgrenze und einen Fehlerfall mit ordnungsgemäßem Abschluss ([47](47-ablaeufe-rueckfaelle.md)).
 
-![Weg einer Bestellung](../diagramme/02_anfragefluss.png)
+![Weg einer Bestellung](../diagrams/02_anfragefluss.png)
 
 ## ppc-edge: Module und Endpunkte
 

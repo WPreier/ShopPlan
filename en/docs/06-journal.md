@@ -74,7 +74,7 @@ The last is also important for product liability: the dealer is liable if he can
 
 ## Technical protection
 
-![Protection of the Journal](../../diagramme/06_journal_integritaet.png)
+![Protection of the Journal](../../diagrams/06_journal_integritaet.png)
 
 **Level 1: Rights and triggers in PostgreSQL.** The following historical test setup illustrates the protection idea. The most important factor for the productive write path are O-79 and PPCShop `migrationen/0001_journal.sql`.
 

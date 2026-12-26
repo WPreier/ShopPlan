@@ -167,7 +167,7 @@ Per device stand **Date and source of the last test** and separately: manufactur
 | 11 | `sent` as delivered | Section 8 |
 | 12 | 7 years for everything | Chapter 39 (per document type, OSS 10 years) |
 | 12 | PDF/A and E-bill equalized | Chapter 40 (one data model, separate tests) |
-| 17 | Week 0 calls old plan version | Version specification only in README; `gesamt/erzeugen.sh` Checks balance |
+| 17 | Week 0 calls old plan version | Version specification only in README; `overview/erzeugen.sh` Checks balance |
 | 22 | GPS without DSFA | DSFA for delivery with site becomes mandatory before start 3 (V-30) |
 | 26 | Total test before each rollout against cap. 36 | Chapter 26 refers to Chapter 41, Section 7 (Examination by area) |
 | 26 | Apps in the Overall Test | App tests rest until apps are built |

@@ -43,7 +43,7 @@ Nicht neu beginnen, sondern eine Korrekturfassung 1.0.5 erstellen. Bewertung (qu
 | RV-027 | 34 | KI optional, strukturierte Prüfung, RAG, Datenschutz, Prompt-Injection | zugestimmt | 41 §10 |
 | RV-028 | 24, recht | Rechtliche Nachprüfungen | zugestimmt | Tabelle 41 §11, Prüfpunkte V-25 bis V-38 (17) |
 | RV-029 | 37 | „Digitaler Zwilling“ ist ein Anlagenverzeichnis; Status Grau | zugestimmt | Umbenennung, Status mit Datum und Quelle (42 §10, 37) |
-| RV-030 | gesamt, review | Relative Links im Gesamtdokument falsch; altes Review nicht als historisch erkennbar | zugestimmt | `gesamt/erzeugen.sh` schreibt Pfade um, prüft Links und Versionen, markiert das alte Review als historisch |
+| RV-030 | gesamt, review | Relative Links im Gesamtdokument falsch; altes Review nicht als historisch erkennbar | zugestimmt | `overview/erzeugen.sh` schreibt Pfade um, prüft Links und Versionen, markiert das alte Review als historisch |
 
 ## Kleinere Unstimmigkeiten
 

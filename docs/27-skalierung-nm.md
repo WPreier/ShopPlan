@@ -93,7 +93,7 @@ Reihenfolge kommt nie aus der Uhr eines Knotens, sondern aus der Datenbank (Sequ
 
 Szenarien: SKA-01 bis SKA-06 in [tests/szenarien.md](../tests/szenarien.md).
 
-![Skalierung n:m](../diagramme/10_skalierung.png)
+![Skalierung n:m](../diagrams/10_skalierung.png)
 
 Für externe Versandaufträge gilt AP-11 in [55](55-technik-phase-1.md). Begrenzte Versuche, nächster Termin, Ablauf des Bearbeitungsrechts, Abgleich unklarer Ergebnisse und Aufgabenliste für dauerhafte Fehler sind mit JOB-01/02 abzunehmen.
 

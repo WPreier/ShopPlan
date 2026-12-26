@@ -9,7 +9,7 @@ Das vollständige Testkonzept liegt im Ordner [`tests/`](../tests/):
 | [tests/testclient.md](../tests/testclient.md) | `ppc-testclient` (CLI für CI) und `ppc-test-mcp` (Werkzeuge für KI-Agenten) |
 | [tests/ki-pruefprompt.md](../tests/ki-pruefprompt.md) | Prompt für die KI-gestützte Gesamtprüfung |
 
-![Testaufbau](../diagramme/09_testaufbau.png)
+![Testaufbau](../diagrams/09_testaufbau.png)
 
 ## Kurzfassung
 

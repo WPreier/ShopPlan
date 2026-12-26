@@ -63,7 +63,7 @@
 | O-61 | ~~sedat-extension to n:m-proxy~~ **Done at 8.12.2026:** tested at the time 0.2.10, current reference level 0.3.1, 220 tests green; S-01 to S-06 implemented, deviations and rules for the PPC configuration in chapter 28; rest see O-86 | Wolfgang Preier | Done |
 | O-62 | ~~Hosting as a service~~ **clarified 6.12.2026:** stays in the shop; calculation **Later** | Wolfgang Preier | Later |
 | O-63 | ~~Externe VM~~ **Decided 8.12.2026:** available, PPC has its own external server; status page and samples run there | – | Done |
-| O-64 | Recharge new sources of law **Done at 8.12.2026:** Corrections (NISG 2026: 20013065, GütbefG 1995: 10007643), texts downloaded by Wolfgang (Drive ShopPlan/recht/texts) | Wolfgang Preier (script) | Done |
+| O-64 | Recharge new sources of law **Done at 8.12.2026:** Corrections (NISG 2026: 20013065, GütbefG 1995: 10007643), texts downloaded by Wolfgang (Drive ShopPlan/legal/texts) | Wolfgang Preier (script) | Done |
 | O-65 | AI-VM: the AI remains local, with or without GPU; **Later** (8.12.2026) | internal | Later |
 | O-66 | Comparisons: **not in the first version, prepared for the next version** (8.12.2026, 22:31); data from the start in the catalogue, design of the display still voting | Wolfgang Preier | Next version |
 | O-67 | Vouchers: Multipurpose or One-purpose voucher, booking and VAT | Tax advice | V-01 |
@@ -94,15 +94,15 @@
 | O-92 | ==References====External links== Release~~ **Decided 9.12.2026:** yes; customers with **Immediate acceptance** (Immediate automatic acceptance on account or SEPA collection after confirmation of GTC, ARA note, electronic delivery) ([47](47-ablaeufe-rueckfaelle.md), A-06) | – | Done |
 | O-93 | ~~Price protection during clearance~~ **Decided 9.12.2026:** Price is fixed with the order button and does not change until release ([47](47-ablaeufe-rueckfaelle.md), A-07) | – | Done |
 | O-94 | ~~Article temporarily not available~~~ **Decided 9.12.2026, 13:33:** Yes; page "Open points" with ticket for all admin decisions, stock rules per item, supplier categories and automatic replacement choice ([48](48-admin-aufgaben-lager-lieferanten.md)) | – | Done |
-| O-95 | ~~hour rate in NLnet applications~~~ **decided 9.12.2026: 75 €/h** ([referred to as](../foerderung/README.md)) | – | Done |
-| O-96 | Applicants per funding programme **Decided 9.12.2026:** The two companies belong to Wolfgang Preier. Proposal: NLnet via the individual company (there is and is running PPCShop); FFG via the company that is eligible according to the initial interview and bears development and costs ([Checklist](../foerderung/checkliste-einreichung.md)) | – | Done |
+| O-95 | ~~hour rate in NLnet applications~~~ **decided 9.12.2026: 75 €/h** ([referred to as](../funding/README.md)) | – | Done |
+| O-96 | Applicants per funding programme **Decided 9.12.2026:** The two companies belong to Wolfgang Preier. Proposal: NLnet via the individual company (there is and is running PPCShop); FFG via the company that is eligible according to the initial interview and bears development and costs ([Checklist](../funding/checkliste-einreichung.md)) | – | Done |
 | O-97 | Order of applications **Decided 9.12.2026:** NLnet A, B, C to 3.1.2027, then FFG; **replaced by O-103** | – | Done |
 | O-98 | Recognize the end of the session **Decided 9.12.2026, 02:17:** Farewell signal when leaving the page and no follow-up request within 2 min → end; without signal end after **1 h** without life signs; maximum 12 h ([47](47-ablaeufe-rueckfaelle.md), A-03) | – | Done |
 | O-99 | ~~Calculation with the supplier that the selection rule would choose with categories~~ **decided 9.12.2026, 14:04: accepted** ([48](48-admin-aufgaben-lager-lieferanten.md)) | – | Done |
 | O-100 | ~~Customer does not choose within 14 days: line remains cancelled, repayment (company on request credit)~~~ **decided 9.12.2026, 14:04: accepted** ([48](48-admin-aufgaben-lager-lieferanten.md)) | – | Done |
 | O-101 | ~~no automatic reorder at minimum stock to start, later on turn on each item~~ **decided 9.12.2026, 14:04: accepted** ([48](48-admin-aufgaben-lager-lieferanten.md)) | – | Done |
 | O-102 | Offer seal services themselves **Decided 9.12.2026, 23:31:** There is no free, secure open source service, builds and operates PPC itself ("PPC seal", [49](49-siegeldienste-vertraege.md) Section 6); contributions W-1 to W-6 | – | Done |
-| O-103 | Support after NLnet has been abolished **Decided 10.12.2026, 01:26:** only FLOSS/fund (`funding.json`), otherwise own financing; NLnet lapsed due to AI policy ([foerderung/foerderlandschaft.md](../foerderung/foerderlandschaft.md)) | – | Done |
+| O-103 | Support after NLnet has been abolished **Decided 10.12.2026, 01:26:** only FLOSS/fund (`funding.json`), otherwise own financing; NLnet lapsed due to AI policy ([funding/foerderlandschaft.md](../funding/foerderlandschaft.md)) | – | Done |
 | O-104 | ~~CRADiPa as own service or library~~~ **Decided 10.12.2026, 01:50 (Wolfgang Preier):** ([50])](50-cradipa-anbindung.md)) | – | Done |
 | O-105 | ~~Ablage des Vertrags PPCShop ↔ CRADiPa~~ **Decided 10.12.2026, 01:50 (Wolfgang Preier):** PPCShop `docs/schnittstellen/cradipa.md`"CRADiPa refers to this | – | Done |
 | O-106 | Part of Chapters 44 to 46 to CRADiPa **Decided 10.12.2026, 01:50 (Wolfgang Preier):** yes, as in [50](50-cradipa-anbindung.md) Section 2 | – | Done |

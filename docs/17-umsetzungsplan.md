@@ -1,6 +1,6 @@
 # 17 Umsetzungsplan
 
-![Umsetzungsplan](../diagramme/07_umsetzungsplan.png)
+![Umsetzungsplan](../diagrams/07_umsetzungsplan.png)
 
 Aktuelle Kapazitätsplanung, KI-Review-Governance und Partnerabhängigkeiten siehe [52](52-beratung-terminplan.md) und [54](54-tiefenpruefung-benchmark-ki-plan.md). CRA-Meldebereitschaft von Wolfgang Preier am 17.12.2026 als erledigt bestätigt. Technische Probe [P-01](51-abnahme.md) und O-43 separat führen.
 

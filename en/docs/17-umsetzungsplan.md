@@ -2,7 +2,7 @@
 
 # 17 Implementation plan
 
-![Implementation plan](../../diagramme/07_umsetzungsplan.png)
+![Implementation plan](../../diagrams/07_umsetzungsplan.png)
 
 Current capacity planning, AI review governance and partner dependencies see [52](52-beratung-terminplan.md) and [54](54-tiefenpruefung-benchmark-ki-plan.md). CRA-Reporting readiness confirmed by Wolfgang Preier on 17.12.2026 as done. Technical sample [P-01](51-abnahme.md) and O-43 separately.
 

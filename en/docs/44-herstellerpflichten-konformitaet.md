@@ -141,7 +141,7 @@ The manufacturer's file is a separate scheme `hersteller` in PostgreSQL. Documen
 | H-05 | Checking suppliers and parts | new part, new supplier, annual | CE, RoHS, REACH, battery, radio, EUDR, forced labour, packaging declaration (PPWR), validity; part without proof can not be included in a model | Before use |
 | H-06 | Registrations | Start, new country in distance sales, annual | EDM (EAG, batteries, packaging), collection and recovery system, agents in other countries, SCIP, EPREL (if PPC becomes supplier with energy label), ENISA reporting platform | before the first sale to the country |
 | H-07 | Quantitative declarations | Quarter/year | Electrical appliances, batteries, packaging ([45](45-ppwr-verpackung.md)) from sale, withdrawal, stock; export per system | by time limits of the system |
-| H-08 | Control radar | quarterly and, if indicated, | EUR-Lex and RIS for all identifiers in `recht/quellen.tsv` consult (new version, new delegated act), list of new standards; changes as tickets; mandatory update table | quarterly |
+| H-08 | Control radar | quarterly and, if indicated, | EUR-Lex and RIS for all identifiers in `legal/quellen.tsv` consult (new version, new delegated act), list of new standards; changes as tickets; mandatory update table | quarterly |
 | H-09 | Storage | ongoing | technical documentation and explanations 10 years after the last piece (CRA: 10 years or support period, the longer); WORM | 10 years and over |
 | H-10 | Support End | 12 and 3 months before end | inform customers, update page; updates remain available for 10 years | CRA Art 13 |
 

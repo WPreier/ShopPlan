@@ -15,7 +15,7 @@
 | Foreign dependencies | Crates.io, NuGet, Maven/Gradle, Swift packages | `cargo vendor` each release, NuGet and Gradle cache, Swift packages as source archive: **the build succeeds without Internet** |
 | Programmes | Release Builds | signed binaries, MSIX, app packages (APK/AAB, IPA archive), SBOM, checksum |
 | Planning documents, supplementary documents | Drive Folder ShopPlan and PPCShop | Drive files as original and as export (Google Docs as .docx and .md) |
-| Legal texts | `recht/texte` (EUR-Lex, RIS) | Files with `MANIFEST.tsv` |
+| Legal texts | `legal/texte` (EUR-Lex, RIS) | Files with `MANIFEST.tsv` |
 | Pictures, 3D-models, videos | Media originals | Folder `medien/` with checksum list |
 | Tools | Rust Toolchain, .NET SDK, Type, Valhalla image | Installation packages in fixed version |
 | Configuration of production | Private operational repository | **Encrypted only** (see below) |

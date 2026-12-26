@@ -95,7 +95,7 @@ Order never comes from the clock of a node, but from the database (sequences, jo
 
 Scenarios: SKA-01 to SKA-06 in [tests/scenarios.md](../tests/szenarien.md).
 
-![Scaling n:m](../../diagramme/10_skalierung.png)
+![Scaling n:m](../../diagrams/10_skalierung.png)
 
 For external shipping orders AP-11 applies in [55](55-technik-phase-1.md). Limited attempts, next date, processing right, comparison of unclear results and task list for permanent errors must be removed with JOB-01/02.
 

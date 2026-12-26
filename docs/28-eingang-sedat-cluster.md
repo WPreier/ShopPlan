@@ -45,7 +45,7 @@
 
 `sedat-kern` bleibt als Bibliothek für **interne** TLS-Verbindungen (Edge → ppc-core, ppc-core → ppc-signer) und für ausgehende Verbindungen.
 
-![Eingang Variante C](../diagramme/11_eingang.png)
+![Eingang Variante C](../diagrams/11_eingang.png)
 
 ## Stand sedat am 8.12.2026 (O-61)
 

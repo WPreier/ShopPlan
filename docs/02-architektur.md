@@ -1,6 +1,6 @@
 # 02 Architektur
 
-![Systemarchitektur](../diagramme/01_systemarchitektur.png)
+![Systemarchitektur](../diagrams/01_systemarchitektur.png)
 
 ## Grundsätze
 

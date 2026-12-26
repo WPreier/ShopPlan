@@ -139,7 +139,7 @@ Die Herstellerakte ist ein eigenes Schema `hersteller` in PostgreSQL. Dokumente 
 | H-05 | Lieferanten und Teile prüfen | neues Teil, neuer Lieferant, jährlich | CE, RoHS, REACH, Batterie, Funk, EUDR, Zwangsarbeit, Verpackungs-Erklärung (PPWR), Gültigkeit; Teil ohne Nachweis kann nicht in ein Modell | vor Verwendung |
 | H-06 | Registrierungen | Start, neues Land im Fernabsatz, jährlich | EDM (EAG, Batterien, Verpackung), Sammel- und Verwertungssystem, Bevollmächtigte in anderen Ländern, SCIP, EPREL (falls PPC Lieferant mit Energielabel wird), ENISA-Meldeplattform | vor dem ersten Verkauf ins Land |
 | H-07 | Mengenmeldungen | Quartal/Jahr | Elektrogeräte, Batterien, Verpackungen ([45](45-ppwr-verpackung.md)) aus Verkauf, Rücknahme, Lager; Export je System | nach Fristen des Systems |
-| H-08 | Regelungsradar | vierteljährlich und bei Hinweis | EUR-Lex und RIS für alle Kennungen in `recht/quellen.tsv` abfragen (neue Fassung, neue delegierte Akte), Liste neuer Normen; Änderungen als Ticket; Pflicht-Tabelle aktualisieren | vierteljährlich |
+| H-08 | Regelungsradar | vierteljährlich und bei Hinweis | EUR-Lex und RIS für alle Kennungen in `legal/quellen.tsv` abfragen (neue Fassung, neue delegierte Akte), Liste neuer Normen; Änderungen als Ticket; Pflicht-Tabelle aktualisieren | vierteljährlich |
 | H-09 | Aufbewahrung | laufend | technische Unterlagen und Erklärungen 10 Jahre nach dem letzten Stück (CRA: 10 Jahre oder Support-Zeitraum, das Längere); WORM | 10 Jahre und mehr |
 | H-10 | Support-Ende | 12 und 3 Monate vor Ende | Kunden informieren, Seite aktualisieren; Updates bleiben 10 Jahre abrufbar | CRA Art 13 |
 

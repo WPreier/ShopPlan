@@ -4,7 +4,7 @@
 
 > **Relapse procedures (1.0.14):** Abortion, timeout, error and orderly completion are listed in [47](47-ablaeufe-rueckfaelle.md) (A-13, A-14, A-25, A-26).
 
-![Import and pricing](../../diagramme/06_import_preis.png)
+![Import and pricing](../../diagrams/06_import_preis.png)
 
 The distributors and their accesses are supported by PPC itself. The plan describes the technical side.
 

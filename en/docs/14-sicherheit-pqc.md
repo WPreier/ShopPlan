@@ -4,7 +4,7 @@
 
 > **Binding (since 1.0.5):** The procedures that apply to key exchange, authentication, data and signature per interface are listed in [41].](41-architektur-sicherheit-pruefung.md)Section 3. X25519MLKEM768 protects key exchange; authentication via Let's Encrypt certificates and passkeys remains classic. A PQC certificate from Let's Encrypt is not dependent. Admin confirmations after the four stages of Chapter 41.
 
-![Connections and cryptography](../../diagramme/04_netz_krypto.png)
+![Connections and cryptography](../../diagrams/04_netz_krypto.png)
 
 ## Principle: no own PKI
 

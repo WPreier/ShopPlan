@@ -6,7 +6,7 @@ The stripe variant shown in A-09 is an example of phase 3. For accesses, alterna
 
 > **New in 1.0.14 (default Wolfgang Preier, 9.12.2026, 00:10):** Every process in the shop is here with its **Relapse** described: what happens when the customer cancels, when a time expires, when an error occurs, and how the process **duly completed** The The cash register (A-05) is the most detailed example, because all rules meet there. The other chapters describe *what* a process does; this chapter describes *how it ends clean*. Where a chapter and this chapter are contradictory, this chapter applies; the contradiction is an error and will be corrected in the next version.
 
-![Overview of the processes](../../diagramme/12_ablaeufe_uebersicht.png)
+![Overview of the processes](../../diagrams/12_ablaeufe_uebersicht.png)
 
 ## 1. Terms
 
@@ -29,7 +29,7 @@ The stripe variant shown in A-09 is an example of phase 3. For accesses, alterna
 | **Error** | **FE** | Price has changed, bank refuses, server fails | The **Technical** (the customer can do something), **Partners** (bank, stripe, parcel service) and **Technical** (own service). The customer sees technical errors with solution; technical never as raw text. |
 | **Proper financial statements** | **OK** | Goods handed over, invoice paid, data archived | A process is only completed when all partial states of the order file ([42](42-geschaeftsregeln-ablaeufe.md), Section 6) and the reservations, barriers and deadlines are cleared. |
 
-![Return pattern for each process](../../diagramme/15_rueckfall_muster.png)
+![Return pattern for each process](../../diagrams/15_rueckfall_muster.png)
 
 ## 2. Basic rules for each process
 
@@ -76,35 +76,35 @@ These rules always apply. The only thing that stands for the individual processe
 
 | Nr. | Procedure | Trigger | Result | Main chapters | Graphic |
 |---|---|---|---|---|---|
-| A-01 | Registration | Customer fills out form | Account (unconfirmed) | [20](20-kundenkonto.md) | [12](../../diagramme/12_ablaeufe_uebersicht.png) |
-| A-02 | Account confirmation | Customer chooses way (Admin, WhatsApp, UID, AI call) | Account confirmed | [35](35-verkauf-firmenfunktionen.md) | [12](../../diagramme/12_ablaeufe_uebersicht.png) |
+| A-01 | Registration | Customer fills out form | Account (unconfirmed) | [20](20-kundenkonto.md) | [12](../../diagrams/12_ablaeufe_uebersicht.png) |
+| A-02 | Account confirmation | Customer chooses way (Admin, WhatsApp, UID, AI call) | Account confirmed | [35](35-verkauf-firmenfunktionen.md) | [12](../../diagrams/12_ablaeufe_uebersicht.png) |
 | A-03 | Registration and meeting | Customer registers to | 2nd meeting | [20](20-kundenkonto.md), [14](14-sicherheit-pqc.md) | – |
-| A-04 | Shopping Cart | Add article | Checked shopping cart | [35](35-verkauf-firmenfunktionen.md), [42](42-geschaeftsregeln-ablaeufe.md) | [13](../../diagramme/13_kasse_ablauf.png) |
-| **A-05** | **Checkout** with test chain K-01 to K-20 | "To the checkout" | Order received | this chapter | [13](../../diagramme/13_kasse_ablauf.png), [14](../../diagramme/14_kasse_preisaenderung.png) |
-| A-06 | Accept order | Order button | Order accepted or terminated | [42](42-geschaeftsregeln-ablaeufe.md) | [16](../../diagramme/16_bestellung_zustaende.png) |
-| A-07 | Company release (budget) | Budget exceeded or budget 0 | released or rejected | [35](35-verkauf-firmenfunktionen.md) | [18](../../diagramme/18_freigaben.png) |
-| A-08 | PPC Order Release (order limit) | Cumulated limit exceeded | released or rejected | [08](08-zahlung.md) | [18](../../diagramme/18_freigaben.png) |
-| A-09 | Online payment according to [53](53-vertriebsphasen.md) | Credit card (company) or card, Klarna, PayPal (private) via Stripe per phase | Payment received | [08](08-zahlung.md) | [17](../../diagramme/17_zahlung_online.png) |
-| A-10 | Transfer, advance payment and invoice | Order with transfer | Payment credited | [08](08-zahlung.md) | [17](../../diagramme/17_zahlung_online.png) |
+| A-04 | Shopping Cart | Add article | Checked shopping cart | [35](35-verkauf-firmenfunktionen.md), [42](42-geschaeftsregeln-ablaeufe.md) | [13](../../diagrams/13_kasse_ablauf.png) |
+| **A-05** | **Checkout** with test chain K-01 to K-20 | "To the checkout" | Order received | this chapter | [13](../../diagrams/13_kasse_ablauf.png), [14](../../diagrams/14_kasse_preisaenderung.png) |
+| A-06 | Accept order | Order button | Order accepted or terminated | [42](42-geschaeftsregeln-ablaeufe.md) | [16](../../diagrams/16_bestellung_zustaende.png) |
+| A-07 | Company release (budget) | Budget exceeded or budget 0 | released or rejected | [35](35-verkauf-firmenfunktionen.md) | [18](../../diagrams/18_freigaben.png) |
+| A-08 | PPC Order Release (order limit) | Cumulated limit exceeded | released or rejected | [08](08-zahlung.md) | [18](../../diagrams/18_freigaben.png) |
+| A-09 | Online payment according to [53](53-vertriebsphasen.md) | Credit card (company) or card, Klarna, PayPal (private) via Stripe per phase | Payment received | [08](08-zahlung.md) | [17](../../diagrams/17_zahlung_online.png) |
+| A-10 | Transfer, advance payment and invoice | Order with transfer | Payment credited | [08](08-zahlung.md) | [17](../../diagrams/17_zahlung_online.png) |
 | A-11 | SEPA direct debit (voting rights, entry, return debit) | Mandate, due debt | Credited collection | [08](08-zahlung.md) | – |
-| A-12 | Client credit | Credit, overpayment | paid or charged | [10](10-rueckgaben-guthaben.md) | [19](../../diagramme/19_rueckgabe_erstattung.png) |
+| A-12 | Client credit | Credit, overpayment | paid or charged | [10](10-rueckgaben-guthaben.md) | [19](../../diagrams/19_rueckgabe_erstattung.png) |
 | A-13 | Procurement from the Distributor | Order without own inventory | Goods on the move | [07](07-import-preis.md), [42](42-geschaeftsregeln-ablaeufe.md) | – |
 | A-14 | Arrival and inspection of goods | Delivery arrives | Stock booked | [07](07-import-preis.md) | – |
 | A-15 | Service with own tour | Goods ready, delivery method delivery | Passed | [09](09-lieferung.md) | – |
 | A-16 | Package delivery | Goods ready, delivery type package | delivered | [09](09-lieferung.md) | – |
 | A-17 | Invoice and E-bill | ==References== Performance | Invoice delivered | [12](12-buchfuehrung-bmd.md) | – |
-| A-18 | Revocation (resignation to FAGG) | Cancellation button, mail, letter | Resignation recorded | [10](10-rueckgaben-guthaben.md) | [19](../../diagramme/19_rueckgabe_erstattung.png) |
-| A-19 | Return and complaint | Customer reports return | Product returned, checked | [10](10-rueckgaben-guthaben.md) | [19](../../diagramme/19_rueckgabe_erstattung.png) |
-| A-20 | Refund | Cancellation, return, cancellation after payment | Money at the customer's | [08](08-zahlung.md), [42](42-geschaeftsregeln-ablaeufe.md) | [19](../../diagramme/19_rueckgabe_erstattung.png) |
-| A-21 | Warning and customer lock | Claim due and open | paid, blocked or depreciated | [08](08-zahlung.md) | [20](../../diagramme/20_mahnung_sperre.png) |
-| A-22 | Subscription and hosting: conclusion, billing, change, termination | Contract | Contract terminated | [19](19-abos-hosting.md) | [21](../../diagramme/21_vertrag_abo.png) |
+| A-18 | Revocation (resignation to FAGG) | Cancellation button, mail, letter | Resignation recorded | [10](10-rueckgaben-guthaben.md) | [19](../../diagrams/19_rueckgabe_erstattung.png) |
+| A-19 | Return and complaint | Customer reports return | Product returned, checked | [10](10-rueckgaben-guthaben.md) | [19](../../diagrams/19_rueckgabe_erstattung.png) |
+| A-20 | Refund | Cancellation, return, cancellation after payment | Money at the customer's | [08](08-zahlung.md), [42](42-geschaeftsregeln-ablaeufe.md) | [19](../../diagrams/19_rueckgabe_erstattung.png) |
+| A-21 | Warning and customer lock | Claim due and open | paid, blocked or depreciated | [08](08-zahlung.md) | [20](../../diagrams/20_mahnung_sperre.png) |
+| A-22 | Subscription and hosting: conclusion, billing, change, termination | Contract | Contract terminated | [19](19-abos-hosting.md) | [21](../../diagrams/21_vertrag_abo.png) |
 | A-23 | Offer (request, creation, acceptance) | "Request a quote | Offer accepted or expired | [35](35-verkauf-firmenfunktionen.md) | – |
 | A-24 | Quick Order (Mail, CSV, API) | Mail, file, API call | Shopping Cart Draft | [35](35-verkauf-firmenfunktionen.md) | – |
-| A-25 | Import and price change | Pricelist of the distributor | New prize published | [07](07-import-preis.md) | [06](../../diagramme/06_import_preis.png) |
-| A-26 | Manual price release | Price outside the protection rule | Released or discarded | [07](07-import-preis.md), [41](41-architektur-sicherheit-pruefung.md) | [06](../../diagramme/06_import_preis.png) |
-| A-27 | Monthly closing and handover to tax consultancy | End of month | Passing BuErf Package | [12](12-buchfuehrung-bmd.md) | [08](../../diagramme/08_bmd_uebergabe.png) |
+| A-25 | Import and price change | Pricelist of the distributor | New prize published | [07](07-import-preis.md) | [06](../../diagrams/06_import_preis.png) |
+| A-26 | Manual price release | Price outside the protection rule | Released or discarded | [07](07-import-preis.md), [41](41-architektur-sicherheit-pruefung.md) | [06](../../diagrams/06_import_preis.png) |
+| A-27 | Monthly closing and handover to tax consultancy | End of month | Passing BuErf Package | [12](12-buchfuehrung-bmd.md) | [08](../../diagrams/08_bmd_uebergabe.png) |
 | A-28 | Notifications (mail, account, WhatsApp) | each event with notification | delivery or task | [11](11-support-nachverfolgung.md), [42](42-geschaeftsregeln-ablaeufe.md) | – |
-| A-29 | Write stop and change of the write node | D2 not synchronous, D1 failed | re-writeable | [40](40-ausfallmodell-integritaet.md) | [22](../../diagramme/22_schreibstopp.png) |
+| A-29 | Write stop and change of the write node | D2 not synchronous, D1 failed | re-writeable | [40](40-ausfallmodell-integritaet.md) | [22](../../diagrams/22_schreibstopp.png) |
 | A-30 | Release and relapse to the pre-version | first Tuesday of month | new version running | [36](36-release-zyklus-rueckfall.md) | – |
 | A-31 | Complaints with supplier (RMA) | Defect | Credit, exchange or rejection | [10](10-rueckgaben-guthaben.md) | – |
 | A-32 | Data erasure and storage | Date reached, application | deleted or locked | [39](39-datenklassen-loeschung.md) | – |
@@ -180,7 +180,7 @@ The shopping cart is **No business incident yet**. He belongs to: **to the meeti
 
 ## 6. A-05 Checkout in detail
 
-![Cash flow](../../diagramme/13_kasse_ablauf.png)
+![Cash flow](../../diagrams/13_kasse_ablauf.png)
 
 The cash register is the place where a binding order becomes from a non-binding shopping cart. Therefore, the rule G-08 ("new check instead of trust") applies particularly strictly. Between opening the cash register and clicking on "Order with payment obligation" minutes or hours may pass. During this time, it may change:
 
@@ -244,7 +244,7 @@ Each step delivers one of five results:
 
 **Important for price reductions:** A lower item price is not always cheaper for the customer. If the value of the goods is less than 100 €, the delivery method changes from "delivery free" to "package 25 € + 10 €/kg" (K-12, K-14), and the total amount can be **rise**. The Commission has therefore decided not to award the individual price but to grant the **Total amount and each line of costs**: If any line or total amount rises, it needs a confirmation; sinks everything, enough information.
 
-![Change in the price of the cash register](../../diagramme/14_kasse_preisaenderung.png)
+![Change in the price of the cash register](../../diagrams/14_kasse_preisaenderung.png)
 
 ### 6.3 Change in the cash register: what the customer sees and can do
 
@@ -308,7 +308,7 @@ The receipt confirmation is: **No acceptance yet** ([42](42-geschaeftsregeln-abl
 
 ## 7. A-06 Accept order
 
-![Conditions of an order](../../diagramme/16_bestellung_zustaende.png)
+![Conditions of an order](../../diagrams/16_bestellung_zustaende.png)
 
 After the order button, the order has the contractual status **received**. If and when they **Adopted** is dependent on clearances and payment method (**Decided 9.12.2026, O-92**):
 
@@ -339,7 +339,7 @@ Until acceptance, the order is a **Customer's offer**. This makes the cancellati
 
 ## 8. Approvals: A-07 Company Release and A-08 PPC Order Release
 
-![Dismissals](../../diagramme/18_freigaben.png)
+![Dismissals](../../diagrams/18_freigaben.png)
 
 Both releases are: **Separated**: The company release protects the customer from its own employees (budget), the PPC release protects PPC from too high an open risk (order limit). If an order needs both, the company release will be obtained first; only then will ppc-core PPC ask for it, so that Wolfgang doesn't check what the company rejects anyway.
 
@@ -371,7 +371,7 @@ Both releases are: **Separated**: The company release protects the customer from
 
 ## 9. Payment: A-09 to A-12
 
-![Online payment and transfer](../../diagramme/17_zahlung_online.png)
+![Online payment and transfer](../../diagrams/17_zahlung_online.png)
 
 ### A-09 Online payment via Stripe
 
@@ -505,7 +505,7 @@ Both releases are: **Separated**: The company release protects the customer from
 
 ## 13. Return processing: A-18 revocation, A-19 return, A-20 refund, A-31 RMA
 
-![Return and refund](../../diagramme/19_rueckgabe_erstattung.png)
+![Return and refund](../../diagrams/19_rueckgabe_erstattung.png)
 
 ### A-18 Revocation (return to FAGG)
 
@@ -552,7 +552,7 @@ Both releases are: **Separated**: The company release protects the customer from
 
 ## 14. A-21 Warning and customer lock
 
-![Remark and lock](../../diagramme/20_mahnung_sperre.png)
+![Remark and lock](../../diagrams/20_mahnung_sperre.png)
 
 **Steps:** due → Day 3 friendly reminder → Day 14 1. Warning → Day 28 2. Notice with announcement of the lock → day 35 Customer lock (order stop, in case of contracts performance lock after [19](19-abos-hosting.md)) → after collection or depreciation after the admin's decision ([08](08-zahlung.md)).
 
@@ -569,7 +569,7 @@ A customer lock immediately affects all open cash registers (K-01) and orders be
 
 ## 15. A-22 Subscription and hosting
 
-![contract: subscription and hosting](../../diagramme/21_vertrag_abo.png)
+![contract: subscription and hosting](../../diagrams/21_vertrag_abo.png)
 
 **Steps:** Conclusion in the shop (Article with contract template) or by offer → with private consent to early start → confirmation of contract PDF/A → daily billing → renewal, change, termination → end with data return ([19](19-abos-hosting.md)).
 
@@ -646,7 +646,7 @@ Create all three ways **only one shopping cart draft**; is always ordered in the
 
 ### A-29 Write stop and change of the write node
 
-![Stop writing](../../diagramme/22_schreibstopp.png)
+![Stop writing](../../diagrams/22_schreibstopp.png)
 
 If the synchronous standby D2 is not synchronous for more than 60 s, D1 stops the writing ([40](40-ausfallmodell-integritaet.md)). For customers, G-07 applies. Switch to D2 **Manual** with fencing and new generation number.
 

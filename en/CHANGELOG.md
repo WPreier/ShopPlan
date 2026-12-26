@@ -101,7 +101,7 @@ Who: Google Antigravity (Gemini) on behalf of Wolfgang Preier (depth test of Sho
 * **Kap. [52](docs/52-beratung-terminplan.md) & [17](docs/17-umsetzungsplan.md):** Solo AI governance, BattVO milestone and reference to chapter 54 added.
 * **Kap. [43](docs/43-erweiterungskatalog.md):** Extensions X-12 (Agentic Commerce / Stripe ACP), X-13 (ESD licenses & CarePacks), X-14 (passes to my devices) & parametric IT filters) and X-15 (B2B pre-exchange & loan devices).
 * **Kap. [15](docs/15-tests.md):** Fixed the obsolete mPAY24 entry (O-108).
-* **README.md, Kap. [00](docs/00-uebersicht.md) & `gesamt/shopplan-gesamt.md`:** Updated to version 1.0.35 and re-created the entire document.
+* **README.md, Kap. [00](docs/00-uebersicht.md) & `overview/shopplan-gesamt.md`:** Updated to version 1.0.35 and re-created the entire document.
 
 Co-author: Google Antigravity (Gemini)
 
@@ -173,14 +173,14 @@ Co-author: OpenAI Codex on behalf of Wolfgang Preier. Chapters 51 and 52 complem
 
 - Who: Claude (Opus 5.5), after notification and decision of Wolfgang Preier of 10.12.2026, 01:22 and 01:26 (O-103).
 - NLnet claims A, B, C marked as obsolete (NLnet AI policy [T-46]); checklist adjusted; O-97 replaced by O-103.
-- Neu `foerderung/foerderlandschaft.md`The Commission has also adopted a number of proposals for the establishment of a European Research Area (ERA) in the field of research and technological development.`funding.json` in ppc-sealservice 0.1.1, references in PPCShop 0.3.2 and ShopTest 0.2.1).
+- Neu `funding/foerderlandschaft.md`The Commission has also adopted a number of proposals for the establishment of a European Research Area (ERA) in the field of research and technological development.`funding.json` in ppc-sealservice 0.1.1, references in PPCShop 0.3.2 and ShopTest 0.2.1).
 - Sources T-46 to T-56; chap. 46 and 49 added.
 
 ## 1.0.23 – 2026-12-09
 
 - Who: Claude (Opus 5.5), according to the specifications of Wolfgang Preier from 9.12.2026, 23:42 h.
 - Chapter 49: Repository `ppc-sealservice` (instead of proposal) `ppc-siegeldienst`) and address `seals.ppc.at`; W-1 and W-2 completed.
-- **NLnet application A, version 2** (`foerderung/nlnet/A-restack-pqc-journal.md`): PQ-Journal and PPC-Seals, already financed code, 10 work packages, 600 h, 45,000 €; new **Reading version in German** (`foerderung/nlnet/A-lesefassung.md`).
+- **NLnet application A, version 2** (`funding/nlnet/A-restack-pqc-journal.md`): PQ-Journal and PPC-Seals, already financed code, 10 work packages, 600 h, 45,000 €; new **Reading version in German** (`funding/nlnet/A-lesefassung.md`).
 - Chapter 29: CRA security report (weekly, after each merge, online on the branch) `sicherheitsberichte`) and audit procedures for all repositories.
 
 ## 1.0.22 – 2026-12-09
@@ -242,14 +242,14 @@ Co-author: OpenAI Codex on behalf of Wolfgang Preier. Chapters 51 and 52 complem
 - **O-91 decided (time limits):** Session while active, maximum 12 hours; cash level 30 min; Stripe 30 min; online order 24 h; prepayment 3 working days (remember after 2); PPC release 2 working days (necessary), return 30 working days, maximum 7 weeks; delivery 2 attempts. Built in in chap. 47 (time limits, A-06, A-07, tests RF-09), graphics 16 and 18, N-04, N-06, book chap. 03, 05, 06, 17.
 - **O-92 decided:** Acceptance only after payment or release. Neu: **Immediate acceptance** per customer (set by PPC admin level 3, event CUSTOMER REGULATORY_GENERAL): normal order process with confirmation of GTC, ARA note and electronic delivery, then immediate automatic acceptance on invoice or SEPA collection; K-19 is not applicable for these customers. New test RF-21, new node in chart 16.
 - **O-93 decided:** Price is fixed with the order button and does not change until release (Ch. 47 A-07, RF-12, Graph 18, N-04, Book chap. 05).
-- **New folder [foerderdung/](foerderung/README.md):**
-  - [Total technical description](foerderung/technische-gesamtbeschreibung.md): Layers, components with borders, internal and external interfaces with standards, data flows (order, partner call, journal and seal, release and supply chain, simulator test), dependency matrix N-01 to N-08, network, security model, technology and licenses, TRL, delimitation of financing.
-  - Three NLnet applications in English, field for field with checked character limits: [A Restack, Journal with PQC Seals](foerderung/nlnet/A-restack-pqc-journal.md) (€30,000), [B CodeSupply, SBOM/VEX/Reference](foerderung/nlnet/B-codesupply-embedded-sbom-vex.md) (36,000 €), [C Restack, bank and parcel simulators](foerderung/nlnet/C-restack-bank-parcel-simulators.md) (24.000 €).
-  - [FFG Project Description Small Project](foerderung/ffg/projektbeschreibung-kleinprojekt.md) after presentation, Chapters 1 to 7 with objectives, state of the art, risks, bar plan, work packages AP1 to AP7.
-  - [Checklist for submission](foerderung/checkliste-einreichung.md); Graph [23](../diagramme/23_zusammenhaenge_foerderung.png).
+- **New folder [foerderdung/](funding/README.md):**
+  - [Total technical description](funding/technische-gesamtbeschreibung.md): Layers, components with borders, internal and external interfaces with standards, data flows (order, partner call, journal and seal, release and supply chain, simulator test), dependency matrix N-01 to N-08, network, security model, technology and licenses, TRL, delimitation of financing.
+  - Three NLnet applications in English, field for field with checked character limits: [A Restack, Journal with PQC Seals](funding/nlnet/A-restack-pqc-journal.md) (€30,000), [B CodeSupply, SBOM/VEX/Reference](funding/nlnet/B-codesupply-embedded-sbom-vex.md) (36,000 €), [C Restack, bank and parcel simulators](funding/nlnet/C-restack-bank-parcel-simulators.md) (24.000 €).
+  - [FFG Project Description Small Project](funding/ffg/projektbeschreibung-kleinprojekt.md) after presentation, Chapters 1 to 7 with objectives, state of the art, risks, bar plan, work packages AP1 to AP7.
+  - [Checklist for submission](funding/checkliste-einreichung.md); Graph [23](../diagrams/23_zusammenhaenge_foerderung.png).
 - Sources T-40 to T-45 (NLnet Restack, CodeSupply, Form, Guide; FFG Small Project, Template).
 - New outstanding points: O-94 (Article temporarily not available, A-26), O-95 (Hourly application), O-96 (Applicant), O-97 (Order).
-- `gesamt/erzeugen.sh` Takes `foerderung/` In the general document.
+- `overview/erzeugen.sh` Takes `funding/` In the general document.
 
 ## 1.0.14 – 2026-12-09
 
@@ -270,11 +270,11 @@ Co-author: OpenAI Codex on behalf of Wolfgang Preier. Chapters 51 and 52 complem
   - Test scenarios RF-01 to RF-20 in [tests/scenarios.md](tests/szenarien.md).
   - References to Chapter 47 in Chapters 07, 08, 09, 10, 12, 19, 20, 35, 40, 42; Chapter 17 week 9 added.
 - **New open points** O-91 (time limits), O-92 (acceptance only after payment or acceptance). The Commission has also taken a number of measures to ensure that the aid is compatible with the common market.
-- **New document category [New features](neuheiten/README.md) (Construction kit):** N-01 bound cash register, N-02 Journal with hybrid post-quantum seals, N-03 handover with data-free QR and passkey, N-04 two-stage B2B clearance, N-05 manufacturer duty work bench, N-06 simulators bank and parcel service, N-07 relapse contract, N-08 local AI with verified tools. Each document can be presented individually, with state of the art (research 9.12.2026), TRL, work packages, risks and license.
-- **New book version ["PPCShop simply explained"](buch/README.md):** 20 chapters and glossary, each function explained for a school class, with "Merke" and questions; instruction for the e-book with Pandoc.
-- **New [source directory](quellen/README.md):** all sources of law `recht/quellen.tsv` with links to EUR-Lex and RIS, 39 technical sources (NIST FIPS 203/204, IETF-RFCs, W3C WebAuthn, PostgreSQL, Stripe, EBICS, ISO 20022, EPC-QR, Peppol, CycloneDX, OpenVEX, SLSA, Reproducible Builds, MCP, TRL and others), rules for new sources.
+- **New document category [New features](news/README.md) (Construction kit):** N-01 bound cash register, N-02 Journal with hybrid post-quantum seals, N-03 handover with data-free QR and passkey, N-04 two-stage B2B clearance, N-05 manufacturer duty work bench, N-06 simulators bank and parcel service, N-07 relapse contract, N-08 local AI with verified tools. Each document can be presented individually, with state of the art (research 9.12.2026), TRL, work packages, risks and license.
+- **New book version ["PPCShop simply explained"](book/README.md):** 20 chapters and glossary, each function explained for a school class, with "Merke" and questions; instruction for the e-book with Pandoc.
+- **New [source directory](sources/README.md):** all sources of law `legal/quellen.tsv` with links to EUR-Lex and RIS, 39 technical sources (NIST FIPS 203/204, IETF-RFCs, W3C WebAuthn, PostgreSQL, Stripe, EBICS, ISO 20022, EPC-QR, Peppol, CycloneDX, OpenVEX, SLSA, Reproducible Builds, MCP, TRL and others), rules for new sources.
 - Chapter 06: new types of events from chapter 47 added to the list of types (including: BESTELLUNG_ZURUECKGEZOGEN, BESTELLUNG_ERLOSCHEN, ZAHLUNG_ABGELAUFEN, ERSTATTUNG_AUSGEFUEHRT); vorhandene Namen wiederverwendet (KUNDE_ENTSPERRT, RUECKBUCHUNG_KARTE, PREIS_VEROEFFENTLICHT).
-- `gesamt/erzeugen.sh` records novelties, books and source indexes in the complete document.
+- `overview/erzeugen.sh` records novelties, books and source indexes in the complete document.
 
 ## 1.0.13 – 2026-12-08
 
@@ -310,9 +310,9 @@ Co-author: OpenAI Codex on behalf of Wolfgang Preier. Chapters 51 and 52 complem
 - **O-87 decided:** Stub, virtual bank (EBICS 3.0) and virtual parcel service with real behavior; specification in chapter 31, scenarios SIM-01 to SIM-16; interfaces IF-25 (weakness feeds), IF-26 (melde paths).
 - **New open points:** O-88 Simulators, O-89 Meaning of "DCA" O-90 deposit for reusable crates.
 - **Schedule (Ch. 17):** Module weeks H1 (manufacturer's obligations and evidence) and H2 (packaging) before level 1, plan value now around 48 weeks; Week 1 with reproducible build, embedded SBOM and SLSA origin; Precursors V-42 to V-47; conditions for start 1 extended.
-- **Legal sources:** 24 new EU acts in `recht/quellen.tsv` (now 91), still to download.
+- **Legal sources:** 24 new EU acts in `legal/quellen.tsv` (now 91), still to download.
 - **Scenarios:** HER-01 to HER-12, PPW-01 to PPW-12, LKS-01 to LKS-14, SIM-01 to SIM-16.
-- References in 00, 14, 29, README; note in `gesamt/erzeugen.sh` Chapters 00 to 46.
+- References in 00, 14, 29, README; note in `overview/erzeugen.sh` Chapters 00 to 46.
 
 ## 1.0.9 – 2026-12-08
 
@@ -342,7 +342,7 @@ Co-author: OpenAI Codex on behalf of Wolfgang Preier. Chapters 51 and 52 complem
 - **O-54:** PPC already has employees; operating agreement or contract. Consent prior to use of the delivery page with location (Ch. 09).
 - **Proposals:** Ticket interface in both directions (O-24, chap. 11); unlock the signing service via Clevis/Tang instead of virtual TPM, with explanation (O-32, chap. 06).
 - **(O-61, chap. 28):** In the public stand 0.2.6 multiple instances, attack barriers and shared locklists are available; upstream pools, health check, limits and network filters per route as well as exchange between computers were not found. Confirmation by Wolfgang open.
-- **Legal sources:** NISG 2026 (20013065) and GütbefG 1995 (10007643) in `recht/quellen.tsv` corrected (O-64, O-73).
+- **Legal sources:** NISG 2026 (20013065) and GütbefG 1995 (10007643) in `legal/quellen.tsv` corrected (O-64, O-73).
 - **O-46 removed** (does not concern the shop); reference to the website in chapter 23 removed.
 
 ## 1.0.6 – 2026-12-07
@@ -366,12 +366,12 @@ Co-author: OpenAI Codex on behalf of Wolfgang Preier. Chapters 51 and 52 complem
 - **Schedule (17):** Levels 0–5 according to acceptance criteria, plan value = module weeks × 2 (approximately 44 weeks); legal verifications V-25 to V-38.
 - **Adapted:** 00, 01, 02, 03, 04, 05, 06, 07, 08, 09, 10, 11, 12, 13, 14, 16, 18 (O-49, O-58, O-78 to O-84), 19, 20, 22, 26, 27, 30, 31, 32, 33, 34, 35, 36, 37, 38, README. Old statements are crossed out or marked with "Correction 1.0.5" so that history remains visible.
 - **Tests:** DSG-01 to DSG-08, FROM-01 to AUS-07, HASH-01 to HASH-03, ZAH-20 to ZAH-24, PRE-01, PRE-02, ETI-05 to ETI-07, ADM-20, SIC-01/02/06/09/11, MON-10, AI-13 to KI-15.
-- **General document:** `gesamt/erzeugen.sh` writes relative links to the place `gesamt/` um, checks all links and the version equation (README, Chapter 00, CHANGELOG) and identifies the old review 0.4.1 as **historical**. The old review itself is unchanged (version 0.0.4).
+- **General document:** `overview/erzeugen.sh` writes relative links to the place `overview/` um, checks all links and the version equation (README, Chapter 00, CHANGELOG) and identifies the old review 0.4.1 as **historical**. The old review itself is unchanged (version 0.0.4).
 
 ## 1.0.4 – 2026-12-07
 
 - Who: Claude (Opus 5.5), commissioned by Wolfgang Preier (7.12.2026, 22:54 h).
-- **Total document in the repository:** [`gesamt/shopplan-gesamt.md`](gesamt/shopplan-gesamt.md) with all parts in a file (README, chapters 00 to 38, legal register, review, CHANGELOG), created with `gesamt/erzeugen.sh`; is created with each version. No change in the content of the plan.
+- **Total document in the repository:** [`overview/shopplan-gesamt.md`](overview/shopplan-gesamt.md) with all parts in a file (README, chapters 00 to 38, legal register, review, CHANGELOG), created with `overview/erzeugen.sh`; is created with each version. No change in the content of the plan.
 
 ## 1.0.3 – 2026-12-07
 
@@ -389,7 +389,7 @@ Co-author: OpenAI Codex on behalf of Wolfgang Preier. Chapters 51 and 52 complem
 - **Services** (new chapter [37](docs/37-servicedienste-ideen.md)): "PPC Digital Twin" (B2B subscription, proposal 19 €/month, quarterly report PDF/A with seal, draft offer), "Zero Touch reorder" via QR label on the device or shelf, AI offer configurator; R-46, R-47, O-70, O-71.
 - **Transfer stages** for customers without their own delivery rules: from 100 € free up to 30 min, from 200 € to 60 min, from 500 € to 2.5 h, otherwise 50 € per hour; travel time from the customer's place of business to Pilgrimsdorf without traffic jam; display "My delivery rule" in the customer account; read open in O-72; LIE-25 to LIE-29.
 - **Several carriers** (new chapter [38](docs/38-mehrere-laeger-aufwand.md)): effort per range (input to quality control), recommendation of own warehouse plus distributors as external carriers; LAG-01 to LAG-06.
-- **Right:** State of reconciliation in the [Rechtsregister](recht/README.md); missing sources added (NISG 2026, UrhG § 42b, GütbefG, AZG, ArbVG, AVRAG); new obligations for storage media remuneration and manufacturer obligations when purchased from abroad, AWG when disposed of; **GTC templates** by WKO and FEEI in [24](docs/24-rechtstexte.md)==References====External links==
+- **Right:** State of reconciliation in the [Rechtsregister](legal/README.md); missing sources added (NISG 2026, UrhG § 42b, GütbefG, AZG, ArbVG, AVRAG); new obligations for storage media remuneration and manufacturer obligations when purchased from abroad, AWG when disposed of; **GTC templates** by WKO and FEEI in [24](docs/24-rechtstexte.md)==References====External links==
 - **Schedule:** Week 0 to 21, six start stages; Start 3 delivery and live tracking (W17), Start 4 sales and companies (W20), Start 5 service services (W21); Apps and mPAY24 later.
 
 ## 1.0.1 – 2026-12-06
@@ -427,7 +427,7 @@ Co-author: OpenAI Codex on behalf of Wolfgang Preier. Chapters 51 and 52 complem
 
 - Who: Claude (Opus 5.5), commissioned by Wolfgang Preier (defaults of 6.12.2026, 15:51 o'clock, and decision O-53).
 - **sedat 0.2.4.** sets security header and response header per route: O-47 done, `Cache-Control` on sedat.
-- **Legal texts** are downloaded (Drive, `recht/texte`).
+- **Legal texts** are downloaded (Drive, `legal/texte`).
 - **Journal:** Charge number or replacement date of receipt with time and supplier; new events for receipt control, damage decision, order release, account cancellation, delivery cancellation, return by label.
 - **Entry of goods** with date, time, controller, note; in case of damage RMA, disposal, resold or resold unchanged (B-goods with separate consent).
 - **Price of production** = effective EC + customs + transport + parcel tax; no storage or internal costs.
@@ -473,8 +473,8 @@ Recast after [review 0.01.](review/shopplan-review.md) and the decisions of Wolf
 
 ## 0.4.1 – 2026-12-05
 
-- `recht/herunterladen.ps1`: Abort "File is used by another process" (Sync client of Google Drive locks MANIFEST.tsv). Manifesto is now written once at the end of a Temp file, blocked accesses are repeated, a manifest error deletes no downloads. Runs with Windows PowerShell 5.1, skipping existing files (`-Erneut` Recharges).
-- `recht/herunterladen.sh`: same logic (over jump, `--erneut`==References==
+- `legal/herunterladen.ps1`: Abort "File is used by another process" (Sync client of Google Drive locks MANIFEST.tsv). Manifesto is now written once at the end of a Temp file, blocked accesses are repeated, a manifest error deletes no downloads. Runs with Windows PowerShell 5.1, skipping existing files (`-Erneut` Recharges).
+- `legal/herunterladen.sh`: same logic (over jump, `--erneut`==References==
 
 ## 0.4 – 2026-12-05
 
@@ -492,7 +492,7 @@ Recast after [review 0.01.](review/shopplan-review.md) and the decisions of Wolf
 
 ## 0.3 – 2026-12-05
 
-Self-built with SQL Server, Valkey, MAUI delivery app (archived under `archiv/`).
+Self-built with SQL Server, Valkey, MAUI delivery app (archived under `archive/`).
 
 ## 0.2 – 2026-12-05
 

@@ -35,9 +35,9 @@ Version 1.0.56 · Status 23 December 2026 · replaced 1.0.55
 >
 > **Version 1.0.25 (10.12.2026), CRADiPa connection:** New chapter [50](50-cradipa-anbindung.md): CRADiPa takes over control, product pass, PPWR empty space, EPR sum, monitoring and ENISA draft; PPCShop delivers data via API, MCP and Web; seal via PPC seals and ppcshop seals. Findings CR-01 to CR-05 at Antigravity, O-104 to O-106 decided (own service, contract in PPCShop, parts from chap. 44 to 46 to CRADiPa).
 >
-> **Version 1.0.24 (10.12.2026), promotion new:** NLnet lapsed because of AI policy; decision O-103: only FLOSS/fund with `funding.json`, otherwise own financing ([Funding landscape](../foerderung/foerderlandschaft.md)).
+> **Version 1.0.24 (10.12.2026), promotion new:** NLnet lapsed because of AI policy; decision O-103: only FLOSS/fund with `funding.json`, otherwise own financing ([Funding landscape](../funding/foerderlandschaft.md)).
 >
-> **Version 1.0.23 (9.12.2026), PPC seals and safety reports:** Repository `ppc-sealservice` created (0.1.0, log core), address `seals.ppc.at` ([49](49-siegeldienste-vertraege.md)). NLnet-application A version 2 with PPC seals, 45,000 €, plus a [reading version in German](../foerderung/nlnet/A-lesefassung.md). CRA safety report weekly and online, audit procedures ([29](29-transparenz-cra.md)).
+> **Version 1.0.23 (9.12.2026), PPC seals and safety reports:** Repository `ppc-sealservice` created (0.1.0, log core), address `seals.ppc.at` ([49](49-siegeldienste-vertraege.md)). NLnet-application A version 2 with PPC seals, 45,000 €, plus a [reading version in German](../funding/nlnet/A-lesefassung.md). CRA safety report weekly and online, audit procedures ([29](29-transparenz-cra.md)).
 >
 > **Version 1.0.22 (9.12.2026), PPC seal:** O-102 decided: No free service is provided by bundling, hybrid PQC seal, qualified timestamp and WORLD, so PPC is building the service "PPC seal" itself ([49](49-siegeldienste-vertraege.md) Section 6: Examination, Construction Plan D1 to D5, contributions W-1 to W-6). Free services (Signstore Rekor, OpenTimestamps) serve as additional anchors.
 >
@@ -53,9 +53,9 @@ Version 1.0.56 · Status 23 December 2026 · replaced 1.0.55
 >
 > **Version 1.0.16 (9.12.2026), session and shopping cart, funding decisions:** The shopping cart belongs to the session and is deleted with it (unsubscribe, then 15 min, since O-98 an hour without life signs, at most 12 h); order lists remain in the account. ARA note = packaging disposal confirmed. O-95 (75 €/h), O-96 (applicant freely selectable), O-97 (NLnet before FFG) decided; new O-98 (life sign limit).
 >
-> **Version 1.0.15 (9.12.2026), decisions and supporting documents:** Time limits set O-91 (session active for a maximum of 12 hours; cash and stripe 30 min; online order 24 hours; advance payment 3 working days; PPC release 2 working days; return 30 working days, maximum of 7 weeks; delivery 2 attempts). O-92: Acceptance only after payment or release, customers with **Immediate acceptance** on account or SEPA. O-93: Price from the order button. New folder [Promotional documents](../foerderung/README.md) with a technical description, three NLnet applications and a FFG project description; Figure 23; open points O-94 to O-97.
+> **Version 1.0.15 (9.12.2026), decisions and supporting documents:** Time limits set O-91 (session active for a maximum of 12 hours; cash and stripe 30 min; online order 24 hours; advance payment 3 working days; PPC release 2 working days; return 30 working days, maximum of 7 weeks; delivery 2 attempts). O-92: Acceptance only after payment or release, customers with **Immediate acceptance** on account or SEPA. O-93: Price from the order button. New folder [Promotional documents](../funding/README.md) with a technical description, three NLnet applications and a FFG project description; Figure 23; open points O-94 to O-97.
 >
-> **Version 1.0.14 (9.12.2026), review, processes, novelties, book:** All chapters and graphics are reviewed (graphics at current status, no redis, post-exit or S-07-reste; correction notes are incorporated as binding rules). New chapter [47 Processes and relapses](47-ablaeufe-rueckfaelle.md): Catalogue of all 36 processes with demolition, time out, error and proper completion, cash register with cash register and check chain K-01 to K-20, price change in cash register with all possibilities of the customer, graphics 12 to 22, test scenarios RF-01 to RF-20, new open points O-91 to O-93. New document categories: [New features (support kit)](../neuheiten/README.md), [Book version "simply explained"](../buch/README.md), [Source directory](../quellen/README.md).
+> **Version 1.0.14 (9.12.2026), review, processes, novelties, book:** All chapters and graphics are reviewed (graphics at current status, no redis, post-exit or S-07-reste; correction notes are incorporated as binding rules). New chapter [47 Processes and relapses](47-ablaeufe-rueckfaelle.md): Catalogue of all 36 processes with demolition, time out, error and proper completion, cash register with cash register and check chain K-01 to K-20, price change in cash register with all possibilities of the customer, graphics 12 to 22, test scenarios RF-01 to RF-20, new open points O-91 to O-93. New document categories: [New features (support kit)](../news/README.md), [Book version "simply explained"](../book/README.md), [Source directory](../sources/README.md).
 
 > **Version 1.0.13 (8.12.2026), right of release:** The customer's accounts will be deposited with the customer and displayed in the customer account; customer admin and PPC admin will be treated as the decision maker when released ([35](35-verkauf-firmenfunktionen.md), [20](20-kundenkonto.md)).
 
@@ -88,7 +88,7 @@ PPC builds the shop **Total** and publish it **complete as open source**, with d
 
 **sedat** delivers over **seda** The static sides. **sedat is the only public entrance** (O-60) and distributed by name and path on upstream pools with health exams ([28](28-eingang-sedat-cluster.md)). Everything Dynamic Is Over **own services behind sedat**: `ppc-edge` (account, shopping cart, cashier, search, revocation, delivery), `ppc-payhook` (payment webhooks) and `ppc-mcp` (MCP for AI assistants). These services use the library `sedat-kern` for internal TLS connections (X25519MLKEM768). The **Core services in Rust** with **PostgreSQL** as the only source of truth (no Redis, O-80; synchronous standby node, [40](40-ausfallmodell-integritaet.md)). Ins **Unchanged Journal** is only used via the protected function `journal.buchen()` written in the same transaction (O-79), a separate **Signing Service** Seal it, seal it, seal it **public** ==References== **M-Con** Sends all the emails. The payment methods are based on [53](53-vertriebsphasen.md). Invoices are generated as **PDF/A with a template engine** and as **E-bill (ebInterface)**. Monthly **BuErf package** to the **Tax advice (BMD)**. The management of the **Windows app (WPF)**that only talks about API and MCP with the core. Tickets run via a **external ticket system** with general interface ([11](11-support-nachverfolgung.md)).
 
-![System architecture](../../diagramme/01_systemarchitektur.png)
+![System architecture](../../diagrams/01_systemarchitektur.png)
 
 ## What has changed compared to 0.4.1
 
@@ -203,8 +203,8 @@ The basis is the [Review 0.01.](../review/shopplan-review.md) and the decisions 
 | [52 Role samples, automatic total test and appointments](52-beratung-terminplan.md) | automatic roll samples on staging, coverage report instead of hand logs, appointment proposal (1.0.31, modified 1.0.33) |
 | [53 Distribution phases](53-vertriebsphasen.md) | three phases: direct customers on account, companies, public private shop; payment methods and online limit per phase (1.0.32, supplemented 1.0.33) |
 | [54 Deep Check, Benchmark and AI Schedule](54-tiefenpruefung-benchmark-ki-plan.md) | Cross-chapter vulnerability analysis (architecture, security, CRA, contradictions), UX/Admin lever, world benchmark of leading shop systems, solo-AI review governance and 2-scenario schedule (1.0.35) |
-| [Right](../recht/README.md) | Legal register |
-| [BMD](../bmd/buerf-spezifikation.md) | BuErf specification and [bridge](../bmd/bruecke/README.md) |
+| [Right](../legal/README.md) | Legal register |
+| [BMD](../bmd/buerf-spezifikation.md) | BuErf specification and [bridge](../bmd/bridge/README.md) |
 
 Co-authors: OpenAI Codex, Google Antigravity (Gemini)
 

@@ -2,7 +2,7 @@
 
 # 02 Architecture
 
-![System architecture](../../diagramme/01_systemarchitektur.png)
+![System architecture](../../diagrams/01_systemarchitektur.png)
 
 ## Principles
 

@@ -2,7 +2,7 @@
 
 # 24 Legal texts
 
-This list lists all the texts that the shop needs. Sie stützt sich auf das Rechtsregister ([recht/](../recht/README.md)), the downloaded original texts (Drive folder) `ShopPlan/recht/texte`, 58 files with `MANIFEST.tsv`), the information from WKO and USP on online shops and the establishment of comparable Austrian IT shops. The texts are marked as a markdown in `inhalte/recht/` ==References== Each published version receives a version number and a date of validity; the order stores which version was valid.
+This list lists all the texts that the shop needs. Sie stützt sich auf das Rechtsregister ([legal/](../legal/README.md)), the downloaded original texts (Drive folder) `ShopPlan/legal/texte`, 58 files with `MANIFEST.tsv`), the information from WKO and USP on online shops and the establishment of comparable Austrian IT shops. The texts are marked as a markdown in `inhalte/legal/` ==References== Each published version receives a version number and a date of validity; the order stores which version was valid.
 
 Drafts are produced in the next step (V-12) and are tested by a specialist before start 1 (V-09).
 

@@ -10,7 +10,7 @@
 
 PPC keeps the basic records (journal) and creates all the original documents. Tax consulting takes over in BMD NTCS accounting, VAT advance registration, summary notification, **OSS declaration** and completion. Account statements are sent from the bank to tax consultancy as chamt.053; PPC also reads them via EBICS.
 
-![Transfer to the tax consultancy](../../diagramme/08_bmd_uebergabe.png)
+![Transfer to the tax consultancy](../../diagrams/08_bmd_uebergabe.png)
 
 ## Support
 
@@ -91,7 +91,7 @@ The calculation model in ppc-core contains all fields of EN 16931. ebInterface, 
 
 ### All known rules from start
 
-The basis is the legal register in [recht/README.md](../recht/README.md). Each obligation there has a implementation in plan **and** a test scenario; obligations with a later deadline (ViDA 2030, CRA 11.12.2027) are nevertheless fulfilled from the start, as far as this is technically possible. In 0.5.4 added: Data Regulation (Data Act), Right to repair, Ecodesign Regulation, NIS-2 (Check whether PPC is affected), Digital Services Act (Check).
+The basis is the legal register in [legal/README.md](../legal/README.md). Each obligation there has a implementation in plan **and** a test scenario; obligations with a later deadline (ViDA 2030, CRA 11.12.2027) are nevertheless fulfilled from the start, as far as this is technically possible. In 0.5.4 added: Data Regulation (Data Act), Right to repair, Ecodesign Regulation, NIS-2 (Check whether PPC is affected), Digital Services Act (Check).
 
 ## BuErf package
 
@@ -103,7 +103,7 @@ The specification is in [bmd/buerf-specification.md](../bmd/buerf-spezifikation.
 4. A month exported is fixed. Corrections in the next package.
 5. EXPORT_BUERF with package hash, BUERF_QUIETAGE on feedback.
 
-The optional **BuErf Bridge** remains a project of its own ([bmd/bruecke](../bmd/bruecke/README.md)).
+The optional **BuErf Bridge** remains a project of its own ([bmd/bruecke](../bmd/bridge/README.md)).
 
 ## What to Export
 

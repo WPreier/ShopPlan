@@ -165,7 +165,7 @@ Je Gerät stehen **Datum und Quelle der letzten Prüfung** und getrennt: Herstel
 | 11 | `sent` als zugestellt | Abschnitt 8 |
 | 12 | 7 Jahre für alles | Kap. 39 (Frist je Dokumentart, OSS 10 Jahre) |
 | 12 | PDF/A und E-Rechnung gleichgesetzt | Kap. 40 (ein Datenmodell, getrennte Prüfungen) |
-| 17 | Woche 0 nennt alte Planversion | Versionsangabe nur noch in README; `gesamt/erzeugen.sh` prüft Gleichstand |
+| 17 | Woche 0 nennt alte Planversion | Versionsangabe nur noch in README; `overview/erzeugen.sh` prüft Gleichstand |
 | 22 | GPS ohne DSFA | DSFA für Zustellung mit Standort wird Pflicht vor Start 3 (V-30) |
 | 26 | Gesamttest vor jedem Rollout gegen Kap. 36 | Kap. 26 verweist auf Kap. 41 Abschnitt 7 (Prüfung nach Bereich) |
 | 26 | Apps im Gesamttest | App-Tests ruhen, bis Apps gebaut werden |
